@@ -2,6 +2,43 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-25 Upgrade the documentation kit from 5.0.0 to 5.5.1
+
+Moved the `.docs-kit` pin from `25c058d` (`v5.0.0`) to `e0433b4`
+(`v5.5.1`, on the kit's `origin/main`), following the 5.1.0, 5.2.0 and
+5.5.0 migration guides in that order. `requirements.txt` is unchanged.
+
+- 5.1.0: `reference_exclude` was not set. `reference_roots` now names
+  `docs`, `ml`, `deploy`, `README.md`, `AGENTS.md` and `CLAUDE.md`, so the
+  Reference section lists the same 12 sources outside `docs/` as before;
+  the listed set was compared against the 5.0.0 build manifest and is
+  identical. The owner has not yet approved this list.
+- 5.2.0: lint reports no untracked tooling. No project script generates
+  figure files: `tempo-system-architecture.svg` is extracted from inline
+  SVG and `weight-space-programming.svg` is hand-drawn, so neither gets a
+  light file.
+- 5.5.0: strict lint reports no repeated id. The small-label review by eye
+  is part of the site review that follows this upgrade.
+- Optional steps (pre-push gate, global-instructions router section,
+  `record_roots`, `assertTextSize`) are not adopted; the
+  [project context](PROJECT_CONTEXT.md#kit-551-optional-choices) lists them
+  for the owner.
+
+Conformance check against 5.5.1: pin on a remote branch and strict lint
+pass; the router rows match the starter's; canonical homes exist;
+`tooling_roots = []` and no missed tooling was found; `OPEN.md` holds
+routes only; `lint --since d728b37` flags no page. Finding, older than the
+upgrade: `deploy/README.md` is a `README.md` below the root. The rendered
+site review is not part of this entry.
+
+Checks, identical before and after the move (Python 3.12.3, Node 22.23.3
+for the frontend): documentation build, `--check`, `--check-reader`
+(8 reader pages) and `lint --strict` (0 warnings, 125 formulas);
+`docsite.py check` passed after the move; backend unittest 41 OK; `ml`
+pytest 73 passed; frontend `npm test` 18 passed and `npm run build`
+passed. No check failed before the upgrade. The commit hash is assigned by
+this entry's landing commit.
+
 ## 2026-11-17 Sync the project context with the commits through db7c4ea
 
 The project context's implementation snapshot now records the four app

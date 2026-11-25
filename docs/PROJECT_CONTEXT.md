@@ -307,7 +307,7 @@ Run `npm test` in `frontend/` for the helper and sample-line tests, including me
 
 ### Documentation website
 
-The project pins Documentation Kit 5.0.0. Run from the project root after
+The project pins Documentation Kit 5.5.1. Run from the project root after
 `git submodule update --init --recursive`. Use Python 3.12 or a later supported
 version and Node.js for formula checking. Keep the documentation environment
 separate from the application environment. On Windows:
@@ -322,7 +322,8 @@ python -m venv .build/docs-env
 ```
 
 On POSIX, use `.build/docs-env/bin/python` for the same commands. The kit is pinned
-at `25c058d094160faa517ec16f72ab44ed984c87ad`; its requirements file declares
+at `e0433b475721bc99cb5e86227b026141c78b39b1` (`v5.5.1`, moved from 5.0.0
+`25c058d` on 2026-11-25); its requirements file declares
 the documentation dependencies. The [worklog](worklog.md#2026-11-15-relocate-the-kit-audit)
 records the interpreter and packages used for the completed audit. A fresh
 machine still needs its environment installed. Manifest-hashed SVG figures
@@ -359,6 +360,30 @@ Decided on 2026-11-15: enable the default automatic Reference listing and
 remove the starter Guide. No project-specific exclusions are configured;
 the build manifest lists the exact eligible sources. The prior opt-out is
 superseded. The user explicitly authorized checking and publishing this change.
+
+Proposed on 2026-11-25 with the kit 5.5.1 upgrade, awaiting the owner's
+approval: from 5.1.0 the Reference section lists only `docs/` unless
+`reference_roots` names more. To keep the published set unchanged,
+`docs/site/site.toml` sets `reference_roots = ["docs", "ml", "deploy",
+"README.md", "AGENTS.md", "CLAUDE.md"]`; the built manifest lists the same
+Reference sources as under 5.0.0. Narrowing it, for example to `docs` and
+`ml`, is the owner's choice.
+
+### Kit 5.5.1 optional choices
+
+The 5.1.0 to 5.5.0 migrations offer these optional steps. None is adopted
+yet; each is the owner's decision:
+
+- the pre-push gate (`git config core.hooksPath .docs-kit/hooks`), which runs
+  `docsite.py check`, about 2 s here with no project `[[checks]]` declared;
+- the router section that offers the kit owner's global agent instructions,
+  from `.docs-kit/examples/starter/AGENTS.md.tmpl`;
+- `record_roots`, so that lint reads the records under `ml/experiments/`;
+- `assertTextSize` browser checks on the project's own text.
+
+The conformance check also found `deploy/README.md`, a `README.md` below the
+repository root, which the kit allows only for third-party code. It predates
+the upgrade.
 
 ### Source audit and topic coverage
 

@@ -5,6 +5,7 @@ chapter_reader = true
 reference_listing = true
 tooling_roots = []
 worklog_links_checked_from = "2026-11-16"
+reference_roots = ["docs", "ml", "deploy", "README.md", "AGENTS.md", "CLAUDE.md"]
 
 [[source_pages]]
 source = "docs/open/weight-space-programming.md"
