@@ -12,46 +12,106 @@ source = "docs/open/weight-space-programming.md"
 slug = "weight-space-programming"
 description = "Concept proposal: directly reading and writing neural weights."
 
+[[source_pages]]
+source = "docs/topics/app-practice/app-practice.md"
+slug = "app-practice-record"
+description = "App & Practice record: journey, screens, identity, HTTP contract and display semantics."
+
+[[source_pages]]
+source = "docs/topics/catalog-data/catalog-data.md"
+slug = "catalog-data-record"
+description = "Catalog & Data record: line identity, catalog decisions, tables and store operations."
+
+[[source_pages]]
+source = "docs/topics/catalog-data/provenance.md"
+slug = "catalog-provenance"
+description = "Historical opening-library classifier, inputs and side evidence."
+
+[[source_pages]]
+source = "docs/topics/fsrs-training/fsrs-training.md"
+slug = "fsrs-training-record"
+description = "FSRS training record: fitting, evaluation, metric criteria and scoped results."
+
+[[source_pages]]
+source = "docs/topics/move-recall/move-recall.md"
+slug = "move-recall-record"
+description = "Move recall record: one-move recall, pass chance, 0.9 target and training arms."
+
+[[source_pages]]
+source = "docs/topics/move-recall/approaches.md"
+slug = "move-recall-approaches"
+description = "Accuracy and pass-chance training approaches for per-move recall."
+
+[[source_pages]]
+source = "docs/topics/review-dataset/record.md"
+slug = "review-dataset-record"
+description = "Review dataset record: export schema, grading inputs, hidden truth and calibration."
+math = true
+
+[[source_pages]]
+source = "docs/topics/session-grading/session-grading.md"
+slug = "session-grading-record"
+description = "Session grading record: mistake limits, time bands, rationale and validation."
+
+[[source_pages]]
+source = "docs/topics/synthetic-clients/record.md"
+slug = "synthetic-clients-record"
+description = "Synthetic players record: traits, memory models, recall, timing and sessions."
+math = true
+
+[[source_pages]]
+source = "docs/topics/system-architecture/system-architecture.md"
+slug = "system-architecture-record"
+description = "System architecture record: components, boundaries, due-line selection and runtime FSRS."
+
+[publication]
+pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "weight-space-programming.html"]
+
 [[nav]]
 label = "Home"
 file = "index.html"
 
 [[nav]]
-label = "App & practice"
-file = "whole-flow.html"
-group = "tempo"
+label = "Learning and Repeating"
+file = "learning-and-repeating.html"
+group = "Explanation and setup"
 
 [[nav]]
-label = "System architecture"
-file = "system-architecture.html"
-group = "tempo"
-
-[[nav]]
-label = "Catalog & data"
+label = "The opening catalog"
 file = "opening-catalog.html"
-group = "tempo"
+group = "Explanation and setup"
+
+[[nav]]
+label = "From one move to a line"
+file = "move-recall.html"
+group = "Explanation and setup"
+
+[[nav]]
+label = "Grading a review"
+file = "session-grading.html"
+group = "Explanation and setup"
 
 [[nav]]
 label = "Synthetic players"
 file = "synthetic-clients.html"
-group = "model"
+group = "Explanation and setup"
 
 [[nav]]
-label = "Review data & grading"
+label = "What the simulator records"
 file = "review-dataset.html"
-group = "model"
+group = "Explanation and setup"
 
 [[nav]]
-label = "Session grading"
-file = "session-grading.html"
-group = "model"
+label = "How the app is built"
+file = "system-architecture.html"
+group = "Explanation and setup"
 
 [[nav]]
-label = "Move recall"
-file = "move-recall.html"
-group = "model"
-
-[[nav]]
-label = "FSRS training"
+label = "Fitting FSRS weights"
 file = "fsrs-training.html"
-group = "model"
+group = "Explanation and setup"
+
+[[nav]]
+label = "Weight-space programming"
+file = "weight-space-programming.html"
+group = "Supporting"

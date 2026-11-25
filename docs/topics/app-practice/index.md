@@ -1,6 +1,6 @@
 +++
 title = "App & Practice"
-slug = "whole-flow"
+slug = "learning-and-repeating"
 description = "Follow Learning and Repeating, what each screen does, and where practice progress is saved."
 toc = []
 components = ["toc", "nav", "filelinks"]
@@ -29,14 +29,14 @@ page_css = ["build-sheet.css"]
 <div class="bs-arrow"><span>save result</span></div>
 <div class="bs-node"><span class="bs-label">Return</span><b>Dashboard & repertoire</b><ul><li>See saved due dates and review history.</li><li>Resume an unfinished local lesson.</li><li>Start a due review.</li></ul></div>
 </div>
-<figcaption><strong>Figure 1.</strong> Arrows show the player's path through the app, not separate databases. The review queue also opens from navigation; Settings controls appearance. Source: <a href="docs.topics.app-practice.app-practice.md.html#screens-and-practice">app screens</a>; diagram authored in this page.</figcaption>
+<figcaption><strong>Figure 1.</strong> Arrows show the player's path through the app, not separate databases. The review queue also opens from navigation; Settings controls appearance. Source: <a href="app-practice-record.html#screens-and-practice">app screens</a>; diagram authored in this page.</figcaption>
 </figure>
 
 Learning shows an arrow and notation for the expected move. Click, keyboard and drag interactions submit moves; the opponent's reply follows a correct move. The browser uses the opening family's side automatically. Backend and terminal callers also support White, Black or Both.
 
 The dashboard shows a 30-day view of saved due dates, grouping overdue lines into today. It does not predict new dates after future practice. Repertoire groups your learned lines by opening family; opening a family lists its learned lines first with their current recall, review grades and due dates, then lessons in progress and the family's other lines. The displayed “days until forgetting” means time until a scheduled review, not a measured time when memory disappears.
 
-The <a href="opening-catalog.html">Catalog & Data overview</a> explains which lines are learnable. The <a href="docs.topics.app-practice.app-practice.md.html#http-interface">App &amp; Practice Reference</a> holds the API, screen details and display limits.
+The <a href="opening-catalog.html">Catalog & Data overview</a> explains which lines are learnable. The <a href="app-practice-record.html#http-interface">App &amp; Practice Reference</a> holds the API, screen details and display limits.
 
 </section>
 
@@ -62,10 +62,10 @@ The <a href="opening-catalog.html">Catalog & Data overview</a> explains which li
 <div class="bs-part"><h3>Nothing to review?</h3><p>An empty repertoire leads back to Learning. If no line is due, the planner returns that state rather than choosing a future line.</p></div>
 <div class="bs-part"><h3>Leaving a session</h3><p>Ordinary navigation away does not complete a review. Closing through re-learning after mistakes records Again and reschedules first.</p></div>
 </div>
-<figcaption><strong>Figure 2.</strong> Arrows mean session transitions; the final node is one database transaction. Source: <a href="docs.topics.app-practice.app-practice.md.html#end-to-end-flow">practice flow record</a>; diagram authored in this page.</figcaption>
+<figcaption><strong>Figure 2.</strong> Arrows mean session transitions; the final node is one database transaction. Source: <a href="app-practice-record.html#end-to-end-flow">practice flow record</a>; diagram authored in this page.</figcaption>
 </figure>
 
-The settled Repeating contract requires planner-selected lines with no hints or arrows. The current browser also offers chosen-line reviews and reveals the expected move after the first mistake. These remain <a href="docs.topics.app-practice.app-practice.md.html#unresolved-repeating-behavior">unresolved deviations</a>. Direct-line review bypasses the planner suggestion event. They do not change the accepted contract through this overview.
+The settled Repeating contract requires planner-selected lines with no hints or arrows. The current browser also offers chosen-line reviews and reveals the expected move after the first mistake. These remain <a href="app-practice-record.html#unresolved-repeating-behavior">unresolved deviations</a>. Direct-line review bypasses the planner suggestion event. They do not change the accepted contract through this overview.
 
 Any wrong review attempt yields Again, even if corrected. Clean reviews are graded from server-recorded response time, including request waiting and idle time. The <a href="system-architecture.html#practice">runtime scheduling explanation</a> shows how a grade updates a card; <a href="review-dataset.html">Review Data & Grading</a> explains the grading rule and its calibration limits.
 
@@ -77,7 +77,7 @@ Any wrong review attempt yields Again, even if corrected. Clean reviews are grad
 <div class="bs-part"><h3>Backend process</h3><ul><li>Active session and move position</li><li>One active session per player</li></ul><p>Restarting loses these sessions. They are not SQLite records.</p></div>
 <div class="bs-part"><h3>SQLite file</h3><ul><li>Learned repertoire</li><li>Practice events</li><li>FSRS cards and due dates</li></ul><p>Completed practice survives browser and server restarts.</p></div>
 </div>
-<figcaption><strong>Figure 3.</strong> Columns are storage ownership boundaries. Browser-local identity is not authentication. Clearing it selects a new player; it does not delete the old SQLite history. Source: <a href="docs.topics.app-practice.app-practice.md.html#identity-and-persistence">browser persistence</a>; diagram authored in this page.</figcaption>
+<figcaption><strong>Figure 3.</strong> Columns are storage ownership boundaries. Browser-local identity is not authentication. Clearing it selects a new player; it does not delete the old SQLite history. Source: <a href="app-practice-record.html#identity-and-persistence">browser persistence</a>; diagram authored in this page.</figcaption>
 </figure>
 
 </section>
@@ -97,7 +97,7 @@ Any wrong review attempt yields Again, even if corrected. Clean reviews are grad
 <div class="bs-arrow"><span>respond</span></div>
 <div class="bs-node"><b>Reconstruct board</b><small>A correct response advances. A wrong attempt keeps the position; single-side play includes the scripted reply.</small></div>
 </div>
-<figcaption><strong>Figure 4.</strong> Arrows are request/response order. There is no optimistic browser move before acceptance. Generator: this page's HTML; input: <a href="docs.topics.app-practice.app-practice.md.html#board-input-and-feedback">board input and feedback source review</a>.</figcaption>
+<figcaption><strong>Figure 4.</strong> Arrows are request/response order. There is no optimistic browser move before acceptance. Generator: this page's HTML; input: <a href="app-practice-record.html#board-input-and-feedback">board input and feedback source review</a>.</figcaption>
 </figure>
 
 <a href="#board-request">Figure 4</a> explains why an unexpected destination does not play out a punishment line. The live board sends coordinate UCI directly; it is checking repertoire recall, not asking a chess engine whether another move is good. Castling uses the king's source and destination squares; position reconstruction also moves the rook.
@@ -110,7 +110,7 @@ Any wrong review attempt yields Again, even if corrected. Clean reviews are grad
 | Waiting | Requests, Learning reply animation, promotion and the second-mistake decision block input. Completion blocks further moves. |
 | Board perspective | Black sessions place Black at the bottom and include White's opening move. The browser takes the family's side; backend/demo callers can also choose Both. |
 
-Learning supplies the move arrow and notation. Repeating currently reveals an arrow after the first mistake; the second mistake offers re-learning or continuation without further hints. After continuing, two more mistakes bring up a prompt with only Learn this line again. That feedback remains an <a href="docs.topics.app-practice.app-practice.md.html#unresolved-repeating-behavior">unresolved departure from the settled no-hints contract</a>. Keyboard square activation exists; a separate arrow-key board navigation system does not.
+Learning supplies the move arrow and notation. Repeating currently reveals an arrow after the first mistake; the second mistake offers re-learning or continuation without further hints. After continuing, two more mistakes bring up a prompt with only Learn this line again. That feedback remains an <a href="app-practice-record.html#unresolved-repeating-behavior">unresolved departure from the settled no-hints contract</a>. Keyboard square activation exists; a separate arrow-key board navigation system does not.
 
 </section>
 
@@ -128,7 +128,7 @@ Learning supplies the move arrow and notation. Repeating currently reveals an ar
 <div class="bs-arrow"><span>validate</span></div>
 <div class="bs-node"><b>New backend session</b><small>The index must belong to the line and selected side. Timing starts again; earlier attempts keep their old session.</small></div>
 </div>
-<figcaption><strong>Figure 5.</strong> Arrows mean save and resume steps; they do not reconstruct a vanished process session. Generator: this page's HTML; input: <a href="docs.topics.app-practice.app-practice.md.html#saved-lessons-and-interrupted-sessions">saved-lesson implementation</a>.</figcaption>
+<figcaption><strong>Figure 5.</strong> Arrows mean save and resume steps; they do not reconstruct a vanished process session. Generator: this page's HTML; input: <a href="app-practice-record.html#saved-lessons-and-interrupted-sessions">saved-lesson implementation</a>.</figcaption>
 </figure>
 
 <a href="#lesson-resume">Figure 5</a> separates the locally saved position from the backend's active session. Wrong attempts alone create no Learning save. Completion clears it; Start over clears it before opening a new session. Later Learning does not reset an already learned line's review schedule.
@@ -139,7 +139,7 @@ Shell navigation can unmount the lesson while the app retains its initial respon
 
 Starting another session replaces this player's active backend session. Leaving through Back or navigation keeps any recorded attempts but adds no completion or schedule update. Completing a session or explicitly closing a mistaken review removes it. Restarting the backend loses all active sessions; a lesson URL alone cannot recover one.
 
-The demo player UUID, preferences and unfinished lessons live under this browser origin. They do not synchronize across browsers or open tabs, and lesson/preferences keys are not separated by player UUID. Clearing only the player ID leaves those local preferences and saves. The ID selects stored records; it supplies no password or authentication. See <a href="#storage-boundaries">Figure 3</a> for the three storage boundaries and <a href="docs.topics.app-practice.app-practice.md.html#identity-and-persistence">Reference</a> for cache failure limits.
+The demo player UUID, preferences and unfinished lessons live under this browser origin. They do not synchronize across browsers or open tabs, and lesson/preferences keys are not separated by player UUID. Clearing only the player ID leaves those local preferences and saves. The ID selects stored records; it supplies no password or authentication. See <a href="#storage-boundaries">Figure 3</a> for the three storage boundaries and <a href="app-practice-record.html#identity-and-persistence">Reference</a> for cache failure limits.
 
 </section>
 
@@ -164,9 +164,9 @@ The demo player UUID, preferences and unfinished lessons live under this browser
 </div>
 
 
-Opening memory screens and completing sessions refreshes repertoire data. Due labels and recall percentages both refresh against the browser clock each minute. The <a href="docs.topics.app-practice.app-practice.md.html#memory-displays-and-limits">display record</a> details date bins and target-color bands; <a href="system-architecture.html#practice">runtime scheduling</a> explains the card update behind those dates.
+Opening memory screens and completing sessions refreshes repertoire data. Due labels and recall percentages both refresh against the browser clock each minute. The <a href="app-practice-record.html#memory-displays-and-limits">display record</a> details date bins and target-color bands; <a href="system-architecture.html#practice">runtime scheduling</a> explains the card update behind those dates.
 
-The browser uses relative <code>/api/</code> requests carrying its player UUID. Catalog/repertoire failures show a Retry banner; session failures show a toast. JSON errors surface the server message, and a non-JSON response gives a backend-start message. The client supplies no automatic retry, timeout or response-shape validation. The <a href="docs.topics.app-practice.app-practice.md.html#http-interface">HTTP Reference</a> holds endpoint/field lookup and <a href="docs.topics.app-practice.app-practice.md.html#validation-and-failure-boundaries">validation/error details</a>.
+The browser uses relative <code>/api/</code> requests carrying its player UUID. Catalog/repertoire failures show a Retry banner; session failures show a toast. JSON errors surface the server message, and a non-JSON response gives a backend-start message. The client supplies no automatic retry, timeout or response-shape validation. The <a href="app-practice-record.html#http-interface">HTTP Reference</a> holds endpoint/field lookup and <a href="app-practice-record.html#validation-and-failure-boundaries">validation/error details</a>.
 
 A move request includes the active session and current full-line index. If persistence succeeds but its response is lost, resending is not an idempotent recovery: the server may already have advanced or closed the session. This failure implication follows inspected control flow; network-loss recovery and corrupted-storage cases were not exercised in this documentation pass.
 

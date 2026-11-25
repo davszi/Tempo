@@ -25,7 +25,7 @@ page_css = ["build-sheet.css"]
 <div class="bs-arrow"><span>read</span></div>
 <div class="bs-stack"><div class="bs-part"><h3>Practice app</h3><p>Browses lines and records real demo-player practice separately.</p></div><div class="bs-part"><h3>Offline simulator</h3><p>Reads the catalog to generate synthetic datasets outside app requests.</p></div></div>
 </div>
-<figcaption><strong>Figure 1.</strong> Arrows mean content preparation or catalog reads, not a currently runnable automatic import service. Source: <a href="docs.topics.catalog-data.provenance.md.html#scope">historical library provenance</a> and <a href="docs.topics.catalog-data.catalog-data.md.html#scope-and-ownership">current catalog scope</a>; diagram authored in this page.</figcaption>
+<figcaption><strong>Figure 1.</strong> Arrows mean content preparation or catalog reads, not a currently runnable automatic import service. Source: <a href="catalog-provenance.html#scope">historical library provenance</a> and <a href="catalog-data-record.html#scope-and-ownership">current catalog scope</a>; diagram authored in this page.</figcaption>
 </figure>
 
 <div class="scroll" role="region" aria-label="Seed catalog counts; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
@@ -42,11 +42,11 @@ page_css = ["build-sheet.css"]
 </div>
 
 
-These are the recorded seed counts, with read-only verification on 2026-11-15, not a promise about every locally modified database. <a href="docs.topics.catalog-data.catalog-data.md.html#read-only-seed-verification-on-2026-11-15">Exact input identity and reproduction</a> remain in the catalog record.
+These are the recorded seed counts, with read-only verification on 2026-11-15, not a promise about every locally modified database. <a href="catalog-data-record.html#read-only-seed-verification-on-2026-11-15">Exact input identity and reproduction</a> remain in the catalog record.
 
 A family's side describes its repertoire classification; a session's side describes which moves the player practises. The browser currently uses the family side automatically. Backend/demo callers also support White, Black or Both. Current classification is implemented; catalog choices other than same-family parents and startup migration still await team confirmation.
 
-The <a href="docs.topics.catalog-data.provenance.md.html">historical provenance record</a> preserves historical source/classification and game evidence. Its retired scripts and earlier family counts should not be read as current import instructions. The <a href="docs.topics.catalog-data.catalog-data.md.html">catalog record</a> owns current structure and its open questions.
+The <a href="catalog-provenance.html">historical provenance record</a> preserves historical source/classification and game evidence. Its retired scripts and earlier family counts should not be read as current import instructions. The <a href="catalog-data-record.html">catalog record</a> owns current structure and its open questions.
 
 </section>
 
@@ -67,12 +67,12 @@ The <a href="docs.topics.catalog-data.provenance.md.html">historical provenance 
 <div class="bs-part"><h3>Semi-Duras Variation</h3><p>Line 2645 · learnable leaf</p><p>Continues with <code>c8d7 c2c4</code>.</p></div>
 <div class="bs-part"><h3>Berlin Defense, Tarrasch Trap</h3><p>Line 2683 · learnable leaf</p><p>Its stored name differs, but its moves extend this same prefix.</p></div>
 </div>
-<figcaption><strong>Figure 2.</strong> Every child has <code>parent_line_id = 2642</code>; the displayed children are all of this heading's direct children. Arrows mean stored parent links, not chess evaluations. Source: <a href="docs.topics.catalog-data.catalog-data.md.html#catalog-and-data-overview-sources">read-only query and seed hash</a>; diagram authored in this page.</figcaption>
+<figcaption><strong>Figure 2.</strong> Every child has <code>parent_line_id = 2642</code>; the displayed children are all of this heading's direct children. Arrows mean stored parent links, not chess evaluations. Source: <a href="catalog-data-record.html#catalog-and-data-overview-sources">read-only query and seed hash</a>; diagram authored in this page.</figcaption>
 </figure>
 
 Learnability is derived from the absence of children rather than stored in a separate flag. Learning refuses a heading; the frontend lists learnable variations. A previously learned line remains reviewable if a later catalog update gives it children. The rule changes which lines can start Learning, not the identity of existing practice history.
 
-Names and ECO codes are not unique keys. The ordered UCI move sequence is a line's permanent identity; catalog upserts retain its line ID. Same-name variations can be distinguished by their moves. These mechanisms and their trade-offs are detailed in <a href="docs.topics.catalog-data.catalog-data.md.html#decisions">catalog decisions</a>.
+Names and ECO codes are not unique keys. The ordered UCI move sequence is a line's permanent identity; catalog upserts retain its line ID. Same-name variations can be distinguished by their moves. These mechanisms and their trade-offs are detailed in <a href="catalog-data-record.html#decisions">catalog decisions</a>.
 
 </section>
 
@@ -96,7 +96,7 @@ Names and ECO codes are not unique keys. The ordered UCI move sequence is a line
 <g fill="#b5c9d7" font-family="sans-serif" font-size="14"><text x="50" y="149">Primary key: family_id</text><text x="50" y="171">Name and family side</text><text x="530" y="149">Primary key: line_id</text><text x="530" y="171">Moves, name and ECO code</text><text x="50" y="374">Primary key: (player_id, line_id)</text><text x="50" y="396">Learned date, review dates and FSRS card</text><text x="530" y="374">Primary key: event_id</text><text x="530" y="396">Player, session, attempt or completion</text><text x="390" y="127">family_id</text><text x="420" y="275">line_id</text><text x="706" y="254">line_id</text><text x="677" y="29">parent_line_id</text></g>
 </svg>
 </div>
-<figcaption><strong>Figure 3.</strong> Arrows point from the referencing table to the referenced row's table. The top loop is the optional same-family parent. There is no account table in this schema. Source: <a href="docs.topics.catalog-data.catalog-data.md.html#schema">database schema</a> and <a href="docs.topics.catalog-data.catalog-data.md.html#catalog-and-data-overview-sources">figure provenance</a>; diagram authored in this page.</figcaption>
+<figcaption><strong>Figure 3.</strong> Arrows point from the referencing table to the referenced row's table. The top loop is the optional same-family parent. There is no account table in this schema. Source: <a href="catalog-data-record.html#schema">database schema</a> and <a href="catalog-data-record.html#catalog-and-data-overview-sources">figure provenance</a>; diagram authored in this page.</figcaption>
 </figure>
 
 <div class="scroll" role="region" aria-label="Practice tables and primary keys; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
@@ -113,11 +113,11 @@ Names and ECO codes are not unique keys. The ordered UCI move sequence is a line
 </div>
 
 
-Active backend sessions and browser-local unfinished lessons are outside these tables; see <a href="whole-flow.html#storage-boundaries">storage boundaries</a>. Recall and stability shown in the app are derived from the saved card, rather than extra database columns.
+Active backend sessions and browser-local unfinished lessons are outside these tables; see <a href="learning-and-repeating.html#storage-boundaries">storage boundaries</a>. Recall and stability shown in the app are derived from the saved card, rather than extra database columns.
 
-Recognized older catalog layouts upgrade transactionally at backend startup. Line IDs and practice/progress references are preserved; merged families do not retain separate IDs. The upgrade rolls back if references would break or a family side cannot be determined. The <a href="docs.topics.catalog-data.catalog-data.md.html#9-older-databases-are-upgraded-when-the-backend-starts">migration record</a> owns the exact guarantees; the <a href="docs.topics.catalog-data.catalog-data.md.html#schema">same record’s schema section</a> lists every field.
+Recognized older catalog layouts upgrade transactionally at backend startup. Line IDs and practice/progress references are preserved; merged families do not retain separate IDs. The upgrade rolls back if references would break or a family side cannot be determined. The <a href="catalog-data-record.html#9-older-databases-are-upgraded-when-the-backend-starts">migration record</a> owns the exact guarantees; the <a href="catalog-data-record.html#schema">same record’s schema section</a> lists every field.
 
-Direct chosen-line reviews do not record a planner suggestion. They and first-mistake hints remain <a href="docs.topics.app-practice.app-practice.md.html#unresolved-repeating-behavior">unresolved behavior deviations</a>, not accepted new schema requirements. Continue to <a href="review-dataset.html">Review Data & Grading</a> for the separate offline CSV representation.
+Direct chosen-line reviews do not record a planner suggestion. They and first-mistake hints remain <a href="app-practice-record.html#unresolved-repeating-behavior">unresolved behavior deviations</a>, not accepted new schema requirements. Continue to <a href="review-dataset.html">Review Data & Grading</a> for the separate offline CSV representation.
 
 </section>
 
@@ -135,7 +135,7 @@ Direct chosen-line reviews do not record a planner suggestion. They and first-mi
 <div class="bs-arrow"><span>relink</span></div>
 <div class="bs-node"><b>Recompute parents</b><small>Find each line's longest stored prefix within its family, then commit the transaction.</small></div>
 </div>
-<figcaption><strong>Figure 4.</strong> Left-to-right arrows mean ordered operations within <code>Store.add_line</code>, not a bulk-import pipeline. The write transaction rolls back on an exception. Generator: this page's HTML; input: <a href="docs.topics.catalog-data.catalog-data.md.html#storage-operations-and-constraints">source-inspected storage operations</a>.</figcaption>
+<figcaption><strong>Figure 4.</strong> Left-to-right arrows mean ordered operations within <code>Store.add_line</code>, not a bulk-import pipeline. The write transaction rolls back on an exception. Generator: this page's HTML; input: <a href="catalog-data-record.html#storage-operations-and-constraints">source-inspected storage operations</a>.</figcaption>
 </figure>
 
 <a href="#catalog-write">Figure 4</a> shows why inserting a longer line can turn an existing leaf into a heading without replacing that line's identity. A new family requires a side; supplying a side for an existing family does not relabel it. This operation accepts UCI text, so a caller must convert PGN before using it.
@@ -144,7 +144,7 @@ Each operation uses a short-lived SQLite connection. Writes begin with <code>BEG
 
 Startup creates missing tables and recognizes specific older catalog layouts. For those layouts it rebuilds the catalog transactionally, retaining line IDs and practice/progress references. Family merges can change family IDs. It checks references before committing and rolls back if references break or a family side cannot be resolved. This is a targeted legacy-layout upgrade, rather than a general schema-version framework.
 
-The <a href="docs.topics.catalog-data.catalog-data.md.html#evidence">migration evidence</a> describes the older copied databases actually exercised. The later <a href="docs.topics.catalog-data.catalog-data.md.html#code-coverage-and-verification-limits">read-only seed check</a> confirms the present seed's structure and foreign-key closure; it did not run startup migration, contention or an app session.
+The <a href="catalog-data-record.html#evidence">migration evidence</a> describes the older copied databases actually exercised. The later <a href="catalog-data-record.html#code-coverage-and-verification-limits">read-only seed check</a> confirms the present seed's structure and foreign-key closure; it did not run startup migration, contention or an app session.
 
 </section>
 
@@ -170,12 +170,12 @@ The <a href="docs.topics.catalog-data.catalog-data.md.html#evidence">migration e
 </div>
 
 
-These boundaries come from <a href="docs.topics.catalog-data.catalog-data.md.html#storage-operations-and-constraints">inspection of the store implementation</a>. They describe what the current code enforces, without turning missing operational policy into an accepted requirement.
+These boundaries come from <a href="catalog-data-record.html#storage-operations-and-constraints">inspection of the store implementation</a>. They describe what the current code enforces, without turning missing operational policy into an accepted requirement.
 
-The content has a separate historical trail. The retired library build fetched <a href="https://github.com/lichess-org/chess-openings">Lichess opening TSV files</a> under CC0, retaining named PGN move sequences. It filtered short lines, classified families and checked proposed side labels against game evidence. Those preparation scripts were removed from the current checkout; the dated source hashes and earlier counts remain in <a href="docs.topics.catalog-data.provenance.md.html#source">historical source provenance</a>.
+The content has a separate historical trail. The retired library build fetched <a href="https://github.com/lichess-org/chess-openings">Lichess opening TSV files</a> under CC0, retaining named PGN move sequences. It filtered short lines, classified families and checked proposed side labels against game evidence. Those preparation scripts were removed from the current checkout; the dated source hashes and earlier counts remain in <a href="catalog-provenance.html#source">historical source provenance</a>.
 
 Current catalog consumers read the bundled SQLite content. The app uses leaf-only Learning; the package simulator reads every catalog line and uses the family side. Historical classifier rules and game-evidence filters are therefore not descriptions of the simulator's present selection rule.
 
-There is no current reproducible upstream importer, deletion/relabel API or complete database recovery policy. Upstream freshness and a present-day full rebuild were not verified. See <a href="docs.topics.catalog-data.catalog-data.md.html#code-coverage-and-verification-limits">current verification limits</a> for the checked seed identity and <a href="docs.topics.catalog-data.provenance.md.html#open-questions">historical side-label questions</a> for the remaining confirmation boundary.
+There is no current reproducible upstream importer, deletion/relabel API or complete database recovery policy. Upstream freshness and a present-day full rebuild were not verified. See <a href="catalog-data-record.html#code-coverage-and-verification-limits">current verification limits</a> for the checked seed identity and <a href="catalog-provenance.html#open-questions">historical side-label questions</a> for the remaining confirmation boundary.
 
 </section>

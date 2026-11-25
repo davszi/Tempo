@@ -19,7 +19,7 @@ math = true
 
 <p class="bs-lead">The package exports session summaries with recall accuracy, summed attempt latency and an FSRS grade; move events and hidden memory stay separate.</p>
 
-The [dataset record](docs.topics.review-dataset.record.md.html#2-review-session-dataset-schema) defines this CSV interface. The rows below are illustrative, including the human example; they are not evidence of collected human telemetry.
+The [dataset record](review-dataset-record.html#2-review-session-dataset-schema) defines this CSV interface. The rows below are illustrative, including the human example; they are not evidence of collected human telemetry.
 
 ```csv
 agent_name,opening_name,review_status,t_days,grade,total_time_ms,accuracy
@@ -41,7 +41,7 @@ Opening names are unique within each simulated client's sampled repertoire, whic
 
 Guided `new` and `learning` sessions have perfect accuracy and receive latency-based grades. They update model state but do not contribute to training loss. The same loss exclusion applies to unassisted rows with `t_days < 1`. Excluded rows are replayed, rather than deleted or treated as failed recall; the <a href="fsrs-training.html#state-replay">training explanation</a> shows the mask and state boundary.
 
-<p>Generate each independently identified dataset into a fresh directory. Reusing a previous FSRS directory can leave stale hidden-weight CSVs that the new manifest still hashes; the <a href="docs.topics.review-dataset.record.md.html#5-generated-files-and-producer-boundaries">record</a> explains this source-derived limit. Historical contamination has not been established.</p>
+<p>Generate each independently identified dataset into a fresh directory. Reusing a previous FSRS directory can leave stale hidden-weight CSVs that the new manifest still hashes; the <a href="review-dataset-record.html#5-generated-files-and-producer-boundaries">record</a> explains this source-derived limit. Historical contamination has not been established.</p>
 
 </section>
 
@@ -60,7 +60,7 @@ Guided `new` and `learning` sessions have perfect accuracy and receive latency-b
 <div class="bs-arrow"><span>align</span></div>
 <div class="bs-node"><b>Replay & score</b><small>Card replay retains the original row index to align predictions with truth. It does not validate sidecar identities for you.</small></div>
 </div>
-<figcaption><strong>Figure 1.</strong> Arrows mean export and positional alignment, not a join on a globally unique opening name. Generator: this page's HTML; input: <a href="docs.topics.review-dataset.record.md.html#5-generated-files-and-producer-boundaries">generated-file contract</a> and <a href="docs.topics.fsrs-training.fsrs-training.md.html#evaluation-metrics">scoring alignment</a>.</figcaption>
+<figcaption><strong>Figure 1.</strong> Arrows mean export and positional alignment, not a join on a globally unique opening name. Generator: this page's HTML; input: <a href="review-dataset-record.html#5-generated-files-and-producer-boundaries">generated-file contract</a> and <a href="fsrs-training-record.html#evaluation-metrics">scoring alignment</a>.</figcaption>
 </figure>
 
 <a href="#fig-output-alignment">Figure 1</a> explains why reordering a sidecar independently can invalidate a score even when the files still parse. The scorer aligns by CSV row position, rather than joining or checking hashes. Preserve the alignment and verify the generator manifest for independently supplied inputs.
@@ -82,7 +82,7 @@ Guided `new` and `learning` sessions have perfect accuracy and receive latency-b
 
 Generation does not delete pre-existing hidden-weight files when switching to multiplicative memory, and the manifest hashes every CSV already in the output directory. Reusing an older directory can therefore retain and hash stale or unrelated files. This follows source control flow; it does not show that a retained historical run was contaminated. Use a fresh output directory for an independently identified dataset.
 
-The producer rounds exported elapsed time, probabilities, stability and integer-millisecond latency. It grades from the underlying attempt sum before rounding. Individual move events stay in memory: the session CSV cannot recover move order, individual attempt latency or whether the final capped retry succeeded. Move count and physical baseline are needed for grading but are absent from its seven fields. The <a href="docs.topics.review-dataset.record.md.html#5-generated-files-and-producer-boundaries">full output mapping</a> gives exact fields and precision.
+The producer rounds exported elapsed time, probabilities, stability and integer-millisecond latency. It grades from the underlying attempt sum before rounding. Individual move events stay in memory: the session CSV cannot recover move order, individual attempt latency or whether the final capped retry succeeded. Move count and physical baseline are needed for grading but are absent from its seven fields. The <a href="review-dataset-record.html#5-generated-files-and-producer-boundaries">full output mapping</a> gives exact fields and precision.
 
 The backend demo uses the same header with different move counting, retry and schedule rules, and no package sidecars/manifest. App requests persist move events in SQLite; the inspected code establishes no completed app-to-training exporter. See <a href="synthetic-clients.html#collection-policy">producer comparison</a> for these different histories.
 
@@ -102,14 +102,14 @@ The backend demo uses the same header with different move counting, retry and sc
 <div class="bs-arrow"><span>regrade?</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">Decided rule</span><b>Needs more inputs</b><p>Move count, mistake count and the mean time of the timed moves.</p></div>
 </div>
-<figcaption><strong>Figure 2.</strong> Source-authored path from the recorded grades to the <a href="docs.topics.review-dataset.record.md.html#31-grading-inputs-in-the-export">grading inputs the export carries</a>. The last arrow is a regrade the export cannot support. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 2.</strong> Source-authored path from the recorded grades to the <a href="review-dataset-record.html#31-grading-inputs-in-the-export">grading inputs the export carries</a>. The last arrow is a regrade the export cannot support. Generator: this page's HTML.</figcaption>
 </figure>
 
 [Figure 2](#fig-grading) shows what this page keeps about grading: the inputs the export carries, the earlier rule that produced every recorded grade, and the synthetic evidence gathered before the decision. The decided rule itself, with its mistake limits by line length, time bands, worked examples and implementation plan, lives on the [Session grading](session-grading.html) page.
 
 **Why the export cannot regrade.** The export carries `accuracy` and `total_time_ms`. The decided rule needs the line's move count $M$, the mistake count $k$ and the mean of the capped times of first-try correct moves without the first move. `total_time_ms` includes retries and the first move, and $M$ is not exported. Adding these inputs to the export is [still open](session-grading.html#next).
 
-**The earlier rule, still implemented.** Any first-attempt error gives Again. Otherwise the mean time per move minus the player's physical move time, `total_time_ms / M − baseline_ms`, gives Easy below 500 ms, Good from 500 to 1,800 ms and Hard above 1,800 ms. The simulator subtracts each client's `baseline_ms`; the web app uses a baseline of zero. The simulator and the app keep this rule until the decided one is implemented; the [grading record section](docs.topics.review-dataset.record.md.html#32-the-earlier-rule-still-implemented) states it exactly.
+**The earlier rule, still implemented.** Any first-attempt error gives Again. Otherwise the mean time per move minus the player's physical move time, `total_time_ms / M − baseline_ms`, gives Easy below 500 ms, Good from 500 to 1,800 ms and Hard above 1,800 ms. The simulator subtracts each client's `baseline_ms`; the web app uses a baseline of zero. The simulator and the app keep this rule until the decided one is implemented; the [grading record section](review-dataset-record.html#32-the-earlier-rule-still-implemented) states it exactly.
 
 ### Where the time per move comes from
 
@@ -121,7 +121,7 @@ The backend demo uses the same header with different move counting, retry and sc
 <div class="bs-arrow"><span>grade</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">Grade</span><b>Easy, Good or Hard</b><p>The earlier rule subtracts the baseline again; the decided rule will keep it in the time.</p></div>
 </div>
-<figcaption><strong>Figure 3.</strong> Source-authored path from the <a href="docs.topics.review-dataset.record.md.html#33-where-the-time-per-move-comes-from-synthetic-clients">simulated move times to the mean time per move</a>. Arrows show computation in the synthetic clients, not measured human timing.</figcaption>
+<figcaption><strong>Figure 3.</strong> Source-authored path from the <a href="review-dataset-record.html#33-where-the-time-per-move-comes-from-synthetic-clients">simulated move times to the mean time per move</a>. Arrows show computation in the synthetic clients, not measured human timing.</figcaption>
 </figure>
 
 In a clean session each simulated move is right on its first attempt, so it has exactly one time: the player's baseline plus a hesitation. The mean time per move is
@@ -200,7 +200,7 @@ An accuracy boundary such as 0.8 would therefore make one slip Again on a short 
 </div>
 </div>
 
-Kept unchanged, the earlier boundaries would make Easy rare, because they were set for hesitation without the physical move. The candidate raised both by 300 ms, about the bots' median baseline (302 ms); it kept the overall mix close to the earlier one and changed 6.5% of clean grades. The candidate was superseded: the decided rule uses [four time bands](session-grading.html#time) with different boundaries and times only first-try correct moves after the first. These shares only relate a candidate to the earlier rule; where human recall really changes needs move times from real players in the app. The [evidence section](docs.topics.review-dataset.record.md.html#35-evidence-for-choosing-the-boundaries) gives the per-profile shares and the accuracy figures.
+Kept unchanged, the earlier boundaries would make Easy rare, because they were set for hesitation without the physical move. The candidate raised both by 300 ms, about the bots' median baseline (302 ms); it kept the overall mix close to the earlier one and changed 6.5% of clean grades. The candidate was superseded: the decided rule uses [four time bands](session-grading.html#time) with different boundaries and times only first-try correct moves after the first. These shares only relate a candidate to the earlier rule; where human recall really changes needs move times from real players in the app. The [evidence section](review-dataset-record.html#35-evidence-for-choosing-the-boundaries) gives the per-profile shares and the accuracy figures.
 
 The [synthetic-client explanation](synthetic-clients.html#memory-dynamics) shows why longer lines have a lower clean-session probability under independent recall draws. The app's separate backend grading path is explained in [System Architecture](system-architecture.html#practice).
 
@@ -222,14 +222,14 @@ The [synthetic-client explanation](synthetic-clients.html#memory-dynamics) shows
 <div class="bs-arrow"><span>sample</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">Future output</span><b>Calibrated cohorts</b><p>Trait distributions checked against human data</p></div>
 </div>
-<figcaption><strong>Figure 4.</strong> Source-authored diagram of the <a href="docs.topics.review-dataset.record.md.html#4-stage-2-human-calibration-pipeline">future calibration specification</a>; no human fit or validation is reported.</figcaption>
+<figcaption><strong>Figure 4.</strong> Source-authored diagram of the <a href="review-dataset-record.html#4-stage-2-human-calibration-pipeline">future calibration specification</a>; no human fit or validation is reported.</figcaption>
 </figure>
 
 The specified estimates include a 5th-percentile baseline, log-normal hesitation parameters, a practice-decay rate and a forgetting curve. Positive cognitive delays must be converted from milliseconds to seconds before taking logarithms. Handling non-positive delays, separating practice and strain effects, and estimating effort remain unspecified. A fit to observed delay alone cannot identify raw hesitation parameters.
 
 ### Statistical Validation:
-The record specifies **two-sample Kolmogorov-Smirnov (KS) tests** as a future method. A $\chi^2$ test for discrete grade frequencies was an earlier page proposal and remains an unresolved choice, including its sampling assumptions and acceptance criteria. Neither test guarantees realistic learners. The calibration decision must establish latency and discrete-grade methods, sampling/dependence assumptions, data splits, practical discrepancy tolerances and uncertainty reporting before a fit can qualify. No human-fit or goodness-of-fit result is established by the recorded synthetic experiments; see [calibration limits](docs.topics.review-dataset.record.md.html#42-cohort-personas--distribution-sampling).
+The record specifies **two-sample Kolmogorov-Smirnov (KS) tests** as a future method. A $\chi^2$ test for discrete grade frequencies was an earlier page proposal and remains an unresolved choice, including its sampling assumptions and acceptance criteria. Neither test guarantees realistic learners. The calibration decision must establish latency and discrete-grade methods, sampling/dependence assumptions, data splits, practical discrepancy tolerances and uncertainty reporting before a fit can qualify. No human-fit or goodness-of-fit result is established by the recorded synthetic experiments; see [calibration limits](review-dataset-record.html#42-cohort-personas--distribution-sampling).
 
-Source coverage for this explanation is the <a href="docs.topics.review-dataset.record.md.html#6-source-coverage-and-verification-limits">bounded audit at <code>788e060</code></a>. Tests were inspected, not executed; no generation, app export, human fit or goodness-of-fit check was run.
+Source coverage for this explanation is the <a href="review-dataset-record.html#6-source-coverage-and-verification-limits">bounded audit at <code>788e060</code></a>. Tests were inspected, not executed; no generation, app export, human fit or goodness-of-fit check was run.
 
 </section>

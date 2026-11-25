@@ -330,8 +330,9 @@ Historical checks remain in [the worklog](../../worklog.md):
 ## Human overview and figure sources
 
 The requested App & Practice human page consolidates the former browser and
-whole-flow overview under this record; its published `whole-flow.html` slug
-is retained while the source topic becomes `app-practice`. The existing
+whole-flow overview under this record; since 2026-11-25 it is published as
+`learning-and-repeating.html` (formerly `whole-flow.html`, with no redirect)
+while the source topic stays `app-practice`. The existing
 `catalog`, `learning-to-schedule` and `present-and-inspect` page anchors remain
 reader entrypoints. Architecture owns components/deployment/schedule mechanics;
 Catalog & Data owns catalog preparation and provenance; offline training has

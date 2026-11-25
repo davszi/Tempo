@@ -2,6 +2,29 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-25 Restructure the site navigation for the page refactor
+
+The owner agreed on 2026-11-25 to a 15-page structure: a home overview,
+nine explanation and setup pages, three study pages, a supporting page
+and a direction page, with slide faces on every chapter. This commit
+prepares the existing pages for it; page content is unchanged.
+
+- `docs/site/site.toml` groups the existing pages under "Explanation and
+  setup" in prerequisite order with new labels, adds Weight-space
+  programming to the navigation under "Supporting", and adds a
+  `[publication]` page list.
+- Each of the ten topic records is registered as a `[[source_pages]]`
+  page (for example `session-grading-record.html`), and every page link
+  to its former automatic name (`docs.topics.….md.html`) now uses the
+  registered name. Worklog entries keep their original links.
+- The App & Practice page moves from `whole-flow.html` to
+  `learning-and-repeating.html`, with no redirect; links in pages, the
+  home page and the reading index follow.
+
+Checks: documentation build and `lint --strict` (0 warnings; 192 formulas
+on 7 pages, as the two registered records with formulas now render them).
+The commit hash is assigned by this entry's landing commit.
+
 ## 2026-11-25 Upgrade the documentation kit from 5.0.0 to 5.5.1
 
 Moved the `.docs-kit` pin from `25c058d` (`v5.0.0`) to `e0433b4`

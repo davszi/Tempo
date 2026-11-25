@@ -10,7 +10,7 @@ renders supporting records, setup, open work and dated experiment material.
 
 | Order | Topic and HTML page | Canonical record and responsibility |
 |---|---|---|
-| 1 | [App & practice](https://davszi.github.io/Tempo/html/whole-flow.html) | [App & Practice](topics/app-practice/app-practice.md): player journey, screens, board input, identity, saved lessons, HTTP contract and display semantics |
+| 1 | [App & practice](https://davszi.github.io/Tempo/html/learning-and-repeating.html) | [App & Practice](topics/app-practice/app-practice.md): player journey, screens, board input, identity, saved lessons, HTTP contract and display semantics |
 | 2 | [System architecture](https://davszi.github.io/Tempo/html/system-architecture.html) | [System Architecture](topics/system-architecture/system-architecture.md): components, process/session/transaction boundaries, due-line selection, runtime FSRS and demo |
 | 3 | [Catalog & data](https://davszi.github.io/Tempo/html/opening-catalog.html) | [Catalog & Data](topics/catalog-data/catalog-data.md): line identity, catalog decisions, all four tables, store operations, constraints and migration |
 | 4 | [Synthetic players](https://davszi.github.io/Tempo/html/synthetic-clients.html) | [Synthetic Players](topics/synthetic-clients/record.md): traits, memory models, recall/retry/timing/session generation and separate demo producer |

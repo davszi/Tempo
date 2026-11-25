@@ -23,12 +23,12 @@ math = true
 <div class="bs-part bs-teal"><h3>App runtime</h3><p><strong>Practice events → stored card state → FSRS Scheduler</strong></p><p>The runtime chooses the oldest due line. It currently loads the older first-fit global weights, not these diagnostic weights.</p><p><strong>Due line → the next Repeating session</strong></p></div>
 </div>
 
-<figcaption><strong>Figure 1.</strong> Source-authored lanes from the <a href="docs.topics.synthetic-clients.record.md.html#8-simulator-app-and-accepted-specification">offline/runtime comparison</a> and <a href="docs.topics.fsrs-training.fsrs-training.md.html#earlier-1000-client-simulator-removed">runtime weight provenance</a>. Arrows mean data or scheduling flow; the lanes do not imply automatic model deployment.</figcaption>
+<figcaption><strong>Figure 1.</strong> Source-authored lanes from the <a href="synthetic-clients-record.html#8-simulator-app-and-accepted-specification">offline/runtime comparison</a> and <a href="fsrs-training-record.html#earlier-1000-client-simulator-removed">runtime weight provenance</a>. Arrows mean data or scheduling flow; the lanes do not imply automatic model deployment.</figcaption>
 </figure>
 
 [Figure 1](#fig-training-boundary) separates a research result from a shipping decision. The app's `backend/fitted_global.csv` comes from an older global fit on 800 synthetic clients. Which synthetic weights the demo should load remains an open choice; none of these studies validates weights for real players.
 
-The package and app also differ in Learning initialization, review intervals, retry handling and eligible lines. Those [implemented differences](docs.topics.synthetic-clients.record.md.html#8-simulator-app-and-accepted-specification) limit transfer even before human realism is considered.
+The package and app also differ in Learning initialization, review intervals, retry handling and eligible lines. Those [implemented differences](synthetic-clients-record.html#8-simulator-app-and-accepted-specification) limit transfer even before human realism is considered.
 
 </section>
 
@@ -86,7 +86,7 @@ The B arms are diagnostic: real players supply outcomes, not a known probability
 <div class="bs-arrow"><span>update</span></div>
 <div class="bs-node"><span class="bs-label">All valid rows</span><b>Advance card state</b><small>Apply the grade, including guided and short-delay sessions, before predicting the next row.</small></div>
 </div>
-<figcaption><strong>Figure 3.</strong> Arrows show replay order, not runtime scheduler learning steps. Generator: this page's HTML; input: <a href="docs.topics.fsrs-training.fsrs-training.md.html#fitting-and-state-replay">fitting/state replay implementation</a>.</figcaption>
+<figcaption><strong>Figure 3.</strong> Arrows show replay order, not runtime scheduler learning steps. Generator: this page's HTML; input: <a href="fsrs-training-record.html#fitting-and-state-replay">fitting/state replay implementation</a>.</figcaption>
 </figure>
 
 <a href="#fig-state-replay">Figure 3</a> explains why filtering guided rows out of the history would change the model being fitted. The first prediction is undefined; the first grade initializes stability and difficulty. Later predictions precede the update. The vectorized long-term model uses short-term stability below one elapsed day and recall/forget updates later; it does not replay the runtime scheduler's learning-step states.
@@ -106,7 +106,7 @@ Cards are keyed by <code>(agent_name, opening_name)</code>. The loader preserves
 </div>
 
 
-The trainer clips starts to FSRS bounds and uses bounded L-BFGS-B. It retains convergence state, iterations, evaluations and termination message. An output file therefore records a fit attempt, rather than proof of convergence or the best optimum. The <a href="docs.topics.fsrs-training.fsrs-training.md.html#fitting-and-state-replay">full fitting contract</a> gives defaults, split proportions, prior normalization and personalization thresholds.
+The trainer clips starts to FSRS bounds and uses bounded L-BFGS-B. It retains convergence state, iterations, evaluations and termination message. An output file therefore records a fit attempt, rather than proof of convergence or the best optimum. The <a href="fsrs-training-record.html#fitting-and-state-replay">full fitting contract</a> gives defaults, split proportions, prior normalization and personalization thresholds.
 
 </section>
 
@@ -136,14 +136,14 @@ The trainer clips starts to FSRS bounds and uses bounded L-BFGS-B. It retains co
 <div class="bs-arrow"><span>subtract</span></div>
 <div class="bs-node"><b>Predicted minus true</b><small>Negative means early; positive means late. Summarize the errors and split by interval length.</small></div>
 </div>
-<figcaption><strong>Figure 4.</strong> Arrows mean metric construction after a session, not a measured reduction in review workload. Generator: this page's HTML; input: <a href="docs.topics.fsrs-training.fsrs-training.md.html#days-metric">accepted days metric and implemented formula</a>.</figcaption>
+<figcaption><strong>Figure 4.</strong> Arrows mean metric construction after a session, not a measured reduction in review workload. Generator: this page's HTML; input: <a href="fsrs-training-record.html#days-metric">accepted days metric and implemented formula</a>.</figcaption>
 </figure>
 
 <a href="#fig-days-metric">Figure 4</a> separates the fitted interval from a synthetic reference. Hidden stability <code>S</code> is the per-move 90% crossing; clean-line probability is <code>R^M</code>, with <code>M</code> player moves and client decay <code>C</code>. The current producer's true interval therefore inverts the curve at the clean-session threshold, rather than taking hidden stability directly. The removed once-per-line simulator used stability itself, so its days definition cannot be substituted.
 
-Probability metrics score eligible loss-mask rows. Days metrics use every valid session, including guided rows. Hidden truth aligns by CSV position rather than checked identity joins. Current scoring expects complete finite aligned truth; it does not implement the accepted protocol's explicit missing-value drop. The <a href="docs.topics.fsrs-training.fsrs-training.md.html#evaluation-metrics">metric definitions</a> provide units, clipping, calibration bins and alignment prerequisites.
+Probability metrics score eligible loss-mask rows. Days metrics use every valid session, including guided rows. Hidden truth aligns by CSV position rather than checked identity joins. Current scoring expects complete finite aligned truth; it does not implement the accepted protocol's explicit missing-value drop. The <a href="fsrs-training-record.html#evaluation-metrics">metric definitions</a> provide units, clipping, calibration bins and alignment prerequisites.
 
-The [accepted days metric](docs.topics.fsrs-training.fsrs-training.md.html#days-metric) uses a 90% clean-session threshold. It measures a curve crossing, not reviews saved or a promise about when a person forgets. The population's overall median can hide much larger errors among long-lived lines; the result sections therefore include that limitation beside the headline scores.
+The [accepted days metric](fsrs-training-record.html#days-metric) uses a 90% clean-session threshold. It measures a curve crossing, not reviews saved or a promise about when a person forgets. The population's overall median can hide much larger errors among long-lived lines; the result sections therefore include that limitation beside the headline scores.
 
 These studies do not count the practical benefit of an alternative policy. Review burden and forgetting outcomes on matched workloads remain [unfinished product acceptance](docs.open.product-backlog.md.html#3-practical-scheduling-benefit).
 
@@ -211,9 +211,9 @@ Historical synthetic test results from [November 14, 2026](ml.experiments.2026-1
 
 Training on hidden truth added no benefit over A1c in this run. A1c reached the 300-iteration limit, and the [full results](ml.experiments.2026-11-14-fsrs-memory.results.tables.md.html) retain the other clock, hold-out clients and days errors.
 
-The November 13 and 14 experiments used different catalog groupings: 91 and 82 families. Their scores are separate within-run comparisons, not a controlled comparison changing hidden memory alone. Some earlier exploratory observations also lack retained producing artifacts; the [historical evidence limits](docs.topics.fsrs-training.fsrs-training.md.html#historical-evidence-gaps) distinguish them from the retained experiment tables.
+The November 13 and 14 experiments used different catalog groupings: 91 and 82 families. Their scores are separate within-run comparisons, not a controlled comparison changing hidden memory alone. Some earlier exploratory observations also lack retained producing artifacts; the [historical evidence limits](fsrs-training-record.html#historical-evidence-gaps) distinguish them from the retained experiment tables.
 
-<p>Read the retained paired-comparison tables with their source correction: the historical legend is reversed. A positive gain favors the first-named model. Calendar replay also keeps the original exact-clock scoring cohort. The <a href="docs.topics.fsrs-training.fsrs-training.md.html#retained-study-drivers">driver audit</a> explains both boundaries; the recorded scores have not been recomputed.</p>
+<p>Read the retained paired-comparison tables with their source correction: the historical legend is reversed. A positive gain favors the first-named model. Calendar replay also keeps the original exact-clock scoring cohort. The <a href="fsrs-training-record.html#retained-study-drivers">driver audit</a> explains both boundaries; the recorded scores have not been recomputed.</p>
 
 </section>
 
@@ -231,8 +231,8 @@ The November 13 and 14 experiments used different catalog groupings: 91 and 82 f
 | Install the current package and run it | [ML setup and reproducibility](docs.development.ml.md.html) |
 | Reproduce the multiplicative-memory study | [Recorded source, inputs and commands](ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#reproduce) |
 | Reproduce the FSRS-memory study | [Recorded reproduction instructions](ml.experiments.2026-11-14-fsrs-memory.summary.md.html#reproduction) |
-| Inspect accepted metric and recovery criteria | [Accepted comparison and metric](docs.topics.fsrs-training.fsrs-training.md.html#accepted-comparison-and-retired-protocol) |
-| Understand what still needs agreement | [Current method and limits](docs.topics.fsrs-training.fsrs-training.md.html#limits) and [product acceptance gaps](docs.open.product-backlog.md.html) |
+| Inspect accepted metric and recovery criteria | [Accepted comparison and metric](fsrs-training-record.html#accepted-comparison-and-retired-protocol) |
+| Understand what still needs agreement | [Current method and limits](fsrs-training-record.html#limits) and [product acceptance gaps](docs.open.product-backlog.md.html) |
 
 
 </div>
@@ -252,10 +252,10 @@ The November 13 and 14 experiments used different catalog groupings: 91 and 82 f
 </div>
 
 
-The older benchmark formatter rounds values and includes some historical literals, despite its broad unrounded/fully automatic wording; the <a href="docs.topics.fsrs-training.fsrs-training.md.html#retained-study-drivers">driver audit</a> distinguishes those claims from retained source data.
+The older benchmark formatter rounds values and includes some historical literals, despite its broad unrounded/fully automatic wording; the <a href="fsrs-training-record.html#retained-study-drivers">driver audit</a> distinguishes those claims from retained source data.
 
-Generated datasets stay ignored. A current config and commit alone do not reconstruct uncommitted producing changes or the earlier catalog grouping. <a href="docs.topics.fsrs-training.fsrs-training.md.html#artifacts-and-reproduction">Artifact requirements</a> distinguish package output from the full historical evidence needed to reproduce a study. The completed comparison protocol is retained inside the <a href="docs.topics.fsrs-training.fsrs-training.md.html#accepted-comparison-and-retired-protocol">training record</a>; <a href="docs.topics.fsrs-training.fsrs-training.md.html#open-research-and-implementation-choices">current research choices</a> remain separate from the recorded results.
+Generated datasets stay ignored. A current config and commit alone do not reconstruct uncommitted producing changes or the earlier catalog grouping. <a href="fsrs-training-record.html#artifacts-and-reproduction">Artifact requirements</a> distinguish package output from the full historical evidence needed to reproduce a study. The completed comparison protocol is retained inside the <a href="fsrs-training-record.html#accepted-comparison-and-retired-protocol">training record</a>; <a href="fsrs-training-record.html#open-research-and-implementation-choices">current research choices</a> remain separate from the recorded results.
 
-No human calibration, multi-seed generalization or measured improvement in human retention is established here. The current simulator also has an unresolved retry-cap outcome. Keep those limits attached to the results when using them to choose the next investigation. The <a href="docs.topics.fsrs-training.fsrs-training.md.html#source-coverage-and-verification-limits">source audit at <code>788e060</code></a> inspected package/test coverage; it executed no new numerical tests, generation or training. Historical measurements retain their original source, inputs and environment.
+No human calibration, multi-seed generalization or measured improvement in human retention is established here. The current simulator also has an unresolved retry-cap outcome. Keep those limits attached to the results when using them to choose the next investigation. The <a href="fsrs-training-record.html#source-coverage-and-verification-limits">source audit at <code>788e060</code></a> inspected package/test coverage; it executed no new numerical tests, generation or training. Historical measurements retain their original source, inputs and environment.
 
 </section>

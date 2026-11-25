@@ -19,7 +19,7 @@ math = true
 
 <p class="bs-lead">Synthetic clients generate practice histories under explicit memory and timing assumptions; they have not been calibrated against human players.</p>
 
-The `tempo_ml` package uses simulated players to study training before human data is available. Its [synthetic-client record](docs.topics.synthetic-clients.record.md.html#6-implementation-and-open-choices) distinguishes implemented policy from the demo specification. Each attempt produces two signals:
+The `tempo_ml` package uses simulated players to study training before human data is available. Its [synthetic-client record](synthetic-clients-record.html#6-implementation-and-open-choices) distinguishes implemented policy from the demo specification. Each attempt produces two signals:
 
 <div class="scroll" role="region" aria-label="Synthetic signals; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:600px">
@@ -55,7 +55,7 @@ The separate `backend/synthetic_clients.py` generator produces demo telemetry. I
 <div class="bs-arrow"><span>update</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">After the session</span><b>Familiarity changes</b><p>Clean reviews add familiarity; a lapse reduces it. The selected memory model also updates stability.</p></div>
 </div>
-<figcaption><strong>Figure 1.</strong> Source-authored construction from the <a href="docs.topics.synthetic-clients.record.md.html#6-implementation-and-open-choices">implemented synthetic-client model</a>. Arrows show computation and state updates.</figcaption>
+<figcaption><strong>Figure 1.</strong> Source-authored construction from the <a href="synthetic-clients-record.html#6-implementation-and-open-choices">implemented synthetic-client model</a>. Arrows show computation and state updates.</figcaption>
 </figure>
 
 [Figure 1](#fig-memory) separates line-level memory from independent move attempts. Longer lines offer more opportunities for a first-attempt error even when per-move recall is identical.
@@ -83,7 +83,7 @@ This soft penalty is a modeling choice: it retains some accumulated familiarity.
 
 In the package, each of the player's $M$ moves has an independent first-attempt draw with the same line-level $R$. A clean session therefore has probability $p_{\mathrm{clean}} = R^M$. Memory stability and familiarity remain per line. Guided sessions instead use perfect accuracy and $R=1$ latency, update hidden memory, and are followed by an unassisted test after the session duration plus three minutes.
 
-The current implementation caps attempts at five. If the last draw fails, the session still advances without representing a successful final attempt. This unresolved behavior differs from the stated retry assumption; see [implementation limits](docs.topics.synthetic-clients.record.md.html#6-implementation-and-open-choices).
+The current implementation caps attempts at five. If the last draw fails, the session still advances without representing a successful final attempt. This unresolved behavior differs from the stated retry assumption; see [implementation limits](synthetic-clients-record.html#6-implementation-and-open-choices).
 
 </section>
 
@@ -102,7 +102,7 @@ The current implementation caps attempts at five. If the last draw fails, the se
 <div class="bs-arrow"><span>save state</span></div>
 <div class="bs-node"><b>Next recall curve</b><small>The new stability sets how fast the line fades before the next session.</small></div>
 </div>
-<figcaption><strong>Figure 2.</strong> Arrows show alternative update paths, not two fits run inside the app. Generator: this page's HTML; input: <a href="docs.topics.synthetic-clients.record.md.html#7-offline-simulator-and-hidden-memory">hidden-model implementation</a>.</figcaption>
+<figcaption><strong>Figure 2.</strong> Arrows show alternative update paths, not two fits run inside the app. Generator: this page's HTML; input: <a href="synthetic-clients-record.html#7-offline-simulator-and-hidden-memory">hidden-model implementation</a>.</figcaption>
 </figure>
 
 <a href="#fig-hidden-models">Figure 2</a> shows where the two worlds split. A session runs the same way in both: each move is recalled with chance R from the curve above, the line passes only if every move is right, and the grade comes from mistakes and hesitation. With the same seed and catalog, even the clients, their sides and their lines are identical. Only the bot's hidden "brain" differs: the rule that turns the session into a new stability.
@@ -152,13 +152,13 @@ Take a balanced player ($C = 0.5$) and a 6-move line whose memory lasts $S = 4$ 
 
 The first session differs too: multiplicative memory always starts a new line at 1 day; FSRS memory starts it from the first grade, at 0.21, 1.29, 2.31 or 8.30 days for Again, Hard, Good or Easy.
 
-The example uses the FSRS default weights. Each simulated FSRS player has its own weights sampled around them, so its numbers differ somewhat; the [record's worked example](docs.topics.synthetic-clients.record.md.html#worked-example-one-review-under-both-rules) states how they were computed.
+The example uses the FSRS default weights. Each simulated FSRS player has its own weights sampled around them, so its numbers differ somewhat; the [record's worked example](synthetic-clients-record.html#worked-example-one-review-under-both-rules) states how they were computed.
 
 Tested reviews passed 58.2% of the time with multiplicative memory and 38.4% with FSRS memory, on each study's test clients. Which rule difference causes the gap was not measured; the two studies also used different catalog groupings (91 versus 82 families), so their results do not isolate the memory change alone.
 
 The two worlds answer different questions. FSRS memory follows FSRS-6 for every move, so it checks whether the trainers can recover a model of the right kind; the remaining mismatch is that a line needs all moves, <code>R^M</code>. Multiplicative memory is a separate construction, so it checks how FSRS copes when players do not forget the way FSRS assumes. Which resembles human players remains unknown.
 
-Guided Learning updates hidden memory too: multiplicative memory treats it as success; FSRS memory uses its latency-derived grade. FSRS hidden weights are sampled around defaults in a separate random stream, then constrained to allowed bounds. The exported decay coefficient can be clipped while hidden recall and updates still use the client's original trait through R; the <a href="docs.topics.synthetic-clients.record.md.html#7-offline-simulator-and-hidden-memory">record</a> explains that boundary and gives the exact update formulas.
+Guided Learning updates hidden memory too: multiplicative memory treats it as success; FSRS memory uses its latency-derived grade. FSRS hidden weights are sampled around defaults in a separate random stream, then constrained to allowed bounds. The exported decay coefficient can be clipped while hidden recall and updates still use the client's original trait through R; the <a href="synthetic-clients-record.html#7-offline-simulator-and-hidden-memory">record</a> explains that boundary and gives the exact update formulas.
 
 </section>
 
@@ -180,12 +180,12 @@ Guided Learning updates hidden memory too: multiplicative memory treats it as su
 <div class="bs-arrow"><span>add baseline</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">Attempt</span><b>Total latency</b><p>Physical baseline plus scaled cognitive hesitation</p></div>
 </div>
-<figcaption><strong>Figure 3.</strong> Source-authored diagram of the <a href="docs.topics.synthetic-clients.record.md.html#34-hesitation-latency-model">latency model</a>; it shows assumptions, not measured human reaction times.</figcaption>
+<figcaption><strong>Figure 3.</strong> Source-authored diagram of the <a href="synthetic-clients-record.html#34-hesitation-latency-model">latency model</a>; it shows assumptions, not measured human reaction times.</figcaption>
 </figure>
 
 $$T_{\mathrm{ms}} = b_{\mathrm{ms}} + 1000 H \exp\bigl(\beta(1-R)\bigr)\frac{1}{1+\alpha n}, \qquad H\sim\operatorname{Lognormal}(\mu,\sigma)$$
 
-Here $T_{\mathrm{ms}}$ is attempt latency, $b_{\mathrm{ms}}$ the physical baseline, $H$ raw hesitation in seconds, $R$ retrievability and $n$ accumulated familiarity. The factor 1000 converts seconds to milliseconds. The [model record](docs.topics.synthetic-clients.record.md.html#34-hesitation-latency-model) defines the same construction in full.
+Here $T_{\mathrm{ms}}$ is attempt latency, $b_{\mathrm{ms}}$ the physical baseline, $H$ raw hesitation in seconds, $R$ retrievability and $n$ accumulated familiarity. The factor 1000 converts seconds to milliseconds. The [model record](synthetic-clients-record.html#34-hesitation-latency-model) defines the same construction in full.
 
 ### Cognitive Components:
 
@@ -221,7 +221,7 @@ Here $T_{\mathrm{ms}}$ is attempt latency, $b_{\mathrm{ms}}$ the physical baseli
     </div>
 </div>
 
-The [benchmark profile table](docs.topics.synthetic-clients.record.md.html#4-benchmark-archetypes-stage-1-demo-profiles) gives the remaining parameters. Position depth and sharpness multipliers remain [future extensions](docs.topics.synthetic-clients.record.md.html#5-deferred-context-extensions-post-demo-scope).
+The [benchmark profile table](synthetic-clients-record.html#4-benchmark-archetypes-stage-1-demo-profiles) gives the remaining parameters. Position depth and sharpness multipliers remain [future extensions](synthetic-clients-record.html#5-deferred-context-extensions-post-demo-scope).
 
 </section>
 
@@ -239,12 +239,12 @@ The [benchmark profile table](docs.topics.synthetic-clients.record.md.html#4-ben
 <div class="bs-arrow"><span>advance</span></div>
 <div class="bs-node"><span class="bs-label">Response & grade</span><b>Set next interval</b><small>Grade-based interval factors plus noise decide future collection. Session duration and gaps advance simulation time.</small></div>
 </div>
-<figcaption><strong>Figure 4.</strong> Arrows mean synthetic collection order. This interval policy is not Py-FSRS scheduling. Generator: this page's HTML; input: <a href="docs.topics.synthetic-clients.record.md.html#9-practice-policy-generation-and-demo-producer">practice policy and generation</a>.</figcaption>
+<figcaption><strong>Figure 4.</strong> Arrows mean synthetic collection order. This interval policy is not Py-FSRS scheduling. Generator: this page's HTML; input: <a href="synthetic-clients-record.html#9-practice-policy-generation-and-demo-producer">practice policy and generation</a>.</figcaption>
 </figure>
 
 <a href="#fig-collection">Figure 4</a> separates <code>SyntheticClient</code>, which answers how a player responds, from the plan that chooses a time and line. Repertoires select the player's family side and a minimum move count. They can include headings that the app would refuse for new Learning, but they reject duplicate display names within a client to protect the CSV card key. Memory itself uses line IDs.
 
-Again resets the base interval; other grades multiply it. Interval noise and a cap then apply. Guided sessions use perfect accuracy and are followed by a test after their duration plus three minutes. The <a href="docs.topics.synthetic-clients.record.md.html#9-practice-policy-generation-and-demo-producer">configuration table and exact factors</a> give the synthetic horizon, budgets, trait spread, random streams and interval rules.
+Again resets the base interval; other grades multiply it. Interval noise and a cap then apply. Guided sessions use perfect accuracy and are followed by a test after their duration plus three minutes. The <a href="synthetic-clients-record.html#9-practice-policy-generation-and-demo-producer">configuration table and exact factors</a> give the synthetic horizon, budgets, trait spread, random streams and interval rules.
 
 <div class="scroll" role="region" aria-label="Synthetic producer comparison; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:680px">
@@ -261,6 +261,6 @@ Again resets the base interval; other grades multiply it. Interval noise and a c
 
 The shared CSV header does not make those datasets interchangeable. <a href="review-dataset.html#generated-files">Review Data & Grading</a> explains observable versus hidden output, and <a href="docs.development.ml.md.html">ML development</a> supplies the supported setup and CLI commands. Generating data, fitting weights and evaluating results are separate commands; none runs inside the browser's review request.
 
-The manifest retains config/model, retry cap, ordered catalog-content identity, output hashes, source and environment. Exact reproduction also needs producing changes absent from a commit alone. This page explains the source audit at <code>788e060</code>; no new generation, tests, training or human calibration were run. <a href="docs.topics.synthetic-clients.record.md.html#10-source-coverage-and-verification-limits">Verification limits</a> distinguish inspected tests from executed historical evidence.
+The manifest retains config/model, retry cap, ordered catalog-content identity, output hashes, source and environment. Exact reproduction also needs producing changes absent from a commit alone. This page explains the source audit at <code>788e060</code>; no new generation, tests, training or human calibration were run. <a href="synthetic-clients-record.html#10-source-coverage-and-verification-limits">Verification limits</a> distinguish inspected tests from executed historical evidence.
 
 </section>

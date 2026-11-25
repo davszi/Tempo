@@ -31,7 +31,7 @@ math = true
 <div class="bs-arrow"><span>schedule</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">Scheduler</span><b>Due at 0.9</b><p>The line is due when its pass chance falls to 90%.</p></div>
 </div>
-<figcaption><strong>Figure 1.</strong> How the <a href="docs.topics.move-recall.move-recall.md.html#3-decisions">decided model</a> turns per-move recall into a due date. Arrows show the order of the calculation, not code that runs today. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 1.</strong> How the <a href="move-recall-record.html#3-decisions">decided model</a> turns per-move recall into a due date. Arrows show the order of the calculation, not code that runs today. Generator: this page's HTML.</figcaption>
 </figure>
 
 **The pass chance.** A line of $M$ moves passes when it has at most $L(M)$ mistakes, the limit from the [session grading rule](session-grading.html). If each move is right with chance $R$, independently:
@@ -53,7 +53,7 @@ Worked once: a 6-move line may have one mistake. At $R = 0.9$, no mistake has ch
 </div>
 </div>
 
-The [scheduling target](docs.topics.move-recall.move-recall.md.html#33-the-scheduler-targets-a-09-pass-chance) in the record lists every length.
+The [scheduling target](move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance) in the record lists every length.
 
 </section>
 
@@ -75,7 +75,7 @@ The 2026-11-13 experiment trained two arms, A2 and B2, with multiplicative memor
 </div>
 </div>
 
-**Why that limits both.** The chance of a clean line, $R^M$, falls faster the longer the line is. FSRS has one forgetting curve for all lines, so one set of weights cannot fit short and long lines at once. The new model puts the line length into $p_\text{pass}(R, M)$ instead of into the weights; the [record's arithmetic](docs.topics.move-recall.move-recall.md.html#32-fsrs-recall-means-one-move) shows the difference.
+**Why that limits both.** The chance of a clean line, $R^M$, falls faster the longer the line is. FSRS has one forgetting curve for all lines, so one set of weights cannot fit short and long lines at once. The new model puts the line length into $p_\text{pass}(R, M)$ instead of into the weights; the [record's arithmetic](move-recall-record.html#32-fsrs-recall-means-one-move) shows the difference.
 
 ### The same review gives each arm a different target
 
@@ -94,7 +94,7 @@ Take one review: a 6-move line with one mistake. Under the decided grading rule 
 </div>
 </div>
 
-**Why accuracy.** Accuracy is the observable counterpart of B2's hidden target. On average it equals the per-move recall $R$, so every review tells how well the line was known, not just whether it passed. It is already exported for bots and real players, and it does not depend on the mistake limits: if they change, only $R^*(M)$ is recomputed. The gain is largest on long lines a player knows well, where almost every review passes and a pass says little; the [training approaches](docs.topics.move-recall.approaches.md.html#3-approach-1-accuracy-target) record quantifies it.
+**Why accuracy.** Accuracy is the observable counterpart of B2's hidden target. On average it equals the per-move recall $R$, so every review tells how well the line was known, not just whether it passed. It is already exported for bots and real players, and it does not depend on the mistake limits: if they change, only $R^*(M)$ is recomputed. The gain is largest on long lines a player knows well, where almost every review passes and a pass says little; the [training approaches](move-recall-approaches.html#3-approach-1-accuracy-target) record quantifies it.
 
 </section>
 
@@ -132,6 +132,6 @@ The line-level arms A1 and A1c are scored on the same passes and hidden pass cha
 </div>
 </div>
 
-In the simulator every move is drawn independently, so accuracy is expected to fit at least as well; that is a prediction, not a result. Whether real players' mistakes cluster, for example after forgetting a branch point, only real reviews can show, so both are trained. The [side-by-side comparison](docs.topics.move-recall.approaches.md.html#5-side-by-side) in the record has the full list.
+In the simulator every move is drawn independently, so accuracy is expected to fit at least as well; that is a prediction, not a result. Whether real players' mistakes cluster, for example after forgetting a branch point, only real reviews can show, so both are trained. The [side-by-side comparison](move-recall-approaches.html#5-side-by-side) in the record has the full list.
 
 </section>

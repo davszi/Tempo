@@ -16,7 +16,7 @@ toc = []
 <h1>Keep the openings you learn</h1>
 <p>TEMPO teaches an opening with guidance, then tests recall. Its goal is a review planner that learns each player's memory and chooses what to practise next.</p>
 <div class="home-cta">
-<a href="whole-flow.html">Start with app &amp; practice</a>
+<a href="learning-and-repeating.html">Start with app &amp; practice</a>
 <a href="opening-catalog.html">Explore catalog &amp; data</a>
 <a class="alt" href="docs.index.md.html">Browse the reading map</a>
 </div>

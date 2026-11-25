@@ -31,7 +31,7 @@ math = true
 <div class="bs-arrow"><span>then time</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">Second: time band</span><b>Easy, Good or Hard</b><p>Fast, Normal, Slow or Very slow, from the mean time of the moves the player knew.</p></div>
 </div>
-<figcaption><strong>Figure 1.</strong> Order of the two checks in the <a href="docs.topics.session-grading.session-grading.md.html#35-decision-procedure">decision procedure</a>. Arrows show the order of the checks, not code that runs today. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 1.</strong> Order of the two checks in the <a href="session-grading-record.html#35-decision-procedure">decision procedure</a>. Arrows show the order of the checks, not code that runs today. Generator: this page's HTML.</figcaption>
 </figure>
 
 [Figure 1](#fig-rule) shows the two signals the grade uses: recall, counted as mistakes, and fluency, measured as time. No third signal is added. The rule receives one finished review and returns one grade; it optimizes nothing and has no per-player settings. Four terms carry the rest of this page:
@@ -61,7 +61,7 @@ The simulator and the app ran the earlier rule until commit `52e9535`, and every
 </div>
 </div>
 
-The [session grading record](docs.topics.session-grading.session-grading.md.html#7-decisions-and-rationale) is the canonical text of the rule. Its decisions section gives each choice with its date and its reason, and names the alternatives that were not taken. The [earlier rule](docs.topics.session-grading.session-grading.md.html#71-earlier-rule-superseded) stays there as the superseded version.
+The [session grading record](session-grading-record.html#7-decisions-and-rationale) is the canonical text of the rule. Its decisions section gives each choice with its date and its reason, and names the alternatives that were not taken. The [earlier rule](session-grading-record.html#71-earlier-rule-superseded) stays there as the superseded version.
 
 </section>
 
@@ -84,7 +84,7 @@ The [session grading record](docs.topics.session-grading.session-grading.md.html
 </div>
 </div>
 
-The catalog counts are measured on the 2,719 lines of the app's catalog ([record section 8.1](docs.topics.session-grading.session-grading.md.html#81-catalog-line-lengths-measured)). The largest limit, 3, stays below the 4 wrong attempts at which the app already makes the player relearn the line.
+The catalog counts are measured on the 2,719 lines of the app's catalog ([record section 8.1](session-grading-record.html#81-catalog-line-lengths-measured)). The largest limit, 3, stays below the 4 wrong attempts at which the app already makes the player relearn the line.
 
 <figure id="fig-again-chance">
 <div role="region" aria-label="Again chance by line length for the compared rules; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
@@ -166,7 +166,7 @@ The catalog counts are measured on the 2,719 lines of the app's catalog ([record
 <text x="673" y="28" font-size="13" fill="#c9d1d9">Decided 0/1/2/3</text>
 </svg>
 </div>
-<figcaption><strong>Figure 2.</strong> Chance that a review is Again, by line length, when each move is right independently with chance 0.9. Design arithmetic from <a href="docs.topics.session-grading.session-grading.md.html#82-again-chance-by-rule-design-arithmetic">record section 8.2</a>, not a simulation or a measurement. Shaded columns are the decided length bands of <a href="docs.topics.session-grading.session-grading.md.html#32-mistake-limits-by-line-length">section 3.2</a>. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 2.</strong> Chance that a review is Again, by line length, when each move is right independently with chance 0.9. Design arithmetic from <a href="session-grading-record.html#82-again-chance-by-rule-design-arithmetic">record section 8.2</a>, not a simulation or a measurement. Shaded columns are the decided length bands of <a href="session-grading-record.html#32-mistake-limits-by-line-length">section 3.2</a>. Generator: this page's HTML.</figcaption>
 </figure>
 
 [Figure 2](#fig-again-chance) compares the four rules that were considered. Three things stand out:
@@ -186,7 +186,7 @@ The decided limits still separate remembering from forgetting. When per-move rec
 
 ### Why a table of limits instead of an accuracy share
 
-A fixed accuracy share is harsh on short lines: a 3-move line can only reach 100%, 67%, 33% or 0%. On long lines it turns Again into a cliff at the boundary. A fixed mistake count is harsh on long lines instead. For the catalog's lines of 3 to 14 moves, an 80% share already works out as whole-mistake limits, so a table of limits says the same thing and is easier to explain ([record section 7.3](docs.topics.session-grading.session-grading.md.html#73-mistake-limits-by-length-not-one-accuracy-share)).
+A fixed accuracy share is harsh on short lines: a 3-move line can only reach 100%, 67%, 33% or 0%. On long lines it turns Again into a cliff at the boundary. A fixed mistake count is harsh on long lines instead. For the catalog's lines of 3 to 14 moves, an 80% share already works out as whole-mistake limits, so a table of limits says the same thing and is easier to explain ([record section 7.3](session-grading-record.html#73-mistake-limits-by-length-not-one-accuracy-share)).
 
 Any table of whole mistakes has two known weak spots, both visible in [Figure 2](#fig-again-chance). Again drops sharply where the limit rises, from 15% at 7 moves to 4% at 8. And 3-move lines stay strict, at 27%, because they allow no mistake at all. The figures assume that each move is right independently of the others; real mistakes probably cluster after a forgotten branch point.
 
@@ -222,7 +222,7 @@ Again chance when each move is right with chance 0.8:
 </div>
 </div>
 
-At recall 0.9 the catalog averages are 45.4% for any mistake, 11.8% for 0/1/2, 9.5% for the decided limits and 7.6% for accuracy below 70%. The catalog average weights each length by its number of lines; it covers 2,718 of the 2,719 lines, all but the single 18-move line. Exact values per length are in [record section 8.2](docs.topics.session-grading.session-grading.md.html#82-again-chance-by-rule-design-arithmetic).
+At recall 0.9 the catalog averages are 45.4% for any mistake, 11.8% for 0/1/2, 9.5% for the decided limits and 7.6% for accuracy below 70%. The catalog average weights each length by its number of lines; it covers 2,718 of the 2,719 lines, all but the single 18-move line. Exact values per length are in [record section 8.2](session-grading-record.html#82-again-chance-by-rule-design-arithmetic).
 
 <!-- /fold -->
 
@@ -242,7 +242,7 @@ At recall 0.9 the catalog averages are 45.4% for any mistake, 11.8% for 0/1/2, 9
 <div class="bs-arrow"><span>cap, average</span></div>
 <div class="bs-node bs-teal"><span class="bs-label">Mean time</span><b>One band</b><p>Each time counts at most 20000 ms. The mean of the capped times picks the band. No timed moves: Normal.</p></div>
 </div>
-<figcaption><strong>Figure 3.</strong> How the graded time is measured, from <a href="docs.topics.session-grading.session-grading.md.html#33-measuring-the-time">record section 3.3</a>. The app does not measure time this way yet; it measures on the server. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 3.</strong> How the graded time is measured, from <a href="session-grading-record.html#33-measuring-the-time">record section 3.3</a>. The app does not measure time this way yet; it measures on the server. Generator: this page's HTML.</figcaption>
 </figure>
 
 [Figure 3](#fig-timing) ends in one number. With $n$ timed moves of times $t_1, \dots, t_n$ in milliseconds,
@@ -291,7 +291,7 @@ Retries and the time spent copying the hint never enter $\bar{T}$; mistakes are 
 <text x="750" y="228" text-anchor="end" font-size="12" fill="#8b949e">slower →</text>
 </svg>
 </div>
-<figcaption><strong>Figure 4.</strong> The four time bands and what each boundary means, from <a href="docs.topics.session-grading.session-grading.md.html#34-time-bands">record section 3.4</a>. The axis is logarithmic: each boundary is about 2.3–2.5 times the one before. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 4.</strong> The four time bands and what each boundary means, from <a href="session-grading-record.html#34-time-bands">record section 3.4</a>. The axis is logarithmic: each boundary is about 2.3–2.5 times the one before. Generator: this page's HTML.</figcaption>
 </figure>
 
 [Figure 4](#fig-bands) shows the bands on a logarithmic axis, where they come out about evenly spaced. That matches how response times spread: by factors, not by fixed amounts. The bands are exact at their edges:
@@ -309,7 +309,7 @@ Retries and the time spent copying the hint never enter $\bar{T}$; mistakes are 
 </div>
 </div>
 
-No published source gives cut-offs for this task. The sources support what each boundary means and its order of magnitude, not its exact value. FSRS itself uses no response time; an Anki add-on with a similar shape, Easy under 1 s and Hard from 7 s, gives no justification for its values ([record section 8.4](docs.topics.session-grading.session-grading.md.html#84-published-research-behind-the-time-constants)).
+No published source gives cut-offs for this task. The sources support what each boundary means and its order of magnitude, not its exact value. FSRS itself uses no response time; an Anki add-on with a similar shape, Easy under 1 s and Hard from 7 s, gives no justification for its values ([record section 8.4](session-grading-record.html#84-published-research-behind-the-time-constants)).
 
 ### Why the time is measured this way
 
@@ -322,7 +322,7 @@ No published source gives cut-offs for this task. The sources support what each 
 <div class="bs-part bs-orange"><span class="bs-label">Slow without mistakes stays Good</span><p>Correct recall is not graded as a struggle because of a slow device or slow hands. The generous Very slow boundary is the safety net for clear struggle. Not taken: one shared slow boundary for both cases.</p></div>
 </div>
 
-These reasons are decisions 7.6 to 7.8 of the [record](docs.topics.session-grading.session-grading.md.html#77-time-only-first-try-correct-moves-capped-browser-measured-first-move-excluded). The time values are starting values, not calibrated against human data; [the last chapter](#next) shows how they will be checked.
+These reasons are decisions 7.6 to 7.8 of the [record](session-grading-record.html#77-time-only-first-try-correct-moves-capped-browser-measured-first-move-excluded). The time values are starting values, not calibrated against human data; [the last chapter](#next) shows how they will be checked.
 
 </section>
 
@@ -387,7 +387,7 @@ These reasons are decisions 7.6 to 7.8 of the [record](docs.topics.session-gradi
 <text x="711" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">1 Again</text>
 </svg>
 </div>
-<figcaption><strong>Figure 5.</strong> Grade for each combination of mistakes and time band, from the <a href="docs.topics.session-grading.session-grading.md.html#35-decision-procedure">decision procedure</a>. The number before each grade is its FSRS value. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 5.</strong> Grade for each combination of mistakes and time band, from the <a href="session-grading-record.html#35-decision-procedure">decision procedure</a>. The number before each grade is its FSRS value. Generator: this page's HTML.</figcaption>
 </figure>
 
 Read [Figure 5](#fig-grade-matrix) row by row:
@@ -399,7 +399,7 @@ Read [Figure 5](#fig-grade-matrix) row by row:
 
 <!-- fold: code The decision procedure -->
 
-The record states the rule as this procedure ([section 3.5](docs.topics.session-grading.session-grading.md.html#35-decision-procedure)):
+The record states the rule as this procedure ([section 3.5](session-grading-record.html#35-decision-procedure)):
 
 ```text
 L = mistake_limit(M)            # section 3.2
@@ -447,7 +447,7 @@ The full table spells out [Figure 5](#fig-grade-matrix) for each length band. Th
 
 ### Worked examples
 
-These reviews come from the record's [test vectors](docs.topics.session-grading.session-grading.md.html#37-test-vectors), which the backend and simulator tests check. Move times are listed per player move in order; `x` marks a move with a mistake, whose time is ignored, and `1000 ×8` means eight moves of 1000 ms. The first move is never timed.
+These reviews come from the record's [test vectors](session-grading-record.html#37-test-vectors), which the backend and simulator tests check. Move times are listed per player move in order; `x` marks a move with a mistake, whose time is ignored, and `1000 ×8` means eight moves of 1000 ms. The first move is never timed.
 
 <div class="scroll" role="region" aria-label="Worked grading examples; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:900px">
@@ -467,7 +467,7 @@ These reviews come from the record's [test vectors](docs.topics.session-grading.
 </div>
 </div>
 
-Vectors 3 and 4 show a trade-off that was accepted on 2026-11-16. A 3-move line has only two timed moves, so one capped pause and one quick move give a mean of 10500 ms. That was judged real struggle on a short line. Lowering the cap to 15000 ms would remove the case, at the cost of a weaker time signal on every line ([record section 6.4](docs.topics.session-grading.session-grading.md.html#64-one-pause-on-3-move-lines)).
+Vectors 3 and 4 show a trade-off that was accepted on 2026-11-16. A 3-move line has only two timed moves, so one capped pause and one quick move give a mean of 10500 ms. That was judged real struggle on a short line. Lowering the cap to 15000 ms would remove the case, at the cost of a weaker time signal on every line ([record section 6.4](session-grading-record.html#64-one-pause-on-3-move-lines)).
 
 </section>
 
@@ -572,12 +572,12 @@ Vectors 3 and 4 show a trade-off that was accepted on 2026-11-16. A 3-move line 
 <text x="444" y="25" font-size="13" fill="#c9d1d9">Decided: Good up to L(M) − 1 (%)</text>
 </svg>
 </div>
-<figcaption><strong>Figure 6.</strong> Share of reviews that are Hard because of mistakes, under the decided mistake limits, for two ways of setting the Good limit. Design arithmetic from <a href="docs.topics.session-grading.session-grading.md.html#83-hard-share-by-good-rule-design-arithmetic">record section 8.3</a>, with each move right independently with chance r; not a measurement. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 6.</strong> Share of reviews that are Hard because of mistakes, under the decided mistake limits, for two ways of setting the Good limit. Design arithmetic from <a href="session-grading-record.html#83-hard-share-by-good-rule-design-arithmetic">record section 8.3</a>, with each move right independently with chance r; not a measurement. Generator: this page's HTML.</figcaption>
 </figure>
 
 Hard is still a pass, but in FSRS each Hard raises the card's difficulty and makes its interval grow less. [Figure 6](#fig-hard-share) shows what would happen if any mistake capped the grade at Hard: at recall 0.9, a 14-move line would be Hard 73% of the time from mistakes alone, against 11% under the decided rule. Long lines would then gather difficulty just for being long.
 
-With Good allowed up to $L(M) - 1$ mistakes, Hard marks a review that is at the limit or slow. On lines of 4 to 7 moves the two rules are the same, because their Good limit is 0; on lines of 3 moves no mistake is allowed at all. Lines of 3 to 7 moves are 79.6% of the catalog, so for most lines the decided rule still means "any mistake gives at most Hard". The figure counts only Hard grades caused by mistakes; slow reviews add more Hard grades, equally under both rules ([record section 7.4](docs.topics.session-grading.session-grading.md.html#74-good-allows-mistakes-below-the-limit)).
+With Good allowed up to $L(M) - 1$ mistakes, Hard marks a review that is at the limit or slow. On lines of 4 to 7 moves the two rules are the same, because their Good limit is 0; on lines of 3 moves no mistake is allowed at all. Lines of 3 to 7 moves are 79.6% of the catalog, so for most lines the decided rule still means "any mistake gives at most Hard". The figure counts only Hard grades caused by mistakes; slow reviews add more Hard grades, equally under both rules ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
 
 </section>
 
@@ -595,14 +595,14 @@ With Good allowed up to $L(M) - 1$ mistakes, Hard marks a review that is at the 
 <div class="bs-arrow"><span>outcome</span></div>
 <div class="bs-stack"><div class="bs-part bs-red"><span class="bs-label">Relearn</span><p>The review is abandoned and saved as Again.</p></div><div class="bs-part bs-teal"><span class="bs-label">Finish the line</span><p>The review is graded by the rule.</p></div></div>
 </div>
-<figcaption><strong>Figure 7.</strong> The Repeating screen's prompts and the two ways a review ends, from <a href="docs.topics.session-grading.session-grading.md.html#4-interaction-with-the-apps-repeating-screen">record section 4</a>. Arrows show what the player sees in order. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 7.</strong> The Repeating screen's prompts and the two ways a review ends, from <a href="session-grading-record.html#4-interaction-with-the-apps-repeating-screen">record section 4</a>. Arrows show what the player sees in order. Generator: this page's HTML.</figcaption>
 </figure>
 
 [Figure 7](#fig-relearn) shows the two ways a review ends. Choosing to relearn is the player saying they do not remember the line, so Again is correct even when the mistakes would have been within the limit.
 
 The prompts count wrong **attempts**; the rule counts **moves** whose first attempt was wrong. Several wrong attempts on one move are one mistake for the grade but several for the prompt. The two never conflict: a finished review keeps its graded result, and an abandoned one is Again.
 
-The hint does not affect the time either. A move with a mistake is not timed, so the time spent copying the expected move never enters $\bar{T}$. Whether the hint stays is a separate product decision of the [App & Practice record](docs.topics.app-practice.app-practice.md.html); the rule does not depend on it.
+The hint does not affect the time either. A move with a mistake is not timed, so the time spent copying the expected move never enters $\bar{T}$. Whether the hint stays is a separate product decision of the [App & Practice record](app-practice-record.html); the rule does not depend on it.
 
 The rule grades unassisted Repeating reviews only. Grading of guided Learning sessions is not covered and is [still open](#next).
 
@@ -625,7 +625,7 @@ The hidden truth for the new pass is the chance of at most $L(M)$ mistakes when 
 
 $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 
-[Record section 5](docs.topics.session-grading.session-grading.md.html#5-implementation-targets) names the exact files, functions and constants for each change.
+[Record section 5](session-grading-record.html#5-implementation-targets) names the exact files, functions and constants for each change.
 
 <div class="bs-board">
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Memory after a passed review with mistakes</b><span>Both hidden memory models treat any mistake as a lapse, but such a review can now be Hard or Good. Options: count it as a success with the grade's update, or as a reduced success for multiplicative memory. The practice count needs the same decision. For now, without a decision, the simulator counts it as a success but still lowers the practice count.</span></div>
@@ -644,8 +644,8 @@ $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 <li><b>Device check.</b> Compare how often mouse and touch players land in each band. If touch players rarely reach Fast, the Easy boundary measures the device, not the memory.</li>
 </ol></div>
 
-The simulator cannot set the time values: its times come from modelled players, not real ones ([record section 9](docs.topics.session-grading.session-grading.md.html#9-validation-plan)).
+The simulator cannot set the time values: its times come from modelled players, not real ones ([record section 9](session-grading-record.html#9-validation-plan)).
 
-The record was written from the code at commit `d69e01d`, inspected on 2026-11-16. The only run was the arithmetic script behind Figures 2 and 6; no simulation, training, app session or human measurement was done ([record section 10](docs.topics.session-grading.session-grading.md.html#10-source-coverage-and-verification-limits)). [Review data & grading](review-dataset.html#grading) keeps the session export's grading inputs and the synthetic evidence gathered before the decision; [System architecture](system-architecture.html#practice) explains the grading path the app runs today.
+The record was written from the code at commit `d69e01d`, inspected on 2026-11-16. The only run was the arithmetic script behind Figures 2 and 6; no simulation, training, app session or human measurement was done ([record section 10](session-grading-record.html#10-source-coverage-and-verification-limits)). [Review data & grading](review-dataset.html#grading) keeps the session export's grading inputs and the synthetic evidence gathered before the decision; [System architecture](system-architecture.html#practice) explains the grading path the app runs today.
 
 </section>
