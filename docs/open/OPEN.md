@@ -18,4 +18,3 @@ Routes only. The linked owner holds status, acceptance, choices and evidence.
 - Formula-check policy: [project context](../PROJECT_CONTEXT.md#requiring-formula-checks-on-every-host) owns the remaining CI enforcement choice.
 - Interrupted lesson acceptance: [App & Practice](../topics/app-practice/app-practice.md#saved-lessons-and-interrupted-sessions) and [product backlog](product-backlog.md#7-documentation-audit-follow-up) own resume failure, stale hash-return state and player/cache isolation follow-up.
 - Remaining architecture drawing source: [System Architecture](../topics/system-architecture/system-architecture.md#standalone-architecture-html) owns the retained source HTML required by the figure recipe.
-- Kit 5.5.1 upgrade choices: [project context](../PROJECT_CONTEXT.md#kit-551-optional-choices) owns the Reference roots approval, the optional gates and the `deploy/README.md` conformance finding.

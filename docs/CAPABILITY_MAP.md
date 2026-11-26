@@ -1,7 +1,8 @@
 # Capability map
 
-`docs/site/site.toml` declares `tooling_roots = []`. Source inspection on
-2026-11-15 found no dedicated reusable supporting-tooling tree: `backend/`
+`docs/site/site.toml` declares `tooling_roots = ["docs/site/checks/"]` since
+2026-11-26, for the browser check below. Source inspection on 2026-11-15 found
+no other dedicated reusable supporting-tooling tree: `backend/`
 and `frontend/` implement the app, `ml/tempo_ml/` implements the domain's
 simulator/trainer/evaluation, and scripts under dated experiment folders serve
 their own runs. The shared documentation tools are supplied by `.docs-kit`.
@@ -14,6 +15,7 @@ a new harness or move existing domain source.
 
 | Need | Code | State | Imported by |
 |---|---|---|---|
+| Check every slide face and the text size of one built page at 1600 and 390 px and capture its faces; run by hand against a loopback server with Node 22 and Playwright, which the project does not install | [`browser_checks.cjs`](site/checks/browser_checks.cjs) | exists | not scanned: no Python code |
 
 ## Seen but not built
 

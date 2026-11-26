@@ -3,9 +3,11 @@ gh_repo = "https://github.com/davszi/Tempo"
 gh_ref = "main"
 chapter_reader = true
 reference_listing = true
-tooling_roots = []
+tooling_roots = ["docs/site/checks/"]
+capability_map = "docs/CAPABILITY_MAP.md"
 worklog_links_checked_from = "2026-11-17"
-reference_roots = ["docs", "ml", "deploy", "README.md", "AGENTS.md", "CLAUDE.md"]
+reference_roots = ["docs", "ml/experiments"]
+record_roots = ["ml/experiments"]
 
 [[source_pages]]
 source = "docs/topics/weight-space-programming/weight-space-programming.md"
@@ -92,6 +94,14 @@ description = "Direction record: where the project stands and each open directio
 
 [publication]
 pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "weight-space-programming.html", "direction.html"]
+
+[[checks]]
+name = "page generators are current"
+command = ["sh", "-c", "py=${TEMPO_APP_PYTHON:-.build/app-env/bin/python}; for g in app-practice/board_figures.py catalog-data/catalog_figures.py fsrs-memory/fsrs_memory_figures.py move-recall/draw_figures.py session-grading/page_figures.py synthetic-clients/figures.py system-architecture/build_page.py fsrs-training/build_page.py study-fsrs-memory/build_page.py weight-space-programming/figures.py direction/build_page.py; do $py docs/topics/$g --check >/dev/null || { echo out of date: $g; exit 1; }; done"]
+
+[[checks]]
+name = "backend tests"
+command = ["sh", "-c", "${TEMPO_APP_PYTHON:-.build/app-env/bin/python} -m unittest discover -s backend/tests -t ."]
 
 [[nav]]
 label = "Home"

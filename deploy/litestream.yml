@@ -1,4 +1,4 @@
-# Litestream keeps a copy of the TEMPO database in S3-compatible storage (deploy/README.md).
+# Litestream keeps a copy of the TEMPO database in S3-compatible storage (docs/development/deploy.md).
 # Credentials come from LITESTREAM_ACCESS_KEY_ID and LITESTREAM_SECRET_ACCESS_KEY.
 dbs:
   - path: ${TEMPO_DATABASE}

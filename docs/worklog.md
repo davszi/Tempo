@@ -2,6 +2,40 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Upgrade the kit to 5.6.1 and adopt its optional checks
+
+At the owner's request: moved the `.docs-kit` pin from `e0433b4` (`v5.5.1`)
+to `b176311` (`v5.6.1`, on the kit's `origin/main`). The 5.5.2, 5.6.0 and
+5.6.1 release notes require no migration step; `requirements.txt` is
+unchanged. 5.6.0's new rules (page types, colour and term lists, one
+chapter at a time) apply when the project next touches those parts.
+
+- Reference list, decided by the owner: `reference_roots = ["docs",
+  "ml/experiments"]`, so the root `README.md`, `AGENTS.md`, `CLAUDE.md` and
+  the deploy notes are no longer listed; 19 sources are listed, 8 of them
+  experiment records. `record_roots = ["ml/experiments"]` makes lint read
+  those records; it found nothing to fix.
+- Optional kit choices adopted: `[[checks]]` for the eleven page generators
+  and the backend tests (`$TEMPO_APP_PYTHON`, else `.build/app-env`), the
+  pre-push gate, the `AGENTS.md` section offering the kit owner's global
+  instructions, and the browser check
+  `docs/site/checks/browser_checks.cjs` (`assertSlideFaces`,
+  `assertTextSize`), run by hand; `tooling_roots` now names
+  `docs/site/checks/` and the capability map has its row.
+- Conformance finding fixed: `deploy/README.md` moved to
+  `docs/development/deploy.md`; the comments in `Dockerfile`,
+  `deploy/start.sh` and `deploy/litestream.yml`, the project context and
+  the architecture page and record point there. The `OPEN.md` route for the
+  5.5.1 choices is removed; the project context keeps the old anchor
+  `#kit-551-optional-choices` for the 2026-11-25 entry.
+
+Checks: `docsite.py check` passes all five steps (build, strict lint, trial
+publish, page generators, backend tests; about 7 s); `--check`,
+`--check-reader` (14 pages); `ml` pytest 73 passed; frontend `npm test`
+18 passed; the browser check on the regenerated architecture page passes
+at 1600 and 390 px. The commit hash is assigned by this entry's landing
+commit.
+
 ## 2026-11-26 Rebuild the home page as the site overview
 
 Merged `page/home` (`3013fa1`). The home page now states what TEMPO is and

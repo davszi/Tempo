@@ -53,7 +53,7 @@ implementation facts, not additional accepted product decisions:
   cookies. Since `b76e12d` there is no persistent volume: Render's free plan
   has none, so `deploy/start.sh` restores the database from an S3-compatible
   bucket and runs the app under `litestream replicate`
-  ([deploy notes](../deploy/README.md)). `5be8698` says the image had not
+  ([deploy notes](development/deploy.md)). `5be8698` says the image had not
   been built on Render; no later record says it was, and the 2026-11-26
   site refactor did not check a deployment.
 - The current browser uses the opening family's side. The backend and terminal
@@ -315,7 +315,7 @@ Run `npm test` in `frontend/` for the helper and sample-line tests, including me
 
 ### Documentation website
 
-The project pins Documentation Kit 5.5.1. Run from the project root after
+The project pins Documentation Kit 5.6.1. Run from the project root after
 `git submodule update --init --recursive`. Use Python 3.12 or a later supported
 version and Node.js for formula checking. Keep the documentation environment
 separate from the application environment. On Windows:
@@ -348,11 +348,30 @@ for g in app-practice/board_figures.py catalog-data/catalog_figures.py \
 done
 ```
 
-Each topic record says how to regenerate its page. The kit's optional
-`[[checks]]` table could run these on every push; that is still the owner's
-choice ([kit 5.5.1 optional choices](#kit-551-optional-choices)). The kit is pinned
-at `e0433b475721bc99cb5e86227b026141c78b39b1` (`v5.5.1`, moved from 5.0.0
-`25c058d` on 2026-11-25); its requirements file declares
+Each topic record says how to regenerate its page. `docs/site/site.toml`
+declares this loop and the backend tests as `[[checks]]`, so
+`.build/docs-env/bin/python .docs-kit/docsite.py check --project .` runs
+build, strict lint, a trial publish, the page generators and the backend
+tests. The checks use `$TEMPO_APP_PYTHON`, else `.build/app-env/bin/python`,
+an application environment with `backend/requirements.txt` and
+`ml[test]` installed.
+
+The pre-push gate runs that command before every push. Switch it on once
+per clone, in the main checkout:
+
+```bash
+git config core.hooksPath "$(git rev-parse --show-toplevel)/.docs-kit/hooks"
+```
+
+A new worktree needs `git submodule update --init .docs-kit` before its
+first push. `git push --no-verify` skips the gate once. The browser check
+`docs/site/checks/browser_checks.cjs` (slide faces and text size of one page
+at 1600 and 390 px, with the kit's `assertSlideFaces` and `assertTextSize`)
+is run by hand against a loopback server; it needs Node 22 and Playwright,
+which the project does not install.
+
+The kit is pinned at `b1763117` (`v5.6.1`; 5.0.0 `25c058d` until 2026-11-25,
+then 5.5.1 `e0433b4` until 2026-11-26); its requirements file declares
 the documentation dependencies. The [worklog](worklog.md#2026-11-15-relocate-the-kit-audit)
 records the interpreter and packages used for the completed audit. A fresh
 machine still needs its environment installed. Manifest-hashed SVG figures
@@ -372,8 +391,7 @@ Open `http://127.0.0.1:8321/html/system-architecture.html` through the approved 
 The [GitHub Pages workflow](../.github/workflows/pages.yml) checks out the pinned Documentation Kit, builds `.build/docs`, and runs strict lint before deploying. It publishes from `main`. The Pages artifact contains the generated documentation site.
 
 `reference_listing = true` enables kit 5's automatic Reference section, as
-requested on 2026-11-15. Tracked Markdown records, project setup and experiment
-summaries are listed there using the kit's normal eligibility rules. The
+requested on 2026-11-15. Tracked Markdown under `docs/` and `ml/experiments/` is listed there using the kit's normal eligibility rules. The
 starter Guide page and its source record have been removed. Home and the
 fourteen pages of the 2026-11-26 refactor (explanation and setup, studies,
 supporting, direction) form the main navigation; [the reading index](index.md#reading-order)
@@ -391,29 +409,22 @@ remove the starter Guide. No project-specific exclusions are configured;
 the build manifest lists the exact eligible sources. The prior opt-out is
 superseded. The user explicitly authorized checking and publishing this change.
 
-Proposed on 2026-11-25 with the kit 5.5.1 upgrade, awaiting the owner's
-approval: from 5.1.0 the Reference section lists only `docs/` unless
-`reference_roots` names more. To keep the published set unchanged,
-`docs/site/site.toml` sets `reference_roots = ["docs", "ml", "deploy",
-"README.md", "AGENTS.md", "CLAUDE.md"]`; the built manifest lists the same
-Reference sources as under 5.0.0. Narrowing it, for example to `docs` and
-`ml`, is the owner's choice.
+Decided by the owner on 2026-11-26: `reference_roots = ["docs",
+"ml/experiments"]`. The Reference section lists `docs/` and the experiment
+records the pages link; the root `README.md`, `AGENTS.md`, `CLAUDE.md` and
+the former `deploy/README.md` are no longer published as pages.
+`record_roots = ["ml/experiments"]` makes lint read those records too.
 
-### Kit 5.5.1 optional choices
+### Kit optional choices {#kit-551-optional-choices}
 
-The 5.1.0 to 5.5.0 migrations offer these optional steps. None is adopted
-yet; each is the owner's decision:
-
-- the pre-push gate (`git config core.hooksPath .docs-kit/hooks`), which runs
-  `docsite.py check`, about 2 s here with no project `[[checks]]` declared;
-- the router section that offers the kit owner's global agent instructions,
-  from `.docs-kit/examples/starter/AGENTS.md.tmpl`;
-- `record_roots`, so that lint reads the records under `ml/experiments/`;
-- `assertTextSize` browser checks on the project's own text.
-
-The conformance check also found `deploy/README.md`, a `README.md` below the
-repository root, which the kit allows only for third-party code. It predates
-the upgrade.
+Adopted on 2026-11-26 at the owner's request, from the 5.1.0 to 5.5.0
+migrations: the pre-push gate and `[[checks]]` (see
+[documentation website](#documentation-website)), the router section that
+offers the kit owner's global agent instructions in `AGENTS.md`,
+`record_roots` above, and the tracked browser check with `assertTextSize`.
+The deployment notes moved from `deploy/README.md` to
+[docs/development/deploy.md](development/deploy.md), which clears the
+conformance finding that no `README.md` may sit below the repository root.
 
 ### Source audit and topic coverage
 

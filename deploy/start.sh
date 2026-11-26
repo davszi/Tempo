@@ -1,6 +1,6 @@
 #!/bin/sh
 # Start TEMPO on Render. With LITESTREAM_BUCKET set, restore the database from storage first,
-# then run the app under Litestream so every change is copied back (deploy/README.md).
+# then run the app under Litestream so every change is copied back (docs/development/deploy.md).
 set -eu
 
 if [ -z "${LITESTREAM_BUCKET:-}" ]; then
