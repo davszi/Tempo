@@ -16,7 +16,7 @@ into an FSRS grade (1 Again, 2 Hard, 3 Good, 4 Easy).
 | Synthetic move times and hidden memory | [Synthetic-client record](../synthetic-clients/record.md) |
 | Pass label and fitting | [FSRS training record](../fsrs-training/fsrs-training.md) |
 
-**Status (2026-11-17): decided and implemented in the app, the simulator,
+**Status (2026-11-25): decided and implemented in the app, the simulator,
 training and evaluation; synthetic data regenerated and weights retrained.**
 The rule in section 3 was decided in the 2026-11-16 grading discussion and
 implemented in commit `52e9535` (sections 5.1 and 5.3): the simulator
@@ -24,10 +24,17 @@ implemented in commit `52e9535` (sections 5.1 and 5.3): the simulator
 both apply it. The move-recall change completes section 5.2 and retrains on
 regenerated data in the dated experiment
 [`ml/experiments/2026-11-16-move-recall`](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md)
-(section 5.4). Synthetic datasets and weights recorded before it, and the
-app's `backend/fitted_global.csv`, were graded with the earlier rule
-(section 7.1). Section 5 tracks the implementation work; section 6 lists
-what is still open.
+(section 5.4). Synthetic datasets and weights recorded before it were
+graded with the earlier rule (section 7.1). Since `fd3fe89` (2026-11-17) the
+app's `backend/fitted_global.csv` is that experiment's per-move A1c-pass fit
+of seed 20261111, trained on data graded with this rule; the app's scheduler
+still works at line level, and which weights ship with which scheduler is a
+team decision
+([move recall record, section 7.4](../move-recall/move-recall.md#74-which-weights-ship);
+[worklog, 2026-11-17](../../worklog.md#2026-11-17-record-the-per-move-runtime-weights-in-the-project-context)).
+Before `fd3fe89` the app's weights were graded with the earlier rule.
+Section 5 tracks the implementation work; section 6 lists what is still
+open.
 
 The time boundaries in section 3.4 are **starting values chosen from
 published orders of magnitude, not calibrated against human data**
@@ -73,8 +80,10 @@ nothing is subtracted from any time.
 | 8–12 | 2 | 1 | 528 (19.4%) |
 | 13 or more | 3 | 2 | 27 (1.0%) |
 
-Catalog counts are measured (section 8.1). The largest limit is 3, below the
-4 wrong attempts at which the app already forces a relearn (section 4.2).
+Catalog counts are measured (section 8.1). The largest limit is 3, so a
+review with 4 mistakes is Again on every line. When the rule was decided,
+the app forced a relearn after 4 wrong attempts; since `42a6810` it ends a
+review at the fifth mistake (section 4.2).
 
 ### 3.3 Measuring the time
 
@@ -188,29 +197,65 @@ vector 3 shows that on a 3-move line it can (section 6.4).
 
 ## 4. Interaction with the app's Repeating screen
 
-### 4.1 Hint after the first mistake
+### 4.1 Hints after mistakes
 
-The current app shows the expected move once after the first mistake
-(`frontend/src/components/LessonPage.tsx`, `wrongMove`). Because mistaken
-moves are not timed (section 3.3), copying the hint does not affect `T̄`.
-Whether the hint stays is a separate product decision owned by the
+Since `42a6810` (2026-11-17) each of the first four mistakes in a
+Repeating review shows the expected move as an arrow, and the board accepts
+only that move until it is played; illegal moves are ignored
+(`frontend/src/components/LessonPage.tsx`: `wrongMove`, `allowedMoves`,
+`submit`; `REVIEW_HINT_LIMIT = 4`;
+[App & Practice record, screens and practice](../app-practice/app-practice.md#screens-and-practice)).
+Before `42a6810` the expected move was shown once, after the first mistake.
+Because mistaken moves are not timed (section 3.3), copying a hint never
+affects `T̄`. Whether hints stay is a separate product decision owned by the
 [App & Practice record](../app-practice/app-practice.md); this rule does
 not depend on it.
 
-### 4.2 Relearn prompts stay unchanged
+Consequence for grading, inferred from the code at `54c6d0c` and not
+observed in a browser session. In the browser each move can have at most one
+wrong attempt, so the browser's count of wrong attempts equals `k`:
 
-Decided: the app keeps its prompts. After 2 wrong attempts the player may
-continue or relearn; after 4 the only option is relearning. Choosing to
-relearn abandons the review and saves it as Again
-(`practiceRequest("review/abandon")`). This is the player reporting that
-they do not remember the line, so Again is correct even when `k` would be
-within the limit.
+- `LessonPage.tsx:118`: a wrong attempt (`wrongMove`, from line 110) sets
+  `hintMove` to the expected move, for the first four mistakes
+  (`count > REVIEW_HINT_LIMIT` at line 115 skips it from the fifth).
+- `LessonPage.tsx:56`: while `hintMove` is set, `allowedMoves` holds only the
+  hinted move; `LessonPage.tsx:76`: `submit` sends nothing to the server for
+  any other move. Line 95 clears `hintMove` after a correct move.
+- `LessonPage.tsx:35` and `:48`: from the fifth mistake
+  (`mistakes > REVIEW_HINT_LIMIT`) `yourTurn` is false, so no further move is
+  sent.
+- `backend/ml_engine.py:121–125`: `grade_details` groups attempts by
+  `move_index` and counts a mistake for each move whose first attempt is
+  wrong.
 
-The prompts count wrong **attempts**; the rule counts **moves** with a
-wrong first attempt (section 2). Several wrong attempts on one move are one
-mistake for grading but several for the prompt. No conflict arises: a
-completed review with `k ≤ 3` keeps its graded result, and an abandoned
-review is Again.
+The backend does not enforce one wrong attempt per move
+(`practice_controller.py` `submit_move` records every attempt); the
+equality holds for the browser client only.
+
+### 4.2 Relearning ends a review as Again
+
+A fifth mistake ends the review with a prompt whose only action is Learn
+this line again (`LessonPage.tsx`: `showRelearnChoice`, `relearn`).
+Choosing it abandons the review and saves it as Again
+(`practiceRequest("review/abandon")`) before Learning starts. This is the
+player reporting that they do not remember the line, so Again is correct.
+The backend accepts this early closure after any recorded mistake
+([App & Practice record](../app-practice/app-practice.md#screens-and-practice)).
+
+A review finished in the browser therefore has at most 4 mistakes
+(inferred as in section 4.1). Four mistakes are over every mistake limit
+(the largest is 3, section 3.2), so such a review is Again by the rule as
+well. The hint limit and the rule never
+disagree: a finished review keeps its graded result, and an abandoned one
+is Again.
+
+Decided on 2026-11-16, for the screen as it was then: keep the relearn
+prompts. After 2 wrong attempts the player could continue or relearn; after
+4 the only option was relearning. That screen counted wrong **attempts**,
+while the rule counts **moves** with a wrong first attempt, so several
+wrong attempts on one move were one mistake for grading but several for the
+prompt. `42a6810` replaced those prompts with the hint limit above; the
+rule did not need to change.
 
 ### 4.3 Scope
 
@@ -308,8 +353,10 @@ unchanged.
 
 **Items 1 and 2 done, item 3 open.** Item 1: the move-recall experiment
 regenerated three populations under this rule and retrained the weights
-([summary](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md)); the
-app's weights are not replaced, which is a team decision
+([summary](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md)).
+Since `fd3fe89` the app loads that experiment's per-move A1c-pass fit (seed
+20261111) as `backend/fitted_global.csv`, while its scheduler stays line-level;
+which weights ship is a team decision
 ([move recall record, section 7.4](../move-recall/move-recall.md#74-which-weights-ship)).
 Item 2: the review dataset, synthetic-player and training records follow.
 
@@ -386,8 +433,21 @@ Historical. Implemented in the simulator and the app until `52e9535`
 (2026-11-16) replaced it: any mistake gave Again; otherwise
 `total_time_ms / M − baseline_ms` gave Easy below 500 ms, Good from 500 to
 1,800 ms, Hard above 1,800 ms. The app's baseline was 0 and its time was
-server-measured. All recorded synthetic datasets and trained weights,
-including `backend/fitted_global.csv`, were graded with this rule.
+server-measured. All synthetic datasets and trained weights recorded before
+the move-recall experiment, including the app's `backend/fitted_global.csv`
+before `fd3fe89`, were graded with this rule.
+
+The earlier time was the whole session's time per move: `total_time_ms`
+counts every attempt, retries included, and the line's first move
+([review dataset record, section 3.1](../review-dataset/record.md#31-grading-inputs-in-the-export)).
+The simulator subtracted each synthetic client's `baseline_ms`, its
+physical move time (profile means 220 / 300 / 380 ms, allowed 150–500 ms;
+[review dataset record, section 3.4](../review-dataset/record.md#34-trait-values-of-the-synthetic-clients));
+the app subtracted nothing. The earlier boundaries were therefore set for
+hesitation without the physical move. The rule is stated in the
+[review dataset record, section 3.2](../review-dataset/record.md#32-the-earlier-rule-grades-of-datasets-generated-before-2026-11-16);
+section 8.5 gives the synthetic evidence gathered with it before the
+decided rule.
 
 ### 7.2 Grade from mistakes and time
 
@@ -458,7 +518,9 @@ cannot know a player's baseline.
 
 ### 7.9 Relearn prompts unchanged
 
-See section 4.2.
+Decided for the prompts at 2 and 4 wrong attempts. The Repeating screen
+changed in `42a6810` (2026-11-17) to four hints and an end at the fifth
+mistake; section 4.2 explains why the rule still fits.
 
 ## 8. Evidence
 
@@ -552,6 +614,35 @@ The constants are spaced by a factor of about 2.3–2.5
 (1500 → 3500 → 8000 → 20000), matching the multiplicative spread of
 response times.
 
+### 8.5 Synthetic evidence under the earlier rule
+
+Copied from the
+[review dataset record, section 3.5](../review-dataset/record.md#35-evidence-for-choosing-the-boundaries),
+which owns the measurement: measured on 2026-11-16 from the 2026-11-13
+multiplicative-memory run (`ml/data/fsrs-synthetic-v2/train/`, all 300
+synthetic clients, graded by the earlier rule). Synthetic only; human
+accuracy and times are unmeasured.
+
+Mistakes per review, over its 123,891 Repeating sessions: 0 in 61.6%, 1 in
+24.3%, 2 in 9.3%, 3 in 3.3%, 4 or more in 1.5%. Under the earlier rule every
+one of the 38.4% of reviews with a mistake was Again. Median accuracy after
+one mistake by line length: 0.67 on 2–3 moves, 0.80 on 4–5, 0.83 on 6–7,
+0.88 on 8–9 and 0.91 on 10 or more.
+
+Grade shares of its 76,287 clean Repeating sessions, regraded from the
+recorded times:
+
+| Rule | Easy | Good | Hard |
+|---|---|---|---|
+| Earlier rule (baseline removed, 500 / 1,800 ms), as recorded | 31.5% | 65.1% | 3.4% |
+| Mean time per move with the baseline kept, 500 / 1,800 ms | 5.8% | 85.5% | 8.7% |
+| Mean time per move, candidate 800 / 2,100 ms (superseded) | 35.3% | 60.6% | 4.1% |
+
+The candidate raised both boundaries by 300 ms, about the clients' median
+baseline (302 ms), and changed 6.5% of clean grades. The decided bands of
+section 3.4 replaced it; the shares relate the candidate to the earlier
+rule only, not to where human recall changes.
+
 ## 9. Validation plan
 
 Not run. In this order:
@@ -600,7 +691,22 @@ directly against the simulator's `calculate_session_grade` and all gave the
 listed grades. The full ML test suite was not run, because pytest was not
 installed in that environment.
 
+Page sync check on 2026-11-25 at `54c6d0c`: targeted reads of
+`LessonPage.tsx` (`wrongMove`, `allowedMoves`, `submit`, `relearn`,
+`REVIEW_HINT_LIMIT`), `backend/ml_engine.py` (`grade_details`, constants),
+`ml/tempo_ml/simulator/grading.py` and the history of
+`backend/fitted_global.csv`. They updated sections 1, 4, 5.4 and 7. Section
+4's statement that wrong attempts equal mistakes in the browser is read from
+the code; no browser session was run.
+
 ## Page presentation and numeric sources
+
+The page `index.md` is generated: `page.tmpl` holds its text and the
+hand-drawn Figures 2, 4 and 5, and `page_figures.py` draws the other figures
+and slide faces from the numbers of this record. Regenerate with
+`python docs/topics/session-grading/page_figures.py` from the repository
+root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
+`index.md`. The label styles live in `session-grading.css`.
 
 | Displayed numbers or construction | Source |
 |---|---|
@@ -612,6 +718,7 @@ installed in that environment.
 | 15000 ms alternative cap | Section 6.4 |
 | Again chances, catalog averages 9.5% / 29.4% and 3.0% / 51.4% | Section 8.2 |
 | Hard shares by Good rule | Section 8.3 |
-| 2 and 4 wrong attempts for the relearn prompts | Section 4.2 |
+| 2 and 4 wrong attempts for the earlier relearn prompts; four hints, end at the fifth mistake | Section 4 |
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
-| Earlier rule 500 / 1,800 ms | Section 7.1 |
+| Earlier rule 500 / 1,800 ms; baseline 220 / 300 / 380 ms, 150–500 ms | Section 7.1 |
+| Earlier-rule synthetic evidence (123,891; 76,287; 61.6%, 24.3%, 9.3%, 3.3%, 1.5%, 38.4%; 0.67–0.91; grade shares; 800 / 2,100 ms; 302 ms; 6.5%) | Section 8.5 |

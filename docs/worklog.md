@@ -2,6 +2,33 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Merge the rewritten "Grading a review" page
+
+Merged `page/session-grading` (`a0dc611`, `f64e563`). Eight chapters with
+slide faces, including the new `earlier-rule` chapter moved from the review
+data page. The page is generated from `page.tmpl` by `page_figures.py`
+(`--check`). Record synced: since `42a6810` the screen shows the move after
+each of the first four mistakes and ends the review at the fifth; the
+statement that four mistakes are Again on every line is labelled as
+inferred from the browser code (record 4.1), not observed in a session.
+
+Integration fix at the merge: the record linked the review dataset record's
+section 3.2 by its old anchor; that section was renamed by the review data
+merge (`5d47b12`), so the link now uses
+`#32-the-earlier-rule-grades-of-datasets-generated-before-2026-11-16`.
+
+Coordinator review: Again chances at per-move recall 0.9 for every line
+length were recomputed with the binomial formula and match record 8.2
+(27% for 3-move lines; 3% to 15% for the others under the decided limits;
+27% to 77% if any mistake gave Again). All eight faces looked at in captures
+at 1600 and 390 px. Checks after the merge: build, `--check`,
+`--check-reader`, `page_figures.py --check`, backend (41 OK), `ml`
+(73 passed), frontend (18 passed), browser face and text-size checks. The
+review data page's `#earlier-rule` link now resolves. `lint --strict`
+errors left: the move-recall page's links to `fsrs-memory.html` and
+`study-move-recall.html`, not merged yet. The commit hash is assigned by
+this entry's landing commit.
+
 ## 2026-11-26 Merge the rewritten "From one move to a line" page
 
 Merged `page/move-recall` (`27cb846`, `165e544`). Four chapters with slide
