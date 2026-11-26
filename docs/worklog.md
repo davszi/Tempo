@@ -2,6 +2,29 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Add the "How FSRS models memory" page
+
+Merged `page/fsrs-memory` (`0fc8a61`). New explanation page and record
+(`docs/topics/fsrs-memory/`, published record `fsrs-memory-record.html`),
+placed after "The opening catalog". Eight chapters with slide faces: the
+forgetting curve, the first graded review, stability growth, difficulty,
+the review date with rounding and fuzz, one line over six reviews,
+fractional versus whole elapsed days, and the 21 weights between their
+bounds. Every curve is computed by `fsrs_memory_figures.py` (`--check`)
+from `ml/tempo_ml/fsrs/model.py` with `backend/fitted_global.csv`; the
+six-review sequence agrees with the py-fsrs 6.3.2 scheduler within 1e-9.
+The weights are labelled as fitted on synthetic players only.
+
+Coordinator review: recall at S, 2S, 5S and 10S recomputed from the FSRS-6
+formula with the shipped decay w20 = 0.119761 (90.0, 85.2, 77.9, 72.2%);
+starting stabilities equal w0 to w3 of the weights file (0.21, 1.29, 2.01,
+9.68 d). All eight faces looked at in captures at 1600 and 390 px. Checks
+after the merge: build, `--check`, `--check-reader` (9 reader pages),
+`fsrs_memory_figures.py --check`, backend (41 OK), `ml` (73 passed),
+frontend (18 passed), browser face and text-size checks. `lint --strict`
+error left: the move-recall page's link to `study-move-recall.html`, not
+merged yet. The commit hash is assigned by this entry's landing commit.
+
 ## 2026-11-26 Merge the rewritten "How the app is built" page
 
 Merged `page/system-architecture` (`0e17d17`, `73ddbd3`). Six chapters with

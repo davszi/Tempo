@@ -1,0 +1,16 @@
+/* FSRS memory page: slide-face figures and chapter charts.
+   A face holds a wide drawing and a stacked one; the face's container query picks one, so labels keep
+   their size at phone width. Declarations inside the face are !important, as the kit requires of local
+   slide classes. Chapter charts keep a minimum width and scroll sideways in their labelled region. */
+.slide-main > .fm-face {flex:1 1 auto!important;min-height:0!important;min-width:0!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+.fm-face > svg.fm-wide {display:block!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important;}
+.fm-face > svg.fm-tall {display:none!important;}
+@container (max-width: 719.98px) {
+  .slide-canvas .fm-face {display:block!important;}
+  .slide-canvas .fm-face > svg.fm-wide {display:none!important;}
+  .slide-canvas .fm-face > svg.fm-tall {display:block!important;width:100%!important;max-width:460px!important;height:auto!important;margin:0 auto!important;}
+}
+.network-plate {margin:1.4rem 0;}
+.network-plate .figure-scroll {overflow-x:auto;border-radius:12px;background:linear-gradient(180deg,rgba(18,26,36,.85),rgba(13,17,23,.6));border:1px solid #2f3b4a;padding:10px 8px;}
+.network-plate svg.fm-chart {display:block;width:100%;min-width:720px;height:auto;}
+.network-plate figcaption {margin-top:.6rem;}
