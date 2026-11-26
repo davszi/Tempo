@@ -255,7 +255,11 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/site/site.toml`: site identity, source repository/ref and navigation.
 - `docs/topics/home/index.md`: rendered landing page and automatic site map.
 - `docs/index.md`: curated reading order and the boundary between overview pages and canonical Reference records.
-- `docs/topics/app-practice/index.md`: App & practice, combining the player journey and browser overview.
+- `docs/topics/app-practice/index.md`: Learning and Repeating (`learning-and-repeating.html`), the player journey and browser overview.
+- `docs/topics/fsrs-memory/`: How FSRS models memory, with the record `fsrs-memory.md` and the figure generator.
+- `docs/topics/study-multiplicative-memory/`, `docs/topics/study-fsrs-memory/`, `docs/topics/study-move-recall/`: one study page and study record for each dated experiment in `ml/experiments/`.
+- `docs/topics/weight-space-programming/`: the weight-space programming concept page and its record (moved from `docs/open/` on 2026-11-26).
+- `docs/topics/direction/`: What comes next; its record links each open direction to its owner.
 - `docs/topics/system-architecture/index.md`: technical component and deployment boundaries.
 - `docs/topics/catalog-data/index.md`: Catalog & data, combining catalog rules, schema and historical provenance for readers.
 - `docs/topics/synthetic-clients/index.md`, `docs/topics/review-dataset/index.md`, `docs/topics/fsrs-training/index.md`: producer model (FSRS hidden memory; the multiplicative model is historical), telemetry/grading contract and parameter fitting/evaluation, respectively.
@@ -325,7 +329,28 @@ python -m venv .build/docs-env
 .build/docs-env/Scripts/python.exe .docs-kit/docsite.py lint --project . --strict
 ```
 
-On POSIX, use `.build/docs-env/bin/python` for the same commands. The kit is pinned
+On POSIX, use `.build/docs-env/bin/python` for the same commands.
+
+Several pages are generated or carry generated figures. Each generator has a
+`--check` mode that fails when the file on disk differs; run them with the
+application environment (they import `numpy`, `pandas`, `fsrs` or the
+`tempo_ml` package) from the repository root after changing a page, its
+record's numbers or their inputs:
+
+```bash
+for g in app-practice/board_figures.py catalog-data/catalog_figures.py \
+         fsrs-memory/fsrs_memory_figures.py move-recall/draw_figures.py \
+         session-grading/page_figures.py synthetic-clients/figures.py \
+         system-architecture/build_page.py fsrs-training/build_page.py \
+         study-fsrs-memory/build_page.py weight-space-programming/figures.py \
+         direction/build_page.py; do
+  python docs/topics/$g --check || echo "out of date: $g"
+done
+```
+
+Each topic record says how to regenerate its page. The kit's optional
+`[[checks]]` table could run these on every push; that is still the owner's
+choice ([kit 5.5.1 optional choices](#kit-551-optional-choices)). The kit is pinned
 at `e0433b475721bc99cb5e86227b026141c78b39b1` (`v5.5.1`, moved from 5.0.0
 `25c058d` on 2026-11-25); its requirements file declares
 the documentation dependencies. The [worklog](worklog.md#2026-11-15-relocate-the-kit-audit)
@@ -349,8 +374,9 @@ The [GitHub Pages workflow](../.github/workflows/pages.yml) checks out the pinne
 `reference_listing = true` enables kit 5's automatic Reference section, as
 requested on 2026-11-15. Tracked Markdown records, project setup and experiment
 summaries are listed there using the kit's normal eligibility rules. The
-starter Guide page and its source record have been removed. Home and eight
-curated TEMPO overviews form the main navigation; [the reading index](index.md#reading-order)
+starter Guide page and its source record have been removed. Home and the
+fourteen pages of the 2026-11-26 refactor (explanation and setup, studies,
+supporting, direction) form the main navigation; [the reading index](index.md#reading-order)
 defines their order and which canonical records each overview explains. A local build or commit is
 not a GitHub Pages deployment.
 
@@ -391,9 +417,12 @@ the upgrade.
 
 ### Source audit and topic coverage
 
-The eight canonical topic folders are `app-practice`, `system-architecture`,
-`catalog-data`, `synthetic-clients`, `review-dataset`, `session-grading`,
-`move-recall` and `fsrs-training`. Each
+Since the 2026-11-26 site refactor there are fourteen topic folders with a
+page: the explanation topics `app-practice`, `catalog-data`, `fsrs-memory`,
+`move-recall`, `session-grading`, `synthetic-clients`, `review-dataset`,
+`system-architecture` and `fsrs-training`; the studies
+`study-multiplicative-memory`, `study-fsrs-memory` and `study-move-recall`;
+`weight-space-programming`; and `direction`. The original eight topics each
 has a human `index.md` and scoped source-to-topic coverage in its canonical
 record. Historical library provenance is a supporting Catalog & Data record;
 product acceptance is `docs/open/product-backlog.md`; package setup is

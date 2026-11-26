@@ -268,22 +268,17 @@ at the others.
 
 ## 6. Conflicts between records found while writing
 
-Checked on 2026-11-25 against the records at `54c6d0c`. Other authors were
-correcting these records at the time, so this list may be out of date; it is
-not corrected here because each item sits in another owner's record.
+Found on 2026-11-25 at `54c6d0c` and rechecked on 2026-11-26 after the
+site refactor merged every page (`8000715`):
 
-- [FSRS training record](../fsrs-training/fsrs-training.md) says
-  `backend/fitted_global.csv` holds the first-run weights of the removed
-  simulator. Since `fd3fe89` it holds the per-move A1c-pass fit (section 2).
-- [Session grading, section 1](../session-grading/session-grading.md#1-scope-and-status)
-  says the app's weights were graded with the earlier rule; the A1c-pass fit
-  was trained under the decided rule.
-- [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior)
-  and [session grading 4.1](../session-grading/session-grading.md#41-hints-after-mistakes)
-  describe one hint after the first mistake; the source and the project
-  context show up to four.
-- [Recall-target mismatch](../../open/recall-target-mismatch.md) is routed as
-  open while the move recall record says it answers its unresolved choice.
+- Fixed in their owning records: the FSRS training record and session
+  grading section 1 now say that `backend/fitted_global.csv` holds the
+  per-move A1c-pass fit since `fd3fe89`; App & Practice and
+  [session grading 4.1](../session-grading/session-grading.md#41-hints-after-mistakes)
+  now describe up to four hints and an end at the fifth mistake.
+- Still open: [recall-target mismatch](../../open/recall-target-mismatch.md)
+  is routed as open while the move recall record says the per-move decision
+  answers its unresolved choice. Closing it is the owner's decision.
 
 ## 7. Page presentation and numeric sources
 

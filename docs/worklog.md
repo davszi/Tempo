@@ -2,6 +2,28 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Update the shared records for the refactored site
+
+After all fourteen pages merged, the shared records that page authors were
+not allowed to edit now describe the new site:
+
+- `docs/index.md`: the reading order lists the fourteen pages in their four
+  groups with each page's canonical record; the merges-and-splits section
+  says where the earlier grade rule, the study results, FSRS memory and the
+  open directions now live; the move recall entry no longer says "no page
+  yet".
+- `docs/PROJECT_CONTEXT.md`: the repository map names the new topic folders,
+  the documentation setup lists the eleven page generators and their
+  `--check` command, and the hosting section counts the new navigation.
+- `docs/topics/direction/direction.md` section 6: rechecked; three of the
+  four record conflicts found on 2026-11-25 are fixed in their owning
+  records, and the open `recall-target-mismatch` route remains for the
+  owner.
+
+Checks: all eleven generator `--check` runs pass; documentation build and
+`lint --strict` (0 errors, 0 warnings). The commit hash is assigned by this
+entry's landing commit.
+
 ## 2026-11-26 Add the "What comes next" direction page
 
 Merged `page/direction` (`1656e94`, `9920c3c`). New page and record
