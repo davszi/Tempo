@@ -24,5 +24,113 @@
       "svg = svg.replace('<defs>', '<defs>\\n<style>' + styles + '</style>', 1) + '\\n'",
       "Path(output).write_text(svg, encoding='utf-8', newline='\\n')"
     ]
+  },
+  "chess-piece-wK.svg": {
+    "source": "docs/figures/chess-piece-wK.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-wQ.svg": {
+    "source": "docs/figures/chess-piece-wQ.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-wR.svg": {
+    "source": "docs/figures/chess-piece-wR.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-wB.svg": {
+    "source": "docs/figures/chess-piece-wB.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-wN.svg": {
+    "source": "docs/figures/chess-piece-wN.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-wP.svg": {
+    "source": "docs/figures/chess-piece-wP.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-bK.svg": {
+    "source": "docs/figures/chess-piece-bK.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-bQ.svg": {
+    "source": "docs/figures/chess-piece-bQ.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-bR.svg": {
+    "source": "docs/figures/chess-piece-bR.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-bB.svg": {
+    "source": "docs/figures/chess-piece-bB.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-bN.svg": {
+    "source": "docs/figures/chess-piece-bN.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
+  },
+  "chess-piece-bP.svg": {
+    "source": "docs/figures/chess-piece-bP.svg",
+    "generator": "docs/topics/app-practice/board_figures.py",
+    "inputs": [
+      "frontend/src/assets/pieces.json",
+      "frontend/src/lib/appearance.ts"
+    ],
+    "generation": "Chunky piece by RhosGFX (CC0, from the Lichess project): set rhosgfx of the app's pieces.json with the app's Forest theme colours as literal fills. Placed by the board drawings on learning-and-repeating.html; the generator's --check compares."
   }
 }

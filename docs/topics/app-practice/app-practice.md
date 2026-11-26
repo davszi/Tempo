@@ -4,7 +4,7 @@
 
 The React application in `frontend/` uses the Python HTTP API in `backend/web.py`. It loads the SQLite opening catalog and browser player's repertoire, starts Learning and Repeating sessions, submits moves, and shows the saved schedule and review history. This describes source at `788e06039dd2869b23261dd80ea8fc49367ab33c`, inspected on 2026-11-15; it does not settle product choices left open in [project context](../../PROJECT_CONTEXT.md).
 
-The browser currently lets the player choose a review line and shows an arrow after the first review mistake. Both behaviors conflict with the settled Repeating contract. [Unresolved Repeating behavior](#unresolved-repeating-behavior) records the differences and decision needed.
+The browser currently lets the player choose a review line and, since `42a6810`, shows the expected move as an arrow after each of the first four mistakes in a review. Both behaviors conflict with the settled Repeating contract. [Unresolved Repeating behavior](#unresolved-repeating-behavior) records the differences and decision needed.
 
 ## Scope and ownership
 
@@ -52,7 +52,7 @@ rule; the API and saved lesson progress still store half-move indices
 
 - **Dashboard:** due-review actions, unfinished lessons, and a selectable 30-day schedule with overdue lines grouped into today. It displays saved due dates; it does not simulate future reviews or refitting.
 - **Learning:** search by family, variation or ECO code; filter White, Black or all families; open a family to select a learnable variation. Family previews use a shortest catalog line. Only leaf lines can start Learning; [opening catalog structure](../catalog-data/catalog-data.md) owns that rule and distinguishing labels for same-name lines.
-- **Lesson:** the browser automatically uses the family's side. Learning shows an arrow and move notation, accepts click, keyboard and drag interactions, offers promotion pieces, and animates the opponent's reply after a correct move. Wrong moves leave the position unchanged. Completion marks the line learned and refreshes repertoire data. Related variations are ranked by shared opening plies, then length; the next suggestion is the first unlearned line in that order.
+- **Lesson:** the browser automatically uses the family's side. Learning shows an arrow and move notation, accepts click, keyboard and drag interactions, offers promotion pieces, and shows the opponent's reply together with a correct move. Wrong moves leave the position unchanged. Completion marks the line learned and refreshes repertoire data. Related variations are ranked by shared opening plies, then length; the next suggestion is the first unlearned line in that order.
 - **Repeating:** the main Start review action asks the planner for a due line. The browser selects its family's side automatically. Per-line Review and Practise actions also start a chosen repertoire line, including one not yet due once it has had its first review. Since `42a6810`, each of the first four mistakes reveals the expected move with an arrow, and only that move is accepted until it is played; illegal moves are ignored. A fifth mistake ends the review with a prompt whose only action is Learn this line again, which closes the review as Again before starting Learning. The backend accepts early closure after any recorded mistake; the browser offers it after the fifth. The Repeating page's introduction states the four-hint limit.
 - **Repertoire:** since 2026-11-17, a grid of the opening families the player has started (a learned line or an unfinished local lesson), in the Learning page's card style: the family's preview board, lines learned out of the family's learnable lines, the weakest current recall, and due, in-progress or next-test chips. Tabs filter families (all, with a due line, all learned lines fresh, with a lesson in progress); search covers family, line names and ECO; side chips filter White or Black. Families with due lines come first, then the soonest next review. Opening a family (`#/repertoire/<encoded family name>`) shows a page laid out like the Learning family page: its line list puts learned lines first (most urgent first, each with its recall bar, "% recall now" and due chip), then lessons in progress, then the family's other lines. The selected item's panel shows, for a learned line, the memory status, Review now or Practise early, Learn again, board, moves, learned/last/next review dates, memory strength and review history; for a lesson, its progress with Continue and Start over; for any other line, Start learning.
 - **Settings:** nine themes and six recoloured Lichess piece sets, with credits. Desktop navigation has a Settings control; mobile navigation includes Settings directly. The current shell has no mobile drawer.
@@ -60,6 +60,8 @@ rule; the API and saved lesson progress still store half-move indices
 The backend still accepts White, Black or Both sessions. The browser exposes no side choice: `App.startLearning` and `App.startReview` use `family_side`. This UI choice is implemented behavior, not a newly settled product rule.
 
 ## Identity and persistence
+
+Since `4754804` a player can also create an account and sign in; `backend/web.py:99–107` makes a signed-in player always act as their account. A guest request uses the browser's `player_id` instead, and a guest ID that belongs to a registered account is refused with 401. This section describes the guest identity; accounts are not otherwise covered by this record yet.
 
 `frontend/src/lib/practiceApi.ts` creates a UUID in browser `localStorage` under `tempo-player` and sends it as `player_id` on every POST. This is a local demo identity, not authentication or an account system. Clearing it selects a new player identity; it does not delete the old player's SQLite records.
 
@@ -70,14 +72,16 @@ SQLite owns learned lines, move attempts, completed reviews and schedules. `temp
 ### Saved lessons and interrupted sessions
 
 `LessonPage.submit` saves a Learning position only after a correct,
-non-final server response. It stores `{ply, total, side, at}` by line ID,
-where `at` is browser time. Starting a lesson and making only wrong attempts
+non-final server response. It stores `{ply, total, side, at, withoutHints}` by
+line ID, where `at` is browser time (`frontend/src/lib/progress.ts:5`,
+`LessonPage.tsx:97–99`). Starting a lesson and making only wrong attempts
 does not create a save. Completion clears the save; Start over clears it
 before opening the new session. Re-learning a previously learned line does
 not reset its existing schedule or first learned date.
 
 `App.startLearning` resumes only when the saved side matches the current
-family side. The controller requires a nonzero saved index to be inside the
+family side; a lesson saved without hints resumes without hints
+(`App.tsx:122–123`). The controller requires a nonzero saved index to be inside the
 line and on the selected player's turn (any ply for Both). This validates
 an index, not a replay of prior browser attempts. The new session's timer
 starts afresh; the old attempts stay attached to their original session.
@@ -117,11 +121,56 @@ The explicit Lesson Back path clears the App session and is distinct from
 shell/hash navigation. Correcting return synchronization is unfinished app
 work; this documentation pass does not alter it.
 
+## What one session saves
+
+Checked against source at `54c6d0c` on 2026-11-25. All rows go to the
+SQLite file through `backend/store.py`; `practice_events` and `player_lines`
+are defined in its schema (`store.py:39–64`).
+
+- **Planner start.** The normal Start review action asks `MLController.suggest`
+  (`backend/ml_controller.py:13–24`) for a line. It picks the due line with the
+  earliest due time (`MLEngine.select_line`, `backend/ml_engine.py:102–108`)
+  and writes one `line_suggested` row. A chosen-line review writes none.
+- **Every attempt the server sees.** `PracticeController.submit_move`
+  (`backend/practice_controller.py:203–246`) writes one `move_attempted` row per
+  attempt, right or wrong, with mode, side, `move_index`, `is_correct` and the
+  attempt's browser-measured `response_time_ms`. The
+  [session grading record](../session-grading/session-grading.md) owns how that
+  time is measured and used. An illegal move that the browser ignores reaches
+  the server as nothing and writes nothing.
+- **Completion, in the same transaction as the final attempt.** A Learning
+  session that completes a line not yet in the repertoire inserts its
+  `player_lines` row: `learned_at`, an empty FSRS card and `next_review_at` at
+  04:00 on the player's next local day (`MLController.initialize_progress`,
+  `ml_controller.py:26–40`; `first_review_due`, `ml_engine.py:32–43`). Learning
+  a line that is already in the repertoire changes nothing in `player_lines`. A
+  Repeating session grades the review from its attempts, updates the FSRS card,
+  `last_reviewed_at` and `next_review_at` (`MLController.complete_review`,
+  `ml_controller.py:42–63`). Both then write one `session_completed` row, with
+  the grade for a review.
+- **Early close.** Choosing Learn this line again after a review mistake calls
+  `abandon_review` (`practice_controller.py:108–129`): it saves Again, updates
+  the schedule and writes `session_completed` before deleting the session.
+- **Leaving.** Rows already written stay. Nothing else is written: no
+  `session_completed` row and no schedule change.
+
+A worked example on the human page uses the learnable catalog line 2446,
+“Italian Game: Giuoco Pianissimo, Normal” (C50, White family), whose moves are
+`e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 f8c5`: 8 half-moves, 4 of them White's.
+Played as White, the player's moves have `move_index` 0, 2, 4 and 6; each
+correct move advances the index by two, because the session also plays
+Black's reply. The line, its moves and its leaf status were read from
+`backend/tempo_demo.sqlite` on 2026-11-25. Its example attempts are a
+construction from the code, not a recorded session.
+
 ## Board input and feedback
 
 `ChessBoard` draws the position reconstructed by `learning.positionAt` from
 the server's prescribed `played_moves`; the browser does not optimistically
-play an attempted move. White is at the bottom except in Black sessions.
+play an attempted move. The one exception, since `42a6810`, is the line's
+final player move: when the attempt equals the line's move, `LessonPage.submit`
+shows it while the server confirms it (`frontend/src/components/LessonPage.tsx:78–83`).
+White is at the bottom except in Black sessions.
 For Black, the server includes White's initial move automatically. Both-side
 sessions start at zero and advance one ply; single-side sessions advance by
 two, capped at the line end, including the opponent's reply.
@@ -137,27 +186,34 @@ two, capped at the line end, including the opponent's reply.
 - A pawn aimed at its promotion rank opens Queen/Rook/Bishop/Knight buttons
   before sending UCI with a suffix. Cancel clears that choice. Castling uses
   the king's from/to squares; reconstruction through `chess.js` moves the rook.
-- Input is blocked while a request, Learning reply animation, promotion
-  choice or second-mistake decision is pending, and after completion.
+- Input is blocked while a request or promotion choice is pending, while the
+  relearn prompt after the fifth review mistake is shown, and after completion.
 
-The live lesson sends coordinate UCI directly. It does not use `chess.js` to
-filter attempted legal destinations, and the controller checks exact equality
-with the expected UCI string rather than applying a chess legality engine.
-An off-repertoire or illegal coordinate attempt is therefore simply wrong:
-it records an incorrect attempt, leaves the position unchanged, clears the
-selection and shakes the board. The hint does not physically prevent a wrong
+Since `42a6810` the browser lists the legal moves of the shown position with
+`chess.js` and ignores an illegal attempt without sending it
+(`LessonPage.tsx:55–56,76`). A legal attempt goes to the server as coordinate
+UCI, and the controller checks exact equality with the line's UCI string
+(`practice_controller.py:209`); no chess engine judges whether the move is
+good. A legal move from another line is therefore wrong: it records an
+incorrect attempt, leaves the position unchanged, clears the selection and
+shakes the board. In Learning the arrow does not prevent a wrong legal
 attempt from being submitted.
 
-After a correct Learning response that includes an opponent reply, the UI
-shows the player's move first and waits 450 ms before showing the reply.
-Repeating updates immediately. First-mistake hints and the second-mistake
-choice are local lesson state; the backend returns `expected_move` after
-every wrong Repeating attempt and grades from persisted attempts. Re-learning
-from that choice first closes the review as Again, then requests fresh
-Learning. Continuing hides further hints in that mounted lesson and brings
-a prompt with only the Learn this line again button after two additional mistakes. The player only
-returns to Learning by choosing to learn the line again. UI copy
-such as “no hints” does not override these implemented behaviors.
+A correct response that includes the opponent's reply shows the position
+after that reply at once; the 450 ms Learning reply delay of the `c12eb50`
+rebuild was removed in `41f1cb0`. Review hints and the relearn prompt are
+local lesson state (`REVIEW_HINT_LIMIT = 4`, `LessonPage.tsx:14,35,110–121`).
+The backend returns `expected_move` after every wrong Repeating attempt
+(`practice_controller.py:243–246`) and grades from persisted attempts. After
+each of the first four mistakes in a review the browser draws that move as an
+arrow and accepts only that move until it is played, so each hint belongs to a
+different move. The count covers the whole review, not one move. The fifth
+mistake ends play with a prompt whose only action is Learn this line again
+(`LessonPage.tsx:214–219`); it first closes the review as Again through
+`review/abandon`, then starts Learning. Learning without hints (“Practise
+without hints”) reveals the move after a mistake in the same way, with no
+limit. UI copy such as “Recall without hints” does not override these
+implemented behaviors.
 
 ## HTTP interface
 
@@ -246,15 +302,15 @@ are owned by [System Architecture](../system-architecture/system-architecture.md
 
 **Question:** should Repeating retain the settled requirements in [project context](../../PROJECT_CONTEXT.md#9-the-earlier-prototype), or should the merged browser behavior become an explicitly revised contract?
 
-Verified source at `788e060` shows two deviations:
+Source first checked at `788e060` and rechecked at `54c6d0c` on 2026-11-25 shows two deviations:
 
-- **Line selection:** `PracticeController.start_review_line` (`backend/practice_controller.py:72–85`) and `/api/review/line` allow a player to choose a learned line. Dashboard cards, the queue, repertoire, family page and Learning completion call this path. Only the normal Start review action records a planner suggestion through `MLController.suggest`.
-- **Hints:** `PracticeController.submit_move` (`backend/practice_controller.py:218–221`) returns the expected move after a wrong Repeating attempt. `LessonPage` (`frontend/src/components/LessonPage.tsx:48–49,87–99`) uses it for the first-mistake arrow and notation. The settled contract says no hints and no arrows.
+- **Line selection:** `PracticeController.start_review_line` (`backend/practice_controller.py:88–106`) and `/api/review/line` allow a player to choose a learned line. The Review or Practise button on dashboard line cards (`MemCard`, `frontend/src/components/common.tsx:76`), the Review button on review-queue rows (`MemRow`, `common.tsx:87`), Review without hints on the family page (`FamilyPage.tsx:54`) and Review now or Practise early on the repertoire page (`RepertoirePage.tsx:216`) call this path. Before a line's first review is due, the browser runs Learning without hints instead, which leaves the schedule alone (`App.tsx:143–149`). A chosen-line review of a line that has had its first review is graded and reschedules the line. Only the normal Start review action records a planner suggestion through `MLController.suggest`.
+- **Hints:** `PracticeController.submit_move` (`backend/practice_controller.py:243–246`) returns the expected move after a wrong Repeating attempt. `LessonPage` (`frontend/src/components/LessonPage.tsx:14,35,110–121`) draws it as an arrow after each of the first four mistakes in a review and ends the review at the fifth, as [board input and feedback](#board-input-and-feedback) describes. The settled contract says no hints and no arrows.
 
 Options:
 
 - Restore the settled contract: planner selection only for Repeating and retry feedback without revealing the move. Keep line choice and arrows in Learning.
-- Explicitly revise the product contract to permit chosen-line reviews and a first-mistake hint, documenting the effect on graded review telemetry.
+- Explicitly revise the product contract to permit chosen-line reviews and up to four review hints, documenting the effect on graded review telemetry.
 - Keep strict planner-selected Repeating and design a separate optional guided practice flow, deciding whether its telemetry updates the same schedule.
 
 Recommendation: restore the settled contract unless the user explicitly chooses revised behavior. No source change is made by this documentation pass. The implementation decision and any changed review acceptance checks wait on that answer; no inspected record explicitly supersedes the settled contract. The product to-do requesting direct Repeating access is also in conflict and must be resolved with it.
@@ -329,27 +385,46 @@ Historical checks remain in [the worklog](../../worklog.md):
 
 ## Human overview and figure sources
 
-The requested App & Practice human page consolidates the former browser and
-whole-flow overview under this record; since 2026-11-25 it is published as
-`learning-and-repeating.html` (formerly `whole-flow.html`, with no redirect)
-while the source topic stays `app-practice`. The existing
-`catalog`, `learning-to-schedule` and `present-and-inspect` page anchors remain
-reader entrypoints. Architecture owns components/deployment/schedule mechanics;
-Catalog & Data owns catalog preparation and provenance; offline training has
-its own records. The reader page can explain the complete app journey without
-copying their full specifications.
+The human page `learning-and-repeating.html` (formerly `whole-flow.html`, with
+no redirect) explains this record for a chess player; the source topic stays
+`app-practice`. Since 2026-11-25 its chapters are:
 
-The earlier overview's source-authored HTML diagrams are their own generators.
-Its practice sequence used `backend/practice_controller.py`,
-`backend/ml_controller.py` and `frontend/src/App.tsx` at `dab04ac`; its storage
-boundary used `frontend/src/lib/practiceApi.ts`, `progress.ts`, `appearance.ts`,
-the controller and schema record. These are historical source pins, not fresh
-runtime measurements. The current record's audited source pin is `788e060`.
-The storage figure must distinguish browser-local unfinished Learning,
-process-local active sessions and durable SQLite progress.
+| Chapter id | Teaches | Former anchors kept on it |
+|---|---|---|
+| `two-modes` | Learning and Repeating as the settled building blocks | `catalog`, `tempo-end-to-end-flow`, `prepare-the-catalog-and-weights` |
+| `board-input` | How a played move is checked before it lands | (same id) |
+| `open-difference` | Where the app differs from the settled Repeating rule | (new) |
+| `learning-to-schedule` | What one session saves, from first move to schedule | `from-learning-to-the-next-review`, `present-and-inspect`, `run-inspect-and-explain-the-training-data`, `requests-and-memory` |
+| `resume-and-identity` | How an unfinished lesson resumes | `storage-boundaries`, `lesson-resume` |
 
-Numeric ledger: 30 days is the implemented display horizon, 450 ms is a UI
-delay, 5 px is a drag threshold, and 60,000 ms is the browser clock refresh.
-They are source constants, not measured latency or recall accuracy. Local
-ports 8000/5173 and startup commands are configuration owned by project context.
-Historical experiments and app checks retain their original dates and scopes.
+Run commands moved to [project context](../../PROJECT_CONTEXT.md#build-and-review);
+HTTP, field and display details stay in this record. Architecture owns
+components, deployment and schedule mechanics; Catalog & Data owns catalog
+preparation and provenance; FSRS and grading have their own pages.
+
+The page's diagrams, tables and slide faces are source-authored HTML and
+inline SVG: the page source is their generator. Their inputs are this record's
+sections named in each caption, the source files they cite at `54c6d0c`, and
+the worked-example line 2446 from [what one session saves](#what-one-session-saves).
+
+The three chess boards are generated. The page marks each one with
+`<!-- board:NAME -->` and `<!-- /board -->`, and
+[`board_figures.py`](board_figures.py) writes the inline SVG between the marks.
+It also writes the twelve piece images that the boards place,
+[wK](../../figures/chess-piece-wK.svg), [wQ](../../figures/chess-piece-wQ.svg), [wR](../../figures/chess-piece-wR.svg), [wB](../../figures/chess-piece-wB.svg), [wN](../../figures/chess-piece-wN.svg), [wP](../../figures/chess-piece-wP.svg), [bK](../../figures/chess-piece-bK.svg), [bQ](../../figures/chess-piece-bQ.svg), [bR](../../figures/chess-piece-bR.svg), [bB](../../figures/chess-piece-bB.svg), [bN](../../figures/chess-piece-bN.svg), [bP](../../figures/chess-piece-bP.svg): the “Chunky” piece set by RhosGFX (CC0, from the Lichess
+project), set `rhosgfx` of `frontend/src/assets/pieces.json`, with the app's
+Forest theme colours from `frontend/src/lib/appearance.ts`. Regenerate from
+the repository root with `python docs/topics/app-practice/board_figures.py`;
+`--check` compares without writing and exits 1 when the page or a piece file
+is out of date. `docs/figures/manifest.json` lists the piece files as `chess-piece-<code>.svg`. The
+boards are drawings of the implemented rules, not captures of the running app
+and not measurements.
+
+Numeric ledger: 04:00 local time is the first-review rule; four hints and the
+fifth mistake are `REVIEW_HINT_LIMIT = 4`; 8 half-moves, 4 White moves and
+`move_index` 0, 2, 4 and 6 belong to line 2446; 30 days is the implemented
+display horizon, 5 px is a drag threshold, and 60,000 ms is the browser clock
+refresh. They are source constants or catalog facts, not measured latency or
+recall accuracy. Local ports 8000/5173 and startup commands are configuration
+owned by project context. Historical experiments and app checks retain their
+original dates and scopes.

@@ -2,6 +2,30 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Merge the rewritten "Learning and Repeating" page
+
+Merged `page/learning-and-repeating` (`0ac006f`, `f61aaab`). Five chapters
+with slide faces: the two modes on one board, how a move is checked, the
+open difference between the settled Repeating rule and the current app, one
+session from start to saved schedule, and resuming a lesson. Boards are
+drawn by `docs/topics/app-practice/board_figures.py` (`--check`) with the
+app's CC0 "Chunky" pieces as `docs/figures/chess-piece-*.svg`. Record
+corrections against the code at `54c6d0c`: four review hints and an end at
+the fifth mistake (`LessonPage.tsx`, `REVIEW_HINT_LIMIT = 4`), illegal moves
+ignored in the browser, the 450 ms Learning reply delay removed, and a new
+section on what one session saves. The open difference is shown with no
+option chosen.
+
+Coordinator review: hint limit and catalog line 2446
+(`e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 f8c5`) checked against the source and
+seed; boards checked against those moves; all five faces looked at in
+captures at 1600 and 390 px. Checks after the merge: build, `--check`,
+`--check-reader`, `board_figures.py --check`, backend (41 OK), `ml`
+(73 passed), frontend (18 passed), browser face and text-size checks.
+`lint --strict` errors left: links to `fsrs-memory.html` and
+`study-move-recall.html`, not merged yet. The commit hash is assigned by
+this entry's landing commit.
+
 ## 2026-11-26 Merge the rewritten "The opening catalog" page
 
 Merged `page/opening-catalog` (`b898b46`, `ce6d23e`). Six chapters with
