@@ -2,6 +2,28 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Merge the rewritten "The opening catalog" page
+
+Merged `page/opening-catalog` (`b898b46`, `ce6d23e`). Six chapters with
+slide faces: provenance, the line tree (Alekhine Defense), the catalog's
+shape (new), family and session sides (new), the four tables with the seed's
+rows for line 982, and line identity through an update. Figures come from
+`docs/topics/catalog-data/catalog_figures.py` (`--check`), which reads the
+seed read-only and asserts every stated count. The record gains a dated
+section "Catalog shape and figures (2026-11-25)" and records the account
+tables (`users`, `auth_sessions`, `password_resets`) in the same database.
+
+Coordinator review: recounted from `backend/tempo_demo.sqlite`: 82
+families; top five 293, 234, 216, 179 and 160 lines (1,082); median 10;
+17 one-line families; 43 White families with 1,279 lines and 39 Black with
+1,440; 1,889 leaves and 945 roots; 21 practice events for line 982. All
+six faces looked at in captures at 1600 and 390 px. Checks after the merge:
+build, `--check`, `--check-reader`, `catalog_figures.py --check`, backend
+(41 OK), `ml` (73 passed), frontend (18 passed), browser face and
+text-size checks. `lint --strict` errors left: the move-recall page's links
+to pages not merged yet. The commit hash is assigned by this entry's
+landing commit.
+
 ## 2026-11-26 Merge the rewritten "Grading a review" page
 
 Merged `page/session-grading` (`a0dc611`, `f64e563`). Eight chapters with
