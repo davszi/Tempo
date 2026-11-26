@@ -2,6 +2,34 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Make "Weight-space programming" an explanation page
+
+Merged `page/weight-space-programming` (`45b0312`). The concept note moved
+from `docs/open/weight-space-programming.md` to
+`docs/topics/weight-space-programming/weight-space-programming.md` (record,
+published as `weight-space-programming-record.html`); `OPEN.md` routes to
+the new path. The new page has five chapters with slide faces: the idea,
+the one-neuron worked example, the workflow, writing against fitting, and
+the evidence so far. Figures come from `figures.py` (`--check`). It stays a
+concept proposal with no Tempo implementation or experiment; the source
+check of 2026-11-25 quotes the two external reports without their numbers.
+
+`worklog_links_checked_from` moves from 2026-11-16 to 2026-11-17, so the
+2026-11-16 worklog entry keeps its original link to the note's old path.
+The owner was offered a hidden placeholder page instead; no reply was
+given, and this reversible setting was chosen as recommended.
+
+At the merge, `docs/figures/manifest.json` conflicted on the
+weight-space figure entry; the branch's generated entry is kept.
+
+Coordinator review: the worked example recomputes (max(0, 1 * x - 2) is 0,
+0 and 3 at inputs 1, 2 and 5). All five faces looked at in captures at
+1600 and 390 px. Checks after the merge: build, `--check`,
+`--check-reader`, `figures.py --check`, backend (41 OK), `ml` (73 passed),
+frontend (18 passed), browser face and text-size checks. `lint --strict`
+errors left: links to `direction.html`, not merged yet. The commit hash is
+assigned by this entry's landing commit.
+
 ## 2026-11-26 Add the study page "Line-level or per-move recall"
 
 Merged `page/study-move-recall` (`f924741`). New study page and record
