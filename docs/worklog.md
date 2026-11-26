@@ -2,6 +2,27 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Rebuild the home page as the site overview
+
+Merged `page/home` (`3013fa1`). The home page now states what TEMPO is and
+today's honest state, draws the practice loop as one figure (learn, review,
+grade, FSRS update, next due line, with the offline fit on simulated
+players feeding the weights), summarises where things stand from the
+direction page, and routes readers through the fourteen pages in reading
+order with each page's takeaway taken from its own lead or face title. The
+study cards give each study's one-line answer with its synthetic scope.
+The page owns no facts (`page_only`); every number on it is on a linked
+page and in that page's record. The kit's automatic site-map marker is
+removed in favour of the page's own cards: its thumbnails rendered text at
+3.6 to 5.3 px. The kit's optional `home.css` is replaced by
+`docs/topics/home/home-page.css`.
+
+Coordinator review: full-page captures at 1600 and 390 px looked at. Checks
+after the merge: build, `--check`, `--check-reader` (14 reader pages),
+`lint --strict` (0 errors, 0 warnings), backend (41 OK), `ml` (73 passed),
+frontend (18 passed), browser text-size and layout checks at both widths.
+The commit hash is assigned by this entry's landing commit.
+
 ## 2026-11-26 Update the shared records for the refactored site
 
 After all fourteen pages merged, the shared records that page authors were
