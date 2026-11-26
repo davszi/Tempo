@@ -422,19 +422,26 @@ db.close()
 
 ## Catalog and data overview sources
 
-The requested `opening-catalog.html` combines a human overview of catalog
-provenance, the current line tree and the four-table practice-data model.
-This record owns catalog rationale, field mappings, storage operations and
-migration. `provenance.md` retains the historical classifier and side evidence
-inside the same topic. That is retired tooling, not a current import command. Plans,
-checks and full evidence remain in Reference rather than separate main pages.
+The requested `opening-catalog.html` explains, in six chapters, where the
+lines come from, the line tree and learnability, the catalog's shape, family
+and session sides, the four practice tables and how updates keep a line's
+identity. This record owns catalog rationale, field mappings, storage
+operations and migration. `provenance.md` retains the historical classifier
+and side evidence inside the same topic. That is retired tooling, not a
+current import command. Plans, checks and full evidence remain in Reference
+rather than separate main pages.
 
-The source-authored HTML figures in `index.md` are their own generators. The
-relationship diagram uses the field mapping retained here and `backend/store.py` at
-`dab04ac`; its arrows mean foreign-key references, with the composite
-`player_lines` key shown explicitly. There is no players table. The runtime
-practice-data sequence uses the retained schema mapping and controller sources at the
-same pin.
+The page's data drawings (Figures 1 to 7 and 9) are inline SVG written by
+`docs/topics/catalog-data/catalog_figures.py` into marked regions of
+`index.md`. Its input is the seed catalog identified below; it checks the
+seed's SHA-256, asserts every number listed under
+[catalog shape and figures](#catalog-shape-and-figures-2026-11-25) and fails
+when one differs. Its `--check` option compares the page with fresh drawings
+without writing. Figure 8, the `add_line` steps, is source-authored HTML in
+`index.md` and is its own generator; it follows
+[storage operations](#storage-operations-and-constraints). The schema drawing
+uses the field mapping retained here; its arrows mean foreign-key references,
+with the composite `player_lines` key shown explicitly.
 
 A read-only SQLite query on 2026-11-15 supplied the illustrated tree example.
 The input SHA-256 is
@@ -468,6 +475,138 @@ already recorded in decision 8. Four tables and their primary/foreign keys
 come from database-schema. Example line IDs and the four-child claim come
 from the exact query above. These are seed facts, not counts guaranteed for
 every user's modified database. No experimental result is changed.
+
+## Catalog shape and figures (2026-11-25)
+
+A read-only query on 2026-11-25 supplied the numbers and rows that the page's
+drawings show. Input: `backend/tempo_demo.sqlite`, SHA-256
+`5eb848f110d5f3634344b854038a4482a16c7d2ecc7da782b01c2b326188eaa0`, the same
+seed as the [read-only seed verification](#read-only-seed-verification-on-2026-11-15);
+the worktree was at `54c6d0c`. The connection used `mode=ro`; no backend code
+ran. These are counts over catalog data, not measurements, and they hold for
+the committed seed, not for a locally modified database. Reproduce with
+`python docs/topics/catalog-data/catalog_figures.py --check` from the
+repository root with the documentation interpreter; `load()` in that file
+holds the queries.
+
+The file holds only the four tables of [the schema](#schema): no account
+tables, 2 `player_lines` rows (one demo player, lines 982 and 983) and 34
+`practice_events` rows.
+
+| Quantity | Value |
+|---|---|
+| Lines; families | 2,719; 82 |
+| Families and lines by side | White 43 families, 1,279 lines; Black 39 families, 1,440 lines |
+| Lines with a parent; roots | 1,774; 945 |
+| Leaves; headings | 1,889; 830 |
+| Links from a line to its root | 0: 945, 1: 504, 2: 467, 3: 334, 4: 191, 5: 129, 6: 73, 7: 40, 8: 22, 9: 12, 10: 2 lines |
+| Leaf length in plies | 7 to 36, median 11; 1,395 of 1,889 leaves are 7 to 14 plies |
+| Heading length in plies | 7 to 28, median 10 |
+| Lines per family | median 10; 17 families have one line; the five largest hold 1,082 lines (39.8%) |
+| Stored moves; distinct move prefixes | 32,511; 7,843 |
+| Names shared by more than one line | 228 names, 751 lines; "Sicilian Defense: Najdorf Variation" names 5 |
+| Longest prefix anywhere in the catalog | 1,820 lines would have a parent, 55 of them in another family |
+
+The last three rows repeat the 2026-11-13 counts of decisions 5 and 7 on the
+current seed; they are unchanged.
+
+Leaves by length in plies (plies: leaves): 7: 196, 8: 194, 9: 188, 10: 195,
+11: 176, 12: 176, 13: 128, 14: 142, 15: 90, 16: 71, 17: 89, 18: 54, 19: 51,
+20: 42, 21: 30, 22: 19, 23: 10, 24: 10, 25: 9, 26: 9, 27: 6, 28: 2, 29: 1,
+36: 1. Headings by length: 7: 114, 8: 114, 9: 119, 10: 83, 11: 83, 12: 69,
+13: 65, 14: 48, 15: 32, 16: 33, 17: 23, 18: 13, 19: 14, 20: 8, 21: 2, 22: 4,
+23: 2, 24: 2, 25: 1, 28: 1. The app counts a line in the player's own moves
+([App & Practice](../app-practice/app-practice.md)): an 11-ply line is six
+moves for White and five for Black.
+
+Lines per family, largest first: Sicilian Defense 293; Queen's Gambit 234;
+Ruy Lopez 216; Italian Game 179; French Defense 160; King's Gambit 128; King's
+Indian Defense 116; Nimzo-Indian Defense 103; English Opening 101; Caro-Kann
+Defense 72; Queen's Indian Defense 72; Semi-Slav Defense 72; Grünfeld Defense
+58; Scotch Game 50; Four Knights Game 48; Slav Defense 45; Benoni Defense 41;
+Blackmar-Diemer Gambit 40; Petrov's Defense 40; Dutch Defense 38; Alekhine
+Defense 36; Queen's Pawn Game 35; Philidor Defense 34; Pterodactyl Defense 33;
+Réti Opening 31; Catalan Opening 29; Scandinavian Defense 27; Tarrasch Defense
+26; Benko Gambit 23; Pirc Defense 23; Neo-Grünfeld Defense 22; Vienna Game 22;
+Bishop's Opening 21; Modern Defense 21; Bogo-Indian Defense 20; King's Indian
+Attack 14; Latvian Gambit 14; Vienna Gambit 14; Indian Defense 11; Ponziani
+Opening 11; Center Game 10; Nimzowitsch Defense 10; Zukertort Opening 10;
+King's Pawn Game 9; Van Geet Opening 8; Bird Opening 7; London System 7; Old
+Indian Defense 6; Rubinstein Opening 6; Grob Opening 5; Hungarian Opening 5;
+Richter-Veresov Attack 5; Blumenfeld Countergambit 4; Danish Gambit 4; English
+Defense 4; Lion Defense 4; Polish Opening 4; Trompowsky Attack 4; Colle System
+3; Torre Attack 3; Van't Kruijs Opening 3; Formation 2; Marienbad System 2; St.
+George Defense 2; Three Knights Opening 2; and one line each for Amar Opening,
+Amsterdam Attack, Barnes Opening, Dresden Opening, Elephant Gambit, Englund
+Gambit, King's Pawn Opening, Kádas Opening, Mexican Defense, Mikenas Defense,
+Nimzo-Larsen Attack, Owen Defense, Pseudo Queen's Indian Defense, Robatsch
+Defense, Sodium Attack, Ware Opening and Zaire Defense.
+
+### The drawn tree: Alekhine Defense, line 982
+
+Line 982, Alekhine Defense (`e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4`), is a root
+of the Black family Alekhine Defense (36 lines). Its subtree holds 14 lines:
+4 headings and 10 leaves. Move notation was converted from the stored UCI
+moves with chess.js 1.4.0, the frontend's dependency; the generator checks that
+each line still has the stored moves and one SAN move per ply.
+
+| Line | Name after "Alekhine Defense: " | Parent | Plies | Kind | Moves added to the parent |
+|---|---|---|---:|---|---|
+| 982 | (Alekhine Defense) | none | 7 | heading | 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.c4 |
+| 995 | Hunt Variation | 982 | 9 | leaf | 4…Nb6 5.c5 |
+| 984 | Exchange Variation | 982 | 9 | heading | 4…Nb6 5.exd6 |
+| 986 | Exchange Variation, Voronezh Variation | 984 | 17 | leaf | 5…cxd6 6.Nc3 g6 7.Be3 Bg7 8.Rc1 O-O 9.b3 |
+| 985 | Exchange Variation, Karpov Variation | 984 | 21 | leaf | 5…cxd6 6.Nc3 g6 7.h3 Bg7 8.Nf3 O-O 9.Be2 Nc6 10.O-O Bf5 11.Bf4 |
+| 987 | Four Pawns Attack | 982 | 9 | heading | 4…Nb6 5.f4 |
+| 994 | Four Pawns Attack, Trifunovic Variation | 987 | 10 | leaf | 5…Bf5 |
+| 992 | Four Pawns Attack, Main Line | 987 | 13 | heading | 5…dxe5 6.fxe5 Nc6 7.Be3 |
+| 993 | Four Pawns Attack, Tartakower Variation | 992 | 22 | leaf | 7…Bf5 8.Nc3 e6 9.Nf3 Qd7 10.Be2 O-O-O 11.O-O Be7 |
+| 990 | Four Pawns Attack, Ilyin-Zhenevsky Variation | 987 | 17 | leaf | 5…dxe5 6.fxe5 Nc6 7.Nf3 Bg4 8.e6 fxe6 9.c5 |
+| 991 | Four Pawns Attack, Korchnoi Variation | 987 | 20 | leaf | 5…dxe5 6.fxe5 Bf5 7.Nc3 e6 8.Nf3 Be7 9.Be2 O-O 10.O-O f6 |
+| 988 | Four Pawns Attack, Cambridge Gambit | 987 | 10 | leaf | 5…g5 |
+| 989 | Four Pawns Attack, Fianchetto Variation | 987 | 10 | leaf | 5…g6 |
+| 996 | Modern Variation, Alekhine Gambit | 982 | 11 | leaf | 4…Nb6 5.Nf3 Bg4 6.Be2 |
+
+Ilyin-Zhenevsky and Korchnoi share 5…dxe5 6.fxe5 with Main Line, but no stored
+line ends there, so all three hang under Four Pawns Attack: the tree has a
+node only for a stored line.
+
+### Session sides on line 995
+
+Line 995, Alekhine Defense: Hunt Variation, is 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.c4
+Nb6 5.c5 (9 plies). `PracticeController._choose_side` in
+`backend/practice_controller.py` starts a Black session at ply 1 and the
+others at ply 0, and a session advances two plies per player move, one for
+Both. So the player makes Black's 4 moves in a Black session, White's 5 in a
+White session and all 9 in a Both session; the app plays the rest. A line of
+fewer than two plies offers only White (`_available_sides`).
+
+### The seed's rows for line 982
+
+Family 1 is Alekhine Defense, side `black`; line 982 is Alekhine Defense, ECO
+B03. The demo player `98c896163585433190ccd843cf20db76` has a `player_lines`
+row for 982: `learned_at` 2026-11-13T09:02:50 UTC, `last_reviewed_at`
+09:03:12, `next_review_at` 09:08:42, and an FSRS card in `fsrs_state`. The 21
+`practice_events` rows for 982, in event-ID order, are a Learning session (4
+move attempts and a completion), a planner suggestion, a Repeating session (4
+attempts and a completion graded Hard) and two Learning sessions of the same
+shape. These events, recorded on 2026-11-13, store session side `white` on
+this Black family: the session side is stored apart from the family side.
+
+## Account tables in the same database
+
+Source inspection at `54c6d0c` on 2026-11-25. Since `4754804`,
+`backend/auth.py` defines `ACCOUNT_SCHEMA`: `users` (`user_id` primary key,
+unique `email`, `name`, `password_hash`, unique `google_sub`, `created_at`),
+`auth_sessions` and `password_resets`. `Accounts.__init__` creates them through
+the store's own write transaction, so they live in the same SQLite file as the
+four catalog and practice tables when the web app runs. A signed-in player's
+`player_id` is their `user_id` (module docstring; `backend/web.py` uses
+`user["user_id"]` for a request with a session cookie); a guest sends a UUID
+that is not a registered account. No foreign key ties `player_id` in
+`player_lines` or `practice_events` to `users`. The committed seed contains
+none of the account tables. [App & Practice](../app-practice/app-practice.md)
+owns the account behaviour.
 
 ## Storage operations and constraints
 
@@ -504,10 +643,12 @@ These are implementation facts, not new runtime or migration test results.
   derived later by the runtime, not stored as extra columns. `add_event`
   serializes supplied timestamps to UTC ISO text with microseconds.
 - Family names and ordered move strings are unique. Catalog name and ECO are
-  required, with no uniqueness constraint on either. There is no players or
-  accounts table: `player_id` is required text, and `(player_id, line_id)` is
-  the progress primary key. The HTTP layer's UUID check is an application
-  boundary, not a database identity/authentication constraint.
+  required, with no uniqueness constraint on either. The four store tables
+  include no players or accounts table: `player_id` is required text, and
+  `(player_id, line_id)` is the progress primary key. The HTTP layer's UUID
+  check is an application boundary, not a database identity/authentication
+  constraint. Since `4754804` the web app also keeps accounts in the same
+  database; see [account tables](#account-tables-in-the-same-database).
 - Table checks restrict family side, event type, mode, optional session side,
   correctness, nonnegative response time and optional FSRS grade. Foreign keys
   connect families, lines, parent lines, events and progress. They do not prove
