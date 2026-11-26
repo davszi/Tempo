@@ -161,3 +161,28 @@
 .ls-chk > small::before {content:"\00d7  "!important;font-weight:700!important;}
 @container (max-width:640px) {.ls-life {grid-template-columns:1fr!important;gap:1em!important;} .ls-mo::after {display:none!important;}}
 .ls-key .ls-tag {font-size:1em!important;}
+
+/* 0. Four lessons: failure, arrow, rule. */
+.ls-lessons {display:grid!important;grid-template-columns:2.2em minmax(0,1fr) 2em minmax(0,1.25fr)!important;gap:.55em .6em!important;align-items:stretch!important;}
+.ls-lh {font:600 .86em/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--dim)!important;align-self:end!important;}
+.ls-ln {display:flex!important;align-items:center!important;justify-content:center!important;font:700 1.5em "IBM Plex Mono",monospace!important;color:var(--ac)!important;}
+.ls-lf {display:flex!important;align-items:center!important;padding:.6em .8em!important;border-radius:8px!important;background:color-mix(in srgb,var(--al) 14%,var(--tile))!important;box-shadow:inset 3px 0 0 var(--al)!important;color:var(--ink)!important;line-height:1.3!important;}
+.ls-lf b {color:var(--al)!important;font-family:"IBM Plex Mono",monospace!important;}
+.ls-la {display:flex!important;align-items:center!important;justify-content:center!important;font-size:1.4em!important;color:var(--dim)!important;}
+.ls-lr {display:flex!important;flex-direction:column!important;justify-content:center!important;gap:.2em!important;padding:.6em .9em!important;border-radius:8px!important;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--rule))!important;background:color-mix(in srgb,var(--ac) 7%,var(--tile))!important;transition:background .2s!important;}
+.ls-lr:hover {background:color-mix(in srgb,var(--ac) 13%,var(--tile))!important;}
+.ls-lr b {font-weight:700!important;font-size:1.08em!important;}
+.ls-lr span {color:var(--sub)!important;line-height:1.3!important;}
+.ls-lr.is-person {border:1.5px solid var(--ac)!important;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 18%,transparent)!important;}
+@container (max-width:640px) {
+  .ls-lessons {grid-template-columns:2em minmax(0,1fr)!important;}
+  .ls-lh {display:none!important;}
+  .ls-ln {grid-row:span 2!important;align-items:flex-start!important;padding-top:.3em!important;}
+  .ls-la {display:none!important;}
+}
+.ls-tag.is-done {border:1.5px solid var(--ac)!important;color:var(--ac)!important;}
+.ls-tag.is-plain {border:1px solid var(--rule)!important;color:var(--sub)!important;}
+.ls-tree.is-done {border:1.5px solid color-mix(in srgb,var(--ac) 55%,var(--rule))!important;background:color-mix(in srgb,var(--ac) 5%,var(--tile))!important;}
+.ls-chk > em {grid-column:2!important;font:500 .9em/1.3 "IBM Plex Mono",monospace!important;font-style:normal!important;color:var(--ac)!important;}
+.ls-chk > em::before {content:"\2192  "!important;}
+.ls-chk > em.is-none {color:var(--dim)!important;}

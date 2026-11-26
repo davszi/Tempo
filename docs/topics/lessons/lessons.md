@@ -18,13 +18,20 @@ the **coordinator** assigns and merges page work; the **owner** decides.
 | Needs seen but not built, each with its decision | [Capability map, "Seen but not built"](../../CAPABILITY_MAP.md#seen-but-not-built) |
 | The dated step-back review and the record fixes | [Worklog](../../worklog.md), entries of 2026-11-26 |
 | Routes to open work | [`docs/open/OPEN.md`](../../open/OPEN.md) |
-| Which failures this page shows, the counts below and the proposed scope as presented | this record |
+| Which failures this page shows, the counts below, the four lessons and what the refactor changed | this record |
 
 Written on 2026-11-26 from the repository at `eb06693`. It reads files and
 Git history only: no experiment, simulator run, training or test was run for
 it. Every count below was made with the command or file named beside it.
 Where it repeats a finding of the step-back review, it was checked again
 against the files; corrections to that review are listed in section 10.
+
+**Updated on 2026-11-26 at `860e1f2`**, after the experiments refactor
+that section 8 describes was approved by the owner and merged. The counts
+of sections 2 to 7 stay as they were at `eb06693`; where a fact has changed
+since, a dated note under it says what changed and in which commit. The
+four lessons the owner wants every contributor to understand are in
+[section 11](#11-four-lessons).
 
 **Cost.** The owner's time spent on cleanup was never recorded, so it is
 **not measured**. This record counts what had to be redone or corrected,
@@ -81,7 +88,12 @@ The package trainer already does the rest of the work both copies repeat:
 215–311 load the cards, read the horizon, split the clients, score the test
 part and write the metrics; only the fitting call differs. The py-fsrs
 `Optimizer` is installed only by the `test` extra
-([`ml/pyproject.toml`](../../../ml/pyproject.toml), line 15).
+([`ml/pyproject.toml`](../../../ml/pyproject.toml), line 15, at `eb06693`).
+
+Since `d615ed6` (2026-11-26) the package does the fit itself:
+`python -m tempo_ml.fsrs.train --trainer pyfsrs`, and `fsrs[optimizer]` is
+in the `train` extra as well (`ml/pyproject.toml`, line 15). The two copies
+stay in their finished experiments (section 8).
 
 Cost: attempt 1 of the 2026-11-16 run failed with
 `ModuleNotFoundError: No module named 'tempo_ml'` because the copied script
@@ -180,6 +192,12 @@ The change landed in `54446db` (2026-11-17).
 - 2026-11-16: `b854419` plus `code.diff`
   ([record, Source and environment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#source-and-environment)).
 
+Corrected on 2026-11-26 (`7605e78`): the 2026-11-14 record's
+[Corrections](../../../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md#corrections)
+name its pin `ea3d01d`, and the 2026-11-13 record's
+[Corrections](../../../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md#corrections)
+name `825e9d8` for training and `09f8a22` with `code.diff` for the data.
+
 ### 4.4 Settings of the 2026-11-16 run, four places
 
 - `ml/configs/fsrs-memory.json` and `fsrs-memory-holdout.json`, shared with
@@ -208,7 +226,7 @@ further.
 
 0.6084 is the test log-loss of arm A1c in the 2026-11-14 experiment
 ([`results/tables.md`](../../../ml/experiments/2026-11-14-fsrs-memory/results/tables.md),
-line 12). Occurrences of the string, per tracked file
+line 12). Occurrences of the string, per tracked file at `eb06693`
 (`git grep -l` then `grep -o … | wc -l`):
 
 | File | Kind | Occurrences |
@@ -230,6 +248,14 @@ The header of `figures.py` says: "Every value drawn is copied from
 study-fsrs-memory.md in this folder". A change to the number needs 26 hand
 edits in 8 files, and no check compares them.
 
+At `860e1f2` (same count): the study record is deleted and its 4
+occurrences are in the experiment record `2026-11-14-fsrs-memory.md`,
+which also replaced the single one of `SUMMARY.md`. 7 hand-edited files hold
+the number 25 times. The generator and template copies (`figures.py` 10,
+the two `build_page.py` 3 and 2, `index.md.tmpl` 3) are unchanged: the
+refactor did not cover them, and `figures.py` now says its values are
+"copied from the experiment record". This failure is still open.
+
 ### 5.2 Citations by line number
 
 The three study records cite other files by line number: 54 times in
@@ -249,6 +275,13 @@ No kit rule forbids a line-number citation; nothing checks one either.
 The [records format rule](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#format)
 asks to "preserve anchors referenced by other documents", which a section
 link uses and a line number does not.
+
+Since `11e06f3` (2026-11-26) the three study records are deleted, and the
+facts only they held moved into the experiment records, which cite
+sections, table rows and result keys. The five stale citations went with
+the deleted record. The three experiment records hold two `line N`
+references, both in the 2026-11-14 correction note and both to code
+(`tables.py` line 27, `score_all.py` line 81).
 
 ## 6. Records that drifted from the code
 
@@ -290,6 +323,11 @@ added in kit 5.0.0 (adopted 2026-11-15).
   ([record, Attempts](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#attempts)).
   Each says "the person's minutes not recorded".
 
+Since `7605e78` (2026-11-26) a correction note in the 2026-11-16 record
+says what is known of attempts 5 to 7, without adding totals; the new
+experiment convention asks for a total after every attempt
+([ML guide, New experiments](../../development/ml.md#new-experiments)).
+
 ### 7.2 A reversed sign legend
 
 [`tables.py`](../../../ml/experiments/2026-11-14-fsrs-memory/tables.py)
@@ -304,6 +342,12 @@ is lower, so better, than the defaults' 0.8307 (line 10). The legend appears
 four times in `tables.md` (one per client set and clock). The numbers are
 right; only the sentence is wrong.
 
+Since `7605e78` (2026-11-26) the 2026-11-14 record's
+[Corrections](../../../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md#corrections)
+explain the reversed legend; `tables.py` and `results/tables.md` are
+unchanged. The package's `tempo_ml.evaluate.compare` names its estimator:
+mean of per-client log-loss differences b − a, negative favours b.
+
 ### 7.3 A "Reproduce" section that no longer runs
 
 The [2026-11-13 record, Reproduce](../../../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md#reproduce)
@@ -311,6 +355,10 @@ runs training "in the current layout" with `--target pass` and
 `--target true`, and points to `ml/configs/multiplicative-memory.json`.
 `54446db` replaced `--target` with `--arm` and removed both multiplicative
 configs. The section names no source commit for training.
+
+Since `7605e78` (2026-11-26) the 2026-11-13 record's Corrections say what
+reproduces the run as recorded: the data from `09f8a22` with `code.diff`,
+training and scoring in a checkout of `825e9d8`.
 
 ### 7.4 Dataset manifests in three formats
 
@@ -328,6 +376,11 @@ SHA-256 to `manifest.json`
 ([`ml/tempo_ml/simulator/generate.py`](../../../ml/tempo_ml/simulator/generate.py),
 lines 52–58 and 158–164). None of the three can be checked with one
 standard command.
+
+Since `22ecadc` (2026-11-26) a new experiment writes its manifest in
+`sha256sum` format from `manifest.json` and checks copies with
+`sha256sum -c` ([ML guide, Dataset manifests](../../development/ml.md#dataset-manifests));
+the three finished manifests keep their formats.
 
 ### 7.5 Reproduction from a pin, by hand three times
 
@@ -351,63 +404,90 @@ agreed 3 A100-hours. Failures: B2 (11-13) and A1c (11-14) stopped at the
 
 ## 8. Proposed scope of the experiments refactor
 
-**PROPOSED. Awaiting the owner's approval. Nothing below is done.** The
-owner decided one thing already: experiments stay under `ml/experiments/`
-([ML package guide](../../development/ml.md), decided on 2026-11-26). The scope
-answers the open rows of the
-[capability map](../../CAPABILITY_MAP.md#seen-but-not-built).
+**Done.** The owner approved this scope on 2026-11-26, and both parts were
+merged into `site-refactor` the same day. The heading keeps its name so
+that links to it keep working; the scope below is what was proposed, and
+section 8.1 is what was built. Sources: the worklog entry "Refactor the
+experiments: one record per study, shared code once" (2026-11-26), the
+commits named, and [`docs/development/ml.md`](../../development/ml.md).
+Experiments stay under `ml/experiments/` (the owner's decision of
+2026-11-26, in the ML guide).
+
+The scope as proposed:
 
 1. **One record per study.** Rename each `SUMMARY.md` to `<folder-name>.md`;
    move facts that exist only in `docs/topics/study-*/study-*.md` into it;
    delete the three study records; each study topic folder keeps only its
    page, with `page_only` naming the experiment record; replace line-number
-   citations with section links. About 76 mentions of `SUMMARY.md` on 70
-   lines in 22 tracked files change (`git grep -c SUMMARY.md`); the 7 in
-   `docs/worklog.md` stay as written.
+   citations with section links.
 2. **Shared code once, in the package, with tests.** `tempo_ml.fsrs.train`
    gains `--trainer pyfsrs`, and `fsrs[optimizer]` moves to the `train`
-   extra; new `tempo_ml/evaluate/score.py` (dataset and split loader,
-   defaults, constant, perfect predictor, gap closed) and
-   `tempo_ml/evaluate/compare.py` (one paired bootstrap with its estimator
-   named). Tables stay per experiment. Finished experiments keep their
-   copies and pins.
-3. **Manifests.** Written in `sha256sum` format from the generator's
-   `manifest.json`; copies checked with `sha256sum -c`. No new tool.
-4. **New experiments.** A committed source pin (a commit on a branch that
-   is never rewritten is enough); the experiment's own `config.json` in its
-   folder; reproduction commands and running totals (attempts, wall time,
-   compute, the person's minutes) in the record; no `code.diff`. This is
-   stricter than the kit, which allows a diff (section 4).
-5. **Correction notes on finished records, results untouched.** 2026-11-14:
-   the reversed legend and how to read its tables, and its pin `ea3d01d`;
-   2026-11-13: the pin and the commands that reproduce it.
-6. **Open, not part of this refactor.** The 3.1 GB cluster copy and whether
-   datasets stay outside Git, both routed in
-   [`docs/open/OPEN.md`](../../open/OPEN.md).
+   extra; new `tempo_ml/evaluate/score.py` and `tempo_ml/evaluate/compare.py`.
+   Tables stay per experiment. Finished experiments keep their copies and
+   pins.
+3. **Manifests** in `sha256sum` format, checked with `sha256sum -c`.
+4. **New experiments**: a committed pin, the experiment's own `config.json`,
+   reproduction commands and running totals in the record, no `code.diff`.
+5. **Correction notes on finished records, results untouched.**
+6. **Open, not part of this refactor**: the cluster copy and whether
+   datasets stay outside Git.
 
-Tree before and after, abridged:
+### 8.1 What was built
+
+| Part | Commits | What changed | Where |
+|---|---|---|---|
+| A, records | `11e06f3`, `7605e78`; merged in `95dac7c` | Each `SUMMARY.md` renamed to `<folder>.md`, now the one record of its study; the study records' own facts moved into a section "Page figures and number sources" that cites sections, table rows and result keys; the three study records deleted (recoverable at `ee92f03`); the `study-*-record` pages now show the experiment records; each study page declares `page_only`. Correction notes: 2026-11-14 pin `ea3d01d` and the reversed legend; 2026-11-13 reproduction from `825e9d8` and `09f8a22` with `code.diff`; 2026-11-16 what is known of attempts 5 to 7 | `ml/experiments/*/<folder>.md`, section "Corrections" or the correction note; `docs/site/site.toml` |
+| B, code | `d615ed6`; merged in `860e1f2` | `tempo_ml.fsrs.train --trainer pyfsrs` (py-fsrs `Optimizer`, arm `line`, the trainer's own load, split, score and write); `tempo_ml/evaluate/score.py` (dataset and split, weights, defaults, constant and perfect-predictor baselines, gap closed, per-client log-loss) and `tempo_ml/evaluate/compare.py` (one paired bootstrap: mean of per-client log-loss differences b − a, negative favours b), each with a CLI; `fsrs[optimizer]` also in the `train` extra; `tests/conftest.py` shares a tiny dataset | `ml/tempo_ml/fsrs/train.py`, `ml/tempo_ml/evaluate/`, `ml/tests/test_score.py`, `ml/tests/test_compare.py` |
+| B, docs | `22ecadc`; merged in `860e1f2` | The new-experiment convention and the manifest commands; the capability map moves the three built needs to Capabilities and records the owner's decision on each other row | [ML guide, New experiments](../../development/ml.md#new-experiments), [Dataset manifests](../../development/ml.md#dataset-manifests), [capability map](../../CAPABILITY_MAP.md#capabilities) |
+
+Tests: `ml` pytest 73 before and 91 after (`d615ed6` message: "91 passed
+(73 before)"; 18 new). Rerun for this record on 2026-11-26 at `860e1f2`
+(section 12).
+
+Equivalence, as recorded in the worklog entry and the `d615ed6` message
+(not rerun for this record):
+
+- On a tiny generated dataset, `--trainer pyfsrs` and the 2026-11-16
+  `train_pyfsrs.py` gave the same parameters, split and test metrics.
+- `gap_closed` reproduces the 16 gap-closed values stored in the 2026-11-16
+  `scores.json`; the coordinator rechecked A1 and A1c.
+- The bootstrap could not be checked against the recorded intervals: no
+  per-client losses were retained.
+
+Still open, not part of this refactor, each routed in
+[`docs/open/OPEN.md`](../../open/OPEN.md): the 3.1 GB copy of the
+2026-11-16 run on the cluster, and whether generated datasets stay outside
+Git. Also not covered: page generators that type numbers by hand (section
+5.1) and a shared results-table writer, which the capability map keeps as
+seen, not built.
+
+Tree before and after, as built at `860e1f2` (abridged; checked with `ls`):
 
 ```text
-BEFORE
-docs/topics/study-*/{index.md, study-*.md}       record restates SUMMARY
+BEFORE (eb06693)
+docs/topics/study-*/{index.md, study-*.md}       study record restates SUMMARY
 ml/experiments/<date>-<name>/{SUMMARY.md, PLAN.md, *.py (own fit and scoring copies),
     code.diff, run.sbatch, dataset_MANIFEST.txt, results/}
 ml/tempo_ml/evaluate/{days.py, metrics.py}
 
-AFTER (proposed)
-docs/topics/study-*/index.md                      page_only, names the experiment record
-ml/experiments/<date>-<name>/<date>-<name>.md      the one study record
-ml/experiments/<date>-<name>/…                     finished: otherwise unchanged
-ml/tempo_ml/fsrs/train.py                          --trainer pyfsrs
+AFTER (860e1f2)
+docs/topics/study-*/index.md                       page_only, names the experiment record
+ml/experiments/<date>-<name>/<date>-<name>.md       the one study record, with Corrections
+ml/experiments/<date>-<name>/…                      finished: scripts, code.diff, pins unchanged
+ml/tempo_ml/fsrs/train.py                           --trainer {shared,pyfsrs}
 ml/tempo_ml/evaluate/{days.py, metrics.py, score.py, compare.py}
-ml/tests/{test_score.py, test_compare.py, …}
+ml/tests/{conftest.py, test_score.py, test_compare.py, …}
 ml/experiments/<next>/{<next>.md, PLAN.md, config.json, run.sh, dataset_MANIFEST.txt, results/}
+                                                    convention in docs/development/ml.md; no such folder yet
 ```
+
+The study page of 2026-11-14 keeps its generators `build_page.py` and
+`figures.py` in its topic folder.
 
 ## 9. Checklist
 
-Eight checks at three moments. Each names the failure it prevents and the
-rule it applies.
+Eight checks at three moments. Each names the failure it prevents, the rule
+it applies and, since 2026-11-26, the tool or convention that now exists.
 
 **Before the next experiment runs**
 
@@ -415,31 +495,43 @@ rule it applies.
    a second user appears, move the code first (section 3;
    [Where code lives](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#where-code-lives),
    [Name the need first](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#name-the-need-first)).
+   Tools: `python -m tempo_ml.fsrs.train --trainer pyfsrs`,
+   `python -m tempo_ml.evaluate.score`, `python -m tempo_ml.evaluate.compare`
+   ([ML guide](../../development/ml.md)).
 2. Commit the producing code, then write the commit hash in the record
    (sections 4.1 and 4.3;
    [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#numbers-and-staleness)).
+   Convention: [New experiments](../../development/ml.md#new-experiments),
+   "Source pin", no `code.diff`.
 3. Keep every setting in one `config.json` in the experiment folder, and
    never edit a config or module that a finished experiment names; add a
-   new one (sections 4.2 and 4.4).
+   new one (sections 4.2 and 4.4). Convention: New experiments, "Settings".
 
 **At each attempt**
 
 4. Add the running-total line, with the person's minutes or "not recorded"
    (section 7.1;
    [Show the total](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/experiments/workflow.md#show-the-total)).
+   Convention: New experiments, "Running totals".
 5. Check that each table's legend matches the sign the code computes
-   (section 7.2).
+   (section 7.2). Tool: `tempo_ml.evaluate.compare` states its sign (b − a,
+   negative favours b).
 
 **At each record or page edit**
 
 6. Change code and the records that describe it in the same commit; search
    the records for the changed name, file or constant (section 6;
    [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/documentation.md#rules-for-changes-and-chronology)).
+   No tool.
 7. Cite a section, never a line number (section 5.2;
-   [Format](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#format)).
+   [Format](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#format)). No tool.
 8. Let a page generator read a number from its record or run output
    instead of typing it again (section 5.1;
-   [Generated figures](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/site/authoring.md#generated-figures)).
+   [Generated figures](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/site/authoring.md#generated-figures)). No tool;
+   still open for the existing generators.
+
+For a dataset, write and check its manifest with `sha256sum` and
+`sha256sum -c` ([Dataset manifests](../../development/ml.md#dataset-manifests)).
 
 Checks 3, 5, 7 and 8 are project rules drawn from these failures; the kit
 does not state them in these words.
@@ -467,3 +559,129 @@ Checked against the files on 2026-11-26:
 - The coordinator's notes list seven record drifts; six are contradictions
   between a record and the code, and the seventh is a `README.md` below the
   root, a file in the wrong place (section 6).
+
+Added on 2026-11-26 at `860e1f2`, from the coordinator's notes for the
+four lessons:
+
+- The notes said the session-grading record's renamed section 4.1 broke the
+  review-dataset merge. The worklog says otherwise: at the "Grading a
+  review" merge, the session-grading record's link to the review dataset
+  record's section 3.2 broke, because `27a0013` (merged in `5d47b12`) had
+  renamed that section; at the direction merge, the direction record's
+  anchor into the session grading record (now `#41-hints-after-mistakes`)
+  and its link to the moved weight-space note broke (section 11.4).
+
+## 11. Four lessons
+
+The owner wants every contributor to understand these four. Each lesson
+answers failures in sections 3 to 7 or in this refactor, and names the kit
+rule behind it where one exists.
+
+### 11.1 An experiment must end
+
+What an experiment produced moves to its permanent home: reusable code into
+`tempo_ml` with tests, results into the records the pages cite, shipped
+weights into the app by a recorded step, decisions into the project's
+records. The experiment folder keeps the evidence: plan, record, scripts,
+pins, run output.
+
+Evidence:
+
+- Package development was carried in experiment folders as `code.diff`:
+  866 lines (2026-11-13) and 2,160 lines (2026-11-16) (section 4.1).
+- The per-move weights were copied by hand into `backend/fitted_global.csv`
+  in `fd3fe89` (2026-11-17), which "landed without a worklog entry"
+  (worklog, "Record the per-move runtime weights in the project context",
+  2026-11-17); three records went on describing older weights (section 6).
+- The study records restated each experiment's results in a second home
+  until `11e06f3` (section 8.1).
+
+Kit rule: [From open work to subject knowledge](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/documentation.md#from-open-work-to-subject-knowledge):
+"Move established behavior, accepted requirements and durable rationale to
+the owning topic" and "A closed record supports current knowledge through a
+link; it does not become a second current knowledge home."
+
+### 11.2 Find reusable components before writing
+
+Search `tempo_ml` and the capability map first; the second user of some
+code moves it into the package.
+
+Evidence: the py-fsrs fit written three times, four scorers, two paired
+bootstraps with different statistics under one name (section 3).
+
+Kit rules: [Name the need first](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#name-the-need-first)
+and [Where code lives](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#where-code-lives): "When a
+second user appears, move the code before adding the second import."
+
+### 11.3 Change the code and its record together; one home per fact
+
+A commit that changes behaviour changes the records that describe it. Each
+fact has one home; everything else links to it.
+
+Evidence: six contradictions between records and code, each for 9 to 10
+days (section 6); 0.6084 typed by hand 26 times in 8 files at `eb06693`,
+and 25 times in 7 files at `860e1f2` (section 5.1).
+
+Kit rule: [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/documentation.md#rules-for-changes-and-chronology):
+"Keep code, owning documentation, tests and worklog in the same logical
+deliverable commit."
+
+### 11.4 Agents are not perfect; a person double-checks
+
+Agents did most of this work, and each of the following was caught only
+because someone checked a claim against its source. Roles, not names; no
+blame is meant.
+
+- **A review's counts.** The step-back review, run by a fresh agent, gave
+  several counts that a recount from the files corrected: 5 scripts, not 4;
+  8 homes of 0.6084, not four to six; section 4.2, not 4.1; and others
+  (section 10).
+- **Breaks at merge.** Pages written in parallel broke each other's links
+  when they were merged. At the "Grading a review" merge, a link to the
+  review dataset record's section 3.2 broke because `27a0013` (merged in
+  `5d47b12`) had renamed it; at the "What comes next" merge, an anchor
+  into the session grading record (now `#41-hints-after-mistakes`) and the
+  path to the moved weight-space note broke. Both were fixed at the merge
+  (worklog entries "Merge the rewritten \"Grading a review\" page" and "Add
+  the \"What comes next\" direction page", 2026-11-26).
+- **A check that reported false failures.** The coordinator's browser-check
+  script reported about 681 px of sideways overflow on later chapters until
+  the cause was found: capturing a face with `captureElement` and `unclip`
+  left styles on its ancestors. The fix, a fresh page load per chapter, is
+  described in the header of
+  [`docs/site/checks/browser_checks.cjs`](../../site/checks/browser_checks.cjs)
+  ("fixed 2026-11-26"). That two page authors traced it is the
+  coordinator's account of 2026-11-26; no tracked file records who found it.
+- **A wrong premise in a brief.** The coordinator's brief to the review
+  data page author said that all recorded grades used the earlier grading
+  rule (the coordinator's account of 2026-11-26; the brief is not tracked).
+  The page author found that the nine datasets of 2026-11-16 used the
+  decided rule and corrected the record (worklog, "Merge the rewritten
+  \"What the simulator records\" page"; [review dataset record, section
+  3](../review-dataset/record.md#3-the-session-grading-function)).
+- **The notes for this lesson.** The coordinator's notes described the
+  first merge break the other way round; the worklog corrected it
+  (section 10).
+
+Rule for people: do not accept "done". Read the verified, inferred and
+unchecked parts of a report; recompute a few of its numbers from the
+source; look at the captures; read the diff.
+
+Rule for agents: label every claim as verified (a check was run or the
+source was read), inferred or unchecked.
+
+Kit rules: [Reporting completion](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/handoffs.md#reporting-completion):
+"Distinguish work completed from behavior verified. State whether a claim
+comes from an executed check, source inspection or an inference." And
+[Receiving a handoff](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/handoffs.md#receiving-a-handoff):
+"Before relying on a consequential claim, check its supporting evidence".
+
+## 12. Checks behind this update
+
+Run on 2026-11-26 in a worktree at `860e1f2`: `ml` pytest, 91 passed;
+`ls` of the study topic folders, the three experiment folders,
+`ml/tempo_ml/evaluate/` and `ml/tests/` for the tree in section 8.1;
+`git grep` for the 0.6084 count of section 5.1; `grep` for `line N` in the
+three experiment records (section 5.2). Not rerun: the equivalence checks
+of section 8.1.
+

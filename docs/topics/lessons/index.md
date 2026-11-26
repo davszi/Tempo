@@ -2,13 +2,62 @@
 toc = []
 title = "What went wrong"
 slug = "lessons"
-description = "What went wrong in the first three experiments and the topic records, why each failure made the owner clean up, the rule that prevents it, and the proposed experiments refactor awaiting the owner."
+description = "Four lessons for everyone who runs experiments or edits records, the failures behind them in the first three experiments and the topic records, the experiments refactor that fixed most of them, and a checklist."
 brand_sub = "lessons · experiments and records · 2026-11-13 to 2026-11-26"
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "lessons/lessons.css"]
 +++
 
 # What went wrong
+
+<section class="card" id="four-lessons">
+
+<!-- slide -->
+<p class="slide-eyebrow">Four lessons</p>
+<p class="slide-title">Four lessons: end each experiment, reuse before writing, keep one home per fact, and check what agents report</p>
+<div class="slide-main"><div class="ls is-lg">
+<div class="ls-lessons" role="img" aria-label="Four lessons, each beside the failure it answers. One: an experiment must end; package development was carried as code.diff of 866 and 2,160 lines and weights were copied into the app by hand. Two: find reusable components before writing; the py-fsrs fit was written 3 times, with 4 scorers and 2 bootstraps. Three: change the code and its record together, one home per fact; 6 contradictions lasted 9 to 10 days and 0.6084 was typed 26 times. Four: agents are not perfect, a person double-checks; a review's counts, two merges, a check script and a brief were wrong until someone checked.">
+<p class="ls-lh"></p><p class="ls-lh">What went wrong</p><p class="ls-lh"></p><p class="ls-lh">The lesson</p>
+<p class="ls-ln">1</p>
+<p class="ls-lf"><span><b>866</b> and <b>2,160</b>-line code.diffs; weights copied into the app by hand</span></p><p class="ls-la" aria-hidden="true">&#8594;</p>
+<p class="ls-lr"><b>An experiment must end.</b><span>Code goes to tempo_ml with tests, results to the records, weights to the app by a recorded step.</span></p>
+<p class="ls-ln">2</p>
+<p class="ls-lf"><span>py-fsrs fit written <b>3</b> times; <b>4</b> scorers; <b>2</b> bootstraps</span></p><p class="ls-la" aria-hidden="true">&#8594;</p>
+<p class="ls-lr"><b>Find reusable parts before writing.</b><span>Search tempo_ml and the capability map; the second user moves code into the package.</span></p>
+<p class="ls-ln">3</p>
+<p class="ls-lf"><span><b>6</b> records contradicted the code for 9 to 10 days; 0.6084 typed <b>26</b> times</span></p><p class="ls-la" aria-hidden="true">&#8594;</p>
+<p class="ls-lr"><b>Change code and record together.</b><span>One home per fact; everything else links to it.</span></p>
+<p class="ls-ln">4</p>
+<p class="ls-lf"><span>A review's counts, two merges, a check script and a brief were wrong</span></p><p class="ls-la" aria-hidden="true">&#8594;</p>
+<p class="ls-lr is-person"><b>Agents are not perfect; a person checks.</b><span>Read what is verified, inferred and unchecked; recompute a number; look at the captures.</span></p>
+</div>
+</div></div>
+<p class="slide-scope">Evidence from the three experiments and the records up to 2026-11-26 · each lesson has its chapter below · lesson 4 is for the people who accept the work</p>
+<!-- /slide -->
+
+## What should everyone take from this page?
+
+<p class="bs-lead">Four lessons: an experiment must end by moving what it produced to its permanent home; reusable code is found before new code is written; code and its record change together and each fact has one home; and a person double-checks what agents report.</p>
+
+The owner wants every contributor, person or agent, to understand these four. They come from the three experiments and the records up to 2026-11-26. Each answers failures that the chapters below show with their evidence, and each names the kit rule behind it where one exists ([record, section 11](lessons-record.html#11-four-lessons)).
+
+| Lesson | What went wrong | Kit rule |
+|---|---|---|
+| **1. An experiment must end.** What it produced moves to its permanent home: reusable code into `tempo_ml` with tests, results into the records the pages cite, shipped weights into the app by a recorded step, decisions into the project's records. The experiment folder keeps the evidence. | Package development was carried in experiment folders as a `code.diff` of 866 and 2,160 lines ([chapter 4](#uncommitted)). The per-move weights were copied by hand into `backend/fitted_global.csv` in `fd3fe89`, which landed without a worklog entry, and three records went on describing older weights ([chapter 6](#drift)). | [From open work to subject knowledge](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/documentation.md#from-open-work-to-subject-knowledge): "A closed record supports current knowledge through a link; it does not become a second current knowledge home." |
+| **2. Find reusable components before writing.** Search `tempo_ml` and the capability map first; the second user of some code moves it into the package. | The py-fsrs fit was written 3 times; 4 scorers; 2 paired bootstraps with different statistics under one name ([chapter 3](#same-code)). | [Name the need first](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#name-the-need-first); [Where code lives](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#where-code-lives): "When a second user appears, move the code before adding the second import." |
+| **3. Change the code and its record together; one home per fact.** Everything else links to that home. | 6 records contradicted the code for 9 to 10 days ([chapter 6](#drift)); 0.6084 was typed by hand 26 times in 8 files ([chapter 5](#many-places)). | [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/documentation.md#rules-for-changes-and-chronology): "Keep code, owning documentation, tests and worklog in the same logical deliverable commit." |
+| **4. Agents are not perfect; a person double-checks.** | A review's counts, two merges, a check script and a brief were each wrong until someone checked them against the source (below). | [Reporting completion](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/handoffs.md#reporting-completion): "State whether a claim comes from an executed check, source inspection or an inference." [Receiving a handoff](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/handoffs.md#receiving-a-handoff): "Before relying on a consequential claim, check its supporting evidence". |
+
+**Lesson 4 is for the people who accept the work.** Agents did most of the work on this site, and these mistakes were all caught, each by a check against the source:
+
+- **A review's counts.** The step-back review, run by a fresh agent, miscounted several things that a recount from the files corrected: the client split is typed in 5 scripts, not 4; 0.6084 has 8 hand-edited homes, not four to six ([record, section 10](lessons-record.html#10-corrections-to-the-step-back-review-and-the-coordinators-notes)).
+- **Two merges.** Pages written in parallel broke each other's links when they were merged: a renamed section of the review dataset record broke a link at the "Grading a review" merge, and a renamed section of the session grading record and a moved note broke links at the "What comes next" merge. Both were fixed at the merge and recorded in the worklog.
+- **A check script.** The coordinator's browser check reported about 681 px of sideways overflow on later chapters, which was the script's own fault: capturing a face left styles on the page. The fix is described in the header of `docs/site/checks/browser_checks.cjs`.
+- **A brief.** The coordinator's brief to one page author said all recorded grades used the earlier grading rule. The page author found that the nine datasets of 2026-11-16 used the decided rule and corrected the record ([review dataset record, section 3](review-dataset-record.html#3-the-session-grading-function)).
+
+**For people:** do not accept "done". Read which parts of a report are verified, inferred or unchecked; recompute a few of its numbers from the source; look at the captures; read the diff. **For agents:** label every claim as verified (a check was run or the source was read), inferred or unchecked.
+
+</section>
 
 <section class="card" id="at-a-glance">
 
@@ -45,15 +94,15 @@ The evidence comes from three experiments under `ml/experiments/` and from the t
 <div class="ls">
 <div class="ls-matrix" role="img" aria-label="Figure 1: five failures against four places, as on the slide above.">
 <p class="ls-mh"></p><p class="ls-mh">2026-11-13 run</p><p class="ls-mh">2026-11-14 run</p><p class="ls-mh">2026-11-16 run</p><p class="ls-mh">Topic records</p>
-<p class="ls-mr">Same code written again <small><a href="#same-code">chapter 2</a></small></p>
+<p class="ls-mr">Same code written again <small><a href="#same-code">chapter 3</a></small></p>
 <p class="ls-c is-hit" data-col="2026-11-13">two scorers, a table writer</p><p class="ls-c is-hit" data-col="2026-11-14">py-fsrs fit, scorer, bootstrap, tables</p><p class="ls-c is-hit" data-col="2026-11-16">py-fsrs fit, scorer, bootstrap, tables</p><p class="ls-c" data-col="Topic records">does not apply</p>
-<p class="ls-mr">Uncommitted code, scattered settings <small><a href="#uncommitted">chapter 3</a></small></p>
+<p class="ls-mr">Uncommitted code, scattered settings <small><a href="#uncommitted">chapter 4</a></small></p>
 <p class="ls-c is-hit" data-col="2026-11-13"><span><b>866</b>-line code.diff</span></p><p class="ls-c is-hit" data-col="2026-11-14">run uncommitted; pin never named</p><p class="ls-c is-hit" data-col="2026-11-16"><span><b>2,160</b>-line code.diff; settings in four places</span></p><p class="ls-c" data-col="Topic records">does not apply</p>
-<p class="ls-mr">One number in many places <small><a href="#many-places">chapter 4</a></small></p>
+<p class="ls-mr">One number in many places <small><a href="#many-places">chapter 5</a></small></p>
 <p class="ls-c" data-col="2026-11-13">not counted</p><p class="ls-c is-hit" data-col="2026-11-14"><span><b>0.6084</b> typed 26 times in 8 files</span></p><p class="ls-c" data-col="2026-11-16">not counted</p><p class="ls-c is-hit" data-col="Topic records"><span><b>161</b> line-number citations</span></p>
-<p class="ls-mr">Records drifted from the code <small><a href="#drift">chapter 5</a></small></p>
+<p class="ls-mr">Records drifted from the code <small><a href="#drift">chapter 6</a></small></p>
 <p class="ls-c" data-col="2026-11-13">does not apply</p><p class="ls-c" data-col="2026-11-14">does not apply</p><p class="ls-c" data-col="2026-11-16">does not apply</p><p class="ls-c is-hit" data-col="Topic records"><span><b>6</b> contradictions in 8 records, 9 to 10 days</span></p>
-<p class="ls-mr">Bookkeeping missing or wrong <small><a href="#bookkeeping">chapter 6</a></small></p>
+<p class="ls-mr">Bookkeeping missing or wrong <small><a href="#bookkeeping">chapter 7</a></small></p>
 <p class="ls-c is-hit" data-col="2026-11-13">no totals; stale Reproduce</p><p class="ls-c is-hit" data-col="2026-11-14">no totals; reversed legend</p><p class="ls-c is-hit" data-col="2026-11-16">totals stop at attempt 4 of 7</p><p class="ls-c" data-col="Topic records">does not apply</p>
 </div>
 </div>
@@ -64,7 +113,7 @@ The evidence comes from three experiments under `ml/experiments/` and from the t
 
 **What did not cost much.** Compute was small: seconds to minutes on a laptop and an Apple M4, and 47 min 12 s on one A100 for the largest run. The cost was in people's attention, not in machines.
 
-**What comes next.** [Chapter 7](#the-fix) shows the proposed refactor of the experiments that would remove most of these failures at their source. It is a proposal and awaits the owner. [Chapter 8](#checklist) turns each failure into a check for the next experiment and the next record edit.
+**What happened next.** The counts on this page were taken at commit `eb06693`, before the refactor of the experiments. [Chapter 8](#the-fix) shows that refactor, approved by the owner and done on 2026-11-26, which removed most of these failures at their source. Where a fact has changed since, its chapter says so. [Chapter 9](#checklist) turns each failure into a check for the next experiment and the next record edit.
 
 </section>
 
@@ -150,11 +199,11 @@ The package trainer `ml/tempo_ml/fsrs/train.py` already did everything both copi
 
 - **4 scorers** of saved weights: `holdout_benchmark.py` (75 lines) and `compare_v1.py` (48) on 2026-11-13, `score_all.py` (92) on 2026-11-14 and `compare.py` (169) on 2026-11-16. The horizon is read from the dataset manifest in 6 copies, and 5 scripts split the clients and subset the cards by hand.
 - **2 paired bootstraps** under one name that compute different statistics. On 2026-11-14 it is the review-weighted mean gain, 1,000 resamples, seed 0; on 2026-11-16 it is the mean of per-client differences over three seeds, 2,000 resamples, seed 20261116. The two intervals cannot be compared, and no test covers either.
-- **3 table writers**: `benchmark_data.py` (147 lines), `tables.py` (40) and the end of `compare.py`. One of them printed a reversed legend ([chapter 6](#bookkeeping)).
+- **3 table writers**: `benchmark_data.py` (147 lines), `tables.py` (40) and the end of `compare.py`. One of them printed a reversed legend ([chapter 7](#bookkeeping)).
 
 **Why it cost cleanup.** A copy is invisible to the next person who fixes the original. When the clock convention changed, the copies kept their own conventions; when the package moved, the 2026-11-16 copy could no longer find it. Attempt 1 of that run failed with `ModuleNotFoundError: No module named 'tempo_ml'` because the copied script runs as a file, and attempt 2 failed because py-fsrs's optimizer extra was not installed on the cluster ([move-recall record, Attempts](study-move-recall-record.html#attempts)). Each tool now has to be compared copy by copy before it can be shared.
 
-**The rule.** The kit's [Where code lives](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#where-code-lives) says: "When a second user appears, move the code before adding the second import. From a finished experiment, copy it into the tooling tree instead." The rule came with kit 5.0.0, which the project adopted on 2026-11-15. The 2026-11-16 experiment was the second user of the py-fsrs fit and landed on 2026-11-17, after the adoption. Before writing a script, search the package and the [capability map](docs.capability_map.md.html#seen-but-not-built), which now lists each of these needs with its decision open.
+**The rule.** The kit's [Where code lives](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#where-code-lives) says: "When a second user appears, move the code before adding the second import. From a finished experiment, copy it into the tooling tree instead." The rule came with kit 5.0.0, which the project adopted on 2026-11-15. The 2026-11-16 experiment was the second user of the py-fsrs fit and landed on 2026-11-17, after the adoption. Since `d615ed6` (2026-11-26) the package has the fit, the scoring and the bootstrap itself, with tests ([chapter 8](#the-fix)); the two copies stay in their finished experiments. Before writing a script, search the package and the [capability map](docs.capability_map.md.html#seen-but-not-built), which now lists each of these needs with its decision open.
 
 </section>
 
@@ -210,12 +259,12 @@ The package trainer `ml/tempo_ml/fsrs/train.py` already did everything both copi
 **What the kit allows.** The kit does not forbid a diff. Its rule [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#numbers-and-staleness) says uncommitted code "is kept in the experiment directory as a diff against the commit the run started from", and a source pin stands for the code only when "the experiment directory records the pin, the command and the identities of the inputs". The failures were elsewhere:
 
 - **The diff reached a finished experiment.** The 2026-11-16 diff deleted the multiplicative memory model and its two configs and edited `ml/configs/fsrs-memory.json` and `fsrs-memory-holdout.json`. Those two configs are the inputs of the finished 2026-11-14 experiment. Its results still stand because its record pins its own commit, but the files its record names no longer say what they said.
-- **A pin was never named.** The 2026-11-14 record gives its source as "this experiment's landing commit" and never writes the hash, `ea3d01d`. The 2026-11-13 record's "Reproduce" names no commit for training ([chapter 6](#bookkeeping)).
+- **A pin was never named.** The 2026-11-14 record gives its source as "this experiment's landing commit" and never writes the hash, `ea3d01d`. The 2026-11-13 record's "Reproduce" names no commit for training ([chapter 7](#bookkeeping)).
 - **Settings sat in four places** for the 2026-11-16 run: the two shared configs outside the experiment folder; the training seeds 20261111, 20261121 and 20261131 and `--horizon-days 60` as flags in `run.sbatch`; the hold-out seeds 20261112, 20261122 and 20261132 in a second list in `run.sbatch`; and the split seed 7, hard-coded in `compare.py`. No experiment folder holds a copy of its config.
 
-**Why it cost cleanup.** To check a result, someone had to rebuild the producing code by hand: check out a commit, apply a diff, find the settings in four files, and re-run. That was done three times, once per experiment ([chapter 6](#bookkeeping)). A 2,160-line diff is also too large to review as a change; it landed in one commit with the results.
+**Why it cost cleanup.** To check a result, someone had to rebuild the producing code by hand: check out a commit, apply a diff, find the settings in four files, and re-run. That was done three times, once per experiment ([chapter 7](#bookkeeping)). A 2,160-line diff is also too large to review as a change; it landed in one commit with the results.
 
-**The rule.** Commit the producing code first, then write the commit hash in the record; keep every setting in one config file in the experiment folder; and never edit a config or module that a finished experiment names. [Chapter 7](#the-fix) proposes to go one step further than the kit for new experiments: no `code.diff` at all.
+**The rule.** Commit the producing code first, then write the commit hash in the record; keep every setting in one config file in the experiment folder; and never edit a config or module that a finished experiment names. Since 2026-11-26 the project goes one step further than the kit for new experiments: no `code.diff` at all ([ML guide, New experiments](docs.development.ml.md.html#new-experiments); [chapter 8](#the-fix)).
 
 </section>
 
@@ -223,7 +272,7 @@ The package trainer `ml/tempo_ml/fsrs/train.py` already did everything both copi
 
 <!-- slide -->
 <p class="slide-eyebrow">One number in many places</p>
-<p class="slide-title">One result, 0.6084, is typed by hand 26 times in eight files, and nothing checks the copies</p>
+<p class="slide-title">One result, 0.6084, was typed by hand 26 times in eight files, and nothing checks the copies</p>
 <div class="slide-main"><div class="ls is-lg">
 <div class="ls-fan" role="img" aria-label="The test log-loss 0.6084 of arm A1c, from results/tables.md line 12, fans out to eight hand-edited files: figures.py 10 times, study-fsrs-memory.md 4, build_page.py of the study page 3, index.md.tmpl of the training page 3, fsrs-training.md 2, build_page.py of the training page 2, SUMMARY.md 1, neural-fsrs-weights.md 1. 26 in all.">
 <div class="ls-src"><small>2026-11-14 run · A1c test log-loss</small><big>0.6084</big><small>results/tables.md, line 12</small></div>
@@ -273,7 +322,7 @@ The package trainer `ml/tempo_ml/fsrs/train.py` already did everything both copi
 
 **Citations by line number.** The three study records cite other files by line number 161 times: 54 in the move-recall study record, 59 in the FSRS-memory study record and 48 in the multiplicative-memory study record. Some are already wrong. The multiplicative-memory study record cites the synthetic-players record at lines 194, 228, 243 and 266–268, in 5 places. Those lines held the cited text at `54446db`; on the same day the study record was written, `84f8ac6` rewrote the synthetic-players record, and now line 194 is blank and lines 228 and 243 say something else. No kit rule forbids such a citation, and nothing checks one. A section link survives the edit: the kit's [Format](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#format) rule asks to "preserve anchors referenced by other documents".
 
-**Why it cost cleanup.** Any correction to a result, or any edit above a cited line, starts a search through every copy, and a missed copy is a wrong number on a page. The correction notes that [chapter 7](#the-fix) proposes for the finished records would themselves move the cited lines.
+**Why it cost cleanup.** Any correction to a result, or any edit above a cited line, starts a search through every copy, and a missed copy is a wrong number on a page. Since 2026-11-26 the three study records are gone: their facts moved into the experiment records, which cite sections, table rows and result keys, and the five stale citations went with them ([chapter 8](#the-fix)). The generator copies of 0.6084 are unchanged and still open: at the refactor's merge, 7 hand-edited files hold it 25 times.
 
 **The rule.** State a number in its record and let pages and generators read it from there; cite a section, never a line number.
 
@@ -384,6 +433,8 @@ The package trainer `ml/tempo_ml/fsrs/train.py` already did everything both copi
 
 **Reproduction by hand, three times.** Each experiment checked that its data and results reproduce from a pin: from `09f8a22` plus the diff, from a clean checkout of `825e9d8`, and in attempts 5 and 6 of the 2026-11-16 run. No script for these checks was kept.
 
+**Corrected since.** On 2026-11-26 (`7605e78`) the finished records gained correction notes, with their results untouched: the 2026-11-14 record names its pin and explains the reversed legend, the 2026-11-13 record says how to reproduce its run, and the 2026-11-16 record says what is known of attempts 5 to 7. New manifests use the `sha256sum` format ([chapter 8](#the-fix)).
+
 **Why it cost cleanup.** Each gap is invisible until someone needs the missing fact: the owner cannot see where time went without totals, a reader cannot trust a comparison with a reversed legend, and nobody can rerun a record whose commands no longer exist. Each was found by the step-back review of 2026-11-26, not when it was written.
 
 **The rule.** Add the running-total line at each attempt, with the person's minutes or "not recorded"; check each table's legend against the sign the code computes; and write manifests in a format a standard tool checks.
@@ -393,78 +444,83 @@ The package trainer `ml/tempo_ml/fsrs/train.py` already did everything both copi
 <section class="card" id="the-fix">
 
 <!-- slide -->
-<p class="slide-eyebrow">The fix, proposed</p>
-<p class="slide-title">Proposed: one record per study, each shared tool once in the package with tests, and a committed pin for every new run</p>
-<div class="slide-main"><div class="ls is-lg">
-<div class="ls-trees" role="img" aria-label="Proposed change of the file tree. Before: study topic folders with their own records, experiment folders with their own fit and scoring copies and a code.diff, and an evaluate package with two modules. After, proposed: study folders keep only the page, the experiment record is the one study record, train.py gains a py-fsrs trainer, evaluate gains score.py and compare.py with tests, and a new experiment has its own config.json and no code.diff.">
-<div class="ls-tree"><p class="ls-th">Now</p>
+<p class="slide-eyebrow">The fix, done</p>
+<p class="slide-title">Done on 2026-11-26: one record per study, each shared tool once in the package with tests, a committed pin for new runs</p>
+<div class="slide-main"><div class="ls is-md">
+<div class="ls-trees" role="img" aria-label="The file tree before and after the refactor. Before: study topic folders with their own records, experiment folders with their own fit and scoring copies and a code.diff, and an evaluate package with two modules. After: study folders keep only the page, the experiment record is the one study record with corrections, train.py has a py-fsrs trainer, evaluate has score.py and compare.py with tests, 91 tests in all, and a new experiment has its own config.json and no code.diff.">
+<div class="ls-tree"><p class="ls-th">Before <span class="ls-tag is-plain">eb06693</span></p>
 <p>docs/topics/study-*/</p>
 <p class="is-in is-al">study-*.md <small>restates the experiment record</small></p>
 <p>ml/experiments/&lt;date&gt;-&lt;name&gt;/</p>
 <p class="is-in">SUMMARY.md, PLAN.md</p>
 <p class="is-in is-al">*.py <small>own fit and scoring copies</small></p>
 <p class="is-in is-al">code.diff</p>
-<p class="is-in">run.sbatch, dataset_MANIFEST.txt, results/</p>
 <p>ml/tempo_ml/evaluate/</p>
 <p class="is-in">days.py, metrics.py</p>
+<p>ml/tests/ <small>73 tests</small></p>
 </div>
 <p class="ls-arrow" aria-hidden="true">&#8594;</p>
-<div class="ls-tree is-after"><p class="ls-th">Proposed <span class="ls-tag">awaiting the owner</span></p>
+<div class="ls-tree is-done"><p class="ls-th">After <span class="ls-tag is-done">done · 860e1f2</span></p>
 <p>docs/topics/study-*/index.md <small>page only</small></p>
 <p>ml/experiments/&lt;date&gt;-&lt;name&gt;/</p>
-<p class="is-in is-ac">&lt;date&gt;-&lt;name&gt;.md <small>the one study record</small></p>
+<p class="is-in is-ac">&lt;date&gt;-&lt;name&gt;.md <small>the one study record, with corrections</small></p>
 <p>ml/tempo_ml/fsrs/train.py</p>
 <p class="is-in is-ac">--trainer pyfsrs</p>
 <p>ml/tempo_ml/evaluate/</p>
-<p class="is-in is-ac">score.py, compare.py <small>with tests</small></p>
-<p>ml/experiments/&lt;next&gt;/</p>
+<p class="is-in is-ac">score.py, compare.py</p>
+<p class="is-ac">ml/tests/ <small>91 tests, with test_score.py and test_compare.py</small></p>
+<p>next experiment <small>convention in the ML guide</small></p>
 <p class="is-in is-ac">config.json, run.sh <small>committed pin, no code.diff</small></p>
 </div>
 </div>
 </div></div>
-<p class="slide-scope">Proposal of 2026-11-26 · not approved · nothing is changed yet · finished experiments keep their scripts, pins and results</p>
+<p class="slide-scope">Merged 2026-11-26 in 95dac7c and 860e1f2 · finished experiments keep their scripts, pins and results · open: the cluster copy and datasets outside Git</p>
 <!-- /slide -->
 
-## How do we propose to fix it?
+## What did the experiments refactor change?
 
-<p class="bs-lead">Proposed, and awaiting the owner's approval: give each study one record, move each shared tool into the package once with tests, and start every new experiment from a committed pin with its own config; nothing of this is done yet.</p>
+<p class="bs-lead">The owner approved the proposed scope on 2026-11-26 and it was done the same day: each study has one record, the py-fsrs fit, the scoring and the paired bootstrap exist once in the package with tests, and new experiments follow a written convention.</p>
 
-<div class="ls"><p class="ls-key"><span class="ls-tag">Proposed</span><span class="ls-tag">Awaiting the owner</span><span class="ls-tag">Nothing done yet</span></p></div>
+<div class="ls"><p class="ls-key"><span class="ls-tag is-done">Done</span><span class="ls-tag is-done">Approved by the owner</span><span class="ls-tag is-done">Merged 2026-11-26</span></p></div>
 
-The owner has decided one thing already: experiments stay under `ml/experiments/`. Everything else below is the scope proposed to the owner on 2026-11-26 ([record, section 8](lessons-record.html#8-proposed-scope-of-the-experiments-refactor)). It answers the open rows of the [capability map](docs.capability_map.md.html#seen-but-not-built), each of which still has its decision open.
+The refactor came in two parts, written in parallel and merged into `site-refactor` ([record, section 8](lessons-record.html#8-proposed-scope-of-the-experiments-refactor); worklog, "Refactor the experiments: one record per study, shared code once"). Experiments stay under `ml/experiments/`, as the owner decided.
+
+| Part | Commits | What changed | Answers |
+|---|---|---|---|
+| A, records | `11e06f3`, `7605e78`; merged in `95dac7c` | Each `SUMMARY.md` is renamed to `<folder>.md` and is the one record of its study; the facts only the study records held moved into it, cited by section, table row or result key; the three study records are deleted and each study page declares `page_only`. Correction notes, results untouched: the 2026-11-14 pin `ea3d01d` and its reversed legend; how to reproduce the 2026-11-13 run; what is known of attempts 5 to 7 of the 2026-11-16 run. | [chapter 5](#many-places), [chapter 7](#bookkeeping) |
+| B, code | `d615ed6`; merged in `860e1f2` | `python -m tempo_ml.fsrs.train --trainer pyfsrs` fits with py-fsrs through the trainer's own load, split, score and write; `tempo_ml.evaluate.score` scores saved weights beside the defaults, a constant, the perfect predictor and the gap closed; `tempo_ml.evaluate.compare` is the one paired bootstrap, with its estimator named (mean of per-client log-loss differences b − a, negative favours b). py-fsrs's optimizer is now in the `train` extra. Tests: 73 before, 91 after. | [chapter 3](#same-code) |
+| B, docs | `22ecadc`; merged in `860e1f2` | The new-experiment convention: record `<date>-<name>.md`, own `config.json`, a run script that calls only `tempo_ml`, a committed pin and no `code.diff`, running totals and reproduction commands; dataset manifests in `sha256sum` format, checked with `sha256sum -c`. The capability map lists the three built needs as capabilities. | [chapter 4](#uncommitted), [chapter 7](#bookkeeping) |
 
 <figure class="ls-fig" id="fig-trees">
 
 ```text
-NOW
+BEFORE (eb06693)
 docs/topics/study-*/{index.md, study-*.md}        the study record restates the experiment record
 ml/experiments/<date>-<name>/{SUMMARY.md, PLAN.md, *.py (own fit and scoring copies),
     code.diff, run.sbatch, dataset_MANIFEST.txt, results/}
 ml/tempo_ml/evaluate/{days.py, metrics.py}
 
-PROPOSED
+AFTER (860e1f2)
 docs/topics/study-*/index.md                       page only, names the experiment record
-ml/experiments/<date>-<name>/<date>-<name>.md       the one study record
-ml/experiments/<date>-<name>/…                      finished: otherwise unchanged
-ml/tempo_ml/fsrs/train.py                           --trainer pyfsrs
+ml/experiments/<date>-<name>/<date>-<name>.md       the one study record, with corrections
+ml/experiments/<date>-<name>/…                      finished: scripts, code.diff and pins unchanged
+ml/tempo_ml/fsrs/train.py                           --trainer {shared,pyfsrs}
 ml/tempo_ml/evaluate/{days.py, metrics.py, score.py, compare.py}
-ml/tests/{test_score.py, test_compare.py, …}
+ml/tests/{conftest.py, test_score.py, test_compare.py, …}
 ml/experiments/<next>/{<next>.md, PLAN.md, config.json, run.sh, dataset_MANIFEST.txt, results/}
+                                                    the convention; no new experiment yet
 ```
 
-<figcaption>Figure 7. The file tree now and as proposed, abridged. Source: <a href="lessons-record.html#8-proposed-scope-of-the-experiments-refactor">lessons record, section 8</a>.</figcaption>
+<figcaption>Figure 7. The file tree before and after the refactor, abridged; the paths were checked in the merged tree. Source: <a href="lessons-record.html#81-what-was-built">lessons record, section 8.1</a>.</figcaption>
 </figure>
 
-The proposed steps, each with the failure it answers:
+**Is the new code the same as the old copies?** Three checks are recorded with the merge, and were not rerun for this page:
 
-1. **One record per study** ([chapter 4](#many-places)). Rename each `SUMMARY.md` to the folder's name, move into it the facts that exist only in the study topic record, and delete the three study topic records; each study topic folder keeps only its page. Replace line-number citations with section links. About 76 mentions of `SUMMARY.md` on 70 lines in 22 tracked files change; the 7 in the worklog stay as written.
-2. **Shared code once, in the package, with tests** ([chapter 2](#same-code)). The package trainer gains `--trainer pyfsrs`, and py-fsrs's optimizer moves into the `train` extra. A new `evaluate/score.py` holds the dataset and split loader, the baselines and the gap closed; a new `evaluate/compare.py` holds one paired bootstrap with its statistic named. Tables stay with each experiment. Finished experiments keep their copies and pins.
-3. **Manifests** ([chapter 6](#bookkeeping)). Written in `sha256sum` format from the generator's `manifest.json` and checked with `sha256sum -c`; no new tool.
-4. **New experiments** ([chapter 3](#uncommitted)). A committed source pin, where a commit on a branch that is never rewritten is enough; the experiment's own `config.json`; reproduction commands and running totals in the record; no `code.diff`. This is stricter than the kit, which allows a diff.
-5. **Correction notes on finished records, results untouched** ([chapter 6](#bookkeeping)). The 2026-11-14 record gets a note on the reversed legend and its pin `ea3d01d`; the 2026-11-13 record gets the pin and the commands that reproduce it.
-6. **Not part of this refactor.** The 3.1 GB copy on the cluster and whether datasets stay outside Git stay open, each routed to its owner.
+- On a tiny generated dataset, `--trainer pyfsrs` gave the same weights, split and test metrics as the 2026-11-16 script.
+- `gap_closed` reproduces the 16 gap-closed values stored in the 2026-11-16 `scores.json`; the coordinator rechecked two of them.
+- The bootstrap could not be checked against the recorded intervals, because no per-client losses were kept.
 
-The contradictions of [chapter 5](#drift) are already fixed in their records and need no step here; preventing new ones is a habit, not a refactor, and [chapter 8](#checklist) lists it.
+**What the refactor left alone.** Finished experiments keep their scripts, `code.diff` files, manifests and pins; only correction notes were added. Page generators that type numbers by hand ([chapter 5](#many-places)) and a shared results-table writer were not part of it. Two questions stay open, each routed in [`docs/open/OPEN.md`](docs.open.open.md.html): the 3.1 GB copy of the 2026-11-16 run on the cluster, and whether generated datasets stay outside Git.
 
 </section>
 
@@ -472,47 +528,47 @@ The contradictions of [chapter 5](#drift) are already fixed in their records and
 
 <!-- slide -->
 <p class="slide-eyebrow">The checklist</p>
-<p class="slide-title">Eight checks at three moments, each aimed at one failure on this page</p>
-<div class="slide-main"><div class="ls is-xl">
+<p class="slide-title">Eight checks at three moments; five now have a tool or a written convention</p>
+<div class="slide-main"><div class="ls is-md">
 <div class="ls-life" role="img" aria-label="Three moments in order: before the run, at each attempt, and at each record or page edit, with the checks at each moment and the failure each prevents.">
 <div class="ls-moment"><p class="ls-mo"><i data-face-only="order of the three moments">1</i>Before the run</p>
-<p class="ls-chk"><b>Search the package and the capability map first</b><small>the copied py-fsrs fit, 4 scorers</small></p>
-<p class="ls-chk"><b>Commit the code, then write its hash in the record</b><small>a 2,160-line diff, an unnamed pin</small></p>
-<p class="ls-chk"><b>One config.json in the folder; never edit a finished run's inputs</b><small>settings in four places</small></p></div>
+<p class="ls-chk"><b>Search the package and the capability map first</b><small>the copied py-fsrs fit, 4 scorers</small><em>--trainer pyfsrs, evaluate.score, evaluate.compare</em></p>
+<p class="ls-chk"><b>Commit the code, then write its hash in the record</b><small>a 2,160-line diff, an unnamed pin</small><em>ML guide: source pin, no code.diff</em></p>
+<p class="ls-chk"><b>One config.json in the folder; never edit a finished run's inputs</b><small>settings in four places</small><em>ML guide: config.json, manifest check</em></p></div>
 <div class="ls-moment"><p class="ls-mo"><i data-face-only="order of the three moments">2</i>At each attempt</p>
-<p class="ls-chk"><b>Add the running-total line</b><small>totals that stop at attempt 4 of 7</small></p>
-<p class="ls-chk"><b>Check each legend against the sign the code computes</b><small>a reversed legend</small></p></div>
+<p class="ls-chk"><b>Add the running-total line</b><small>totals that stop at attempt 4 of 7</small><em>ML guide: running totals</em></p>
+<p class="ls-chk"><b>Check each legend against the sign the code computes</b><small>a reversed legend</small><em>evaluate.compare names its sign</em></p></div>
 <div class="ls-moment"><p class="ls-mo"><i data-face-only="order of the three moments">3</i>At each record or page edit</p>
-<p class="ls-chk"><b>Change code and its records in one commit</b><small>6 contradictions for 9 to 10 days</small></p>
-<p class="ls-chk"><b>Cite a section, never a line number</b><small>161 line citations, 5 already wrong</small></p>
-<p class="ls-chk"><b>Let generators read numbers, never retype them</b><small>0.6084 typed 26 times</small></p></div>
+<p class="ls-chk"><b>Change code and its records in one commit</b><small>6 contradictions for 9 to 10 days</small><em class="is-none">no tool: a habit</em></p>
+<p class="ls-chk"><b>Cite a section, never a line number</b><small>161 line citations, 5 already wrong</small><em class="is-none">no tool: a habit</em></p>
+<p class="ls-chk"><b>Let generators read numbers, never retype them</b><small>0.6084 typed 26 times</small><em class="is-none">no tool; still open</em></p></div>
 </div>
 </div></div>
-<p class="slide-scope">Drawn from the failures shown on this page · four checks are kit rules, four are project rules · none is automated yet</p>
+<p class="slide-scope">Four checks are kit rules, four are project rules · tools and conventions since 2026-11-26, in the ML guide · none of the eight runs automatically</p>
 <!-- /slide -->
 
 ## What should the next experiment and the next record edit check?
 
-<p class="bs-lead">Eight checks, each at the moment its failure began, stop the cleanup at its source: three before a run, two at each attempt and three at each edit of a record or page.</p>
+<p class="bs-lead">Eight checks, each at the moment its failure began: three before a run, two at each attempt and three at each edit of a record or page; five of them now have a tool or a written convention to follow.</p>
 
-The checks follow the life of an experiment ([record, section 9](lessons-record.html#9-checklist)). Four of them restate kit rules; four are project rules drawn from the failures on this page, and the kit does not state them in these words. None is automated yet.
+The checks follow the life of an experiment ([record, section 9](lessons-record.html#9-checklist)). Four of them restate kit rules; four are project rules drawn from the failures on this page, and the kit does not state them in these words. Since 2026-11-26 five of them have a tool in the package or a written convention in the [ML guide](docs.development.ml.md.html); none of the eight runs automatically.
 
 **Before the run**
 
-1. **Search the package and the [capability map](docs.capability_map.md.html#seen-but-not-built) before writing a script**, and when a second user of some code appears, move it into the package first. Prevents the copied py-fsrs fit and the 4 scorers ([chapter 2](#same-code)). Kit: [Where code lives](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#where-code-lives), [Name the need first](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#name-the-need-first).
-2. **Commit the producing code, then write the commit hash in the record.** Prevents the 2,160-line diff and the unnamed pin ([chapter 3](#uncommitted)). Kit: [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#numbers-and-staleness).
-3. **Keep every setting in one `config.json` in the experiment folder, and never edit a config or module that a finished experiment names**; add a new one. Prevents settings in four places and changed inputs of a finished run ([chapter 3](#uncommitted)). Project rule.
+1. **Search the package and the [capability map](docs.capability_map.md.html#capabilities) before writing a script**, and when a second user of some code appears, move it into the package first. Prevents the copied py-fsrs fit and the 4 scorers ([chapter 3](#same-code)). Kit: [Where code lives](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#where-code-lives), [Name the need first](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/engineering/code.md#name-the-need-first). **Now:** `python -m tempo_ml.fsrs.train --trainer pyfsrs`, `python -m tempo_ml.evaluate.score` and `python -m tempo_ml.evaluate.compare`, listed in the [capability map](docs.capability_map.md.html#capabilities).
+2. **Commit the producing code, then write the commit hash in the record.** Prevents the 2,160-line diff and the unnamed pin ([chapter 4](#uncommitted)). Kit: [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#numbers-and-staleness). **Now:** [New experiments](docs.development.ml.md.html#new-experiments), "Source pin": no `code.diff`.
+3. **Keep every setting in one `config.json` in the experiment folder, and never edit a config or module that a finished experiment names**; add a new one. Prevents settings in four places and changed inputs of a finished run ([chapter 4](#uncommitted)). Project rule. **Now:** [New experiments](docs.development.ml.md.html#new-experiments), "Settings"; check the data with `sha256sum -c` ([Dataset manifests](docs.development.ml.md.html#dataset-manifests)).
 
 **At each attempt**
 
-4. **Add the running-total line**, with the person's minutes or "not recorded". Prevents totals that are missing or stop at attempt 4 of 7 ([chapter 6](#bookkeeping)). Kit: [Show the total](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/experiments/workflow.md#show-the-total).
-5. **Check each table's legend against the sign the code computes.** Prevents a reversed legend ([chapter 6](#bookkeeping)). Project rule.
+4. **Add the running-total line**, with the person's minutes or "not recorded". Prevents totals that are missing or stop at attempt 4 of 7 ([chapter 7](#bookkeeping)). Kit: [Show the total](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/experiments/workflow.md#show-the-total). **Now:** [New experiments](docs.development.ml.md.html#new-experiments), "Running totals".
+5. **Check each table's legend against the sign the code computes.** Prevents a reversed legend ([chapter 7](#bookkeeping)). Project rule. **Now:** `tempo_ml.evaluate.compare` states its sign, b − a, negative favours b.
 
 **At each record or page edit**
 
-6. **Change code and the records that describe it in the same commit**, after searching the records for the changed name, file or constant. Prevents the 6 contradictions that lasted 9 to 10 days ([chapter 5](#drift)). Kit: [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/documentation.md#rules-for-changes-and-chronology).
-7. **Cite a section, never a line number.** Prevents the 161 line citations, 5 of them already wrong ([chapter 4](#many-places)). Project rule, in line with the kit's [Format](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#format).
-8. **Let a page generator read a number from its record or run output instead of typing it again.** Prevents 0.6084 typed 26 times ([chapter 4](#many-places)). Project rule, in line with the kit's [Generated figures](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/site/authoring.md#generated-figures).
+6. **Change code and the records that describe it in the same commit**, after searching the records for the changed name, file or constant. Prevents the 6 contradictions that lasted 9 to 10 days ([chapter 6](#drift)). Kit: [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/documentation.md#rules-for-changes-and-chronology). No tool.
+7. **Cite a section, never a line number.** Prevents the 161 line citations, 5 of them already wrong ([chapter 5](#many-places)). Project rule, in line with the kit's [Format](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/records.md#format). No tool.
+8. **Let a page generator read a number from its record or run output instead of typing it again.** Prevents 0.6084 typed 26 times ([chapter 5](#many-places)). Project rule, in line with the kit's [Generated figures](https://github.com/davszi/documentation-kit/blob/v5.6.1/rules/site/authoring.md#generated-figures). No tool; the existing generators still type numbers.
 
 The full evidence for every number on this page, with the command that counted it, is in the [lessons record](lessons-record.html). Its last section lists where the counts differ from the notes this page started from.
 
