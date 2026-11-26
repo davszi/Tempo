@@ -2,6 +2,67 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Refactor the experiments: one record per study, shared code once
+
+The owner approved the scope on the lessons page and asked to do it in the
+same push as the site refactor. Two authors worked in parallel; both parts
+merged into `site-refactor`.
+
+Part A, records (`11e06f3`, `7605e78`, merged in its own commit):
+
+- Each experiment's `SUMMARY.md` is renamed to `<folder-name>.md` and is now
+  the one record of its study; facts that existed only in the three
+  `docs/topics/study-*/study-*.md` records moved into a section "Page
+  figures and number sources", citing sections, table rows and result keys
+  instead of line numbers. The three study records are deleted (tracked and
+  recoverable at `ee92f03`); every number in them was checked against the
+  experiment records. The published URLs stay: the `study-*-record`
+  source pages now point at the experiment records, and each study page
+  declares `page_only` naming its record.
+- References to `SUMMARY.md` dropped from 95 lines in 24 files to deliberate
+  mentions (worklog, frozen run output, dated history).
+  `worklog_links_checked_from` moves to 2026-11-18 because the 2026-11-17
+  entry links the old name; `record_roots_exclude` names one generated run
+  output file of 2026-11-13 that links `../SUMMARY.md`.
+- Correction notes, results untouched: 2026-11-14 names its pin `ea3d01d`
+  and explains the reversed sign legend of `tables.py` line 27; 2026-11-13
+  explains that its "Reproduce" commands need the layout at `825e9d8` and
+  data from `09f8a22` with `code.diff`; 2026-11-16 states what is known of
+  attempts 5 to 7.
+
+Part B, shared code (`d615ed6`, `22ecadc`):
+
+- `tempo_ml.fsrs.train --trainer pyfsrs` fits with py-fsrs's `Optimizer`
+  through the trainer's own load, split, score and write path;
+  `fsrs[optimizer]` moved into the `train` extra.
+- `tempo_ml/evaluate/score.py` (dataset and split loader, weights loader,
+  defaults, constant and perfect-predictor baselines, gap closed) and
+  `tempo_ml/evaluate/compare.py` (one paired bootstrap, estimator named:
+  mean of per-client log-loss differences b - a, negative favours b), each
+  with a CLI and tests; 18 new tests, 91 in all.
+- `docs/development/ml.md` documents the commands, the new-experiment
+  convention (record `<date>-<name>.md`, own `config.json`, run script that
+  calls only `tempo_ml`, committed pin, no `code.diff`, running totals,
+  reproduction commands) and dataset manifests in `sha256sum` format checked
+  with `sha256sum -c`. The capability map moves the three built needs to
+  Capabilities and records the owner's decisions on the other rows.
+- Equivalence: on a tiny generated dataset `--trainer pyfsrs` and the
+  2026-11-16 `train_pyfsrs.py` gave identical parameters and metrics;
+  `gap_closed` reproduces the 16 gap-closed values stored in the 2026-11-16
+  `scores.json` (rechecked by the coordinator for A1 and A1c). The bootstrap
+  could not be checked against recorded intervals: no per-client losses
+  were retained.
+
+The project context's repository map now names the renamed record.
+
+Checks after both merges: build, `--check`, `--check-reader` (15 reader
+pages), `lint --strict` (0 errors, 0 warnings), `docsite.py check` (build,
+lint, trial publish, eleven page generators, backend tests), `ml` pytest
+91 passed, backend 41 OK, frontend 18 passed, and the browser face and
+text-size checks on the three study pages, Fitting FSRS weights, What comes
+next and the lessons page at 1600 and 390 px. The commit hash is assigned
+by this entry's landing commit.
+
 ## 2026-11-26 Add the "What went wrong" lessons page
 
 At the owner's request, a red page for contributors: what went wrong in

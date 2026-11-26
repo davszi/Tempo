@@ -270,7 +270,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/development/ml.md`, `ml/pyproject.toml`: install and run commands for the `tempo_ml` package.
 - `ml/tempo_ml/`: catalog reader (`catalog.py`), FSRS-6 model and trainer (`fsrs/`), the synthetic-client simulator (`simulator/`: clients, hidden FSRS memory `memory/fsrs.py` with state in `memory/state.py`, recall, practice, grading, generate) and metrics (`evaluate/`); tests in `ml/tests/`.
 - `ml/configs/`: generator settings for `tempo_ml` datasets.
-- `ml/experiments/`: one dated folder per `tempo_ml` run; `SUMMARY.md` is its record, `results/` its weights and metrics, `dataset_MANIFEST.txt` where its data lives.
+- `ml/experiments/`: one dated folder per `tempo_ml` run; `<folder-name>.md` is its record and the record of its study page (renamed from `SUMMARY.md` on 2026-11-26), `results/` its weights and metrics, `dataset_MANIFEST.txt` where its data lives.
 - `ml/data/`: generated datasets of `tempo_ml` runs, ignored by Git.
 - `docs/open/OPEN.md`: unfinished-work routes.
 - `docs/worklog.md`: append-only chronology.

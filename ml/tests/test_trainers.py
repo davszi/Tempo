@@ -146,3 +146,73 @@ def test_split_is_disjoint_and_stratified():
     allc = parts["fit"] | parts["validation"] | parts["test"]
     assert len(allc) == 30 and sum(len(v) for v in parts.values()) == 30
     assert len(parts["test"]) == 6
+
+
+# ------------------------------------------------------------------ trainer command line: shared and pyfsrs
+
+@pytest.fixture(scope="module")
+def trained(tiny_dataset, tmp_path_factory):
+    """Both trainers on the tiny dataset (CPU, no personalisation for the shared one)."""
+    import json
+    from tempo_ml.fsrs.train import main
+
+    out = {}
+    for trainer in ("shared", "pyfsrs"):
+        d = tmp_path_factory.mktemp(trainer)
+        main(["--data", str(tiny_dataset), "--out", str(d), "--trainer", trainer, "--device", "cpu",
+              "--no-personalise"])
+        out[trainer] = {f: json.loads((d / f).read_text()) for f in ("metrics.json", "fsrs6_general_parameters.json")}
+        out[trainer]["dir"] = d
+    return out
+
+
+def test_pyfsrs_trainer_writes_the_shared_trainers_keys(trained):
+    sh, py = trained["shared"], trained["pyfsrs"]
+    for f in ("metrics.json", "fsrs6_general_parameters.json"):
+        assert set(py[f]) == set(sh[f]), f
+    assert set(py["metrics.json"]["test"]) == set(sh["metrics.json"]["test"])
+    assert (sh["metrics.json"]["trainer"], py["metrics.json"]["trainer"]) == ("shared", "pyfsrs")
+    assert py["fsrs6_general_parameters.json"]["trainer"] == "pyfsrs"
+    assert py["metrics.json"]["split"] == sh["metrics.json"]["split"]
+    assert py["metrics.json"]["base_rate"] == sh["metrics.json"]["base_rate"]
+    assert py["metrics.json"]["optimizer"]["fsrs"] == "6.3.2"
+    assert py["metrics.json"]["environment"]["fsrs"] == "6.3.2"
+    w = np.array(py["fsrs6_general_parameters.json"]["parameters"])
+    assert w.shape == (21,) and np.all(np.isfinite(w))
+    assert np.all(w >= M.LOWER_BOUNDS - 1e-6) and np.all(w <= M.UPPER_BOUNDS + 1e-6)
+    assert not np.allclose(w, M.DEFAULT_PARAMETERS, atol=1e-4)  # the optimizer moved
+
+
+def test_pyfsrs_trainer_is_deterministic(trained, tiny_dataset, tmp_path):
+    import json
+    from tempo_ml.fsrs.train import main
+
+    main(["--data", str(tiny_dataset), "--out", str(tmp_path), "--trainer", "pyfsrs", "--no-personalise"])
+    again = json.loads((tmp_path / "fsrs6_general_parameters.json").read_text())["parameters"]
+    assert again == trained["pyfsrs"]["fsrs6_general_parameters.json"]["parameters"]
+
+
+@pytest.mark.parametrize("extra", [["--arm", "pass"], ["--clock", "exact"]])
+def test_pyfsrs_trainer_rejects_other_arms_and_clocks(tiny_dataset, tmp_path, extra):
+    from tempo_ml.fsrs.train import main
+
+    with pytest.raises(SystemExit):
+        main(["--data", str(tiny_dataset), "--out", str(tmp_path), "--trainer", "pyfsrs", *extra])
+
+
+def test_score_module_reproduces_the_trainers_test_scores(trained, tiny_dataset, tmp_path):
+    """``tempo_ml.evaluate.score`` on saved weights gives the trainer's own test scores.
+
+    The saved parameters are rounded to six decimals, hence the tolerance on the trained scores."""
+    import json
+    from tempo_ml.evaluate.score import main as score_main
+
+    out = tmp_path / "scores.json"
+    score_main(["--data", str(tiny_dataset), "--out", str(out), "--weights",
+                *(f"{t}={trained[t]['dir'] / 'fsrs6_general_parameters.json'}" for t in ("shared", "pyfsrs"))])
+    test = json.loads(out.read_text())["parts"]["test"]["scores"]
+    for t in ("shared", "pyfsrs"):
+        mine = trained[t]["metrics.json"]["test"]
+        assert test[t]["log_loss"] == pytest.approx(mine["fsrs6_trained"]["log_loss"], rel=1e-6)
+        assert test["defaults"]["log_loss"] == pytest.approx(mine["fsrs6_default"]["log_loss"], rel=1e-9)
+        assert test["constant"]["log_loss"] == pytest.approx(mine["constant_base_rate"]["log_loss"], rel=1e-9)
