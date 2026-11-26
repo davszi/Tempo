@@ -32,7 +32,7 @@ This record and the page add none.
 | Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation; the app's per-length scheduling is not implemented | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
 | First review on the next day | Implemented in the app on 2026-11-17 (due at 04:00 on the player's next local day); simulator and training deferred by the owner | [First review timing](../../open/first-review-timing.md) |
 | Shipped weights | Since `fd3fe89` `backend/fitted_global.csv` holds the per-move A1c-pass fit of seed 20261111; the scheduler still works at line level. An unresolved difference, not an accepted choice | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
-| Evidence | Every fitted result is on simulated players; nothing is measured on people | [Move-recall experiment](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md), [synthetic players record, section 1](../synthetic-clients/record.md#1-scope--ownership) |
+| Evidence | Every fitted result is on simulated players; nothing is measured on people | [Move-recall experiment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md), [synthetic players record, section 1](../synthetic-clients/record.md#1-scope--ownership) |
 
 Source check, 2026-11-25: the 21 values in `backend/fitted_global.csv` equal
 `parameters` in
@@ -68,7 +68,7 @@ defaults to a perfect predictor, line-level arms 33–34%). Not known: how the
 pairing behaves on people. Settles it: the team's weights decision and the
 app's per-length scheduler. Owner:
 [move recall record, sections 6 and 7.4](../move-recall/move-recall.md#6-implementation-targets);
-[experiment Next](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md#next).
+[experiment Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next).
 Section 5 gives the arithmetic of the current pairing.
 
 **First-review timing in the simulator and training.** The app's first
@@ -133,7 +133,7 @@ books call them Black's defences) and Benko Gambit Declined. Owner:
   curve-derived threshold ([product backlog 1](../../open/product-backlog.md#1-days-until-forgetting)).
 - The kit's step-back review across the three finished experiments is due,
   pending the owner's go-ahead
-  ([move-recall experiment, Next](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md#next)).
+  ([move-recall experiment, Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next)).
 
 ### 3.3 Evidence still missing
 

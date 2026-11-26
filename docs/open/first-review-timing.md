@@ -41,7 +41,7 @@ of 0.9, the py-fsrs interval equals the stability in days, rounded and at
 least one day. Since `fd3fe89` the runtime weights in
 [`backend/fitted_global.csv`](../../backend/fitted_global.csv) are the
 per-move A1c-pass fit of seed 20261111 from the
-[move-recall experiment](../../ml/experiments/2026-11-16-move-recall/SUMMARY.md)
+[move-recall experiment](../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md)
 (`w0 = 0.212`, `w1 = 1.2931`, `w2 = 2.01454`, `w3 = 9.681611`; identical to
 `results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`). With them, a
 first review graded Again or Hard is next due after 1 day, Good after 2 days

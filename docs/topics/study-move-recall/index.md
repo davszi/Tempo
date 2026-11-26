@@ -7,6 +7,7 @@ brand_sub = "study · per-move versus line-level FSRS · simulated players"
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "study-move-recall/study-move-recall.css"]
 math = true
+page_only = "Study page of the 2026-11-16 experiment; its record is the experiment record ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md, shown as study-move-recall-record.html."
 +++
 
 # Line-level or per-move recall
@@ -88,7 +89,7 @@ Design arithmetic had predicted the outcome: no single FSRS curve can draw the n
 
 **Why not 100%.** Every simulated player has its own 21 FSRS weights; each arm fits one shared set for all of them, so part of the gap is player variation that no shared set can remove. Fitting weights per player was not part of this study.
 
-**Scope.** Everything here comes from simulated players: test players of three populations, 22,851 scored reviews, 92.7% of them passed. Nothing is measured on people. The [study record](study-move-recall-record.html#41-headline-log-loss-and-gap-closed) cites every number to its file.
+**Scope.** Everything here comes from simulated players: test players of three populations, 22,851 scored reviews, 92.7% of them passed. Nothing is measured on people. The [experiment record](study-move-recall-record.html#page-figures-and-number-sources) cites every number to its file.
 
 </section>
 
@@ -148,7 +149,7 @@ The [plan](ml.experiments.2026-11-16-move-recall.plan.md.html) was written on 20
 <figcaption><strong>Figure 2.</strong> The bar of the plan as a decision: two tests in order, three possible verdicts. Source: <a href="ml.experiments.2026-11-16-move-recall.plan.md.html#metrics-and-analysis">PLAN.md, Metrics and analysis</a>; drawn in this page's source.</figcaption>
 </figure>
 
-**Exploratory.** The plan names everything else as exploratory: results per player archetype, the error in days until a review is due, how well per-move recall itself is recovered, the reference arm A1c-R and personalisation (which was not run). Two views on this page were added after the run, when the comparison script was extended: the pass rate by line length and the perfect-predictor scale of Figure 1. They change no planned number. The [study record](study-move-recall-record.html#2-question-and-kinds-of-result) gives the plan's lines.
+**Exploratory.** The plan names everything else as exploratory: results per player archetype, the error in days until a review is due, how well per-move recall itself is recovered, the reference arm A1c-R and personalisation (which was not run). Two views on this page were added after the run, when the comparison script was extended: the pass rate by line length and the perfect-predictor scale of Figure 1. They change no planned number. The [experiment record](study-move-recall-record.html#question-and-kinds-of-result) gives the plan's lines.
 
 </section>
 
@@ -195,7 +196,7 @@ Here M is the number of the player's moves in the line and `p_pass(R, M)` the bi
 
 **The players.** Three populations of simulated players, generated from seeds 20261111, 20261121 and 20261131, each with 300 players (100 per archetype) practising for 180 days. Every population is split by archetype into 70% for fitting, 10% for validation and 20% for testing, so each arm is fitted on 210 players and tested on 60 per population. Each population also has 60 new hold-out players from their own seeds, who are used only to score the fitted weights. For the reduced-data version of Q2 the same players are cut to their first 60 days for fitting; scoring still uses the full 180 days. All players have FSRS-6 hidden memory and are graded by the decided rule on the current catalog of 2,719 lines.
 
-**The run.** 24 fits: 3 populations × 5 arms, plus 3 × 3 reduced-data arms. They ran on one A100 for 47 min 12 s, 0.8 of the 3 A100-hours agreed. All 21 shared-trainer fits converged. A1 failed twice for environment reasons before it ran; every score was then recomputed locally from the saved weights and matched the cluster's within 6e-17. The [experiment summary](ml.experiments.2026-11-16-move-recall.summary.md.html#attempts) lists all seven attempts.
+**The run.** 24 fits: 3 populations × 5 arms, plus 3 × 3 reduced-data arms. They ran on one A100 for 47 min 12 s, 0.8 of the 3 A100-hours agreed. All 21 shared-trainer fits converged. A1 failed twice for environment reasons before it ran; every score was then recomputed locally from the saved weights and matched the cluster's within 6e-17. The [experiment record](study-move-recall-record.html#attempts) lists all seven attempts.
 
 </section>
 
@@ -273,7 +274,7 @@ Here M is the number of the player's moves in the line and `p_pass(R, M)` the bi
 - **Q3.** The trainers differ by 0.0003, and the sign changes between populations: inconclusive by the bar, and small in any case.
 
 <!-- fold: experiment Gap closed on the scale the plan defined -->
-The plan measured the gap against the reference arm A1c-R instead of a perfect predictor. On that scale A1c-pass reaches 98.4% on test players and 100.8% on hold-out players: more than the reference, because A1c-R is trained on the hidden per-move recall, not on the pass outcome, so it is not a ceiling. The summary and this page therefore use the perfect predictor; both scales are in [results/tables.md](ml.experiments.2026-11-16-move-recall.results.tables.md.html).
+The plan measured the gap against the reference arm A1c-R instead of a perfect predictor. On that scale A1c-pass reaches 98.4% on test players and 100.8% on hold-out players: more than the reference, because A1c-R is trained on the hidden per-move recall, not on the pass outcome, so it is not a ceiling. The experiment record and this page therefore use the perfect predictor; both scales are in [results/tables.md](ml.experiments.2026-11-16-move-recall.results.tables.md.html).
 <!-- /fold -->
 
 </section>
@@ -472,7 +473,7 @@ The days are defined with the pass chance of the decided rule, introduced on 202
 
 **INVARIANT:** per-move weights and the $R^*(M)$ scheduler ship together; line-level weights in the new scheduler would be equally wrong. This is the [move recall record's rule](move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance), not a new one.
 
-**Why the pairing is open.** The per-length scheduler is not implemented in the app ([implementation targets](move-recall-record.html#6-implementation-targets)), and which weights ship is a team decision taken together with that change; the study's input to it is "either per-move arm, not a line-level arm" ([which weights ship](move-recall-record.html#74-which-weights-ship)). Until then, per-move weights in the line-level scheduler are an unresolved difference, not an accepted choice. The [study record](study-move-recall-record.html#5-what-shipped-and-the-unresolved-pairing) cites the code lines.
+**Why the pairing is open.** The per-length scheduler is not implemented in the app ([implementation targets](move-recall-record.html#6-implementation-targets)), and which weights ship is a team decision taken together with that change; the study's input to it is "either per-move arm, not a line-level arm" ([which weights ship](move-recall-record.html#74-which-weights-ship)). Until then, per-move weights in the line-level scheduler are an unresolved difference, not an accepted choice. The [experiment record](study-move-recall-record.html#what-shipped-and-the-unresolved-pairing) cites the code lines.
 
 </section>
 
@@ -506,13 +507,13 @@ The days are defined with the pass chance of the decided rule, introduced on 202
 - **The app does not match the decided scheduler** (previous chapter); the timing results describe the decided scheduler, not what the app does today.
 - **Days are not comparable** with the 2026-11-13 and 2026-11-14 experiments, and the logs of A1's two failed attempts were overwritten.
 
-**What comes next**, from the experiment summary and the move recall record:
+**What comes next**, from the experiment record and the move recall record:
 
 - The team decides which weights ship, together with the app's per-length scheduler at $R^*(M)$ ([move recall record, section 7.4](move-recall-record.html#74-which-weights-ship)).
 - Once the app records the number of moves and mistakes of each review, real reviews can check the binomial assumption: the pass rate at the due date by line length, and the spread of mistakes ([section 7.3](move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews)).
 - The step-back review across the three finished experiments (2026-11-13, 2026-11-14, 2026-11-16) is due, pending the go-ahead.
 - Whether the study's datasets stay outside Git is still to be decided; until then the experiment is formally not complete.
 
-The project's direction across all studies is on [Direction](direction.html). The [study record](study-move-recall-record.html#6-limits) and the [experiment summary](ml.experiments.2026-11-16-move-recall.summary.md.html#limits) hold the full limits.
+The project's direction across all studies is on [Direction](direction.html). The [experiment record](study-move-recall-record.html#limits) holds the full limits, with the [limits the page adds](study-move-recall-record.html#limits-added-by-the-study-page).
 
 </section>

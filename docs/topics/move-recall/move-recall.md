@@ -264,7 +264,7 @@ Meanwhile the demos load per-move weights with the line-level scheduler
 
 ## 8. Results (2026-11-16)
 
-The [move-recall experiment](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md)
+The [move-recall experiment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md)
 trained the four arms of section 3.4 plus the reference A1c-R on three
 simulated populations. Per-move recall predicted the pass outcome better
 than line-level recall in every population and on hold-out: against a

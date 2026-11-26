@@ -23,7 +23,7 @@ implemented in commit `52e9535` (sections 5.1 and 5.3): the simulator
 (`ml/tempo_ml/simulator/grading.py`) and the app (`backend/ml_engine.py`)
 both apply it. The move-recall change completes section 5.2 and retrains on
 regenerated data in the dated experiment
-[`ml/experiments/2026-11-16-move-recall`](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md)
+[`ml/experiments/2026-11-16-move-recall`](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md)
 (section 5.4). Synthetic datasets and weights recorded before it were
 graded with the earlier rule (section 7.1). Since `fd3fe89` (2026-11-17) the
 app's `backend/fitted_global.csv` is that experiment's per-move A1c-pass fit
@@ -353,7 +353,7 @@ unchanged.
 
 **Items 1 and 2 done, item 3 open.** Item 1: the move-recall experiment
 regenerated three populations under this rule and retrained the weights
-([summary](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md)).
+([summary](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md)).
 Since `fd3fe89` the app loads that experiment's per-move A1c-pass fit (seed
 20261111) as `backend/fitted_global.csv`, while its scheduler stays line-level;
 which weights ship is a team decision

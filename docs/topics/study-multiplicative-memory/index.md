@@ -7,6 +7,7 @@ brand_sub = "study · 2026-11-13 · arms A2 and B2 · synthetic players"
 components = ["toc", "nav", "code", "filelinks"]
 page_css = ["build-sheet.css"]
 math = true
+page_only = "Study page of the 2026-11-13 experiment; its record is the experiment record ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md, shown as study-multiplicative-memory-record.html."
 +++
 
 # Fitting on multiplicative memory
@@ -277,12 +278,12 @@ The app schedules lines with FSRS-6, a memory model with 21 weights; [How FSRS m
 </div>
 </div>
 
-<figcaption><strong>Figure 1.</strong> The answer on 60 synthetic test clients. Source: <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#results">the experiment's Results</a>; every number and its line is in the <a href="study-multiplicative-memory-record.html#results-predicting-pass-and-the-hidden-chance">study record</a>.</figcaption>
+<figcaption><strong>Figure 1.</strong> The answer on 60 synthetic test clients. Source: <a href="study-multiplicative-memory-record.html#results">the experiment's Results</a>; every number and its source is in the <a href="study-multiplicative-memory-record.html#results-predicting-pass-and-the-hidden-chance">experiment record</a>.</figcaption>
 </figure>
 
 [Figure 1](#fig-answer) gives both answers. Fitting pays off: A2 halves the error against the hidden chance (27.7 to 14.1 pp) and removes most of the calibration error (19.2 to 2.6 pp). Better labels help little: B2 ends 0.3 pp closer to the truth than A2. The last row is the limit: on lines that truly last 30 days or more, both fitted models expect the player to forget weeks too soon, by a median of 45 to 47 days, more so than the defaults.
 
-Every number on this page is synthetic. The players, their memory and the hidden chance come from a simulator; nothing here was measured on people. The [study record](study-multiplicative-memory-record.html) lists each number with its source file and line.
+Every number on this page is synthetic. The players, their memory and the hidden chance come from a simulator; nothing here was measured on people. The [experiment record](study-multiplicative-memory-record.html#page-figures-and-number-sources) lists each number with its source.
 
 </section>
 
@@ -391,7 +392,7 @@ The 300 clients belong to three player types, called balanced, blitzer and dilig
 <div class="bs-arrow"><span>score</span></div>
 <div class="bs-node bs-orange"><span class="bs-label">Unseen players</span><b>Test and hold-out</b><small>60 test clients, 20,503 reviews; 60 hold-out clients, 20,269 reviews.</small></div>
 </div>
-<figcaption><strong>Figure 3.</strong> How the arms were fitted and scored. Drawn in this page from the <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#protocol-from-the-plan-fixed-before-the-run">experiment protocol</a> and its <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#inputs-code-and-environment">inputs</a>.</figcaption>
+<figcaption><strong>Figure 3.</strong> How the arms were fitted and scored. Drawn in this page from the <a href="study-multiplicative-memory-record.html#protocol-from-the-plan-fixed-before-the-run">experiment protocol</a> and its <a href="study-multiplicative-memory-record.html#inputs-code-and-environment">inputs</a>.</figcaption>
 </figure>
 
 [Figure 3](#fig-arms-flow) shows that no test or hold-out player trains the weights. Both arms used the same optimizer, L-BFGS-B within the FSRS-6 bounds, started at the default weights and limited to 300 iterations. Each returns one global set of 21 weights for all players; per-player fine-tuning was switched off.
@@ -478,7 +479,7 @@ The metrics are those of [Fitting FSRS weights](fsrs-training.html): log-loss, c
 <div class="mm-crow"><span>B2</span><div class="mm-ctrack"><u style="left:72.75%"></u><i class="is-b2" style="left:0;width:73.13%"></i><s style="left:72.88%"></s></div><b>58.5 · 58.3</b></div>
 </div>
 </div>
-<figcaption><strong>Figure 4.</strong> Prediction metrics on 60 test clients (bars) and 60 hold-out clients (thin marks); values read test · hold-out. Scales are linear from zero: 0–20 pp, 0–30 pp, 0–0.8 nats and 0–80%; the grey line in the last panel is the observed test pass rate. Drawn in this page from the <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#results">experiment's test and hold-out tables</a>.</figcaption>
+<figcaption><strong>Figure 4.</strong> Prediction metrics on 60 test clients (bars) and 60 hold-out clients (thin marks); values read test · hold-out. Scales are linear from zero: 0–20 pp, 0–30 pp, 0–0.8 nats and 0–80%; the grey line in the last panel is the observed test pass rate. Drawn in this page from the <a href="study-multiplicative-memory-record.html#results">experiment's test and hold-out tables</a>.</figcaption>
 </figure>
 
 [Figure 4](#fig-prediction) reads from left to right as one story; it covers 20,503 test reviews and 20,269 hold-out reviews. The default weights are badly calibrated: they predict a mean of 76.9% while 58.2% of test reviews pass, a calibration RMSE of 19.2 pp. Their log-loss, 0.723, is even worse than the constant guess of 58.1% (0.680), although the defaults rank reviews better than chance (AUC 0.701 against 0.500).
@@ -533,7 +534,7 @@ The hold-out clients, generated separately and never seen during fitting or sett
 </div>
 </div>
 
-<figcaption><strong>Figure 5.</strong> Error against the hidden chance per player type, 60 test clients. Source: <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#results">experiment Results, by archetype</a>.</figcaption>
+<figcaption><strong>Figure 5.</strong> Error against the hidden chance per player type, 60 test clients. Source: <a href="study-multiplicative-memory-record.html#results">experiment Results, by archetype</a>.</figcaption>
 </figure>
 
 [Figure 5](#fig-per-type) shows the same pattern for every player type. Fitting cuts the error roughly in half, B2 gains 0.2 to 0.3 pp over A2, and 11.5 to 16.9 pp remains. Across all test clients, 13.8 pp remains after B2 and 13.5 pp on the hold-out clients. B2 stopped at the 300-iteration limit without converging, so its edge is that of one unfinished fit; the [limits](#limits) explain this.
@@ -599,7 +600,7 @@ The days metric asks a scheduling question: after each session, how many days un
 </div>
 </div>
 
-<figcaption><strong>Figure 6.</strong> Median days error by true time to 90%, with median relative error in brackets; negative is early. Sources: <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#results">experiment Results, days tables</a> for test clients and <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.results.benchmark-data.md.html#2-days-to-90">the collected benchmark data</a> for hold-out clients.</figcaption>
+<figcaption><strong>Figure 6.</strong> Median days error by true time to 90%, with median relative error in brackets; negative is early. Sources: <a href="study-multiplicative-memory-record.html#results">experiment Results, days tables</a> for test clients and <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.results.benchmark-data.md.html#2-days-to-90">the collected benchmark data</a> for hold-out clients.</figcaption>
 </figure>
 
 [Figure 6](#fig-days) shows why the overall median hides the problem. Across all 26,763 sessions of the 60 test clients, the median errors are small: +0.00 days for the defaults, −0.14 for A2 and −0.10 for B2. But 82% of A2's and 77% of B2's predictions are early, against 50% for the defaults, and the median predicted time is 0.42 and 0.46 days against a true 0.57. The fitted models predict about half of the true time.
@@ -702,14 +703,14 @@ On 2026-11-16 the project removed multiplicative memory, adopted the decided gra
 |---|---|---|
 | Same questions with FSRS-6 as hidden memory (2026-11-14) | Run | [The FSRS-memory study](study-fsrs-memory.html) |
 | Line-level against per-move FSRS (2026-11-16) | Run | [The move-recall study](study-move-recall.html) |
-| A2 started from the v1 weights, or several starts chosen on validation | Not run; would be a new recorded attempt | [Study record](study-multiplicative-memory-record.html#what-next) |
-| B2 with a higher iteration limit | Not run; would be a new attempt | [Study record](study-multiplicative-memory-record.html#what-next) |
-| Per-player parameters | Not tested in this study | [Study record](study-multiplicative-memory-record.html#what-next) |
+| A2 started from the v1 weights, or several starts chosen on validation | Not run; would be a new recorded attempt | [Experiment record](study-multiplicative-memory-record.html#what-next) |
+| B2 with a higher iteration limit | Not run; would be a new attempt | [Experiment record](study-multiplicative-memory-record.html#what-next) |
+| Per-player parameters | Not tested in this study | [Experiment record](study-multiplicative-memory-record.html#what-next) |
 
 </div>
 </div>
 
-<figcaption><strong>Figure 8.</strong> What followed this study and what it left untried. Source: <a href="study-multiplicative-memory-record.html#what-next">study record, What next</a>.</figcaption>
+<figcaption><strong>Figure 8.</strong> What followed this study and what it left untried. Source: <a href="study-multiplicative-memory-record.html#what-next">experiment record, What next</a>.</figcaption>
 </figure>
 
 [Figure 8](#fig-next) separates the studies that were run from the attempts that were only named. None of them was run on people. Where the project goes from here, including which weights the app should load, is on [Direction](direction.html).

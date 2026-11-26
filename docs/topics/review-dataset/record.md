@@ -178,8 +178,9 @@ the 2026-11-14 experiment (`ml/experiments/2026-11-14-fsrs-memory/`) were
 generated before `52e9535` and carry earlier-rule grades. The nine datasets
 of the 2026-11-16 move-recall experiment (three seeds, each with a train,
 hold-out and reduced set; `ml/experiments/2026-11-16-move-recall/dataset_MANIFEST.txt`)
-were generated with the decided rule: its SUMMARY, sections "Arms, data and
-settings" and "Source and environment", states the rule and that the merged
+were generated with the decided rule: its
+[experiment record](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md),
+sections "Arms, data and settings" and "Source and environment", states the rule and that the merged
 code with `52e9535`'s grading function regenerates all nine byte for byte.
 None of these datasets is tracked in Git.
 

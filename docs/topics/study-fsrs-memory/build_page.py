@@ -14,9 +14,9 @@ sys.path.insert(0, str(HERE))
 import figures as F  # noqa: E402
 
 OUT = HERE / "index.md"
-EXP = "ml.experiments.2026-11-14-fsrs-memory.summary.md.html"
+EXP = "study-fsrs-memory-record.html"  # the experiment record, registered under the study's former record slug
 TAB = "ml.experiments.2026-11-14-fsrs-memory.results.tables.md.html"
-REC = "study-fsrs-memory-record.html"
+REC = EXP + "#page-figures-and-number-sources"
 
 
 
@@ -42,7 +42,7 @@ def table(label, minw, md):
             f'data-reader-horizontal style="overflow-x:auto">\n<div style="min-width:{minw}px">\n\n{md.strip()}\n\n</div>\n</div>\n')
 
 
-SRC = f'Source: <a href="{TAB}">results tables</a> of the <a href="{EXP}">2026-11-14 experiment</a>; ledger in the <a href="{REC}">study record</a>. Generator: this page\'s HTML.'
+SRC = f'Source: <a href="{TAB}">results tables</a> of the <a href="{EXP}">2026-11-14 experiment</a>; ledger in the <a href="{REC}">experiment record</a>. Generator: this page\'s HTML.'
 
 parts = []
 parts.append('''+++
@@ -53,6 +53,7 @@ description = "When simulated players forget the way FSRS-6 says, how close do t
 brand_sub = "study · 2026-11-14 · synthetic players with FSRS-6 memory"
 components = ["toc", "nav", "code", "filelinks"]
 page_css = ["build-sheet.css", "study-fsrs-memory/page.css"]
+page_only = "Study page of the 2026-11-14 experiment; its record is the experiment record ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md, shown as study-fsrs-memory-record.html."
 +++
 
 # Fitting FSRS on FSRS memory
@@ -118,7 +119,7 @@ parts.append('<section class="card" id="setup">\n\n' + face(
 **The arms.** All three start at the FSRS-6 defaults and return one global set of 21 weights, the same for every player:
 
 {table("Arms of the study", 620, arms_md)}
-B1 is a diagnostic: it tells whether a richer target would help, but only the simulator knows the true chance. The study also scores two references: a constant equal to the fit players' pass rate, and a perfect predictor that outputs the hidden true chance. The [study record](study-fsrs-memory-record.html#setup) lists every setting with its source.
+B1 is a diagnostic: it tells whether a richer target would help, but only the simulator knows the true chance. The study also scores two references: a constant equal to the fit players' pass rate, and a perfect predictor that outputs the hidden true chance. The [experiment record](study-fsrs-memory-record.html#protocol) lists every setting with its source.
 
 </section>
 ''')
@@ -263,7 +264,7 @@ The question "does fitting recover the hidden memory?" has two parts. For predic
 **The other weights.** <a href="#fig-weights">Figure 6</a> shows all 21 weights. A1c and B1 reach log-loss 0.6084 and 0.6091 with visibly different weights: the initial stability after an Easy first review, w3, is 6.509 for A1c and 10.091 for B1, and w8, which scales growth after a success, is 0.831 and 0.000. All three fits push the Hard multiplier w15 to its upper bound, 1.000. Different weights giving nearly the same predictions suggests the data do not pin every weight down; this was not analysed in the experiment.
 
 {figure("fig-weights", F.weights_chapter(), 1066,
-        "<strong>Figure 6.</strong> All 21 FSRS-6 weights of the defaults and the three fits, rounded to 3 decimals; warm cells lie above the default and blue cells below it. " + f'Source: <code>results/scores.json</code> of the <a href="{EXP}">2026-11-14 experiment</a>; full table in the <a href="{REC}#fitted-weights">study record</a>. Generator: this page\'s HTML.',
+        "<strong>Figure 6.</strong> All 21 FSRS-6 weights of the defaults and the three fits, rounded to 3 decimals; warm cells lie above the default and blue cells below it. " + f'Source: <code>results/scores.json</code> of the <a href="{EXP}">2026-11-14 experiment</a>; full table in the <a href="{EXP}#fitted-weights">experiment record</a>. Generator: this page\'s HTML.',
         "Fitted FSRS-6 weights")}
 Each player's own weights are in a git-ignored data file, so no retained result compares the fitted weights with them; weight recovery was not measured.
 
@@ -289,7 +290,7 @@ The study was not run in one go. Before it, the same question was explored in a 
 3. **The same policy with recall once per line.** 92% of reviews passed, and no arm beat the defaults: the defaults were within 0.003 log-loss of perfect.
 4. **This run, in the package simulator.** A1 was first scored only on exact time (0.7135) and looked far behind A1c. Because py-fsrs trains on calendar days, every arm was then also scored on calendar days ([chapter 5](#clock)). This was a change after seeing a result; the run reports both clocks.
 
-The [experiment record](ml.experiments.2026-11-14-fsrs-memory.summary.md.html#attempts-and-changes) keeps the full account.
+The [experiment record](study-fsrs-memory-record.html#attempts-and-changes) keeps the full account.
 
 </section>
 ''')
@@ -325,7 +326,7 @@ parts.append('<section class="card" id="limits">\n\n' + face(
 
 **What came next.** The mismatch in the second row of the table mattered most. A line's chance of passing, R^M, falls faster on longer lines, so one FSRS curve cannot fit every line length with one set of weights. The project then decided that FSRS recall means one move, with the line's pass chance derived from it ([move recall record, section 3.2](move-recall-record.html#32-fsrs-recall-means-one-move)), and made FSRS memory the only hidden memory of the simulator. The 2026-11-16 study compares line-level and per-move fitting under the decided grading rule: [fitting per move](study-move-recall.html). Which weights the app ships remains open; the project's next steps are on [direction](direction.html).
 
-The [study record](study-fsrs-memory-record.html) lists the source of every number on this page.
+The [experiment record](study-fsrs-memory-record.html#page-figures-and-number-sources) lists the source of every number on this page.
 
 </section>
 ''')

@@ -173,7 +173,7 @@ and local scoring scripts. Today's catalog does not reproduce the earlier
 ## Multiplicative memory: arms A2 and B2
 
 Recorded run: [FSRS-6 on the cleaned catalog, pass/fail vs true recall
-(2026-11-13)](../../../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md),
+(2026-11-13)](../../../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md),
 arms A2 and B2 of the [accepted comparison](#accepted-comparison-and-retired-protocol). It holds two
 trained weight sets:
 
@@ -206,7 +206,7 @@ clients agree):
 ## FSRS memory: arms A1, A1c and B1
 
 Run: [FSRS-6 on clients whose hidden memory is FSRS-6
-(2026-11-14)](../../../ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md),
+(2026-11-14)](../../../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md),
 arms A1, A1c and B1 of the [accepted comparison](#accepted-comparison-and-retired-protocol), with the
 configuration, split, trainer settings and metrics of A2 and B2.
 
@@ -235,7 +235,7 @@ reviews pass; 60 hold-out clients agree):
 
 ## Per-move recall under the decided grading rule (2026-11-16)
 
-Run: [line-level versus per-move FSRS](../../../ml/experiments/2026-11-16-move-recall/SUMMARY.md),
+Run: [line-level versus per-move FSRS](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md),
 protocol fixed in its [PLAN.md](../../../ml/experiments/2026-11-16-move-recall/PLAN.md).
 FSRS hidden memory, the decided [grading rule](../session-grading/session-grading.md),
 app clock, three populations of 300 clients (seeds 20261111, 20261121,
@@ -338,7 +338,7 @@ the current per-move weights with the line-level scheduler.
 
 
 The FSRS-memory experiment record's exploratory percentages and optimizer
-observations at `ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md` describe
+observations at `ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md` describe
 uncommitted exploratory code/output that was not retained. Those observations
 are not independently reproducible from the retained artifacts. Its opener
 also says only hidden memory differed, while its own inputs/caveat show the
@@ -486,8 +486,9 @@ the first run's global fit against the hidden truth.
 
 The six Python files directly under the two retained `ml/experiments/`
 directories are study-owned drivers, not additional package entrypoints or
-app runtime code. A bounded 2026-11-15 extension read all six against their
-`SUMMARY.md` protocols; none was executed. The summaries retain run settings,
+app runtime code. A bounded 2026-11-15 extension read all six against the
+protocols of their experiment records (then named `SUMMARY.md`, now
+`<folder>/<folder>.md`); none was executed. The records retain run settings,
 environments, historical checks and results. This table fills the source
 ownership and reproduction boundary without qualifying those runs again.
 
