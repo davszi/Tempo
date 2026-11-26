@@ -2,6 +2,40 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Step back across the three experiments
+
+At the owner's request, a fresh agent ran the kit's step-back review
+(read only) over the capability map, the three experiment folders under
+`ml/experiments/`, `ml/tempo_ml/`, the configs, tests and the worklog. The
+review was listed as open in the 2026-11-17 entry. Strictly, the
+2026-11-16 experiment is not complete while its dataset question is open,
+so the review ran on request rather than on the count.
+
+Findings, now rows of the capability map's "Seen but not built" table with
+every decision open:
+
+- Solved more than once: the py-fsrs `Optimizer` fit (two diverging
+  copies, a third removed earlier), scoring saved weights against baselines
+  (four scorers) and the paired bootstrap (two different estimators under
+  one name). Partly solved and rebuilt each time: dataset manifests (three
+  formats) and reproduction from a source pin (by hand three times).
+- By hand: uncommitted package changes carried as `code.diff` (866 and
+  2,160 lines), re-checks after landing, settings spread across a shared
+  config, CLI flags and a derived seed, cluster setup and copy-back, and the
+  same headline numbers retyped into four to six places. The person's
+  minutes were never recorded.
+- Totals: compute is small (minutes up to 0.8 A100-hours); every failure was
+  environment setup or an optimizer iteration limit; running totals are
+  missing for the first two experiments (before kit 5.0) and stop at attempt
+  4 of 7 in the third.
+- Defects found: `ml/experiments/2026-11-14-fsrs-memory/tables.py` line 27
+  prints its sign legend reversed relative to the computed values in
+  `results/tables.md`; the 2026-11-13 record's "Reproduce" commands use
+  arguments and configs that no longer exist and name no pin.
+
+No file outside the capability map and this worklog changed. The owner
+decides the refactor of the experiments from these findings.
+
 ## 2026-11-26 Upgrade the kit to 5.6.1 and adopt its optional checks
 
 At the owner's request: moved the `.docs-kit` pin from `e0433b4` (`v5.5.1`)
