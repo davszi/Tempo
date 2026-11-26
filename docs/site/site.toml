@@ -88,12 +88,17 @@ slug = "system-architecture-record"
 description = "System architecture record: components, boundaries, due-line selection and runtime FSRS."
 
 [[source_pages]]
+source = "docs/topics/lessons/lessons.md"
+slug = "lessons-record"
+description = "Lessons record: what went wrong in the first three experiments and the topic records, why it cost cleanup, the rule that prevents each failure and the proposed experiments refactor."
+
+[[source_pages]]
 source = "docs/topics/direction/direction.md"
 slug = "direction-record"
 description = "Direction record: where the project stands and each open direction, linked to its owning record."
 
 [publication]
-pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "weight-space-programming.html", "direction.html"]
+pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "lessons.html", "weight-space-programming.html", "direction.html"]
 
 [[checks]]
 name = "page generators are current"
@@ -102,6 +107,11 @@ command = ["sh", "-c", "py=${TEMPO_APP_PYTHON:-.build/app-env/bin/python}; for g
 [[checks]]
 name = "backend tests"
 command = ["sh", "-c", "${TEMPO_APP_PYTHON:-.build/app-env/bin/python} -m unittest discover -s backend/tests -t ."]
+
+[group_colors]
+"Lessons" = "#ff6b6b"
+"Supporting" = "#ffb35c"
+"Direction" = "#5cc8ff"
 
 [[nav]]
 label = "Home"
@@ -166,6 +176,11 @@ group = "Studies"
 label = "Line-level or per-move recall"
 file = "study-move-recall.html"
 group = "Studies"
+
+[[nav]]
+label = "What went wrong"
+file = "lessons.html"
+group = "Lessons"
 
 [[nav]]
 label = "Weight-space programming"
