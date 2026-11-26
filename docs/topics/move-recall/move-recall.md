@@ -276,3 +276,23 @@ was not borne out. The line-level arms predicted about the same pass rate
 for every line length, while the observed rate jumps where one more mistake
 is allowed; the per-move arms followed it. Numbers, attempts and limits are
 in the run's summary; simulated clients only.
+
+## 9. Page figures
+
+The four figures and four slide faces of the page
+([`index.md`](index.md)) are inline SVG fragments in
+`docs/site/fragments/move-recall/`, written by
+[`draw_figures.py`](draw_figures.py) and switched between a wide and a
+narrow drawing by [`move-recall.css`](move-recall.css). The script reads the
+section 3.3 table of this record, recomputes every value it draws with
+`p_pass` and the FSRS forgetting curve of the example player (section 3.2),
+and stops when a value differs from the table. Regenerate from the
+repository root after changing the table or the script:
+
+```text
+python3 -I docs/topics/move-recall/draw_figures.py          # writes the fragments
+python3 -I docs/topics/move-recall/draw_figures.py --check  # exits 1 when a fragment on disk differs
+```
+
+The figures are design arithmetic, not measurements; the generator adds no
+data.
