@@ -36,9 +36,9 @@ python -m tempo_ml.evaluate.compare --scores experiments/<date>-<name>/results/s
 - `tempo_ml/simulator/`: virtual players. `clients.py` archetypes, per-player spread and the client; `memory/fsrs.py` the hidden FSRS-6 memory and `memory/state.py` its per-line state; `recall.py` per-move recall, retries and move times; `practice.py` repertoire, new lines and scheduling; `grading.py` the decided grading rule and the session record; `generate.py` writes a dataset.
 - `tempo_ml/evaluate/`: `metrics.py` (log-loss, Brier, calibration, AUC, error against the true pass chance), `days.py` (error in days to a 90% pass chance), `score.py` (a dataset and its split, saved weights, the baselines and the gap closed, per-client log-loss) and `compare.py` (the paired bootstrap over clients).
 - `configs/`: generator settings (FSRS hidden memory; the multiplicative configs were removed on 2026-11-16 and are retrievable at `b854419`). The published November 13 and 14 runs used different catalog groupings (91 and 82 families) and the earlier grading rule. Running a configuration against today's SQLite file is not, by itself, an exact historical reproduction; use each experiment's source pin, input identity and instructions.
-- `experiments/<date>-<name>/`: one folder per run; `SUMMARY.md` is its record, scripts that belong only to it sit beside it. Experiments stay under `ml/experiments/`, next to the package that produces them (the owner's decision of 2026-11-26); the proposed refactor of their records and shared code is on the [lessons page](../topics/lessons/lessons.md#8-proposed-scope-of-the-experiments-refactor).
+- `experiments/<date>-<name>/`: one folder per experiment; `<date>-<name>.md` is its record. Experiments stay under `ml/experiments/`, next to the package that produces them (the owner's decision of 2026-11-26). Finished experiments keep their own scripts and pins; a new one follows [New experiments](#new-experiments). The refactor's scope, approved on 2026-11-26, is on the [lessons page](../topics/lessons/lessons.md#8-proposed-scope-of-the-experiments-refactor).
 - `tests/`: `test_simulator.py`, `test_memory_models.py`, `test_trainers.py`, `test_metrics.py`, `test_score.py`, `test_compare.py`; `conftest.py` holds the tiny catalog and a tiny generated dataset (30 clients, 120 days) that the scoring and trainer tests share.
-- `data/`: generated datasets, ignored by Git; each experiment's `dataset_MANIFEST.txt` says how to rebuild them.
+- `data/`: generated datasets, ignored by Git; each experiment's `dataset_MANIFEST.txt` identifies them and its record says how to rebuild them ([Dataset manifests](#dataset-manifests)).
 
 ## CLI contracts
 
@@ -116,6 +116,86 @@ and exports no truth sidecars. [Synthetic Players](../topics/synthetic-clients/r
 and [Review Dataset](../topics/review-dataset/record.md#5-generated-files-and-producer-boundaries)
 explain its meaning and limits.
 
+## New experiments
+
+The convention for experiments started from 2026-11-26 on, approved by the
+owner on that day. Finished experiments keep their layout, scripts and pins.
+
+```text
+ml/experiments/<date>-<name>/
+  <date>-<name>.md        the record: the one study record, not SUMMARY.md
+  PLAN.md                 when the experiment is confirmatory: question, arms, verdict rule
+  config.json             every setting of the run, in this folder
+  run.sh or run.sbatch    calls only tempo_ml modules with python -m
+  dataset_MANIFEST.txt    sha256sum lines for every generated input
+  results/                run output, tables and logs
+```
+
+- **Code.** The run scripts call `python -m tempo_ml.…` modules only. A
+  need the package lacks goes to the
+  [capability map](../CAPABILITY_MAP.md) first; a results table stays a
+  small script inside the experiment.
+- **Settings.** One `config.json` in the folder holds every setting. Never
+  edit a config or module that a finished experiment names; add a new one.
+- **Source pin.** Commit the producing code before the run and write that
+  commit in the record. It must stay on a branch or tag that is never
+  rewritten. No `code.diff`: a run on uncommitted code does not count. This
+  is stricter than the kit, which accepts a diff.
+- **Running totals.** After every attempt, add one line to the record:
+  attempts so far, usable results, lines of supporting code and of its tests,
+  wall time, compute (for example A100-hours), and the person's minutes, or
+  "not recorded" when no session record has them.
+- **Reproduction.** The record lists the commands that rebuild the data and
+  rerun the results from the pin, and the `sha256sum -c` check below. No
+  separate tool.
+- **Verdicts.** `PLAN.md` fixes the comparison, its resamples and seed, and
+  the verdict rule before the run. `tempo_ml.evaluate.compare` supplies the
+  interval and per-group values, not the verdict.
+
+A typical run script, from `ml/` at the pinned commit:
+
+```bash
+E=experiments/<date>-<name>; D=data/<name>
+python -m tempo_ml.simulator.generate --config $E/config.json --out $D/train
+python -m tempo_ml.fsrs.train --data $D/train --out $E/results/A1c --arm line --no-personalise
+python -m tempo_ml.fsrs.train --data $D/train --out $E/results/A1 --trainer pyfsrs
+python -m tempo_ml.evaluate.score --data $D/train \
+    --weights A1c=$E/results/A1c/fsrs6_general_parameters.json A1=$E/results/A1/fsrs6_general_parameters.json \
+    --out $E/results/scores.json
+python -m tempo_ml.evaluate.compare --scores $E/results/scores.json --a A1 --b A1c \
+    --resamples 2000 --seed <seed from PLAN.md> --out $E/results/A1-vs-A1c.json
+```
+
+### Dataset manifests
+
+The generator already writes every output's SHA-256 to the dataset's
+`manifest.json` (`outputs`). A new experiment's `dataset_MANIFEST.txt` is
+those hashes in `sha256sum` format, one line per file, with paths relative to
+`ml/`. Write it from `ml/` after generation, naming every dataset folder the
+experiment uses:
+
+```bash
+python -c 'import json, pathlib, sys
+for d in map(pathlib.Path, sys.argv[1:]):
+    for name, digest in sorted(json.loads((d / "manifest.json").read_text())["outputs"].items()):
+        print(f"{digest}  {d / name}")' data/<name>/train data/<name>/holdout \
+    > experiments/<date>-<name>/dataset_MANIFEST.txt
+```
+
+Check a copy, from `ml/`; the command prints `OK` per file and exits
+nonzero when any file differs or is missing:
+
+```bash
+sha256sum -c experiments/<date>-<name>/dataset_MANIFEST.txt
+```
+
+`manifest.json` itself is not listed: it holds the run's timing and
+environment, so a byte-identical regeneration still changes it. Both commands
+were checked on 2026-11-26 on two copies of a tiny generated dataset: all ten
+files `OK`, and one appended byte made `sha256sum -c` report `FAILED` and exit
+with status 1. The manifests of the three finished experiments keep their own
+formats.
+
 ## Verification scope
 
 The 2026-11-15 audit inspected metadata, both CLI parsers, every package
@@ -126,6 +206,14 @@ retain their executed checks. The suite includes fitting and generator
 tests; running it performs compute/data generation even though outputs go
 to pytest temporary directories.
 
+On 2026-11-26 the full suite ran at `d615ed6` (`python -m pytest -q` from
+`ml/`, Python 3.12, CPU torch, fsrs 6.3.2): 91 passed in about 15 s. The
+same day, on a tiny generated dataset, `--trainer pyfsrs` gave the same
+weights, split and test metrics as the 2026-11-16 `train_pyfsrs.py`, and
+`score.gap_closed` reproduced all 16 gap-closed values in that experiment's
+`results/scores.json` from its stored mean log-losses. That file keeps no
+per-client losses, so the bootstrap was checked against a copy of its loop
+in `tests/test_compare.py`, not against the recorded intervals.
 
 ## Fresh dataset output directories
 
