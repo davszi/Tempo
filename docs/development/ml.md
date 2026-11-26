@@ -5,10 +5,11 @@ training and evaluation. Method, results and decisions:
 [FSRS training](../topics/fsrs-training/fsrs-training.md).
 
 Use Python 3.12 or later in an isolated environment. The `train` extra installs
-SciPy, pandas and torch; the `test` extra also installs pytest and py-fsrs
-6.3.2. Torch computes the trainer's exact gradients, on a CUDA GPU when one
-is available (`--device`). Py-fsrs is used for reference checks and the A1
-optimizer arm, not by the package's L-BFGS-B trainer.
+SciPy, pandas, torch and py-fsrs 6.3.2 with its optimizer; the `test` extra
+installs the same and pytest. Torch computes the shared trainer's exact
+gradients, on a CUDA GPU when one is available (`--device`). Py-fsrs supplies
+the tests' reference formulas and the trainer's `--trainer pyfsrs` fit, not
+the package's L-BFGS-B fit.
 
 ```bash
 cd ml
@@ -18,29 +19,40 @@ python -m pytest
 # generate a synthetic dataset (reads backend/tempo_demo.sqlite), then fit FSRS-6 on it
 python -m tempo_ml.simulator.generate --config configs/fsrs-memory.json --out data/<name>
 python -m tempo_ml.fsrs.train --data data/<name> --out experiments/<date>-<name>/results/<arm> --seed 7 --arm pass --no-personalise
+# the same split and outputs, fitted with py-fsrs's Optimizer (arm line, app clock)
+python -m tempo_ml.fsrs.train --data data/<name> --out experiments/<date>-<name>/results/A1 --trainer pyfsrs
+
+# score saved weights against the baselines, then compare two of them client by client
+python -m tempo_ml.evaluate.score --data data/<name> --holdout data/<holdout> \
+    --weights A1=experiments/<date>-<name>/results/A1/fsrs6_general_parameters.json \
+    --out experiments/<date>-<name>/results/scores.json
+python -m tempo_ml.evaluate.compare --scores experiments/<date>-<name>/results/scores.json \
+    --a defaults --b A1 --resamples 2000 --seed <seed from PLAN.md>
 ```
 
 - `tempo_ml/catalog.py`: reads the opening catalog from `backend/tempo_demo.sqlite`.
 - `tempo_ml/pass_chance.py`: mistake limits `L(M)`, the pass chance `p_pass(R, M)` and the per-move target `R*(M)`.
-- `tempo_ml/fsrs/`: the vectorised FSRS-6 model and input layout (`model.py`, numpy reference), its torch replay (`torch_model.py`) and the L-BFGS-B trainer (`train.py`, arms `line`, `pass`, `accuracy`, `true-recall`).
+- `tempo_ml/fsrs/`: the vectorised FSRS-6 model and input layout (`model.py`, numpy reference), its torch replay (`torch_model.py`) and the trainer (`train.py`, arms `line`, `pass`, `accuracy`, `true-recall`; `--trainer shared`, the L-BFGS-B fit, or `pyfsrs`, py-fsrs's `Optimizer` for arm `line`).
 - `tempo_ml/simulator/`: virtual players. `clients.py` archetypes, per-player spread and the client; `memory/fsrs.py` the hidden FSRS-6 memory and `memory/state.py` its per-line state; `recall.py` per-move recall, retries and move times; `practice.py` repertoire, new lines and scheduling; `grading.py` the decided grading rule and the session record; `generate.py` writes a dataset.
-- `tempo_ml/evaluate/`: `metrics.py` (log-loss, Brier, calibration, AUC, error against the true pass chance) and `days.py` (error in days to a 90% pass chance).
+- `tempo_ml/evaluate/`: `metrics.py` (log-loss, Brier, calibration, AUC, error against the true pass chance), `days.py` (error in days to a 90% pass chance), `score.py` (a dataset and its split, saved weights, the baselines and the gap closed, per-client log-loss) and `compare.py` (the paired bootstrap over clients).
 - `configs/`: generator settings (FSRS hidden memory; the multiplicative configs were removed on 2026-11-16 and are retrievable at `b854419`). The published November 13 and 14 runs used different catalog groupings (91 and 82 families) and the earlier grading rule. Running a configuration against today's SQLite file is not, by itself, an exact historical reproduction; use each experiment's source pin, input identity and instructions.
 - `experiments/<date>-<name>/`: one folder per run; `SUMMARY.md` is its record, scripts that belong only to it sit beside it. Experiments stay under `ml/experiments/`, next to the package that produces them (the owner's decision of 2026-11-26); the proposed refactor of their records and shared code is on the [lessons page](../topics/lessons/lessons.md#8-proposed-scope-of-the-experiments-refactor).
-- `tests/`: `test_simulator.py`, `test_memory_models.py`, `test_trainers.py`, `test_metrics.py`.
+- `tests/`: `test_simulator.py`, `test_memory_models.py`, `test_trainers.py`, `test_metrics.py`, `test_score.py`, `test_compare.py`; `conftest.py` holds the tiny catalog and a tiny generated dataset (30 clients, 120 days) that the scoring and trainer tests share.
 - `data/`: generated datasets, ignored by Git; each experiment's `dataset_MANIFEST.txt` says how to rebuild them.
 
 ## CLI contracts
 
 Run from `ml/` after installation. `pyproject.toml` requires Python >=3.12
-and NumPy >=1.26; `train` adds SciPy >=1.11, pandas >=2.1 and torch >=2.4;
-`test` adds pytest >=8, torch >=2.4 and fsrs==6.3.2. There is no packaged console-script entrypoint;
-invoke modules with `python -m`.
+and NumPy >=1.26; `train` adds SciPy >=1.11, pandas >=2.1, torch >=2.4 and
+fsrs[optimizer]==6.3.2; `test` adds the same and pytest >=8. There is no
+packaged console-script entrypoint; invoke modules with `python -m`.
 
 | Module | Required and optional arguments |
 |---|---|
 | `tempo_ml.simulator.generate` | Required `--out`; optional `--config`, `--seed`, `--clients-per-archetype`, `--horizon-days`, `--catalog` |
-| `tempo_ml.fsrs.train` | Required `--data`, `--out`; optional `--seed` (7), `--arm line`, `pass`, `accuracy` or `true-recall` (default `line`), `--clock app` or `exact` (default `app`), `--device auto`, `cpu` or `cuda`, `--no-personalise` |
+| `tempo_ml.fsrs.train` | Required `--data`, `--out`; optional `--seed` (7), `--trainer shared` or `pyfsrs` (default `shared`), `--arm line`, `pass`, `accuracy` or `true-recall` (default `line`), `--clock app` or `exact` (default `app`), `--device auto`, `cpu` or `cuda`, `--no-personalise` |
+| `tempo_ml.evaluate.score` | Required `--data`, `--weights NAME=PATH …`; optional `--holdout`, `--seed` (7), `--clock app` or `exact` (default `app`), `--out` (default: print) |
+| `tempo_ml.evaluate.compare` | Required `--scores FILE …`, `--a`, `--b`, `--resamples`, `--seed`; optional `--part` (`test`), `--level` (0.95), `--out` (default: print) |
 
 Generator JSON must contain `GenerationConfig` fields; unknown keys are
 rejected and lists become tuples. CLI seed, client count and horizon override
@@ -54,7 +66,37 @@ lengths), `ground_truth.csv`, `clients.csv` and `manifest.json` for every arm. I
 synthetic-experiment CLI, not a completed human-data fitting flow. Artifacts
 and optimizer limits belong to [FSRS Training](../topics/fsrs-training/fsrs-training.md#artifacts-and-reproduction).
 The `true-recall` arm is diagnostic; its weights must never replace the app's
-`backend/fitted_global.csv`. Weights of the `pass`, `accuracy` and
+`backend/fitted_global.csv`.
+
+`--trainer pyfsrs` runs py-fsrs 6.3.2's `Optimizer` with its default settings
+(Adam, learning rate 0.04, 5 epochs, batch 512, started at the FSRS-6
+defaults) on the fit clients' sessions, on the CPU. Each session is a review
+stamped at a fixed start plus its exact simulation day from
+`ground_truth.csv`; py-fsrs counts whole elapsed days, as the app does. It
+accepts only `--arm line` and `--clock app`, skips personalisation and writes
+the shared trainer's files and keys; `trainer` in both files names the fit,
+and `metrics.json` records the split. Py-fsrs returns its defaults unchanged
+when the fit clients have fewer than 512 review-state reviews. On a tiny
+dataset it gives the same weights and test scores as
+`ml/experiments/2026-11-16-move-recall/train_pyfsrs.py` (checked on
+2026-11-26).
+
+`tempo_ml.evaluate.score` splits `--data` with the trainer's `split_clients`
+and `--seed`, scores the test clients and, with `--holdout`, every client of a
+second dataset; each dataset's horizon comes from its own `manifest.json`.
+Beside each named weight set it scores three baselines on the same reviews:
+`defaults` (FSRS-6 default parameters), `constant` (the fit clients' pass
+rate) and `perfect` (each review's hidden true pass chance). It reports the
+gap closed, `(defaults - x) / (defaults - perfect)` on log-loss, and each
+set's per-client mean log-loss. A weight file's `recall_means` sets its link.
+
+`tempo_ml.evaluate.compare` runs one paired bootstrap: the mean over clients
+of the per-client log-loss difference `b - a`, clients resampled with
+replacement. A **negative** difference favours `b`. Several `--scores` files
+are pooled, each a group whose mean difference is reported separately. The
+verdict rule stays in each experiment's `PLAN.md`. This is the statistic of
+the 2026-11-16 experiment, not the review-weighted ratio of the 2026-11-14
+one. Weights of the `pass`, `accuracy` and
 `true-recall` arms describe per-move recall and need the app's per-line
 scheduler ([move recall record, section 3.3](../topics/move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)).
 

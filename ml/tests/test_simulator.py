@@ -10,7 +10,6 @@ import pytest
 
 import csv
 import json
-import sqlite3
 
 from tempo_ml.catalog import DEFAULT_CATALOG_DB, load_opening_lines
 from tempo_ml.simulator.generate import GenerationConfig, generate
@@ -277,34 +276,6 @@ def test_memory_keyed_by_line_id_not_name():
 
 
 # ------------------------------------------------------------------ catalog and generator
-
-MOVES = "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4"
-
-
-@pytest.fixture
-def tiny_catalog(tmp_path):
-    """A catalog with the backend schema: 3 families, 12 lines."""
-    db = tmp_path / "catalog.sqlite"
-    con = sqlite3.connect(db)
-    con.executescript("""
-        CREATE TABLE opening_families (family_id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE,
-                                       family_side TEXT);
-        CREATE TABLE opening_lines (line_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL,
-                                    name TEXT NOT NULL, eco TEXT NOT NULL,
-                                    moves_uci TEXT NOT NULL UNIQUE);
-    """)
-    con.executemany("INSERT INTO opening_families VALUES (?, ?, ?)",
-                    [(1, "Italian Game", "white"), (2, "Sicilian Defense", "black"), (3, "Queen's Pawn", "white")])
-    rows = []
-    for i in range(12):
-        plies = 7 + i % 3
-        moves = " ".join(MOVES.split()[:plies - 1] + [f"x{i}"])  # unique move strings
-        rows.append((100 + i, 1 + i % 3, f"Line {i}", "C50", moves))
-    con.executemany("INSERT INTO opening_lines VALUES (?, ?, ?, ?, ?)", rows)
-    con.commit()
-    con.close()
-    return db
-
 
 def test_tiny_catalog_fields(tiny_catalog):
     lines = load_opening_lines(tiny_catalog)
