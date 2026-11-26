@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>A synthetic player: the collection policy chooses the day and the line; the player holds fixed traits and a hidden memory per line; each session writes an observable row that FSRS fitting reads, and hidden truth that only scores the fit.</title>
+<rect x="10" y="120" width="290" height="300" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="30" y="156" font-size="16" fill="#656d76" font-weight="600" font-family="IBM Plex Mono,monospace">COLLECTION POLICY</text>
+<text x="30" y="192" font-size="22" fill="#1f2328" font-weight="600">Decides when</text>
+<text x="30" y="220" font-size="22" fill="#1f2328" font-weight="600">and which line</text>
+<text x="30" y="262" font-size="18" fill="#59636e">when to practise</text>
+<text x="30" y="296" font-size="18" fill="#59636e">which line</text>
+<text x="30" y="330" font-size="18" fill="#59636e">the next interval</text>
+<path d="M304 270L360 270" stroke="#59636e" stroke-width="2.6" fill="none"/>
+<path d="M372 270L360 264.6L360 275.4Z" fill="#59636e"/>
+<text x="338" y="254" font-size="16" fill="#656d76" text-anchor="middle">line, day</text>
+<rect x="380" y="40" width="420" height="480" rx="10" fill="#f6f8fa" stroke="#0f9a8c" stroke-width="2.4"/>
+<text x="404" y="78" font-size="16" fill="#0f9a8c" font-weight="600" font-family="IBM Plex Mono,monospace">SYNTHETIC PLAYER</text>
+<text x="404" y="116" font-size="21" fill="#1f2328" font-weight="600">Traits, fixed per player</text>
+<rect x="404" y="134" width="180" height="42" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="416" y="162" font-size="18" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">baseline</text>
+<text x="572" y="162" font-size="17" fill="#59636e" text-anchor="end">floor</text>
+<rect x="596" y="134" width="180" height="42" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="608" y="162" font-size="18" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">μ, σ</text>
+<text x="764" y="162" font-size="17" fill="#59636e" text-anchor="end">hesitation</text>
+<rect x="404" y="186" width="180" height="42" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="416" y="214" font-size="18" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">β</text>
+<text x="572" y="214" font-size="17" fill="#59636e" text-anchor="end">effort</text>
+<rect x="596" y="186" width="180" height="42" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="608" y="214" font-size="18" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">α</text>
+<text x="764" y="214" font-size="17" fill="#59636e" text-anchor="end">practice</text>
+<rect x="404" y="238" width="180" height="42" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="416" y="266" font-size="18" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">C</text>
+<text x="572" y="266" font-size="17" fill="#59636e" text-anchor="end">forgetting</text>
+<rect x="404" y="302" width="372" height="132" rx="10" fill="none" stroke="#656d76" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="422" y="336" font-size="20" fill="#1f2328" font-weight="600">Hidden memory, one per line</text>
+<text x="422" y="366" font-size="18" fill="#59636e">stability S · difficulty D · familiarity n</text>
+<text x="422" y="396" font-size="18" fill="#59636e">updated after every session</text>
+<text x="422" y="422" font-size="17" fill="#656d76" font-style="italic">never seen by the trainer</text>
+<text x="404" y="472" font-size="18" fill="#59636e">plays the line move by move:</text>
+<text x="404" y="498" font-size="18" fill="#59636e">recall draws, retries, times, grade</text>
+<path d="M804 190L852.1 156.8" stroke="#0f9a8c" stroke-width="2.6" fill="none"/>
+<path d="M862 150L849.1 152.4L855.2 161.3Z" fill="#0f9a8c"/>
+<path d="M804 380L851.3 404.5" stroke="#656d76" stroke-width="2.6" fill="none" stroke-dasharray="6 5"/>
+<path d="M862 410L853.8 399.7L848.9 409.3Z" fill="#656d76"/>
+<rect x="870" y="40" width="320" height="230" rx="10" fill="#f6f8fa" stroke="#0f9a8c" stroke-width="2.4"/>
+<text x="890" y="76" font-size="16" fill="#0f9a8c" font-weight="600" font-family="IBM Plex Mono,monospace">OBSERVABLE ROW</text>
+<text x="890" y="106" font-size="17" fill="#1f2328" font-family="IBM Plex Mono,monospace">agent_name</text>
+<text x="890" y="130" font-size="17" fill="#1f2328" font-family="IBM Plex Mono,monospace">opening_name</text>
+<text x="890" y="154" font-size="17" fill="#1f2328" font-family="IBM Plex Mono,monospace">review_status</text>
+<text x="890" y="178" font-size="17" fill="#1f2328" font-family="IBM Plex Mono,monospace">t_days · grade</text>
+<text x="890" y="202" font-size="17" fill="#1f2328" font-family="IBM Plex Mono,monospace">total_time_ms</text>
+<text x="890" y="226" font-size="17" fill="#1f2328" font-family="IBM Plex Mono,monospace">accuracy</text>
+<text x="890" y="258" font-size="19" fill="#0f9a8c" font-weight="600">the trainer sees only this</text>
+<rect x="870" y="300" width="320" height="220" rx="10" fill="none" stroke="#656d76" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="890" y="336" font-size="16" fill="#656d76" font-weight="600" font-family="IBM Plex Mono,monospace">HIDDEN TRUTH</text>
+<text x="890" y="370" font-size="18" fill="#59636e">true R and pass chance</text>
+<text x="890" y="398" font-size="18" fill="#59636e">S before and after</text>
+<text x="890" y="426" font-size="18" fill="#59636e">familiarity n</text>
+<text x="890" y="454" font-size="18" fill="#59636e">each player&#x27;s FSRS weights</text>
+<text x="890" y="502" font-size="19" fill="#1f2328" font-weight="600">kept back to score the fit</text>
+</svg>

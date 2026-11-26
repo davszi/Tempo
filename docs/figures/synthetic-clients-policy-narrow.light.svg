@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 790" width="340" height="790" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Left: one active day of a synthetic player, starting between 0.3 and 0.7 of the day: due reviews oldest first up to a budget of 8 to 30, then 1 to 3 new lines, each a Learning session followed 3 minutes later by a test review. Right: intervals without noise after repeated Hard, Good and Easy reviews: Good grows 2.5, 6.25, 15.6, 39.1, 97.7 and 244.1 days, then the 365-day cap.</title>
+<text x="10" y="20" font-size="13.5" fill="#656d76" font-weight="600" font-family="IBM Plex Mono,monospace">ONE ACTIVE DAY</text>
+<text x="10" y="43.5" font-size="13.5" fill="#59636e">attends with its own chance 0.50–0.95</text>
+<rect x="28" y="73" width="302" height="27" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="42" y="92.5" font-size="13.5" fill="#1f2328">starts at 0.3–0.7 of the day</text>
+<circle cx="16" cy="86.5" r="5" fill="#656d76"/>
+<path d="M16 92.5L16 123.5" stroke="#d0d7de" stroke-width="2" fill="none"/>
+<rect x="28" y="110" width="302" height="43.2" rx="10" fill="#f6f8fa" stroke="#0f9a8c" stroke-width="2"/>
+<text x="42" y="129.5" font-size="13.5" fill="#1f2328" font-weight="600">due reviews, oldest first</text>
+<text x="42" y="149" font-size="13.5" fill="#59636e">up to its budget of 8–30</text>
+<circle cx="16" cy="131.6" r="5" fill="#0f9a8c"/>
+<path d="M16 137.6L16 176.7" stroke="#d0d7de" stroke-width="2" fill="none"/>
+<rect x="28" y="163.2" width="302" height="43.2" rx="10" fill="#f6f8fa" stroke="#8a55fb" stroke-width="2"/>
+<text x="42" y="182.7" font-size="13.5" fill="#1f2328" font-weight="600">new line: Learning, arrows shown</text>
+<text x="42" y="202.2" font-size="13.5" fill="#59636e">1–3 new lines per day</text>
+<circle cx="16" cy="184.8" r="5" fill="#8a55fb"/>
+<path d="M16 190.8L16 229.9" stroke="#d0d7de" stroke-width="2" fill="none"/>
+<rect x="28" y="216.4" width="302" height="43.2" rx="10" fill="#f6f8fa" stroke="#8a55fb" stroke-width="2"/>
+<text x="42" y="235.9" font-size="13.5" fill="#1f2328" font-weight="600">3 minutes later: test review</text>
+<text x="42" y="255.4" font-size="13.5" fill="#59636e">no arrows, graded</text>
+<circle cx="16" cy="238" r="5" fill="#8a55fb"/>
+<path d="M16 244L16 283.1" stroke="#d0d7de" stroke-width="2" fill="none"/>
+<rect x="28" y="269.6" width="302" height="27" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="42" y="289.1" font-size="13.5" fill="#1f2328">1 minute between sessions</text>
+<circle cx="16" cy="283.1" r="5" fill="#656d76"/>
+<text x="10" y="336.6" font-size="13.5" fill="#656d76" font-weight="600" font-family="IBM Plex Mono,monospace">NEXT INTERVAL, WITHOUT NOISE</text>
+<path d="M50 606.6L320 606.6" stroke="#d0d7de" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="42" y="611.3" font-size="13.5" fill="#656d76" text-anchor="end" font-family="IBM Plex Mono,monospace">1</text>
+<path d="M50 577.2L320 577.2" stroke="#d0d7de" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="42" y="582" font-size="13.5" fill="#656d76" text-anchor="end" font-family="IBM Plex Mono,monospace">2</text>
+<path d="M50 538.4L320 538.4" stroke="#d0d7de" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="42" y="543.1" font-size="13.5" fill="#656d76" text-anchor="end" font-family="IBM Plex Mono,monospace">5</text>
+<path d="M50 509L320 509" stroke="#d0d7de" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="42" y="513.8" font-size="13.5" fill="#656d76" text-anchor="end" font-family="IBM Plex Mono,monospace">10</text>
+<path d="M50 462.5L320 462.5" stroke="#d0d7de" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="42" y="467.2" font-size="13.5" fill="#656d76" text-anchor="end" font-family="IBM Plex Mono,monospace">30</text>
+<path d="M50 411.5L320 411.5" stroke="#d0d7de" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="42" y="416.2" font-size="13.5" fill="#656d76" text-anchor="end" font-family="IBM Plex Mono,monospace">100</text>
+<path d="M50 356.6L320 356.6" stroke="#d0d7de" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="42" y="361.3" font-size="13.5" fill="#656d76" text-anchor="end" font-family="IBM Plex Mono,monospace">365</text>
+<text x="50" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">1</text>
+<text x="88.6" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">2</text>
+<text x="127.1" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">3</text>
+<text x="165.7" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">4</text>
+<text x="204.3" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">5</text>
+<text x="242.9" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">6</text>
+<text x="281.4" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">7</text>
+<text x="320" y="628.1" font-size="13.5" fill="#656d76" text-anchor="middle" font-family="IBM Plex Mono,monospace">8</text>
+<text x="320" y="651.6" font-size="13.5" fill="#59636e" text-anchor="end">review number, same grade each time</text>
+<path d="M50 552.9L88.6 514.1L127.1 475.3L165.7 436.5L204.3 397.6L242.9 358.8L281.4 356.6L320 356.6L320 371.4L281.4 371.4L242.9 388.5L204.3 427.3L165.7 466.1L127.1 505L88.6 543.8L50 582.6Z" stroke="none" fill="#0f9a8c" fill-opacity="0.12"/>
+<path d="M50 356.6L320 356.6" stroke="#cf222e" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<text x="56" y="374.1" font-size="13.5" fill="#cf222e">cap 365 days</text>
+<path d="M50 606.6L320 606.6" stroke="#59636e" stroke-width="1.6" fill="none" stroke-dasharray="2 5"/>
+<text x="320" y="598.6" font-size="13.5" fill="#59636e" text-anchor="end">Again: back to 1 day</text>
+<path d="M50 598.9L88.6 591.1L127.1 583.4L165.7 575.7L204.3 568L242.9 560.2L281.4 552.5L320 544.8" stroke="#bc5c00" stroke-width="3" fill="none"/>
+<circle cx="50" cy="598.9" r="4.5" fill="#bc5c00"/>
+<circle cx="88.6" cy="591.1" r="4.5" fill="#bc5c00"/>
+<circle cx="127.1" cy="583.4" r="4.5" fill="#bc5c00"/>
+<circle cx="165.7" cy="575.7" r="4.5" fill="#bc5c00"/>
+<circle cx="204.3" cy="568" r="4.5" fill="#bc5c00"/>
+<circle cx="242.9" cy="560.2" r="4.5" fill="#bc5c00"/>
+<circle cx="281.4" cy="552.5" r="4.5" fill="#bc5c00"/>
+<circle cx="320" cy="544.8" r="4.5" fill="#bc5c00"/>
+<path d="M50 567.8L88.6 528.9L127.1 490.1L165.7 451.3L204.3 412.5L242.9 373.6L281.4 356.6L320 356.6" stroke="#0f9a8c" stroke-width="3" fill="none"/>
+<circle cx="50" cy="567.8" r="4.5" fill="#0f9a8c"/>
+<circle cx="88.6" cy="528.9" r="4.5" fill="#0f9a8c"/>
+<circle cx="127.1" cy="490.1" r="4.5" fill="#0f9a8c"/>
+<circle cx="165.7" cy="451.3" r="4.5" fill="#0f9a8c"/>
+<circle cx="204.3" cy="412.5" r="4.5" fill="#0f9a8c"/>
+<circle cx="242.9" cy="373.6" r="4.5" fill="#0f9a8c"/>
+<circle cx="281.4" cy="356.6" r="4.5" fill="#0f9a8c"/>
+<circle cx="320" cy="356.6" r="4.5" fill="#0f9a8c"/>
+<path d="M50 553.5L88.6 500.4L127.1 447.3L165.7 394.3L204.3 356.6L242.9 356.6L281.4 356.6L320 356.6" stroke="#8a55fb" stroke-width="3" fill="none"/>
+<circle cx="50" cy="553.5" r="4.5" fill="#8a55fb"/>
+<circle cx="88.6" cy="500.4" r="4.5" fill="#8a55fb"/>
+<circle cx="127.1" cy="447.3" r="4.5" fill="#8a55fb"/>
+<circle cx="165.7" cy="394.3" r="4.5" fill="#8a55fb"/>
+<circle cx="204.3" cy="356.6" r="4.5" fill="#8a55fb"/>
+<circle cx="242.9" cy="356.6" r="4.5" fill="#8a55fb"/>
+<circle cx="281.4" cy="356.6" r="4.5" fill="#8a55fb"/>
+<circle cx="320" cy="356.6" r="4.5" fill="#8a55fb"/>
+<text x="320" y="532.8" font-size="13.5" fill="#bc5c00" text-anchor="end" font-weight="600">Hard ×1.2</text>
+<text x="175.7" y="476.8" font-size="13.5" fill="#0f9a8c" font-weight="600">Good ×2.5</text>
+<text x="115.1" y="435.3" font-size="13.5" fill="#8a55fb" text-anchor="end" font-weight="600">Easy ×3.5</text>
+</svg>

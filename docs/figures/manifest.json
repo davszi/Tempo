@@ -1,7 +1,9 @@
 {
   "weight-space-programming.svg": {
     "source": "docs/figures/weight-space-programming.svg",
-    "inputs": ["docs/open/weight-space-programming.md"],
+    "inputs": [
+      "docs/open/weight-space-programming.md"
+    ],
     "generation": "Source-authored SVG mechanism diagram. Edit the SVG directly to follow the concept record; no measured data or generated model output."
   },
   "tempo-system-architecture.svg": {
@@ -24,5 +26,425 @@
       "svg = svg.replace('<defs>', '<defs>\\n<style>' + styles + '</style>', 1) + '\\n'",
       "Path(output).write_text(svg, encoding='utf-8', newline='\\n')"
     ]
+  },
+  "synthetic-clients-anatomy.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/tempo_ml/simulator/generate.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-anatomy.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/tempo_ml/simulator/generate.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-anatomy-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/tempo_ml/simulator/generate.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-anatomy-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/tempo_ml/simulator/generate.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-anatomy-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/tempo_ml/simulator/generate.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-anatomy-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/tempo_ml/simulator/generate.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-memory.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/state.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-memory.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/state.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-memory-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/state.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-memory-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/state.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-memory-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/state.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-memory-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/state.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-latency.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-latency.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-latency-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-latency-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-latency-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-latency-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-session.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py",
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-session.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py",
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-session-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py",
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-session-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py",
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-session-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py",
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-session-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py",
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-fsrs-update.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-fsrs-update.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-fsrs-update-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-fsrs-update-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-fsrs-update-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-fsrs-update-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-multiplicative.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-multiplicative.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-multiplicative-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-multiplicative-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-multiplicative-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-multiplicative-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/memory/fsrs.py",
+      "ml/tempo_ml/fsrs/model.py",
+      "docs/topics/synthetic-clients/record.md"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-profiles.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-profiles.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-profiles-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-profiles-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-profiles-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-profiles-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/clients.py",
+      "ml/tempo_ml/simulator/recall.py",
+      "ml/tempo_ml/simulator/grading.py"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-policy.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/configs/fsrs-memory.json"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-policy.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/configs/fsrs-memory.json"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-policy-face.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/configs/fsrs-memory.json"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-policy-face.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/configs/fsrs-memory.json"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-policy-narrow.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/configs/fsrs-memory.json"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
+  },
+  "synthetic-clients-policy-narrow.light.svg": {
+    "script": "docs/topics/synthetic-clients/figures.py",
+    "inputs": [
+      "ml/tempo_ml/simulator/practice.py",
+      "ml/configs/fsrs-memory.json"
+    ],
+    "generation": "Computed from the simulator's code and the topic record's stated values; no simulator run and no random draw. Chapter (wide), slide-face (-face) and narrow layouts, dark and light themes."
   }
 }

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Mean first-attempt time against recall R for the three benchmark profiles on a new line: Fast rises from 827 to 962 ms, Balanced from 1,187 to 1,762 ms and Diligent from 1,815 to 4,691 ms as R falls from 1 to 0.5. Beside it, each profile&#x27;s traits.</title>
+<rect x="110" y="160" width="860" height="160" fill="#121a24"/>
+<path d="M110 440L970 440" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="102" y="447" font-size="20" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">0 s</text>
+<path d="M110 360L970 360" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="102" y="367" font-size="20" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">1 s</text>
+<path d="M110 280L970 280" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="102" y="287" font-size="20" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">2 s</text>
+<path d="M110 200L970 200" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="102" y="207" font-size="20" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">3 s</text>
+<path d="M110 120L970 120" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="102" y="127" font-size="20" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">4 s</text>
+<path d="M110 40L970 40" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="102" y="47" font-size="20" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">5 s</text>
+<path d="M110 320L970 320" stroke="#7d8896" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<text x="962" y="346" font-size="20" fill="#7d8896" text-anchor="end">fast below 1.5 s</text>
+<path d="M110 160L970 160" stroke="#7d8896" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<text x="118" y="152" font-size="20" fill="#7d8896">slow above 3.5 s</text>
+<text x="110" y="468" font-size="20" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">1</text>
+<text x="282" y="468" font-size="20" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.9</text>
+<text x="454" y="468" font-size="20" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.8</text>
+<text x="626" y="468" font-size="20" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.7</text>
+<text x="798" y="468" font-size="20" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.6</text>
+<text x="970" y="468" font-size="20" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.5</text>
+<text x="970" y="498" font-size="20" fill="#a9b4c2" text-anchor="end">recall R of the move (falling)</text>
+<text x="40" y="22" font-size="20" fill="#a9b4c2">mean first-attempt time, new line</text>
+<path d="M110 373.8L131.5 373.6L153 373.3L174.5 373.1L196 372.8L217.5 372.6L239 372.3L260.5 372.1L282 371.8L303.5 371.6L325 371.3L346.5 371.1L368 370.8L389.5 370.6L411 370.3L432.5 370L454 369.8L475.5 369.5L497 369.2L518.5 369L540 368.7L561.5 368.4L583 368.2L604.5 367.9L626 367.6L647.5 367.3L669 367.1L690.5 366.8L712 366.5L733.5 366.2L755 366L776.5 365.7L798 365.4L819.5 365.1L841 364.8L862.5 364.5L884 364.2L905.5 363.9L927 363.7L948.5 363.4L970 363.1" stroke="#ffa657" stroke-width="3.2" fill="none"/>
+<circle cx="110" cy="373.8" r="5" fill="#ffa657"/>
+<circle cx="970" cy="363.1" r="5" fill="#ffa657"/>
+<text x="982" y="369.1" font-size="17" fill="#ffa657" font-weight="600" font-family="IBM Plex Mono,monospace">962 ms</text>
+<path d="M110 345L131.5 344.2L153 343.3L174.5 342.3L196 341.4L217.5 340.5L239 339.5L260.5 338.6L282 337.6L303.5 336.6L325 335.6L346.5 334.6L368 333.6L389.5 332.5L411 331.5L432.5 330.4L454 329.3L475.5 328.2L497 327.1L518.5 326L540 324.9L561.5 323.7L583 322.6L604.5 321.4L626 320.2L647.5 319L669 317.8L690.5 316.6L712 315.3L733.5 314L755 312.8L776.5 311.5L798 310.1L819.5 308.8L841 307.5L862.5 306.1L884 304.7L905.5 303.3L927 301.9L948.5 300.5L970 299" stroke="#39d2c0" stroke-width="3.2" fill="none"/>
+<circle cx="110" cy="345" r="5" fill="#39d2c0"/>
+<circle cx="970" cy="299" r="5" fill="#39d2c0"/>
+<text x="982" y="305" font-size="17" fill="#39d2c0" font-weight="600" font-family="IBM Plex Mono,monospace">1,762 ms</text>
+<path d="M110 294.8L131.5 291.6L153 288.3L174.5 284.9L196 281.4L217.5 277.9L239 274.2L260.5 270.4L282 266.5L303.5 262.5L325 258.4L346.5 254.2L368 249.9L389.5 245.5L411 240.9L432.5 236.2L454 231.3L475.5 226.4L497 221.3L518.5 216L540 210.6L561.5 205.1L583 199.4L604.5 193.5L626 187.5L647.5 181.3L669 174.9L690.5 168.4L712 161.6L733.5 154.7L755 147.6L776.5 140.3L798 132.8L819.5 125.1L841 117.2L862.5 109L884 100.6L905.5 92L927 83.2L948.5 74L970 64.7" stroke="#bc8cff" stroke-width="3.2" fill="none"/>
+<circle cx="110" cy="294.8" r="5" fill="#bc8cff"/>
+<circle cx="970" cy="64.7" r="5" fill="#bc8cff"/>
+<text x="982" y="70.7" font-size="17" fill="#bc8cff" font-weight="600" font-family="IBM Plex Mono,monospace">4,691 ms</text>
+<text x="986" y="347.1" font-size="20" fill="#ffa657" font-weight="600">Fast</text>
+<text x="122" y="399.8" font-size="18" fill="#ffa657" font-family="IBM Plex Mono,monospace">827 ms</text>
+<text x="986" y="283" font-size="20" fill="#39d2c0" font-weight="600">Balanced</text>
+<text x="122" y="331" font-size="18" fill="#39d2c0" font-family="IBM Plex Mono,monospace">1,187 ms</text>
+<text x="986" y="48.7" font-size="20" fill="#bc8cff" font-weight="600">Diligent</text>
+<text x="122" y="272.8" font-size="18" fill="#bc8cff" font-family="IBM Plex Mono,monospace">1,815 ms</text>
+<text x="763.6" y="96" font-size="19" fill="#bc8cff" text-anchor="end" font-weight="600">Diligent: effort 2.2 multiplies</text>
+<text x="763.6" y="120" font-size="19" fill="#bc8cff" text-anchor="end" font-weight="600">hesitation by 3.0 at R 0.5</text>
+</svg>
