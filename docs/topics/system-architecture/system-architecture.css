@@ -1,0 +1,59 @@
+/* How the app is built: slide-face bodies and inline drawings.
+   Faces follow the kit's slide-face rule: sizes are container units of the face, every declaration is
+   !important, and below 720 px each face swaps its wide drawing for a narrow one drawn for a phone column.
+   Drawings read the face palette (--sf-*) inside a face and the page palette elsewhere. */
+
+.sa-svg {--sa-ink:var(--sf-ink,#e6edf3)!important;--sa-sub:var(--sf-sub,#a9b4c2)!important;--sa-dim:var(--sf-dim,#8b949e)!important;--sa-line:var(--sf-line,#2f3b4a)!important;--sa-tile:var(--sf-tile,#121a24)!important;--sa-tile2:var(--sf-tile2,#162130)!important;--sa-accent:var(--sf-accent,var(--accent,#39d2c0))!important;--sa-alt:var(--sf-alt,var(--secondary,#bc8cff))!important;--sa-warm:var(--sf-warm,var(--orange,#ffa657))!important;--sa-alert:var(--sf-alert,var(--red,#f47067))!important;display:block!important;width:100%!important;height:auto!important;font-family:"IBM Plex Sans",system-ui,sans-serif!important;overflow:visible!important;}
+.sa-svg text {fill:var(--sa-sub)!important;}
+.sa-svg .sa-t {fill:var(--sa-ink)!important;font-weight:600!important;}
+.sa-svg .sa-s {fill:var(--sa-sub)!important;font-weight:400!important;}
+.sa-svg .sa-m {fill:var(--sa-sub)!important;font-family:"IBM Plex Mono",ui-monospace,monospace!important;}
+.sa-svg .sa-cap {fill:var(--sa-dim)!important;font-family:"IBM Plex Mono",ui-monospace,monospace!important;font-weight:600!important;letter-spacing:.1em!important;}
+.sa-svg .is-key:is(text) {fill:var(--sa-accent)!important;}
+.sa-svg .is-warm:is(text) {fill:var(--sa-warm)!important;}
+.sa-svg .is-alert:is(text) {fill:var(--sa-alert)!important;}
+.sa-svg .is-alt:is(text) {fill:var(--sa-alt)!important;}
+.sa-svg .sa-region {fill:var(--sa-tile)!important;stroke:var(--sa-line)!important;stroke-width:1.5!important;}
+.sa-svg .sa-region.is-key {fill:color-mix(in srgb,var(--sa-accent) 5%,var(--sa-tile))!important;stroke:color-mix(in srgb,var(--sa-accent) 45%,var(--sa-line))!important;stroke-width:2!important;}
+.sa-svg .sa-region.is-held, .sa-svg .sa-node.is-held {fill:transparent!important;stroke:color-mix(in srgb,var(--sa-alt) 55%,var(--sa-line))!important;stroke-dasharray:7 6!important;stroke-width:1.5!important;}
+.sa-svg .sa-node {fill:var(--sa-tile2)!important;stroke:color-mix(in srgb,var(--sa-sub) 30%,var(--sa-line))!important;stroke-width:1.5!important;transition:stroke .2s!important;}
+.sa-svg .sa-node.is-key {fill:color-mix(in srgb,var(--sa-accent) 11%,var(--sa-tile2))!important;stroke:var(--sa-accent)!important;stroke-width:2!important;}
+.sa-svg .sa-node:hover {stroke:var(--sa-accent)!important;}
+.sa-svg .sa-a {fill:none!important;stroke:var(--sa-sub)!important;stroke-width:2!important;stroke-linecap:round!important;}
+.sa-svg .sa-h {fill:var(--sa-sub)!important;}
+.sa-svg .sa-a.is-key {stroke:var(--sa-accent)!important;stroke-width:2.6!important;} .sa-svg .sa-h.is-key {fill:var(--sa-accent)!important;}
+.sa-svg .sa-a.is-alt {stroke:var(--sa-alt)!important;} .sa-svg .sa-h.is-alt {fill:var(--sa-alt)!important;}
+.sa-svg .sa-a.is-alert {stroke:var(--sa-alert)!important;} .sa-svg .sa-h.is-alert {fill:var(--sa-alert)!important;}
+.sa-svg .sa-life {stroke:var(--sa-line)!important;stroke-width:1.5!important;stroke-dasharray:4 5!important;fill:none!important;}
+.sa-svg .sa-rule {stroke:var(--sa-line)!important;stroke-width:1!important;fill:none!important;}
+.sa-svg .sa-vrule {stroke:var(--sa-line)!important;stroke-width:1!important;fill:none!important;}
+.sa-svg .sa-band {fill:color-mix(in srgb,var(--sa-accent) 7%,transparent)!important;stroke:color-mix(in srgb,var(--sa-accent) 35%,transparent)!important;stroke-width:1!important;}
+.sa-svg .sa-txn {fill:color-mix(in srgb,var(--sa-accent) 45%,transparent)!important;stroke:var(--sa-accent)!important;stroke-width:1!important;}
+.sa-svg .sa-span {fill:color-mix(in srgb,var(--sa-sub) 18%,transparent)!important;stroke:color-mix(in srgb,var(--sa-sub) 45%,transparent)!important;stroke-width:1!important;}
+.sa-svg .sa-span.is-key {fill:color-mix(in srgb,var(--sa-accent) 30%,transparent)!important;stroke:var(--sa-accent)!important;}
+.sa-svg .sa-tick {stroke:var(--sa-accent)!important;stroke-width:2!important;}
+.sa-svg .sa-flat {stroke:var(--sa-sub)!important;stroke-width:2!important;stroke-dasharray:2 6!important;fill:none!important;}
+.sa-svg .sa-dot {fill:var(--sa-sub)!important;} .sa-svg .sa-dot.is-key {fill:var(--sa-accent)!important;}
+.sa-svg .sa-num {fill:var(--sa-tile2)!important;stroke:var(--sa-sub)!important;stroke-width:1.2!important;}
+.sa-svg .sa-num-t {fill:var(--sa-ink)!important;font-family:"IBM Plex Mono",ui-monospace,monospace!important;font-weight:600!important;}
+.sa-svg .sa-db {fill:color-mix(in srgb,var(--sa-accent) 12%,var(--sa-tile2))!important;stroke:var(--sa-accent)!important;stroke-width:2!important;}
+.sa-svg .sa-db-rim {fill:none!important;stroke:var(--sa-accent)!important;stroke-width:2!important;}
+.sa-svg .sa-gate {stroke:var(--sa-alt)!important;stroke-width:3!important;stroke-dasharray:3 7!important;stroke-linecap:round!important;fill:none!important;}
+.sa-svg .sa-cell {fill:color-mix(in srgb,var(--sa-alt) 22%,var(--sa-tile2))!important;stroke:var(--sa-alt)!important;stroke-width:1.2!important;}
+.sa-svg .sa-check {fill:none!important;stroke:var(--sa-accent)!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+
+/* Face body: one drawing fills the main area; below 720 px the narrow drawing replaces it. */
+.slide-main > .sa-face {flex:1 1 auto!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+.sa-face > .sa-svg.is-wide {width:100%!important;height:100%!important;max-height:100%!important;}
+.sa-face > .sa-svg.is-narrow {display:none!important;}
+@container (max-width: 719.98px) {
+  .sa-face > .sa-svg.is-wide {display:none!important;}
+  .sa-face > .sa-svg.is-narrow {display:block!important;width:100%!important;max-width:440px!important;height:auto!important;margin:0 auto!important;}
+}
+
+/* Chapter drawings keep their labels readable by scrolling sideways in narrow columns. */
+.sa-scroll {overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--border,#2d333c);border-radius:12px;background:var(--panel,#161b22);padding:14px 16px;}
+.sa-scroll:focus-visible {outline:2px solid var(--accent,#39d2c0);outline-offset:2px;}
+.sa-scroll > .sa-svg {min-width:780px;}
+.sa-scroll > img {display:block;width:100%;min-width:900px;height:auto;}
+.sa-scroll > svg.inline-fig {display:block;width:100%;min-width:900px;max-width:none;height:auto;}

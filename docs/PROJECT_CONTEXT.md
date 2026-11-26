@@ -48,10 +48,14 @@ implementation facts, not additional accepted product decisions:
   serves the API and the built `frontend/dist`. A `Dockerfile` builds the
   frontend and runs the app under Gunicorn (one worker, four threads) for
   Render hosting; `backend/hosting.py` creates the database named by
-  `TEMPO_DATABASE` (`/var/data/tempo.sqlite` on the persistent volume), fills
-  an empty one with the catalog only from `backend/tempo_demo.sqlite`, and
-  sets Secure cookies. The commit says the image has not yet been built on
-  Render; this sync did not check a deployment.
+  `TEMPO_DATABASE` (`/var/data/tempo.sqlite` by default), fills an empty one
+  with the catalog only from `backend/tempo_demo.sqlite`, and sets Secure
+  cookies. Since `b76e12d` there is no persistent volume: Render's free plan
+  has none, so `deploy/start.sh` restores the database from an S3-compatible
+  bucket and runs the app under `litestream replicate`
+  ([deploy notes](../deploy/README.md)). `5be8698` says the image had not
+  been built on Render; no later record says it was, and the 2026-11-26
+  site refactor did not check a deployment.
 - The current browser uses the opening family's side. The backend and terminal
   demo also support White, Black and Both. The catalog has 2,719 lines in 82
   families after cleaning and family regrouping; the dated evidence and
