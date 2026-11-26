@@ -93,7 +93,7 @@ description = "System architecture record: components, boundaries, due-line sele
 [[source_pages]]
 source = "docs/topics/lessons/lessons.md"
 slug = "lessons-record"
-description = "Lessons record: what went wrong in the first three experiments and the topic records, why it cost cleanup, the rule that prevents each failure and the proposed experiments refactor."
+description = "Lessons record: four lessons, what went wrong in the experiments and records, the rule each failure gives, and the refactor done on 2026-11-26."
 
 [[source_pages]]
 source = "docs/topics/direction/direction.md"

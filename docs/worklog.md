@@ -2,6 +2,32 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Lead the lessons page with four lessons; mark the refactor done
+
+Merged `page/lessons-2` (`150967b`). At the owner's request the lessons page
+opens with a new chapter "Four lessons" (`four-lessons`): an experiment
+must end, with its code, results, weights and decisions moved to their
+permanent homes; find reusable components before writing code; change the
+code and its record together, one home per fact; and agents are not
+perfect, so the person who accepts the work checks it (read what a report
+verified, inferred and left unchecked, recompute a number, look at the
+captures, read the diff). Each lesson cites its evidence chapter and the
+kit rule behind it. Chapter `the-fix` now shows the refactor as done, with
+its commits, the tree as built and the equivalence results; the open
+cluster and dataset items stay linked to open work. The record gains the
+four lessons (section 11), dated "since 2026-11-26" notes where a counted
+fact became historical, and a correction of the coordinator's notes: the
+anchor that broke the "Grading a review" merge was the review dataset
+record's renamed section 3.2, not session grading 4.1. The reading index
+and the `lessons-record` description no longer call the refactor proposed.
+
+Checks after the merge: build, `--check`, `--check-reader` (15 reader
+pages), `lint --strict` (0 warnings), `docsite.py check` (5 steps),
+backend (41 OK), `ml` (91 passed), frontend (18 passed), browser face and
+text-size checks on the lessons page; all nine faces looked at in captures
+at 1600 and 390 px. The commit hash is assigned by this entry's landing
+commit.
+
 ## 2026-11-26 Refactor the experiments: one record per study, shared code once
 
 The owner approved the scope on the lessons page and asked to do it in the
