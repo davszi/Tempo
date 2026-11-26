@@ -16,11 +16,12 @@ below. This 2026-11-15 consolidation executed no new numerical experiments.
 ## Fitting and state replay
 
 `fsrs/model.py` implements vectorised long-term FSRS-6 with 21 weights,
-defaults and bounds matching py-fsrs 6.3.2. It does not replay the runtime
-scheduler's learning-step states. `load_cards` keys a card by
+defaults and bounds matching py-fsrs 6.3.2. Like the FSRS optimizers, it
+does not replay the runtime scheduler's learning-step states. `load_cards` keys a card by
 `(agent_name, opening_name)` and pads its rows into arrays. Rows must already
 be chronological within each card; the loader preserves CSV order without
-sorting or validating chronology. Package repertoire sampling guarantees
+sorting or validating chronology; generator output is chronological per
+card (`fsrs/model.py` docstring). Package repertoire sampling guarantees
 unique names per client; arbitrary human exports do not inherit that rule.
 
 The first row initializes stability/difficulty from the grade; its
@@ -30,7 +31,8 @@ sessions use recall/forget updates. `predict_states` also returns stability
 after every valid row, including initialization; padding stays NaN.
 
 The loss mask contains only `review`/`relearning` rows at least one elapsed
-day after the previous session, never a card's first row. Guided rows and
+day after the previous session, never a card's first row. Learning Mode
+sessions (`new`/`learning`) test nothing, because the arrow shows the move. Guided rows and
 short-delay reviews still update state; they are neither negative examples
 nor discarded from replay. Binary success is `grade > 1`, which under the
 [session grading rule](../session-grading/session-grading.md) means at most
@@ -46,7 +48,14 @@ each review's `accuracy`.
 allocates rounded 20% test and 10% validation, and fits on the remainder.
 Test clients do not fit general weights; validation selects personalization
 settings when enabled. The dated studies also use separately generated
-hold-out clients.
+hold-out clients. The split is by client, not by review, so no review of a
+test client enters fitting. With the generation configs' 100 clients per
+each of three archetypes (balanced, blitzer, diligent;
+`ml/configs/fsrs-memory.json`, `clients_per_archetype`), each archetype
+gives 70 fit, 10 validation and 20 test clients: 210 / 30 / 60 in all, as
+each dated study's `metrics.json` (`split`) records. The hold-out config
+generates 20 clients per archetype, 60 in all, with its own seed
+(`ml/configs/fsrs-memory-holdout.json`, seed 20261112).
 
 Since 2026-11-16 the CLI selects an **arm** (`--arm`); the meaning of R and
 the two per-move targets are decided in the
@@ -181,9 +190,15 @@ clients agree):
 2. Training on the true chance adds 0.3 pp over pass/fail, so pass/fail, the
    target available for real players, performed nearly as well in this run.
    This does not establish its sufficiency for real players.
-3. In days to a 90% pass chance, A2 and B2 schedule a median 0.14 and
-   0.10 days early, and 45–47 days early on lines whose true time is 30 days
-   or more.
+3. In days until the chance of a clean session drops to 90% (the
+   2026-11-13 definition in the days metric above, not the later pass
+   chance), A2 and B2 schedule a median 0.14 and 0.10 days early, and
+   45–47 days early on lines whose true time is 30 days or more. Over A2's
+   26,763 test sessions the median error by true interval is −0.10 d under
+   7 days (21,185 sessions), −5.2 d for 7–30 days (2,975) and −47.0 d at
+   30 days or more (2,603); 82% of A2's intervals are too early (run
+   summary, Results, days tables; raw values in
+   `results/binary/metrics.json`, `test.fsrs6_trained.days`).
 4. The earlier v1 weights, trained on the old catalog, score 13.1 pp on the
    same clients and a lower training loss than A2 on A2's own fit clients:
    A2's fit, started at the defaults, stopped in a worse local optimum.
@@ -257,10 +272,11 @@ state, including the dataset `tempo_v1`, the opening library build in
 `openings/` and the first training run in `runs/2026-11-11-first-training/`,
 is at commit `825e9d8`.
 
-`backend/fitted_global.csv`, read by the web and terminal demos, is a
-byte-identical copy of that first run's weights (checked 2026-11-12): one
-global fit with py-fsrs 6.3.2 on 800 clients, trained on the catalog before
-commit `5cbe0a6`.
+`backend/fitted_global.csv`, read by the web and terminal demos, was until
+`fd3fe89` (2026-11-17) a byte-identical copy of that first run's weights
+(checked 2026-11-12): one global fit with py-fsrs 6.3.2 on 800 clients,
+trained on the catalog before commit `5cbe0a6`. The current file is
+described under [Limits](#limits).
 
 | tempo_v1 val (200 clients) | log-loss | RMSE(bins) | AUC |
 |---|---|---|---|
@@ -302,8 +318,21 @@ Learning sessions so that w0–w3 can be learned.
 - The size of the gain depends on how far the synthetic population sits from
   the defaults.
 
-Not accepted by the team: which weights the app ships; `backend/fitted_global.csv`
-still holds the first-run weights of the removed simulator.
+Runtime weights: since `fd3fe89` (2026-11-17) `backend/fitted_global.csv`
+holds the A1c-pass weights of seed 20261111 from the 2026-11-16 run; its 21
+values equal `parameters` in
+`ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`
+(compared 2026-11-25). The app is not trained: the web app reads that
+file by default (`backend/web.py` `--weights`, `backend/hosting.py`), and
+`MLEngine.from_weights_file` (`backend/ml_engine.py`) gives its 21 values
+unchanged to a py-fsrs `Scheduler`; the terminal demo takes a file through
+`--weights`. Copying a fit into the app is a manual commit. Those weights were fitted with R as one move's
+recall, while the runtime scheduler still uses R as the line's recall; the
+[move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship)
+says the per-move weights and the scheduler change should ship together.
+
+Not accepted by the team: which weights the app ships, and the pairing of
+the current per-move weights with the line-level scheduler.
 
 ## Historical evidence gaps
 
@@ -324,30 +353,57 @@ remain distinct from the unretained exploratory observations.
 
 ## Page presentation and numeric sources
 
-The authored `index.md` explains the offline/runtime boundary, fitting,
-metrics and the two dated synthetic studies separately. Its inline lane
-diagram is source-authored from the Synthetic Players simulator/app comparison;
-the fitting flow uses the arm definitions and held-out-client protocols.
-No diagram implies that diagnostic weights are deployed.
+The page `fsrs-training.html` ("Fitting FSRS weights", 2026-11-26 refactor)
+explains the method: offline fitting versus runtime scheduling, the player
+split, state replay with its loss mask, the loss and optimizer, the
+probability metrics, the days metric, the clocks and reproduction. Results
+of the dated studies moved to the study pages
+`study-multiplicative-memory.html`, `study-fsrs-memory.html` and
+`study-move-recall.html`; the former page anchors `multiplicative-results`
+and `fsrs-memory-results` now sit on the links to those pages. The result
+facts stay in this record's study sections above.
 
-| Displayed result or configuration | Source and scope |
+`index.md` is generated: `docs/topics/fsrs-training/build_page.py` writes it
+from `index.md.tmpl` and its inline SVG drawings. Edit the template or the
+script, then run `python docs/topics/fsrs-training/build_page.py` from the
+repository root; `--check` exits 1 when `index.md` differs from its output.
+Local styles are in `fsrs-training.css`. No drawing is generated from
+experiment data at build time; each number it shows is copied from the
+sources below.
+
+| Number on the page | Source and scope |
 |---|---|
-| FSRS-6; A2/B2 and A1/A1c/B1 arm names | Arm tables in this record and the dated experiment protocols |
-| Test groups of 60 clients; additional 60 hold-out clients per study | Dated experiment protocols; synthetic data only |
-| A2/B2: defaults/A2/B2 truth RMSE 27.7/14.1/13.8 pp; calibration RMSE 19.2/2.6/2.1 pp; log-loss 0.723/0.562/0.560 | `ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md`, Results, test-clients table |
-| A2/B2: median days error +0.00/-0.14/-0.10 days; long-interval medians -38.6/-47.0/-45.0 days for true interval at least 30 days | Same run, Results, days metric and interval tables |
-| A1 study: exact-clock log-loss defaults/A1/A1c/B1 = 0.8307/0.7135/0.6084/0.6091; truth RMSE 32.5/24.7/12.2/12.3 pp | `ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md`, Results, exact-clock test table |
-| Calendar-day log-loss A1/A1c = 0.6127/0.6117 | Same run, Results, clock comparison |
-| 90% threshold; error = predicted minus true days; negative means early | Days metric in this record; this record's result/limit sections |
-| 91 versus 82 families in the dated runs | Each run's Inputs; Historical evidence gaps above |
-| Runtime old first-fit weights from 800 synthetic clients; py-fsrs 6.3.2 | Earlier 1,000-client simulator section above |
-| B2 and A1c reached the 300-iteration limit | Each experiment's optimizer observations; no convergence inferred |
+| 21 weights; py-fsrs 6.3.2 defaults and bounds | Fitting and state replay |
+| Current runtime weights: A1c-pass, seed 20261111, since `fd3fe89` | Limits |
+| Split 210 / 30 / 60 of 300 players; 100 per archetype; hold-out 60 (20 per archetype, seed 20261112); split seed 7; 20% test, 10% validation | Fitting and state replay |
+| Loss mask: at least one elapsed day, review/relearning, not the first row | Fitting and state replay |
+| Optimizer: `maxiter=2000`, `ftol=1e-12`, `gtol=1e-7`; earlier 300 iterations, finite differences | Fitting and state replay |
+| Log-loss clip 1e-6; calibration in 20 bins | Evaluation metrics |
+| FSRS-memory study (2026-11-14), test players, exact clock: constant 0.6661, defaults 0.8307, A1c 0.6084, perfect predictor 0.5735, 86% of the gap; defaults predict 67.7%, 38.4% passed | FSRS memory: arms A1, A1c and B1, conclusion 1 |
+| Same study: A1 0.7135 exact clock, 0.6127 calendar clock; A1c 0.6117 calendar clock | Same section, conclusion 3 |
+| Multiplicative-memory study (2026-11-13), A2 test days error: −0.14 d over 26,763 sessions; −0.10 d (21,185), −5.2 d (2,975), −47.0 d (2,603) by true interval; 82% early | Multiplicative memory: arms A2 and B2, conclusion 3 |
+| 90% threshold; intervals up to 1,867 days in the probe; bands under 7, 7–30, at least 30 days | Days metric |
+| Catalogs: 91 families (2026-11-13), 82 families since `d2e5903` (2,719 lines; checked read-only in `backend/tempo_demo.sqlite` on 2026-11-26); code states `09f8a22` + diff, `ea3d01d`, `b854419` + diff | Each run's Inputs or Source section; Historical evidence gaps |
 
-The dated experiment summaries and complete result artifacts are retained
-unchanged; the page's selected tables are a new view of those historical
-results, not replacement evidence or a rerun. Figure/chapter numbers and
-dated run names are presentation identifiers. Setup commands come from
-[ML development](../../development/ml.md), rather than retired variant paths.
+Worked examples on the page, stated here because they are not measurements:
+
+- Log-loss of one review at predicted pass chance 0.9: a pass costs
+  −ln 0.9 = 0.105 nats and a fail −ln 0.1 = 2.303 nats, about 22 times as
+  much. The 1e-6 clip caps one review's cost at −ln 1e-6, about 13.8 nats.
+- State replay: a constructed line, not simulator output, with six sessions
+  at simulation days 0, 0.3, 1.4, 4.6, 4.9 and 6.2: Learning (guided),
+  Learning (guided), review passed, review failed, relearning passed,
+  relearning passed. On the app clock the elapsed days are 0, 1, 3, 0 and
+  1, so sessions 3, 4 and 6 enter the loss; session 1 is the first row,
+  session 2 is not a test and session 5 is under one day after session 4.
+- Clocks: sessions at simulation days 3.7 and 5.2 are 1.5 days apart
+  exactly, 1 day on the app clock and 2 days on the calendar clock. At days
+  3.7 and 4.3 they are 0.6 days, 0 days and 1 day apart.
+- Days-metric construction: schematic FSRS-6 curves with an earlier fitted
+  crossing than the true one; no values are drawn.
+
+The page has no calibration diagram: no retained result stores the per-bin
+predictions and pass rates that such a diagram would need.
 
 ## Accepted comparison and retired protocol
 
@@ -413,9 +469,10 @@ the first run's global fit against the hidden truth.
 
 ## Open research and implementation choices
 
-- Which binary arm's weights should the demo load? Runtime still uses the
-  removed simulator's first global fit. Replacing it needs a separate
-  decision; B-arm diagnostic weights remain excluded.
+- Which weights should the demo load? Since `fd3fe89` it loads the
+  per-move A1c-pass fit of seed 20261111 with the line-level scheduler
+  (see [Limits](#limits)); the team has not accepted that pairing. B-arm
+  diagnostic weights remain excluded.
 - Whether to rerun historical `agent_curve.py` and per-player experiments
   on the cleaned catalog remains undecided; neither A/B study required it.
   Source support for personalization is not a real-player rollout decision.
