@@ -21,20 +21,30 @@ export function ReviewPage() {
     const group = groups.find((item) => item.day === day);
     if (group) group.lines.push(line); else groups.push({ day, lines: [line] });
   });
-  const shown = groups.slice(0, 6), rest = groups.slice(6).reduce((sum, group) => sum + group.lines.length, 0);
+  const shown = groups.slice(0, 6), later = groups.slice(6);
+  const rest = later.reduce((sum, group) => sum + group.lines.length, 0);
   const when = (day: number) => { const days = dayDiff(day, now); return days <= 0 ? "Later today" : days === 1 ? "Tomorrow" : `In ${days} days`; };
+  const lineRows = (items: RepertoireLine[]) => <>
+    {items.slice(0, 5).map((line) => <MemRow key={line.line_id} line={line} />)}
+    {items.length > 5 && <details className="more">
+      <summary>Show {plural(items.length - 5, "more line")}</summary>
+      {items.slice(5).map((line) => <MemRow key={line.line_id} line={line} />)}
+    </details>}
+  </>;
+  const groupRow = (group: { day: number; lines: RepertoireLine[] }) => <div className="q-node later" key={group.day}><span className="q-dot" />
+    <div className="q-when"><h2>{when(group.day)}</h2><span>{fmtDate(group.day, { weekday: "long", day: "numeric", month: "short" })} · {plural(group.lines.length, "line")}</span></div>
+    {lineRows(group.lines)}</div>;
 
   return <>{head}<section className="card queue" aria-label="Review queue">
     {due.length ? <div className="q-node now"><span className="q-dot" />
       <div className="q-when"><h2>Now</h2><span>{plural(due.length, "line")} ready · most overdue first</span><span className="spacer" />
         <button className="btn primary" onClick={() => void startReview()}><Play size={16} /> Start review</button></div>
-      {due.map((line) => <MemRow key={line.line_id} line={line} />)}</div>
+      {lineRows(due)}</div>
       : <div className="q-node now idle"><span className="q-dot" />
         <div className="q-when"><h2>Now</h2><span>Nothing is due. You're all caught up.</span></div>
         <p className="muted small" style={{ margin: 0 }}>Want to practise anyway? Pick any line below. It is graded and rescheduled the same way.</p></div>}
-    {shown.map((group) => <div className="q-node later" key={group.day}><span className="q-dot" />
-      <div className="q-when"><h2>{when(group.day)}</h2><span>{fmtDate(group.day, { weekday: "long", day: "numeric", month: "short" })} · {plural(group.lines.length, "line")}</span></div>
-      {group.lines.map((line) => <MemRow key={line.line_id} line={line} />)}</div>)}
-    {rest > 0 && <div className="q-node idle"><span className="q-dot" /><div className="q-when"><h2>Later</h2><span>{plural(rest, "more line")} after that</span></div></div>}
+    {shown.map(groupRow)}
+    {rest > 0 && <details className="more"><summary>Show {plural(rest, "more line")} scheduled later</summary>
+      {later.map(groupRow)}</details>}
   </section></>;
 }

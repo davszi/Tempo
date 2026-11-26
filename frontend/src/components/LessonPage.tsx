@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Square } from "chess.js";
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronRight, Lightbulb, Play, RotateCcw, Undo2 } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ChevronRight, Lightbulb, Play, RotateCcw, Undo2 } from "lucide-react";
 import { useApp } from "../lib/app";
 import { closestLines, lineLabel, playerMoveCount, playerMovesIn } from "../lib/catalog";
 import { positionAt } from "../lib/learning";
 import { MAX_RESPONSE_MS, gradeExplanation } from "../lib/grading";
 import { clearProgress, saveProgress } from "../lib/progress";
 import { firstReviewWhen } from "../lib/memory";
-import { practiceRequest, type Grade, type RepertoireLine, type Session } from "../lib/practiceApi";
+import { playerTimeZone, practiceRequest, type Grade, type RepertoireLine, type Session } from "../lib/practiceApi";
+import { PositionBar } from "./PositionBar";
 import { ChessBoard } from "./ChessBoard";
 import { LineTitle, fmtDate, plural, sideName } from "./common";
 
@@ -21,9 +22,9 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
 }) {
   const { lineById, families, repertoire, progress, startLearning, startReview, refreshRepertoire, markLearned, showToast } = useApp();
   const learning = initial.mode !== "repeating";
-  const line = lineById.get(initial.line_id);
-  const family = families.find((item) => item.name === line?.opening_family);
   const [session, setSession] = useState(initial);
+  const line = lineById.get(session.line_id);
+  const family = families.find((item) => item.name === line?.opening_family);
   const [selected, setSelected] = useState<Square | null>(null);
   const [promotion, setPromotion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -34,6 +35,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const [hintMove, setHintMove] = useState<string | null>(null);
   const showRelearnChoice = !learning && mistakes > REVIEW_HINT_LIMIT;
   const [shake, setShake] = useState(0);
+  const [variationChange, setVariationChange] = useState(0);
   const [reviewAfter, setReviewAfter] = useState<RepertoireLine | null>();
   const [learnedLine, setLearnedLine] = useState<RepertoireLine | null>(null);   // Learning: the saved first review
   const before = useRef(repertoire?.lines.find((item) => item.line_id === initial.line_id));
@@ -53,8 +55,17 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const guided = learning && !withoutHints;
   const hint = guided ? session.hint : hintMove;
   const legalMoves = useMemo(() => game.moves({ verbose: true }), [game]);
+  const branchLines = guided && family ? family.lines.filter((candidate) => {
+    const moves = candidate.moves_uci.split(" ");
+    return moves.length > shown && session.played_moves.every((move, index) => moves[index] === move);
+  }) : [];
+  const branchMoves = [...new Set(branchLines.map((candidate) => candidate.moves_uci.split(" ")[shown]))];
+  const hasChoice = branchMoves.length > 1;
+  const visibleMoves = hasChoice ? branchMoves : hint ? [hint] : [];
+  const arrows = yourTurn ? visibleMoves.map((move) => ({
+    from: move.slice(0, 2) as Square, to: move.slice(2, 4) as Square, promotion: move[4],
+  })) : [];
   const allowedMoves = hintMove ? legalMoves.filter((move) => move.lan === hintMove) : legalMoves;
-  const arrow = yourTurn && hint ? { from: hint.slice(0, 2) as Square, to: hint.slice(2, 4) as Square, promotion: hint[4] } : null;
   const nextSan = useMemo(() => {
     if (!hint) return null;
     try { return positionAt(session.played_moves, session.move_index).move(hint).san; } catch { return hint; }
@@ -70,7 +81,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const previousPlayerPly = side === "both" || lastPlayedPly % 2 === firstPlayerPly ? lastPlayedPly : lastPlayedPly - 1;
 
   const closest = useMemo(() => line && family ? closestLines(line, family.lines) : [], [line, family]);
-  const nextLine = closest.find((item) => !item.line.learned && item.line.line_id !== initial.line_id)?.line;
+  const nextLine = closest.find((item) => !item.line.learned && item.line.line_id !== session.line_id)?.line;
 
   async function submit(move: string) {
     if (!yourTurn || busy || !allowedMoves.some((candidate) => candidate.lan === move)) return;
@@ -86,12 +97,25 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     setPromotion("");
     try {
       const responseTime = Math.min(MAX_RESPONSE_MS, Math.round(performance.now() - turnStartedAt.current));
+      let active = session;
+      if (guided && move !== session.hint) {
+        const branch = branchLines.find((candidate) => candidate.moves_uci.split(" ")[previous] === move);
+        if (branch) {
+          active = await practiceRequest<Session>("learning", {
+            line_id: branch.line_id, side: session.side,
+            ...(previous ? { resume_at: previous } : {}), ...playerTimeZone(),
+          });
+          setSession(active);
+        }
+      }
       const next = await practiceRequest<Session>("move", {
-        session_id: session.session_id, move_index: previous, move_uci: move, response_time_ms: responseTime,
+        session_id: active.session_id, move_index: previous, move_uci: move, response_time_ms: responseTime,
       });
       setPendingFinalMove(null);
       setSession(next);
       if (next.correct) {
+        const changedLine = active.line_id !== session.line_id ? lineById.get(active.line_id) : undefined;
+        if (changedLine) setVariationChange((count) => count + 1);
         setHintMove(null);
         setFeedback(mistakes && !learning ? { text: "Good, keep going.", tone: "ok" } : { text: "", tone: "" });
         if (learning && next.status === "play") {
@@ -111,7 +135,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     setShake((count) => count + 1);
     const count = mistakes + 1;
     setMistakes(count);
-    if (guided) setFeedback({ text: "Not that move. Follow the arrow and try again.", tone: "bad" });
+    if (guided) setFeedback({ text: "Try a move shown on the board.", tone: "bad" });
     else if (!learning && count > REVIEW_HINT_LIMIT) {
       setFeedback({ text: `${plural(count, "mistake")} in this line.`, tone: "bad" });
     } else {
@@ -125,7 +149,8 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       clearProgress(done.line_id);
       if (!withoutHints) {
         markLearned(done.line_id);
-        showToast(`Added to your repertoire: ${line ? lineLabel(line) : done.name}`);
+        const completedLine = lineById.get(done.line_id);
+        showToast(`Added to your repertoire: ${completedLine ? lineLabel(completedLine) : done.name}`);
         const fresh = await refreshRepertoire();
         setLearnedLine(fresh?.lines.find((item) => item.line_id === done.line_id) ?? null);
       }
@@ -169,7 +194,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   }
 
   const status = finished ? "Line complete." : pendingFinalMove ? "Finishing line…" : showRelearnChoice ? "Review ended."
-    : `${game.turn() === "w" ? "White" : "Black"} to move. ${hint ? "Follow the arrow." : "Recall the move."}`;
+    : `${game.turn() === "w" ? "White" : "Black"} to move. ${hasChoice ? (selected && arrows.some(move => move.from === selected) ? "Follow an arrow or pick another marked piece." : "Pick a piece with a teal dot.") : hint ? "Follow the arrow." : "Recall the move."}`;
   const title = line ? (lineLabel(line) === "Main line" ? line.opening_family : `${line.opening_family}: ${lineLabel(line)}`) : session.name;
 
   let panel;
@@ -178,14 +203,19 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       <div className="learning-complete-header">
         <div className="done-icon" aria-hidden="true"><Check size={22} /></div>
         <div><h2>{withoutHints ? "Practice complete" : "Line learned"}</h2>
-          <p className="muted">{withoutHints ? "Practice does not change your review schedule."
-            : learnedLine && Date.parse(learnedLine.next_review_at) > Date.now()
-              ? `First review ${firstReviewWhen(Date.parse(learnedLine.next_review_at), Date.now())}, once it has had a night to settle.`
-              : "Ready to review."}</p></div>
+          <p className="muted">{line ? <>{line.opening_family}: <LineTitle line={line} /></> : session.name}</p></div>
+      </div>
+      <div className="completion-review">
+        <span>{withoutHints ? "Review schedule" : "Next review"}</span>
+        <strong>{withoutHints ? "Unchanged by practice"
+          : !learnedLine ? "Schedule unavailable"
+          : Date.parse(learnedLine.next_review_at) > Date.now()
+            ? firstReviewWhen(Date.parse(learnedLine.next_review_at), Date.now())
+            : "Ready to review"}</strong>
       </div>
       <div className="done-actions">
-        <button className="btn primary full" disabled={busy} onClick={() => void replayLearning(undefined, true)}><RotateCcw size={16} /> Practise without hints</button>
-        {nextLine && <button className="btn ghost full" onClick={() => void startLearning(nextLine.line_id)}><Play size={16} /><span>Learn next: <LineTitle line={nextLine} /></span></button>}
+        {nextLine && <button className="btn primary full" disabled={busy} onClick={() => void startLearning(nextLine.line_id)}><Play size={16} /><span>Learn next: <LineTitle line={nextLine} /></span></button>}
+        <button className="btn ghost full" disabled={busy} onClick={() => void replayLearning(undefined, true)}><RotateCcw size={16} /> Practise without hints</button>
         <button className="btn quiet full" onClick={() => onExit(`#/family/${encodeURIComponent(line?.opening_family ?? "")}`)}>Back to {line?.opening_family ?? "openings"}</button>
       </div></div>;
   } else if (finished) {
@@ -221,10 +251,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     panel = <div className="card">
       <div className="progress-head"><span>Your progress</span><b>{Math.round(movesDone / movesTotal * 100)}%</b></div>
       <div className="bar"><i style={{ width: `${movesDone / movesTotal * 100}%` }} /></div>
-      {guided ? (yourTurn && nextSan ? <div className="next-move"><span className="icon"><ArrowUpRight size={24} /></span><div><span>YOUR NEXT MOVE</span><h2>{nextSan}</h2>
-          <small className="muted">{hint!.slice(0, 2)} → {hint!.slice(2, 4)}</small></div></div>
-        : null)
-        : <div className="next-move"><span className="icon">{hintMove ? <Lightbulb size={22} /> : <RotateCcw size={22} />}</span><div>
+      {!guided && <div className="next-move"><span className="icon">{hintMove ? <Lightbulb size={22} /> : <RotateCcw size={22} />}</span><div>
           <span>{hintMove ? "HINT" : "YOUR NEXT MOVE"}</span><h2>{hintMove ? nextSan : "Recall the move"}</h2>
           <small className="muted">{mistakes ? `${plural(mistakes, "mistake")} so far` : "Mistakes: none yet"}</small></div></div>}
       <h3 style={{ marginBottom: 10 }}>The line so far</h3>
@@ -247,11 +274,17 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
           <button type="button" className="btn quiet" title="Restart lesson" aria-label="Restart lesson"
             disabled={busy || (!finished && session.move_index <= firstPlayerPly)} onClick={() => void replayLearning()}><RotateCcw size={18} /></button>
         </div>}
+        {learning && line && <div key={variationChange} className={`current-variation ${variationChange ? "changed" : ""}`}>
+          <span>Current variation</span>
+          <strong>{line.opening_family}: <LineTitle line={line} /></strong>
+        </div>}
+        <div className="evaluated-board">
+        <PositionBar fen={game.fen()} flipped={side === "black"} drawn={game.isDraw()} />
         <div className="board-frame">
-        <ChessBoard fen={game.fen()} flipped={side === "black"} arrow={arrow} lastMove={lastMove} selected={selected} shake={shake}
+        <ChessBoard fen={game.fen()} flipped={side === "black"} arrows={arrows} lastMove={lastMove} selected={selected} shake={shake}
           disabled={busy || !yourTurn || !!promotion} onSquareClick={clickSquare}
           onPieceDrop={finished ? undefined : (from, to) => { setSelected(null); if (yourTurn && !busy) attemptMove(from, to); }}
-          canDrag={(square) => yourTurn && !busy && allowedMoves.some((move) => move.from === square)} /></div>
+          canDrag={(square) => yourTurn && !busy && allowedMoves.some((move) => move.from === square)} /></div></div>
         <p className={`feedback ${feedback.tone}`} role="status">{feedback.text || status}</p>
         {promotion && <div className="row" aria-label="Promotion piece">{Object.entries(promotions).map(([piece, label]) =>
           <button key={piece} className="btn sm ghost" disabled={busy} onClick={() => void submit(promotion + piece)}>{label}</button>)}

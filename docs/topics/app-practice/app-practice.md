@@ -2,6 +2,18 @@
 
 ## Current Learning and Review flow
 
+Local review prototype (2026-11-26, not yet accepted): during guided Learning,
+the player can play an alternative catalog move on the board when another
+learnable line in the same family shares the preceding sequence. The browser
+opens a matching line at that position and submits the move to that session;
+the opponent's reply still follows the selected line. At a choice, dots mark pieces with catalog moves. Selecting or picking up one of
+those pieces shows arrows and translucent pieces at its destinations. Other source
+dots stay visible so the player can switch pieces before playing a move.
+A white/black bar beside the Learning and Review boards estimates the position locally using
+a two-ply search, material and piece placement. Positive scores favor White.
+The player chooses a variation by dragging a piece or tapping its start and end squares. The prototype
+awaits team feedback before adoption.
+
 The React application in `frontend/` uses the Python HTTP API in `backend/web.py`. It loads the SQLite opening catalog and browser player's repertoire, starts Learning and Repeating sessions, submits moves, and shows the saved schedule and review history. This describes source at `788e06039dd2869b23261dd80ea8fc49367ab33c`, inspected on 2026-11-15; it does not settle product choices left open in [project context](../../PROJECT_CONTEXT.md).
 
 The browser currently lets the player choose a review line and, since `42a6810`, shows the expected move as an arrow after each of the first four mistakes in a review. Both behaviors conflict with the settled Repeating contract. [Unresolved Repeating behavior](#unresolved-repeating-behavior) records the differences and decision needed.
