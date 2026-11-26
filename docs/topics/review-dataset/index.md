@@ -1,235 +1,283 @@
 +++
 toc = []
-title = "Review data and grading"
+title = "What the simulator records"
 slug = "review-dataset"
-description = "Read the session export, the grading inputs it carries and the earlier grade rule still implemented, with human calibration kept as future work."
-brand_sub = "session telemetry · FSRS grading · human calibration"
+description = "What one simulated review leaves behind: a row any app could record, hidden truth kept beside it for scoring, the grading inputs the export carries, and the planned check against human players."
+brand_sub = "session export · hidden truth · human calibration"
 components = ["toc", "nav", "code", "filelinks"]
-page_css = ["build-sheet.css"]
+page_css = ["build-sheet.css", "review-dataset/review-dataset.css"]
 math = true
 +++
 
-# Review data and grading
+# What the simulator records
 
 <section class="card" id="schema">
+<!-- slide -->
+<p class="slide-eyebrow">What the simulator records · one review</p>
+<p class="slide-title">Each review writes a row any app could record, and a hidden row only the simulator knows</p>
+<div class="slide-main"><div class="rd-f1">
+<div class="rd-f1-name"><b>Move events</b><span>first attempts and retries; kept in memory, never written</span></div>
+<ol class="rd-moves" aria-label="Five moves with their attempt times">
+<li><span>move 1</span><b>1300 ms</b></li>
+<li><span>move 2</span><b>1100 ms</b></li>
+<li><span>move 3</span><b>1250 ms</b></li>
+<li class="is-miss"><span>move 4 · wrong, retried</span><b><s>1900</s> then 1400 ms</b></li>
+<li><span>move 5</span><b>1150 ms</b></li>
+</ol>
+<p class="rd-sum"><svg class="rd-arrow" viewBox="0 0 16 32" aria-hidden="true"><path d="M8 1V24"/><path class="rd-head" d="M8 31L2 22H14Z"/></svg><span>sum of all six attempts gives <b>total time</b>; four of five right first time gives <b>accuracy</b></span></p>
+<div class="rd-f1-name is-obs"><b>sessions.csv</b><span>observable: a real app could log the same</span></div>
+<dl class="rd-cells is-obs">
+<div><dt>agent_name</dt><dd class="is-mono">synth_balanced_007</dd></div>
+<div><dt>opening_name</dt><dd>Italian Game: Scotch Gambit</dd></div>
+<div><dt>review_status</dt><dd>review</dd></div>
+<div><dt>t_days</dt><dd>3.2</dd></div>
+<div><dt>grade</dt><dd>2 Hard</dd></div>
+<div><dt>total_time_ms</dt><dd>8100</dd></div>
+<div><dt>accuracy</dt><dd>0.8</dd></div>
+</dl>
+<p class="rd-line"><b>observable above</b><i>·</i><span>hidden below, at the same row position</span></p>
+<div class="rd-f1-name is-hid"><b>ground_truth.csv</b><span>hidden: simulator state, used only to score</span></div>
+<dl class="rd-cells is-hid">
+<div><dt>line_id</dt><dd>2565</dd></div>
+<div><dt>num_moves</dt><dd>5</dd></div>
+<div><dt>blunders</dt><dd>1</dd></div>
+<div><dt>retrievability</dt><dd>0.956149</dd></div>
+<div><dt>p_pass</dt><dd>0.982403</dd></div>
+<div><dt>stability (days)</dt><dd>8.0 → 12.715509</dd></div>
+<div><dt>reps</dt><dd>3 → 4</dd></div>
+</dl>
+</div></div>
+<p class="slide-scope">Illustrative review: move times chosen by hand, other values computed with the package's own formulas · not a row of a generated dataset · no human telemetry has been collected</p>
+<!-- /slide -->
 
 <span id="review-dataset-schema--human-calibration-pipeline"></span>
 
-## Session summaries expose outcomes while hidden memory stays separate
+## A review leaves an observable row and a hidden row
 
-<p class="bs-lead">The package exports session summaries with recall accuracy, summed attempt latency and an FSRS grade; move events and hidden memory stay separate.</p>
+<p class="bs-lead">Every review the simulator plays writes one row of seven fields that a real app could also record, and, at the same row position in a second file, the hidden memory state that only the simulator knows.</p>
 
-The [dataset record](review-dataset-record.html#2-review-session-dataset-schema) defines this CSV interface. The rows below are illustrative, including the human example; they are not evidence of collected human telemetry.
+A synthetic player is a simulated person with its own speed and memory ([Synthetic players](synthetic-clients.html)). When it reviews a line, it plays the line's moves from memory: each move has a first attempt, and a wrong first attempt is taken back and retried. When the review ends, the simulator writes two rows at once. [Figure 1](#fig-destinations) shows where each part of the review goes, and how that differs from the app a real player uses.
 
-```csv
-agent_name,opening_name,review_status,t_days,grade,total_time_ms,accuracy
-synth_blitzer_01,Ruy Lopez: Berlin Defense,review,2.4,3,3420,1.0
-synth_diligent_02,Sicilian Defense: Najdorf,relearning,0.5,1,8940,0.75
-human_tester_01,French Defense: Winawer,review,5.1,4,1980,1.0
+<figure class="rd-fig" id="fig-destinations">
+<div class="rd-dest" role="table" aria-label="Where each part of one review is kept, in the app and in the simulator">
+<div class="rd-h" role="columnheader">Part of a review</div><div class="rd-h" role="columnheader">The app a real player uses</div><div class="rd-h" role="columnheader">The simulator</div>
+<div class="rd-k" role="rowheader">Move attempts<small>right or wrong, and how long each took</small></div>
+<div class="is-obs" role="cell" data-who="The app"><span class="rd-tag">stored</span>Every attempt is a <code>practice_events</code> row with its correctness and its browser-measured time.</div>
+<div class="is-gone" role="cell" data-who="The simulator"><span class="rd-tag">not written</span>Kept in memory while the review is graded, then dropped.</div>
+<div class="rd-k" role="rowheader">Seven-field summary<small>who, which line, grade, time, accuracy</small></div>
+<div class="is-obs" role="cell" data-who="The app"><span class="rd-tag">computable</span>The stored attempts hold everything it needs; no export to the trainer exists.</div>
+<div class="is-obs" role="cell" data-who="The simulator"><span class="rd-tag">observable</span>One row of <code>sessions.csv</code>.</div>
+<div class="rd-k" role="rowheader">Memory state<small>recall chance, stability, practice count</small></div>
+<div class="is-hid" role="cell" data-who="The app"><span class="rd-tag">does not exist</span>A person's memory cannot be read; it can only be estimated.</div>
+<div class="is-hid" role="cell" data-who="The simulator"><span class="rd-tag">hidden</span>The same row position of <code>ground_truth.csv</code>.</div>
+</div>
+<figcaption><strong>Figure 1.</strong> Where each part of one review is kept. The app stores more of what it observes than the simulator writes; only the simulator has the hidden memory. Generator: this page's HTML; inputs: <a href="review-dataset-record.html#23-observable-and-hidden-outputs">observable and hidden outputs</a>.</figcaption>
+</figure>
+
+**The observable row.** The seven fields of `sessions.csv` say who played (`agent_name`), which line (`opening_name`), what kind of session it was (`review_status`: first exposure, guided learning, an unassisted review, or a review after a failed one), how many days passed since the line was last practised (`t_days`), the grade from 1 Again to 4 Easy, the summed time of every attempt including retries (`total_time_ms`), and the share of moves right on the first attempt (`accuracy`). A real app sees all of this. The [record](review-dataset-record.html#21-csv-columns--specifications) gives each field's type, units and permitted values.
+
+**The hidden row.** `ground_truth.csv` holds, at the same row position, what the simulator used to produce the review: the per-move recall chance before the review (`retrievability`), the chance of passing the line (`p_pass`), memory stability before and after, the practice count before and after, the line's identifier and move count, and the number of first-attempt mistakes. No person can report these about themselves.
+
+**A worked example.** The face above draws one illustrative review. A balanced player reviews *Italian Game: Scotch Gambit* (catalog line `2565`, played from White, 5 moves) 3.2 days after the last practice. Its move times are 1300, 1100, 1250, 1900 (wrong, then 1400 on the retry) and 1150 ms; the times were chosen by hand. The rest follows from the package's own formulas:
+
+```text
+sessions.csv      synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8
+ground_truth.csv  line_id 2565, num_moves 5, blunders 1, retrievability 0.956149, p_pass 0.982403,
+                  stability 8.0 -> 12.715509 days, reps 3 -> 4
 ```
 
-### Column Specification:
-- **`agent_name`:** Unique identifier for synthetic client or human tester.
-- **`opening_name`:** The specific opening variation tested.
-- **`review_status`:** `new` (first seen), `learning` (assisted with arrows), `review` (unassisted test), or `relearning` (post-lapse recovery).
-- **`t_days`:** Days elapsed since previous review of this opening line.
-- **`grade`:** Standard FSRS 4-point rating (`1: Again`, `2: Hard`, `3: Good`, `4: Easy`).
-- **`total_time_ms`:** Sum of all attempt latencies, including retries and physical baseline; it is not an independently measured session wall-clock duration.
-- **`accuracy`:** First-attempt accuracy ratio across the line ($1.0$ for clean runs).
+One mistake in five moves gives accuracy 0.8, and the six attempts sum to 8100 ms. One mistake is the most a 5-move line allows without failing, so the review is graded 2, Hard ([Grading a review](session-grading.html)). Recall 0.956149 comes from a stability of 8.0 days after 3.2 days, and Hard raises the stability to 12.715509 days and the practice count from 3 to 4. These numbers are an illustration, not a row of any generated dataset; the [record](review-dataset-record.html#24-worked-example-one-illustrative-review) shows how each was computed.
 
-Opening names are unique within each simulated client's sampled repertoire, which lets the trainer use `(agent_name, opening_name)` as its card key. Names are not globally unique; a human-data export still needs a line-identity decision. The backend uses `line_id`. Hidden values such as stability and $p_{\mathrm{clean}}$ belong to `ground_truth.csv`, outside this telemetry schema.
+**What identifies a line.** Opening names are not unique: *Italian Game: Giuoco Pianissimo* names 4 lines of the catalog. The simulator keeps names unique within one player's repertoire, so the trainer can key a card by player and name. The app keys lines by `line_id`; how an export of human reviews would keep that identity is an open decision, recorded with a provisional recommendation in the [record](review-dataset-record.html#21-csv-columns--specifications).
 
-Guided `new` and `learning` sessions have perfect accuracy and receive latency-based grades. They update model state but do not contribute to training loss. The same loss exclusion applies to unassisted rows with `t_days < 1`. Excluded rows are replayed, rather than deleted or treated as failed recall; the <a href="fsrs-training.html#state-replay">training explanation</a> shows the mask and state boundary.
-
-<p>Generate each independently identified dataset into a fresh directory. Reusing a previous FSRS directory can leave stale hidden-weight CSVs that the new manifest still hashes; the <a href="review-dataset-record.html#5-generated-files-and-producer-boundaries">record</a> explains this source-derived limit. Historical contamination has not been established.</p>
+Not every row teaches the model. Guided sessions and reviews less than one day after the previous one update the line's memory state but are left out of the training loss; the [training explanation](fsrs-training.html#state-replay) shows that mask.
 
 </section>
 
-
 <section class="card" id="generated-files">
-
-## Keep observable sessions aligned with their hidden diagnostic sidecars
-
-<p class="bs-lead">The package exports more than its session CSV; hidden truth supports evaluation without becoming observable player telemetry.</p>
-
-<figure id="fig-output-alignment">
-<div class="bs-flow">
-<div class="bs-node"><b>One simulated session</b><small>In-memory move outcomes determine the summary and hidden memory state.</small></div>
-<div class="bs-arrow"><span>write</span></div>
-<div class="bs-stack"><div class="bs-part"><h3>sessions.csv</h3><p>Observable status, elapsed time, grade, summed latency and accuracy.</p></div><div class="bs-part"><h3>ground_truth.csv</h3><p>Matching row position with hidden recall chance, stability and familiarity.</p></div></div>
-<div class="bs-arrow"><span>align</span></div>
-<div class="bs-node"><b>Replay & score</b><small>Card replay retains the original row index to align predictions with truth. It does not validate sidecar identities for you.</small></div>
+<!-- slide -->
+<p class="slide-eyebrow">What the simulator records · one generator run</p>
+<p class="slide-title">The fit uses only the observable files; the hidden files score its predictions</p>
+<div class="slide-main"><div class="rd-f2">
+<div class="rd-inputs">
+<div class="rd-box"><h4>Configuration</h4><p>population, days, seed</p></div>
+<div class="rd-box"><h4>Opening catalog</h4><p>real lines and their moves</p></div>
 </div>
-<figcaption><strong>Figure 1.</strong> Arrows mean export and positional alignment, not a join on a globally unique opening name. Generator: this page's HTML; input: <a href="review-dataset-record.html#5-generated-files-and-producer-boundaries">generated-file contract</a> and <a href="fsrs-training-record.html#evaluation-metrics">scoring alignment</a>.</figcaption>
+<svg class="rd-arrow rd-a1" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10H21"/><path class="rd-head" d="M29 10L20 4V16Z"/></svg>
+<div class="rd-box rd-gen"><span class="rd-lab">generate</span>
+<ol>
+<li><span><b>Draw players</b>traits, side, repertoire</span></li>
+<li><span><b>Practise day by day</b>a policy picks the lines</span></li>
+<li><span><b>Play each review</b>writes one observable and one hidden row</span></li>
+</ol></div>
+<svg class="rd-arrow rd-a2 is-top" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10H21"/><path class="rd-head" d="M29 10L20 4V16Z"/></svg>
+<svg class="rd-arrow rd-a2 is-bot" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10H21"/><path class="rd-head" d="M29 10L20 4V16Z"/></svg>
+<div class="rd-files is-obs"><span class="rd-lab">observable</span><code>sessions.csv</code><code>repertoires.csv</code><small>reviews, and each player's lines with move counts</small></div>
+<div class="rd-files is-hid"><span class="rd-lab">hidden</span><code>ground_truth.csv</code><code>clients.csv</code><code>memory_weights.csv</code><small>memory state, traits, hidden FSRS weights</small></div>
+<svg class="rd-arrow rd-a3 is-top" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10H21"/><path class="rd-head" d="M29 10L20 4V16Z"/></svg>
+<svg class="rd-arrow rd-a3 is-bot" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10H21"/><path class="rd-head" d="M29 10L20 4V16Z"/></svg>
+<div class="rd-box rd-reader is-top"><h4>Trainer</h4><p>fits FSRS weights, as it could on human data</p></div>
+<div class="rd-box rd-reader is-bot"><h4>Scorer</h4><p>compares predictions with the hidden truth</p><span class="rd-except">one diagnostic arm fits on hidden recall; never shipped</span></div>
+<div class="rd-manifest"><code>manifest.json</code><span>configuration, counts, source commit and a hash of every CSV in the folder</span></div>
+<p class="rd-align"><svg class="rd-arrow" viewBox="0 0 30 20" aria-hidden="true" style="width:3cqi;height:2cqi"><path d="M2 10H28"/></svg><span>Hidden rows match the sessions by <b>row position</b>, not by a key: reorder one file and the scores are wrong.</span></p>
+</div></div>
+<p class="slide-scope">Package generator <code>tempo_ml.simulator.generate</code> as of this page · the backend demo producer writes the same seven columns without hidden files</p>
+<!-- /slide -->
+
+## One run writes six files, and the boundary decides what the fit may use
+
+<p class="bs-lead">A generator run writes the observable sessions and repertoires beside three hidden files and a manifest; the fit uses only the observable pair, and the scorer lines the hidden truth up with the sessions by row position.</p>
+
+The generator takes a configuration (how many players of each kind, how many days, a random seed) and the opening catalog. It draws each player's traits, side and repertoire, lets every player practise day by day under a practice policy, and plays each chosen review from the player's hidden memory. Each review writes its observable and hidden rows in the same step, which is why the two files line up row for row. The table lists the six files and which side of the boundary each sits on.
+
+<div class="scroll" role="region" aria-label="The six files of one generator run; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div style="min-width:640px">
+
+| File | What it holds | Side | Read by |
+|---|---|---|---|
+| `sessions.csv` | One row per review, the seven fields of [Figure 1](#fig-destinations) | Observable | Trainer |
+| `repertoires.csv` | Each player's lines and their move counts | Observable: the app knows its lines | Trainer (move counts) |
+| `ground_truth.csv` | Hidden memory state per review, row-aligned with `sessions.csv` | Hidden | Scorer |
+| `clients.csv` | Each player's traits, practice habits and repertoire size | Hidden | Scorer (forgetting power); training script (profile label, only to split players into fit and test groups) |
+| `memory_weights.csv` | Each player's hidden FSRS weights | Hidden | Not read by training or scoring |
+| `manifest.json` | Configuration, counts, catalog identity, file hashes, source commit | Reproduction evidence | People checking a run |
+
+</div>
+</div>
+
+**Why the boundary matters.** The trainer's own description says it uses only observable columns so that the same code works on human data. A fit that reads only what a real history could supply can then be measured from outside, against hidden truth it never saw. The one exception is a diagnostic training arm that fits against the hidden per-move recall: it shows how close a fit could get with perfect information, is unavailable for real players, and its weights are never copied into the app ([Fitting FSRS weights](fsrs-training.html)). The record gives the [code locations of each read](review-dataset-record.html#23-observable-and-hidden-outputs).
+
+<figure class="rd-fig" id="fig-alignment">
+<div class="rd-rows">
+<div class="rd-panel"><h4>Aligned: row i scores row i</h4>
+<div class="rd-pair"><span class="rd-ph is-obs">sessions.csv</span><span></span><span class="rd-ph">ground_truth.csv</span>
+<span class="rd-r is-obs">row 0 · Scotch</span><i aria-hidden="true"></i><span class="rd-r is-hid">row 0 · Scotch</span>
+<span class="rd-r is-obs">row 1 · Berlin</span><i aria-hidden="true"></i><span class="rd-r is-hid">row 1 · Berlin</span>
+<span class="rd-r is-obs">row 2 · Najdorf</span><i aria-hidden="true"></i><span class="rd-r is-hid">row 2 · Najdorf</span>
+</div></div>
+<div class="rd-panel is-bad"><h4>Reordered: still loads, scores the wrong review</h4>
+<div class="rd-pair"><span class="rd-ph is-obs">sessions.csv</span><span></span><span class="rd-ph">ground_truth.csv</span>
+<span class="rd-r is-obs">row 0 · Scotch</span><i aria-hidden="true"></i><span class="rd-r is-hid is-wrong">row 0 · Najdorf</span>
+<span class="rd-r is-obs">row 1 · Berlin</span><i aria-hidden="true"></i><span class="rd-r is-hid is-wrong">row 1 · Scotch</span>
+<span class="rd-r is-obs">row 2 · Najdorf</span><i aria-hidden="true"></i><span class="rd-r is-hid is-wrong">row 2 · Berlin</span>
+</div></div>
+</div>
+<figcaption><strong>Figure 2.</strong> The scorer pairs a session with its hidden truth by row position, without joining on a key or checking identities. Line names are illustrative. Generator: this page's HTML; inputs: <a href="review-dataset-record.html#5-generated-files-and-producer-boundaries">generated files and producer boundaries</a>.</figcaption>
 </figure>
 
-<a href="#fig-output-alignment">Figure 1</a> explains why reordering a sidecar independently can invalidate a score even when the files still parse. The scorer aligns by CSV row position, rather than joining or checking hashes. Preserve the alignment and verify the generator manifest for independently supplied inputs.
+[Figure 2](#fig-alignment) shows the cost of positional alignment: a hidden file sorted or filtered on its own still loads, and every prediction is then scored against another review's truth. Keep the files of one run together and check them against the manifest's hashes when they arrive from elsewhere.
 
-<div class="scroll" role="region" aria-label="Observable and hidden dataset outputs; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:700px">
+**Use a fresh folder for each dataset.** The manifest hashes every CSV file it finds in the output folder, not only the ones this run wrote. An unrelated CSV left in a reused folder is therefore hashed as if it belonged to the run. Earlier generator versions could also leave a stale hidden-weights file behind; that follows from the code, and no retained dataset is known to be affected.
 
-| Output | Role | Available from ordinary human telemetry? |
-|---|---|---|
-| <code style="white-space:nowrap">sessions.csv</code> | Observable session summaries; one guided or unassisted session per row. | A future export could supply comparable outcomes, but its stable line identity and collection contract are not agreed. |
-| <code style="white-space:nowrap">ground_truth.csv</code> | Row-aligned hidden per-move recall, clean chance, stability/familiarity and session context. | No; these are simulator state. |
-| <code style="white-space:nowrap">clients.csv</code>, <code style="white-space:nowrap">repertoires.csv</code> | Synthetic traits, attendance/budget and selected line IDs/move counts. | Not fitted human traits or an implemented human export. |
-| <code style="white-space:nowrap">memory_weights.csv</code> | Per-client hidden weights written for FSRS-memory runs; use a fresh output directory when changing models. | No; these are hidden generating parameters, not fitted runtime weights. |
-| <code style="white-space:nowrap">manifest.json</code> | Config/model, counts, catalog identity, output hashes, producing source and environment. | Reproduction evidence, rather than practice telemetry. |
+**Rounding and what is lost.** The exported elapsed days are rounded to four decimals, hidden probabilities and stabilities to six, and total time to whole milliseconds; grading uses the unrounded move times first. The move events themselves are not written, so neither file can recover move order, single attempt times, or whether a capped final retry succeeded. The exact columns and precisions are in the [record](review-dataset-record.html#5-generated-files-and-producer-boundaries).
 
-</div>
-</div>
-
-
-Generation does not delete pre-existing hidden-weight files when switching to multiplicative memory, and the manifest hashes every CSV already in the output directory. Reusing an older directory can therefore retain and hash stale or unrelated files. This follows source control flow; it does not show that a retained historical run was contaminated. Use a fresh output directory for an independently identified dataset.
-
-The producer rounds exported elapsed time, probabilities, stability and integer-millisecond latency. It grades from the underlying attempt sum before rounding. Individual move events stay in memory: the session CSV cannot recover move order, individual attempt latency or whether the final capped retry succeeded. Move count and physical baseline are needed for grading but are absent from its seven fields. The <a href="review-dataset-record.html#5-generated-files-and-producer-boundaries">full output mapping</a> gives exact fields and precision.
-
-The backend demo uses the same header with different move counting, retry and schedule rules, and no package sidecars/manifest. App requests persist move events in SQLite; the inspected code establishes no completed app-to-training exporter. See <a href="synthetic-clients.html#collection-policy">producer comparison</a> for these different histories.
+**A second producer.** The app's backend has its own small demo generator. It writes the same seven columns but counts moves, retries and scheduling differently and writes no hidden files; [Synthetic players](synthetic-clients.html) compares the two.
 
 </section>
 
 <section class="card" id="grading">
-
-## Every recorded grade used the earlier rule, and the export cannot regrade it with the decided one
-
-<p class="bs-lead">A new grading rule was decided on 2026-11-16 and is explained on the <a href="session-grading.html">Session grading</a> page; the simulator and the app use it since 2026-11-16. The datasets described here were graded with the earlier rule, and the seven export columns are not enough to regrade them.</p>
-
-<figure id="fig-grading">
-<div class="bs-flow" role="img" aria-label="Every recorded synthetic dataset was graded with the earlier rule. The session export keeps accuracy and total time but not the move count, the mistake count or per-move times. The decided rule needs those, so it cannot be applied from the CSV alone.">
-<div class="bs-node bs-violet"><span class="bs-label">Recorded data</span><b>Graded by the earlier rule</b><p>Any mistake gives Again; otherwise time per move minus the baseline.</p></div>
-<div class="bs-arrow"><span>export</span></div>
-<div class="bs-node bs-orange"><span class="bs-label">Seven-column CSV</span><b>Accuracy and total time</b><p>No move count, no mistake count, no per-move times.</p></div>
-<div class="bs-arrow"><span>regrade?</span></div>
-<div class="bs-node bs-teal"><span class="bs-label">Decided rule</span><b>Needs more inputs</b><p>Move count, mistake count and the mean time of the timed moves.</p></div>
+<!-- slide -->
+<p class="slide-eyebrow">What the simulator records · grading inputs</p>
+<p class="slide-title">No generated file keeps the move times the decided rule needs, so earlier-rule grades cannot be redone</p>
+<div class="slide-main"><div class="rd-f3">
+<div class="rd-matrix" role="table" aria-label="Which file holds each input of the decided grading rule">
+<div class="rd-colh" role="columnheader"><span class="rd-lab">input the rule needs</span></div>
+<div class="rd-colh is-obs" role="columnheader"><code>sessions.csv</code><span>observable export</span></div>
+<div class="rd-colh" role="columnheader"><code>ground_truth.csv</code><span>hidden</span></div>
+<div class="rd-colh" role="columnheader"><code>repertoires.csv</code><span>observable</span></div>
+<div class="rd-colh is-mem" role="columnheader"><code>move events</code><span>memory only</span></div>
+<div class="rd-rowh" role="rowheader">Move count of the line</div>
+<div class="rd-c is-no" role="cell" data-f="sessions.csv">no</div><div class="rd-c is-yes" role="cell" data-f="ground_truth.csv">num_moves</div><div class="rd-c is-yes" role="cell" data-f="repertoires.csv">num_moves</div><div class="rd-c is-yes" role="cell" data-f="move events">yes</div>
+<div class="rd-rowh" role="rowheader">Number of first-try mistakes</div>
+<div class="rd-c is-part" role="cell" data-f="sessions.csv">from accuracy, given the move count</div><div class="rd-c is-yes" role="cell" data-f="ground_truth.csv">blunders</div><div class="rd-c is-no" role="cell" data-f="repertoires.csv">no</div><div class="rd-c is-yes" role="cell" data-f="move events">yes</div>
+<div class="rd-rowh is-key" role="rowheader">First-try time of each timed move</div>
+<div class="rd-c is-gone is-key" role="cell" data-f="sessions.csv">only the sum of all attempts</div><div class="rd-c is-gone is-key" role="cell" data-f="ground_truth.csv">no</div><div class="rd-c is-gone is-key" role="cell" data-f="repertoires.csv">no</div><div class="rd-c is-yes is-key" role="cell" data-f="move events">yes, then dropped</div>
 </div>
-<figcaption><strong>Figure 2.</strong> Source-authored path from the recorded grades to the <a href="review-dataset-record.html#31-grading-inputs-in-the-export">grading inputs the export carries</a>. The last arrow is a regrade the export cannot support. Generator: this page's HTML.</figcaption>
-</figure>
+<ol class="rd-time">
+<li><span class="rd-lab">2026-11-13 and 2026-11-14</span><b>Earlier rule</b>datasets of the first two training experiments</li>
+<li class="is-new"><span class="rd-lab">2026-11-16</span><b>Decided rule implemented</b>in the simulator and the app</li>
+<li class="is-new"><span class="rd-lab">2026-11-16 move-recall experiment</span><b>Decided rule</b>its nine datasets</li>
+</ol>
+</div></div>
+<p class="slide-scope">Synthetic datasets only; none is tracked in Git · an earlier-rule dataset has to be generated again to carry decided-rule grades</p>
+<!-- /slide -->
 
-[Figure 2](#fig-grading) shows what this page keeps about grading: the inputs the export carries, the earlier rule that produced every recorded grade, and the synthetic evidence gathered before the decision. The decided rule itself, with its mistake limits by line length, time bands, worked examples and implementation plan, lives on the [Session grading](session-grading.html) page.
+## The export carries each review's grade, but not the inputs to recompute it
 
-**Why the export cannot regrade.** The export carries `accuracy` and `total_time_ms`. The decided rule needs the line's move count $M$, the mistake count $k$ and the mean of the capped times of first-try correct moves without the first move. `total_time_ms` includes retries and the first move, and $M$ is not exported. Adding these inputs to the export is [still open](session-grading.html#next).
+<p class="bs-lead">A row stores its grade together with accuracy and total time; the rule decided on 2026-11-16 also needs each timed move's first-attempt time, which no generated file keeps, so datasets graded by the earlier rule cannot be regraded.</p>
 
-**The earlier rule, still implemented.** Any first-attempt error gives Again. Otherwise the mean time per move minus the player's physical move time, `total_time_ms / M − baseline_ms`, gives Easy below 500 ms, Good from 500 to 1,800 ms and Hard above 1,800 ms. The simulator subtracts each client's `baseline_ms`; the web app uses a baseline of zero. The simulator and the app keep this rule until the decided one is implemented; the [grading record section](review-dataset-record.html#32-the-earlier-rule-still-implemented) states it exactly.
+The grade in a row is computed while the review is played, from the move events. The decided rule, explained on [Grading a review](session-grading.html), needs three inputs: the line's move count, the number of moves wrong on the first attempt, and the first-attempt time of each *timed* move, meaning a move right on its first try other than the line's first move. [Table 1](#tab-inputs) shows which generated file holds each.
 
-### Where the time per move comes from
-
-<figure id="fig-hesitation-grade">
-<div class="bs-flow" role="img" aria-label="Each simulated move takes the player's physical baseline plus a hesitation that weak recall lengthens and practice shortens. The mean over the line's moves is the time that is graded.">
-<div class="bs-node bs-violet"><span class="bs-label">Each move</span><b>Baseline + hesitation</b><p>Physical move time plus a random hesitation, longer when recall is weak, shorter with practice.</p></div>
-<div class="bs-arrow"><span>average over M</span></div>
-<div class="bs-node bs-orange"><span class="bs-label">Clean session</span><b>Mean time per move</b><p>Thinking and the physical move together.</p></div>
-<div class="bs-arrow"><span>grade</span></div>
-<div class="bs-node bs-teal"><span class="bs-label">Grade</span><b>Easy, Good or Hard</b><p>The earlier rule subtracts the baseline again; the decided rule will keep it in the time.</p></div>
-</div>
-<figcaption><strong>Figure 3.</strong> Source-authored path from the <a href="review-dataset-record.html#33-where-the-time-per-move-comes-from-synthetic-clients">simulated move times to the mean time per move</a>. Arrows show computation in the synthetic clients, not measured human timing.</figcaption>
-</figure>
-
-In a clean session each simulated move is right on its first attempt, so it has exactly one time: the player's baseline plus a hesitation. The mean time per move is
-
-$$\bar{T} = \text{baseline\_ms} + \frac{1}{M}\sum_{i=1}^{M} 1000\,H_i\,e^{\beta(1-R)}\frac{1}{1+\alpha\,\text{reps}}, \qquad H_i\sim\operatorname{Lognormal}(\mu,\sigma)$$
-
-- **Physical speed is part of the time.** The baseline is added to every move. The earlier rule subtracts it before grading; the decided rule keeps it, so slower hands reach Easy less often.
-- **Weak memory slows the player.** Lower recall $R$ raises the time through $e^{\beta(1-R)}$, most for high-effort players (large $\beta$).
-- **Practice speeds the player up.** Each clean session adds one to reps and a blunder removes two; the hesitation is divided by $1+\alpha\cdot\text{reps}$.
-- **Speed and luck.** $\mu$ sets the player's typical pace, and each session draws new hesitations; averaging $M$ moves steadies longer lines. After a mistake, the retries add their time to `total_time_ms`; the decided rule leaves moves with a mistake out of the time.
-
-<div class="scroll" role="region" aria-label="Expected mean time per move by profile; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:620px">
-
-| Profile | Fresh line (R = 1) | R = 0.9 | R = 0.7 | R = 0.7 after 5 clean sessions |
-|---|---|---|---|---|
-| Blitzer | 827 ms | 852 ms | 905 ms | 469 ms |
-| Balanced | 1187 ms | 1280 ms | 1497 ms | 832 ms |
-| Diligent | 1815 ms | 2168 ms | 3157 ms | 1768 ms |
-
-</div>
-</div>
-
-The table is formula arithmetic at each profile's mean traits: the expected mean time per move, not a measurement. Real simulated clients spread around these traits and draw new hesitations every session. With FSRS hidden memory the grade also changes how fast the line's memory grows; with multiplicative memory it does not ([hidden memory models](synthetic-clients.html#hidden-memory)).
-
-### What the simulated players actually use
-
-Every bot gets its own traits: a random draw around its profile's average, with the spread below, limited to the allowed range. The last three columns are the real lowest and highest values among the 300 bots of the November 13 multiplicative-memory run.
-
-<div class="scroll" role="region" aria-label="Trait values of the simulated players; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:900px">
-
-| Trait | What it does | Average: Blitzer / Balanced / Diligent | Spread (sd) | Allowed | Blitzer bots | Balanced bots | Diligent bots |
-|---|---|---|---|---|---|---|---|
-| `baseline_ms` | Physical move time added to every move | 220 / 300 / 380 ms | 25 ms | 150–500 ms | 151–277 ms | 240–355 ms | 303–467 ms |
-| $\mu$ | Typical hesitation $e^\mu$ seconds: 549 / 819 / 1350 ms at the averages | −0.6 / −0.2 / 0.3 | 0.15 | any | −0.97 to −0.13 | −0.53 to 0.11 | −0.16 to 0.69 |
-| $\sigma$ | How much single hesitations vary | 0.45 / 0.40 / 0.35 | 0.05 | > 0 | 0.33–0.54 | 0.27–0.52 | 0.22–0.49 |
-| $\beta$ | Effort: slowdown when recall is weak | 0.4 / 1.0 / 2.2 | 0.2 | ≥ 0 | 0–0.86 | 0.50–1.44 | 1.66–2.60 |
-| $\alpha$ | Speed-up per practice repetition | 0.35 / 0.25 / 0.20 | 0.04 | 0.1–0.5 | 0.25–0.46 | 0.18–0.37 | 0.10–0.30 |
-| $C$ | Forgetting power | 0.65 / 0.50 / 0.35 | 0.05 | > 0 | 0.54–0.80 | 0.38–0.66 | 0.25–0.49 |
-
-</div>
-</div>
-
-Only three bots touched a limit: one at the lowest practice rate and two with zero effort. Under the decided rule the baseline stays part of the graded time, as it already is for real players in the web app ([System Architecture](system-architecture.html#practice)).
-
-### Synthetic evidence gathered before the decision
-
-These two checks on the November 13 run were made on 2026-11-16, before the rule was decided. Both compare with the earlier rule; the decided rule has not been applied to this data.
-
-**Accuracy.** Of its 123,891 reviews, 61.6% had no mistake, 24.3% one, 9.3% two, 3.3% three and 1.5% four or more. Under the earlier rule all 38.4% with a mistake were Again. How much accuracy one mistake leaves depends on the line's length:
-
-<div class="scroll" role="region" aria-label="Accuracy after one mistake by line length; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:560px">
-
-| Moves in the line | 2–3 | 4–5 | 6–7 | 8–9 | 10 or more |
-|---|---|---|---|---|---|
-| Typical accuracy after one mistake | 0.67 | 0.80 | 0.83 | 0.88 | 0.91 |
-
-</div>
-</div>
-
-An accuracy boundary such as 0.8 would therefore make one slip Again on a short line but not on a long one. The decided rule counts mistakes against a limit that depends on line length instead; the [Session grading](session-grading.html#mistake-limits) page explains why.
-
-**Time.** Regrading the 76,287 fully accurate reviews by mean time per move:
-
-<div class="scroll" role="region" aria-label="Grade shares under the earlier rule and a candidate; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<figure class="rd-fig" id="tab-inputs">
+<div class="scroll" role="region" aria-label="Which file holds each input of the decided grading rule; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:640px">
-
-| Rule | Easy | Good | Hard |
-|---|---|---|---|
-| Earlier rule, as recorded in the data | 31.5% | 65.1% | 3.4% |
-| Mean time per move, earlier boundaries kept | 5.8% | 85.5% | 8.7% |
-| Mean time per move, candidate 800 / 2100 ms (superseded) | 35.3% | 60.6% | 4.1% |
-
+<table class="rd-inputs-table">
+<thead><tr><th>Input of the decided rule</th><th><code>sessions.csv</code></th><th><code>ground_truth.csv</code></th><th><code>repertoires.csv</code></th><th>Move events</th></tr></thead>
+<tbody>
+<tr><td>Move count of the line</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+<tr><td>Number of first-try mistakes</td><td class="n">only from accuracy, given the move count</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
+<tr class="is-key"><td>First-try time of each timed move</td><td class="x">no: only the sum of all attempts, retries and first move included</td><td class="x">no</td><td class="x">no</td><td class="y">yes, but never written</td></tr>
+</tbody>
+</table>
 </div>
 </div>
+<figcaption><strong>Table 1.</strong> The hidden and repertoire files supply the move count and the mistakes, but the timed-move times exist only in memory during generation. Source: <a href="review-dataset-record.html#31-grading-inputs-in-the-export">grading inputs in the export</a>.</figcaption>
+</figure>
 
-Kept unchanged, the earlier boundaries would make Easy rare, because they were set for hesitation without the physical move. The candidate raised both by 300 ms, about the bots' median baseline (302 ms); it kept the overall mix close to the earlier one and changed 6.5% of clean grades. The candidate was superseded: the decided rule uses [four time bands](session-grading.html#time) with different boundaries and times only first-try correct moves after the first. These shares only relate a candidate to the earlier rule; where human recall really changes needs move times from real players in the app. The [evidence section](review-dataset-record.html#35-evidence-for-choosing-the-boundaries) gives the per-profile shares and the accuracy figures.
+**Which datasets this affects.** The datasets of the 2026-11-13 and 2026-11-14 training experiments were generated before the decided rule was implemented on 2026-11-16; their grades come from the [earlier rule](session-grading.html#earlier-rule), which gave Again for any mistake and judged speed from the mean time per move. The nine datasets of the 2026-11-16 move-recall experiment were generated with the decided rule. None of these datasets is kept in Git.
 
-The [synthetic-client explanation](synthetic-clients.html#memory-dynamics) shows why longer lines have a lower clean-session probability under independent recall draws. The app's separate backend grading path is explained in [System Architecture](system-architecture.html#practice).
+As [Table 1](#tab-inputs) shows, an earlier-rule dataset cannot be converted: it has to be generated again with the current code to carry decided-rule grades. The [record](review-dataset-record.html#3-the-session-grading-function) keeps the earlier rule and the synthetic evidence gathered while the new rule was chosen. Adding the missing inputs to the export is recommended, not decided ([session grading record, exported inputs](session-grading-record.html#63-exported-inputs)).
 
 </section>
 
 <section class="card" id="calibration">
-
-## Human calibration needs evidence and agreed acceptance criteria
-
-<p class="bs-lead">Human calibration is a future specification; the package currently supplies trait-sampling hooks, without a fitted human cohort or validation result.</p>
-
-[Figure 4](#fig-calibration) shows the specified calibration direction. Every stage awaits implementation and human evidence; the arrows do not describe an executed pipeline.
-
-<figure id="fig-calibration">
-<div class="bs-flow" role="img" aria-label="Future human calibration: collect human move telemetry, estimate latency and memory traits, then fit cohorts for synthetic trait sampling. No stage has a human-fit result.">
-<div class="bs-node bs-violet"><span class="bs-label">Future input</span><b>Human telemetry</b><p>Move times, first-attempt errors and review history</p></div>
-<div class="bs-arrow"><span>estimate</span></div>
-<div class="bs-node bs-orange"><span class="bs-label">Future fit</span><b>Timing and memory traits</b><p>Baseline, hesitation, practice and forgetting parameters</p></div>
-<div class="bs-arrow"><span>sample</span></div>
-<div class="bs-node bs-teal"><span class="bs-label">Future output</span><b>Calibrated cohorts</b><p>Trait distributions checked against human data</p></div>
+<!-- slide -->
+<p class="slide-eyebrow">What the simulator records · checking against people</p>
+<p class="slide-title">Fitting the simulator to human players is a plan; what would count as a pass is not agreed</p>
+<div class="slide-main"><div class="rd-f4">
+<div class="rd-seq">
+<div class="rd-gate is-open"><i>A</i></div>
+<div class="rd-stage"><span class="rd-lab">stage 1</span><h4>Collect human reviews</h4><p>move times, first-try mistakes, review history</p></div>
+<div class="rd-gate is-open"><i>B</i></div>
+<div class="rd-stage"><span class="rd-lab">stage 2</span><h4>Estimate traits</h4><p>physical speed, hesitation, practice, forgetting</p></div>
+<div class="rd-gate is-none"></div>
+<div class="rd-stage"><span class="rd-lab">stage 3</span><h4>Form cohorts</h4><p>synthetic players drawn from human clusters</p></div>
+<div class="rd-gate is-none"></div>
+<div class="rd-stage"><span class="rd-lab">stage 4</span><h4>Compare</h4><p>synthetic against human times and grades</p></div>
+<div class="rd-gate is-key"><i>C</i></div>
+<div class="rd-stage is-end"><h4>Calibrated players</h4></div>
 </div>
-<figcaption><strong>Figure 4.</strong> Source-authored diagram of the <a href="review-dataset-record.html#4-stage-2-human-calibration-pipeline">future calibration specification</a>; no human fit or validation is reported.</figcaption>
+<ul class="rd-gates">
+<li><i>A</i><b>An export of human reviews</b><p>No app-to-training export exists, and how it keeps each line's identity is open.</p></li>
+<li><i>B</i><b>Gaps in the estimation method</b><p>Non-positive delays, practice versus strain, and the effort trait are unspecified.</p></li>
+<li class="is-key"><i>C</i><b>Tests and acceptance criteria</b><p>Methods, data split, tolerances and uncertainty reporting must be agreed before a fit can qualify.</p></li>
+</ul>
+</div></div>
+<p class="slide-scope">Future specification · no human data collected, no trait fitted, no goodness-of-fit test run · dashed stages are not built</p>
+<!-- /slide -->
+
+## Checking the simulator against people waits on agreed acceptance criteria
+
+<p class="bs-lead">The plan is to fit the synthetic players' traits to human reviews and then compare simulated with human behaviour; no human data exists yet, and three open decisions stand in the way, the last being what result would count as a pass.</p>
+
+Today each synthetic player's traits are drawn around one of three configured profiles; nothing ties them to real people. The record specifies how human data would calibrate them. [Figure 3](#fig-calibration) lays the plan out as four stages with the decisions that gate them. Every stage is future work; the arrows do not describe a pipeline that runs.
+
+<figure class="rd-fig" id="fig-calibration">
+<div class="rd-plan">
+<div><h4>Collect human reviews</h4><ul><li>Move times and first-attempt mistakes per move</li><li>Each player's review history</li></ul><p class="rd-g"><b>Gate A · open</b>No app-to-training export exists; whether human rows carry the catalog's line identifier is undecided.</p></div>
+<div><h4>Estimate traits</h4><ul><li>Physical move time from the 5th percentile of move times on familiar lines</li><li>Hesitation spread from logarithms of delays converted to seconds</li><li>Practice rate from the speed-up across reviews 1, 2, 5 and 10</li><li>Forgetting from recall over varying intervals</li></ul><p class="rd-g"><b>Gate B · open</b>Unspecified: non-positive delays, separating practice from strain, and the effort trait.</p></div>
+<div><h4>Form cohorts</h4><ul><li>Cluster human players into 3–4 groups</li><li>Draw each synthetic player's traits from its group</li></ul></div>
+<div><h4>Compare</h4><ul><li>Kolmogorov–Smirnov tests on hesitation times are recorded as the method</li><li>The test for grade counts is not chosen</li></ul><p class="rd-g is-key"><b>Gate C · not agreed</b>Tests, sampling assumptions, data split, tolerances and uncertainty reporting.</p></div>
+</div>
+<figcaption><strong>Figure 3.</strong> The calibration plan as four future stages and three open gates. Dashed borders mark work that is not built. Generator: this page's HTML; input: <a href="review-dataset-record.html#4-stage-2-human-calibration-pipeline">calibration specification</a>.</figcaption>
 </figure>
 
-The specified estimates include a 5th-percentile baseline, log-normal hesitation parameters, a practice-decay rate and a forgetting curve. Positive cognitive delays must be converted from milliseconds to seconds before taking logarithms. Handling non-positive delays, separating practice and strain effects, and estimating effort remain unspecified. A fit to observed delay alone cannot identify raw hesitation parameters.
+**Gate A: human data.** The app already stores every move attempt with its time ([Figure 1](#fig-destinations)), but nothing turns those events into training rows. A human export also needs a stable line identity; the record's provisional recommendation is a versioned format with an explicit `line_id`, not yet agreed.
 
-### Statistical Validation:
-The record specifies **two-sample Kolmogorov-Smirnov (KS) tests** as a future method. A $\chi^2$ test for discrete grade frequencies was an earlier page proposal and remains an unresolved choice, including its sampling assumptions and acceptance criteria. Neither test guarantees realistic learners. The calibration decision must establish latency and discrete-grade methods, sampling/dependence assumptions, data splits, practical discrepancy tolerances and uncertainty reporting before a fit can qualify. No human-fit or goodness-of-fit result is established by the recorded synthetic experiments; see [calibration limits](review-dataset-record.html#42-cohort-personas--distribution-sampling).
+**Gate B: estimation.** The specification estimates each trait from human times, as [Figure 3](#fig-calibration) lists. Converting delays from milliseconds to seconds before taking logarithms matters: forgetting it would make generated hesitations a thousand times too long. Three steps are still unspecified, and a fit to the observed delay alone cannot recover the raw hesitation parameters.
 
-Source coverage for this explanation is the <a href="review-dataset-record.html#6-source-coverage-and-verification-limits">bounded audit at <code>788e060</code></a>. Tests were inspected, not executed; no generation, app export, human fit or goodness-of-fit check was run.
+**Gate C: what counts as realistic.** The recorded method compares synthetic and human hesitation distributions with two-sample Kolmogorov–Smirnov tests. A $\chi^2$ test for grade counts was once proposed on this page and is not an accepted requirement. A test that fails to reject is not evidence of realism by itself, so the record's provisional recommendation is to check times and grades separately and to agree practical tolerances before fitting. No tolerance is proposed without human evidence.
+
+Until all three gates are settled and human data exists, every result on this site that uses synthetic players remains a statement about the simulator, not about people. The [calibration limits](review-dataset-record.html#42-cohort-personas--distribution-sampling) state the open decisions in full.
 
 </section>

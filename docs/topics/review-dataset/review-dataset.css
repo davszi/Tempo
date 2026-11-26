@@ -1,0 +1,244 @@
+/* What the simulator records: local drawings for the slide faces and chapter figures.
+   Face sizes are container units of the face (rules: slide faces and decks); every
+   declaration inside a face is !important so page-wide rules cannot change the layout.
+   Tones: accent = observable, held (dashed grey) = hidden or not built, alert = missing. */
+
+/* ---------- shared face parts ---------- */
+.slide-face .rd-lab {font:600 .95cqi/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--sf-dim)!important;}
+.slide-face .rd-arrow {display:block!important;color:var(--sf-dim)!important;}
+.slide-face .rd-arrow path {stroke:currentColor!important;fill:none!important;stroke-width:2!important;}
+.slide-face .rd-arrow .rd-head {fill:currentColor!important;stroke:none!important;}
+
+/* ---------- face 1: one review, three bands ---------- */
+.slide-face .rd-f1 {display:flex!important;flex-direction:column!important;gap:0!important;}
+.slide-face .rd-f1-name {display:flex!important;align-items:baseline!important;gap:1.2cqi!important;padding:0 0 .55cqi!important;}
+.slide-face .rd-f1-name b {font:600 1.6cqi/1.15 "IBM Plex Mono",monospace!important;color:var(--sf-ink)!important;}
+.slide-face .rd-f1-name span {font-size:1.25cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-f1-name.is-obs b {color:var(--sf-accent)!important;}
+.slide-face .rd-f1-name.is-hid b {color:var(--sf-sub)!important;}
+.slide-face .rd-moves {list-style:none!important;margin:0!important;padding:.9cqi 1cqi!important;display:grid!important;grid-template-columns:1fr 1fr 1fr 1.9fr 1fr!important;gap:.8cqi!important;border:1px solid var(--sf-line)!important;border-radius:10px!important;background:var(--sf-tile)!important;}
+.slide-face .rd-moves li {display:flex!important;flex-direction:column!important;gap:.2cqi!important;padding:.5cqi .8cqi!important;border-left:.3cqi solid var(--sf-line)!important;}
+.slide-face .rd-moves li span {font:500 .95cqi/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--sf-dim)!important;}
+.slide-face .rd-moves li b {font:600 1.7cqi/1.2 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;}
+.slide-face .rd-moves li.is-miss {border-left-color:var(--sf-alert)!important;background:color-mix(in srgb,var(--sf-alert) 7%,transparent)!important;}
+.slide-face .rd-moves li.is-miss b s {color:var(--sf-alert)!important;text-decoration-thickness:2px!important;}
+.slide-face .rd-sum {display:flex!important;align-items:center!important;gap:1.4cqi!important;padding:.7cqi 0 .9cqi 2cqi!important;font-size:1.2cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-sum svg {width:1.6cqi!important;height:3.2cqi!important;flex:none!important;}
+.slide-face .rd-sum b {color:var(--sf-ink)!important;font-weight:600!important;}
+.slide-face .rd-cells {display:grid!important;margin:0!important;padding:1.1cqi 1.4cqi!important;gap:.4cqi 1.1cqi!important;border-radius:10px!important;}
+.slide-face .rd-cells > div {display:flex!important;flex-direction:column!important;gap:.25cqi!important;min-width:0!important;padding-left:.8cqi!important;border-left:1px solid var(--sf-line)!important;}
+.slide-face .rd-cells > div:first-child {border-left:0!important;padding-left:0!important;}
+.slide-face .rd-cells dt {font:500 1.05cqi/1.2 "IBM Plex Mono",monospace!important;color:var(--sf-dim)!important;white-space:nowrap!important;}
+.slide-face .rd-cells dd {margin:0!important;font:600 1.6cqi/1.2 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;white-space:nowrap!important;}
+.slide-face .rd-cells dd.is-mono {font-family:"IBM Plex Mono",monospace!important;font-size:1.45cqi!important;}
+.slide-face .rd-cells.is-obs {grid-template-columns:auto auto auto auto auto auto auto!important;justify-content:space-between!important;border:2px solid var(--sf-accent)!important;background:color-mix(in srgb,var(--sf-accent) 8%,var(--sf-tile))!important;box-shadow:0 0 24px color-mix(in srgb,var(--sf-accent) 10%,transparent)!important;}
+.slide-face .rd-cells.is-hid {grid-template-columns:auto auto auto auto auto auto auto!important;justify-content:space-between!important;border:2px dashed var(--sf-held)!important;background:transparent!important;}
+.slide-face .rd-cells.is-hid dd {color:var(--sf-sub)!important;}
+.slide-face .rd-line {display:flex!important;align-items:center!important;gap:1.2cqi!important;margin:1.4cqi 0 1.2cqi!important;font:600 1cqi/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--sf-sub)!important;}
+.slide-face .rd-line::before,.slide-face .rd-line::after {content:""!important;flex:1!important;border-top:2px dashed var(--sf-held)!important;}
+.slide-face .rd-line b {color:var(--sf-accent)!important;font-weight:600!important;}
+.slide-face .rd-line i {font-style:normal!important;color:var(--sf-sub)!important;}
+
+/* ---------- face 2: one generator run ---------- */
+.slide-face .rd-f2 {display:grid!important;grid-template-columns:15cqi 3cqi 22cqi 3cqi 23cqi 3cqi minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:.9cqi 0!important;align-items:center!important;}
+.slide-face .rd-box {border:1px solid var(--sf-line)!important;border-radius:10px!important;background:var(--sf-tile)!important;padding:.8cqi 1cqi!important;}
+.slide-face .rd-box h4 {margin:0 0 .3cqi!important;font:600 1.5cqi/1.2 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;text-transform:none!important;letter-spacing:0!important;}
+.slide-face .rd-box p {font-size:1.2cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-inputs {grid-column:1!important;grid-row:1 / 3!important;display:flex!important;flex-direction:column!important;gap:.9cqi!important;}
+.slide-face .rd-gen {grid-column:3!important;grid-row:1 / 3!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:center!important;border-color:color-mix(in srgb,var(--sf-alt) 45%,var(--sf-line))!important;}
+.slide-face .rd-gen ol {list-style:none!important;margin:.4cqi 0 0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:.7cqi!important;counter-reset:rd-gen!important;}
+.slide-face .rd-gen li {counter-increment:rd-gen!important;display:grid!important;grid-template-columns:2.2cqi 1fr!important;gap:.6cqi!important;font-size:1.2cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-gen li::before {content:counter(rd-gen)!important;display:grid!important;place-items:center!important;width:2cqi!important;height:2cqi!important;border-radius:50%!important;border:1px solid var(--sf-alt)!important;font:600 1cqi "IBM Plex Mono",monospace!important;color:var(--sf-alt)!important;}
+.slide-face .rd-gen li b {display:block!important;color:var(--sf-ink)!important;font-weight:600!important;}
+.slide-face .rd-a1 {grid-column:2!important;grid-row:1 / 3!important;}
+.slide-face .rd-a2 {grid-column:4!important;}
+.slide-face .rd-a3 {grid-column:6!important;}
+.slide-face .rd-a2.is-top,.slide-face .rd-a3.is-top {grid-row:1!important;}
+.slide-face .rd-a2.is-bot,.slide-face .rd-a3.is-bot {grid-row:2!important;}
+.slide-face .rd-f2 .rd-arrow {width:3cqi!important;height:2cqi!important;margin:auto!important;}
+.slide-face .rd-files {grid-column:5!important;display:flex!important;flex-direction:column!important;gap:.5cqi!important;padding:.9cqi 1cqi!important;border-radius:10px!important;}
+.slide-face .rd-files.is-obs {grid-row:1!important;border:2px solid var(--sf-accent)!important;background:color-mix(in srgb,var(--sf-accent) 8%,var(--sf-tile))!important;}
+.slide-face .rd-files.is-hid {grid-row:2!important;border:2px dashed var(--sf-held)!important;}
+.slide-face .rd-files code {font:600 1.35cqi/1.25 "IBM Plex Mono",monospace!important;color:var(--sf-ink)!important;background:none!important;padding:0!important;}
+.slide-face .rd-files.is-obs .rd-lab {color:var(--sf-accent)!important;}
+.slide-face .rd-files small {display:block!important;font-size:1.1cqi!important;line-height:1.25!important;color:var(--sf-sub)!important;}
+.slide-face .rd-reader {grid-column:7!important;}
+.slide-face .rd-reader.is-top {grid-row:1!important;border:2px solid var(--sf-accent)!important;}
+.slide-face .rd-reader.is-bot {grid-row:2!important;}
+.slide-face .rd-align {grid-column:5 / 8!important;grid-row:3!important;display:flex!important;align-items:center!important;gap:1cqi!important;font-size:1.15cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-align b {color:var(--sf-ink)!important;font-weight:600!important;}
+.slide-face .rd-manifest {grid-column:1 / 4!important;grid-row:3!important;display:flex!important;align-items:baseline!important;gap:1cqi!important;padding:.6cqi 1cqi!important;border:1px solid var(--sf-line)!important;border-radius:10px!important;font-size:1.15cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-manifest code {font:600 1.25cqi "IBM Plex Mono",monospace!important;color:var(--sf-ink)!important;background:none!important;padding:0!important;white-space:nowrap!important;}
+.slide-face .rd-except {display:block!important;margin-top:.5cqi!important;padding-top:.5cqi!important;border-top:1px solid var(--sf-line)!important;font-size:1.1cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-except::before {content:"\00d7 "!important;font-weight:700!important;color:var(--sf-alert)!important;}
+
+/* ---------- face 3: inputs by file ---------- */
+.slide-face .rd-f3 {display:flex!important;flex-direction:column!important;gap:3.4cqi!important;}
+.slide-face .rd-matrix {display:grid!important;grid-template-columns:27cqi repeat(4,minmax(0,1fr))!important;margin:0!important;}
+.slide-face .rd-matrix > * {padding:1.15cqi 1cqi!important;border-top:1px solid var(--sf-line)!important;display:flex!important;align-items:center!important;}
+.slide-face .rd-matrix .rd-colh {flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:.2cqi!important;border-top:0!important;}
+.slide-face .rd-matrix .rd-colh code {font:600 1.45cqi/1.2 "IBM Plex Mono",monospace!important;color:var(--sf-ink)!important;background:none!important;padding:0!important;}
+.slide-face .rd-matrix .rd-colh span {font-size:1.1cqi!important;color:var(--sf-dim)!important;}
+.slide-face .rd-matrix .rd-colh.is-obs code {color:var(--sf-accent)!important;}
+.slide-face .rd-matrix .rd-rowh {font:600 1.6cqi/1.25 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;}
+.slide-face .rd-matrix .rd-c {gap:.8cqi!important;font-size:1.35cqi!important;line-height:1.25!important;color:var(--sf-sub)!important;}
+.slide-face .rd-matrix .rd-c::before {flex:none!important;display:grid!important;place-items:center!important;width:2.3cqi!important;height:2.3cqi!important;border-radius:50%!important;font:700 1.3cqi/1 "IBM Plex Sans",sans-serif!important;}
+.slide-face .rd-matrix .rd-c.is-yes::before {content:"\2713"!important;color:var(--sf-accent)!important;border:1.5px solid color-mix(in srgb,var(--sf-accent) 60%,transparent)!important;}
+.slide-face .rd-matrix .rd-c.is-part::before {content:"~"!important;color:var(--sf-warm)!important;border:1.5px solid color-mix(in srgb,var(--sf-warm) 60%,transparent)!important;}
+.slide-face .rd-matrix .rd-c.is-no::before {content:"\2013"!important;color:var(--sf-dim)!important;border:1.5px solid var(--sf-line)!important;}
+.slide-face .rd-matrix .rd-c.is-gone::before {content:"\00d7"!important;color:var(--sf-alert)!important;border:1.5px solid color-mix(in srgb,var(--sf-alert) 60%,transparent)!important;}
+.slide-face .rd-matrix .is-key {background:color-mix(in srgb,var(--sf-alert) 7%,transparent)!important;border-top:2px solid color-mix(in srgb,var(--sf-alert) 55%,var(--sf-line))!important;border-bottom:2px solid color-mix(in srgb,var(--sf-alert) 55%,var(--sf-line))!important;}
+.slide-face .rd-matrix .rd-colh.is-mem {background:transparent!important;}
+.slide-face .rd-time {display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:0!important;margin:0!important;padding:0!important;list-style:none!important;position:relative!important;}
+.slide-face .rd-time li {position:relative!important;padding:1.6cqi 1.2cqi 0 0!important;border-top:3px solid var(--sf-held)!important;font-size:1.35cqi!important;line-height:1.3!important;color:var(--sf-sub)!important;}
+.slide-face .rd-time li::before {content:""!important;position:absolute!important;top:-.85cqi!important;left:0!important;width:1.4cqi!important;height:1.4cqi!important;border-radius:50%!important;background:var(--sf-held)!important;}
+.slide-face .rd-time li.is-new {border-top-color:var(--sf-accent)!important;}
+.slide-face .rd-time li.is-new::before {background:var(--sf-accent)!important;}
+.slide-face .rd-time li b {display:block!important;font:600 1.6cqi/1.25 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;}
+.slide-face .rd-time li .rd-lab {display:block!important;margin-bottom:.2cqi!important;}
+
+/* ---------- face 4: calibration gates ---------- */
+.slide-face .rd-f4 {display:flex!important;flex-direction:column!important;gap:3.6cqi!important;}
+.slide-face .rd-seq {display:grid!important;grid-template-columns:3.4cqi minmax(0,1fr) 3.4cqi minmax(0,1fr) 3.4cqi minmax(0,1fr) 3.4cqi minmax(0,1fr) 3.4cqi 13cqi!important;align-items:stretch!important;}
+.slide-face .rd-stage {min-height:19cqi!important;border:2px dashed var(--sf-held)!important;border-radius:10px!important;padding:1.3cqi 1.3cqi!important;display:flex!important;flex-direction:column!important;gap:.35cqi!important;}
+.slide-face .rd-stage .rd-lab {color:var(--sf-sub)!important;}
+.slide-face .rd-stage h4 {margin:0!important;font:600 1.85cqi/1.2 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;text-transform:none!important;letter-spacing:0!important;}
+.slide-face .rd-stage p {font-size:1.4cqi!important;line-height:1.35!important;color:var(--sf-sub)!important;}
+.slide-face .rd-stage.is-end {border-style:solid!important;border-color:var(--sf-line)!important;justify-content:center!important;text-align:center!important;}
+.slide-face .rd-stage.is-end h4 {color:var(--sf-dim)!important;}
+.slide-face .rd-gate {position:relative!important;display:flex!important;justify-content:center!important;}
+.slide-face .rd-gate::before {content:""!important;width:.5cqi!important;border-radius:3px!important;background:repeating-linear-gradient(180deg,var(--sf-held) 0 .9cqi,transparent .9cqi 1.5cqi)!important;}
+.slide-face .rd-gate.is-open::before {background:repeating-linear-gradient(180deg,var(--sf-warm) 0 .9cqi,transparent .9cqi 1.5cqi)!important;}
+.slide-face .rd-gate.is-key::before {width:.8cqi!important;background:var(--sf-accent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--sf-accent) 35%,transparent)!important;}
+.slide-face .rd-gate i {position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;display:grid!important;place-items:center!important;width:2.8cqi!important;height:2.8cqi!important;border-radius:50%!important;background:#0d1117!important;border:2px solid var(--sf-warm)!important;font:700 1.2cqi "IBM Plex Mono",monospace!important;font-style:normal!important;color:var(--sf-warm)!important;}
+.slide-face .rd-gate.is-key i {border-color:var(--sf-accent)!important;color:var(--sf-accent)!important;}
+.slide-face .rd-gate.is-none::before {width:auto!important;flex:1!important;height:2px!important;align-self:center!important;margin:0 .9cqi 0 .4cqi!important;background:var(--sf-dim)!important;}
+.slide-face .rd-gate.is-none::after {content:""!important;align-self:center!important;position:absolute!important;right:.3cqi!important;border:.55cqi solid transparent!important;border-left:.8cqi solid var(--sf-dim)!important;border-right:0!important;}
+.slide-face .rd-gates {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2cqi!important;margin:0!important;padding:0!important;list-style:none!important;}
+.slide-face .rd-gates li {display:grid!important;grid-template-columns:2.8cqi 1fr!important;column-gap:1cqi!important;padding-top:.9cqi!important;border-top:1px solid var(--sf-line)!important;}
+.slide-face .rd-gates li > i {grid-row:1 / span 2!important;display:grid!important;place-items:center!important;width:2.8cqi!important;height:2.8cqi!important;border-radius:50%!important;border:2px solid var(--sf-warm)!important;font:700 1.2cqi "IBM Plex Mono",monospace!important;font-style:normal!important;color:var(--sf-warm)!important;}
+.slide-face .rd-gates li b {font:600 1.75cqi/1.2 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;}
+.slide-face .rd-gates li p {grid-column:2!important;margin-top:.35cqi!important;font-size:1.4cqi!important;line-height:1.35!important;color:var(--sf-sub)!important;}
+.slide-face .rd-gates li.is-key {border-top:2px solid var(--sf-accent)!important;}
+.slide-face .rd-gates li.is-key > i {border-color:var(--sf-accent)!important;color:var(--sf-accent)!important;}
+.slide-face .rd-gates li.is-key b {color:var(--sf-accent)!important;}
+
+/* ---------- narrow faces: stack, fixed readable sizes ---------- */
+@container (max-width: 719.98px) {
+  .slide-canvas .rd-lab,.slide-canvas .rd-cells dt,.slide-canvas .rd-moves li span {font-size:11px!important;}
+  .slide-canvas .rd-f1-name {flex-direction:column!important;gap:2px!important;padding:12px 0 6px!important;}
+  .slide-canvas .rd-f1-name b {font-size:15px!important;}
+  .slide-canvas :is(.rd-f1-name span,.rd-sum,.rd-box p,.rd-gen li,.rd-files small,.rd-align,.rd-manifest,.rd-except,.rd-matrix .rd-c,.rd-matrix .rd-colh span,.rd-time li,.rd-stage p,.rd-gates li p) {font-size:13px!important;}
+  .slide-canvas .rd-moves {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:10px!important;}
+  .slide-canvas .rd-moves li {padding:4px 8px!important;border-left-width:3px!important;}
+  .slide-canvas .rd-moves li.is-miss {grid-column:span 2!important;}
+  .slide-canvas .rd-moves li b {font-size:15px!important;}
+  .slide-canvas .rd-sum {padding:8px 0 8px 4px!important;gap:10px!important;}
+  .slide-canvas .rd-sum svg {width:14px!important;height:28px!important;}
+  .slide-canvas .rd-cells,.slide-canvas .rd-cells.is-obs,.slide-canvas .rd-cells.is-hid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important;padding:10px!important;}
+  .slide-canvas .rd-cells > div {padding-left:0!important;border-left:0!important;}
+  .slide-canvas .rd-cells dd,.slide-canvas .rd-cells dd.is-mono {font-size:14px!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+  .slide-canvas .rd-line {font-size:11px!important;margin:14px 0 4px!important;}
+  .slide-canvas .rd-f2 {grid-template-columns:1fr!important;grid-template-rows:none!important;gap:10px!important;}
+  .slide-face .slide-canvas .rd-f2 > * {grid-column:1!important;grid-row:auto!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-arrow {transform:rotate(90deg)!important;width:24px!important;height:16px!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-a2.is-bot {display:none!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-inputs {order:1!important;} .slide-face .slide-canvas .rd-f2 .rd-a1 {order:2!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-gen {order:3!important;} .slide-face .slide-canvas .rd-f2 .rd-a2.is-top {order:4!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-files.is-obs {order:5!important;} .slide-face .slide-canvas .rd-f2 .rd-a3.is-top {order:6!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-reader.is-top {order:7!important;} .slide-face .slide-canvas .rd-f2 .rd-files.is-hid {order:8!important;margin-top:10px!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-a3.is-bot {order:9!important;} .slide-face .slide-canvas .rd-f2 .rd-reader.is-bot {order:10!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-manifest {order:11!important;margin-top:10px!important;} .slide-face .slide-canvas .rd-f2 .rd-align {order:12!important;}
+  .slide-face .slide-canvas .rd-f2 .rd-align > svg {display:none!important;}
+  .slide-canvas .rd-box,.slide-canvas .rd-files {padding:10px 12px!important;}
+  .slide-canvas :is(.rd-box h4,.rd-stage h4) {font-size:15px!important;}
+  .slide-canvas .rd-files code,.slide-canvas .rd-manifest code {font-size:13px!important;}
+  .slide-canvas .rd-gen li {grid-template-columns:22px 1fr!important;gap:8px!important;}
+  .slide-canvas .rd-gen li::before {width:20px!important;height:20px!important;font-size:11px!important;}
+  .slide-canvas .rd-manifest {flex-wrap:wrap!important;padding:8px 10px!important;}
+  .slide-face .slide-canvas .rd-matrix {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .slide-face .slide-canvas .rd-matrix .rd-colh {display:none!important;}
+  .slide-face .slide-canvas .rd-matrix .rd-rowh {grid-column:1 / -1!important;font-size:14px!important;padding:12px 6px 4px!important;}
+  .slide-face .slide-canvas .rd-matrix .rd-c {flex-wrap:wrap!important;gap:4px 8px!important;font-size:13px!important;padding:6px!important;border-top:0!important;align-items:center!important;}
+  .slide-face .slide-canvas .rd-matrix .rd-c::before {width:22px!important;height:22px!important;font-size:13px!important;}
+  .slide-face .slide-canvas .rd-matrix .rd-c::after {content:attr(data-f)!important;order:-1!important;flex-basis:100%!important;font:500 11px/1.2 "IBM Plex Mono",monospace!important;color:var(--sf-dim)!important;}
+  .slide-face .slide-canvas .rd-matrix .rd-c.is-key {border-top:0!important;border-bottom:0!important;}
+  .slide-face .slide-canvas .rd-matrix .rd-rowh.is-key {border-bottom:0!important;}
+  .slide-face .slide-canvas .rd-line {flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding-top:10px!important;border-top:2px dashed var(--sf-held)!important;}
+  .slide-face .slide-canvas .rd-line::before,.slide-face .slide-canvas .rd-line::after,.slide-face .slide-canvas .rd-line i {display:none!important;}
+  .slide-canvas .rd-time {grid-template-columns:1fr!important;gap:14px!important;}
+  .slide-canvas .rd-time li {padding:12px 0 0!important;}
+  .slide-canvas .rd-time li::before {width:12px!important;height:12px!important;top:-7px!important;}
+  .slide-canvas .rd-time li b {font-size:15px!important;}
+  .slide-canvas .rd-seq {grid-template-columns:1fr!important;row-gap:0!important;}
+  .slide-canvas .rd-gate {height:30px!important;}
+  .slide-canvas .rd-gate::before {width:100%!important;height:4px!important;align-self:center!important;background:repeating-linear-gradient(90deg,var(--sf-held) 0 8px,transparent 8px 14px)!important;}
+  .slide-canvas .rd-gate.is-open::before {background:repeating-linear-gradient(90deg,var(--sf-warm) 0 8px,transparent 8px 14px)!important;}
+  .slide-canvas .rd-gate.is-key::before {width:100%!important;height:5px!important;background:var(--sf-accent)!important;}
+  .slide-canvas .rd-gate i,.slide-canvas .rd-gates li > i {width:26px!important;height:26px!important;font-size:12px!important;}
+  .slide-canvas .rd-stage {padding:10px 12px!important;min-height:0!important;}
+  .slide-canvas .rd-gate.is-none::before {width:2px!important;height:100%!important;flex:none!important;margin:0!important;background:var(--sf-dim)!important;}
+  .slide-canvas .rd-gate.is-none::after {display:none!important;}
+  .slide-canvas .rd-gates {grid-template-columns:1fr!important;gap:12px!important;}
+  .slide-canvas .rd-gates li {grid-template-columns:26px 1fr!important;column-gap:10px!important;}
+  .slide-canvas .rd-gates li b {font-size:15px!important;}
+}
+
+/* ---------- chapter figures ---------- */
+.rd-fig {margin:18px 0 8px;}
+.rd-fig figcaption {margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted);}
+.rd-fig figcaption strong {color:var(--bright);}
+.rd-dest {display:grid;grid-template-columns:minmax(150px,1.05fr) minmax(0,1.4fr) minmax(0,1.4fr);border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2);}
+.rd-dest > * {padding:12px 16px;border-top:1px solid var(--border);font-size:14.5px;line-height:1.5;}
+.rd-dest > .rd-h {border-top:0;font:600 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--panel) 70%,transparent);}
+.rd-dest > .rd-k {font-weight:600;color:var(--bright);}
+.rd-dest > .rd-k small {display:block;font-weight:400;font-size:13px;color:var(--muted);}
+.rd-dest .is-obs {box-shadow:inset 3px 0 0 var(--accent);}
+.rd-dest .is-hid {box-shadow:inset 3px 0 0 #5b6b80;}
+.rd-dest .is-gone {box-shadow:inset 3px 0 0 var(--red);}
+.rd-dest .rd-tag {display:inline-block;margin-right:6px;font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:0 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);}
+.rd-dest .is-obs .rd-tag {color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);}
+.rd-dest .is-gone .rd-tag {color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);}
+.rd-dest > div {transition:background .2s;}
+.rd-dest > div:not(.rd-h):hover {background:color-mix(in srgb,var(--accent) 5%,transparent);}
+
+.rd-rows {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.rd-rows .rd-panel {border:1px solid var(--border);border-radius:12px;background:var(--bg2);padding:12px 16px 16px;}
+.rd-rows .rd-panel h4 {margin:0 0 10px;font:600 15px/1.3 var(--sans);color:var(--bright);}
+.rd-rows .rd-panel.is-bad h4 {color:var(--red);}
+.rd-pair {display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:8px 0;align-items:center;}
+.rd-pair .rd-ph {font:600 12px/1.3 var(--mono);color:var(--muted);}
+.rd-pair .rd-ph.is-obs {color:var(--accent);}
+.rd-pair .rd-r {font:13px/1.3 var(--mono);color:var(--text);padding:8px 10px;border-radius:7px;}
+.rd-pair .rd-r.is-obs {border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);}
+.rd-pair .rd-r.is-hid {border:1.5px dashed #5b6b80;}
+.rd-pair .rd-r.is-wrong {color:var(--red);font-weight:600;}
+.rd-pair i {height:2px;background:var(--accent);}
+.is-bad .rd-pair i {background:var(--red);}
+.rd-inputs-table td:not(:first-child), .rd-inputs-table th:not(:first-child) {text-align:center;}
+.rd-inputs-table .y {color:var(--accent);font-weight:700;}
+.rd-inputs-table .n {color:var(--muted);}
+.rd-inputs-table .x {color:var(--red);font-weight:700;}
+.rd-inputs-table tr.is-key td {background:color-mix(in srgb,var(--red) 7%,transparent);}
+
+.rd-plan {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:rd-plan;}
+.rd-plan > div {position:relative;counter-increment:rd-plan;border:1.5px dashed #5b6b80;border-radius:12px;padding:14px 16px 12px;background:var(--bg2);transition:border-color .2s,box-shadow .2s;}
+.rd-plan > div:hover {border-color:var(--secondary);box-shadow:0 0 22px color-mix(in srgb,var(--secondary) 10%,transparent);}
+.rd-plan > div::before {content:"Stage " counter(rd-plan);display:block;font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.rd-plan h4 {margin:0 0 6px;font:600 16px/1.3 var(--sans);color:var(--bright);}
+.rd-plan ul {margin:0;padding-left:18px;font-size:14px;line-height:1.5;}
+.rd-plan .rd-g {margin-top:10px;padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.45;border:1px solid color-mix(in srgb,var(--orange) 45%,transparent);background:color-mix(in srgb,var(--orange) 6%,transparent);}
+.rd-plan .rd-g b {color:var(--orange);font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px;}
+.rd-plan .rd-g.is-key {border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent);}
+.rd-plan .rd-g.is-key b {color:var(--accent);}
+@media (max-width: 1100px) { .rd-plan {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width: 760px) {
+  .rd-dest {grid-template-columns:1fr;}
+  .rd-dest > .rd-h:not(:first-child) {display:none;}
+  .rd-dest > .rd-h:first-child {display:none;}
+  .rd-dest > .rd-k {background:color-mix(in srgb,var(--panel) 70%,transparent);}
+  .rd-dest > [data-who]::before {content:attr(data-who);display:block;margin-bottom:4px;font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .rd-rows {grid-template-columns:1fr;}
+  .rd-plan {grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion: reduce) { .rd-dest > div, .rd-plan > div {transition:none;} }
