@@ -9,6 +9,32 @@ trainer, metrics) is the code and configuration of arms A2 and B2
 so the two experiments differ in the hidden memory model. Topic record:
 [FSRS training](../../../docs/topics/fsrs-training/fsrs-training.md).
 
+## Corrections
+
+Correction notes added after the run. Results, logs, scripts and
+`results/tables.md` are unchanged.
+
+- **2026-11-26: the source pin is `ea3d01d`.** Where this record says
+  "this experiment's landing commit" ([Inputs](#inputs-code-and-environment),
+  [Reproduction](#reproduction)), it means commit `ea3d01d`
+  (`ea3d01d7743dac5f513d853e1ef5c0d451e3b105`, 2026-11-14, "Add FSRS-6
+  hidden memory to the simulator and remove ml_1000bots"), the commit that
+  added this record (`git log --follow --diff-filter=A` on it). It is
+  reachable from `main`.
+- **2026-11-26: the sign legend of `results/tables.md` is reversed.**
+  [`tables.py`](tables.py) line 27 prints "positive = the second-named
+  weights are better" above each paired table, four times in
+  `results/tables.md` (one per client set and clock). The computation says
+  the opposite: [`score_all.py`](score_all.py) keys each comparison
+  `f"{b} vs {x}"` and calls `paired(cards, truth, W[x], W[b])` (line 81),
+  and `paired` returns the log-loss of its first weight set minus that of
+  its second. A positive gain therefore means the **first-named** weights
+  are better. Example, test clients, exact clock: "A1 vs default +0.1171",
+  while A1's log-loss 0.7135 is lower, so better, than the defaults'
+  0.8307. Read every paired table of `results/tables.md` that way; the
+  numbers are right and only the legend is wrong. This record's statements
+  use the correct sign: B1 against A1c, −0.0008, means B1 is worse.
+
 ## Protocol
 
 **Questions.** (1) When the clients' memory follows FSRS-6 itself, does a
@@ -72,7 +98,8 @@ A2/B2); the same metrics with calendar days are reported beside them.
   drawn from their own random stream. Stability and difficulty follow the
   graded FSRS-6 update; after a lapse the stability stays at least 1 day,
   as in the multiplicative model.
-- Source: this experiment's landing commit. Checked before landing: a clean
+- Source: this experiment's landing commit, `ea3d01d` (named on 2026-11-26,
+  see [Corrections](#corrections)). Checked before landing: a clean
   checkout of `825e9d8` with exactly these changes regenerated both datasets
   byte for byte and reproduced the three weight files and `scores.json`
   exactly. The multiplicative model is unchanged by it: with
@@ -163,7 +190,8 @@ data preparation.
 
 ## Reproduction
 
-From this experiment's landing commit, in `ml/` with `pip install -e ".[train,test]"`,
+From this experiment's landing commit, `ea3d01d` (see
+[Corrections](#corrections)), in `ml/` with `pip install -e ".[train,test]"`,
 `fsrs[optimizer]==6.3.2` and `torch==2.15.0`:
 
 ```bash
@@ -233,7 +261,8 @@ Paired log-loss gains as computed by `score_all.py` (`results/scores.json`,
 `sets.<clients>.<clock>.paired`; also `results/tables.md`, paired table of
 each client set and clock). A positive gain favours the first-named
 weights (`score_all.py`, function `paired` and its call); the legend
-printed in `results/tables.md` says the opposite.
+printed in `results/tables.md` says the opposite (see
+[Corrections](#corrections)).
 
 B1 against A1c, row `B1 vs A1c` (negative: B1 is worse):
 

@@ -5,6 +5,49 @@ run on the 300-client simulator (multiplicative memory, every move must be
 right). Topic record: [FSRS training](../../../docs/topics/fsrs-training/fsrs-training.md).
 The 1000-agent arms (A1, A1c, B1) are not part of this run.
 
+## Corrections
+
+Correction notes added after the run. Results, logs, scripts,
+`code.diff` and `walkthrough.html` are unchanged.
+
+- **2026-11-26: the [Reproduce](#reproduce) commands no longer run on the
+  current tree.** They use `--target pass` and `--target true` of
+  `tempo_ml.fsrs.train` and name `ml/configs/multiplicative-memory.json`
+  and `multiplicative-memory-holdout.json`. Commit `54446db` (2026-11-17)
+  replaced `--target` with `--arm` and removed both configs. "The current
+  layout" in that section is the tree of `825e9d8` (2026-11-13, "Retrain
+  the 300-client FSRS-6 variant and move it into ml/tempo_ml"), the commit
+  that added this record; `--target`, `--no-personalise` and both configs
+  exist there and stayed until `54446db`. What reproduces the run as
+  recorded:
+  - Data: commit `09f8a22` with [`code.diff`](code.diff) applied, using
+    the commands in [`dataset_MANIFEST.txt`](dataset_MANIFEST.txt); the
+    manifest records a byte-for-byte regeneration of all eight CSV files on
+    2026-11-13. At `825e9d8` the configs read the regrouped 82-family
+    catalog and give different data.
+  - Training and scoring: the commands of [Reproduce](#reproduce), run
+    from `ml/` in a checkout of `825e9d8` after
+    `pip install -e ".[train,test]"`, with D the data above. The record's
+    check after the reorganisation covers a test dataset, `compare_v1.py`
+    and `holdout_benchmark.py`; that training at `825e9d8` reproduces the
+    two weight files was not recorded and is not checked here.
+  - The run itself trained at `09f8a22` plus `code.diff`, from
+    `ml/ml_300bots/ml_engine` with the source under `src/`. Its exact
+    command lines were not recorded. `code.diff` adds `--target` and
+    `--no-personalise` to `tempo_ml.fsrs.train`, and the logs end with
+    `wrote experiments\fsrs-synthetic-v2\results-binary` and
+    `…\results-true-recall`, so the form was
+    probably `python -m tempo_ml.fsrs.train --data <data>/train --out
+    experiments/fsrs-synthetic-v2/results-binary --seed 7 --target pass
+    --no-personalise` (and `results-true-recall`, `--target true`). This
+    form is inferred from those files and not verified by running it.
+- **2026-11-26: this record was named `SUMMARY.md` until 2026-11-26.**
+  The generated [`results/benchmark-data.md`](results/benchmark-data.md),
+  its generator `benchmark_data.py` and `walkthrough.html` still name or
+  link `SUMMARY.md`; read it as this file. The site's record link check
+  leaves `results/benchmark-data.md` out for that reason
+  (`record_roots_exclude` in `docs/site/site.toml`).
+
 ## Protocol (from the plan, fixed before the run)
 
 **Questions.** (1) Do FSRS-6 weights trained on pass/fail still beat the
