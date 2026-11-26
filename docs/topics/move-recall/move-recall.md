@@ -23,8 +23,9 @@ evaluation; the app's per-length scheduling is not implemented.** The decisions 
 2026-11-16 by the ML owner. The ML implementation (section 6) landed the
 same day; the retraining is the experiment
 [`ml/experiments/2026-11-16-move-recall/`](../../../ml/experiments/2026-11-16-move-recall/PLAN.md).
-The app grades with the decided rule (`52e9535`) but still schedules on
-line-level FSRS recall. Section 7 lists what is still open.
+The app grades with the decided rule (`52e9535`) and since `fd3fe89` loads
+per-move weights, but still schedules every line at one 0.9 target
+(section 6.1). Section 7 lists what is still open.
 
 This record answers the unresolved choice in the
 [move/line recall proposal](../../open/recall-target-mismatch.md): the
@@ -104,6 +105,14 @@ part 1; design arithmetic):
 | `L(M)` | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 |
 | `R*(M)` | 0.9000 | 0.9487 | 0.9655 | 0.8574 | 0.8878 | 0.9074 | 0.9212 | 0.8531 | 0.8705 | 0.8842 | 0.8952 | 0.9043 | 0.8584 | 0.8691 | 0.8994 |
 | Days (C = 0.5, S = 10) | 10.0 | 4.7 | 3.1 | 15.4 | 11.5 | 9.1 | 7.6 | 15.9 | 13.6 | 11.9 | 10.6 | 9.5 | 15.2 | 13.8 | 10.1 |
+| Pass chance at `R` = 0.9 | 0.900 | 0.810 | 0.729 | 0.948 | 0.919 | 0.886 | 0.850 | 0.962 | 0.947 | 0.930 | 0.910 | 0.889 | 0.966 | 0.956 | 0.902 |
+| Catalog lines | – | – | 164 | 601 | 574 | 481 | 344 | 218 | 146 | 98 | 45 | 21 | 19 | 7 | 1 |
+
+The pass-chance row is the same script's part 1 output (column "pass
+chance at R = 0.9"), reproduced on 2026-11-25. The catalog row is the
+measured count of lines per length in `backend/tempo_demo.sqlite`
+([session grading, section 8.1](../session-grading/session-grading.md#81-catalog-line-lengths-measured));
+the catalog has no 1- or 2-move lines and no lines of 15 to 17 moves.
 
 Rationale: the team's 90% target keeps its meaning, a 90% chance to pass
 the line under the decided grading rule. The binomial assumption is used
@@ -111,9 +120,11 @@ only here; real reviews can check it directly (section 7.3).
 
 **INVARIANT:** weights fitted on per-move recall and the `R*(M)` scheduler
 ship together. Per-move weights in the current line-level scheduler would
-schedule 3-move lines at a pass chance of 0.729 and 14-move lines at 0.956;
-line-level weights such as `backend/fitted_global.csv` in the new scheduler
-are equally wrong. A weights file records which recall it means.
+schedule 3-move lines at a pass chance of 0.729 and 14-move lines at 0.956
+(the pass-chance row above); line-level weights, such as the
+`backend/fitted_global.csv` shipped before `fd3fe89`, in the new scheduler
+are equally wrong. A weights file records which recall it means. The app
+does not meet this invariant today (section 6.1).
 
 ### 3.4 Training arms
 
@@ -198,6 +209,27 @@ is not started.
 The app changes for scheduling are needed only if a per-move arm is chosen
 for the shipped weights.
 
+### 6.1 Current app pairing (checked 2026-11-25)
+
+Read in the source at `54c6d0c`, not changed by this record:
+
+- Since `fd3fe89` (2026-11-17) the web and terminal demos load the per-move
+  A1c-pass fit of seed 20261111 as `backend/fitted_global.csv`; its 21
+  values equal
+  [`results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`](../../../ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json),
+  whose `recall_means` is `one move`.
+- `backend/ml_engine.py` builds one py-fsrs `Scheduler(parameters=weights,
+  learning_steps=(), relearning_steps=())` for every line. py-fsrs 6.3.2
+  (`fsrs>=6,<7` in `backend/requirements.txt`) defaults
+  `desired_retention` to 0.9, and `target_recall` reports that value.
+
+So the app makes a line due when its per-move recall falls to 0.9, not to
+`R*(M)`. Under the binomial assumption the pass chance at that moment is
+the "pass chance at `R` = 0.9" row of section 3.3: 0.729 for 3-move lines,
+0.956 for 14-move lines. This is the pairing the section 3.3 invariant
+rules out. It is an unresolved difference, not an accepted choice; which
+weights ship and the scheduler change stay a team decision (section 7.4).
+
 ## 7. Open items
 
 ### 7.1 Loss weighting for the accuracy target
@@ -227,6 +259,8 @@ need not change.
 A team decision, together with the app's scheduler change. Input from the
 retraining (section 8): either per-move arm, not a line-level arm; the two
 per-move arms did not differ on simulated clients.
+Meanwhile the demos load per-move weights with the line-level scheduler
+(section 6.1).
 
 ## 8. Results (2026-11-16)
 
