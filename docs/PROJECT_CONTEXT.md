@@ -393,8 +393,8 @@ The [GitHub Pages workflow](../.github/workflows/pages.yml) checks out the pinne
 `reference_listing = true` enables kit 5's automatic Reference section, as
 requested on 2026-11-15. Tracked Markdown under `docs/` and `ml/experiments/` is listed there using the kit's normal eligibility rules. The
 starter Guide page and its source record have been removed. Home and the
-fourteen pages of the 2026-11-26 refactor (explanation and setup, studies,
-supporting, direction) form the main navigation; [the reading index](index.md#reading-order)
+fifteen pages of the 2026-11-26 refactor (explanation and setup, studies,
+lessons, supporting, direction) form the main navigation; [the reading index](index.md#reading-order)
 defines their order and which canonical records each overview explains. A local build or commit is
 not a GitHub Pages deployment.
 
@@ -428,12 +428,12 @@ conformance finding that no `README.md` may sit below the repository root.
 
 ### Source audit and topic coverage
 
-Since the 2026-11-26 site refactor there are fourteen topic folders with a
+Since the 2026-11-26 site refactor there are fifteen topic folders with a
 page: the explanation topics `app-practice`, `catalog-data`, `fsrs-memory`,
 `move-recall`, `session-grading`, `synthetic-clients`, `review-dataset`,
 `system-architecture` and `fsrs-training`; the studies
 `study-multiplicative-memory`, `study-fsrs-memory` and `study-move-recall`;
-`weight-space-programming`; and `direction`. The original eight topics each
+`lessons`; `weight-space-programming`; and `direction`. The original eight topics each
 has a human `index.md` and scoped source-to-topic coverage in its canonical
 record. Historical library provenance is a supporting Catalog & Data record;
 product acceptance is `docs/open/product-backlog.md`; package setup is

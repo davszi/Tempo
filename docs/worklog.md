@@ -2,6 +2,38 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Add the "What went wrong" lessons page
+
+At the owner's request, a red page for contributors: what went wrong in
+the first three experiments and in the records, why each failure cost
+cleanup, and the rule that prevents it. Merged `page/lessons` (`6e588be`):
+page and record in `docs/topics/lessons/` (`lessons-record.html`), a new
+navigation group "Lessons" after the studies, coloured red through
+`[group_colors]`, which also pins the Supporting and Direction tones so
+they do not shift. Eight chapters with slide faces: at a glance, the same
+code written again, runs on uncommitted code, one number in many places,
+records that drifted from the code, bookkeeping missing or wrong, the
+proposed refactor scope (marked proposed, awaiting the owner, with the
+before and after tree) and a checklist for the next experiment and record
+edit. The page author's recount corrected several review figures (record
+section 10) and found five stale line citations in
+`study-multiplicative-memory.md`, which the proposed refactor removes.
+
+Shared updates in this commit: `AGENTS.md` routes experiment and record
+work to the lessons record; the reading index and the project context list
+the page; `docs/development/ml.md` records the owner's decision of
+2026-11-26 that experiments stay under `ml/experiments/`, and the lessons
+record now cites it there.
+
+Coordinator review: `train_pyfsrs.py` copies differ in 72 lines; the
+reversed legend is at `ml/experiments/2026-11-14-fsrs-memory/tables.py`
+line 27; all eight faces looked at in captures at 1600 and 390 px. Checks
+after the merge: build, `--check`, `--check-reader` (15 reader pages),
+`lint --strict` (0 warnings), `docsite.py check` (5 steps), backend
+(41 OK), `ml` (73 passed), frontend (18 passed), browser face and
+text-size checks. The commit hash is assigned by this entry's landing
+commit.
+
 ## 2026-11-26 Step back across the three experiments
 
 At the owner's request, a fresh agent ran the kit's step-back review

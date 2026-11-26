@@ -3,7 +3,7 @@
 [Project context](PROJECT_CONTEXT.md) owns purpose, accepted decisions,
 repository orientation and run/build commands. [Task routes](../AGENTS.md)
 identify the adopted shared guides. Since the 2026-11-26 site refactor the
-site has a home page and fourteen pages in four groups; each page below has
+site has a home page and fifteen pages in five groups; each page below has
 a canonical record in its topic folder. Reference
 renders supporting records, setup, open work and dated experiment material.
 
@@ -23,8 +23,9 @@ renders supporting records, setup, open work and dated experiment material.
 | 10 | Studies | [Fitting on multiplicative memory](https://davszi.github.io/Tempo/html/study-multiplicative-memory.html) | [Study record](topics/study-multiplicative-memory/study-multiplicative-memory.md) for [2026-11-13-fsrs-synthetic-v2](../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md) |
 | 11 | Studies | [Fitting on FSRS memory](https://davszi.github.io/Tempo/html/study-fsrs-memory.html) | [Study record](topics/study-fsrs-memory/study-fsrs-memory.md) for [2026-11-14-fsrs-memory](../ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md) |
 | 12 | Studies | [Line-level or per-move recall](https://davszi.github.io/Tempo/html/study-move-recall.html) | [Study record](topics/study-move-recall/study-move-recall.md) for [2026-11-16-move-recall](../ml/experiments/2026-11-16-move-recall/SUMMARY.md) |
-| 13 | Supporting | [Weight-space programming](https://davszi.github.io/Tempo/html/weight-space-programming.html) | [Weight-space programming](topics/weight-space-programming/weight-space-programming.md): concept proposal for discussion, no Tempo implementation |
-| 14 | Direction | [What comes next](https://davszi.github.io/Tempo/html/direction.html) | [Direction](topics/direction/direction.md): each open direction with a link to its owning record; owns no status or decision |
+| 13 | Lessons | [What went wrong](https://davszi.github.io/Tempo/html/lessons.html) | [Lessons](topics/lessons/lessons.md): what went wrong in the first three experiments and the records, the rule each failure gives, and the proposed refactor of the experiments |
+| 14 | Supporting | [Weight-space programming](https://davszi.github.io/Tempo/html/weight-space-programming.html) | [Weight-space programming](topics/weight-space-programming/weight-space-programming.md): concept proposal for discussion, no Tempo implementation |
+| 15 | Direction | [What comes next](https://davszi.github.io/Tempo/html/direction.html) | [Direction](topics/direction/direction.md): each open direction with a link to its owning record; owns no status or decision |
 
 ## Actual merges and splits
 
