@@ -8,8 +8,8 @@
     "source": "docs/topics/system-architecture/system-architecture.html",
     "diagram_definition": "docs/topics/system-architecture/component-flow.mmd",
     "revision": "working tree",
-    "date": "2026-11-15",
-    "sha256": "f057fd808e6f4fc5d2c084bbca814701c819814e63395039d144966faeaf97da",
+    "date": "2026-11-25",
+    "sha256": "7704f829b66d2c1146c4f3227375dd94593d0752254f594086492447f911fe9c",
     "generation": "Extract first inline SVG from source, add SVG namespace, and insert the original source svg text/class CSS rules in defs without changing selector specificity. Preserve dimensions and geometry.",
     "inputs": [
       "docs/topics/system-architecture/system-architecture.md",

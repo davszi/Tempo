@@ -1,0 +1,227 @@
++++
+title = "How the app is built"
+slug = "system-architecture"
+description = "How the running app is built: the React browser app, one Flask process with its controllers, the SQLite record, the FSRS runtime and its weights, accounts and hosting."
+brand_sub = "browser · one Python process · one SQLite file"
+toc = []
+components = ["toc", "nav", "filelinks"]
+page_css = ["build-sheet.css", "system-architecture/system-architecture.css"]
++++
+
+# How the app is built
+
+<section class="card" id="components">
+
+<!-- slide -->
+<p class="slide-eyebrow">How the app is built · where state lives</p>
+<p class="slide-title">Lasting facts live in one SQLite file; open sessions live only in the Python process</p>
+<div class="slide-main"><div class="sa-face">@@face1-wide@@@@face1-narrow@@</div></div>
+<p class="slide-scope">Read from the backend and frontend source · the same app runs locally and in the hosting image · no deployment verified</p>
+<!-- /slide -->
+
+<span id="tempo-system-architecture"></span>
+
+<span id="components-and-deployment"></span>
+
+## One Python process sits between the browser and one SQLite file
+
+<p class="bs-lead">The React app in the browser sends JSON requests to one Flask process; that process checks moves, keeps accounts and calls Py-FSRS, and it alone reads and writes the SQLite file that keeps every lasting fact.</p>
+
+<a href="#architecture-diagram">Figure 1</a> shows who calls whom. Follow the blue arrows from the browser: every request enters the Flask handler, which first decides which player the request is for and then hands the action to the part that owns it. Every part reads and writes the same SQLite file. The green lane at the bottom is offline work that never runs inside the app.
+
+<figure id="architecture-diagram">
+<div class="sa-scroll" role="region" aria-label="Scrollable component diagram" tabindex="0" data-reader-horizontal>
+<img src="../figures/tempo-system-architecture.svg" alt="The React app in the browser sends JSON over HTTP to the Flask handler in one Python process. The handler asks Accounts which player the request is for and passes practice actions to the Practice controller, which calls the ML controller and the ML engine with Py-FSRS. Accounts may call Google when configured. Every read and write goes to one SQLite file holding the catalog, practice events, repertoire cards and accounts. Offline, ml/tempo_ml fits weights; a commit by hand copies one fit into backend/fitted_global.csv, which the engine reads at start.">
+</div>
+<figcaption><strong>Figure 1.</strong> Components of the running app and the offline lane. Blue arrows point from caller to callee; the dashed one is an optional call to Google. Green arrows are offline data and the weight file. Generated from the <a href="system-architecture-record.html#standalone-architecture-html">record's standalone drawing</a>; inputs: the <a href="system-architecture-record.html#components-and-deployment">components section</a> of the record.</figcaption>
+</figure>
+
+| Part | What it does | What it keeps |
+|---|---|---|
+| React app (browser) | Screens, the board and legal-move checks with chess.js; sends each action as JSON. | A guest ID and saved lesson positions in `localStorage`; the sign-in cookie. |
+| Flask handler, `web.py` | Routes `/api/*`, decides which player a request acts for, turns errors into HTTP status codes, serves the built frontend. | Nothing of its own. |
+| Accounts, `auth.py` | Registration, sign-in, Google sign-in, password reset, profile changes. | Users, sign-in sessions and reset links, in SQLite. |
+| Practice controller | Opens a practice session, checks each move against the line, records attempts, coordinates completion. | Open sessions, one per player, in process memory only. |
+| ML controller and ML engine | Picks the due line, grades a finished review, asks Py-FSRS for the new card. | The 21 FSRS weights, read once at start. |
+| SQLite file, `store.py` | One short-lived connection per operation; writes start with `BEGIN IMMEDIATE`. | Catalog, practice events, each player's repertoire with its FSRS card, accounts. |
+
+The table's last column is the key to the rest of this page. Everything that must survive a restart is a row in SQLite. The open practice sessions are not: they live in a dictionary inside the Python process, so a restart loses every review in progress, and a second process would not see them. The [transaction chapter](#session-transactions) shows how the two are kept in step.
+
+The same app runs in two shapes. Locally, `python -m backend.web` starts Flask's development server on `127.0.0.1:8000`, and the Vite development server forwards `/api` to that fixed address. For hosting, a Docker image runs the same app under Gunicorn; the [hosting chapter](#hosting) describes it. The screens themselves are explained on [Learning and Repeating](learning-and-repeating.html); the tables are described on [The opening catalog](opening-catalog.html). The [architecture record](system-architecture-record.html#components-and-deployment) lists every part with its source file; this page describes source at `54c6d0c`.
+
+</section>
+
+<section class="card" id="practice">
+
+<!-- slide -->
+<p class="slide-eyebrow">How the app is built · one review</p>
+<p class="slide-title">A review is four kinds of request; only the last move grades and reschedules</p>
+<div class="slide-main"><div class="sa-face">@@face2-wide@@@@face2-narrow@@</div></div>
+<p class="slide-scope">The planner path of a Repeating review · read from source, not traced in a running app · grading rule on its own page</p>
+<!-- /slide -->
+
+<span id="learning-and-repeating"></span>
+
+## One review travels from the browser to Py-FSRS and back in four requests
+
+<p class="bs-lead">Starting a review picks the earliest due line; each move saves an attempt; the last move grades the review, asks Py-FSRS for the new card and saves everything in one transaction.</p>
+
+<a href="#runtime-review">Figure 2</a> follows one Repeating review that the planner chooses. Read it top to bottom: each shaded band is one HTTP request, and the arrows inside it are the calls that request causes. The highlighted band is the last move, the only request that changes the schedule.
+
+<figure id="runtime-review">
+<div class="sa-scroll" role="region" aria-label="Scrollable sequence diagram of one review" tabindex="0" data-reader-horizontal>
+@@fig-sequence@@
+</div>
+<figcaption><strong>Figure 2.</strong> Sequence of one planner review. Each band is one request; arrows go from caller to callee, dashed arrows are replies, and the bar on the SQLite line is the final transaction. Drawn in this page from the <a href="system-architecture-record.html#path-of-one-review">path of one review</a> in the record.</figcaption>
+</figure>
+
+1. **Start.** `POST /api/review` reaches the practice controller, which asks the ML controller for a line. In one write transaction it reads the player's repertoire rows, picks the line with the earliest due date (ties go to the earlier learned date, then the lower line ID) and logs a `line_suggested` event. With no repertoire the reply is `learn_first`; with nothing due it is `none_due`, and no session opens.
+2. **Side.** The browser plays the line from its opening family's side and says so with `POST /api/review/side`. The controller notes the side in memory and writes nothing.
+3. **Each move.** `POST /api/move` carries the move in UCI notation and the time the player took, measured in the browser. The controller compares the move with the line's next move character by character; it does not ask a chess engine whether another move is also good. It saves a `move_attempted` row and replies whether the move was right.
+4. **The last move.** The same request saves the attempt, then reads the line's saved FSRS card and this session's attempts, grades the review, and passes the card, the grade and the time to Py-FSRS. The new card and its due date are written back to the player's repertoire row, a `session_completed` row records the grade, and only then does the reply go out.
+
+Only each move's first attempt counts toward the grade, which comes from the number of mistakes and the speed of the moves the player knew. [Grading a review](session-grading.html) explains that rule; this page only shows where it runs. Selection reads the saved due dates, not the history of earlier suggestions: a suggestion is logged but never read back.
+
+A Learning session takes the same move path. Its last move creates the repertoire row instead of updating it, with a card first due at 04:00 on the player's next local day. The app also lets a player review a chosen line directly, which skips step 1; [Learning and Repeating](learning-and-repeating.html) explains both from the player's side, and the [practice record](app-practice-record.html#unresolved-repeating-behavior) lists where that differs from the settled design.
+
+</section>
+
+<section class="card" id="session-transactions">
+
+<!-- slide -->
+<p class="slide-eyebrow">How the app is built · transaction boundaries</p>
+<p class="slide-title">The database commits before the session in memory moves on</p>
+<div class="slide-main"><div class="sa-face">@@face3-wide@@@@face3-narrow@@</div></div>
+<p class="slide-scope">Order read from <code>submit_move</code> · failure outcomes follow from that order; no failure was injected in a test</p>
+<!-- /slide -->
+
+## Database completion happens before the active session advances
+
+<p class="bs-lead">Each move request holds the controller lock, writes its rows in one SQLite transaction and changes the in-memory session only after that transaction commits.</p>
+
+<a href="#completion-boundary">Figure 3</a> zooms into the last move of a review. The open session in memory and the saved rows in SQLite are two copies of the player's progress, and the order of the steps decides which copy can be ahead. Follow the dots from left to right: the session in memory changes only after the commit.
+
+<figure id="completion-boundary">
+<div class="sa-scroll" role="region" aria-label="Scrollable timeline of the last move" tabindex="0" data-reader-horizontal>
+@@fig-timeline@@
+</div>
+<figcaption><strong>Figure 3.</strong> Order of the steps inside <code>submit_move</code> for the last move, with the two failure outcomes. The shaded bar is the SQLite transaction; the grey bar is the time the controller lock is held. Drawn in this page from the record's <a href="system-architecture-record.html#session-and-transaction-boundaries">session and transaction boundaries</a>.</figcaption>
+</figure>
+
+A write transaction starts with `BEGIN IMMEDIATE`, which takes SQLite's write lock at once instead of at the first write. The connection commits when the block ends normally and rolls back when any step raises. Because the controller updates the session's move index, or deletes the finished session, only after that block, a failed write leaves both copies where they were: no row of that request is kept and the browser gets an error it can retry.
+
+The other order of failure is not covered. If the commit succeeds and the reply is lost on the way back, the review is saved and the session is gone, but the browser still shows the last position. Requests carry no request ID, so the server cannot tell a retry from a new move; the browser has to start again from the saved state.
+
+<a href="#process-lock">Figure 4</a> shows why one lock is enough. The practice controller is shared by every request in the process and holds a single lock around every step that changes a session: start, side choice, each move and early close. Reading the catalog or the repertoire does not take it. The hosted start runs one Gunicorn worker with four threads, so the threads take turns at that lock, and the local server is one process as well.
+
+<figure id="process-lock">
+<div class="sa-scroll" role="region" aria-label="Scrollable drawing of threads and the controller lock" tabindex="0" data-reader-horizontal>
+@@fig-threads@@
+</div>
+<figcaption><strong>Figure 4.</strong> Requests on four threads take turns at the one controller lock, which guards the dictionary of open sessions. A second process, drawn dashed, is not used: it would have its own dictionary. Drawn in this page from the record's <a href="system-architecture-record.html#hosting">hosting section</a>.</figcaption>
+</figure>
+
+Sessions have no expiry and are not saved. Starting another line replaces the player's open session; a start that finds nothing due leaves it alone. An unfinished session can leave attempts without a completion, and abandoning a review changes no schedule. The one exception is the early close after a mistake: it writes an Again grade, the new card and the completion in one transaction before deleting the session. The [store record](catalog-data-record.html) covers connections and catalog upgrades.
+
+</section>
+
+<section class="card" id="live-demo">
+
+<!-- slide -->
+<p class="slide-eyebrow">How the app is built · the FSRS runtime</p>
+<p class="slide-title">The app schedules with 21 weights that a commit copied from one offline fit</p>
+<div class="slide-main"><div class="sa-face">@@face4-wide@@@@face4-narrow@@</div></div>
+<p class="slide-scope">Weights fitted on simulated players, not on people · file and experiment output compared value by value</p>
+<!-- /slide -->
+
+<span id="run-the-demo"></span>
+
+## The FSRS runtime uses one weight file, chosen by a commit
+
+<p class="bs-lead">At start the engine reads 21 FSRS weights from one CSV file, checks them and builds one Py-FSRS scheduler; each review then turns the player's saved card into a new one.</p>
+
+<a href="#weight-boundary">Figure 5</a> follows the weights from the offline fit to a player's card. FSRS describes each line a player knows with a card: how stable the memory is, how difficult the line is, and when it is next due. The 21 weights set how a review changes that card. [How FSRS models memory](fsrs-memory.html) explains the model itself.
+
+<figure id="weight-boundary">
+<div class="sa-scroll" role="region" aria-label="Scrollable drawing of the weight path" tabindex="0" data-reader-horizontal>
+@@fig-weights@@
+</div>
+<figcaption><strong>Figure 5.</strong> Path of the weights from an offline run to each review. Violet marks offline work and the file a commit copied; teal marks what happens inside the app. Drawn in this page from the record's <a href="system-architecture-record.html#weight-and-dependency-boundary">weight and dependency boundary</a>.</figcaption>
+</figure>
+
+**Where the weights come from.** `backend/fitted_global.csv` holds one row with columns `w0` to `w20`. Since commit `fd3fe89` it is the fit of arm A1c-pass for seed 20261111 from the move-recall experiment; the 21 values in the file equal that run's parameter file. That fit was made on simulated players whose recall is counted per move. The app's scheduler still treats a line as one item, and the move-recall record leaves the choice of shipped weights to a team decision, so this pairing is an open difference, not an accepted design. [Fitting FSRS weights](fsrs-training.html) explains the fit and its synthetic evidence.
+
+**What the loader checks.** The engine refuses a file whose columns are not `w0` to `w20` in order, that has more or less than one complete row, or whose values are not finite numbers. It also builds the Py-FSRS scheduler and refuses the file if Py-FSRS changed any value to fit its own bounds. The scheduler gets no learning or relearning steps, so every review is scheduled by the FSRS interval alone. The app leaves the target recall and the date fuzzing at the library's defaults; in the installed `fsrs` 6.3.2 those are 0.9 and on, which means a due date is not an exact moment when recall reaches 0.9.
+
+**What a review does.** The player's card is stored as JSON in the repertoire row. A review reads it, passes it with the grade and the time to Py-FSRS, and stores the card that comes back. The current chance of recall shown in the app is computed from that card's stability and the time since its last review.
+
+Nothing in the app reads experiment output. A newer fit changes the app only when someone commits a new CSV, and nothing fits weights from real players' history. The terminal demo described on [Learning and Repeating](learning-and-repeating.html) loads the same file.
+
+</section>
+
+<section class="card" id="accounts">
+
+<!-- slide -->
+<p class="slide-eyebrow">How the app is built · accounts</p>
+<p class="slide-title">A valid sign-in cookie decides the player; without one, the browser's guest ID does</p>
+<div class="slide-main"><div class="sa-face">@@face5-wide@@@@face5-narrow@@</div></div>
+<p class="slide-scope">Read from <code>web.py</code> and <code>auth.py</code> · account functions have unit tests; the HTTP routes and the reset flow have none</p>
+<!-- /slide -->
+
+## A sign-in cookie or a guest ID decides whose practice a request changes
+
+<p class="bs-lead">Every practice request acts for the account of a valid session cookie; without one it acts for the guest ID the browser sends, unless that ID belongs to an account.</p>
+
+The face above shows the decision the Flask handler makes for every practice request. Practice rows are keyed by a player ID in both cases: an account's ID or a guest's. A new account therefore starts empty, and the progress a guest made stays with that guest ID. The browser keeps the guest ID aside while someone is signed in and gives it back on sign-out.
+
+A guest ID is a random UUID that the browser creates and keeps in `localStorage`. It is not a secret: anyone who knows an unregistered guest ID can act as that guest. A request with neither a valid cookie nor a UUID gets 400. Once an account exists, its ID only works with a valid cookie; a request that sends it as a guest ID gets 401.
+
+<a href="#sign-in-routes">Figure 6</a> shows the three ways to get a session cookie.
+
+<figure id="sign-in-routes">
+<div class="sa-scroll" role="region" aria-label="Scrollable drawing of the sign-in routes" tabindex="0" data-reader-horizontal>
+@@fig-signin@@
+</div>
+<figcaption><strong>Figure 6.</strong> Email and password, Google, and a password reset all lead to the same sign-in step, which stores only a hash of the token and sends the token in a cookie. Drawn in this page from the record's <a href="system-architecture-record.html#accounts-and-sign-in-sessions">accounts and sign-in sessions</a>.</figcaption>
+</figure>
+
+- **The cookie.** Signing in creates a random 32-byte token. The browser gets it in the `tempo_session` cookie, marked `HttpOnly` and `SameSite=Lax`, for 30 days; the hosted app also marks it `Secure`. The database keeps only the token's SHA-256 hash, so a copy of the database cannot be used to sign in. Signing out deletes that session row.
+- **Passwords.** A password of 8 to 200 characters is stored as a scrypt hash with a random 16-byte salt and the parameters `n` 16,384, `r` 8 and `p` 1. Checking a password recomputes the hash and compares it in constant time.
+- **Google sign-in.** It is off unless the server has a Google client ID. The server sends the browser's ID token to Google's token check and accepts it only for this app's client ID, a Google issuer, a verified email and an unexpired token. It then links the Google identity to an account with the same email or creates a new account without a password.
+- **Password reset.** A reset request always gets the same answer, so it does not reveal whether an address has an account. For a password account the server stores the hash of a new token and emails a link through the Gmail API. The link works once, for 30 minutes; a second request within 5 minutes sends nothing. Using it sets the new password and deletes every session of the account. Without the Gmail settings the request is refused as not configured.
+
+Deleting an account removes its sessions, practice rows and repertoire in one transaction. The [architecture record](system-architecture-record.html#accounts-and-sign-in-sessions) gives each rule with its source line; [Learning and Repeating](learning-and-repeating.html) shows the screens.
+
+</section>
+
+<section class="card" id="hosting">
+
+<!-- slide -->
+<p class="slide-eyebrow">How the app is built · hosting</p>
+<p class="slide-title">A Docker image runs the same app under Gunicorn, with Litestream copying the database out</p>
+<div class="slide-main"><div class="sa-face">@@face6-wide@@@@face6-narrow@@</div></div>
+<p class="slide-scope">Hosting files read, not built or run · no deployment is claimed</p>
+<!-- /slide -->
+
+## The hosting image runs the same app in one process and copies its database out
+
+<p class="bs-lead">The repository contains a Docker image for Render that serves the built frontend and the API from one Gunicorn process, and keeps the SQLite file by copying every change to outside storage; no deployment is verified.</p>
+
+<a href="#run-shapes">Figure 7</a> compares the two ways the same Flask app runs. Both call the same `create_app`; they differ in the server, the address and the cookie flag.
+
+<figure id="run-shapes">
+<div class="sa-scroll" role="region" aria-label="Scrollable comparison of the local and hosted runs" tabindex="0" data-reader-horizontal>
+@@fig-hosting@@
+</div>
+<figcaption><strong>Figure 7.</strong> The local run and the hosting image side by side. Drawn in this page from the record's <a href="system-architecture-record.html#hosting">hosting section</a>.</figcaption>
+</figure>
+
+**The image.** The `Dockerfile` has three stages. A `node:22` stage installs the frontend packages and builds `frontend/dist`. An `alpine:3.20` stage downloads Litestream 0.5.17 and checks its SHA-256 before unpacking it. The final `python:3.13` stage installs the backend requirements and `gunicorn==23.0.0` and copies in the backend, the weights file, the catalog database and the built frontend.
+
+**The start.** `deploy/start.sh` runs Gunicorn on `0.0.0.0` at the port the host sets, 10000 by default, with 1 worker and 4 threads. One worker keeps every request in one process, which the in-memory sessions and the single lock need. Gunicorn builds the app with `hosting.hosted_app()`, which opens the database named by `TEMPO_DATABASE`, copies the opening catalog from the image into it when it has no lines yet, and turns on `Secure` cookies. HTTPS itself is left to the host.
+
+**Keeping the database.** According to `deploy/README.md`, Render's free plan has no permanent disk, so the file would start empty after every deploy or restart. When a bucket is configured, the start script first restores the latest copy from S3-compatible storage, then runs Gunicorn under Litestream, which uploads changes about once a second and once more on shutdown. Changes from the last second before a crash can be lost, and only one instance may run. Without a bucket the app still starts, with a warning that nothing is backed up. An earlier plan put the file on a persistent volume at `/var/data`, which is still the image's default path.
+
+**Status.** The message of commit `5be8698` (2026-11-17), which added the hosting files, says the image had not yet been built on Render. No later commit or record says it was, and this page makes no claim that a service is running. The local run in [Learning and Repeating](learning-and-repeating.html) is the checked way to use the app.
+
+</section>
