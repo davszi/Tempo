@@ -1,0 +1,64 @@
+/* Weight-space programming page: figure sizing and the local slide-face bodies.
+   Face rules use container units of the face and are !important, as the kit requires of
+   local slide classes, so that page-wide rules cannot change a face's fixed layout. */
+
+/* ---- chapter figures ---- */
+.wsp-fig svg, .wsp-fig img {display:block;width:100%;height:auto;max-width:100%;}
+.wsp-fig-mid {max-width:620px;margin:0 auto;}
+.wsp-tall {display:none !important;}
+@container chapter (max-width: 760px) {
+  .wsp-fig .wsp-wide {display:none !important;}
+  .wsp-fig .wsp-tall {display:block !important;max-width:440px;margin:0 auto;}
+  .wsp-lanes.bs-grid.g3, .wsp-pair.bs-grid.g2 {grid-template-columns:minmax(0, 1fr);}
+  .wsp-lanes .wsp-fig, .wsp-pair .wsp-fig {max-width:520px;margin:0 auto;width:100%;}
+}
+@container chapter (min-width: 761px) and (max-width: 1100px) {
+  .wsp-lanes.bs-grid.g3 {grid-template-columns:repeat(2, minmax(0, 1fr));}
+}
+.wsp-fig svg text {pointer-events:none;}
+.wsp-fig svg :is(rect, circle) {transition:filter .2s;}
+.wsp-fig svg:hover :is(rect, circle) {filter:drop-shadow(0 0 6px rgba(57, 210, 192, .18));}
+@media (prefers-reduced-motion: reduce) {.wsp-fig svg :is(rect, circle) {transition:none;}}
+
+/* ---- slide faces ---- */
+.slide-face .wsp-face-split {flex:1 1 auto !important;min-height:0 !important;display:grid !important;grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr) !important;gap:3cqi !important;align-items:center !important;}
+.slide-face .wsp-face-split > .slide-points {align-self:center !important;gap:1cqi !important;}
+.slide-face .wsp-face-fig {min-height:0 !important;min-width:0 !important;display:flex !important;align-items:center !important;justify-content:center !important;margin:0 !important;}
+.slide-face .wsp-face-fig > svg {display:block !important;width:100% !important;height:auto !important;max-height:41cqi !important;}
+.slide-face .wsp-face-lanes {flex:1 1 auto !important;min-height:0 !important;display:grid !important;grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:4cqi !important;align-items:center !important;justify-items:center !important;}
+.slide-face .wsp-face-lanes > figure {margin:0 !important;min-height:0 !important;width:100% !important;display:flex !important;justify-content:center !important;}
+.slide-face .wsp-face-lanes > figure > svg {display:block !important;width:auto !important;max-width:100% !important;height:40cqi !important;}
+.slide-face .wsp-face-flow {justify-content:center !important;gap:2.2cqi !important;}
+.slide-face .wsp-face-wide {margin:0 !important;}
+.slide-face .wsp-face-wide > svg {display:block !important;width:auto !important;max-width:100% !important;height:28cqi !important;margin:0 auto !important;}
+.slide-face .wsp-face-wide > svg.wsp-tall {display:none !important;}
+.slide-face .wsp-face-notes {display:grid !important;grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:3cqi !important;}
+.slide-face .wsp-face-notes > p {margin:0 !important;padding:1cqi 0 0 1.4cqi !important;border-left:.3cqi solid var(--sf-line) !important;font:400 1.4cqi/1.4 "IBM Plex Sans", sans-serif !important;color:var(--sf-sub) !important;}
+.slide-face .wsp-face-notes > p > b {display:block !important;font:600 1.7cqi/1.25 "IBM Plex Sans", sans-serif !important;color:var(--sf-ink) !important;margin-bottom:.3cqi !important;}
+
+/* Evidence grid: one column per source, one row per factor. */
+.slide-face .wsp-grid {display:grid !important;grid-template-columns:15cqi repeat(4, minmax(0, 1fr)) !important;align-content:center !important;flex:1 1 auto !important;}
+.slide-face .wsp-grid-row {display:contents !important;}
+.slide-face .wsp-grid-row > span {padding:1.9cqi 1.4cqi !important;border-top:1px solid var(--sf-line) !important;font:400 1.8cqi/1.35 "IBM Plex Sans", sans-serif !important;color:var(--sf-sub) !important;}
+.slide-face .wsp-grid-row > [role="rowheader"] {font:600 1.05cqi/1.3 "IBM Plex Mono", monospace !important;letter-spacing:.08em !important;text-transform:uppercase !important;color:var(--sf-dim) !important;padding-left:0 !important;}
+.slide-face .wsp-grid-head > span {border-top:2px solid transparent !important;padding-top:1.2cqi !important;font:600 1.9cqi/1.25 "IBM Plex Sans", sans-serif !important;color:var(--sf-ink) !important;}
+.slide-face .wsp-grid-row > .is-held {background:color-mix(in srgb, var(--sf-held) 10%, transparent) !important;border-left:2px dashed var(--sf-held) !important;border-right:2px dashed var(--sf-held) !important;color:var(--sf-ink) !important;}
+.slide-face .wsp-grid-head > .is-held {border-top:2px dashed var(--sf-held) !important;}
+.slide-face .wsp-grid-row:last-child > .is-held {border-bottom:2px dashed var(--sf-held) !important;}
+
+/* Narrow faces stack into one readable column. */
+@container (max-width: 719.98px) {
+  .slide-face .wsp-face-split, .slide-face .wsp-face-lanes, .slide-face .wsp-face-notes {grid-template-columns:minmax(0, 1fr) !important;gap:16px !important;}
+  .slide-face .wsp-face-fig > svg {max-height:none !important;}
+  .slide-face .wsp-face-lanes > figure > svg {width:100% !important;height:auto !important;}
+  .slide-face .wsp-face-wide > svg.wsp-wide {display:none !important;}
+  .slide-face .wsp-face-wide > svg.wsp-tall {display:block !important;width:100% !important;height:auto !important;max-width:400px !important;margin:0 auto !important;}
+  .slide-face .wsp-face-notes > p {font-size:14px !important;padding:6px 0 0 12px !important;border-left-width:3px !important;}
+  .slide-face .wsp-face-notes > p > b {font-size:16px !important;}
+  .slide-face .wsp-grid {grid-template-columns:minmax(0, 1fr) !important;}
+  .slide-face .wsp-grid-head {display:none !important;}
+  .slide-face .wsp-grid-row > span {font-size:14px !important;padding:8px 10px !important;}
+  .slide-face .wsp-grid-row > [role="rowheader"] {font-size:12px !important;padding:14px 0 4px !important;border-top:0 !important;}
+  .slide-face .wsp-grid-row > [role="cell"]::before {content:attr(data-col) ": " !important;font-weight:600 !important;color:var(--sf-ink) !important;}
+  .slide-face .wsp-grid-row > .is-held {border-bottom:2px dashed var(--sf-held) !important;}
+}
