@@ -85,8 +85,13 @@ source = "docs/topics/system-architecture/system-architecture.md"
 slug = "system-architecture-record"
 description = "System architecture record: components, boundaries, due-line selection and runtime FSRS."
 
+[[source_pages]]
+source = "docs/topics/direction/direction.md"
+slug = "direction-record"
+description = "Direction record: where the project stands and each open direction, linked to its owning record."
+
 [publication]
-pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "weight-space-programming.html"]
+pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "weight-space-programming.html", "direction.html"]
 
 [[nav]]
 label = "Home"
@@ -156,3 +161,8 @@ group = "Studies"
 label = "Weight-space programming"
 file = "weight-space-programming.html"
 group = "Supporting"
+
+[[nav]]
+label = "What comes next"
+file = "direction.html"
+group = "Direction"

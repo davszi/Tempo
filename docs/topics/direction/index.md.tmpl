@@ -1,0 +1,343 @@
++++
+toc = []
+title = "What comes next"
+slug = "direction"
+description = "Where Tempo stands, and each open direction with what is known, what is not and what would settle it."
+brand_sub = "status · open directions · what blocks them"
+components = ["toc", "nav", "code", "filelinks"]
+page_css = ["build-sheet.css", "direction/direction.css"]
++++
+
+# What comes next
+
+<section class="card" id="standing">
+
+<!-- slide -->
+<p class="slide-eyebrow">Where Tempo stands</p>
+<p class="slide-title">The decided rules are in the simulator, the app or both; none has been checked on people</p>
+<div class="slide-main dr-face-main">
+<div class="dr-matrix" role="table" aria-label="Where each decided item has landed: in the simulator and training, in the app, and checked on people">
+<div class="dr-h" role="columnheader">Decided item</div><div class="dr-h" role="columnheader">Simulator and training</div><div class="dr-h" role="columnheader">App</div><div class="dr-h is-people" role="columnheader">Checked on people</div>
+<div class="dr-rl" role="rowheader">Grading rule</div><div><span class="dr-m is-yes"></span>Yes</div><div><span class="dr-m is-yes"></span>Yes</div><div class="is-people"><span class="dr-m is-none"></span>Not yet</div>
+<div class="dr-rl" role="rowheader">Per-move recall</div><div><span class="dr-m is-yes"></span>Yes</div><div><span class="dr-m is-part"></span>Weights only; scheduler not yet</div><div class="is-people"><span class="dr-m is-none"></span>Not yet</div>
+<div class="dr-rl" role="rowheader">First review on the next day</div><div><span class="dr-m is-no"></span>Deferred</div><div><span class="dr-m is-yes"></span>Yes</div><div class="is-people"><span class="dr-m is-none"></span>Not yet</div>
+<div class="dr-rl" role="rowheader">Time bands of the grading rule</div><div><span class="dr-m is-part"></span>Starting values</div><div><span class="dr-m is-part"></span>Starting values</div><div class="is-people is-last"><span class="dr-m is-none"></span>Not calibrated</div>
+</div>
+<div class="dr-legend"><span><span class="dr-m is-yes"></span>implemented</span><span><span class="dr-m is-part"></span>in part</span><span><span class="dr-m is-no"></span>not started</span><span><span class="dr-m is-none"></span>no evidence from people</span></div>
+</div>
+<p class="slide-scope">Status from the owning records · implemented is not validated · every fitted result so far comes from simulated players</p>
+<!-- /slide -->
+
+## The app runs end to end; the decided memory model is only partly in it
+
+<p class="bs-lead">Tempo is a working app with a decided grading rule and a decided meaning of recall, but the app schedules with only half of that model, and nothing has yet been measured on people.</p>
+
+The app teaches an opening line with arrows in Learning and tests it without help in Repeating ([Learning and Repeating](learning-and-repeating.html)). Its catalog holds 2,719 lines in 82 families, of which 1,889 are learnable lines and the rest headings that group them ([the opening catalog](opening-catalog.html)). Three recent decisions shape what comes next:
+
+- **How a review is graded.** A finished Repeating review becomes Again, Hard, Good or Easy from its number of mistakes and its time per move ([grading a review](session-grading.html)). The app and the simulator both apply this rule.
+- **What FSRS recall means.** FSRS predicts the chance of getting one move right; the chance of passing the whole line is computed from it ([from one move to a line](move-recall.html)). The simulator and the training use this; the app loads weights fitted this way but does not yet schedule with them as decided.
+- **When the first review comes.** A newly learned line is first reviewed on the player's next day, when the review says something about long-term memory. The app does this; the simulator does not yet.
+
+[Figure 1](#fig-status) is the page's one status board. Each row says what is finished and what is open; the chapters below explain the open rows.
+
+<figure id="fig-status">
+<div class="bs-board">
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Grading rule in the app and the simulator</b><span>Implemented in <code>52e9535</code>. Its time bands are starting values, not calibrated on people.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Per-move recall in the simulator, training and evaluation</b><span>Retrained in the move-recall experiment, on simulated players only.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>First review on the next day, in the app</b><span>Due at 04:00 on the player's next local day; Learning sets no memory.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Which weights ship, and the scheduler that goes with them</b><span>The app loads per-move weights into a line-level scheduler. <a href="#match">Make the app match</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-off">Parked</span><b>First review on the next day, in the simulator and training</b><span>Deferred by the owner. Reopens when the owner gives the go-ahead. <a href="#first-review">First-review timing</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Hints and the player's choice of line in Repeating</b><span>Both depart from the settled behaviour; the owner decides. <a href="#decide">Decisions</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Side labels of opening families</b><span>Answered for the backend, pending team confirmation. <a href="#sides">Side labels</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Evidence from people</b><span>Time bands, the pass-chance model and the synthetic players are untested on people. <a href="#evidence">Evidence</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Personal weights from a small network</b><span>A proposal, not accepted; no run and no budget. <a href="#proposals">Proposals</a>.</span></div>
+</div>
+<figcaption><strong>Figure 1.</strong> Current status of each piece the open directions depend on, from the owning records as of this page. Done means implemented, not validated on people. The full list with sources is in the <a href="direction-record.html#2-where-the-project-stands">direction record</a>.</figcaption>
+</figure>
+
+**How to read this page.** The directions are grouped by what holds them up, and each states what is known, what is not, and what would settle it. The record that owns each direction keeps its status and decisions; this page only explains them and links there. The records give **no order of priority and no dates**, so the order of the chapters is an order for learning, not a ranking.
+
+</section>
+
+<section class="card" id="blockers">
+
+<!-- slide -->
+<p class="slide-eyebrow">What blocks each direction</p>
+<p class="slide-title">Each open direction waits first on a decision or on people's data</p>
+<div class="slide-main dr-face-main">
+<div class="dr-map">
+<div class="dr-now"><span>Today</span><ul>
+<li>The app runs Learning and Repeating</li>
+<li>Grading rule in the app and the simulator</li>
+<li>Per-move recall in training; the app loads per-move weights</li>
+<li>Every result on simulated players</li>
+</ul></div>
+<div class="dr-lanes">
+<div class="dr-lane"><b>Make the app match the decided model</b><ul><li>Per-move scheduler with the shipped weights</li><li>First review on the next day in the simulator</li></ul><div class="dr-wait">The team's choice of weights; the owner's go-ahead</div></div>
+<div class="dr-lane"><b>Decisions for the owner and team</b><ul><li>Hints and chosen lines in Repeating</li><li>Side labels of opening families</li></ul><div class="dr-wait">The owner's choice among three options; team confirmation</div></div>
+<div class="dr-lane"><b>Evidence still missing</b><ul><li>Time bands, pass-chance model, player realism</li><li>Whether better predictions save reviews</li></ul><div class="dr-wait is-data">Review data from people; an agreed protocol</div></div>
+<div class="dr-lane"><b>Proposals</b><ul><li>Personal FSRS weights from a small network</li></ul><div class="dr-wait is-held">Acceptance, three prerequisites and a budget</div></div>
+</div>
+</div>
+</div>
+<p class="slide-scope">Blockers as the owning records state them · the records give no priorities or dates, and this page adds none</p>
+<!-- /slide -->
+
+## Every direction waits first on a decision or on data from people
+
+<p class="bs-lead">Two directions need the app and the simulator to catch up with rules already decided, two need the owner or the team to choose, several need review data from people, and one is a proposal waiting for acceptance.</p>
+
+Code is the last step of each direction, never the first. The per-move scheduler cannot be built before the team picks the weights it goes with; the simulator's first review waits on the owner, who deferred it; the time bands cannot be calibrated without people's move times. [Table 1](#tab-blockers) lists each direction, what it waits on and the record that owns it.
+
+<figure id="tab-blockers">
+<div class="scroll" role="region" aria-label="Directions and what they wait on; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<table style="min-width:600px">
+<thead><tr><th>Direction</th><th>Waits on</th><th>Owning record</th></tr></thead>
+<tbody>
+<tr><td><a href="#scheduler">Per-move scheduler with the shipped weights</a></td><td>The team's choice of weights, then app work</td><td><a href="move-recall-record.html#6-implementation-targets">Move recall, sections 6 and 7.4</a></td></tr>
+<tr><td><a href="#first-review">First review on the next day, in the simulator</a></td><td>The owner's go-ahead, then new data and retraining</td><td><a href="{{FRT}}#open-questions">First review timing</a></td></tr>
+<tr><td><a href="#repeating">Hints and chosen lines in Repeating</a></td><td>The owner's choice among three options</td><td><a href="app-practice-record.html#unresolved-repeating-behavior">App &amp; Practice</a></td></tr>
+<tr><td><a href="#sides">Side labels of opening families</a></td><td>Team confirmation</td><td><a href="catalog-provenance.html#open-questions">Opening library questions</a></td></tr>
+<tr><td><a href="#time-bands">Time bands, pass-chance model, player realism</a></td><td>Review data from people, with line length, mistakes and times exported</td><td><a href="session-grading-record.html#9-validation-plan">Session grading 9</a>, <a href="move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews">move recall 7.3</a>, <a href="synthetic-clients-record.html#8-simulator-app-and-accepted-specification">synthetic players 8</a></td></tr>
+<tr><td><a href="#mismatch">Move recall against whole-line recall</a></td><td>A control run and a recorded closure</td><td><a href="{{RTM}}#investigation-and-closure">Recall-target mismatch</a></td></tr>
+<tr><td><a href="#benefit">Whether better predictions save reviews</a></td><td>An agreed protocol, then a run</td><td><a href="{{PB}}#3-practical-scheduling-benefit">Product backlog 3</a></td></tr>
+<tr><td><a href="#proposals">Personal weights from a small network</a></td><td>Acceptance, three prerequisites and a budget</td><td><a href="{{NFW}}#decisions-still-needed">Neural FSRS weights</a></td></tr>
+</tbody>
+</table>
+</div>
+<figcaption><strong>Table 1.</strong> Each open direction on this page, the first thing it waits on, and the record that keeps its status. The same list is in the <a href="direction-record.html#4-what-blocks-each-direction">direction record, section 4</a>.</figcaption>
+</figure>
+
+**No order, no dates.** None of the owning records ranks these directions or gives a date. The move-recall experiment names the weights decision and the per-length scheduler as its next step, without ranking them against the rest ([its summary](ml.experiments.2026-11-16-move-recall.summary.md.html#next)).
+
+**Not on this page.** The [open-work list]({{OPEN}}) also routes app acceptance checks for interrupted lessons and documentation housekeeping: the formula-check policy, the architecture drawing source and the documentation kit's upgrade choices. They are not product or model directions.
+
+</section>
+
+<section class="card" id="match">
+
+<!-- slide -->
+<p class="slide-eyebrow">Make the app match the decided model</p>
+<p class="slide-title">Today's scheduler makes lines due at pass chances from 0.729 to 0.966, not at the decided 0.9</p>
+<div class="dr-split">
+<figure class="slide-figure">{{plot_face}}{{plot_tall}}</figure>
+<div class="dr-side">
+<b class="dr-big">722 of 1,889</b>
+<p>learnable lines have a length whose pass chance falls below 0.9 before the line is due</p>
+<p class="dr-fix"><span>What would fix it</span>One scheduler per line length, due when the pass chance reaches 0.9; first, the team picks the weights</p>
+</div>
+</div>
+<p class="slide-scope">Design arithmetic from the decided model (independent moves), not a measurement · ignores rounding to whole days · nothing measured on people</p>
+<!-- /slide -->
+
+## Make the app schedule the way the decided model says
+
+<p class="bs-lead">The app already loads weights fitted for per-move recall, but still makes a line due when that per-move recall, not the line's pass chance, falls to 0.9; the team's choice of weights and the matching scheduler are the missing pieces.</p>
+
+### Per-move scheduler with the shipped weights {#scheduler}
+
+In the decided model FSRS predicts $R$, the chance of getting one move right. A line of $M$ moves passes when it has at most $L(M)$ mistakes, so its pass chance $p_\text{pass}(R, M)$ follows from $R$ and the length ([from one move to a line](move-recall.html)). A line is due when that pass chance falls to 0.9. Weights fitted this way and this scheduler are meant to ship together.
+
+Since commit `fd3fe89` the web and terminal demos load the per-move A1c-pass fit of the move-recall experiment as `backend/fitted_global.csv`; a check for this page found the file's 21 values equal to that run's output. The scheduler, however, still makes a line due when $R$ itself falls to 0.9. [Figure 2](#fig-pass-at-due) shows what that means: at the moment a line becomes due, its pass chance is $p_\text{pass}(0.9, M)$, which swings with the length. A 3-move line allows no mistake, so it waits until $0.9^3 = 0.729$. A 14-move line allows three mistakes and is due at 0.956, earlier than needed. Lengths 3, 6, 7 and 12 fall below 0.9 before they are due; they hold 722 of the 1,889 learnable lines (38.2%), the lines no other catalog line extends and the only ones a player can learn and review. The highest value is 0.966 at 13 moves.
+
+<figure class="dr-fig" id="fig-pass-at-due">
+{{plot_fig}}{{plot_tall}}
+<figcaption><strong>Figure 2.</strong> Pass chance of a line when today's scheduler makes it due, by line length, against the decided target of 0.9 (dashed). Orange points fall below the target, so those lines are reviewed late; violet points are reviewed early. Grey bars count the learnable catalog lines of each length, read from the demo database. Design arithmetic from the <a href="direction-record.html#5-pass-chance-when-todays-scheduler-makes-a-line-due">direction record, section 5</a>, computed with the project's reference <code>pass_chance.py</code>; it assumes independent moves and ignores rounding to whole days. Drawn in this page's source.</figcaption>
+</figure>
+
+<div class="dr-kns">
+<div class="is-known"><span>Known</span><p>On simulated players, per-move recall predicted the pass outcome better than line-level recall: the per-move arms closed 80–81% of the gap from the FSRS-6 defaults to a perfect predictor, the line-level arms 33–34% (<a href="study-move-recall.html">the move-recall study</a>). The two per-move arms did not differ, so either would do.</p></div>
+<div class="is-unknown"><span>Not known</span><p>Which weights the team ships: the move recall record leaves this to a team decision, so today's pairing is an unresolved difference, not an accepted choice. How per-move scheduling works for people is unmeasured.</p></div>
+<div class="is-settle"><span>What would settle it</span><p>The team's choice of weights, then the app's per-length scheduler, for example one scheduler per line length aiming at that length's per-move target, and the displayed recall changed to the pass chance (<a href="move-recall-record.html#74-which-weights-ship">move recall 7.4</a>).</p></div>
+</div>
+
+### First review on the next day, in the simulator too {#first-review}
+
+The app and the simulator now start a line's memory in different ways, as [Figure 3](#fig-first-review) shows. In the app, Learning sets no memory; the first Repeating review is due at 04:00 on the player's next local day, and that review sets the starting memory. The simulator still grades the guided Learning session, updates its hidden memory and tests the line three minutes after the guided session ends ([synthetic players](synthetic-clients.html)). The weights were trained on that simulated pattern, so they assume a different first review from the one the app now gives.
+
+<figure class="dr-fig" id="fig-first-review">
+<div class="dr-time">
+<b>Simulator</b>
+<div class="dr-track"><div class="dr-ev is-warm"><strong>Guided Learning</strong>graded; sets hidden memory</div><div class="dr-gap"><span>three minutes</span></div><div class="dr-ev"><strong>First review</strong>tests short-term memory</div></div>
+<b>App</b>
+<div class="dr-track"><div class="dr-ev"><strong>Guided Learning</strong>sets no memory; optional practice without hints</div><div class="dr-gap is-long"><span>until 04:00 next day</span></div><div class="dr-ev is-key"><strong>First review</strong>sets the starting memory</div></div>
+<div class="dr-tail">With the shipped weights, a first review graded Again or Hard comes back after 1 day, Good after 2 days, Easy after 10 days.</div>
+</div>
+<figcaption><strong>Figure 3.</strong> How a newly learned line reaches its first graded review in the simulator and in the app. Gaps are not to scale. Intervals after the first review are design arithmetic at the scheduler's 0.9 target, from the <a href="{{FRT}}#what-is-verified">first review timing record</a>. Drawn in this page's source.</figcaption>
+</figure>
+
+<div class="dr-kns">
+<div class="is-known"><span>Known</span><p>The app change landed on 2026-11-17. The owner asked for the simulator and training changes not to be done yet. Until they are, trained weights and app disagree on the first review.</p></div>
+<div class="is-unknown"><span>Not known</span><p>How much the mismatch moves the trained weights. Also open: whether a failed same-day practice does anything, whether practice is logged as its own event, and whether the app waits for retrained weights.</p></div>
+<div class="is-settle"><span>What would settle it</span><p>The owner's go-ahead; then a simulator that shows only ungraded practice on the learning day and the first graded review on a later day, new datasets and retrained weights (<a href="{{FRT}}#open-questions">first review timing</a>).</p></div>
+</div>
+
+</section>
+
+<section class="card" id="decide">
+
+<!-- slide -->
+<p class="slide-eyebrow">Decisions for the owner</p>
+<p class="slide-title">Repeating lets the player pick the line and see the move; the owner decides whether that stays</p>
+<div class="slide-main dr-face-main">
+<div class="dr-opts" role="table" aria-label="Today's Repeating behaviour and the three options, compared factor by factor">
+<div class="dr-h dr-corner" role="columnheader"></div>
+<div class="dr-h is-today" role="columnheader"><small>Today</small>As implemented</div>
+<div class="dr-h is-rec" role="columnheader"><small>Option · recommended</small>Restore the settled rules</div>
+<div class="dr-h" role="columnheader"><small>Option</small>Revise the rules</div>
+<div class="dr-h" role="columnheader"><small>Option</small>Add separate guided practice</div>
+<div class="dr-f" role="rowheader">Who picks the line</div>
+<div class="dr-c is-today" data-opt="Today">The planner, or the player from the opening, repertoire and schedule pages</div>
+<div class="dr-c is-rec" data-opt="Restore (recommended)">The planner only</div>
+<div class="dr-c" data-opt="Revise">The planner or the player</div>
+<div class="dr-c" data-opt="Separate practice">The planner only, in Repeating</div>
+<div class="dr-f" role="rowheader">After a mistake</div>
+<div class="dr-c is-today" data-opt="Today">An arrow shows the move, up to four times; a fifth mistake ends the review as Again</div>
+<div class="dr-c is-rec" data-opt="Restore (recommended)">Try again; the move is not shown</div>
+<div class="dr-c" data-opt="Revise">A hint is allowed</div>
+<div class="dr-c" data-opt="Separate practice">Try again; the move is not shown</div>
+<div class="dr-f" role="rowheader">Chosen, helped play</div>
+<div class="dr-c is-today" data-opt="Today">Inside Repeating</div>
+<div class="dr-c is-rec" data-opt="Restore (recommended)">In Learning only</div>
+<div class="dr-c" data-opt="Revise">Inside Repeating</div>
+<div class="dr-c" data-opt="Separate practice">In a new optional practice flow</div>
+<div class="dr-f" role="rowheader">Effect on the schedule</div>
+<div class="dr-c is-today" data-opt="Today">Chosen and helped reviews are graded and scheduled like any other</div>
+<div class="dr-c is-rec" data-opt="Restore (recommended)">Only planner-chosen reviews without help</div>
+<div class="dr-c" data-opt="Revise">Chosen and helped reviews count; their effect on review data is documented</div>
+<div class="dr-c" data-opt="Separate practice">To decide: whether practice changes the schedule</div>
+</div>
+</div>
+<p class="slide-scope">Options and recommendation from the App &amp; Practice record · no option is chosen yet · side labels and smaller choices follow in the chapter</p>
+<!-- /slide -->
+
+## Two product questions wait on the owner, and smaller choices on the team
+
+<p class="bs-lead">Repeating today departs from the settled behaviour in two ways and the owner has to choose whether to restore or revise it; the side labels of opening families wait on team confirmation.</p>
+
+### Hints and the player's choice of line in Repeating {#repeating}
+
+The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player tries again ([Learning and Repeating](learning-and-repeating.html)). The app departs from it twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And after each mistake in Repeating the app shows the expected move as an arrow, up to four times; a fifth mistake ends the review, which counts as Again, and offers relearning. One guard exists since 2026-11-17: a line that has not had its first review cannot be reviewed early and goes to practice without hints instead.
+
+The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-options).
+
+<figure id="tab-options">
+<div class="scroll" role="region" aria-label="Options for Repeating; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<table style="min-width:760px">
+<thead><tr><th></th><th>Today</th><th>Restore the settled rules (recommended)</th><th>Revise the rules</th><th>Add separate guided practice</th></tr></thead>
+<tbody>
+<tr><th>Who picks the line</th><td>The planner, or the player from the opening, repertoire and schedule pages</td><td>The planner only</td><td>The planner or the player</td><td>The planner only, in Repeating</td></tr>
+<tr><th>After a mistake</th><td>An arrow shows the move, up to four times; a fifth mistake ends the review as Again</td><td>Try again; the move is not shown</td><td>A hint is allowed</td><td>Try again; the move is not shown</td></tr>
+<tr><th>Chosen, helped play</th><td>Inside Repeating</td><td>In Learning only</td><td>Inside Repeating</td><td>In a new optional practice flow</td></tr>
+<tr><th>Effect on the schedule</th><td>Chosen and helped reviews are graded and scheduled like any other</td><td>Only planner-chosen reviews without help</td><td>Chosen and helped reviews count; their effect on review data is documented</td><td>To decide: whether practice changes the schedule</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption><strong>Table 2.</strong> Today's Repeating behaviour and the three options of the <a href="app-practice-record.html#unresolved-repeating-behavior">App &amp; Practice record</a>, compared factor by factor. The record recommends restoring the settled rules unless the owner explicitly chooses otherwise.</figcaption>
+</figure>
+
+<div class="dr-kns">
+<div class="is-known"><span>Known</span><p>Both departures are in the source. No record supersedes the settled rules. The backlog's request for direct review access conflicts with them too (<a href="{{PB}}#5-repertoire-access">product backlog 5</a>).</p></div>
+<div class="is-unknown"><span>Not known</span><p>The owner's choice. The grading rule does not depend on it: mistaken moves are not timed, so copying a hint does not change the time per move (<a href="session-grading-record.html#41-hints-after-mistakes">session grading 4.1</a>).</p></div>
+<div class="is-settle"><span>What would settle it</span><p>The owner's decision; then the source change it implies and new acceptance checks for reviews.</p></div>
+</div>
+
+### Which side each opening family belongs to {#sides}
+
+Every opening family carries a side, White or Black, and the app offers its lines from that side ([the opening catalog](opening-catalog.html)). A catalog review on 2026-11-13 settled the open side questions for the backend, pending team confirmation: Queen's Gambit white, Benko Gambit black, Four Knights Game white, Accepted and Declined merged into their gambit, and the family's side used alone. The record names the families most worth a second look:
+
+<div class="dr-chips"><span class="is-check">9 hand-labelled families</span><span class="is-check">Queen's Gambit Declined and Accepted: labelled white, though opening books call them Black's defences</span><span class="is-check">Benko Gambit Declined</span></div>
+
+Known: the backend already implements the review's answers. Not known: whether the team confirms them. Settles it: the team's confirmation, recorded in the [opening library questions](catalog-provenance.html#open-questions).
+
+### Smaller choices {#smaller}
+
+Their owners record these as open; none blocks a direction above on its own.
+
+- **Grading guided Learning in the simulator:** by the time bands, a fixed grade or no grade ([session grading 6.2](session-grading-record.html#62-guided-learning-sessions)).
+- **Grading inputs in the session export:** adding line length, mistakes and mean time is recommended, not decided ([session grading 6.3](session-grading-record.html#63-exported-inputs)).
+- **Catalog identity of human training rows:** a versioned export with the line's id, or a separate identity map ([what the simulator records](review-dataset.html), [record section 2](review-dataset-record.html#2-review-session-dataset-schema)).
+- **"Days until forgetting" wording:** time until the scheduled review, or a threshold from the forgetting curve ([product backlog 1]({{PB}}#1-days-until-forgetting)).
+- **A step-back review across the three finished experiments:** due under the documentation kit's rules, pending the owner's go-ahead ([move-recall study, Next](ml.experiments.2026-11-16-move-recall.summary.md.html#next)).
+
+</section>
+
+<section class="card" id="evidence">
+
+<!-- slide -->
+<p class="slide-eyebrow">Evidence still missing</p>
+<p class="slide-title">The checks that would tie the model to people need values the session export does not carry</p>
+<div class="slide-main dr-face-main">
+<figure class="dr-face-fig">{{export_wide}}{{export_tall}}</figure>
+</div>
+<p class="slide-scope">Every fitted result so far comes from simulated players · no check on people has been run · two checks need no people but are not agreed or run</p>
+<!-- /slide -->
+
+## Every result so far is on simulated players
+
+<p class="bs-lead">The grading time bands, the pass-chance model and the synthetic players' traits are all assumptions until people's reviews test them, and each of those checks needs review data with line length, mistakes and move times.</p>
+
+All fitted numbers on this site come from simulated players ([synthetic players](synthetic-clients.html)); the studies say so on every result ([multiplicative memory](study-multiplicative-memory.html), [FSRS memory](study-fsrs-memory.html), [move recall](study-move-recall.html)). [Figure 4](#fig-export-gap) shows why the next evidence cannot come from the simulator: each check on people needs a value that the seven-column session export does not carry.
+
+<figure class="dr-fig" id="fig-export-gap">
+{{export_wide}}{{export_tall}}
+<figcaption><strong>Figure 4.</strong> The session export's seven columns (left), the four values the checks on people need and the export lacks (middle), and the checks that need them (right). Sources: <a href="review-dataset-record.html#21-csv-columns--specifications">review dataset 2.1</a>, <a href="session-grading-record.html#63-exported-inputs">session grading 6.3</a> and <a href="session-grading-record.html#9-validation-plan">9</a>, <a href="move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews">move recall 7.3</a>. Drawn in this page's source.</figcaption>
+</figure>
+
+### The grading time bands {#time-bands}
+
+The time boundaries of the [grading rule](session-grading.html) are starting values taken from published orders of magnitude, not calibrated on people. The validation plan, not yet run, has four steps: check in simulation that the predicted pass chance matches the observed pass rate for short, medium and long lines; set the Easy boundary above the fastest first-try correct moves people make; move the Slow and Very slow boundaries to where the next review's failure rate clearly rises; and compare mouse and touch players. The simulator cannot set the boundaries, because its move times come from modelled players. Owner: [session grading 9](session-grading-record.html#9-validation-plan).
+
+### Whether mistakes in a line are independent {#binomial}
+
+The pass chance treats the moves of a line as independent draws. Once the app's reviews carry the line length and the number of mistakes, two checks test this: the pass rate at the due date by line length against 0.9, and the spread of mistakes against the binomial at the fitted recall. If mistakes cluster, the per-move targets are corrected from data; the weights need not change. Owner: [move recall 7.3](move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews).
+
+### How human the simulated players are {#realism}
+
+The synthetic players' realism has not been validated; calibrating their traits on human logs is the planned second stage ([what the simulator records](review-dataset.html)). The simulator also differs from the app: its first review, how it samples lines and its cap on retries. Their effect on how well results transfer to the app has not been measured. Owner: [synthetic players, section 8](synthetic-clients-record.html#8-simulator-app-and-accepted-specification).
+
+### Move recall against whole-line recall {#mismatch}
+
+A record opened before the per-move decision suspected a mismatch: the simulator draws each move with one recall, so passing the whole line is a different quantity from recall of one move. The [move recall record](move-recall-record.html#1-scope-and-status) answers that record's open choice: the model now includes line length and per-move behaviour explicitly. The suspected-mismatch record is still listed as open, and the exact line-level control it names as its closing step has not been run. Owner: [recall-target mismatch]({{RTM}}#investigation-and-closure).
+
+### Whether better predictions save reviews {#benefit}
+
+A better predicted probability is not yet a better schedule. Nobody has compared reviews saved, the Again rate, or reviews that come too early or too late, per kind of player on matched workloads. The protocol and what would count as success are to be agreed before a run. Owner: [product backlog 3]({{PB}}#3-practical-scheduling-benefit).
+
+</section>
+
+<section class="card" id="proposals">
+
+<!-- slide -->
+<p class="slide-eyebrow">Proposals</p>
+<p class="slide-title">A proposed network would turn each player's history into personal FSRS weights, after three prerequisites</p>
+<div class="slide-main dr-face-main">
+<figure class="dr-face-fig">{{loop_wide}}{{loop_tall}}</figure>
+</div>
+<p class="slide-scope">Proposed, not accepted · no run has started and no budget is agreed · any improvement is unmeasured</p>
+<!-- /slide -->
+
+## A proposal: a small network that estimates each player's FSRS weights
+
+<p class="bs-lead">The proposal keeps FSRS as the memory model and lets a small network choose each player's weights from that player's history; it is not accepted, and its own record names three prerequisites before any comparison.</p>
+
+Today one set of FSRS weights serves every player ([fitting FSRS weights](fsrs-training.html), [how FSRS models memory](fsrs-memory.html)). The project's aim is a planner that starts general and then learns one player's memory. The proposal is one way there, shown in [Figure 5](#fig-proposal). A small network, initially one hidden layer of 32 units, reads summaries of a player's history before a cutoff and outputs one 21-parameter FSRS-6 vector as corrections around the global fit. FSRS replays the history with those weights and predicts each later review before seeing its outcome; the log-loss on those outcomes trains the network, on training players only. FSRS still updates memory and computes intervals.
+
+<figure class="dr-fig" id="fig-proposal">
+{{loop_wide}}{{loop_tall}}
+<figcaption><strong>Figure 5.</strong> The proposed estimator, redrawn from the proposal's mechanism diagram: history before a cutoff, the network, one personal weight vector, replay and prediction, and the loss that trains the network. The history strip, network and forgetting curve are schematic, not data. Prerequisites above the flow and the compared arms below it are from the <a href="{{NFW}}#current-approach-assessment-and-prerequisites">proposal record</a>. Drawn in this page's source.</figcaption>
+</figure>
+
+**Prerequisites the proposal names.** First, an exact line-level FSRS control, so that remaining error is not blamed on the model's capacity. Second, a finished optimizer baseline: in the [earlier study](study-multiplicative-memory.html) the A2 fit reported convergence at a fit loss of 0.560232, yet the older v1 weights score 0.5532 on the same objective, so the best achievable fit is not known. Third, a fallback for players with sparse histories: there the current personal-fit helper returns an empty result and the trainer then fails.
+
+**The comparison, once accepted.** Three arms on the same unseen players: the global fit, the current regularized personal fits and the network. The main measure is paired held-out log-loss, with an initial cap of 100 epochs and a proposed expansion to five initialization seeds. A gain in prediction would not by itself show better retention or fewer reviews for people.
+
+<div class="dr-kns">
+<div class="is-known"><span>Known</span><p>The design, its arms and its prerequisites are written down. The current fitting approach is sound in method; its baseline is unfinished.</p></div>
+<div class="is-unknown"><span>Not known</span><p>Whether a network beats ordinary personal fits at all; no run has started and no compute budget is agreed.</p></div>
+<div class="is-settle"><span>What would settle it</span><p>Acceptance of the direction; choices on personal or global vectors and the outcome model; the prerequisites; a budget and success bars; then the comparison (<a href="{{NFW}}#decisions-still-needed">decisions still needed</a>).</p></div>
+</div>
+
+**A separate idea with a similar name.** [Weight-space programming](weight-space-programming.html) reads and writes a network's weights directly. It is a concept proposal of its own and is not the learned estimation of FSRS weights described here.
+
+</section>
