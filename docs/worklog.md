@@ -2,6 +2,34 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Add the study page "Fitting on multiplicative memory"
+
+Merged `page/study-multiplicative-memory` (`e5d9945`, `18a92d2`). New study
+page and record (`docs/topics/study-multiplicative-memory/`) for
+`ml/experiments/2026-11-13-fsrs-synthetic-v2`, first entry of the new
+"Studies" group. Eight chapters with slide faces: the question and answer,
+the players' hidden memory, the two arms and the split, prediction against
+the hidden chance, the remaining gap per player type, days error by true
+interval, limits (B2 stopped at the 300-iteration limit) and what came
+next. Drawings are hand-written HTML and CSS; the record maps every number
+to its file and line.
+
+At the merge, the `[publication]` page list conflicted with the pages
+merged before it and now lists both in site order. One layout fix by the
+coordinator: on the `memory` face at 1600 px the six recall circles ran
+into the right panel's heading; the circles are now 5.6cqi instead of
+6.6cqi and the face was checked again.
+
+Coordinator review: the test and hold-out tables on the page match lines
+98 to 112 of the study's `SUMMARY.md` (log-loss 0.723 / 0.562 / 0.560,
+calibration 19.2 / 2.6 / 2.1 pp, error against truth 27.7 / 14.1 /
+13.8 pp). All eight faces looked at in captures at 1600 and 390 px.
+Checks after the merge: build, `--check`, `--check-reader`, backend
+(41 OK), `ml` (73 passed), frontend (18 passed), browser face and
+text-size checks. `lint --strict` errors left: links to
+`study-fsrs-memory.html`, `study-move-recall.html` and `direction.html`,
+not merged yet. The commit hash is assigned by this entry's landing commit.
+
 ## 2026-11-26 Merge the rewritten "Fitting FSRS weights" page
 
 Merged `page/fsrs-training` (`cae7222`, `165aa9a`). The page is now the

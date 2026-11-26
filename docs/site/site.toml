@@ -60,6 +60,11 @@ slug = "session-grading-record"
 description = "Session grading record: mistake limits, time bands, rationale and validation."
 
 [[source_pages]]
+source = "docs/topics/study-multiplicative-memory/study-multiplicative-memory.md"
+slug = "study-multiplicative-memory-record"
+description = "Study record: FSRS-6 fitted on synthetic players with multiplicative memory (2026-11-13, arms A2 and B2), with number sources."
+
+[[source_pages]]
 source = "docs/topics/synthetic-clients/record.md"
 slug = "synthetic-clients-record"
 description = "Synthetic players record: traits, memory models, recall, timing and sessions."
@@ -71,7 +76,7 @@ slug = "system-architecture-record"
 description = "System architecture record: components, boundaries, due-line selection and runtime FSRS."
 
 [publication]
-pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "weight-space-programming.html"]
+pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "weight-space-programming.html"]
 
 [[nav]]
 label = "Home"
@@ -121,6 +126,11 @@ group = "Explanation and setup"
 label = "Fitting FSRS weights"
 file = "fsrs-training.html"
 group = "Explanation and setup"
+
+[[nav]]
+label = "Fitting on multiplicative memory"
+file = "study-multiplicative-memory.html"
+group = "Studies"
 
 [[nav]]
 label = "Weight-space programming"
