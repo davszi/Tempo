@@ -2,6 +2,32 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Merge the rewritten "From one move to a line" page
+
+Merged `page/move-recall` (`27cb846`, `165e544`). Four chapters with slide
+faces: pass chance from per-move recall and line length, the per-move
+target R*(M) for every catalog length (new chapter `target`), why the
+earlier line-level arms had to absorb length, and the training targets of
+one review. Figures come from `docs/topics/move-recall/draw_figures.py`
+(`--check`), which writes fragments under `docs/site/fragments/move-recall/`.
+The record now states the current pairing (section 6.1): since `fd3fe89`
+the app loads the per-move A1c-pass fit of seed 20261111 into a py-fsrs
+scheduler that makes every line due at per-move recall 0.9, an unresolved
+difference from the decided R*(M).
+
+Coordinator review: pass chances at R = 0.9 and R*(M) for all 13 lengths
+were recomputed with `tempo_ml.pass_chance.p_pass` and match; catalog
+counts by player moves (164 three-move lines, 2,719 in all) were recounted
+from `backend/tempo_demo.sqlite`. These counts include the 830 heading
+lines that cannot be learned; the page labels them as catalog lines.
+Faces looked at in captures at 1600 and 390 px. Checks after the merge:
+build, `--check`, `--check-reader`, `draw_figures.py --check`, backend
+(41 OK), `ml` (73 passed), frontend (18 passed) and the browser face and
+text-size checks. `lint --strict` errors until siblings merge: links to
+`fsrs-memory.html`, `study-move-recall.html` and the anchor
+`session-grading.html#earlier-rule`. The commit hash is assigned by this
+entry's landing commit.
+
 ## 2026-11-26 Merge the rewritten "What the simulator records" page
 
 Merged `page/review-dataset` (`27a0013`, `68b668d`). The page now has four
