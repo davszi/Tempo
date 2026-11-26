@@ -76,12 +76,17 @@ slug = "study-fsrs-memory-record"
 description = "Study record: FSRS-6 fits on FSRS-6 memory (2026-11-14), numbers and their sources."
 
 [[source_pages]]
+source = "docs/topics/study-move-recall/study-move-recall.md"
+slug = "study-move-recall-record"
+description = "Study record: line-level versus per-move FSRS under the decided grading rule, with every number cited to the experiment files."
+
+[[source_pages]]
 source = "docs/topics/system-architecture/system-architecture.md"
 slug = "system-architecture-record"
 description = "System architecture record: components, boundaries, due-line selection and runtime FSRS."
 
 [publication]
-pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "weight-space-programming.html"]
+pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "weight-space-programming.html"]
 
 [[nav]]
 label = "Home"
@@ -140,6 +145,11 @@ group = "Studies"
 [[nav]]
 label = "Fitting on FSRS memory"
 file = "study-fsrs-memory.html"
+group = "Studies"
+
+[[nav]]
+label = "Line-level or per-move recall"
+file = "study-move-recall.html"
 group = "Studies"
 
 [[nav]]

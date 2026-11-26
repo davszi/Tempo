@@ -2,6 +2,31 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Add the study page "Line-level or per-move recall"
+
+Merged `page/study-move-recall` (`f924741`). New study page and record
+(`docs/topics/study-move-recall/`) for `ml/experiments/2026-11-16-move-recall`,
+third in "Studies". Eight chapters with slide faces: the question and
+answer, what PLAN.md fixed before the run, the five arms, the verdicts on
+Q1 to Q3, pass rate by line length, timing, what shipped (the A1c-pass fit
+of seed 20261111 in `backend/fitted_global.csv`, used by a line-level
+scheduler) and limits. Charts are HTML and CSS with their values in the
+page source.
+
+At the merge, the navigation, `[publication]` list and `[[source_pages]]`
+tables conflicted with the earlier studies; all entries are kept in site
+order.
+
+Coordinator review: the verdicts (Q1 -0.0121 [-0.0143, -0.0099]
+established; Q2 -0.0002 and -0.0000 no difference shown; Q3 -0.0003
+inconclusive) and the days errors (8.47, 11.48, 5.53, 5.75) match lines 5
+to 54 of `results/tables.md`. All eight faces looked at in captures at
+1600 and 390 px. Checks after the merge: build, `--check`,
+`--check-reader`, backend (41 OK), `ml` (73 passed), frontend (18 passed),
+browser face and text-size checks. `lint --strict` errors left: links to
+`direction.html`, not merged yet. The commit hash is assigned by this
+entry's landing commit.
+
 ## 2026-11-26 Add the study page "Fitting on FSRS memory"
 
 Merged `page/study-fsrs-memory` (`9f09cfa`, `2a38487`). New study page and
