@@ -762,7 +762,7 @@ Each dated study keeps its producing code, input identities, settings, environme
 The two earlier studies cannot be rerun with today's command line, which replaced `--target` by `--arm`. Their numbers also cannot be compared directly with each other: the catalog was regrouped from 91 to 82 families between them, as well as the hidden memory changing. Start from each study's own instructions:
 
 - [ML setup](docs.development.ml.md.html) installs and runs the current package.
-- [Multiplicative memory, reproduce](ml.experiments.2026-11-13-fsrs-synthetic-v2.summary.md.html#reproduce), [FSRS memory, reproduction](ml.experiments.2026-11-14-fsrs-memory.summary.md.html#reproduction) and [move recall, source and environment](ml.experiments.2026-11-16-move-recall.summary.md.html#source-and-environment) give each study's commands and inputs.
+- [Multiplicative memory, reproduce](study-multiplicative-memory-record.html#reproduce), [FSRS memory, reproduction](study-fsrs-memory-record.html#reproduction) and [move recall, source and environment](study-move-recall-record.html#source-and-environment) give each study's commands and inputs.
 - The [training record](fsrs-training-record.html#artifacts-and-reproduction) lists what the trainer writes: `fsrs6_general_parameters.json` with the fitted and default weights, and `metrics.json` with the split, every metric and the optimizer outcome.
 
 ### Where the results are

@@ -199,3 +199,167 @@ best on validation) would be a new, recorded attempt; it was not run.
   2026-11-13 (retrievable at `09f8a22`).
 - The FSRS-6 card is a whole line while the hidden memory is per move; the
   days metric therefore compares two different curve shapes.
+
+## Page figures and number sources
+
+Added on 2026-11-26. This section holds what the study page
+`study-multiplicative-memory.html` states beyond the sections above, with
+the source of every number. It was moved here from the study record
+`docs/topics/study-multiplicative-memory/study-multiplicative-memory.md`,
+deleted on that day (last version at `ee92f03`), so that this experiment
+has one record. Nothing was rerun for it: numbers come from the retained
+files in `results/` or from the records cited beside them. Citations name
+the section of this record, the section and table of
+[`results/benchmark-data.md`](results/benchmark-data.md), the key of a
+result file, or the section of another record. The
+[FSRS training record](../../../docs/topics/fsrs-training/fsrs-training.md)
+owns fitting, the metric definitions and the cross-study limits; the
+[synthetic-clients record](../../../docs/topics/synthetic-clients/record.md)
+owns the simulated players and their hidden memory.
+
+### Scope of the study page
+
+- Population: synthetic clients only. Their hidden memory is the
+  multiplicative model, which was removed from the code on 2026-11-16 and
+  is retrievable at commit `b854419`
+  ([synthetic-clients record, section 7](../../../docs/topics/synthetic-clients/record.md#7-offline-simulator-and-hidden-memory)).
+  No result here describes human players.
+- Pass means a clean session: every move of the line right, the grading
+  rule before 2026-11-16 (opening paragraph and [Protocol](#protocol-from-the-plan-fixed-before-the-run), arms table).
+- The second question matters because real players supply only pass/fail.
+  The hidden chance exists only in the simulator, so arm B2 is a
+  diagnostic.
+- Player types (archetypes): balanced, blitzer, diligent
+  (`results/binary/metrics.json`, `test_by_archetype`).
+- Split counts are also in `results/benchmark-data.md`, section 4, the line
+  below the fit-client table.
+
+### Hidden memory: multiplicative
+
+From the [synthetic-clients record](../../../docs/topics/synthetic-clients/record.md),
+sections [3.2](../../../docs/topics/synthetic-clients/record.md#32-memory-retrievability-r)
+and [7](../../../docs/topics/synthetic-clients/record.md#7-offline-simulator-and-hidden-memory):
+
+- Each move of a line is recalled with chance
+  R(t, S) = (1 + F·t/S)^(−C), with F = 0.9^(−1/C) − 1, so R = 0.9 when
+  t = S (section 3.2). C is the client's decay power.
+- A session is clean only if every one of the line's M moves is recalled,
+  so the hidden chance of a clean session is `p_clean` = R^M (section 7;
+  retraining plan, **The arms**).
+- Stability S starts at 1 day. After a clean session S grows by the factor
+  1 + 1.5·exp(2(1 − R)); after a lapse S becomes
+  min(previous S, max(1 day, 0.3·S)) (section 7).
+- The growth factor is 2.83 at R = 0.9 and 5.08 at R = 0.5
+  ([section 7, How the two updates differ](../../../docs/topics/synthetic-clients/record.md#how-the-two-updates-differ)).
+  It does not depend on the grade, the line's history or S.
+- Worked example, computed with the package's update functions on
+  2026-11-16, not a simulation run
+  ([section 7, Worked example](../../../docs/topics/synthetic-clients/record.md#worked-example-one-review-under-both-rules)):
+  a 6-move line at R = 0.900 passes with chance 53%; with S = 4 days a
+  clean on-time review gives 11.3 days (×2.83), a mistake gives 1.2 days
+  (×0.30), and a line at S = 40 days grows to 113.3 days (×2.83).
+
+Each arm returns one global set of 21 FSRS-6 weights (retraining plan,
+**The arms**). This study used the clean-session days definition accepted
+on 2026-11-13 ([Protocol](#protocol-from-the-plan-fixed-before-the-run),
+Evaluation; [FSRS training record, Days metric](../../../docs/topics/fsrs-training/fsrs-training.md#days-metric));
+its days numbers are not comparable with the later pass-chance definition.
+Calibration RMSE is the `rmse_bins` metric: the weighted RMSE between mean
+prediction and observed pass rate over 20 probability bins
+([FSRS training record, Evaluation metrics](../../../docs/topics/fsrs-training/fsrs-training.md#evaluation-metrics)).
+
+### Results: predicting pass and the hidden chance
+
+The test and hold-out tables of [Results](#results), side by side as the
+page shows them:
+
+| Predictor | Log-loss test / hold-out | Calibration RMSE test / hold-out | RMSE against truth test / hold-out | Mean prediction test / hold-out |
+|---|---|---|---|---|
+| Constant (58.1%) | 0.680 / 0.681 | 0.0 / 0.3 pp | 27.0 / 26.6 pp | 58.1% / 58.1% |
+| FSRS-6 defaults | 0.723 / 0.735 | 19.2 / 19.5 pp | 27.7 / 27.7 pp | 76.9% / 76.9% |
+| A2, pass/fail | 0.562 / 0.570 | 2.6 / 3.1 pp | 14.1 / 13.8 pp | 58.6% / 58.4% |
+| B2, hidden chance | 0.560 / 0.568 | 2.1 / 2.6 pp | 13.8 / 13.5 pp | 58.5% / 58.3% |
+
+The defaults predict 76.9% while 58.2% of test reviews pass, and their
+log-loss (0.723) is worse than the constant's (0.680). The reading of the
+remaining 13.5–14 pp in [Interpretation](#interpretation) item 2 is the
+experiment's interpretation; no run isolated the cause.
+
+**Fitted weights** (`results/benchmark-data.md`, section 5): A2 and B2
+differ in `w8` (0.779 and 4.500), `w10` (0.328 and 0.009) and `w12` (0.250
+and 0.001).
+
+### Results: days to 90%
+
+Median predicted days, test clients (`results/benchmark-data.md`,
+section 2, test clients): defaults 1.784, A2 0.420, B2 0.455 (shown as
+1.78, 0.42 and 0.46 d).
+
+Median error by true time to 90%, hold-out clients
+(`results/benchmark-data.md`, section 2, by true time, hold-out clients),
+defaults / A2 / B2:
+
+| True days to 90% | Hold-out: defaults / A2 / B2 |
+|---|---|
+| under 7 | +0.07 / −0.10 / −0.08 d |
+| 7–30 | −4.0 / −5.2 / −4.8 d |
+| 30 or more | −37.2 / −43.9 / −42.4 d |
+
+### Limits that change the meaning
+
+- B2 stopped at the 300-iteration limit after 8,118 evaluations without
+  meeting the convergence test (fit MSE 0.0177;
+  `results/true-recall/train.log`; `results/benchmark-data.md`, section 4).
+  B2's small advantage over A2 is therefore the result of one unconverged
+  fit, not the best that hidden-chance training can reach.
+- A2 converged after 90 iterations and 3,256 evaluations (fit log-loss
+  0.5602; `results/binary/train.log`). The v1 weights reach 0.5532 on A2's
+  210 fit clients ([Comparison with the v1 weights](#comparison-with-the-v1-weights-added-after-the-run);
+  `results/benchmark-data.md`, section 4, the line on A2's fit clients:
+  0.553194 against 0.560232).
+- One recorded fit per arm, one generator and one seed per dataset
+  ([Caveats](#caveats)).
+- Which hidden model resembles real players is open
+  ([FSRS training record, Limits](../../../docs/topics/fsrs-training/fsrs-training.md#limits)).
+
+### What next
+
+Recorded follow-ups and attempts not run:
+
+- Not run: A2 started from the v1 weights, or several starts with the best
+  chosen on validation; it would be a new, recorded attempt
+  ([Comparison with the v1 weights](#comparison-with-the-v1-weights-added-after-the-run)).
+- Not run: B2 with a higher iteration limit; it would be a new attempt
+  ([Results](#results), Optimizer).
+- The study's reading: a model closer to the memory, or per-player
+  parameters, might reduce the remaining gap
+  ([Interpretation](#interpretation), item 2). Not tested in this run.
+- Run on 2026-11-14: [FSRS-6 on clients whose hidden memory is
+  FSRS-6](../2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md), arms A1,
+  A1c and B1, with the same configuration, split, trainer and metrics. Its
+  catalog grouping had 82 families, so the two studies do not isolate the
+  change of hidden memory alone
+  ([synthetic-clients record, section 7](../../../docs/topics/synthetic-clients/record.md#worked-example-one-review-under-both-rules)).
+- Run on 2026-11-16: [line-level versus per-move
+  FSRS](../2026-11-16-move-recall/2026-11-16-move-recall.md) under the
+  decided grading rule, with FSRS hidden memory
+  ([FSRS training record](../../../docs/topics/fsrs-training/fsrs-training.md#per-move-recall-under-the-decided-grading-rule-2026-11-16)).
+
+### Page figures
+
+The page's figures are source-authored HTML drawings in
+`docs/topics/study-multiplicative-memory/index.md`. Bar lengths and marker
+positions are the numbers of this record, placed on linear scales; no
+value was computed for the figures except the positions themselves. No
+figure file or generator script exists.
+
+| Page chapter | Figure shows | Numbers from |
+|---|---|---|
+| The question and the answer | Matrix of defaults, A2 and B2 on RMSE against truth, calibration RMSE, log-loss and the 30-day band of the days metric | [Results](#results), test and days tables |
+| The players' memory | Six moves at R = 0.900 giving a 53% clean chance; stability 4 to 11.3 days after a clean review, 1.2 days after a mistake; growth factor 2.83 at R = 0.9 | [Hidden memory: multiplicative](#hidden-memory-multiplicative) |
+| Two arms, one split | Split of 300 clients into 210 / 30 / 60 plus 60 hold-out; reviews 71,751 / 8,836 / 20,503 and 20,269; the two targets | [Inputs](#inputs-code-and-environment); [Protocol](#protocol-from-the-plan-fixed-before-the-run) |
+| Prediction | Log-loss, calibration RMSE, RMSE against truth and mean prediction for constant, defaults, A2 and B2, test bars with hold-out marks | [Results: predicting pass and the hidden chance](#results-predicting-pass-and-the-hidden-chance) |
+| The remaining gap | RMSE against truth per player type for defaults, A2 and B2 | [Results](#results), by archetype; `results/benchmark-data.md`, section 3 |
+| Days | Median days error per true-time band, test and hold-out | [Results](#results), by true interval; [Results: days to 90%](#results-days-to-90) |
+| Limits | Iterations of A2 (90, converged) and B2 (300, limit); fit log-loss of A2 (0.5602) and v1 (0.5532) | [Limits that change the meaning](#limits-that-change-the-meaning) |
+| What next | Order of the 2026-11-13, 2026-11-14 and 2026-11-16 studies and the attempts not run | [What next](#what-next) |

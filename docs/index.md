@@ -20,9 +20,9 @@ renders supporting records, setup, open work and dated experiment material.
 | 7 | Explanation and setup | [What the simulator records](https://davszi.github.io/Tempo/html/review-dataset.html) | [Review Dataset](topics/review-dataset/record.md): observable export, grading inputs, the earlier grade rule, hidden-truth boundary and future human calibration |
 | 8 | Explanation and setup | [How the app is built](https://davszi.github.io/Tempo/html/system-architecture.html) | [System Architecture](topics/system-architecture/system-architecture.md): components, process/session/transaction boundaries, due-line selection, runtime FSRS and demo |
 | 9 | Explanation and setup | [Fitting FSRS weights](https://davszi.github.io/Tempo/html/fsrs-training.html) | [FSRS Training](topics/fsrs-training/fsrs-training.md): fitting inputs/objectives, optimizer, evaluation/clock/metric contracts, artifacts, dated results and limits |
-| 10 | Studies | [Fitting on multiplicative memory](https://davszi.github.io/Tempo/html/study-multiplicative-memory.html) | [Study record](topics/study-multiplicative-memory/study-multiplicative-memory.md) for [2026-11-13-fsrs-synthetic-v2](../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md) |
-| 11 | Studies | [Fitting on FSRS memory](https://davszi.github.io/Tempo/html/study-fsrs-memory.html) | [Study record](topics/study-fsrs-memory/study-fsrs-memory.md) for [2026-11-14-fsrs-memory](../ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md) |
-| 12 | Studies | [Line-level or per-move recall](https://davszi.github.io/Tempo/html/study-move-recall.html) | [Study record](topics/study-move-recall/study-move-recall.md) for [2026-11-16-move-recall](../ml/experiments/2026-11-16-move-recall/SUMMARY.md) |
+| 10 | Studies | [Fitting on multiplicative memory](https://davszi.github.io/Tempo/html/study-multiplicative-memory.html) | Experiment record [2026-11-13-fsrs-synthetic-v2](../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md) |
+| 11 | Studies | [Fitting on FSRS memory](https://davszi.github.io/Tempo/html/study-fsrs-memory.html) | Experiment record [2026-11-14-fsrs-memory](../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md) |
+| 12 | Studies | [Line-level or per-move recall](https://davszi.github.io/Tempo/html/study-move-recall.html) | Experiment record [2026-11-16-move-recall](../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md) |
 | 13 | Lessons | [What went wrong](https://davszi.github.io/Tempo/html/lessons.html) | [Lessons](topics/lessons/lessons.md): what went wrong in the first three experiments and the records, the rule each failure gives, and the proposed refactor of the experiments |
 | 14 | Supporting | [Weight-space programming](https://davszi.github.io/Tempo/html/weight-space-programming.html) | [Weight-space programming](topics/weight-space-programming/weight-space-programming.md): concept proposal for discussion, no Tempo implementation |
 | 15 | Direction | [What comes next](https://davszi.github.io/Tempo/html/direction.html) | [Direction](topics/direction/direction.md): each open direction with a link to its owning record; owns no status or decision |
@@ -66,8 +66,8 @@ inspection; a successful HTML build is not a completeness or app-acceptance test
   [Open work](open/OPEN.md) routes unresolved questions to their owners.
 - [ML setup and reproducibility](development/ml.md) owns package installation,
   CLI commands and configuration/artifact use.
-- [Multiplicative-memory study](../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md)
-  and [FSRS-memory study](../ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md)
+- [Multiplicative-memory study](../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md)
+  and [FSRS-memory study](../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md)
   retain their separate historical inputs, protocols, results and reproduction.
 - [Move recall model](topics/move-recall/move-recall.md) owns the decision
   that FSRS recall means one player move, the 0.9 pass-chance scheduling

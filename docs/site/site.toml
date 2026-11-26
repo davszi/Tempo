@@ -5,9 +5,12 @@ chapter_reader = true
 reference_listing = true
 tooling_roots = ["docs/site/checks/"]
 capability_map = "docs/CAPABILITY_MAP.md"
-worklog_links_checked_from = "2026-11-17"
+worklog_links_checked_from = "2026-11-18"
 reference_roots = ["docs", "ml/experiments"]
 record_roots = ["ml/experiments"]
+# Run output of a finished experiment, never edited: its generated header still
+# links the record's former name SUMMARY.md, renamed on 2026-11-26.
+record_roots_exclude = ["ml/experiments/2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md"]
 
 [[source_pages]]
 source = "docs/topics/weight-space-programming/weight-space-programming.md"
@@ -62,9 +65,9 @@ slug = "session-grading-record"
 description = "Session grading record: mistake limits, time bands, rationale and validation."
 
 [[source_pages]]
-source = "docs/topics/study-multiplicative-memory/study-multiplicative-memory.md"
+source = "ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md"
 slug = "study-multiplicative-memory-record"
-description = "Study record: FSRS-6 fitted on synthetic players with multiplicative memory (2026-11-13, arms A2 and B2), with number sources."
+description = "Experiment record 2026-11-13: FSRS-6 fitted on synthetic players with multiplicative memory (arms A2 and B2), with the sources of the study page's numbers."
 
 [[source_pages]]
 source = "docs/topics/synthetic-clients/record.md"
@@ -73,14 +76,14 @@ description = "Synthetic players record: traits, memory models, recall, timing a
 math = true
 
 [[source_pages]]
-source = "docs/topics/study-fsrs-memory/study-fsrs-memory.md"
+source = "ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md"
 slug = "study-fsrs-memory-record"
-description = "Study record: FSRS-6 fits on FSRS-6 memory (2026-11-14), numbers and their sources."
+description = "Experiment record 2026-11-14: FSRS-6 fits on FSRS-6 memory (arms A1, A1c and B1), with the sources of the study page's numbers."
 
 [[source_pages]]
-source = "docs/topics/study-move-recall/study-move-recall.md"
+source = "ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md"
 slug = "study-move-recall-record"
-description = "Study record: line-level versus per-move FSRS under the decided grading rule, with every number cited to the experiment files."
+description = "Experiment record 2026-11-16: line-level versus per-move FSRS under the decided grading rule, with the sources of the study page's numbers."
 
 [[source_pages]]
 source = "docs/topics/system-architecture/system-architecture.md"

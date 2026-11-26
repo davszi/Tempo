@@ -1,8 +1,8 @@
 """Figures of the study page study-fsrs-memory.html (inline SVG, dark palette).
 
-Every value drawn is copied from study-fsrs-memory.md in this folder, which
-cites results/tables.md, SUMMARY.md and results/scores.json of
-ml/experiments/2026-11-14-fsrs-memory/. build_page.py calls these functions
+Every value drawn is copied from the experiment record
+ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md, which cites
+results/tables.md and results/scores.json of that folder for each number. build_page.py calls these functions
 and writes index.md; this module writes nothing itself.
 """
 INK = "#e6edf3"; SUB = "#a9b4c2"; DIM = "#7d8896"; LINE = "#2f3b4a"; PANEL = "#121a24"; BG = "#0d1117"
