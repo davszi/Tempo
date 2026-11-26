@@ -15,10 +15,12 @@ This topic record specifies:
 2. The **grading inputs the export carries**, the earlier grading rule still implemented, and the synthetic evidence gathered while the new rule was chosen (section 3). The decided rule itself is specified in the [session grading record](../session-grading/session-grading.md).
 3. The **Stage 2 Calibration Pipeline** (tuning synthetic client hyperparameters from empirical human testing data).
 
-Status: the schema and the earlier grading rule are implemented in
-`ml/tempo_ml/simulator/grading.py`; the grading rule decided on 2026-11-16
-is specified in the [session grading record](../session-grading/session-grading.md)
-and not yet implemented (section 3). Stage 2 below is a future specification;
+Status: the schema is implemented in `ml/tempo_ml/simulator/grading.py`.
+The grading rule decided on 2026-11-16 is specified in the
+[session grading record](../session-grading/session-grading.md) and is
+implemented in that file and in the app since `52e9535` (2026-11-16);
+datasets generated before then carry grades from the earlier rule
+(section 3). Stage 2 below is a future specification;
 the package implements trait sampling hooks, not human parameter estimation,
 clustering or goodness-of-fit validation. Synthetic-only experiment results
 are owned by the [FSRS training record](../fsrs-training/fsrs-training.md).
@@ -73,6 +75,83 @@ stay as recorded.
 - `review`: Unassisted spaced-repetition test (Repeating Mode).
 - `relearning`: Spaced review following a recent blunder/lapse session.
 
+### 2.3 Observable and hidden outputs
+
+The observable boundary separates what a real app could also record about a
+player from what only the simulator knows.
+
+- **What the app records.** The app stores every move attempt as a
+  `practice_events` row of type `move_attempted`, with `is_correct` and the
+  browser-measured `response_time_ms` (`backend/store.py`, table
+  `practice_events` at line 39; `backend/practice_controller.py`,
+  `submit_move`). It grades a review from those attempts
+  (`backend/ml_controller.py`, lines 48–62). A real app therefore observes
+  each move's first attempt, which the simulator's export does not write.
+  No app-to-training export exists (section 5).
+- **Observable outputs of the generator.** `sessions.csv` (section 2.1) and
+  `repertoires.csv` (which lines each player learned and their move counts;
+  the app knows its lines).
+- **Hidden outputs.** `ground_truth.csv`, `clients.csv` and
+  `memory_weights.csv` hold simulator state: per-move recall, pass chance,
+  stability, practice count, traits and hidden FSRS-6 weights. A real app
+  never observes them.
+- **Who reads what.** The fit reads `sessions.csv` (`load_cards`) and the
+  move counts of `repertoires.csv` (`line_lengths`) only
+  (`ml/tempo_ml/fsrs/model.py`, lines 16–18 and 198–235;
+  `ml/tempo_ml/fsrs/train.py`, line 215). Its docstring states the reason:
+  only observable columns are used, so the same code works on human data.
+  The training script also reads `clients.csv`, but only the archetype
+  label, to split clients into fit, validation and test groups
+  (`train.py`, lines 219–221), and `manifest.json` for the horizon.
+  The scorer's `Truth` reads `ground_truth.csv` and the forgetting power `C`
+  of `clients.csv`, aligned with the `sessions.csv` rows
+  (`ml/tempo_ml/evaluate/metrics.py`, lines 77–89). The one exception is the
+  `true-recall` arm, which fits against the hidden per-move recall of the
+  fit clients: it is diagnostic only and unavailable for real players
+  ([FSRS training record, arms](../fsrs-training/fsrs-training.md)), and its
+  weights are never copied to `backend/fitted_global.csv` (same record,
+  durable decisions of 2026-11-13).
+- **Why the boundary matters** (reasoning from the points above, not a
+  measured result). A fit that reads only observable columns uses what a
+  real player's history could also supply, and the hidden truth then
+  measures it from outside. A fit that read hidden truth would be scored
+  against information no deployment has, which is why such arms are
+  labelled diagnostic.
+
+### 2.4 Worked example: one illustrative review
+
+Illustrative, not taken from any generated dataset. The move times, elapsed
+time, stability before the review, difficulty and practice count are chosen
+by hand; the other values are computed from them with the package's own
+functions (run on 2026-11-25 at `54c6d0c`; formula arithmetic, no
+simulator run). The line is a real catalog line: `line_id` 2565,
+`Italian Game: Scotch Gambit`, nine plies, played from White, so M = 5
+player moves (`backend/tempo_demo.sqlite`; `ml/tempo_ml/catalog.py`,
+`white_moves = (plies + 1) // 2`).
+
+| Quantity | Value | How it is obtained |
+|---|---|---|
+| Client | `synth_balanced_007` | Name format `synth_<archetype>_<i:03d>` (`simulator/practice.py`, line 114) |
+| Move events (first attempt, then retries) | 1300 ms; 1100 ms; 1250 ms; 1900 ms wrong, then 1400 ms; 1150 ms | Chosen; kept in memory only (`SessionOutcome.moves`), not written to any file |
+| Mistakes k | 1 | Move 4's first attempt was wrong |
+| `accuracy` | 0.8 | (M − k) / M = 4 / 5 |
+| `total_time_ms` | 8100 | Sum of all six attempts, retry included |
+| `t_days`, `review_status` | 3.2, `review` | Chosen |
+| `grade` | 2 (Hard) | `calculate_session_grade`: k = 1 equals the mistake limit L(5) = 1 |
+| `retrievability` | 0.956149 | `retrievability(3.2, 8.0, 0.5)`, stability 8.0 days and forgetting power C = 0.5 chosen |
+| `p_pass` | 0.982403 | `p_pass(0.956149, 5)`: chance of at most one mistake in five moves |
+| `stability_before` → `stability_after` | 8.0 → 12.715509 | `FSRSMemory.default(0.5).update(8.0, 5.0, 3.2, R, 2)`: FSRS-6 default weights, difficulty 5.0 chosen |
+| `reps_before` → `reps_after` | 3 → 4 | `next_reps(3, lapsed=False)`: Hard is not a lapse |
+| `num_moves`, `blunders`, `line_id` | 5, 1, 2565 | Hidden sidecar columns (`GROUND_TRUTH_COLUMNS`) |
+
+The `sessions.csv` row is
+`synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8`.
+
+Display names are not unique: `Italian Game: Giuoco Pianissimo` names four
+catalog lines (count in `backend/tempo_demo.sqlite` on 2026-11-25), which is
+why the package keeps names unique within one client's repertoire
+(section 2.1).
+
 ---
 
 ## 3. The Session Grading Function
@@ -93,6 +172,17 @@ implementation targets, open items and validation plan.
 Synthetic datasets and results recorded before then were graded with the
 earlier rule (section 3.2).
 
+**Which rule graded which recorded dataset.** The datasets of the
+2026-11-13 experiment (`ml/experiments/2026-11-13-fsrs-synthetic-v2/`) and
+the 2026-11-14 experiment (`ml/experiments/2026-11-14-fsrs-memory/`) were
+generated before `52e9535` and carry earlier-rule grades. The nine datasets
+of the 2026-11-16 move-recall experiment (three seeds, each with a train,
+hold-out and reduced set; `ml/experiments/2026-11-16-move-recall/dataset_MANIFEST.txt`)
+were generated with the decided rule: its SUMMARY, sections "Arms, data and
+settings" and "Source and environment", states the rule and that the merged
+code with `52e9535`'s grading function regenerates all nine byte for byte.
+None of these datasets is tracked in Git.
+
 This section keeps what belongs to the session export: the grading inputs
 the export carries (3.1), the earlier rule (3.2), the synthetic timing model
 (3.3), the synthetic clients' traits (3.4) and the synthetic evidence
@@ -109,7 +199,14 @@ cannot be regraded with the decided rule from the CSV alone. Adding these
 inputs to the export is an open item of the
 [session grading record](../session-grading/session-grading.md#63-exported-inputs).
 
-### 3.2 The earlier rule (still implemented)
+The other generated files do not close the gap. `ground_truth.csv` carries
+`num_moves` (M) and `blunders` (k), and `repertoires.csv` carries
+`num_moves`, but no generated file holds a move's first-attempt time:
+`generate.py` writes no move events, and `SessionOutcome.moves` stays in
+memory (section 5). An earlier-rule dataset therefore cannot be regraded
+with the decided rule from its files; it has to be generated again.
+
+### 3.2 The earlier rule (grades of datasets generated before 2026-11-16)
 
 Since 2026-11-16 the simulator and the app grade with the decided rule
 ([session grading, section 1](../session-grading/session-grading.md#1-scope-and-status));
@@ -316,19 +413,24 @@ owns masking and fitting.
 | File / producer | Content and interpretation |
 |---|---|
 | Offline `sessions.csv` | Exactly section 2's seven columns, chronological per client; one row per guided or unassisted session |
-| `ground_truth.csv` | Hidden row-aligned sidecar: agent/archetype/side/line ID/name/move count, simulation day/mode/status/elapsed/grade/accuracy/blunders, per-move R, clean chance, stability before/after and familiarity before/after |
+| `ground_truth.csv` | Hidden row-aligned sidecar: agent/archetype/side/line ID/name/move count, simulation day/mode/status/elapsed/grade/accuracy/blunders, per-move R, pass chance `p_pass` (`p_clean` before 2026-11-16), stability before/after and practice count `reps` before/after (called familiarity in earlier text) |
 | `clients.csv` | Traits (baseline, mu, sigma, beta, alpha, C, derived F), archetype/side, repertoire size, attendance probability and review budget; synthetic parameters, not human observations |
-| `repertoires.csv` | Agent, catalog line ID, display name, family and side-specific move count |
-| `memory_weights.csv` | Written for FSRS-hidden-memory runs: agent plus w0–w20; hidden truth, not fitted weights; see output-directory precondition below |
+| `repertoires.csv` | Agent, catalog line ID, display name, family and side-specific move count; observable (the app knows its lines), and the trainer reads M from it (section 2.3) |
+| `memory_weights.csv` | Agent plus w0–w20; hidden truth, not fitted weights. Written only for FSRS-hidden-memory runs before `54446db` (2026-11-17); since then FSRS-6 is the only hidden memory and every run writes it; see output-directory precondition below |
 | `manifest.json` | Producer/config/model/retry cap, counts, catalog content identity, CSV hashes, source/environment and elapsed generation time |
 | Backend demo CSV | Same seven header fields from `backend/synthetic_clients.py`; no truth sidecars or manifest; counts all plies rather than player's repertoire moves |
 
 Generation should use a fresh output directory when changing models or
-producing an independently identified dataset. `generate.py` conditionally
-writes `memory_weights.csv` for FSRS hidden memory, does not delete a pre-existing
-copy for multiplicative memory, and hashes every CSV already in the output
-directory into the manifest. Reusing a previous FSRS directory can therefore
-retain and hash stale hidden weights or other unrelated CSV files. This is a
+producing an independently identified dataset. At the 2026-11-15 audit
+`generate.py` conditionally wrote `memory_weights.csv` for FSRS hidden
+memory, did not delete a pre-existing copy for multiplicative memory, and
+hashed every CSV already in the output directory into the manifest. Reusing
+a previous FSRS directory could therefore retain and hash stale hidden
+weights or other unrelated CSV files. Since `54446db` the multiplicative
+memory is removed and `memory_weights.csv` is always rewritten, but the
+manifest still hashes every `*.csv` in the directory
+(`ml/tempo_ml/simulator/generate.py`, `"outputs"` in `generate`), so an
+unrelated CSV left in a reused directory is still hashed. This is a
 source-control-flow inference, not evidence that any retained historical run
 was contaminated. The manifest alone does not prove every listed file was
 produced by its latest invocation.
@@ -386,29 +488,49 @@ boundaries and example exports, not human calibration, a stable human
 identity export, retry completion or arbitrary imported CSV chronology and
 sidecar alignment. These gaps remain future work or explicit decisions.
 
+The 2026-11-25 page refactor at `54c6d0c` re-read `simulator/generate.py`,
+`simulator/grading.py`, `simulator/clients.py`, `simulator/memory/state.py`,
+`simulator/memory/fsrs.py`, `pass_chance.py`, `catalog.py`,
+`fsrs/model.py`, `fsrs/train.py`, `evaluate/metrics.py`, `backend/store.py`,
+`backend/practice_controller.py` and `backend/ml_controller.py`, and the
+three experiment summaries. It corrected the statements that the decided
+rule was not implemented, the ground-truth column list and the
+`memory_weights.csv` behaviour after `54446db`, and added sections 2.3 and
+2.4. Section 2.4's values were computed with the package functions named
+there; no generation, training or test run was made.
+
 ## Page presentation and numeric sources
 
-The authored page separates the implemented session export and grading from
-future human calibration. Inline source-authored diagrams in `index.md` use
-section 3.2 for the grading branches and section 4 for the future pipeline;
-neither claims a completed human calibration.
+The page "What the simulator records" (`review-dataset.html`, refactored
+on 2026-11-25) explains sections 2–5 for people. Its four chapters are the
+observable and hidden rows of one review (sections 2.1–2.4), the files of
+one generator run (sections 2.3 and 5), the grading inputs the export
+carries (section 3 introduction and 3.1) and the calibration plan
+(section 4). Its figures are source-authored HTML and inline SVG in
+`index.md` with the local stylesheet `review-dataset.css`; none shows
+measured data.
+
+The page no longer explains the earlier grade rule, the synthetic timing
+model, the trait table or the boundary evidence (sections 3.2–3.5): the
+explanation of the earlier rule moved to the session grading page's
+`earlier-rule` chapter, and this record keeps those facts and numbers
+unchanged.
 
 | Displayed numbers or construction | Canonical source |
 |---|---|
-| Seven telemetry columns; grade values 1/2/3/4; accuracy 0 through 1; t_days at least 0 | Section 2.1 |
-| Guided accuracy 1; rows below 1 day excluded from loss | Section 2.1 implementation clarification |
-| Decided rule summary: mistake limits 0/1/2/3 by 3 \| 4–7 \| 8–12 \| 13+; 1500 / 3500 / 8000 ms bands; 20000 ms cap; not implemented | Section 3 introduction; canonical values in the [session grading record](../session-grading/session-grading.md) sections 3.2 and 3.4 |
-| Earlier rule: any mistake gives Again; 500 / 1,800 ms after baseline subtraction | Section 3.2 |
-| Export lacks `M`, `k` and the timed-move mean needed by the decided rule | Section 3.1 |
-| Time-per-move formula; reps +1 / −2; expected mean time per move per profile at R = 1, 0.9, 0.7 and reps 0, 5 | Section 3.3; formula arithmetic at the benchmark profiles' mean traits, not measurements |
-| Trait means, standard deviations and allowed ranges; typical hesitation 549 / 819 / 1350 ms; web baseline zero | Section 3.4, from synthetic-client record sections 3.1, 4 and 9 and the system-architecture record |
-| Trait minimum–maximum per profile over 300 clients; one α at 0.1, two β at 0 | Section 3.4; measured on the 2026-11-13 run's generated `clients.csv` |
-| 76,287 clean sessions; grade shares per rule and profile; 6.5% changed; earlier 500 / 1800 ms; candidate 800 / 2100 ms (superseded by the decided bands); median baseline 302 ms | Section 3.5; measured on the 2026-11-13 run's generated data |
-| 123,891 Repeating sessions; mistakes per review 0/1/2/3/4+; accuracy shares at 0.9/0.8/0.75/0.5; one-mistake median accuracy overall and by line length; 38.4% with a mistake | Section 3.5; measured on the 2026-11-13 run's generated data |
-| Stage 2; chi-squared exponent 2 | Section 4 and its unresolved validation-method clarification |
-| 5th-percentile physical baseline estimate | Section 4.1, Physical Baseline; future calibration specification, not a completed measurement |
-| CSV illustration: 2.4 days / grade 3 / 3420 ms / accuracy 1.0; 0.5 days / grade 1 / 8940 ms / accuracy 0.75; 5.1 days / grade 4 / 1980 ms / accuracy 1.0 | Existing page's labelled illustrative rows; invented examples, not observations or grade-calculation tests, because move counts and baselines are not supplied |
+| Seven `sessions.csv` fields; grade 1 Again to 4 Easy | Section 2.1 |
+| Worked example: line 2565, 5 moves, move times 1300 / 1100 / 1250 / 1900 then 1400 / 1150 ms, 3.2 days, grade 2, 8100 ms, accuracy 0.8, retrievability 0.956149, p_pass 0.982403, stability 8.0 → 12.715509, reps 3 → 4, blunders 1 | Section 2.4; illustrative, values computed with the package's functions, not a generated row |
+| Four catalog lines named `Italian Game: Giuoco Pianissimo` | Section 2.4 |
+| What the app stores per attempt; who reads which file; diagnostic `true-recall` arm | Section 2.3 |
+| Six files of one run; rounding to four and six decimals and whole milliseconds; manifest hashes every CSV in the folder | Section 5 |
+| Decided rule implemented 2026-11-16; earlier-rule datasets of 2026-11-13 and 2026-11-14; nine decided-rule datasets of the 2026-11-16 move-recall experiment | Section 3 introduction |
+| Which file holds the move count, the mistake count and the timed-move times | Section 3.1 |
+| 5th-percentile physical move time; practice rate over reviews 1, 2, 5 and 10; 3–4 cohorts; KS tests; chi-squared not accepted; factor of a thousand from skipping the millisecond-to-second conversion | Sections 4.1 and 4.2 |
 
-The illustrative CSV block is retained verbatim during the presentation
-update. Its identifiers and numbers do not establish collected human data.
-Figure and chapter numbers are presentation identifiers.
+Earlier page versions showed three invented CSV rows
+(`synth_blitzer_01` … 2.4 days, grade 3, 3420 ms, accuracy 1.0;
+`synth_diligent_02` … 0.5 days, grade 1, 8940 ms, accuracy 0.75;
+`human_tester_01` … 5.1 days, grade 4, 1980 ms, accuracy 1.0). They were
+illustrations, not observations, and the 2026-11-25 page replaced them with
+the worked example of section 2.4. Figure and chapter numbers are
+presentation identifiers.

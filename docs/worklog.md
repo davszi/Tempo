@@ -2,6 +2,30 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Merge the rewritten "What the simulator records" page
+
+Merged `page/review-dataset` (`27a0013`, `68b668d`). The page now has four
+chapters, each opening with a slide face: one review split into its
+observable `sessions.csv` row and its hidden `ground_truth.csv` row, the
+generator's observable and hidden lanes, the grading inputs no generated
+file keeps, and the human calibration plan. The earlier grade rule's
+explanation moves to the Session grading page (`#earlier-rule`); the record
+keeps its evidence. Record corrections: the decided rule is implemented
+since `52e9535`; datasets of 2026-11-13 and 2026-11-14 used the earlier
+rule, the nine of 2026-11-16 the decided one; `reps` replaced the
+familiarity columns in `54446db`.
+
+Coordinator review: the worked example was recomputed with the package's
+functions and the seed database (R 0.956149, pass chance 0.982403,
+stability 8.0 to 12.715509, grade 2, line 2565 with five player moves);
+all faces were looked at in captures at 1600 and 390 px. Checks after the
+merge: build, `--check`, `--check-reader`, backend unittest (41 OK), `ml`
+pytest (73 passed), frontend `npm test` (18 passed), and the kit's
+slide-face and text-size browser checks at both widths. `lint --strict`
+reports one error until Session grading merges: the anchor
+`session-grading.html#earlier-rule`. The commit hash is assigned by this
+entry's landing commit.
+
 ## 2026-11-25 Restructure the site navigation for the page refactor
 
 The owner agreed on 2026-11-25 to a 15-page structure: a home overview,
