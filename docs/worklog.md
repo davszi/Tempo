@@ -2,6 +2,36 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-26 Merge the rewritten "Synthetic players" page
+
+Merged `page/synthetic-clients` (`84f8ac6`, `b7e41c4`). Eight chapters with
+slide faces: what a simulated player is, one forgetting curve for every
+move, move time, one review drawn move by move (new), FSRS hidden memory,
+the historical multiplicative memory (new, split from hidden memory), the
+benchmark profiles and the collection policy. `figures.py` (`--check`)
+imports the simulator, asserts every stated value and writes 48 SVGs
+(chapter, face and narrow layouts, each in the dark and light themes of kit
+5.2.0) with their manifest entries. Record corrections: section 9 named
+configurations that `54446db` removed; it now lists the two FSRS-memory
+configurations.
+
+Merge resolution: `docs/figures/manifest.json` conflicted with the chess
+piece entries from the Learning and Repeating merge; both sets of entries
+are kept (62 entries), and the board and architecture generators' checks
+still pass.
+
+Coordinator review: recall at 8S for decay C 0.65, 0.50 and 0.35 (0.565,
+0.590, 0.626) and the FSRS-memory update from S = 4 days for each grade
+(1.0, 10.17, 14.26, 23.22 days; difficulty 8.34, 6.67, 4.99, 3.31)
+recomputed with the simulator's functions. All eight faces looked at in
+captures at 1600 and 390 px; two minor label crowdings were accepted (the
+x3.13 label on the multiplicative face and the arrow label on the move-time
+face). Checks after the merge: build, `--check`, `--check-reader`,
+`figures.py --check`, backend (41 OK), `ml` (73 passed), frontend
+(18 passed), browser face and text-size checks. `lint --strict` errors
+left: links to the three study pages, not merged yet. The commit hash is
+assigned by this entry's landing commit.
+
 ## 2026-11-26 Add the "How FSRS models memory" page
 
 Merged `page/fsrs-memory` (`0fc8a61`). New explanation page and record

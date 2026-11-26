@@ -12,6 +12,13 @@
 
 This record specifies the behavioral, cognitive, and latency simulation engine for **Synthetic Clients** in TEMPO. Synthetic clients generate simulated practice histories (repetitions, move accuracy, and move hesitation times) across opening lines to train and calibrate the Review Planner and FSRS without cold-start dependencies on human user data.
 
+Why they exist: training data is synthetic before any human data exists. That
+use of synthetic clients is a settled project decision
+([project context, section 7](../../PROJECT_CONTEXT.md#7-training-data-synthetic-clients)).
+How a client is built, below, is the current specification and implementation;
+it is not a settled product decision, and which human patterns it should
+reproduce remains open there.
+
 Status: the demo specification below is implemented by the offline package
 `ml/tempo_ml/` with the additions and limits in section 6. It defines a
 synthetic model; its realism for human players has not been validated.
@@ -26,7 +33,7 @@ Stage 2 human calibration is future work, not a completed measurement.
    - **Hesitation Time:** Total latency in milliseconds, comprising physical motor baseline and cognitive search latency.
 2. **Effort Decoupled from Accuracy:** Cognitive effort ($\beta$) influences hesitation and cognitive strain, but does **not** directly boost accuracy. Move accuracy is governed purely by memory Retrievability ($R$).
 3. **Practice Fluency Decay:** Repeated successful reviews of an opening line reduce cognitive hesitation toward physical baseline latency via a dedicated practice multiplier ($m_{\text{practice}}$).
-4. **Soft Penalty on Blunder:** A mistake or blunder during Repeating Mode decrements accumulated familiarity by a 2-step penalty rather than hard-resetting all motor automaticity to zero.
+4. **Soft Penalty on Blunder:** A mistake or blunder during Repeating Mode decrements accumulated familiarity by a 2-step penalty rather than hard-resetting all motor automaticity to zero. Implementation since 2026-11-16: the penalty applies after a review graded Again, not after every mistake (section 3.5).
 5. **Context Penalties Deferred:** Position-specific multipliers ($m_{\text{depth}}$ and $m_{\text{sharpness}}$) are formally specified as future extensions and omitted from the initial demo.
 
 ---
@@ -58,6 +65,19 @@ $$R(t, S) = \left(1 + F \cdot \frac{t}{S}\right)^{-C}$$
 - $S$: Current memory stability of the opening line (days until $R = 0.9$).
 - $C$: Personal forgetting curve decay power.
 - $F$: Calibration factor satisfying $F = 0.9^{-1/C} - 1$.
+
+Arithmetic from `simulator/memory/state.py` (`retrievability`, lines 17–24),
+not a measurement: at $t = S$ every client has $R = 0.9$, whatever its $C$.
+The decay power shapes the tail after that point:
+
+| $C$ (benchmark profile) | $F$ | $R$ at $t = 2S$ | $R$ at $t = 4S$ | $R$ at $t = 8S$ |
+|---|---|---|---|---|
+| 0.65 (Fast / Impulsive) | 0.176 | 0.822 | 0.707 | 0.565 |
+| 0.50 (Balanced / Average) | 0.235 | 0.825 | 0.718 | 0.590 |
+| 0.35 (Diligent / Deliberate) | 0.351 | 0.830 | 0.736 | 0.626 |
+
+A larger $C$ therefore means faster forgetting once a line is overdue; before
+$t = S$ the three curves almost coincide.
 
 ---
 
@@ -94,6 +114,24 @@ $$\text{total\_hesitation\_ms} = (\text{raw\_hesitation} \times 1000) \times \te
 - **At high repetition ($reps \gg 1$):** $m_{\text{practice}} \to 0 \implies \text{total\_hesitation\_ms} \to 0$. The move executes at pure motor baseline ($\text{baseline\_ms}$).
 - **Under forgetting ($t \gg S, R \ll 1$):** $\text{cognitive\_strain}$ exponentially amplifies hesitation scaled by client effort $\beta$.
 
+#### Distribution of one attempt's time
+
+Arithmetic from the formula, not a measurement. Given $R$ and familiarity
+$n$ (reps), the time minus the baseline is log-normal: $T - b = K H$ with
+$K = 1000\,e^{\beta(1-R)}/(1+\alpha n)$. Its median is
+$b + K e^{\mu}$, its mean $b + K e^{\mu + \sigma^2/2}$, and its quantile $q$
+is $b + K e^{\mu + \sigma z_q}$ with $z_q$ the standard normal quantile.
+For the balanced profile's mean traits (section 4):
+
+| State | 10% quantile | Median | 90% quantile | Mean |
+|---|---|---|---|---|
+| New line, $R = 1$, $n = 0$ | 790 ms | 1,119 ms | 1,667 ms | 1,187 ms |
+| Faded line, $R = 0.5$, $n = 0$ | 1,108 ms | 1,650 ms | 2,554 ms | 1,762 ms |
+| Practised line, $R = 0.9$, $n = 4$ | 571 ms | 752 ms | 1,055 ms | 790 ms |
+
+Nothing in these values is fitted to people; how human move times are
+distributed in Repeating Mode has not been measured.
+
 ---
 
 ### 3.5 Practice Accumulation & Lapse Transitions
@@ -119,6 +157,36 @@ was a lapse.
 | $\beta$ (Effort) | 0.4 | 1.0 | 2.2 |
 | $\alpha$ (Practice rate) | 0.35 | 0.25 | 0.20 |
 | $C$ (Decay) | 0.65 | 0.50 | 0.35 |
+
+Implemented identically as `ARCHETYPES` in `simulator/clients.py`
+(lines 83–87). Derived values, arithmetic from the formulas of sections 3.2
+and 3.4, not measurements:
+
+| Derived value | Fast / Impulsive | Balanced / Average | Diligent / Deliberate |
+|---|---|---|---|
+| Median raw hesitation $e^{\mu}$ | 0.549 s | 0.819 s | 1.350 s |
+| Strain $e^{\beta(1-R)}$ at $R = 0.5$ | 1.221 | 1.649 | 3.004 |
+| Practice multiplier at $n = 4$ | 0.417 | 0.500 | 0.556 |
+| Mean first-attempt time, $R = 1$, $n = 0$ | 827 ms | 1,187 ms | 1,815 ms |
+| Mean first-attempt time, $R = 0.9$, $n = 0$ | 852 ms | 1,280 ms | 2,168 ms |
+| Mean first-attempt time, $R = 0.5$, $n = 0$ | 962 ms | 1,762 ms | 4,691 ms |
+
+The [session grading rule](../session-grading/session-grading.md) calls a
+review's timed moves fast below a mean of 1,500 ms and slow above 3,500 ms
+(`simulator/grading.py`, lines 22–25). Against those bounds, the mean first
+attempt of the Fast profile lies in the fast band at every listed $R$; the
+Balanced profile's lies in the fast band at $R = 1$ and $R = 0.9$ and in the
+normal band at $R = 0.5$; the Diligent profile's lies in the normal band at
+$R = 1$ and $R = 0.9$ and in the slow band at $R = 0.5$. This compares expected single
+times with bounds on a mean of several times; it is not a measured grade
+distribution.
+
+The generator does not use the archetypes exactly: `build_plans`
+(`simulator/practice.py`, lines 100–132) samples each client's traits from
+`TraitDistribution.diagonal` around its archetype with the standard
+deviations of section 9, clamped to the trait bounds (`clamp_traits`,
+`simulator/clients.py`, lines 92–101). Each configured population has 100
+clients per archetype (20 in the hold-out configuration).
 
 ---
 
@@ -175,6 +243,60 @@ owns fitting, evaluation and historical results.
   `TraitDistribution` supplies bounded multivariate-normal sampling as a
   calibration hook; no parameter-estimation or human-fit validation pipeline
   is implemented in `ml/tempo_ml/`.
+
+### Specification versus implementation
+
+Checked against the source at `54c6d0c` on 2026-11-25 by reading it; no
+simulator run. "Same" means the code computes what sections 2–5 specify.
+
+| Element | Specification (sections 2–5) | `ml/tempo_ml/simulator/` | Relation |
+|---|---|---|---|
+| Traits and bounds | Section 3.1: baseline 150–500 ms, $\alpha$ 0.1–0.5, $\sigma > 0$, $\beta \ge 0$, $C > 0$ | `clients.py` lines 33–34 and 57–69 (`ClientTraits`) | Same |
+| Forgetting curve | Section 3.2 | `memory/state.py` lines 17–24 (`retrievability`) | Same |
+| Move recall | Section 3.3: correct with probability $R$ | `recall.py` line 87; one $R$ for every move of the line (`clients.py` lines 287–289) | Same; per-line $R$ is the package's reading |
+| Retry after a wrong move | Section 3.3: retracted and retried | `recall.py` lines 30 and 80–92: at most five attempts | Differs: cap added; a failed fifth attempt is unresolved (above) |
+| Move time | Section 3.4 | `recall.py` lines 53–77 (`sample_move_time_ms`) | Same; every attempt draws its own time with the same $R$ and reps |
+| Context multipliers | Section 5, deferred | Not implemented | Deferred in both |
+| Familiarity | Section 3.5: +1, or minus 2 with floor 0 | `memory/state.py` lines 14 and 27–31 (`next_reps`) | Same rule; the lapse is a review graded Again since 2026-11-16 |
+| Stability and difficulty | Not specified | `memory/fsrs.py` (`FSRSMemory`), section 7 | Addition |
+| Session grade | Not specified here; owned by the session grading record | `grading.py` lines 22–83 (`calculate_session_grade`) | Implements that record's rule |
+| Learning sessions | Not specified | `clients.py` lines 241–269: every move correct, times at $R = 1$ | Addition |
+| Archetypes | Section 4 | `clients.py` lines 83–87 (`ARCHETYPES`) | Same values |
+| Trait spread and population | Not specified | `clients.py` lines 104–135 (`TraitDistribution`); `practice.py` lines 45–50 and 100–132 | Addition |
+| Collection policy | Not specified | `practice.py` (section 9) | Addition |
+
+### Worked session: one review move by move
+
+A constructed example for the page, computed with the package's functions
+(`sample_move_time_ms` arithmetic, `calculate_session_grade`,
+`FSRSMemory.update`, `next_reps`); not a simulator run. The draws are chosen,
+not sampled: each first-attempt recall draw $u$ is correct when $u < R$, and
+each time is the stated quantile $q$ of the balanced profile's time
+distribution (section 3.4).
+
+Setup: balanced profile mean traits, a line of 6 player moves, stability
+$S = 4$ days, difficulty $D = 5$, familiarity 2, reviewed after 4 days, so
+every move has $R = 0.9$. FSRS memory uses the FSRS-6 default weights with
+$w_{20} = C = 0.5$, as in the worked example of section 7.
+
+| Move | Draw $u$ | Result | Time quantile | Time |
+|---|---|---|---|---|
+| 1 | 0.42 | correct | 0.50 | 903 ms |
+| 2 | 0.77 | correct | 0.35 | 817 ms |
+| 3 | 0.95 | wrong, retracted | 0.80 | 1,145 ms |
+| 3, retry | 0.31 | correct | 0.65 | 1,004 ms |
+| 4 | 0.18 | correct | 0.60 | 968 ms |
+| 5 | 0.63 | correct | 0.25 | 761 ms |
+| 6 | 0.55 | correct | 0.50 | 903 ms |
+
+Outcome: one first-attempt mistake, which is the mistake limit for 6 moves
+($L(6) = 1$), so the grade is Hard whatever the pace. Had move 3 been right
+at once, the mean of the timed moves 2–6 would be 919 ms, below the 1,500 ms
+fast bound, and the grade would be Easy. The session row records
+`total_time_ms` 6,500 (every attempt, the retry included) and `accuracy`
+0.833 (5 of 6 first attempts). Hidden memory: $S$ 4 → 10.2 days, $D$ 5 →
+6.67, familiarity 2 → 3. The collection policy then sets the next interval
+to 1.2 times the previous one, times noise (section 9).
 
 The separate `backend/synthetic_clients.py` is a demo telemetry generator,
 not this package: it counts all plies, uses the backend scheduler and one
@@ -330,8 +452,12 @@ side and the configured minimum move count. It does not apply the app's
 leaf-line rule. [Catalog & data](../catalog-data/catalog-data.md) owns tables,
 catalog provenance and app learnability.
 
-The four `ml/configs/*memory*.json` files configure the following values,
-which are synthetic settings, not measured human traits:
+The two configuration files `ml/configs/fsrs-memory.json` and
+`ml/configs/fsrs-memory-holdout.json` set the following values, which are
+synthetic settings, not measured human traits. They repeat the
+`GenerationConfig` defaults (`simulator/practice.py`, lines 29–50) except
+the hold-out seed and size. Until 2026-11-16 two further files configured the
+multiplicative memory; `54446db` removed them.
 
 | Setting | Main / hold-out value |
 |---|---|
@@ -343,7 +469,7 @@ which are synthetic settings, not measured human traits:
 | Per-client active-day probability | Uniform 0.50–0.95 |
 | Interval noise sigma; interval cap | 0.35; 365 days |
 | Trait standard deviations: baseline, mu, sigma, beta, alpha, C | 25 ms, 0.15, 0.05, 0.2, 0.04, 0.05 |
-| Memory | multiplicative by default; FSRS configs set `memory = fsrs` |
+| Memory | FSRS only; per-client weight noise 0.15 (`fsrs_weight_noise`, no config field) |
 
 Families are permuted uniformly. The pool may extend beyond the sampled
 family count to get enough lines; name deduplication or a small pool may
@@ -357,6 +483,16 @@ Again resets the base interval to one day. Hard/Good/Easy multiply the
 previous interval by 1.2/2.5/3.5, with minimum base intervals of one day for
 Hard/Good and two for Easy. Log-normal noise then applies, followed by the
 configured cap. This is a data-collection policy, not FSRS scheduling.
+Code: `practice.py`, lines 25 and 135–140.
+
+Arithmetic, without the noise: a line's first interval multiplies the
+default previous interval of one day. Repeated Good reviews give 2.5, 6.25,
+15.6, 39.1, 97.7 and 244.1 days, then the 365-day cap; repeated Easy reviews
+give 3.5, 12.25, 42.9 and 150.1 days, then the cap; repeated Hard reviews
+give 1.2, 1.44, 1.73, 2.07 and 2.49 days. The noise multiplies each interval
+by a log-normal factor whose middle two thirds lie between 0.70 and 1.42
+($e^{\pm 0.35}$), and the noisy interval is the one the next review
+multiplies, so real sequences wander from these paths.
 
 `build_plans` separates client, policy and weight random streams; `generate`
 uses scheduling seeds derived from `[seed, 1]`. `build_population` is an
@@ -410,6 +546,11 @@ their own records; no additional ML topic is needed for the inspected package.
 | Package/simulator/memory `__init__.py` files | Exports and package scope; app runtime planner is separate |
 | `ml/configs/*.json`; `test_simulator.py`, `test_memory_models.py` | Sections 4, 7 and 9; inspected formula/trait/state/catalog/deterministic generation/hidden-model assertions |
 
+On 2026-11-25 the page refactor rechecked every constant the page shows
+against the source at `54c6d0c` (sections 3.2, 3.4, 4, 6, 7 and 9), and
+corrected the configuration list of section 9, which still named the removed
+multiplicative configs.
+
 Verified implementation facts come from source inspection. Tests were read,
 not executed. They bound attempt counts without proving the final attempt
 successful, so the retry discrepancy remains. No generation, training,
@@ -418,21 +559,45 @@ byte-identity results retain their original evidence scope.
 
 ## Page presentation and numeric sources
 
-The authored page presents memory and recall before latency, followed by the
-benchmark profiles. Its existing public section and figure anchors remain.
-Inline diagrams are source-authored in `index.md`: the memory diagram uses
-sections 3.2, 3.3, 3.5 and 6; the latency diagram uses section 3.4. They show
-model construction, not human measurements.
+The page (`index.md`, 2026-11-26 refactor) has eight chapters in this order:
+overview, recall from one forgetting curve, move time, one review move by
+move, FSRS hidden memory, the historical multiplicative memory, benchmark
+profiles and the collection policy. Public chapter ids `overview`,
+`memory-dynamics`, `hidden-memory`, `hesitation-model`, `archetypes` and
+`collection-policy` and the older anchors kept as empty spans remain; the
+chapters `session-walkthrough` and `multiplicative-memory` are new.
 
-| Displayed numbers or construction | Canonical source |
+Figures: `docs/topics/synthetic-clients/figures.py` draws all eight from the
+simulator's code (it imports `ml/tempo_ml/simulator/`) and asserts every
+value the page states. It writes, per figure, a chapter drawing
+`docs/figures/synthetic-clients-<name>.svg`, a slide-face drawing
+`-face.svg` (cropped, annotated or redrawn for the face's title) and a
+narrow layout `-narrow.svg`, each with a `.light.svg` twin, and their
+entries in `docs/figures/manifest.json`. Regenerate from the repository
+root with the app environment:
+
+    python docs/topics/synthetic-clients/figures.py
+    python docs/topics/synthetic-clients/figures.py --check   # fails when a file on disk differs
+
+`synthetic-clients.css` switches each figure to its narrow layout below
+760 px so labels stay at 11 px or more. The figures show formula values and
+configured settings, not simulation output or human measurements.
+
+| Displayed numbers | Canonical source |
 |---|---|
-| R at 0 and 1; S at 90% recall; calibration factor 0.9; clean chance R^M | Sections 3.2, 3.3 and 6 |
-| Milliseconds conversion 1000; practice multiplier 1/(1 + alpha n); familiarity +1 / minus 2 with floor 0 | Sections 3.4 and 3.5 |
-| Guided R = 1; test after three minutes; five-attempt cap | Section 6 |
-| Hidden-memory growth ×2.83 at R = 0.9 and ×5.08 at R = 0.5; lapse ×0.3 with one-day floor; 21 sampled FSRS weights | Section 7 |
-| Pass rates 58.2% (multiplicative) and 38.4% (FSRS memory); 91 versus 82 families | Section 7, from the 2026-11-13 and 2026-11-14 experiment records |
-| Worked example: C = 0.5, 6 moves, S = 4 and 40 days, t = 4 and 8, D = 5 and 9; resulting R, pass chances, new S, factors and D; first-exposure S and D per grade | Section 7, worked example; computed with the package's update functions and FSRS-6 default weights, not a simulation result |
-| Profile baselines 220/300/380 ms; beta 0.4/1.0/2.2; C 0.65/0.50/0.35 | Section 4 |
+| $R = 0.9$ at $t = S$; tail values 0.565 / 0.590 / 0.626 at $8S$ for $C$ 0.65 / 0.50 / 0.35 | Section 3.2 |
+| Time formula; balanced medians 752 / 1,119 / 1,650 ms and means 790 / 1,187 / 1,762 ms in the three states; baseline 300 ms; 1000 ms per s | Sections 3.4 and 4 |
+| Grade bounds 1.5 s and 3.5 s; mistake limit 1 for 6 moves | Session grading record, section 3; `simulator/grading.py` lines 22–36 |
+| Familiarity +1, minus 2 with floor 0 | Section 3.5 |
+| Worked session: draws 0.42, 0.77, 0.95, 0.31, 0.18, 0.63, 0.55; times 903, 817, 1,145, 1,004, 968, 761, 903 ms; mean 919 ms if clean; total 6,500 ms; accuracy 0.833; $S$ 4 → 10.2 days, $D$ 5 → 6.67, familiarity 2 → 3; five-attempt cap | Section 6, worked session and implementation bullets |
+| FSRS first-exposure $S$ 0.21 / 1.29 / 2.31 / 8.30 days and $D$ 6.41 / 5.11 / 2.12 / 1.00; review from $S$ = 4: 1.0 / 10.2 / 14.3 / 23.2 days, $D$ 8.34 / 6.67 / 4.99 / 3.31; weight noise 0.15; 21 weights; $w_{20}$ range 0.1–0.8; one-day floor | Section 7 and its worked example |
+| Multiplicative ×2.83 at $R$ 0.9, ×5.08 at $R$ 0.5, ×3.13 late, lapse ×0.3; FSRS factors ×3.57, ×2.54, ×5.81, ×1.86, ×5.63, ×2.75 and 0.25 (the 1.0-day floor over 4 days); $R$ 0.825 at 8 days | Section 7, worked example (the 0.25 is arithmetic from its table) |
+| Pass rates 58.2% (multiplicative) and 38.4% (FSRS memory); 91 and 82 families | Section 7, from `ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md` and `ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md` |
+| Profile traits; derived medians 0.55 / 0.82 / 1.35 s; mean first-attempt times 827 / 962, 1,187 / 1,280 / 1,762, 1,815 / 2,168 / 4,691 ms; strain 3.0 at $R$ 0.5 for Diligent | Section 4 |
+| Trait spread 25 ms, 0.15, 0.05, 0.2, 0.04, 0.05; baseline range 150–500 ms; 100 players per profile, 20 in hold-out | Sections 3.1, 4 and 9 |
+| Collection settings: repertoire 15–40 lines, 2–6 families, at least 2 moves, attendance 0.50–0.95, budget 8–30, 1–3 new lines, 180 days, start 0.3–0.7, 3-minute and 1-minute gaps; seeds 20261111 / 20261112 | Section 9 |
+| Interval factors 1.2 / 2.5 / 3.5, minimum 1 or 2 days, noise $\sigma$ 0.35, middle two thirds 0.70–1.42, cap 365 days; noise-free ladders | Section 9 |
 
-These are formula constants and configured/modelled values, not measured
-human results; the two pass rates are synthetic experiment measurements. Figure and chapter numbers are presentation identifiers.
+These are formula constants, configured settings and arithmetic, not
+measured human results; only the two pass rates are synthetic experiment
+measurements. Figure and chapter numbers are presentation identifiers.

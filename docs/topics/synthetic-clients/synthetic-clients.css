@@ -1,0 +1,20 @@
+/* Synthetic players page: each figure ships a wide and a narrow SVG layout
+   (docs/topics/synthetic-clients/figures.py). The figure box is a size
+   container and shows the layout that keeps every label at 11 px or more.
+   Declarations are !important, as the kit asks of local classes used on
+   slide faces, so page-wide rules cannot change them. */
+.sc-fig {container-type:inline-size!important;width:100%!important;}
+.sc-fig .sc-n {display:none!important;}
+.sc-fig svg {display:block!important;width:100%!important;height:auto!important;margin:0!important;}
+@container (max-width: 759.98px) {
+  .sc-fig .sc-w {display:none!important;}
+  .sc-fig .sc-n {display:block!important;max-width:520px!important;}
+  /* A stacked face pads its canvas by 18 px; the narrow drawing takes 12 px of
+     each side back so its smallest labels stay above 11 px at a 390 px screen. */
+  .slide-canvas .sc-fig .sc-n {margin:0 -12px!important;width:calc(100% + 24px)!important;}
+}
+
+/* On a face the wide drawing fills the area between the title and the scope line. */
+.slide-main > .sc-fig {flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;}
+.slide-main > .sc-fig > .sc-w {flex:1 1 auto!important;min-height:0!important;}
+.slide-main > .sc-fig > .sc-w > svg {height:100%!important;max-height:100%!important;}

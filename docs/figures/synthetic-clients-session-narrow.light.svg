@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 760" width="340" height="760" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>One constructed review of a 6-move line at R 0.9 by the balanced profile: each move&#x27;s recall draw and time; move 3&#x27;s first draw, 0.95, is above 0.9, so the move is taken back and retried. One mistake reaches the limit for 6 moves, so the grade is Hard; total time 6,500 ms, accuracy 0.833; hidden stability grows from 4 to 10.2 days.</title>
+<text x="10" y="22" font-size="14" fill="#1f2328" font-weight="600">Line of 6 moves · R 0.9 for each</text>
+<text x="10" y="42" font-size="13.5" fill="#59636e">draw u: right when u &lt; 0.9</text>
+<text x="48" y="70" font-size="13.5" fill="#656d76">recall draw</text>
+<text x="200" y="70" font-size="13.5" fill="#656d76">time</text>
+<text x="10" y="108" font-size="15" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">1</text>
+<rect x="48" y="94" width="120" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="156" y="94" width="12" height="18" fill="#cf222e" fill-opacity="0.35"/>
+<path d="M156 90L156 116" stroke="#656d76" stroke-width="1.2" fill="none"/>
+<circle cx="98.4" cy="103" r="6" fill="#0f9a8c"/>
+<text x="48" y="132" font-size="13.5" fill="#0f9a8c">u 0.42 right</text>
+<rect x="200" y="94" width="97.8" height="18" rx="3" fill="#0f9a8c" fill-opacity="0.75"/>
+<text x="200" y="132" font-size="13.5" fill="#59636e" font-family="IBM Plex Mono,monospace">903 ms</text>
+<text x="10" y="170" font-size="15" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">2</text>
+<rect x="48" y="156" width="120" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="156" y="156" width="12" height="18" fill="#cf222e" fill-opacity="0.35"/>
+<path d="M156 152L156 178" stroke="#656d76" stroke-width="1.2" fill="none"/>
+<circle cx="140.4" cy="165" r="6" fill="#0f9a8c"/>
+<text x="48" y="194" font-size="13.5" fill="#0f9a8c">u 0.77 right</text>
+<rect x="200" y="156" width="88.5" height="18" rx="3" fill="#0f9a8c" fill-opacity="0.75"/>
+<text x="200" y="194" font-size="13.5" fill="#59636e" font-family="IBM Plex Mono,monospace">817 ms</text>
+<text x="10" y="232" font-size="15" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">3</text>
+<rect x="48" y="218" width="120" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="156" y="218" width="12" height="18" fill="#cf222e" fill-opacity="0.35"/>
+<path d="M156 214L156 240" stroke="#656d76" stroke-width="1.2" fill="none"/>
+<circle cx="162" cy="227" r="6" fill="#cf222e"/>
+<text x="48" y="256" font-size="13.5" fill="#cf222e">u 0.95 wrong</text>
+<rect x="200" y="218" width="124" height="18" rx="3" fill="#cf222e" fill-opacity="0.75"/>
+<text x="200" y="256" font-size="13.5" fill="#59636e" font-family="IBM Plex Mono,monospace">1,145 ms</text>
+<text x="10" y="294" font-size="15" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">3</text>
+<rect x="48" y="280" width="120" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="156" y="280" width="12" height="18" fill="#cf222e" fill-opacity="0.35"/>
+<path d="M156 276L156 302" stroke="#656d76" stroke-width="1.2" fill="none"/>
+<circle cx="85.2" cy="289" r="6" fill="#0f9a8c"/>
+<text x="48" y="318" font-size="13.5" fill="#0f9a8c">u 0.31 right</text>
+<rect x="200" y="280" width="108.7" height="18" rx="3" fill="#0f9a8c" fill-opacity="0.75"/>
+<text x="200" y="318" font-size="13.5" fill="#59636e" font-family="IBM Plex Mono,monospace">1,004 ms</text>
+<text x="10" y="356" font-size="15" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">4</text>
+<rect x="48" y="342" width="120" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="156" y="342" width="12" height="18" fill="#cf222e" fill-opacity="0.35"/>
+<path d="M156 338L156 364" stroke="#656d76" stroke-width="1.2" fill="none"/>
+<circle cx="69.6" cy="351" r="6" fill="#0f9a8c"/>
+<text x="48" y="380" font-size="13.5" fill="#0f9a8c">u 0.18 right</text>
+<rect x="200" y="342" width="104.8" height="18" rx="3" fill="#0f9a8c" fill-opacity="0.75"/>
+<text x="200" y="380" font-size="13.5" fill="#59636e" font-family="IBM Plex Mono,monospace">968 ms</text>
+<text x="10" y="418" font-size="15" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">5</text>
+<rect x="48" y="404" width="120" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="156" y="404" width="12" height="18" fill="#cf222e" fill-opacity="0.35"/>
+<path d="M156 400L156 426" stroke="#656d76" stroke-width="1.2" fill="none"/>
+<circle cx="123.6" cy="413" r="6" fill="#0f9a8c"/>
+<text x="48" y="442" font-size="13.5" fill="#0f9a8c">u 0.63 right</text>
+<rect x="200" y="404" width="82.4" height="18" rx="3" fill="#0f9a8c" fill-opacity="0.75"/>
+<text x="200" y="442" font-size="13.5" fill="#59636e" font-family="IBM Plex Mono,monospace">761 ms</text>
+<text x="10" y="480" font-size="15" fill="#1f2328" font-weight="600" font-family="IBM Plex Mono,monospace">6</text>
+<rect x="48" y="466" width="120" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="156" y="466" width="12" height="18" fill="#cf222e" fill-opacity="0.35"/>
+<path d="M156 462L156 488" stroke="#656d76" stroke-width="1.2" fill="none"/>
+<circle cx="114" cy="475" r="6" fill="#0f9a8c"/>
+<text x="48" y="504" font-size="13.5" fill="#0f9a8c">u 0.55 right</text>
+<rect x="200" y="466" width="97.8" height="18" rx="3" fill="#0f9a8c" fill-opacity="0.75"/>
+<text x="200" y="504" font-size="13.5" fill="#59636e" font-family="IBM Plex Mono,monospace">903 ms</text>
+<rect x="4" y="522" width="332" height="54" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="16" y="544" font-size="14" fill="#bc5c00" font-weight="600">1 mistake = limit for 6 moves</text>
+<text x="16" y="564" font-size="13.5" fill="#59636e">grade Hard</text>
+<rect x="4" y="584" width="332" height="54" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="16" y="606" font-size="14" fill="#1f2328" font-weight="600">row: total_time_ms 6,500</text>
+<text x="16" y="626" font-size="13.5" fill="#59636e">accuracy 0.833</text>
+<rect x="4" y="646" width="332" height="54" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="16" y="668" font-size="14" fill="#1f2328" font-weight="600">hidden S 4 → 10.2 days</text>
+<text x="16" y="688" font-size="13.5" fill="#59636e">D 5 → 6.67 · familiarity 2 → 3</text>
+</svg>
