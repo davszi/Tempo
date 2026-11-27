@@ -2,6 +2,38 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-27 Upgrade the kit to 5.8.0
+
+At the owner's request: moved the `.docs-kit` pin from `b176311` (`v5.6.1`)
+to `679c4bf` (`v5.8.0`, on the kit's `origin/main`). 5.7.0 needs no
+migration step; `requirements.txt` is unchanged.
+
+- 5.8.0 opening decision: no topic page has text before its first chapter,
+  so strict lint gives no "word(s) stand before the first chapter" warning
+  and no page needs `opening = "keep"` or a restructure. The release notes
+  predicted this for Tempo.
+- 5.7.0 changes checked against the project: no `[theme_colors]` table, so
+  the site and generated figures keep the kit's colours; the page generators
+  still pass `--check` under the tighter figure palette check; the browser
+  check `docs/site/checks/browser_checks.cjs` and the pages use none of the
+  removed reader hooks and no fold title that starts with "(open) ".
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v5.6.1/` to `blob/v5.8.0/`. Of the cited guides only
+  `rules/site/authoring.md` changed; its **Generated figures** section still
+  holds the quoted sentence, and the other cited files are unchanged.
+
+Checks: before the move, build and `lint --strict` pass (0 warnings). After
+it, `docsite.py check` passes all five steps (build, strict lint, trial
+publish, page generators, backend tests 41 OK) and `--check-reader` passes
+(15 reader pages). The browser check passes on the lessons page at 1600
+and 390 px: nine chapters with one slide face each, no small text, no
+horizontal overflow and no broken image. In the captures the new icon row,
+the floating stepper ("1 of 9") and the Full chapter row show at 1600 px.
+At 390 px "Continue reading" sits just above the stepper, as the kit's
+reader styles intend, and covers the last lines of a chapter's opening view
+until the reader scrolls. The commit hash is assigned by this entry's
+landing commit.
+
 ## 2026-11-26 Lead the lessons page with four lessons; mark the refactor done
 
 Merged `page/lessons-2` (`150967b`). At the owner's request the lessons page
