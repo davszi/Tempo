@@ -73,7 +73,7 @@ export function MemCard({ line }: { line: RepertoireLine }) {
   const due = isDue(line, now);
   return <div className={`mcard ${due ? "due" : ""}`}><Ring line={line} />
     <span className="mc-text"><b><LineTitle line={line} /></b><small>{line.opening_family} · {sideName(line.family_side)}</small><DueChip line={line} /></span>
-    <button className={`btn sm ${due ? "primary" : "ghost"}`} onClick={() => void startReview(line.line_id)}>{due ? "Review" : "Practise"}</button></div>;
+    <button className={`btn sm ${due ? "primary" : "ghost"}`} onClick={() => void startReview(line.line_id)}>{due ? "Review" : "Review early"}</button></div>;
 }
 
 /** The same line as a full-width row, used in the review queue. */

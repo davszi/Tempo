@@ -2,6 +2,10 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-27 Allow early first reviews
+
+A selected line can receive its first graded review before its scheduled time. The review saves the grade, initializes memory and schedules the next review. Unhinted practice remains ungraded. Locally, 41 backend tests, 18 frontend tests and the frontend build passed. Hosted deployment remains to be verified.
+
 ## 2026-11-27 Upgrade the kit to 5.8.0
 
 At the owner's request: moved the `.docs-kit` pin from `b176311` (`v5.6.1`)

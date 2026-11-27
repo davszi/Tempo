@@ -251,7 +251,7 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 
 **Finishing a Repeating review.** With the last move, the server grades the review as Again, Hard, Good or Easy, updates the line's memory state and sets its next review date, all in the same save as that last move. <a href="session-grading.html">Grading a review</a> explains how the attempts become a grade, and <a href="fsrs-memory.html">How FSRS models memory</a> explains how the grade sets the next date. Choosing to learn the line again after a mistake also finishes the review: it is saved as Again and rescheduled before Learning starts.
 
-**Finishing a Learning session.** The first time you complete a line in Learning, it joins your repertoire. Its first review is due at 04:00 on your next local day, so the line gets a night before it is tested. Until then the app offers practice without hints, which does not change the schedule. Learning a line again later does not reset its schedule.
+**Finishing a Learning session.** The first time you complete a line in Learning, it joins your repertoire. Its first review is due at 04:00 on your next local day, so the line gets a night before it is tested. You can review early for a grade, or practise without hints without changing the schedule. Learning a line again later does not reset its schedule.
 
 **Starting a review.** Start review saves which line the planner suggested; the planner picks the line that has been due the longest. When nothing is due the app says so rather than pulling a future line forward, and with an empty repertoire it sends you to Learning.
 

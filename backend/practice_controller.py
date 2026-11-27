@@ -90,7 +90,7 @@ class PracticeController:
         with self.lock:
             with self.store.transaction() as db:
                 row = db.execute(
-                    """SELECT f.family_side, p.next_review_at, p.fsrs_state FROM player_lines AS p
+                    """SELECT f.family_side FROM player_lines AS p
                        JOIN opening_lines AS o USING (line_id)
                        JOIN opening_families AS f USING (family_id)
                        WHERE p.player_id = ? AND p.line_id = ?""",
@@ -98,11 +98,6 @@ class PracticeController:
                 ).fetchone()
             if row is None:
                 raise LookupError("This line is not in your repertoire")
-            # The first review sets the line's memory, so it waits for the player's next day;
-            # until then the line can only be practised in Learning, which leaves the schedule alone.
-            if (self.ml.engine.stability_days(row["fsrs_state"]) is None
-                    and datetime.fromisoformat(row["next_review_at"]) > self.now()):
-                raise ValueError("The first review of this line opens on your next day; practise it without hints until then")
             return self._open_line(player_id, line_id, "repeating", row["family_side"])
 
     def abandon_review(self, player_id, session_id):
