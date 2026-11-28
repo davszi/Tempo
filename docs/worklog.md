@@ -2,6 +2,63 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-28 Upgrade the kit to 5.10.0
+
+At the owner's request: moved the `.docs-kit` pin from `679c4bf` (`v5.8.0`)
+to `eb9086d` (`v5.10.0`, on the kit's `origin/main`) in `3a1dba9`, following
+the kit's single migration guide, `.docs-kit/docs/topics/releases/migration.md`.
+`requirements.txt` is unchanged.
+
+- Router: `AGENTS.md` gains the row for discussing a feature, an experiment
+  or a change of direction before work starts, before the row for assigning
+  work, and its upgrade row now names the one migration guide instead of the
+  removed per-version guides. Its rows now match the starter router's rows.
+- Links to removed guides: no current project file links a per-version
+  migration guide, so lint gives no such note. Older worklog entries keep
+  their links as written.
+- Sidebar: every page now ends its menu with the repository link and the kit
+  line ("Built with the documentation kit 5.10.0" and the build time), every
+  menu group can be closed and opened again, and the menu starts with
+  "Open work" and the number of lines in `docs/open/OPEN.md` (15). The site
+  is public and not locked, so the entry shows by default; the open-work list
+  was already published as a Reference page, so the entry exposes nothing new.
+- Folds: the one `dead-end` fold, "The compared rules in numbers" on the
+  session grading page, is now labelled "Not chosen"; it stays as it is.
+- New lint notes: the home page's Figure 1 was never cited, so the text that
+  introduces the practice loop now links it. The other notes are the
+  worklog's historical links (11) and the generated
+  `benchmark-data.md` link to the experiment's former `SUMMARY.md` (1),
+  which point to project files moved or removed earlier, not to kit files,
+  and the slide-face notes the lessons and
+  multiplicative-memory pages already accept.
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v5.8.0/` to `blob/v5.10.0/`. Every cited heading
+  still exists at `v5.10.0`; the cited guides changed only by added
+  sentences, and the quoted sentences are unchanged.
+
+Checks: after the move, build and `lint --strict` pass (0 warnings),
+`--check-reader` passes (15 reader pages), and `docsite.py check` passes all
+five steps (build, strict lint, trial publish, page generators, backend tests
+41 OK). A capture script checked the home page, the Learning and Repeating
+page and the sidebar at 1600 by 1000 and 390 by 844 px: no horizontal
+overflow, no text below 11 px, the kit line reads 5.10.0, "Open work" is the
+menu's first entry, and the Studies group closes and opens again on a click.
+The captures are in the untracked `.build/upgrade-5.10/`.
+
+The project's browser check `docs/site/checks/browser_checks.cjs` on the
+lessons page does not pass at 5.10.0. At 1600 and 390 px all nine chapters
+show one slide face each, no text is below 11 px, and there is no horizontal
+overflow and no broken image, but the capture of every slide face fails (18
+failures): the kit's `captureElement` times out in `scrollIntoViewIfNeeded`
+because the face never stops moving. Measured on the `drift` chapter at
+1600 px after the helper removes the height limits of the face's ancestors:
+at 5.10.0 the document grows by about 1,550 px every frame (2,678, then
+5,343, 6,894 and 8,445 px), while a build of the same project sources at
+5.8.0 stays at 2,347 px with the face at rest. This is a defect between the
+kit's reader and its capture helper, not in Tempo's sources, and is reported
+to the owner of the kit; the required checks above do not run this check.
+The commit hash of this entry is assigned by its landing commit.
+
 ## 2026-11-27 Allow early first reviews
 
 A selected line can receive its first graded review before its scheduled time. The review saves the grade, initializes memory and schedules the next review. Unhinted practice remains ungraded. Locally, 41 backend tests, 18 frontend tests and the frontend build passed. Hosted deployment remains to be verified.
