@@ -248,7 +248,7 @@ The simulator also writes each player's hidden memory: the true recall and pass 
 A *card* is one player's line, keyed by <code>(agent_name, opening_name)</code>. The trainer replays each card's sessions in file order and runs the same two steps at every row. First it predicts recall from the elapsed time; then it applies the row's grade to update stability and difficulty. The first row has no prediction: its grade sets the starting stability and difficulty.
 
 <figure id="fig-state-replay">
-<div class="scroll" role="region" aria-label="Replay of one line; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div class="scroll">
 <div class="ft-wide">
 <svg class="ft-svg" viewBox="0 0 1000 330" role="img" aria-label="Six sessions of one player's line in order: Learning guided, Learning guided the same day, Review passed one day later, Review failed three days later, Relearning passed the same day, Relearning passed one day later. Every session updates the memory state; only the third, fourth and sixth sessions are scored.">
 <line x1="130" y1="175" x2="975" y2="175" class="lane"/>

@@ -104,7 +104,7 @@ These are the settled rules for the two modes, recorded in <a href="docs.project
 
 You can drag a piece, click it and then its square, or use the keyboard; all three make the same attempt. <a href="#move-check">Figure 2</a> follows that attempt through three checks.
 
-<div class="scroll lr-scroll" role="region" aria-label="Figure 2, the path of one move attempt; scroll sideways on narrow screens" tabindex="0" data-reader-horizontal>
+<div class="scroll lr-scroll">
 <figure id="move-check" class="lr-wide">
 <svg class="lr-lanes" viewBox="0 0 960 384" role="img" aria-label="Swimlane of one move attempt. You play a move. The browser checks that it is legal; an illegal move is ignored and nothing is sent. A legal move goes to the server, which checks whether it is exactly the line's move at this point and saves the attempt, right or wrong, in the practice record. A right move makes the board move, with the opponent's reply. A wrong move leaves the board where it was.">
 <rect class="lane-band" x="0" y="0" width="960" height="92"/><rect class="lane-band alt" x="0" y="92" width="960" height="100"/><rect class="lane-band" x="0" y="192" width="960" height="100"/><rect class="lane-band alt" x="0" y="292" width="960" height="92"/>
