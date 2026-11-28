@@ -26,7 +26,7 @@ toc = []
 
 <section class="hm-sec" id="loop" aria-labelledby="loop-title">
 <h2 id="loop-title">One loop: learn a line once, then review it, grade it, update its memory and pick the next due line</h2>
-<p class="hm-sec-lead">The app runs steps 1 to 5 for every player; the weights that step 4 uses are fitted beforehand, offline, on simulated players.</p>
+<p class="hm-sec-lead">The app runs steps 1 to 5 of <a href="#fig-loop">Figure 1</a> for every player; the weights that step 4 uses are fitted beforehand, offline, on simulated players.</p>
 <figure class="hm-fig" id="fig-loop" aria-labelledby="fig-loop-cap">
 <div class="hm-loop">
 <div class="hm-arc" aria-hidden="true"><span>next review</span></div>
