@@ -4,20 +4,21 @@ Append-only chronology, newest entries first. Keep detailed evidence in its prod
 
 ## 2026-11-28 Drop the scroll regions around drawings that no longer scroll
 
-Since the drawings fit their column, the 17 wrappers around drawings no
+Since the drawings fit their column, 26 wrappers around drawings no
 longer scrolled at 390 px or at 1920 px (`scrollWidth` equal to
 `clientWidth`) but still announced a focusable region to scroll
 horizontally. Each lost `role="region"`, `tabindex="0"`,
-`data-reader-horizontal`, its scroll `aria-label` and `overflow-x:auto`;
-every drawing keeps its own `aria-label` or `<title>`/`<desc>` and its
-caption. Eight in Grading a review (`page.tmpl`), seven in How the app is
-built (`index.md.tmpl`), one in Learning and Repeating (Figure 2,
-`index.md`) and one in Fitting FSRS weights (Figure 4, `index.md.tmpl`);
-the two generated pages are regenerated. Table wrappers keep theirs, and
-the Line-level or per-move recall page is unchanged. Not touched, for the
-owner: the 13 chart wrappers of How FSRS models memory and the move-recall
-record still carry `role="region"` and `tabindex="0"` without a scroll
-label, and do not scroll.
+`data-reader-horizontal`, its `aria-label` and any `overflow-x:auto`
+style; every drawing keeps its own `aria-label` or `<title>`/`<desc>` and
+its caption. Eight are in Grading a review (`page.tmpl`), seven in How the
+app is built (`index.md.tmpl`), one in Learning and Repeating (Figure 2,
+`index.md`), one in Fitting FSRS weights (Figure 4, `index.md.tmpl`) and
+nine in How FSRS models memory. The kit's `figure()` helper writes the
+wrapper of those nine, so `fsrs_memory_figures.py` replaces it with a plain
+`<div class="figure-scroll">` after the call; the three generated pages are
+regenerated. Table wrappers keep theirs, and the four chart wrappers of the
+move-recall page still carry `role="region"` and `tabindex="0"` (they fit
+too) until the owner decides on that topic.
 
 ## 2026-11-28 Fit drawings to their column instead of panning them
 
