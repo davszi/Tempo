@@ -2,6 +2,40 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-28 Upgrade the kit to 6.0.0
+
+At the owner's request: moved the `.docs-kit` pin from `eb9086d` (`v5.10.0`)
+to `5afd204` (`v6.0.0`, on the kit's `origin/main`), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`.
+`requirements.txt` is unchanged.
+
+- The one step for 6.0.0: the kit's copy of its owner's global agent
+  instructions moved to
+  `.docs-kit/docs/topics/global-agent-instructions/global-agent-instructions.md`.
+  The section "Offer the kit owner's global instructions" in `AGENTS.md` now
+  names that path, with the text the guide gives; it matches the starter
+  router. No other project file named or linked the old path.
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v5.10.0/` to `blob/v6.0.0/`. No file under `rules/`
+  changed between the two versions, and every cited heading exists at
+  `v6.0.0`.
+- The project context names the new pin and keeps 5.10.0 in its history.
+
+Checks: build and `lint --strict` pass (0 warnings), and `docsite.py check`
+passes all five steps (build, strict lint, trial publish, page generators,
+backend tests 41 OK). The browser check `docs/site/checks/browser_checks.cjs`
+on the lessons page passes again: at 1600 and 390 px all nine chapters show
+one slide face each and every face is captured, with no text below 11 px,
+no horizontal overflow and no broken image. At 5.10.0 the same check had 18
+failures, one per face capture, because the reader kept growing the
+document once the capture removed a face's height limits; 6.0.0 corrects
+that in the reader. A capture script checked the home page, the Learning and
+Repeating page and the sidebar at 1600 by 1000 and 390 by 844 px: no
+horizontal overflow, no text below 11 px, the kit line reads 6.0.0,
+"Open work" (15) is the menu's first entry, and the Studies group closes and
+opens again. The captures are in the untracked `.build/upgrade-6.0/`. The
+commit hash of this entry is assigned by its landing commit.
+
 ## 2026-11-28 Upgrade the kit to 5.10.0
 
 At the owner's request: moved the `.docs-kit` pin from `679c4bf` (`v5.8.0`)
