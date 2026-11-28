@@ -2,6 +2,22 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-28 Upgrade the kit to 6.1.1
+
+At the owner's request: moved the `.docs-kit` pin from `293b9f8` (`v6.1.0`)
+to `5c5a911` (`v6.1.1`), following the kit's migration guide,
+`.docs-kit/docs/topics/releases/migration.md`. 6.1.1 is a patch with no
+migration step: the zoom view now enlarges a drawing by its own size, so
+lines set to keep their width keep it. `requirements.txt` is unchanged.
+
+- No kit rule file changed between `v6.1.0` and `v6.1.1`, so the lessons
+  record and page move their links from `blob/v6.1.0/` to `blob/v6.1.1/`
+  and every cited heading and quote stays as it was.
+- The project context names the new pin and keeps 6.1.0 in its history.
+
+Checks: see the entry above, which lands the drawing cleanup on this pin and
+runs the checks on the final commit.
+
 ## 2026-11-28 Upgrade the kit to 6.1.0
 
 At the owner's request: moved the `.docs-kit` pin from `5afd204` (`v6.0.0`)

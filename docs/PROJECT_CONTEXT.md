@@ -315,7 +315,7 @@ Run `npm test` in `frontend/` for the helper and sample-line tests, including me
 
 ### Documentation website
 
-The project pins Documentation Kit 6.1.0. Run from the project root after
+The project pins Documentation Kit 6.1.1. Run from the project root after
 `git submodule update --init --recursive`. Use Python 3.12 or a later supported
 version and Node.js for formula checking. Keep the documentation environment
 separate from the application environment. On Windows:
@@ -370,10 +370,11 @@ at 1600 and 390 px, with the kit's `assertSlideFaces` and `assertTextSize`)
 is run by hand against a loopback server; it needs Node 22 and Playwright,
 which the project does not install.
 
-The kit is pinned at `293b9f8` (`v6.1.0`; 5.0.0 `25c058d` until 2026-11-25,
+The kit is pinned at `5c5a911` (`v6.1.1`; 5.0.0 `25c058d` until 2026-11-25,
 then 5.5.1 `e0433b4` until 2026-11-26, then 5.6.1 `b176311` until
 2026-11-27, then 5.8.0 `679c4bf` until 2026-11-28, then 5.10.0 `eb9086d` until
-2026-11-28, then 6.0.0 `5afd204` until 2026-11-28); its requirements file declares
+2026-11-28, then 6.0.0 `5afd204` until 2026-11-28, then 6.1.0 `293b9f8` until
+2026-11-28); its requirements file declares
 the documentation dependencies. The [worklog](worklog.md#2026-11-15-relocate-the-kit-audit)
 records the interpreter and packages used for the completed audit. A fresh
 machine still needs its environment installed. Manifest-hashed SVG figures
