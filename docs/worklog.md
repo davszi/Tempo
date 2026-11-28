@@ -2,6 +2,60 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-28 Upgrade the kit to 6.1.0
+
+At the owner's request: moved the `.docs-kit` pin from `5afd204` (`v6.0.0`)
+to `293b9f8` (`v6.1.0`, on the kit's `origin/main`), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`.
+`requirements.txt` is unchanged.
+
+- The one step for a project from 6.0.0, "Add the offer of the owner's
+  global instructions", needs nothing: `AGENTS.md` already has the section
+  "Offer the kit owner's global instructions", word for word as in the
+  starter router, and it names
+  `.docs-kit/docs/topics/global-agent-instructions/global-agent-instructions.md`.
+- The Open work entry is the menu's first line on every page, with 15
+  lines; the site is not locked, so nothing changes for it.
+- Every page with a drawing or picture in its content now loads
+  `lightbox.js` and opens it full-screen on a click: 15 built pages, the
+  page of the weight-space record included. A click on the first drawing of
+  the FSRS memory page opened the zoom view.
+- The math renderer now loads only on the 11 pages with a formula. None of
+  the 15 pages with the chapter reader loads `fold-controls.js`; four of
+  them load `assets/fold-controls.css`. The built fonts folder no longer holds the
+  IBM Plex Sans files for the weights 500 and 600; no project stylesheet
+  named them. No project style or check relied on the dimmed neighbours of
+  the shown chapter.
+- `slideFaces` no longer reports small drawing labels below 1280 px. The
+  project's browser check never expected that problem, so it needs no
+  change.
+- Kept, for the owner to decide: some drawings still get a minimum width
+  inside a sideways-scrolling box so their labels stay at 11 px in a phone
+  column. The kit's figure rule now asks that a drawing fit its column and
+  that the reader enlarge it instead. They are the nine `network-plate`
+  figures of the FSRS memory page (`min-width: 720px`), the six `ft-fig`
+  drawings of the FSRS training page (`min-width: 600px`) and the
+  `move-check` figure of the Learning and Repeating page
+  (`min-width: 900px`). No kit check fails on them.
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v6.0.0/` to `blob/v6.1.0/`. Of the cited rule files
+  only `rules/site/authoring.md` changed, outside the cited section
+  "Generated figures"; every cited heading and quote exists at `v6.1.0`.
+- The project context names the new pin and keeps 6.0.0 in its history.
+
+Checks: build and `lint --strict` pass (0 warnings, 448 formulas on 11
+pages compile), and `docsite.py check` passes all five steps (build, strict
+lint, trial publish, page generators, backend tests 41 OK). The browser
+check `docs/site/checks/browser_checks.cjs` passes on the lessons, FSRS
+memory, FSRS training and Learning and Repeating pages: at 1600 and 390 px
+every chapter shows one slide face (9, 8, 8 and 5 chapters), no text is
+below 11 px, no drawing label is below 11 px, and nothing overflows
+sideways. A capture script checked the home page and the FSRS memory page
+at 1600 by 1000 and 390 by 844 px: no horizontal overflow, no script
+error, and the sidebar's last line reads "Built with the documentation kit
+6.1.0". The captures are in the untracked `.build/upgrade-6.1/`. The
+commit hash of this entry is assigned by its landing commit.
+
 ## 2026-11-28 Upgrade the kit to 6.0.0
 
 At the owner's request: moved the `.docs-kit` pin from `eb9086d` (`v5.10.0`)
