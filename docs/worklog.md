@@ -2,6 +2,86 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-28 Fit drawings to their column instead of panning them
+
+The owner's decision on the drawings that kept a minimum width inside a
+sideways-scrolling box (kept for the owner in the 6.1.0 entry): "the img
+shouldnt go out on the side of the slide, it sohuld fit the slide and if u
+wanna see it better on small screens u zom in", and for this round: "do the
+cleanups". The kit's figure rule since 6.1.0
+(`.docs-kit/rules/writing/figures.md`, "Figures and comparisons") says the
+same: a drawing fits its column and nothing makes the reader pan it; its
+labels are at least 11 px in a window of 1280 px or wider; in a narrower
+column it shrinks and the reader opens it full-screen and zooms.
+
+Removed every rule that gave a drawing a minimum width wider than its
+column or scrolled one sideways; tables keep their scroll boxes and minimum
+widths:
+
+- How FSRS models memory: `.figure-scroll` lost `overflow-x:auto` and `svg.fm-chart`
+  lost `min-width:720px` in `fsrs-memory.css` (nine figures).
+- Fitting FSRS weights: `.ft-wide {min-width:660px}` and the minimum width
+  of `.ft-fig` (600 px; its 760 px maximum stays) in `fsrs-training.css`;
+  `build_page.py` no longer wraps a chapter figure in a scroll region, and
+  the page is regenerated (six figures, plus Figure 4 in the template).
+- Learning and Repeating: `.lr-scroll {overflow-x:auto}` and
+  `.lr-scroll > .lr-wide {min-width:900px}` in
+  `learning-and-repeating.css` (Figure 2, `#move-check`).
+- Fitting on FSRS memory: `build_page.py` no longer wraps a figure in a
+  scroll region with `min-width` 900 or 1066 px; the page is regenerated
+  (six figures).
+- Grading a review: `page_figures.py` no longer gives its five figures
+  `min-width:716px`, and the three drawings written in `page.tmpl` lost the
+  same; the page is regenerated.
+- How the app is built: `.sa-scroll` lost `overflow-x:auto` and
+  `overscroll-behavior-x:contain`, and the 780 and 900 px minimum widths of
+  its drawings and picture went, in `system-architecture.css`.
+
+Kept, for the owner to decide: the six figures of the Line-level or
+per-move recall page are charts built of HTML boxes, not drawings, and keep
+`.smr-scroll > .smr {min-width:620px}` in a sideways-scrolling box. Without
+it they shrank at 390 px, but their HTML labels overlapped (the axis ends
+of Figure 1, the band names of Figure 4), and the zoom view opens only a
+drawing or a picture. Figure 4 holds one drawing inside such a chart; it is
+the one drawing that still scrolls, at 390 and 768 px and in the Two
+chapters view at 1600 px. Fitting them needs those charts redrawn.
+
+Hand-written wrappers keep their `role="region"`, `tabindex` and
+`aria-label`, some of which still say the box scrolls; they are page text
+and left for a later page edit. The standalone
+`system-architecture/system-architecture.html`, which `build_page.py` reads
+only for its drawing, keeps its own `min-width: 900px`; no page loads its
+style.
+
+The browser check `docs/site/checks/browser_checks.cjs` follows the rule:
+below a 1280 px window its text-size check leaves out the labels of
+drawings in the content, which now shrink with the column. HTML text is
+still checked at 390 px.
+
+Fit, measured on all 15 reader pages at 390, 768 and 1600 px in the One
+and Two chapters views (every `main svg[viewBox]` and `main img` of the
+shown chapters wider than its box or panned by a scroll box): before
+39, 39, 33, 39, 0 and 39 drawings (390 One, 390 Two, 768 One, 768 Two,
+1600 One, 1600 Two; 189 in all); after 1, 1, 1, 1, 0 and 1, all of them
+Figure 4 of the Line-level or per-move recall page above. No page
+overflows sideways at any width, before or after. In the Two chapters view at 1600 px the column is
+about 560 px, so the How FSRS models memory figures were panned there too. In the One
+chapter view at 1600 px the smallest label of the three drawings looked at
+is 16.8 px (How FSRS models memory, Figure 1), 18.6 px (Fitting FSRS weights, Figure 4)
+and 14.8 px (Learning and Repeating, Figure 2). A click opens each in the
+zoom view at 390 px.
+
+Checks: build and `lint --strict` pass (0 warnings, 448 formulas on 11
+pages compile); the three changed generators pass `--check`; and
+`docsite.py check` passes all five steps (build, strict lint, trial
+publish, page generators, backend tests 41 OK). Before its change the
+browser check failed on the How FSRS models memory page only at 390 px, with drawing
+labels of 4.3 px; after it, the check passes on the How FSRS models memory, Fitting FSRS weights,
+Learning and Repeating, Fitting on FSRS memory, Grading a review and How
+the app is built pages. The
+captures are in the untracked `.build/upgrade-6.1.1/`. The commit hash of
+this entry is assigned by its landing commit.
+
 ## 2026-11-28 Upgrade the kit to 6.1.1
 
 At the owner's request: moved the `.docs-kit` pin from `293b9f8` (`v6.1.0`)

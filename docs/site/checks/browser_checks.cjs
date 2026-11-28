@@ -7,7 +7,9 @@
 //   - assertSlideFaces within the chapter (expects one face per chapter),
 //   - captures every face unclipped to <outDir>/<page>--<chapter>--face--<width>.png,
 //   - captures the chapter viewport to <outDir>/<page>--<chapter>--<width>.png.
-// Then smallText over the page with every chapter shown and folds open.
+// Then smallText over the page with every chapter shown and folds open. Below a 1280 px window it
+// leaves out the labels of drawings in the content: the kit's figure rule asks 11 px of them only
+// at 1280 px or wider; in a narrower column a drawing shrinks to fit and the reader enlarges it.
 // Writes <outDir>/<page>--checks.json and exits 1 when any check fails.
 const path = require('node:path');
 const fs = require('node:fs');
@@ -56,8 +58,9 @@ const stem = pageName.replace(/\.html$/, '');
       document.querySelectorAll('details').forEach(d => d.open = true);
       document.querySelectorAll('[data-reader-chapter]').forEach(c => { c.inert = false; c.classList.add('topic-active'); });
     });
-    try { await bc.assertTextSize(page); r.smallText = []; }
-    catch (e) { r.smallText = await bc.smallText(page); result.failures.push(`${w}px smallText: ${e.message.slice(0, 600)}`); }
+    const textOpts = w < 1280 ? {ignore: 'main svg'} : {};
+    try { await bc.assertTextSize(page, textOpts); r.smallText = []; }
+    catch (e) { r.smallText = await bc.smallText(page, textOpts); result.failures.push(`${w}px smallText: ${e.message.slice(0, 600)}`); }
     result.widths[w] = r;
     await ctx.close();
   }

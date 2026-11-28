@@ -128,7 +128,6 @@ The training data come from [synthetic players](synthetic-clients.html), recorde
 `split_clients` shuffles the players of each archetype with a seed (default 7). It puts 20% of them in the test group and 10% in the validation group; the rest fit. Splitting by player, not by review, keeps every review of a test player out of fitting. The dated studies generate 100 players per archetype, so the split is the one in [Figure 2](#fig-player-split).
 
 <figure id="fig-player-split">
-<div class="scroll" role="region" aria-label="Figure; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div class="ft-fig">
 <svg class="ft-svg" viewBox="0 0 600 364" role="img" aria-label="Three archetype blocks of 100 players each, labelled balanced, blitzer and diligent: in every block 70 fit players, 10 validation players and 20 test players. Below, a separate hold-out population of 20 players per archetype, drawn dashed. Legend: fit 210, validation 30, test 60, hold-out 60.">
 <text x="96" y="34" text-anchor="middle" font-size="21" class="sub">balanced</text>
@@ -153,7 +152,6 @@ The training data come from [synthetic players](synthetic-clients.html), recorde
 <path class="r-test" d="M318,344h0"/><text x="334" y="352" font-size="21">test 60</text>
 <path class="r-hold" d="M442,344h0"/><text x="458" y="352" font-size="21">hold-out 60</text>
 </svg>
-</div>
 </div>
 <figcaption><strong>Figure 2.</strong> The split of one dated study's 300 players, and its separate hold-out population. Each dot is one player, grouped by role. Generator: this page's source; inputs: <a href="fsrs-training-record.html#fitting-and-state-replay">client split</a> and the generation configs it names.</figcaption>
 </figure>
@@ -359,7 +357,6 @@ For one review with predicted pass chance $p$ and outcome $y$ (1 for a pass, 0 f
 $$\ell(p, y) = -\big[\,y \ln p + (1 - y)\ln(1 - p)\,\big].$$
 
 <figure id="fig-log-loss">
-<div class="scroll" role="region" aria-label="Figure; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div class="ft-fig">
 <svg class="ft-svg" viewBox="0 0 600 404" role="img" aria-label="Cost of one review against the predicted pass chance p. The passed curve, minus log p, falls to zero at p equals 1. The failed curve, minus log of 1 minus p, rises steeply toward p equals 1. At p equals 0.9 a pass costs 0.105 nats and a fail costs 2.303 nats.">
 <line x1="80" y1="330" x2="570" y2="330" class="grid"/><text x="66" y="338" text-anchor="end" font-size="21" class="dim">0</text>
@@ -381,7 +378,6 @@ $$\ell(p, y) = -\big[\,y \ln p + (1 - y)\ln(1 - p)\,\big].$$
 <circle cx="521" cy="323" r="8" class="node-acc"/><text x="507" y="309" text-anchor="end" font-size="21" class="t-acc b">0.105</text>
 <circle cx="521" cy="180" r="8" fill="var(--alert)"/><text x="505" y="188" text-anchor="end" font-size="21" class="t-alert b">2.303</text>
 </svg>
-</div>
 </div>
 <figcaption><strong>Figure 5.</strong> The cost of one review as a function of the predicted pass chance, drawn from the formula above. Generator: this page's source; input: <a href="fsrs-training-record.html#evaluation-metrics">metric definitions</a>.</figcaption>
 </figure>
@@ -490,7 +486,6 @@ All probability metrics score the test players' eligible reviews, the same rows 
 Log-loss has no meaning on its own, because its value depends on how often players pass. [Figure 6](#fig-log-loss-scale) reads it between two references, using the test players of the [FSRS-memory study](study-fsrs-memory.html) of 14 November 2026. A *constant guess*, the fit players' pass rate given to every review, scores 0.6661. The *perfect predictor* gives each review its hidden true pass chance and scores 0.5735; no model can expect to do better on these outcomes.
 
 <figure id="fig-log-loss-scale">
-<div class="scroll" role="region" aria-label="Figure; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div class="ft-fig">
 <svg class="ft-svg" viewBox="0 0 600 354" role="img" aria-label="A log-loss scale. The perfect predictor scores 0.5735, the trained weights 0.6084, a constant guess 0.6661 and the default weights 0.8307. A bar from the defaults to the perfect predictor is 86 percent covered by the trained weights.">
 <text x="20" y="34" font-size="21" class="sub">test log-loss, nats per review</text>
@@ -514,7 +509,6 @@ Log-loss has no meaning on its own, because its value depends on how often playe
 <line x1="85" y1="304" x2="531" y2="304" class="gap-all"/><line x1="145" y1="304" x2="531" y2="304" class="gap-done"/>
 <text x="320" y="344" text-anchor="middle" font-size="21">training closes 86% of the gap</text>
 </svg>
-</div>
 </div>
 <figcaption><strong>Figure 6.</strong> Test log-loss of four predictors in one study: the shared trainer's pass/fail fit (A1c), a constant guess, the default weights and the perfect predictor. Source: <a href="fsrs-training-record.html#fsrs-memory-arms-a1-a1c-and-b1">FSRS-memory results</a> in the training record; synthetic players, exact clock.</figcaption>
 </figure>
@@ -583,7 +577,6 @@ In that study the default weights predicted 67.7% passes where 38.4% passed, and
 After each session the fitted model predicts how many days pass before the line's pass chance falls to 90%, the app's default desired retention. The simulator knows the true number from its hidden memory. The error is predicted minus true days: negative means the review would come early, positive means late.
 
 <figure id="fig-days-metric">
-<div class="scroll" role="region" aria-label="Figure; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div class="ft-fig">
 <svg class="ft-svg" viewBox="0 0 600 372" role="img" aria-label="Schematic. Two decaying pass-chance curves after one session: the hidden truth and the fitted model. Each crosses the dashed 0.9 line; the fitted curve crosses first, so the error, predicted minus true days, is negative: the review would come early.">
 <line x1="70" y1="300" x2="590" y2="300" class="ax"/><line x1="70" y1="20" x2="70" y2="300" class="ax"/>
@@ -597,7 +590,6 @@ After each session the fitted model predicts how many days pass before the line'
 <text x="585" y="128" text-anchor="end" font-size="21" class="sub">hidden truth</text><text x="585" y="286" text-anchor="end" font-size="21" class="t-acc">fitted model</text>
 </svg>
 </div>
-</div>
 <figcaption><strong>Figure 7.</strong> How one session's days error is built: where each curve crosses 90%, and the difference. Schematic curves of the FSRS-6 form, not data. Generator: this page's source; input: <a href="fsrs-training-record.html#days-metric">days metric</a>.</figcaption>
 </figure>
 
@@ -606,7 +598,6 @@ After each session the fitted model predicts how many days pass before the line'
 The report gives medians, because a probe found true intervals of up to 1,867 days that dominated means. It also splits the medians by true interval: under 7 days, 7 to 30 days, and 30 days or more. [Figure 8](#fig-days-bands) shows why that split matters, using the pass/fail fit A2 of the [multiplicative-memory study](study-multiplicative-memory.html) of 13 November 2026.
 
 <figure id="fig-days-bands">
-<div class="scroll" role="region" aria-label="Figure; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div class="ft-fig">
 <svg class="ft-svg" viewBox="0 0 600 372" role="img" aria-label="Median days error of one fit by true interval. All 26,763 sessions: minus 0.14 days. Under 7 days, 21,185 sessions: minus 0.10 days. 7 to 30 days, 2,975 sessions: minus 5.2 days. 30 days or more, 2,603 sessions: minus 47.0 days.">
 <text x="20" y="32" font-size="21" class="dim">← earlier than the true time</text>
@@ -625,7 +616,6 @@ The report gives medians, because a probe found true intervals of up to 1,867 da
 <text x="247" y="344" text-anchor="start" font-size="21" class="b" style="fill:#0d1117">−47.0 d</text>
 <line x1="575" y1="44" x2="575" y2="362" stroke="var(--sub)" stroke-width="2"/>
 </svg>
-</div>
 </div>
 <figcaption><strong>Figure 8.</strong> Median days error of the A2 fit on 26,763 test sessions, overall and by true interval, with each band's session count. Source: <a href="fsrs-training-record.html#multiplicative-memory-arms-a2-and-b2">multiplicative-memory results</a> in the training record; synthetic players.</figcaption>
 </figure>
@@ -688,7 +678,6 @@ A days error is a curve crossing, not a count of reviews saved, and not a promis
 The simulator exports elapsed time as fractional days. Three ways of turning it into the elapsed time that FSRS uses appear in Tempo's training code.
 
 <figure id="fig-clocks">
-<div class="scroll" role="region" aria-label="Figure; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div class="ft-fig">
 <svg class="ft-svg" viewBox="0 0 600 344" role="img" aria-label="Two sessions at simulation day 3.7 and day 5.2. Exact elapsed time: 1.5 days. The app clock, whole days elapsed: 1 day. Calendar dates: from day 3 to day 5, 2 days.">
 <text x="60" y="30" text-anchor="middle" font-size="21" class="dim">day 3</text><line x1="60" y1="42" x2="60" y2="334" class="midnight"/>
@@ -704,7 +693,6 @@ The simulator exports elapsed time as fractional days. Three ways of turning it 
 <text x="20" y="300" font-size="21" class="sub">calendar dates (A1)</text>
 <rect x="60" y="310" width="320" height="24" rx="4" class="span-cal"/><text x="390" y="330" font-size="21" class="b">2 d</text>
 </svg>
-</div>
 </div>
 <figcaption><strong>Figure 9.</strong> One pair of constructed sessions measured on three clocks. Dashed lines are midnights. Generator: this page's source; input: <a href="fsrs-training-record.html#fitting-and-state-replay">clock options</a> and the <a href="fsrs-training-record.html#clock-presentation-and-uncertainty-limits">calendar replay</a>.</figcaption>
 </figure>

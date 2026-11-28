@@ -86,7 +86,7 @@ The catalog counts are measured on the 2,719 lines of the app's catalog ([record
 
 <figure id="fig-again-chance">
 <div role="region" aria-label="Again chance by line length for the compared rules; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<svg viewBox="0 0 780 420" role="img" aria-labelledby="again-title again-desc" style="display:block;width:100%;min-width:716px;max-width:1100px;height:auto">
+<svg viewBox="0 0 780 420" role="img" aria-labelledby="again-title again-desc" style="display:block;width:100%;max-width:1100px;height:auto">
 <title id="again-title">Again chance by line length at per-move recall 0.9, for the four compared mistake rules</title>
 <desc id="again-desc">With any mistake giving Again, the Again chance climbs from 27% on 3-move lines to 77% on 14-move lines. The decided limits keep it between 3% and 15% for lines of 4 to 14 moves: it rises within each length band and drops where the limit rises, from 15% at 7 moves to 4% at 8. 3-move lines stay at 27% under every rule. Design arithmetic assuming independent per-move recall, not a measurement.</desc>
 <rect x="82" y="60" width="56" height="300" fill="#18202b"/>
@@ -301,7 +301,7 @@ These are decisions 7.6 to 7.8 of the [record](session-grading-record.html#77-ti
 
 <figure id="fig-grade-matrix">
 <div role="region" aria-label="Grade by mistakes and time band; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<svg viewBox="0 0 780 300" role="img" aria-labelledby="grade-title grade-desc" style="display:block;width:100%;min-width:716px;max-width:1100px;height:auto">
+<svg viewBox="0 0 780 300" role="img" aria-labelledby="grade-title grade-desc" style="display:block;width:100%;max-width:1100px;height:auto">
 <title id="grade-title">Grade by mistakes against the line's limits and by time band</title>
 <desc id="grade-desc">Rows compare the mistake count with the line's limits; columns are the time bands Fast, Normal, Slow and Very slow. No mistakes: Easy, Good, Good, Hard. Mistakes below the limit, possible only on lines of 8 or more moves: Good, Good, Hard, Hard. At the limit: Hard in every band. Over the limit: Again in every band.</desc>
 <text x="333" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#e6edf3">Fast</text>
@@ -458,7 +458,7 @@ Vectors 3 and 4 show a trade-off accepted on 2026-11-16. A 3-move line has only 
 
 <figure id="fig-hard-share">
 <div role="region" aria-label="Share of Hard grades caused by mistakes under two Good rules; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<svg viewBox="0 0 780 340" role="img" aria-labelledby="hard-title hard-desc" style="display:block;width:100%;min-width:716px;max-width:1100px;height:auto">
+<svg viewBox="0 0 780 340" role="img" aria-labelledby="hard-title hard-desc" style="display:block;width:100%;max-width:1100px;height:auto">
 <title id="hard-title">Share of reviews that are Hard because of mistakes, by line length, under two Good rules</title>
 <desc id="hard-desc">Two panels, per-move recall 0.95 and 0.9. On 4- and 7-move lines both rules give the same Hard share: 17% and 26% at 0.95, 29% and 37% at 0.9. From 8 moves up, if any mistake capped the grade at Hard, the Hard share keeps rising, to 51% at 0.95 and 73% at 0.9 on 14-move lines; with Good allowed below the limit it stays between 3% and 23%. Design arithmetic, not a measurement.</desc>
 <text x="70" y="66" font-size="14" font-weight="700" fill="#e6edf3">Per-move recall r = 0.95</text>

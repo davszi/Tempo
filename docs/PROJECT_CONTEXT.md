@@ -366,8 +366,9 @@ git config core.hooksPath "$(git rev-parse --show-toplevel)/.docs-kit/hooks"
 A new worktree needs `git submodule update --init .docs-kit` before its
 first push. `git push --no-verify` skips the gate once. The browser check
 `docs/site/checks/browser_checks.cjs` (slide faces and text size of one page
-at 1600 and 390 px, with the kit's `assertSlideFaces` and `assertTextSize`)
-is run by hand against a loopback server; it needs Node 22 and Playwright,
+at 1600 and 390 px, with the kit's `assertSlideFaces` and `assertTextSize`;
+at 390 px the text size leaves out drawing labels, which the kit's figure
+rule asks to be 11 px only in a window of 1280 px or wider) is run by hand against a loopback server; it needs Node 22 and Playwright,
 which the project does not install.
 
 The kit is pinned at `5c5a911` (`v6.1.1`; 5.0.0 `25c058d` until 2026-11-25,

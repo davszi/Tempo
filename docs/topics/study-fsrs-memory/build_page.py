@@ -31,9 +31,8 @@ def face(eyebrow, title, wide, tall, scope, points=None):
             f"<p class=\"slide-scope\">{scope}</p>\n<!-- /slide -->\n")
 
 
-def figure(fid, svg_, minw, caption, label):
-    return (f'<figure id="{fid}">\n<div class="scroll" role="region" aria-label="{label}; scroll horizontally on narrow screens" '
-            f'tabindex="0" data-reader-horizontal style="overflow-x:auto">\n<div class="sfm-chart" style="min-width:{minw}px">\n{svg_}\n</div>\n</div>\n'
+def figure(fid, svg_, caption):
+    return (f'<figure id="{fid}">\n<div class="sfm-chart">\n{svg_}\n</div>\n'
             f"<figcaption>{caption}</figcaption>\n</figure>\n")
 
 
@@ -82,9 +81,8 @@ The three fits, called arms, are A1 (the official py-fsrs optimizer on pass/fail
 - **Does training on the hidden true chance add anything?** No. B1 is 0.0008 worse than A1c ([chapter 4](#target)).
 - **Does the py-fsrs optimizer differ from the shared trainer?** Not once the clock is matched. py-fsrs counts whole calendar days; scored that way, A1 reaches 0.6127 and A1c 0.6117 ([chapter 5](#clock)).
 
-{figure("fig-logloss", F.ll_dots_chapter(), 900,
-        "<strong>Figure 1.</strong> Exact-clock log-loss of each weight set on test players (filled) and hold-out players (open); lower is better. The hold-out players, generated separately, agree with the test players. The perfect predictor is stated for test players only. " + SRC,
-        "Log-loss by weight set")}
+{figure("fig-logloss", F.ll_dots_chapter(),
+        "<strong>Figure 1.</strong> Exact-clock log-loss of each weight set on test players (filled) and hold-out players (open); lower is better. The hold-out players, generated separately, agree with the test players. The perfect predictor is stated for test players only. " + SRC)}
 These are synthetic results with the fitted model family equal to the hidden one per move. They show what fitting can reach in the best case, not what it will reach on people ([chapter 9](#limits)).
 
 </section>
@@ -113,9 +111,8 @@ parts.append('<section class="card" id="setup">\n\n' + face(
 
 **The data.** The players practise for 180 days: 283,149 sessions and 216,271 tested reviews over 82 opening families. <a href="#fig-split">Figure 2</a> shows how they are used. 210 players (149,972 reviews) are used for fitting, 30 are set aside and unused, and 60 (44,560 reviews) are the test players. A separate dataset of 60 new hold-out players (44,484 reviews) checks the result again. Scoring uses tested reviews at least one day after the previous session.
 
-{figure("fig-split", F.split_chapter(), 900,
-        "<strong>Figure 2.</strong> Players by role. Fitting sees only the 210 fit players; test and hold-out players are scored only. " + SRC,
-        "Players by role")}
+{figure("fig-split", F.split_chapter(),
+        "<strong>Figure 2.</strong> Players by role. Fitting sees only the 210 fit players; test and hold-out players are scored only. " + SRC)}
 **The arms.** All three start at the FSRS-6 defaults and return one global set of 21 weights, the same for every player:
 
 {table("Arms of the study", 620, arms_md)}
@@ -145,9 +142,8 @@ parts.append('<section class="card" id="overestimate">\n\n' + face(
 
 Log-loss mixes two things: whether the predicted chances are right on average, and whether they rank reviews correctly. <a href="#fig-mean-pred">Figure 3</a> isolates the first. The default weights expect 67.7% of the test reviews to pass; 38.4% do. That overestimate is why the defaults score worse than a constant. A1c (38.9%) and B1 (39.2%) land within 1 percentage point of the observed rate; A1, scored on exact time, still expects 54.8%.
 
-{figure("fig-mean-pred", F.over_chapter(), 900,
-        "<strong>Figure 3.</strong> Mean predicted pass chance of each weight set against the observed pass rate (vertical line), for test and hold-out players, exact clock. " + SRC,
-        "Mean predicted pass chance")}
+{figure("fig-mean-pred", F.over_chapter(),
+        "<strong>Figure 3.</strong> Mean predicted pass chance of each weight set against the observed pass rate (vertical line), for test and hold-out players, exact clock. " + SRC)}
 The calibration error (RMSE over bins of similar predictions) falls from 29.9 percentage points for the defaults to 2.3 for A1c. The error against the hidden true chance, which only a simulator can measure, falls from 32.5 to 12.2 percentage points. The metrics are explained on [fitting FSRS weights](fsrs-training.html#metrics).
 
 {table("Prediction metrics on test players", 640, res_md)}
@@ -204,12 +200,11 @@ parts.append('<section class="card" id="clock">\n\n' + face(
 
 Elapsed time can be counted in two ways. The shared trainer uses the exact time between sessions. py-fsrs, the library the app schedules with, stamps every review at midnight of its day and counts whole calendar days. <a href="#fig-clock-rule">Figure 4</a> shows the difference on a ruler of days 2 to 5, with a mark at each midnight: a session on day 2.2 and the next on day 2.7 are 0.5 d apart exactly but 0 d apart on the calendar; sessions on day 3.9 and day 4.1 are 0.2 d apart exactly but 1 d apart on the calendar. These positions are an illustration of the rounding, not data.
 
-{figure("fig-clock-rule", F.clock_mech_chapter(), 900, "<strong>Figure 4.</strong> Two pairs of sessions measured on both clocks. Exact time keeps the fraction of a day; calendar days count midnights crossed. Illustration of <code>floor</code>, not data. Source: <code>train_pyfsrs.py</code> of the <a href=\"" + EXP + "\">2026-11-14 experiment</a>. Generator: this page's HTML.", "Exact and calendar elapsed time")}
+{figure("fig-clock-rule", F.clock_mech_chapter(), "<strong>Figure 4.</strong> Two pairs of sessions measured on both clocks. Exact time keeps the fraction of a day; calendar days count midnights crossed. Illustration of <code>floor</code>, not data. Source: <code>train_pyfsrs.py</code> of the <a href=\"" + EXP + "\">2026-11-14 experiment</a>. Generator: this page's HTML.")}
 A1 was first scored only on exact time, where it reached 0.7135 and looked far worse than A1c. Because py-fsrs trains on calendar days, every arm was then also scored on calendar days. Both clocks score the same set of reviews. <a href="#fig-clock">Figure 5</a> shows what changed.
 
-{figure("fig-clock", F.clock_chapter(), 900,
-        "<strong>Figure 5.</strong> Log-loss of each weight set on the exact clock (left end of each line) and on calendar days (right end), for test and hold-out players. A1 improves when scored on the clock it trained on; the other weight sets get slightly worse. " + SRC,
-        "Log-loss on two clocks")}
+{figure("fig-clock", F.clock_chapter(),
+        "<strong>Figure 5.</strong> Log-loss of each weight set on the exact clock (left end of each line) and on calendar days (right end), for test and hold-out players. A1 improves when scored on the clock it trained on; the other weight sets get slightly worse. " + SRC)}
 On calendar days A1 scores 0.6127 and A1c 0.6117 on test players; on hold-out players A1 is ahead, 0.6133 against 0.6145. Neither difference is distinguishable from zero:
 
 {table("Paired gains of A1c over A1 on calendar days", 520, cal_md)}
@@ -263,9 +258,8 @@ The question "does fitting recover the hidden memory?" has two parts. For predic
 
 **The other weights.** <a href="#fig-weights">Figure 6</a> shows all 21 weights. A1c and B1 reach log-loss 0.6084 and 0.6091 with visibly different weights: the initial stability after an Easy first review, w3, is 6.509 for A1c and 10.091 for B1, and w8, which scales growth after a success, is 0.831 and 0.000. All three fits push the Hard multiplier w15 to its upper bound, 1.000. Different weights giving nearly the same predictions suggests the data do not pin every weight down; this was not analysed in the experiment.
 
-{figure("fig-weights", F.weights_chapter(), 1066,
-        "<strong>Figure 6.</strong> All 21 FSRS-6 weights of the defaults and the three fits, rounded to 3 decimals; warm cells lie above the default and blue cells below it. " + f'Source: <code>results/scores.json</code> of the <a href="{EXP}">2026-11-14 experiment</a>; full table in the <a href="{EXP}#fitted-weights">experiment record</a>. Generator: this page\'s HTML.',
-        "Fitted FSRS-6 weights")}
+{figure("fig-weights", F.weights_chapter(),
+        "<strong>Figure 6.</strong> All 21 FSRS-6 weights of the defaults and the three fits, rounded to 3 decimals; warm cells lie above the default and blue cells below it. " + f'Source: <code>results/scores.json</code> of the <a href="{EXP}">2026-11-14 experiment</a>; full table in the <a href="{EXP}#fitted-weights">experiment record</a>. Generator: this page\'s HTML.')}
 Each player's own weights are in a git-ignored data file, so no retained result compares the fitted weights with them; weight recovery was not measured.
 
 **Optimizer.** A1c stopped at its 300-iteration limit without converging (412 s); B1 converged after 242 iterations (322 s); A1 took 219 s including data preparation. Stricter stopping might change A1c slightly.

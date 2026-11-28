@@ -68,11 +68,11 @@ def varrow(x, y1, y2, color=DIM, sw=2, head=8):
     return L(x, y1, x, y2 - d * head, color, sw) + f'<path d="M{n(x)} {n(y2)} l-{n(head*0.6)} {-d*head} h{n(head*1.2)}z" fill="{color}"/>'
 
 
-def svg(w, h, body, label, cls="", fid=None, title=None, desc=None, minw=None):
+def svg(w, h, body, label, cls="", fid=None, title=None, desc=None):
     """Chapter figures get title/desc ids; slide faces get an aria-label and no ids."""
     c = f' class="sgv {cls}"' if cls else ' class="sgv"'
     if fid:
-        style = f' style="display:block;width:100%;min-width:{minw}px;max-width:1100px;height:auto"' if minw else ' style="display:block;width:100%;height:auto"'
+        style = ' style="display:block;width:100%;max-width:1100px;height:auto"'
         head = f'<title id="{fid}-title">{escape(title)}</title><desc id="{fid}-desc">{escape(desc)}</desc>'
         return f'<svg viewBox="0 0 {w} {h}"{c} role="img" aria-labelledby="{fid}-title {fid}-desc"{style}>{head}{body}</svg>'
     return f'<svg viewBox="0 0 {w} {h}"{c} role="img" aria-label="{escape(label)}">{body}</svg>'
@@ -144,7 +144,7 @@ def fig_rule_wide(fid=None):
              "below the limit, Fast, Good. One mistake and a mean of 4000 ms: below the limit, Slow, Hard. "
              "Three mistakes: over the limit, Again, and the time is not used.")
     if fid:
-        return svg(W, H, "".join(b), label, fid=fid, title="Three reviews of one 10-move line pass the mistake check, then the time check", desc=label, minw=716)
+        return svg(W, H, "".join(b), label, fid=fid, title="Three reviews of one 10-move line pass the mistake check, then the time check", desc=label)
     return svg(W, H, "".join(b), label, "sg-w")
 
 
@@ -285,7 +285,7 @@ def fig_bands_wide(fid=None, face=False):
              "is not timed, 30000 ms counts as 20000, six moves take 1000 ms; the mean of the 7 timed moves is "
              "3714 ms, Slow, and without mistakes the review is Good.")
     if fid:
-        return svg(W, H2, "".join(b), label, fid=fid, title="The four time bands, with test vector 14 placed on them", desc=label, minw=716)
+        return svg(W, H2, "".join(b), label, fid=fid, title="The four time bands, with test vector 14 placed on them", desc=label)
     return svg(W, H2, "".join(b), label, "sg-w")
 
 
@@ -478,7 +478,7 @@ def fig_app_wide(fid=None):
              "at the fifth, saving it as Again. Under the rule, 4 mistakes are over the limit on every line length "
              "(limits 0, 1, 2 and 3), so a finished review with 4 mistakes is Again too.")
     if fid:
-        return svg(W, H, "".join(b), label, fid=fid, title="Hints and the end of a review against the mistake limits", desc=label, minw=716)
+        return svg(W, H, "".join(b), label, fid=fid, title="Hints and the end of a review against the mistake limits", desc=label)
     return svg(W, H, "".join(b), label, "sg-w")
 
 
@@ -637,7 +637,7 @@ def fig_earlier_chapter(fid):
              "or more; the earlier rule made all 38.4% with a mistake Again. Panel B: the earlier rule graded the time per move "
              "minus the baseline with boundaries at 500 and 1,800 ms; the decided rule grades the mean of the timed moves with "
              "boundaries at 1500, 3500 and 8000 ms and a cap at 20000 ms.")
-    return svg(W, H, "".join(b), label, fid=fid, title="What the earlier rule did with mistakes and with time", desc=label, minw=716)
+    return svg(W, H, "".join(b), label, fid=fid, title="What the earlier rule did with mistakes and with time", desc=label)
 
 
 # ---------------------------------------------------------------- Figure 8 / face 8: validation checks on the time axis
@@ -684,7 +684,7 @@ def fig_checks_wide(fid=None):
              "against touch, test the 1500 ms boundary. Check 3, more mistakes at the next review, tests 3500 and 8000 ms. "
              "No check targets the 20000 ms cap.")
     if fid:
-        return svg(W, H, "".join(b), label, fid=fid, title="Which planned check tests which boundary", desc=label, minw=716)
+        return svg(W, H, "".join(b), label, fid=fid, title="Which planned check tests which boundary", desc=label)
     return svg(W, H, "".join(b), label, "sg-w")
 
 

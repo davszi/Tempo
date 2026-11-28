@@ -34,8 +34,6 @@
 .lr-tag.is-alert { color: var(--red); }
 .lr-tag.is-warm { color: var(--orange); }
 
-.lr-scroll { overflow-x: auto; }
-.lr-scroll > .lr-wide { min-width: 900px; }
 .lr-lanes { display: block; width: 100%; height: auto; }
 svg.lr-lanes text { text-anchor: start; }
 .lr-lanes .lane-band { fill: #121a24; }

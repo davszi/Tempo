@@ -186,9 +186,7 @@ def render(template):
             return (f'<div class="ft-wide-only">{drawing(key, alt)}</div>\n'
                     f'<div class="ft-narrow-only">{drawing(key + "_N", alt)}</div>')
         if kind == 'FIG:':
-            return (f'<div class="scroll" role="region" aria-label="Figure; scroll horizontally on narrow screens" '
-                    f'tabindex="0" data-reader-horizontal style="overflow-x:auto">\n'
-                    f'<div class="ft-fig">\n{drawing(key, alt)}\n</div>\n</div>')
+            return f'<div class="ft-fig">\n{drawing(key, alt)}\n</div>'
         return drawing(key, alt)
     page = re.sub(r'@@(FACE:|FIG:)?([A-Z_]+)\|(.*?)@@', place, template)
     if '@@' in page:

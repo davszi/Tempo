@@ -33,9 +33,8 @@
 .ft-svg .curve-pred {stroke:var(--acc);stroke-width:3.5;fill:none;stroke-dasharray:9 6;}
 .ft-svg .err {stroke:var(--alert);stroke-width:4;}
 
-/* Chapter figures that keep labels readable on a phone scroll inside their own region. */
-.ft-wide {min-width:660px;}
-.ft-fig {min-width:600px;max-width:760px;}
+/* A chapter figure fits its column, up to 760 px; a reader enlarges it in the zoom view. */
+.ft-fig {max-width:760px;}
 
 /* Compact and wide variants of one drawing: the slide face and a chapter figure pick by width. */
 .slide-face .ft-narrow-only {display:none!important;}
