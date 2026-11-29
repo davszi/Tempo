@@ -53,6 +53,5 @@
 
 /* Chapter drawings keep their labels readable by scrolling sideways in narrow columns. */
 .sa-scroll {border:1px solid var(--border,#2d333c);border-radius:12px;background:var(--panel,#161b22);padding:14px 16px;}
-.sa-scroll:focus-visible {outline:2px solid var(--accent,#39d2c0);outline-offset:2px;}
 .sa-scroll > img {display:block;width:100%;height:auto;}
 .sa-scroll > svg.inline-fig {display:block;width:100%;max-width:none;height:auto;}

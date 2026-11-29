@@ -45,8 +45,9 @@ with a Playwright script on 2026-11-29.
 - **Not part of this item.** The five table wrappers on the same page
   (`<div class="scroll" role="region" ...>` around a table with a
   `min-width` of 520 to 720 px) hold tables, which keep their scroll boxes.
-  The figure wrappers of the topic `move-recall` come from the kit's figure
-  helper and change with the next kit version; do not edit them here.
+  The figure wrappers of the topic `move-recall` are a separate matter: they
+  lost their scroll region with the move to kit 6.2.0 (worklog, 2026-11-29);
+  do not edit them here.
 
 ## The two choices
 

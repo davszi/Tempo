@@ -303,10 +303,7 @@ def close(parts):
 def chart(fid, number, width, height, title, desc, parts, caption):
     svg = close(svg_open(width, height, title, desc) + parts)
     svg = svg.replace('class="network-figure fm-s"', 'class="network-figure fm-s fm-chart"', 1)
-    # The kit wraps a figure in a labelled, keyboard-scrollable region. A chart fits its column and
-    # does not scroll, and its <title> and <desc> already name it, so keep the plain wrapper.
-    return re.sub(r'<div class="figure-scroll"[^>]*>', '<div class="figure-scroll">',
-                  figure(fid, number, svg, caption), count=1)
+    return figure(fid, number, svg, caption)
 
 
 def face(wide, tall):

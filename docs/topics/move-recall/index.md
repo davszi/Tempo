@@ -33,7 +33,7 @@ $$p_\text{pass}(R, M) = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 Worked once: a 6-move line may have one mistake. At $R = 0.9$, no mistake has chance $0.9^6 = 0.531$ and exactly one mistake $6 \cdot 0.9^5 \cdot 0.1 = 0.354$, so the pass chance is $0.886$.
 
 <figure class="mr-fig" id="fig-meaning">
-<div class="figure-scroll" role="region" aria-label="Pass chance against per-move recall, for lines of 3, 6, 10 and 14 moves" tabindex="0" data-reader-horizontal>
+<div class="figure-scroll">
 <!-- include: fragments/move-recall/fig-pass-curves.html -->
 </div>
 <figcaption><strong>Figure 1.</strong> The pass chance of a line against the per-move recall <i>R</i>, for four line lengths, with the reading at <i>R</i> = 0.9 beside it. The dashed diagonal is a 1-move line, whose pass chance is its recall. Design arithmetic from the formula above; generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>, values in the <a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">record's target table</a>.</figcaption>
@@ -67,7 +67,7 @@ Worked once: a 6-move line may have one mistake. At $R = 0.9$, no mistake has ch
 **The target.** The team's target of 90% keeps its meaning: a 90% chance to pass the line under the decided grading rule. Solving $p_\text{pass}(R^*, M) = 0.9$ for each length gives the per-move recall at which a line becomes due. Neither the player nor the fitted weights enter, so $R^*(M)$ is a fixed table.
 
 <figure class="mr-fig" id="fig-target">
-<div class="figure-scroll" role="region" aria-label="Per-move recall needed for a 0.9 pass chance, for every line length in the catalog" tabindex="0" data-reader-horizontal>
+<div class="figure-scroll">
 <!-- include: fragments/move-recall/fig-targets.html -->
 </div>
 <figcaption><strong>Figure 2.</strong> The per-move target <i>R</i>*(<i>M</i>) for every line length in the catalog, grouped by mistake limit, against the 0.9 at which the app makes lines due today. Below: the pass chance a line has when its per-move recall is 0.9, and the number of catalog lines of each length. Targets and pass chances are design arithmetic (<a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">record, section 3.3</a>); line counts are measured in <code>backend/tempo_demo.sqlite</code> (<a href="session-grading-record.html#81-catalog-line-lengths-measured">session grading record, section 8.1</a>). Generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>.</figcaption>
@@ -113,7 +113,7 @@ The 2026-11-13 experiment trained two arms, A2 and B2, with multiplicative memor
 </div>
 
 <figure class="mr-fig" id="fig-earlier">
-<div class="figure-scroll" role="region" aria-label="Per-move recall and the chance of a line without mistakes over 40 days for one example player" tabindex="0" data-reader-horizontal>
+<div class="figure-scroll">
 <!-- include: fragments/move-recall/fig-decay-curves.html -->
 </div>
 <figcaption><strong>Figure 3.</strong> For one example player (<i>S</i> = 10 days, <i>C</i> = 0.5), the per-move recall over 40 days and the chance of a line without mistakes, <i>R</i><sup><i>M</i></sup>, for 3, 6, 10 and 14 moves, each labelled with the FSRS decay that draws it exactly. Design arithmetic from the <a href="move-recall-record.html#32-fsrs-recall-means-one-move">record, section 3.2</a>; generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>.</figcaption>
@@ -139,7 +139,7 @@ The 2026-11-13 experiment trained two arms, A2 and B2, with multiplicative memor
 <p class="bs-lead">Both per-move arms schedule and are scored by the pass chance. A1c-acc fits per-move recall to the accuracy of each review; A1c-pass fits the pass chance to pass or fail.</p>
 
 <figure class="mr-fig" id="fig-review">
-<div class="figure-scroll" role="region" aria-label="The training target that one review gives each of the four arms" tabindex="0" data-reader-horizontal>
+<div class="figure-scroll">
 <!-- include: fragments/move-recall/fig-same-review.html -->
 </div>
 <figcaption><strong>Figure 4.</strong> One review of a 6-move line with one mistake, a pass under the decided grading rule, and the training target it gives each arm. B2's hidden target assumes per-move recall 0.9. Values from the <a href="move-recall-approaches.html#8-compared-with-the-2026-11-13-arms-a2-and-b2">training approaches record, section 8</a>; generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>.</figcaption>

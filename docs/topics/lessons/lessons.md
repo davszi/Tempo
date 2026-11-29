@@ -37,9 +37,9 @@ four lessons the owner wants every contributor to understand are in
 **not measured**. This record counts what had to be redone or corrected,
 not minutes.
 
-Kit rules are cited at the kit version the project pins, `v6.1.1`
+Kit rules are cited at the kit version the project pins, `v6.2.0`
 (`.docs-kit` submodule), by their GitHub address under
-`https://github.com/davszi/documentation-kit/blob/v6.1.1/`.
+`https://github.com/davszi/documentation-kit/blob/v6.2.0/`.
 
 ## 2. At a glance
 
@@ -57,7 +57,7 @@ The three hand-written dataset manifests use three formats (section 7.4).
 
 ## 3. The same code written again
 
-Kit rule: [Where code lives](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/engineering/code.md#where-code-lives):
+Kit rule: [Where code lives](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/engineering/code.md#where-code-lives):
 "When a second user appears, move the code before adding the second import.
 From a finished experiment, copy it into the tooling tree instead." The rule
 arrived with kit 5.0.0, which the project adopted on 2026-11-15 (`5e709b8`).
@@ -145,7 +145,7 @@ a reversed legend (section 7.2).
 
 ## 4. Runs on uncommitted code and scattered settings
 
-Kit rule: [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/records.md#numbers-and-staleness).
+Kit rule: [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/records.md#numbers-and-staleness).
 A source pin stands for the producing code only when "the run started from a
 clean tree" and "the experiment directory records the pin, the command and
 the identities of the inputs". Uncommitted code "is kept in the experiment
@@ -214,10 +214,10 @@ No experiment folder holds a copy of its config (`ls ml/experiments/*/`).
 
 ## 5. One number in many places, and line-number citations
 
-Kit rules: [Rendered pages are for people](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/documentation.md#rendered-pages-are-for-people-records-stay-markdown)
+Kit rules: [Rendered pages are for people](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/documentation.md#rendered-pages-are-for-people-records-stay-markdown)
 ("their overlap is expected, not duplication to remove"; "a page never adds
 a rule, number or limit its record lacks") and
-[Generated figures](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/site/authoring.md#generated-figures)
+[Generated figures](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/site/authoring.md#generated-figures)
 ("A figure generator reads tracked data, asserts the values its page
 states"). A page repeating its record is sanctioned; the copies below go
 further.
@@ -272,7 +272,7 @@ text at `54446db`; `84f8ac6` rewrote that record on the same day, and at
 `TraitDistribution`. The cited factor 5.08 is now on line 366.
 
 No kit rule forbids a line-number citation; nothing checks one either.
-The [records format rule](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/records.md#format)
+The [records format rule](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/records.md#format)
 asks to "preserve anchors referenced by other documents", which a section
 link uses and a line number does not.
 
@@ -285,7 +285,7 @@ references, both in the 2026-11-14 correction note and both to code
 
 ## 6. Records that drifted from the code
 
-Kit rule: [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/documentation.md#rules-for-changes-and-chronology):
+Kit rule: [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/documentation.md#rules-for-changes-and-chronology):
 "Keep code, owning documentation, tests and worklog in the same logical
 deliverable commit."
 
@@ -297,7 +297,7 @@ deliverable commit."
 | The decided grading rule implemented in app and simulator | `52e9535`, 2026-11-16 | "not yet implemented" (review dataset record) | `27a0013`, 2026-11-26 |
 | The multiplicative configs removed | `54446db`, 2026-11-17 | the removed configs (synthetic-clients record, section 9) | `84f8ac6`, 2026-11-26 |
 | The app passes empty learning and relearning steps (`backend/ml_engine.py` lines 89, 98) | `41f1cb0`, 2026-11-16 | "does not set custom learning steps", true when written in `5e709b8` (system-architecture record) | `0e17d17`, 2026-11-26 |
-| A `README.md` below the root | `deploy/README.md` added in `b76e12d`, 2026-11-17 | against [README is the bounded exception](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/documentation.md#readme-is-the-bounded-exception) | moved to `docs/development/deploy.md` in `fcb6f40`, 2026-11-26 |
+| A `README.md` below the root | `deploy/README.md` added in `b76e12d`, 2026-11-17 | against [README is the bounded exception](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/documentation.md#readme-is-the-bounded-exception) | moved to `docs/development/deploy.md` in `fcb6f40`, 2026-11-26 |
 
 Sources: the removed lines of each fixing commit (`git show <commit>`) and
 the worklog entries of 2026-11-26. For the hint row, `7b4643f` (2026-11-17)
@@ -315,7 +315,7 @@ code.
 
 ### 7.1 Running totals
 
-Kit rule: [Show the total](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/experiments/workflow.md#show-the-total),
+Kit rule: [Show the total](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/experiments/workflow.md#show-the-total),
 added in kit 5.0.0 (adopted 2026-11-15).
 
 - 2026-11-13 and 2026-11-14: no running totals; both ran before the rule.
@@ -493,14 +493,14 @@ it applies and, since 2026-11-26, the tool or convention that now exists.
 
 1. Search the package and the capability map before writing a script; when
    a second user appears, move the code first (section 3;
-   [Where code lives](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/engineering/code.md#where-code-lives),
-   [Name the need first](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/engineering/code.md#name-the-need-first)).
+   [Where code lives](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/engineering/code.md#where-code-lives),
+   [Name the need first](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/engineering/code.md#name-the-need-first)).
    Tools: `python -m tempo_ml.fsrs.train --trainer pyfsrs`,
    `python -m tempo_ml.evaluate.score`, `python -m tempo_ml.evaluate.compare`
    ([ML guide](../../development/ml.md)).
 2. Commit the producing code, then write the commit hash in the record
    (sections 4.1 and 4.3;
-   [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/records.md#numbers-and-staleness)).
+   [Numbers and staleness](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/records.md#numbers-and-staleness)).
    Convention: [New experiments](../../development/ml.md#new-experiments),
    "Source pin", no `code.diff`.
 3. Keep every setting in one `config.json` in the experiment folder, and
@@ -511,7 +511,7 @@ it applies and, since 2026-11-26, the tool or convention that now exists.
 
 4. Add the running-total line, with the person's minutes or "not recorded"
    (section 7.1;
-   [Show the total](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/experiments/workflow.md#show-the-total)).
+   [Show the total](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/experiments/workflow.md#show-the-total)).
    Convention: New experiments, "Running totals".
 5. Check that each table's legend matches the sign the code computes
    (section 7.2). Tool: `tempo_ml.evaluate.compare` states its sign (b − a,
@@ -521,13 +521,13 @@ it applies and, since 2026-11-26, the tool or convention that now exists.
 
 6. Change code and the records that describe it in the same commit; search
    the records for the changed name, file or constant (section 6;
-   [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/documentation.md#rules-for-changes-and-chronology)).
+   [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/documentation.md#rules-for-changes-and-chronology)).
    No tool.
 7. Cite a section, never a line number (section 5.2;
-   [Format](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/records.md#format)). No tool.
+   [Format](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/records.md#format)). No tool.
 8. Let a page generator read a number from its record or run output
    instead of typing it again (section 5.1;
-   [Generated figures](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/site/authoring.md#generated-figures)). No tool;
+   [Generated figures](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/site/authoring.md#generated-figures)). No tool;
    still open for the existing generators.
 
 For a dataset, write and check its manifest with `sha256sum` and
@@ -596,7 +596,7 @@ Evidence:
 - The study records restated each experiment's results in a second home
   until `11e06f3` (section 8.1).
 
-Kit rule: [From open work to subject knowledge](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/documentation.md#from-open-work-to-subject-knowledge):
+Kit rule: [From open work to subject knowledge](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/documentation.md#from-open-work-to-subject-knowledge):
 "Move established behavior, accepted requirements and durable rationale to
 the owning topic" and "A closed record supports current knowledge through a
 link; it does not become a second current knowledge home."
@@ -609,8 +609,8 @@ code moves it into the package.
 Evidence: the py-fsrs fit written three times, four scorers, two paired
 bootstraps with different statistics under one name (section 3).
 
-Kit rules: [Name the need first](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/engineering/code.md#name-the-need-first)
-and [Where code lives](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/engineering/code.md#where-code-lives): "When a
+Kit rules: [Name the need first](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/engineering/code.md#name-the-need-first)
+and [Where code lives](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/engineering/code.md#where-code-lives): "When a
 second user appears, move the code before adding the second import."
 
 ### 11.3 Change the code and its record together; one home per fact
@@ -622,7 +622,7 @@ Evidence: six contradictions between records and code, each for 9 to 10
 days (section 6); 0.6084 typed by hand 26 times in 8 files at `eb06693`,
 and 25 times in 7 files at `860e1f2` (section 5.1).
 
-Kit rule: [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/documentation.md#rules-for-changes-and-chronology):
+Kit rule: [Rules for changes and chronology](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/documentation.md#rules-for-changes-and-chronology):
 "Keep code, owning documentation, tests and worklog in the same logical
 deliverable commit."
 
@@ -670,10 +670,10 @@ source; look at the captures; read the diff.
 Rule for agents: label every claim as verified (a check was run or the
 source was read), inferred or unchecked.
 
-Kit rules: [Reporting completion](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/engineering/handoffs.md#reporting-completion):
+Kit rules: [Reporting completion](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/engineering/handoffs.md#reporting-completion):
 "Distinguish work completed from behavior verified. State whether a claim
 comes from an executed check, source inspection or an inference." And
-[Receiving a handoff](https://github.com/davszi/documentation-kit/blob/v6.1.1/rules/engineering/handoffs.md#receiving-a-handoff):
+[Receiving a handoff](https://github.com/davszi/documentation-kit/blob/v6.2.0/rules/engineering/handoffs.md#receiving-a-handoff):
 "Before relying on a consequential claim, check its supporting evidence".
 
 ## 12. Checks behind this update

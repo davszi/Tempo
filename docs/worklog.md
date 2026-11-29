@@ -2,6 +2,71 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-29 Upgrade the kit to 6.2.0
+
+At the owner's request: moved the `.docs-kit` pin from `5c5a911` (`v6.1.1`)
+to `17393e9` (`v6.2.0`), following the kit's migration guide,
+`.docs-kit/docs/topics/releases/migration.md`. 6.2.0 corrects the zoom view
+(every picture and drawing a reader can enlarge is now a stop for the Tab
+key, Enter or Space opens it, Esc returns focus to it) and changes what the
+figure helper `figure` writes: the box around a drawing is a plain
+`<div class="figure-scroll">`. `requirements.txt` is unchanged.
+
+- Step "Regenerate figures written with the kit's helper". Point 1: the two
+  generators that import the helper are
+  `docs/topics/fsrs-memory/fsrs_memory_figures.py` and
+  `docs/topics/move-recall/draw_figures.py`; both `--check` pass with the
+  pages unchanged, because yesterday's workaround already wrote the plain
+  box. The workaround, a regular expression after the call in `chart()`, is
+  deleted: the helper writes the plain box itself, and the nine built
+  figure boxes of the FSRS memory page are byte for byte the same. Point 2:
+  no project style sheet gives a drawing a minimum width or a
+  `.figure-scroll` an `overflow-x`; the one remaining rule,
+  `.network-plate .figure-scroll`, only paints the plate. The focus rule
+  `.sa-scroll:focus-visible` in `system-architecture.css` matched a box that
+  lost its `tabindex` on 2026-11-28, so it is deleted. Point 3: four
+  hand-written boxes were left around the drawings of From one move to a
+  line (`docs/topics/move-recall/index.md`, its Figures 1 to 4); they lost `role="region"`, `aria-label`, `tabindex="0"` and
+  `data-reader-horizontal` after `scrollWidth` equalled `clientWidth` in
+  each at 390 px (291) and at 1920 px (1,383). The tables' scroll boxes keep
+  theirs. Done when: `git grep -n 'figure-scroll" r[o]le' -- docs` finds
+  nothing.
+- Correction to the entry of 2026-11-28 "Drop the scroll regions around
+  drawings that no longer scroll", which says "the four chart wrappers of the
+  move-recall page" stay. Measured on 2026-11-29: the topic `move-recall`
+  has four such wrappers, in the page source, not written by the helper
+  (the open-work record said so); the study page `study-move-recall` has six
+  chart wrappers (`smr-scroll`) that do scroll at 390 px, owned by
+  [the open-work record](open/study-move-recall-charts.md) and left as they are.
+  The four of `move-recall` are cleaned now, as said above.
+- "Look at three things" and "New in 6.2.0": the sidebar foot shows
+  the kit version and the build time; `html/build-info.js` is written; no
+  check of the project lists the files of the built site or names a menu
+  element. Every drawing the reader can enlarge is a Tab stop; no check of
+  the project counts stops or roles.
+- The kit's rule files changed between the tags in `rules/engineering/code.md`
+  (size of an option), `rules/engineering/delivery.md` (new section "What an
+  approval covers") and `rules/site/authoring.md` (zoom view text). Every
+  heading and quote the lessons record and page cite is as it was, so their
+  links move from `blob/v6.1.1/` to `blob/v6.2.0/`.
+- The project context names the new pin and keeps 6.1.1 in its history.
+
+Built-page comparison with the baseline of 6.1.1: of 50 built pages, the only
+HTML changes besides the kit version and the versioned script and style
+names are From one move to a line (the four boxes above), and the lessons page and record (kit links).
+`system-architecture.css` changed by the deleted rule.
+
+Checks on the How FSRS models memory page at 1920x1080 and 390x844 (Playwright):
+the box has no role and no tabindex and does not scroll (`scrollWidth` 1,381
+and 289 against `clientWidth` the same); the drawing has `tabindex="0"` and
+`data-zoom-key`; Enter on it opens `.lb-overlay`, Esc closes it and focus is
+back on the drawing; after a click on the drawing and Esc, ArrowRight still
+turns the chapter. The project's browser check (`browser_checks.cjs`) passes on the FSRS
+memory and From one move to a line pages. Build and `lint --strict` pass (0
+warnings, 448 formulas compile), both generators pass `--check`, and
+`docsite.py check` passes all five steps (backend tests 41 OK), run again
+on the final commit.
+
 ## 2026-11-28 Drop the scroll regions around drawings that no longer scroll
 
 Since the drawings fit their column, 26 wrappers around drawings no
