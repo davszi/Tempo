@@ -2,6 +2,53 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-29 Upgrade the kit to 6.3.1
+
+At the owner's request: moved the `.docs-kit` pin from `17393e9` (`v6.2.0`)
+to `d943a36` (`v6.3.1`, on the kit's remote main), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`. 6.3.0
+remembers the reader's Also show switches and the Slides switch once for the
+site, under the local-storage keys `reader-also-show:<site name>` and
+`reader-slides:<site name>`, where each page had `foldlayers:<path>` and
+`readerslides:<path>`; it lets a topic page name chapter groups with a line
+`<!-- group: Name -->`, keeps `data-reader-group` on a section, and adds the
+frontmatter keys `reader_title` and `reader_unit`. 6.3.1 keeps a page's own
+`<details class="topic-overview">` before its first chapter as the reader's
+About box. `requirements.txt` is unchanged.
+
+- "New in 6.3.0" asks nothing of a project. `git grep` outside `.docs-kit`
+  finds no `chapter-reader`, `topic-overview`, `data-reader-group`,
+  `data-reader-title`, `data-reader-unit`, `reader_title`, `reader_unit`,
+  `<!-- group:`, `foldlayers`, `readerslides`, `reader-also-show` or
+  `reader-slides`. The project's one browser check,
+  `docs/site/checks/browser_checks.cjs`, reads no local-storage key; the
+  `localStorage` matches are the app's own storage in `frontend/`,
+  `prototype/` and the pages that describe it. No step applies.
+- The kit's rule files changed between the tags only in
+  `rules/site/authoring.md` (section "Authoring paths": group marker, the two
+  frontmatter keys, leaving a page's own reader) and `rules/site/reader.md`
+  (Also show and Slides for the whole site, `reader_unit`). The lessons record
+  and page cite `rules/site/authoring.md#generated-figures`, which did not
+  change; every cited heading and quote is as it was, so their links move from
+  `blob/v6.2.0/` to `blob/v6.3.1/`. `lint --since 9c72a71` names only the
+  lessons page, for those links.
+- Conformance check: the starter router did not change between the tags;
+  strict lint passes with the new pin; the project context names the new pin
+  and keeps 6.2.0 in its history.
+
+Built-page comparison with the baseline of 6.2.0: of 50 built pages, the only
+HTML change besides the kit version and the versioned script and style names
+is the project context page.
+
+Checks on 2026-11-29 (Playwright, 1600x1000, against a loopback server):
+on How FSRS models memory, Math under Also show was off; switched on, its
+fold opened and local storage held `reader-also-show:Tempo` = `["math"]`.
+On From one move to a line, opened next, Math was on and its fold open. At
+1600 px and 390 px From one move to a line has no horizontal overflow
+(`scrollWidth` equals `clientWidth`) and no broken image. Build and
+`lint --strict` pass (0 warnings, 448 formulas compile), and
+`docsite.py check` passes, run again on the final commit.
+
 ## 2026-11-29 Upgrade the kit to 6.2.0
 
 At the owner's request: moved the `.docs-kit` pin from `5c5a911` (`v6.1.1`)
