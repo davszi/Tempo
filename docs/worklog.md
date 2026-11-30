@@ -2,6 +2,46 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-30 Upgrade the kit to 6.4.0
+
+At the owner's request: moved the `.docs-kit` pin from `d943a36` (`v6.3.1`)
+to `0898fce` (`v6.4.0`, on the kit's remote main), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`. 6.4.0 lets
+`docsite.py check` render the site once: its build runs with `--notes`, and
+its lint and trial publish run with the new `--built`, which reads that build
+and refuses a site built with the new `--draft`. The shared theme keeps the
+letters of code, formulas and text marked `class="keep-case"` inside
+headings and labels set in capitals. Six rule sentences changed.
+`requirements.txt` is unchanged.
+
+- "New in 6.4.0" asks nothing of a project. `docs/site/site.toml` declares no
+  `build --check` among its `[[checks]]`; the two it declares, the page
+  generators and the backend tests, are unchanged. No step applies.
+- The kit's rule files changed between the tags in `rules/records.md`,
+  `rules/site/publication.md`, `rules/site/validation.md` and
+  `rules/writing/` (explanations, figures, math, pages). Of the twelve kit
+  sections the lessons record and page cite, only
+  `rules/records.md#numbers-and-staleness` changed: it gained one sentence
+  about ratios. Its three quoted phrases are still there word for word, as
+  are the quotes of the other eleven sections, so the links move from
+  `blob/v6.3.1/` to `blob/v6.4.0/`.
+- Conformance check: the starter router did not change between the tags;
+  strict lint passes with the new pin; the project context names the new pin
+  and keeps 6.3.1 in its history.
+- A look at the capitals: some table headers and headings, set in capitals
+  by the theme, hold a plain unit or name whose small letters carry meaning,
+  such as "(ms)" and "d" for days. Marking them `keep-case` is left to the
+  owner; no page changed in this upgrade.
+
+Built-page comparison with the baseline of 6.3.1: of 67 built HTML files, the
+only change besides the kit version and the versioned script and style names
+is the project context page.
+
+Checks on 2026-11-30: `docsite.py check` passes (build, `lint --strict` with
+0 warnings and 448 formulas compiling, trial publish, page generators, 41
+backend tests), run in this checkout and again in a fresh clone of the final
+commit.
+
 ## 2026-11-29 Upgrade the kit to 6.3.1
 
 At the owner's request: moved the `.docs-kit` pin from `17393e9` (`v6.2.0`)
