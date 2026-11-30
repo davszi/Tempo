@@ -2,6 +2,22 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-30 Render the site once in the Pages workflow
+
+The owner asked for it ("fix ci renders") after the upgrade to kit 6.4.0
+reported that the [Pages workflow](../.github/workflows/pages.yml) rendered
+the site twice: its build step, and strict lint, which rendered every page
+again to prove the build current. The build step now runs
+`docsite.py build --project . --notes` and the lint step
+`lint --project . --strict --built`, the two commands `docsite.py check`
+runs since 6.4.0. No step between them changes a source, which is the
+condition the kit's validation rule names for `--built`. The uploaded
+artifact is `.build/docs` as before.
+
+Checked: `docsite.py check --project .` passes 5 steps locally with the same
+two commands. Not measured: the workflow's time before and after; the first
+run on `main` after this commit is its check.
+
 ## 2026-11-30 Upgrade the kit to 6.4.0
 
 At the owner's request: moved the `.docs-kit` pin from `d943a36` (`v6.3.1`)
