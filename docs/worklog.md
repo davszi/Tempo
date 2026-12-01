@@ -2,6 +2,37 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-01 Refine the Learning and Repeating proposals
+
+At Bogdan's request, still pending team confirmation:
+
+- [Learning proposal](topics/learning-redesign/index.md): starting with the
+  main line is a suggestion, and batch 1 can be changed like any other. The
+  cap is one value, 15 new moves, instead of 12–15. Chapter 2, "What is a
+  batch?", defines a batch and opens an interactive graph of the Alekhine
+  Defense: it starts on the suggested first batch, and hovering a line shows
+  the batch it belongs to, with your other options dotted and later batches
+  greyed out; each group is taken to fill one batch to keep the example
+  simple. "How we suggest batches" follows it, with the 5% threshold in its
+  steps and a Caro-Kann graph coloured by batch whose shares are invented and
+  labelled so. Study sessions 2 and 3 are on day 1 or 2 and day 2 or 3; the
+  comparison says "User choice"; the delivery steps for the side choice stay
+  only in the plan; the open items name the game counts behind popularity and
+  explain the review load of the cap.
+- [Repeating proposal](topics/repeating-redesign/index.md): the planner still
+  picks the due lines and the app shows them by opening; the comparison has
+  two columns, proposed and today; a line failed twice gets one study session
+  like the first day of a batch.
+- The graph's script is `docs/site/components/batch-explorer.js`, registered
+  with `extra_components` in `docs/site/site.toml`.
+- [Implementation plan](open/learning-repeating-redesign.md): R5 cap 15, R8
+  suggested batch 1, R9 batch 1 adjustable, R19 planner order, R23 restudy
+  like session 1.
+
+Checked: `build --draft`, `lint --draft --strict` and `build --check-reader`
+clean before the commit; changed chapters and every hover case of the graph
+checked in a browser at 1440 px, with no script errors.
+
 ## 2026-12-01 Rework the Learning proposal page
 
 At Bogdan's request, on the [Learning proposal](topics/learning-redesign/index.md):

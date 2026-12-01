@@ -64,7 +64,8 @@ other side.
   new part are learned or in the same batch.
 - R5. **Rule 4, the cap.** A batch adds at most `BATCH_CAP` new own moves.
   Opponent moves and own moves already learned do not count. Starting value
-  12–15 (one value to be chosen by the team; tunable).
+  15 (tunable; agreed with Bogdan on 2026-12-01 as one value instead of the
+  range 12–15).
 - R6. **Reach.** reach(p) is the product of share(m) over the opponent moves m
   on the way from the opening's start to position p. share(m) is the fraction
   of games at m's position in which m is played (data from W1).
@@ -72,7 +73,7 @@ other side.
   has learned or has in the batch. Its cost is the number of new own moves
   needed to the end of its catalog line, following the player's chosen own
   moves and the most popular own move where none is chosen.
-- R8. **Batch order.** The opening is built out from its main line, the most played part. Stage 1: batch 1 is the main line, the most popular
+- R8. **Batch order.** The opening is built out from its main line, the most played part. Stage 1: the suggested batch 1 is the main line, the most popular
   opponent move at every opponent turn and the most popular own move at every
   own turn, to the end of its catalog line; a main line longer than the cap is
   split over batches. Stage 2: candidates inside the main branch (the subtree
@@ -83,7 +84,10 @@ other side.
   cap.
 - R9. **Adjusting.** The app prepares the next batch of each opening and side.
   The player may swap an own move, add or drop opponent moves and stop, always
-  within R2–R5. The app never prompts the player to learn.
+  within R2–R5. This holds for every batch, batch 1 included: starting with
+  the main line is the app's suggestion, not a requirement (agreed with
+  Bogdan on 2026-12-01: "starting with the main line should be a
+  suggestion"). The app never prompts the player to learn.
 - R10. **Graph view.** Learning shows each opening as a graph of named
   catalog lines, as the catalog's family tree draws them: one dot per line,
   the shared start on the left and the lines branching to the right. Under
@@ -130,8 +134,9 @@ other side.
 - R18. Each learned line (per side) is reviewed individually, with its own
   FSRS state and due date, using the decided
   [per-move recall model](../topics/move-recall/move-recall.md).
-- R19. **Order.** The app suggests the opening with the most due lines first,
-  and inside it the most urgent lines first (lowest pass chance). The player
+- R19. **Order.** The planner picks the due lines, as it does today; the app
+  shows them by opening, the opening with the most due lines first, and inside
+  it the most urgent lines first (lowest pass chance). The player
   may review any opening at any time, stop or switch. Reviews of lines not yet
   due follow the usual FSRS rules.
 - R20. **Line order in a review session.** As R15. Shared moves played
@@ -143,8 +148,9 @@ other side.
   player missed are shown with the right move.
 - R23. **Forgotten line.** A failed review (Again) brings the line back as
   FSRS schedules. `FAILS_TO_RESTUDY` failed reviews in a row (starting value 2)
-  send the line to one short study session (fading help, then recall without
-  help), after which it returns to Repeating.
+  send the line to one study session like session 1 of a batch (show, fading
+  help, then recall without help, as R12), after which it returns to
+  Repeating.
 
 ### 2.4 Side
 
@@ -184,7 +190,7 @@ rest. Coordinate edits to it under the
 
 | Setting | Starting value | Where it is used |
 |---|---|---|
-| `BATCH_CAP` | 12–15 new own moves; one value to be chosen | R5, R8 |
+| `BATCH_CAP` | 15 new own moves | R5, R8 |
 | `MAIN_BRANCH_THRESHOLD` | 5% reach | R8 |
 | `MAX_OPENINGS_IN_STUDY` | 3 | R11 |
 | `STUDY_SESSIONS` | 3 | R14 |
@@ -198,7 +204,6 @@ All are starting values to tune after testing, not measured choices.
 - Filling a batch: when the next candidate does not fit the cap, the batch
   stops (suggested) or skips to a smaller candidate further down.
 - W1: whether bullet games are left out of the counts (suggested, not decided).
-- The value of `BATCH_CAP` inside 12–15.
 - The research the design leans on (retrieval practice, fading guidance,
   successive relearning) is cited on the Learning proposal page; nothing in
   this plan has been measured on players.

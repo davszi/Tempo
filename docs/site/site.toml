@@ -11,6 +11,8 @@ record_roots = ["ml/experiments"]
 # Run output of a finished experiment, never edited: its generated header still
 # links the record's former name SUMMARY.md, renamed on 2026-11-26.
 record_roots_exclude = ["ml/experiments/2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md"]
+# Interactive batch explorer on the Learning proposal page.
+extra_components = ["batch-explorer"]
 
 [[source_pages]]
 source = "docs/topics/weight-space-programming/weight-space-programming.md"
