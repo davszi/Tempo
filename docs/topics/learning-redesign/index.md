@@ -13,7 +13,7 @@ math = true
 
 <section class="card" id="proposal">
 
-## This is a proposal: Learning becomes studying an opening in batches, over several days
+## Learning becomes studying an opening in batches, over several days
 
 <p class="bs-lead">Proposed on 2026-11-30 and pending team confirmation: you learn an opening in batches of lines, prepared from how often games reach each position, and study each batch in three sessions on different days before its lines go to Repeating.</p>
 
@@ -33,57 +33,32 @@ The redesign starts from one observation: Learning is **studying** and Repeating
 <figcaption><strong>Figure 1.</strong> The proposed journey of one batch. Steps 1–3 are Learning, steps 4–5 are Repeating; the loop below is the way back for a line that is forgotten. Source: this page; the decisions behind each step are in the chapters that follow.</figcaption>
 </figure>
 
-The [batches](#batches), the [rules](#rules) that keep them learnable and the [order](#order) in which they are prepared come first, then [why popularity prepares them](#why-popularity), [when a batch can start](#when) and [how it is studied](#study). The last chapters cover [your side](#sides) and [what is still open](#open).
+[How the opening is built from the main line](#batches), the [rules](#rules) that keep batches learnable and [how we suggest batches](#order) come first, then [why we choose batches by popularity](#why-popularity), [when a batch can start](#when) and [how it is studied](#study). The last chapters cover [your side](#sides) and [what is still open](#open).
 
 </section>
 
 <section class="card" id="batches">
 
-## A batch is the main line plus the opponent's most common deviations, up to 12–15 of your own moves
+## Building the opening, starting with the main line
 
-<p class="bs-lead">You no longer learn one line at a time: a batch groups the lines of one opening that you study together, and its size is counted in the moves you must remember, not in lines.</p>
+<p class="bs-lead">Your first batch is the opening's main line with a few of the variations that leave it most often; every later batch grows the opening outward from that main line, because it is the part of the opening you will meet most.</p>
 
-Reviews will be organised by opening, so Learning should give you enough of an opening to use in a real game: the **main line** and the **deviations** your opponents play most often. Only the opponent's choices create branches. Wherever it is your turn, the batch holds one move, because in a game you decide that move yourself.
+You no longer learn one line at a time. A **batch** groups lines of one opening that you study together. The first one gives you a line you can play in a real game: the **main line**, the moves played most often, plus the **variations** that stray from it most often. After that, the opening is built out from the main line, one batch at a time, always adding next the variation that comes up in the most games. [How we suggest batches](#order) shows the order step by step.
 
-<a href="#fig-tree">Figure 2</a> shows real catalog lines of the Alekhine Defense, played as Black, drawn one move at a time. After <code>4...Nb6</code> White has four moves in the catalog, and you can be ready for all of them. After <code>5.f4</code> it is your turn, and the catalog offers four answers; you keep one and the other three grey out.
+<a href="#fig-graph">Figure 2</a> shows the opening as Learning would draw it: one dot per named line from the catalog, the shared start on the left and the variations branching to the right. A small label under each line says **on which move it branches off** and **who chooses there**. Where White chooses, you can prepare for every option. Where you choose, you keep one move and the other options grey out.
 
-<figure id="fig-tree">
-<div class="lx-legend" aria-hidden="true"><span class="lx-n is-you">your move</span><span class="lx-n is-opp">opponent's move</span><span class="lx-n is-off">your other options, greyed</span><span class="lx-n is-lock">locked until the moves before it are covered</span></div>
-<ul class="lx-tree" aria-label="Alekhine Defense catalog lines as a move tree, from Black's side">
-<li><span class="lx-path"><span class="lx-n is-start">1.e4 <em>Nf6</em> 2.e5 <em>Nd5</em> 3.d4 <em>d6</em> 4.c4 <em>Nb6</em></span><span class="lx-note">shared start; your moves in italics</span></span>
-<ul>
-<li><span class="lx-path"><span class="lx-n is-opp">5.exd6</span><span class="lx-name">Exchange</span></span>
-<ul><li><span class="lx-path"><span class="lx-n is-you">5...cxd6</span><span class="lx-n is-opp is-plain">6.Nc3</span><span class="lx-n is-you">6...g6</span></span>
-<ul>
-<li><span class="lx-path"><span class="lx-n is-opp">7.h3 …</span><span class="lx-name">Karpov</span></span></li>
-<li><span class="lx-path"><span class="lx-n is-opp">7.Be3 …</span><span class="lx-name">Voronezh</span></span></li>
-</ul></li></ul></li>
-<li><span class="lx-path"><span class="lx-n is-opp">5.f4</span><span class="lx-name">Four Pawns Attack</span><span class="lx-note">your turn next: keep one answer</span></span>
-<ul>
-<li><span class="lx-path"><span class="lx-n is-you">5...dxe5</span><span class="lx-n is-opp is-plain">6.fxe5</span><span class="lx-note">your turn next: keep one answer</span></span>
-<ul>
-<li><span class="lx-path"><span class="lx-n is-you">6...Nc6</span></span>
-<ul>
-<li><span class="lx-path"><span class="lx-n is-opp">7.Be3</span><span class="lx-name">Main Line</span></span>
-<ul><li><span class="lx-path"><span class="lx-n is-lock">7...Bf5 8.Nc3 e6 …</span><span class="lx-name">Tartakower</span></span></li></ul></li>
-<li><span class="lx-path"><span class="lx-n is-opp">7.Nf3 …</span><span class="lx-name">Ilyin-Zhenevsky</span></span></li>
-</ul></li>
-<li><span class="lx-path"><span class="lx-n is-off">6...Bf5 …</span><span class="lx-name">Korchnoi</span></span></li>
-</ul></li>
-<li><span class="lx-path"><span class="lx-n is-off">5...g6</span><span class="lx-name">Fianchetto</span></span></li>
-<li><span class="lx-path"><span class="lx-n is-off">5...g5</span><span class="lx-name">Cambridge Gambit</span></span></li>
-<li><span class="lx-path"><span class="lx-n is-off">5...Bf5</span><span class="lx-name">Trifunovic</span></span></li>
-</ul></li>
-<li><span class="lx-path"><span class="lx-n is-opp">5.c5</span><span class="lx-name">Hunt</span><span class="lx-note">the catalog line ends here</span></span></li>
-<li><span class="lx-path"><span class="lx-n is-opp">5.Nf3</span><span class="lx-n is-you">5...Bg4</span><span class="lx-n is-opp is-plain">6.Be2</span><span class="lx-name">Modern, Alekhine Gambit</span></span></li>
-</ul></li>
-</ul>
-<figcaption><strong>Figure 2.</strong> The opening graph branches at the move where a choice is made, not at a named line. Opponent moves (blue) may all be covered; at your turns you keep one move (teal) and its siblings grey out; a line whose earlier moves are not covered is locked. Moves and names are the catalog lines of the Alekhine Defense family; which answers are kept is an example of a player's choice. Source: <a href="opening-catalog.html">opening catalog</a>, lines 984–996.</figcaption>
+<figure id="fig-graph">
+<div class="lx-graph-wrap"><svg class="lx-graph" viewBox="0 0 1215 730" role="img" aria-labelledby="fig-graph-t"><title id="fig-graph-t">Alekhine Defense catalog lines as a graph of named lines, with the move and the side that chooses at each branch</title><path class="lx-e" d="M250 360C376 360 354 70 480 70"/><path class="lx-e" d="M250 360C376 360 354 200 480 200"/><path class="lx-e" d="M250 360C376 360 354 430 480 430"/><path class="lx-e" d="M250 360C376 360 354 690 480 690"/><path class="lx-e" d="M480 200C640 200 610 150 770 150"/><path class="lx-e" d="M480 200C640 200 610 232 770 232"/><path class="lx-e is-off" d="M480 430C640 430 610 318 770 318"/><path class="lx-e is-off" d="M480 430C640 430 610 372 770 372"/><path class="lx-e is-off" d="M480 430C640 430 610 426 770 426"/><path class="lx-e is-off" d="M480 430C640 430 610 480 770 480"/><path class="lx-e" d="M480 430C640 430 610 534 770 534"/><path class="lx-e" d="M480 430C640 430 610 622 770 622"/><path class="lx-e" d="M770 622C891 622 869 622 990 622"/><circle class="lx-d is-head" cx="250" cy="360" r="10"/><text class="lx-t-name" x="226" y="320" text-anchor="end">Alekhine Defense</text><text class="lx-t-moves" x="226" y="352" text-anchor="end">1.e4 Nf6 2.e5 Nd5</text><text class="lx-t-moves" x="226" y="378" text-anchor="end">3.d4 d6 4.c4</text><text class="lx-t-sub" x="226" y="404" text-anchor="end">heading · 7 plies</text><circle class="lx-d is-leaf" cx="480" cy="70" r="10"/><text class="lx-t-name" x="502" y="72">Hunt <tspan class="lx-t-pl">9 plies</tspan></text><text class="lx-t-sub" x="502" y="94">on move 5 · White’s choice</text><circle class="lx-d is-head" cx="480" cy="200" r="10"/><text class="lx-t-name" x="466" y="162">Exchange <tspan class="lx-t-pl">9 plies</tspan></text><text class="lx-t-sub" x="466" y="183">on move 5 · White’s choice</text><circle class="lx-d is-head" cx="480" cy="430" r="10"/><text class="lx-t-name" x="466" y="392">Four Pawns Attack <tspan class="lx-t-pl">9 plies</tspan></text><text class="lx-t-sub" x="466" y="413">on move 5 · White’s choice</text><circle class="lx-d is-leaf" cx="480" cy="690" r="10"/><text class="lx-t-name" x="502" y="692">Modern, Alekhine Gambit <tspan class="lx-t-pl">11 plies</tspan></text><text class="lx-t-sub" x="502" y="714">on move 5 · White’s choice</text><circle class="lx-d is-leaf" cx="770" cy="150" r="10"/><text class="lx-t-name" x="792" y="152">Voronezh <tspan class="lx-t-pl">17 plies</tspan></text><text class="lx-t-sub" x="792" y="174">on move 7 · White’s choice</text><circle class="lx-d is-leaf" cx="770" cy="232" r="10"/><text class="lx-t-name" x="792" y="234">Karpov <tspan class="lx-t-pl">21 plies</tspan></text><text class="lx-t-sub" x="792" y="256">on move 7 · White’s choice</text><circle class="lx-d is-off" cx="770" cy="318" r="10"/><text class="lx-t-name is-off" x="792" y="320">Trifunovic <tspan class="lx-t-pl">10 plies</tspan></text><text class="lx-t-sub is-off" x="792" y="342">on move 5 · your choice</text><circle class="lx-d is-off" cx="770" cy="372" r="10"/><text class="lx-t-name is-off" x="792" y="374">Fianchetto <tspan class="lx-t-pl">10 plies</tspan></text><text class="lx-t-sub is-off" x="792" y="396">on move 5 · your choice</text><circle class="lx-d is-off" cx="770" cy="426" r="10"/><text class="lx-t-name is-off" x="792" y="428">Cambridge Gambit <tspan class="lx-t-pl">10 plies</tspan></text><text class="lx-t-sub is-off" x="792" y="450">on move 5 · your choice</text><circle class="lx-d is-off" cx="770" cy="480" r="10"/><text class="lx-t-name is-off" x="792" y="482">Korchnoi <tspan class="lx-t-pl">20 plies</tspan></text><text class="lx-t-sub is-off" x="792" y="504">on move 6 · your choice</text><circle class="lx-d is-leaf" cx="770" cy="534" r="10"/><text class="lx-t-name" x="792" y="536">Ilyin-Zhenevsky <tspan class="lx-t-pl">17 plies</tspan></text><text class="lx-t-sub" x="792" y="558">on move 7 · White’s choice</text><circle class="lx-d is-head" cx="770" cy="622" r="10"/><text class="lx-t-name" x="756" y="584">Main Line <tspan class="lx-t-pl">13 plies</tspan></text><text class="lx-t-sub" x="756" y="605">on move 7 · White’s choice</text><circle class="lx-d is-leaf" cx="990" cy="622" r="10"/><text class="lx-t-name" x="1012" y="624">Tartakower <tspan class="lx-t-pl">22 plies</tspan></text><text class="lx-t-sub" x="1012" y="646">extends the Main Line</text></svg>
+
+
+</div>
+<div class="lx-legend" aria-hidden="true"><span><i class="lx-key is-leaf"></i>a line you can learn</span><span><i class="lx-key is-head"></i>a heading, extended by longer lines</span><span><i class="lx-key is-off"></i>your other choice, not kept</span></div>
+<figcaption><strong>Figure 2.</strong> The Alekhine Defense played as Black. At move 5 White has four ways to go on, and you can be ready for all of them. After the Four Pawns Attack the choice on move 5 and move 6 is yours: in this example you keep <code>5...dxe5</code> and <code>6...Nc6</code>, so Trifunovic, Fianchetto, Cambridge Gambit and Korchnoi grey out. Names are shortened: "Voronezh" is the catalog's Exchange Variation, Voronezh Variation, and so on. Names, plies and branch moves are the catalog lines of the Alekhine Defense family; which moves are kept is an example of a player's choice. Source: <a href="opening-catalog.html">opening catalog</a>, lines 982–996.</figcaption>
 </figure>
 
-**The proposed graph view.** Learning shows each opening as this kind of tree. It marks what you have already learned and highlights the batch that is prepared next, and you adjust that batch on the graph. It branches at real moves so that you can see where you choose one move and where you may add several. The catalog's named-line view hides both: it draws "Four Pawns Attack" with six children side by side, although four are your own alternatives and two are White's choices two moves later.
+**The graph in Learning.** Each opening is shown this way. It marks the lines you have learned, highlights the batch prepared next, and is where you adjust that batch.
 
-**Size.** A batch holds at most **12–15 new moves of your own**; moves you already know from shared starts and the opponent's moves do not count. The catalog's 1,889 learnable lines have a median of 11 plies, about five or six of your own moves, and lines in one batch share their start, so the cap fits the main line with two or three deviations. The cap is a **tunable starting value**. Memory research gives no number for chess: working memory holds about [three to five chunks](https://doi.org/10.1017/S0140525X01003922), and spaced-repetition tools such as [Anki](https://docs.ankiweb.net/deck-options.html) warn that each new item adds reviews on the following days. Before players use it, the simulator should estimate the daily review load each cap creates; real players are the final test.
+**Size.** A batch holds at most **12–15 new moves of your own**; moves you already know from shared starts and the opponent's moves do not count. The catalog's 1,889 learnable lines have a median of 11 plies, about five or six of your own moves, and lines in one batch share their start, so the cap fits the main line with two or three variations. The cap is a **tunable starting value**. Memory research gives no number for chess: working memory holds about [three to five chunks](https://doi.org/10.1017/S0140525X01003922), and spaced-repetition tools such as [Anki](https://docs.ankiweb.net/deck-options.html) warn that each new item adds reviews on the following days. Before players use it, the simulator should estimate the daily review load each cap creates; real players are the final test.
 
 </section>
 
@@ -106,62 +81,83 @@ Rules 1 and 2 work together: every position you can reach in the batch has exact
 
 <section class="card" id="order">
 
-## Batches follow how often a position is reached: the main line first, then its branch, then the whole tree
+## How we suggest batches
 
-<p class="bs-lead">The first batch is the main line; later batches take the uncovered opponent move reached in the most of your games, first inside the main line's branch and then anywhere in the opening.</p>
+<p class="bs-lead">Start with the main line; then always add the variation that comes up in the most of your games, first the variations of the main line itself and then the rest of the opening, until the batch is full.</p>
 
-A position's **reach** is the share of your games in this opening that arrive there. Your own moves do not lower it, because you always play them; each opponent move on the way multiplies it by that move's share among the opponent's choices at that point:
+1. **Batch 1 starts with the main line:** at every move take the move played most often.
+2. **Then grow from the main line.** For every variation you are not ready for yet, count how often your games get there: multiply the shares of the opponent's moves on the way. Your own moves do not lower it, because you always play them. Add the variation with the highest share first, then the next, until the batch is full.
+3. **Main line's variations first.** While a variation of the main line is reached in at least 5% of your games, those come first. After that, every variation of the opening competes.
 
-$$\text{reach}(p) = \prod_{\text{opponent moves } m \text{ on the way to } p} \text{share}(m)$$
+<a href="#fig-example">Figure 3</a> works this through for the Caro-Kann played as Black, with a cap of 5 of your own moves instead of 12–15 to keep it small. The shares are real counts from one game database.
 
-A **candidate** is an opponent move you are not yet prepared for, at a position you already know. Its cost is the number of new moves of your own it adds.
-
-<figure id="fig-order">
-<ol class="lx-stages">
-<li><span class="lx-stage">Stage 1 · batch 1</span><b>The main line</b><small>The most popular opponent move at every branch point, with your most popular answer at each of your turns, down to the end of the catalog line. Filled up to the cap with the stage 2 candidates; a main line longer than the cap is split over batches.</small></li>
-<li><span class="lx-stage">Stage 2</span><b>Best-first inside the main branch</b><small>Always the candidate with the highest reach among those that branch off the main line's first opponent move. Continues until each remaining candidate there is reached in less than 5% of your games.</small></li>
-<li><span class="lx-stage">Stage 3</span><b>Best-first across the opening</b><small>All candidates compete by reach, including the main branch's remainder and deeper branches inside lines already learned.</small></li>
-</ol>
-<figcaption><strong>Figure 3.</strong> The three stages that prepare the next batch. Each batch is filled from the top of the current ranking until the next candidate would exceed the cap. The 5% threshold and the cap are tunable starting values. Source: this proposal.</figcaption>
+<figure id="fig-example">
+<div class="bs-grid g2 lx-example">
+<div>
+<div class="lx-grid-wrap" role="region" aria-label="Shares of the Caro-Kann example" tabindex="0"><table class="lx-shares">
+<thead><tr><th>Batch · White's move</th><th>Share there</th><th>Your games that reach it</th><th>Your new moves</th></tr></thead>
+<tbody>
+<tr class="is-b1"><td>① <code>2.d4</code> then <code>3.e5</code></td><td>79.2% · 29.9%</td><td>79.2% × 29.9% = 23.7%</td><td>main line: 3</td></tr>
+<tr class="is-b1"><td>① <code>3.Nc3</code></td><td>29.3%</td><td>79.2% × 29.3% = 23.2%</td><td>2</td></tr>
+<tr class="is-b2"><td>② <code>3.exd5</code></td><td>26.5%</td><td>79.2% × 26.5% = 21.0%</td><td>1</td></tr>
+<tr class="is-b2"><td>② <code>3.Nd2</code></td><td>12.6%</td><td>79.2% × 12.6% = 10.0%</td><td>2</td></tr>
+<tr class="is-b2"><td>② <code>2.Nc3</code></td><td>7.7%</td><td>7.7%</td><td>1</td></tr>
+<tr class="is-b2"><td>② <code>2.Nf3</code></td><td>4.8%</td><td>4.8%</td><td>1</td></tr>
+<tr class="is-b3"><td>③ <code>2.c4</code></td><td>4.1%</td><td>4.1%</td><td>1</td></tr>
+</tbody>
+</table></div>
+</div>
+<div>
+<pre class="lx-tree-text" aria-label="Caro-Kann tree with batch numbers">1.e4 c6 ①
+├─ 2.d4 d5 ①
+│  ├─ 3.e5 Bf5 ① main line
+│  ├─ 3.Nc3 dxe4
+│  │  4.Nxe4 Bf5 ①
+│  ├─ 3.exd5 cxd5 ②
+│  └─ 3.Nd2 dxe4
+│     4.Nxe4 Bf5 ②
+├─ 2.Nc3 d5 ②
+├─ 2.Nf3 d5 ②
+└─ 2.c4 d5 ③</pre>
+</div>
+</div>
+<figcaption><strong>Figure 3.</strong> Batch ① is the main line, <code>c6</code>, <code>d5</code> and <code>Bf5</code>, plus the Classical <code>3.Nc3</code>, reached almost as often: 5 of your moves. Batch ② adds the next most-reached variations: <code>3.exd5</code> and <code>3.Nd2</code> from the main line, then White's second-move alternatives <code>2.Nc3</code> and <code>2.Nf3</code>. Batch ③ takes what is left. Shares are counts of the <a href="https://www.365chess.com/eco/B10_Caro-Kann_defence">365chess.com</a> database, read on 2026-12-01: after <code>1.e4 c6</code>, 2.d4 116,829, 2.Nc3 11,413, 2.Nf3 7,037 and 2.c4 6,018 of 147,559 games; after <code>2.d4 d5</code>, 3.e5 33,884, 3.Nc3 33,255, 3.exd5 30,044 and 3.Nd2 14,267 of 113,391. That database mixes games of all levels; the app will use the data team's counts, and longer lines.</figcaption>
 </figure>
 
-<a href="#fig-order">Figure 3</a> combines two wishes: a beginner starts with one complete, playable line, and after that the deviations he will actually meet come first. A batch can therefore mix depths: a deviation at move 6 comes before one at move 2 when more of your games reach it. Each such deviation hangs off moves you already know, so it never has a gap in front of it, and every review of it also rehearses the main line it starts from.
-
-**No worked numbers yet.** Shares come from game counts that do not exist in the project yet: the old catalog column `n_games` counted whole families, not lines. The data team is to count, for every position of the catalog tree, the games that reach it, matched by move sequence over all ratings; [what is open](#open) lists it. A worked example with real shares belongs here once those counts exist.
+The order mixes depths: <code>3.exd5</code> on move 3 comes before <code>2.Nc3</code> on move 2, because more of your games reach it. Every such variation hangs off moves you already know, so nothing has a gap in front of it, and each review of it also repeats the main line it starts from. In the app the main line and the shares come from the data team's game counts for every position of the catalog; [what is open](#open) lists it.
 
 | Order | What happens | Why it is not proposed |
 |---|---|---|
-| Depth-first: finish the main line's branch before anything else | Deep moves of the main line come before common early deviations | A deep main-line move can be reached in a few percent of games while an early deviation is reached in many; the branch can hold dozens of lines (235 of the catalog's 293 Sicilian lines start with `2.Nf3`) |
-| Breadth-first: cover every level before the next | Many short starts, no line deep enough to reach a playable middlegame | Spends the cap on moves that are common at their level but rarely reached overall |
-| Best-first across the whole tree from batch 2 | Deviations from every branch compete at once | Gives less rehearsal of the main line, which the stage 2 batches repeat on every review |
+| Finish the main line's whole branch first | Deep moves of the main line come before common early variations | A deep main-line move can be reached in a few percent of games while an early variation is reached in many; the branch can hold dozens of lines (235 of the catalog's 293 Sicilian lines start with `2.Nf3`) |
+| Cover every move number before the next | Many short starts, no line deep enough to reach a playable middlegame | Spends the cap on moves that are common at their move number but rarely reached overall |
 
 </section>
 
 <section class="card" id="why-popularity">
 
-## Popularity prepares the batch because a player cannot know in advance what he will face
+## Why we are choosing batches by popularity
 
 <p class="bs-lead">The app prepares each batch from how often real games reach each position, and you adjust it within the rules, instead of picking lines freely: free choice tends to pick your own alternatives and too many lines.</p>
 
-Learning in the app today lets you pick any line. For batches, five ways of choosing were compared; the grid below scores each against what a batch must do.
+Learning in the app today lets you pick any line. For batches, three ways of choosing were compared; the grid below scores each against what a batch must do.
 
 <figure id="fig-choice">
 <div class="lx-grid-wrap" role="region" aria-label="Comparison of ways to choose a batch" tabindex="0">
 <table class="lx-grid">
-<thead><tr><th>What a batch must do</th><th class="is-chosen">Popularity, adjusted within the rules (proposed)</th><th>Free choice</th><th>Your own past games</th><th>Popularity at your rating</th><th>Order written by a coach</th></tr></thead>
+<thead><tr><th>What a batch must do</th><th class="is-chosen">Popularity, adjusted within the rules (proposed)</th><th>Free choice</th><th>Popularity at your rating</th></tr></thead>
 <tbody>
-<tr><td>Prepare for what you will actually face</td><td class="is-yes">Yes: the most-reached positions first</td><td class="is-no">Only if you already know your opponents</td><td class="is-yes">Yes, for what you have met</td><td class="is-yes">Yes, closest to your games</td><td class="is-part">Depends on the author</td></tr>
-<tr><td>Avoid two answers in one position</td><td class="is-yes">Rule 1 is built in</td><td class="is-no">Players tend to pick famous names, often their own alternatives</td><td class="is-yes">Yes</td><td class="is-yes">Yes</td><td class="is-yes">Yes</td></tr>
-<tr><td>Keep the review load in check</td><td class="is-yes">The cap applies</td><td class="is-no">Players tend to pick too much at once</td><td class="is-yes">The cap applies</td><td class="is-yes">The cap applies</td><td class="is-yes">The cap applies</td></tr>
-<tr><td>Work for a beginner with no history</td><td class="is-yes">Yes</td><td class="is-part">Only with outside help</td><td class="is-no">Needs many games and an account link</td><td class="is-yes">Yes</td><td class="is-yes">Yes</td></tr>
-<tr><td>Work with data the project can get</td><td class="is-yes">Game counts per position</td><td class="is-yes">Needs no data</td><td class="is-no">Too difficult for now</td><td class="is-part">Counts split by rating band</td><td class="is-no">Manual work for 82 families</td></tr>
+<tr><td>Prepare for what you will actually face</td><td class="is-yes">Yes: the most-reached positions first</td><td class="is-no">Only if you already know your opponents</td><td class="is-yes">Yes, closest to your games</td></tr>
+<tr><td>Avoid two answers in one position</td><td class="is-yes">Rule 1 is built in</td><td class="is-no">Players tend to pick famous names, often their own alternatives</td><td class="is-yes">Yes</td></tr>
+<tr><td>Keep the review load in check</td><td class="is-yes">The cap applies</td><td class="is-no">Players tend to pick too much at once</td><td class="is-yes">The cap applies</td></tr>
+<tr><td>Work for a beginner with no history</td><td class="is-yes">Yes</td><td class="is-part">Only with outside help</td><td class="is-yes">Yes</td></tr>
+<tr><td>Work with data the project can get</td><td class="is-yes">Game counts per position</td><td class="is-yes">Needs no data</td><td class="is-part">Counts split by rating band</td></tr>
 </tbody>
 </table>
 </div>
-<figcaption><strong>Figure 4.</strong> Each column is one way of choosing a batch and each row one requirement. Free choice fails three of them; the player's own games fail the beginner and the data rows; a coach's order does not scale to the catalog. Popularity at your rating is the proposed later improvement. Source: this proposal.</figcaption>
+<figcaption><strong>Figure 4.</strong> Each column is one way of choosing a batch and each row one requirement. Free choice fails three of them. Popularity at your rating is the proposed later improvement, once counts by rating band exist. Source: this proposal.</figcaption>
 </figure>
 
-**Verdict:** the app prepares each batch from general popularity, over all ratings. You keep control: you can swap your own move at any turn, add or drop opponent branches, and stop at any time, but always within the [four rules](#rules). Ranking by rating band is a later improvement; your own games are left out for now.
+**Verdict:** the app prepares each batch from general popularity, over all ratings. You keep control: you can swap your own move at any turn, add or drop opponent branches, and stop at any time, but always within the [four rules](#rules). Ranking by rating band is a later improvement.
 
 </section>
 

@@ -72,7 +72,7 @@ other side.
   has learned or has in the batch. Its cost is the number of new own moves
   needed to the end of its catalog line, following the player's chosen own
   moves and the most popular own move where none is chosen.
-- R8. **Batch order.** Stage 1: batch 1 is the main line, the most popular
+- R8. **Batch order.** The opening is built out from its main line, the most played part. Stage 1: batch 1 is the main line, the most popular
   opponent move at every opponent turn and the most popular own move at every
   own turn, to the end of its catalog line; a main line longer than the cap is
   split over batches. Stage 2: candidates inside the main branch (the subtree
@@ -84,11 +84,15 @@ other side.
 - R9. **Adjusting.** The app prepares the next batch of each opening and side.
   The player may swap an own move, add or drop opponent moves and stop, always
   within R2–R5. The app never prompts the player to learn.
-- R10. **Graph view.** Learning shows each opening as a tree that branches at
-  moves, with catalog names as labels on the move where each named line
-  starts. It marks own moves, opponent moves, greyed own alternatives, locked
-  lines (R4), learned lines and the prepared next batch. The player adjusts
-  the batch on it.
+- R10. **Graph view.** Learning shows each opening as a graph of named
+  catalog lines, as the catalog's family tree draws them: one dot per line,
+  the shared start on the left and the lines branching to the right. Under
+  each line a short label names the move on which it branches off and who
+  chooses there ("on move 5 · White's choice", "on move 5 · your choice").
+  The graph marks greyed own alternatives (R2), locked lines (R4), learned
+  lines and the prepared next batch, and the player adjusts the batch on it.
+  Agreed with Bogdan on 2026-12-01, replacing an earlier move-by-move graph:
+  he found a graph of every move too full and hard to read.
 - R11. **Gates.** Per opening and side, a new batch starts only after the
   current batch has finished studying (R14). At most `MAX_OPENINGS_IN_STUDY`
   openings (starting value 3, tunable) have a batch in study; openings whose

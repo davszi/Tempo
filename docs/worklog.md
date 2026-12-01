@@ -2,6 +2,25 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-01 Rework the Learning proposal page
+
+At Bogdan's request, on the [Learning proposal](topics/learning-redesign/index.md):
+the opening graph is now one dot per named catalog line, as the catalog's
+family tree draws it, with a label under each line naming the move it
+branches on and who chooses there, instead of one node per move, which he
+found too full. The second chapter is renamed "Building the opening, starting
+with the main line" and stresses that later batches grow out from the main
+line. The fourth chapter, "How we suggest batches", gives three short steps
+and a Caro-Kann example with shares from the 365chess.com database, read on
+2026-12-01, cited in the figure. The comparison chapter, "Why we are
+choosing batches by popularity", drops the player's own games and a coach's
+order. Requirements R8 and R10 of the
+[implementation plan](open/learning-repeating-redesign.md) follow; the plan
+is still waiting for team confirmation.
+
+Checked: `build --draft` and `lint --draft --strict` clean before the commit;
+the changed chapters captured at 1440 px and 390 px.
+
 ## 2026-11-30 Propose Learning in batches and Repeating by line
 
 Bogdan and an agent discussed a redesign of Learning and Repeating; he chose

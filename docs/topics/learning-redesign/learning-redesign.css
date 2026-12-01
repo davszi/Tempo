@@ -100,3 +100,38 @@
   .lx-banner { grid-template-columns: minmax(0, 1fr); }
   .lx-rules { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* ---------- Named-line opening graph ---------- */
+.lx-graph-wrap { width: 100%; }
+.lx-graph { display: block; width: 100%; height: auto; }
+.lx-graph .lx-e { fill: none; stroke: var(--muted); stroke-opacity: .55; stroke-width: 2; }
+.lx-graph .lx-e.is-off { stroke-dasharray: 5 6; stroke-opacity: .35; }
+.lx-graph .lx-d { stroke-width: 3; }
+.lx-graph .lx-d.is-leaf { fill: var(--accent); stroke: var(--accent); }
+.lx-graph .lx-d.is-head { fill: var(--bg2); stroke: var(--bright); }
+.lx-graph .lx-d.is-off { fill: var(--bg2); stroke: var(--muted); stroke-dasharray: 3 3; }
+.lx-graph text { font-family: var(--sans); }
+.lx-graph .lx-t-name { font-size: 21px; font-weight: 600; fill: var(--bright); }
+.lx-graph .lx-t-name.is-off { fill: var(--muted); font-weight: 500; }
+.lx-graph .lx-t-pl { font-weight: 400; fill: var(--muted); font-size: 18px; }
+.lx-graph .lx-t-moves { font: 500 19px var(--mono); fill: var(--text); }
+.lx-graph .lx-t-sub { font-size: 16px; fill: var(--muted); }
+.lx-graph .lx-t-sub.is-off { font-style: italic; }
+.lx-legend > span { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); }
+.lx-key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--accent); background: var(--accent); }
+.lx-key.is-head { border-color: var(--bright); background: var(--bg2); }
+.lx-key.is-off { border-color: var(--muted); border-style: dashed; background: transparent; }
+
+/* ---------- Worked example ---------- */
+.lx-example { align-items: start; }
+.lx-shares { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lx-shares th, .lx-shares td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.lx-shares th { font: 600 13px/1.35 var(--sans); color: var(--bright); }
+.lx-shares td:first-child { white-space: nowrap; }
+.lx-shares tr.is-b1 td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+.lx-shares tr.is-b2 td:first-child { box-shadow: inset 4px 0 0 var(--blue); }
+.lx-shares tr.is-b3 td:first-child { box-shadow: inset 4px 0 0 var(--muted); }
+.lx-tree-text { margin: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg2);
+  font: 500 15px/1.6 var(--mono); color: var(--bright); overflow-x: auto; }
+.lx-shares { min-width: 440px; }
+.lx-shares code, .lx-shares td:nth-child(3) { white-space: nowrap; }
