@@ -2,6 +2,13 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-01 The units left in capitals are an open item
+
+The owner asked for the push, the kit release and the roll-out to be kept as
+open items. [Units in capitals](open/units-in-capitals.md) holds the 30 header
+cells that wait for a kit release and the push of the ten already marked;
+[open work](open/OPEN.md) routes there. No page changed.
+
 ## 2026-12-01 Keep the letters of units in headers set in capitals
 
 The owner decided that a unit inside a header the theme sets in capitals keeps
