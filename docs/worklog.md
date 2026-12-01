@@ -2,6 +2,36 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-01 Keep the letters of units in headers set in capitals
+
+The owner decided that a unit inside a header the theme sets in capitals keeps
+its letters, as the kit's rule in `.docs-kit/rules/writing/pages.md`
+(**Build-sheet pages**) asks: the unit alone goes in
+`<span class="keep-case">`. This settles the point the kit 6.4.0 upgrade left
+open. Before, "Move times (ms)" read as "MOVE TIMES (MS)" and "7–30 d" as
+"7–30 D". No visible wording changed.
+
+- Session grading: the header row of the grading table, "Move times (ms)" and
+  "T̄ (ms)", in the page template `docs/topics/session-grading/page.tmpl` (and
+  the page it generates) and in the record `session-grading.md`.
+- FSRS memory study: the header "< 7 d", "7–30 d", "≥ 30 d" of the days table
+  in `docs/topics/study-fsrs-memory/build_page.py` (and the page it generates),
+  and in the experiment record `2026-11-14-fsrs-memory.md`.
+
+Not marked: the result files `2026-11-14-fsrs-memory/results/tables.md` (12
+header cells with "d") and `2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md`
+(18). The site lists them automatically, and the kit admits no `class`
+attribute in the raw HTML of such a file (`ADMITTED_HTML` in
+`.docs-kit/tooling/source_pages.py`), so a `keep-case` span there renders
+without its class and the unit stays in capitals. These headers wait for the
+owner's choice.
+
+Checked: a scan of all 67 built pages for text set in capitals found 40
+header cells with a unit in small letters before the change and 30 after, all
+in those two result files; `docsite.py check --project .` passes 5 steps.
+Left as they are: names in capitals, such as commit hashes in worklog
+headings, table names such as `opening_families`, "ReLU", and "v1" or "v2".
+
 ## 2026-11-30 Render the site once in the Pages workflow
 
 The owner asked for it ("fix ci renders") after the upgrade to kit 6.4.0

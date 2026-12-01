@@ -419,7 +419,7 @@ These reviews are the record's [test vectors](session-grading-record.html#37-tes
 <div class="scroll" role="region" aria-label="Worked grading examples; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:900px">
 
-| Vector | $M$ | Move times (ms) | $k$ | $\bar{T}$ (ms) | Band | Grade | What it shows |
+| Vector | $M$ | Move times (<span class="keep-case">ms</span>) | $k$ | $\bar{T}$ (<span class="keep-case">ms</span>) | Band | Grade | What it shows |
 |---|---|---|---|---|---|---|---|
 | 1 | 3 | 5000, 900, 1100 | 0 | 1000 | Fast | **Easy** | The slow first move does not count. |
 | 3 | 3 | 900, 20000, 1000 | 0 | 10500 | Very slow | **Hard** | On a 3-move line one long pause makes the review Very slow. |

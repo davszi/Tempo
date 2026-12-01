@@ -251,7 +251,7 @@ A scheduler uses the model to choose when to review: when the predicted pass cha
 <div class="scroll" role="region" aria-label="Days-to-90% error by true interval; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:680px">
 
-| Weights | All sessions | < 7 d | 7–30 d | ≥ 30 d | Called too early |
+| Weights | All sessions | < 7 <span class="keep-case">d</span> | 7–30 <span class="keep-case">d</span> | ≥ 30 <span class="keep-case">d</span> | Called too early |
 |---|---:|---:|---:|---:|---:|
 | Sessions | 57,800 | 55,973 | 1,154 | 673 | |
 | FSRS-6 defaults | +0.01 d | −0.01 d | +54.2 d | +236.4 d | 49.3% |

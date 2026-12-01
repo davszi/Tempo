@@ -173,7 +173,7 @@ The accuracy column is the range over the catalog lengths in each band
 Times are listed per player move in order; `x` marks a move with a mistake
 (its time is ignored). The first move is never timed.
 
-| # | `M` | Move times (ms) | `k` | `T̄` (ms) | Band | Grade |
+| # | `M` | Move times (<span class="keep-case">ms</span>) | `k` | `T̄` (<span class="keep-case">ms</span>) | Band | Grade |
 |---|---|---|---|---|---|---|
 | 1 | 3 | 5000, 900, 1100 | 0 | 1000 | Fast | Easy |
 | 2 | 3 | 900, 900, x | 1 | — | — | Again |
