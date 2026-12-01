@@ -121,9 +121,21 @@ label = "Home"
 file = "index.html"
 
 [[nav]]
+label = "Learning (proposal)"
+file = "learning-redesign.html"
+group = "Explanation and setup"
+
+[[nav]]
+label = "Repeating (proposal)"
+file = "repeating-redesign.html"
+group = "Explanation and setup"
+
+# The current-app page stays built and reachable by its links while the two redesign proposals replace it in navigation.
+[[nav]]
 label = "Learning and Repeating"
 file = "learning-and-repeating.html"
 group = "Explanation and setup"
+hidden = true
 
 [[nav]]
 label = "The opening catalog"

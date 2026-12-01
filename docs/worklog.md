@@ -2,6 +2,32 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-11-30 Propose Learning in batches and Repeating by line
+
+Bogdan and an agent discussed a redesign of Learning and Repeating; he chose
+its status in his words: "Proposal pending team confirmation". Nothing in the
+app or in the records that describe it changes.
+
+- Two proposal pages, each declaring `page_only = "proposal under discussion"`:
+  [Learning](topics/learning-redesign/index.md) (batches prepared by
+  popularity, four rules, batch order by reach, three study sessions within
+  four days, side choice) and [Repeating](topics/repeating-redesign/index.md)
+  (review by line, no hints until the review ends, restudy after two failed
+  reviews).
+- At his request they replace "Learning and Repeating" in navigation; that
+  page is hidden with `hidden = true`, still built and linked from other
+  pages, so the change can be reverted. The home page links the proposals.
+- [Implementation plan](open/learning-repeating-redesign.md), marked waiting
+  for team confirmation, with requirements R1–R25 and workstreams W1–W7, and
+  its route in [Open work](open/OPEN.md).
+
+Checked: `build --draft` and `lint --draft --strict` clean before the commit,
+then `build` and `lint --strict` on the commit. Pages captured with a browser
+at 1440 px and 390 px; two narrow-width overflows in the move tree's legend
+and locked node, and a hidden Proposal column on a phone, were fixed. No
+popularity data exists yet, so the pages show no worked numbers. Not done:
+the kit's delegated page author; the agent wrote the pages itself.
+
 ## 2026-11-30 Render the site once in the Pages workflow
 
 The owner asked for it ("fix ci renders") after the upgrade to kit 6.4.0

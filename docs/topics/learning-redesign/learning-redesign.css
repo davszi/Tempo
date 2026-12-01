@@ -1,0 +1,102 @@
+/* Learning and Repeating redesign proposal: local figure classes (prefix lx-).
+   Colours come from the shared theme variables; every coloured state also has a
+   text label, so colour never carries meaning alone. */
+
+/* ---------- Proposal banner ---------- */
+.lx-banner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start;
+  margin: 6px 0 18px; padding: 14px 18px; border: 1px dashed color-mix(in srgb, var(--orange) 70%, transparent);
+  border-radius: 12px; background: color-mix(in srgb, var(--orange) 7%, var(--bg2)); }
+.lx-banner p { margin: 0; }
+.lx-banner-tag { font: 700 13px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--orange);
+  padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--orange) 60%, transparent); border-radius: 999px; }
+
+/* ---------- Journeys (numbered steps in a row) ---------- */
+.lx-journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); counter-reset: none; }
+.lx-journey > li { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  padding: 14px 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg2); }
+.lx-journey > li b { color: var(--bright); font: 600 16px/1.3 var(--sans); }
+.lx-journey > li small { color: var(--text); font-size: 14px; line-height: 1.45; }
+.lx-step { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  font: 700 15px var(--mono); color: var(--bg); background: var(--accent); }
+.lx-step.is-exam { background: var(--blue); }
+.lx-loop { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 10px 14px;
+  border: 1px dashed color-mix(in srgb, var(--red) 55%, transparent); border-radius: 10px; }
+.lx-loop > span { font: 700 20px var(--mono); color: var(--red); }
+.lx-loop p { margin: 0; font-size: 15px; }
+
+/* ---------- Move nodes and the opening tree ---------- */
+.lx-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.lx-n { display: inline-block; padding: 3px 9px; border-radius: 7px; border: 1px solid var(--border);
+  font: 600 14px/1.45 var(--mono); color: var(--bright); background: var(--bg2); white-space: nowrap; }
+.lx-n em { font-style: italic; color: var(--accent); }
+.lx-n.is-you { border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg2)); }
+.lx-n.is-opp { border-color: color-mix(in srgb, var(--blue) 75%, transparent);
+  background: color-mix(in srgb, var(--blue) 14%, var(--bg2)); }
+.lx-n.is-opp.is-plain { background: var(--bg2); }
+.lx-n.is-off { color: var(--muted); border-style: dashed; background: transparent; text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.lx-n.is-lock { color: var(--muted); border-style: dotted; background: transparent; }
+.lx-n.is-lock::before { content: "locked · "; font-weight: 500; }
+.lx-n.is-start { white-space: normal; }
+.lx-legend .lx-n.is-off { text-decoration: none; }
+.lx-legend .lx-n, .lx-n.is-lock { white-space: normal; max-width: 100%; }
+.lx-legend .lx-n.is-lock::before { content: none; }
+
+.lx-tree, .lx-tree ul { list-style: none; margin: 0; padding: 0; }
+.lx-tree ul { margin-left: 14px; padding-left: 18px; border-left: 1px solid var(--border); }
+.lx-tree li { position: relative; padding: 5px 0; }
+.lx-tree ul > li::before { content: ""; position: absolute; left: -18px; top: 19px; width: 14px;
+  border-top: 1px solid var(--border); }
+.lx-path { display: inline-flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; max-width: 100%; }
+.lx-name { font: 600 14px/1.3 var(--sans); color: var(--text); }
+.lx-note { font: 500 13px/1.3 var(--mono); color: var(--muted); }
+
+/* ---------- Rules ---------- */
+.lx-rules { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.lx-rules code { white-space: nowrap; }
+
+/* ---------- Stages of the batch order ---------- */
+.lx-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.lx-stages > li { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg2); min-width: 0; }
+.lx-stages > li:first-child { border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+.lx-stage { font: 600 13px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.lx-stages b { font: 600 17px/1.3 var(--sans); color: var(--bright); }
+.lx-stages small { font-size: 14px; line-height: 1.5; color: var(--text); }
+
+/* ---------- Comparison grid ---------- */
+.lx-grid-wrap { overflow-x: auto; }
+.lx-grid { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lx-grid th, .lx-grid td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; text-align: left; }
+.lx-grid thead th { font: 600 13px/1.35 var(--sans); color: var(--bright); background: var(--bg2); }
+.lx-grid thead th.is-chosen { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.lx-grid tbody td:first-child { font-weight: 600; color: var(--bright); }
+.lx-grid td.is-yes::before { content: "✓ "; color: var(--green); font-weight: 700; }
+.lx-grid td.is-no::before { content: "✗ "; color: var(--red); font-weight: 700; }
+.lx-grid td.is-part::before { content: "~ "; color: var(--orange); font-weight: 700; }
+.lx-grid td:nth-child(2) { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+/* ---------- Gates ---------- */
+.lx-gate { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg2); min-width: 0; }
+.lx-gate b { display: block; margin: 4px 0 6px; font: 600 17px/1.3 var(--sans); color: var(--bright); }
+.lx-gate p { margin: 0; font-size: 15px; }
+.lx-gate-k { font: 600 13px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Study days ---------- */
+.lx-days { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.lx-day { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg2); min-width: 0; }
+.lx-day-k { display: block; margin-bottom: 10px; font: 600 13px/1.3 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent); }
+.lx-phases { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.lx-phases li { padding-left: 2px; }
+.lx-phases b { display: block; color: var(--bright); font: 600 15px/1.3 var(--sans); }
+.lx-phases small { font-size: 14px; line-height: 1.45; color: var(--text); }
+
+@media (max-width: 900px) {
+  .lx-days { grid-template-columns: minmax(0, 1fr); }
+  .lx-banner { grid-template-columns: minmax(0, 1fr); }
+  .lx-rules { grid-template-columns: minmax(0, 1fr) !important; }
+}
