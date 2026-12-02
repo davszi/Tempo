@@ -10,7 +10,7 @@ Routes only. The linked owner holds status, acceptance, choices and evidence.
 
 - First review timing: [record](first-review-timing.md) owns the deferred simulator and training follow-up for the next-day first review (implemented in the app) and its open practice and telemetry questions.
 - Product acceptance: [product backlog and gaps](product-backlog.md) separates implemented features from remaining scheduling evidence, wording and reproducibility work.
-- Learning in batches and Repeating by line: [implementation plan](learning-repeating-redesign.md) owns the proposed redesign's requirements and workstreams; waiting for team confirmation, do not start. The proposal pages are `learning-redesign.html` and `repeating-redesign.html`.
+- Learning in batches and Repeating by line: [implementation plan](learning-repeating-redesign.md) owns the proposed redesign's requirements and workstreams; waiting for team confirmation, do not start. The proposal pages are the Learning group, starting at `learning-why.html`, and `repeating-redesign.html`; the [documentation handoff](learning-repeating-handoff.md) owns the state of those pages and the next documentation work.
 - Repeating conflicts with settled decisions: [App & Practice record](../topics/app-practice/app-practice.md) owns the hint and selected-line review choices pending the project owner's decision.
 - Opening catalog rebuild: [proposal](catalog-rebuild.md) owns the proposed trim, merge, position-parent, heading, popularity and extension rules, the schema additions, the import tool the owner chose but has not had built, and the open choices.
 - Remaining opening-family confirmation: [opening catalog questions](../topics/catalog-data/catalog-data.md#open-questions) owns unsettled side-label decisions.

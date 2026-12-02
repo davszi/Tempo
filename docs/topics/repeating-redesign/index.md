@@ -16,7 +16,7 @@ page_only = "proposal under discussion"
 
 <p class="bs-lead">Proposed on 2026-11-30 and pending team confirmation: the planner picks the due lines, as it does today, and the app shows them by opening: the opening with the most due lines first, and inside it the most urgent lines first; each line keeps its own due date, there are no hints until the review ends, and you may review any opening at any time.</p>
 
-<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>Nothing on this page is decided or built.</strong> It records a design agreed in a discussion on 2026-11-30 so that the team can confirm, change or reject it. The app today works as <a href="learning-and-repeating.html">Learning and Repeating</a> describes; until the team confirms, the settled rules in <a href="docs.project_context.md.html#4-the-two-modes">project context, section 4</a> stay in force. <a href="learning-redesign.html">Learning: proposed redesign</a> is the companion page; it explains how lines are studied before they reach Repeating.</p></div>
+<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>Nothing on this page is decided or built.</strong> It records a design agreed in a discussion on 2026-11-30 so that the team can confirm, change or reject it. The app today works as <a href="learning-and-repeating.html">Learning and Repeating</a> describes; until the team confirms, the settled rules in <a href="docs.project_context.md.html#4-the-two-modes">project context, section 4</a> stay in force. <a href="learning-why.html">Learning: proposed redesign</a> is the companion page; it explains how lines are studied before they reach Repeating.</p></div>
 
 <a href="#fig-review">Figure 1</a> shows one Repeating session. A line arrives here after its batch has finished its three study sessions in Learning.
 
@@ -32,7 +32,7 @@ page_only = "proposal under discussion"
 <figcaption><strong>Figure 1.</strong> One Repeating session in the proposal. Help comes only after the review ends, so the grade measures recall without help. Source: this proposal.</figcaption>
 </figure>
 
-Reviewing by line uses the decided [per-move recall model](move-recall.html) unchanged: each line is due when its chance of being passed falls to 0.9. Lines studied together forget at different speeds, so a weak line comes back sooner and a strong one later. A line studied as White and the same line studied as Black are two lines with separate schedules ([your side](learning-redesign.html#sides)).
+Reviewing by line uses the decided [per-move recall model](move-recall.html) unchanged: each line is due when its chance of being passed falls to 0.9. Lines studied together forget at different speeds, so a weak line comes back sooner and a strong one later. A line studied as White and the same line studied as Black are two lines with separate schedules ([your side](learning-repertoire.html#side)).
 
 </section>
 
@@ -49,7 +49,7 @@ Reviewing by line uses the decided [per-move recall model](move-recall.html) unc
 | After a wrong move | Taken back; no hints; corrections after the review | An arrow shows the right move after each of the first four mistakes |
 | A forgotten line | A failed review brings the line back soon; two in a row send it to one study session like the first day of a batch | The fifth mistake ends the review with "Learn this line again" |
 
-Keeping hints out of the review keeps its grade honest: a review passed with revealed moves would tell the scheduler the memory is stronger than it is. Help now lives in Learning, where the [study sessions](learning-redesign.html#study) give it.
+Keeping hints out of the review keeps its grade honest: a review passed with revealed moves would tell the scheduler the memory is stronger than it is. Help now lives in Learning, where the [study sessions](learning-study.html) give it.
 
 **A forgotten line.** A failed review is normal forgetting, and FSRS already brings the line back soon after an Again. Two failed reviews in a row suggest the memory is gone, so the line returns to Learning for one study session like the first day of a batch: the line is shown again, then played with help that fades, then recalled without help. Then it comes back to Repeating.
 

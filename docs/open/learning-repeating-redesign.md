@@ -11,9 +11,10 @@ it in words, the settled rules in
 and the current behaviour in the
 [App & Practice record](../topics/app-practice/app-practice.md) stay in force.
 
-The design is explained for people on two proposal pages:
-[Learning: proposed redesign](../topics/learning-redesign/index.md)
-(`learning-redesign.html`) and
+The design is explained for people on proposal pages: the Learning group,
+which starts at [Why Learning works the way it does](../topics/learning-why/index.md)
+(`learning-why.html`) and includes [Batching](../topics/learning-redesign/index.md)
+(`learning-redesign.html`), and
 [Repeating: proposed redesign](../topics/repeating-redesign/index.md)
 (`repeating-redesign.html`). This plan restates the design as requirements so
 that an agent can build from it without the chat.

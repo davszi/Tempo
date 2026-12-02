@@ -2,6 +2,37 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-02 Expand the Learning proposal into a group of pages
+
+The owner asked on 2026-12-01 for more depth: a group of pages for Learning
+and one for Repeating, each starting with a page on why the mode works the way
+it does, written for a newcomer, with app mockups and no comparison with the
+current modes. Learning comes first. The design is unchanged and still a
+proposal pending team confirmation.
+
+- Added six proposal pages:
+  [Why Learning works the way it does](topics/learning-why/index.md),
+  [Your repertoire](topics/learning-repertoire/index.md),
+  [An opening is a tree](topics/learning-opening-tree/index.md),
+  [How popularity is measured](topics/learning-popularity/index.md),
+  [Studying a batch](topics/learning-study/index.md) and
+  [When you can start more](topics/learning-more/index.md).
+- The former Learning page keeps its slug `learning-redesign.html` and is now
+  [Batching](topics/learning-redesign/index.md), with a mockup of the batch
+  panel; its study, side and start rules moved to the new pages.
+- Added the figure generator `learning_figures.py`, which draws the boards and
+  graphs from catalog lines 982 to 996 and is part of the generator check.
+- Navigation has a "Learning (proposal)" group; home and the Repeating page
+  link to the new pages; the [plan](open/learning-repeating-redesign.md) names
+  the group. The Repeating group is the next step.
+- After review with the owner, the first page was reworked into four slides
+  with a memory chart, a main-line tree from 365chess counts and a pictured
+  five-step journey; the owner marked it final. Batching gained a figure
+  counting new moves, and Studying a batch a session calendar and a help
+  chart.
+- Added a [documentation handoff](open/learning-repeating-handoff.md) so a
+  teammate's agent can continue with the Repeating group.
+
 ## 2026-12-02 Record the opening catalog rebuild proposal
 
 The owner asked on 2026-11-30 to "rethink the openings database", with fewer
