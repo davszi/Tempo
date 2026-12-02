@@ -2,7 +2,7 @@
 toc = []
 title = "Grading a review"
 slug = "session-grading"
-description = "How one finished Repeating review becomes Again, Hard, Good or Easy: mistake limits by line length, time bands, the grade map, the app's hints, the earlier rule and what remains open."
+description = "How Tempo grades a full review today, and a proposal for grading two opening lines that share moves and ending a failed review."
 brand_sub = "mistake limits · time bands · FSRS grade"
 components = ["toc", "nav", "code", "filelinks"]
 page_css = ["build-sheet.css", "session-grading/session-grading.css"]
@@ -20,9 +20,11 @@ math = true
 <p class="slide-scope">Test vectors 8 and 9 of the record and one review with 3 mistakes · rule decided on 2026-11-16, run by the app and the simulator · time values not yet calibrated on people</p>
 <!-- /slide -->
 
-## A review is graded by its mistakes first and its time second
+## Today Tempo counts mistakes first, then considers move time
 
 <p class="bs-lead">A finished Repeating review is Again when it has more mistakes than its line length allows; otherwise the mean time of the moves the player knew picks Easy, Good or Hard.</p>
+
+Today a review starts from the beginning of one line. The first six chapters explain how Tempo awards a grade, including what happens when you miss a move. The final two chapters follow the same player through a [second variation](#shared-moves) and a [failed review](#stop-review). Those chapters describe a proposal under discussion.
 
 <figure id="fig-rule">
 <div role="region" aria-label="Three reviews of one line through the two checks; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
@@ -44,7 +46,7 @@ The rule uses two signals, recall counted as mistakes and fluency measured as ti
 <div class="bs-checks">
 <div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Rule decided on 2026-11-16</h3><p>Mistake limits by line length, four time bands, Easy only without mistakes.</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">Implemented</span><h3>The app and the simulator run it</h3><p>Since commit <code>52e9535</code>. Synthetic data and weights were regenerated under it; older ones used <a href="#earlier-rule">the earlier rule</a>.</p></div>
-<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>The time values are starting values</h3><p>Chosen from published orders of magnitude, not from human data; <a href="#next">the last chapter</a> says how they will be checked.</p></div>
+<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>The time values are starting values</h3><p>Chosen from published orders of magnitude, not from human data; <a href="#next">the validation plan</a> says how they will be checked.</p></div>
 </div>
 
 The [session grading record](session-grading-record.html#3-the-decided-rule) is the canonical text of the rule; its [decisions section](session-grading-record.html#7-decisions-and-rationale) gives each choice with its reason and the alternatives not taken.
@@ -569,7 +571,7 @@ With Good allowed up to $L(M) - 1$ mistakes, Hard marks a review that is at the 
 <p class="slide-scope">Inferred from the browser code since commit 42a6810, not observed in a session · the hints themselves are a product choice still open in the App &amp; Practice record</p>
 <!-- /slide -->
 
-## The app's hints and its relearn prompt fit the rule
+## Today the board helps after a mistake and stops at the fifth missed move
 
 <p class="bs-lead">The Repeating screen shows the expected move after each of the first four mistakes and ends the review at the fifth, saving it as Again; a finished review is graded by the rule, which already gives Again at 4 mistakes on every line.</p>
 
@@ -588,18 +590,9 @@ The hints do not touch the time either. A move with a mistake is not timed, so c
 
 The rule grades unassisted Repeating reviews only. Grading of guided Learning sessions is not covered and is [still open](#next).
 
-</section>
+<span id="earlier-rule"></span>
 
-<section class="card" id="earlier-rule">
-
-<!-- slide -->
-<p class="slide-eyebrow">Grading a review · the earlier rule</p>
-<p class="slide-title">The earlier rule made any mistake Again; the decided rule judges one mistake by line length</p>
-<div class="slide-main"><figure class="sg-face">{{FACE_EARLIER_W}}{{FACE_EARLIER_N}}</figure></div>
-<p class="slide-scope">Synthetic: 123,891 Repeating reviews of the 2026-11-13 run, graded by the earlier rule · human mistakes are unmeasured · the time grading differed too</p>
-<!-- /slide -->
-
-## The earlier rule failed every review with a mistake and graded time with the physical move removed
+<!-- fold: dead-end Why the earlier rule failed every review with a mistake -->
 
 <p class="bs-lead">Until commit <code>52e9535</code> on 2026-11-16, any mistake gave Again and the time per move, minus the player's physical move time, picked Easy, Good or Hard; every synthetic dataset and weight recorded before the move-recall experiment was graded this way.</p>
 
@@ -648,18 +641,11 @@ Kept unchanged without the baseline subtraction, the earlier boundaries would ha
 
 **What it graded.** Every synthetic dataset and trained weight recorded before the [move-recall experiment](move-recall.html) used this rule, and so did the app's weights until commit `fd3fe89`. Those experiments stay as results of the earlier rule. The session export cannot regrade them: its seven columns carry `accuracy` and `total_time_ms` but neither $M$, $k$ nor per-move times ([review dataset record, section 3.1](review-dataset-record.html#31-grading-inputs-in-the-export)). The rule and its evidence are in [record section 7.1](session-grading-record.html#71-earlier-rule-superseded) and [section 8.5](session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule); the [review dataset record](review-dataset-record.html#35-evidence-for-choosing-the-boundaries) owns the measurement and its per-profile shares.
 
-</section>
+<!-- /fold -->
 
-<section class="card" id="next">
+<span id="next"></span>
 
-<!-- slide -->
-<p class="slide-eyebrow">Grading a review · what remains open</p>
-<p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
-<div class="slide-main"><figure class="sg-face">{{FACE_CHECKS_W}}{{FACE_CHECKS_N}}</figure></div>
-<p class="slide-scope">Validation plan, not run · also open: grading of guided Learning, grading inputs in the export, which weights ship with which scheduler</p>
-<!-- /slide -->
-
-## The app and the simulator run the rule; the time values, three questions and the weights decision remain open
+<!-- fold: experiment What is implemented and how the thresholds will be tested -->
 
 <p class="bs-lead">The rule runs in the app and the simulator since commit <code>52e9535</code>, and training uses data graded by it; the time values wait for real browser times, and three choices around the rule are not decided.</p>
 
@@ -702,5 +688,50 @@ $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 - **Check 4, the device.** Compare how often mouse and touch players land in each band. If touch players rarely reach Fast, the 1500 ms boundary measures the device, not the memory.
 
 The plan names no check for the 20000 ms cap. The simulator cannot set the time values: its times come from modelled players, not real ones ([record section 9](session-grading-record.html#9-validation-plan)). The record was written from the code at commit `d69e01d` and rechecked against the code at `54c6d0c`; the only run behind its numbers is the arithmetic script of Figures 2 and 5, with no simulation, training, app session or human measurement ([record section 10](session-grading-record.html#10-source-coverage-and-verification-limits)). [How the app is built](system-architecture.html#practice) explains the grading path the app runs.
+
+<!-- /fold -->
+
+</section>
+
+<section class="card" id="shared-moves">
+
+## Proposed: a second variation starts where your answers change
+
+<p class="bs-lead"><strong>Proposal under discussion.</strong> Give credit for shared moves you recalled on the first try in the preceding review. Ask you to play the part where the variations split.</p>
+
+Imagine playing White in two lines of the Alekhine Defense. Both reach the same position after Black's sixth move, **6…Nc6**. In the Tartakower Variation you play **7.Be3**, moving your bishop. In the Ilyin-Zhenevsky Variation you play **7.Nf3**, moving your knight. The second line ends on White's ninth move.
+
+| Your second review | Today | Proposed |
+|---|---|---|
+| First six White moves | Play all six again. | If all six were correct on the first try in the preceding line, resume after 6…Nc6. |
+| The branch | Play 7.Nf3, 8.e6 and 9.c5 at their turns. | Play those same three moves. A miss followed by a correct retry counts as one mistake. |
+| Which mistake allowance applies? | The whole nine-move line allows two mistakes. | Keep the nine-move allowance. Using only the three remaining moves would turn a single slip into Again. |
+| Which moves supply a time? | Use first-try correct moves after your first turn. | Time fresh answers only. Leave your first turn back at the board untimed and use the existing Normal fallback if no eligible time remains. |
+
+**If a shared move was missed:** resume at the earliest shared move that was wrong on the first try. Replay from there through the branch. Use the fresh attempts for that stretch. Credit applies only to the consecutive correct opening moves from the immediately preceding line in this session.
+
+**What grade would you get?** Suppose you recall the six shared moves, miss 7.Nf3 once, then play the final two moves correctly. With a one-second average on those two moves, the proposal gives **Good**: one mistake on a nine-move line. At four seconds it gives **Hard**, still a pass. These are worked cases using the existing [grade table](#grades). The move sequences come from the two named lines in the [opening catalog](opening-catalog.html). The outcomes illustrate the proposed rule.
+
+</section>
+
+<section class="card" id="stop-review">
+
+## Proposed: finish the review when the next mistake makes a pass impossible
+
+<p class="bs-lead"><strong>Proposal under discussion.</strong> Keep today's mistake allowance for the whole line. End the test as soon as the player exceeds it, then show the corrections.</p>
+
+Continue the same nine-move Ilyin-Zhenevsky review. This time you miss all three moves after the split on their first attempts. The limit is two, so the third distinct miss settles the grade.
+
+| Moment | Today on this branch | Proposed review |
+|---|---|---|
+| Miss 7.Nf3 | The board reveals the expected move. | Take back the move and let the player try again without a hint. One mistake. |
+| Miss 8.e6 | The board helps again. | Two mistakes. The line can still earn Hard if the player finishes. |
+| Miss 9.c5 | The board helps the player finish. The completed line earns Again. The general forced stop is at five distinct mistakes. | Stop immediately and save Again. Show the three missed positions and their correct moves. |
+
+**If you are stuck on one position**, the proposed **I don't know** action would end the review as Again and reveal the corrections. Repeated guesses at the same move would still count as one miss. The player could therefore finish without guessing indefinitely.
+
+**If the first test is due tomorrow**, the proposed flow lets you select **Review now** today. Completing that graded test saves one result and shows the new due date. The committed frontend baseline routes that early first attempt to ungraded practice; the early-review change on main already supports the proposed outcome.
+
+The team's [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) calls for a decision on grading shared moves and on the stopping limit. The full-line allowance, timing after a restart, and the voluntary stop above are proposals for that decision. Once agreed, the app and simulator should produce the same grades for these cases.
 
 </section>

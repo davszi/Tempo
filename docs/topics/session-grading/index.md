@@ -2,7 +2,7 @@
 toc = []
 title = "Grading a review"
 slug = "session-grading"
-description = "How one finished Repeating review becomes Again, Hard, Good or Easy: mistake limits by line length, time bands, the grade map, the app's hints, the earlier rule and what remains open."
+description = "How Tempo grades a full review today, and a proposal for grading two opening lines that share moves and ending a failed review."
 brand_sub = "mistake limits · time bands · FSRS grade"
 components = ["toc", "nav", "code", "filelinks"]
 page_css = ["build-sheet.css", "session-grading/session-grading.css"]
@@ -20,9 +20,11 @@ math = true
 <p class="slide-scope">Test vectors 8 and 9 of the record and one review with 3 mistakes · rule decided on 2026-11-16, run by the app and the simulator · time values not yet calibrated on people</p>
 <!-- /slide -->
 
-## A review is graded by its mistakes first and its time second
+## Today Tempo counts mistakes first, then considers move time
 
 <p class="bs-lead">A finished Repeating review is Again when it has more mistakes than its line length allows; otherwise the mean time of the moves the player knew picks Easy, Good or Hard.</p>
+
+Today a review starts from the beginning of one line. The first six chapters explain how Tempo awards a grade, including what happens when you miss a move. The final two chapters follow the same player through a [second variation](#shared-moves) and a [failed review](#stop-review). Those chapters describe a proposal under discussion.
 
 <figure id="fig-rule">
 <div role="region" aria-label="Three reviews of one line through the two checks; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
@@ -44,7 +46,7 @@ The rule uses two signals, recall counted as mistakes and fluency measured as ti
 <div class="bs-checks">
 <div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Rule decided on 2026-11-16</h3><p>Mistake limits by line length, four time bands, Easy only without mistakes.</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">Implemented</span><h3>The app and the simulator run it</h3><p>Since commit <code>52e9535</code>. Synthetic data and weights were regenerated under it; older ones used <a href="#earlier-rule">the earlier rule</a>.</p></div>
-<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>The time values are starting values</h3><p>Chosen from published orders of magnitude, not from human data; <a href="#next">the last chapter</a> says how they will be checked.</p></div>
+<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>The time values are starting values</h3><p>Chosen from published orders of magnitude, not from human data; <a href="#next">the validation plan</a> says how they will be checked.</p></div>
 </div>
 
 The [session grading record](session-grading-record.html#3-the-decided-rule) is the canonical text of the rule; its [decisions section](session-grading-record.html#7-decisions-and-rationale) gives each choice with its reason and the alternatives not taken.
@@ -569,7 +571,7 @@ With Good allowed up to $L(M) - 1$ mistakes, Hard marks a review that is at the 
 <p class="slide-scope">Inferred from the browser code since commit 42a6810, not observed in a session · the hints themselves are a product choice still open in the App &amp; Practice record</p>
 <!-- /slide -->
 
-## The app's hints and its relearn prompt fit the rule
+## Today the board helps after a mistake and stops at the fifth missed move
 
 <p class="bs-lead">The Repeating screen shows the expected move after each of the first four mistakes and ends the review at the fifth, saving it as Again; a finished review is graded by the rule, which already gives Again at 4 mistakes on every line.</p>
 
@@ -588,18 +590,9 @@ The hints do not touch the time either. A move with a mistake is not timed, so c
 
 The rule grades unassisted Repeating reviews only. Grading of guided Learning sessions is not covered and is [still open](#next).
 
-</section>
+<span id="earlier-rule"></span>
 
-<section class="card" id="earlier-rule">
-
-<!-- slide -->
-<p class="slide-eyebrow">Grading a review · the earlier rule</p>
-<p class="slide-title">The earlier rule made any mistake Again; the decided rule judges one mistake by line length</p>
-<div class="slide-main"><figure class="sg-face"><svg viewBox="0 0 1050 400" class="sgv sg-w" role="img" aria-label="Of 123,891 synthetic reviews, 61.6% had no mistake and 38.4% had one or more; the earlier rule made all of those Again. One mistake: Again on every line under the earlier rule; under the decided rule Again on 3-move lines, Hard on 4 to 7, Good or Hard by time from 8 moves."><text x="0" y="22" font-size="18" class="g-d g-m">SYNTHETIC REVIEWS BY MISTAKES (123,891 REVIEWS)</text><rect x="0" y="96" width="646.8" height="64" fill="#39d2c0" fill-opacity="0.35" stroke="#0d1117" stroke-width="1"/><rect x="646.8" y="96" width="255.2" height="64" fill="#ff7b72" fill-opacity="0.47" stroke="#0d1117" stroke-width="1"/><rect x="901.9" y="96" width="97.7" height="64" fill="#ff7b72" fill-opacity="0.39" stroke="#0d1117" stroke-width="1"/><rect x="999.6" y="96" width="34.6" height="64" fill="#ff7b72" fill-opacity="0.31" stroke="#0d1117" stroke-width="1"/><rect x="1034.2" y="96" width="15.8" height="64" fill="#ff7b72" fill-opacity="0.23" stroke="#0d1117" stroke-width="1"/><text x="10" y="135.6" font-size="21" class="g-b">no mistake: 61.6%</text><text x="774.4" y="135.6" font-size="21" class="g-c g-b">1: 24.3%</text><text x="950.8" y="135.6" font-size="18.9" class="g-c">2: 9.3%</text><line x1="1016.9" y1="160" x2="1016.9" y2="174" stroke="#7d8896" stroke-width="1"/><text x="1020.9" y="190" font-size="18.9" class="g-s g-e">3: 3.3%</text><line x1="1042.1" y1="160" x2="1042.1" y2="200" stroke="#7d8896" stroke-width="1"/><text x="1046.1" y="216" font-size="18.9" class="g-s g-e">4+: 1.5%</text><path d="M646.8 86 v-12 H1050.0 v12" fill="none" stroke="#ff7b72" stroke-width="2.5"/><text x="848.4" y="62" font-size="21" class="g-r g-c g-b">38.4%: every one Again under the earlier rule</text><text x="0" y="226" font-size="18" class="g-d g-m">ONE MISTAKE, BY LINE LENGTH</text><text x="310" y="252" font-size="19" class="g-s g-c">3 moves or fewer</text><text x="520" y="252" font-size="19" class="g-s g-c">4–7 moves</text><text x="730" y="252" font-size="19" class="g-s g-c">8–12 moves</text><text x="940" y="252" font-size="19" class="g-s g-c">13 moves or more</text><text x="0" y="300" font-size="21" class="g-b">Earlier rule</text><text x="0" y="366" font-size="21" class="g-b">Decided rule</text><rect x="210" y="268" width="830" height="50" rx="8" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="2"/><text x="625" y="300" font-size="21" class="g-c g-b">Again on every line</text><rect x="210" y="334" width="200" height="50" rx="8" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="2"/><text x="310" y="366" font-size="21" class="g-c g-b">Again</text><rect x="420" y="334" width="200" height="50" rx="8" fill="#ffa657" fill-opacity="0.14" stroke="#ffa657" stroke-width="2"/><text x="520" y="366" font-size="21" class="g-c g-b">Hard</text><rect x="630" y="334" width="200" height="50" rx="8" fill="#39d2c0" fill-opacity="0.14" stroke="#39d2c0" stroke-width="2"/><text x="730" y="366" font-size="19" class="g-c g-b">Good or Hard by time</text><rect x="840" y="334" width="200" height="50" rx="8" fill="#39d2c0" fill-opacity="0.14" stroke="#39d2c0" stroke-width="2"/><text x="940" y="366" font-size="19" class="g-c g-b">Good or Hard by time</text></svg><svg viewBox="0 0 340 410" class="sgv sg-n" role="img" aria-label="Earlier rule: any mistake Again, 38.4% of synthetic reviews. Decided: one mistake is Again, Hard or Good/Hard by line length."><text x="0" y="14" font-size="14" class="g-d">Synthetic reviews by mistakes</text><rect x="0" y="70" width="209.4" height="40" fill="#39d2c0" fill-opacity="0.35" stroke="#0d1117" stroke-width="1"/><rect x="209.4" y="70" width="82.6" height="40" fill="#ff7b72" fill-opacity="0.47" stroke="#0d1117" stroke-width="1"/><rect x="292.1" y="70" width="31.6" height="40" fill="#ff7b72" fill-opacity="0.39" stroke="#0d1117" stroke-width="1"/><rect x="323.7" y="70" width="11.2" height="40" fill="#ff7b72" fill-opacity="0.31" stroke="#0d1117" stroke-width="1"/><rect x="334.9" y="70" width="5.1" height="40" fill="#ff7b72" fill-opacity="0.23" stroke="#0d1117" stroke-width="1"/><text x="10" y="95" font-size="14" class="g-b">no mistake: 61.6%</text><text x="250.8" y="95" font-size="14" class="g-c g-b">1</text><path d="M209.4 60 v-12 H340.0 v12" fill="none" stroke="#ff7b72" stroke-width="2.5"/><text x="340" y="40" font-size="14.5" class="g-r g-e g-b">38.4%: all Again (earlier)</text><text x="0" y="130" font-size="14" class="g-s">2: 9.3% · 3: 3.3% · 4+: 1.5%</text><text x="340" y="130" font-size="14" class="g-s g-e">1: 24.3%</text><text x="0" y="170" font-size="14" class="g-d">One mistake, by line length</text><text x="150" y="196" font-size="14.5" class="g-c g-b">Earlier</text><text x="272" y="196" font-size="14.5" class="g-c g-b">Decided</text><text x="0" y="235" font-size="14.5" class="g-s">≤ 3 moves</text><rect x="98" y="210" width="104" height="38" rx="6" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="1.5"/><text x="150" y="234" font-size="14.5" class="g-c g-b">Again</text><rect x="218" y="210" width="120" height="38" rx="6" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="1.5"/><text x="278" y="234" font-size="14.5" class="g-c g-b">Again</text><text x="0" y="283" font-size="14.5" class="g-s">4–7 moves</text><rect x="98" y="258" width="104" height="38" rx="6" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="1.5"/><text x="150" y="282" font-size="14.5" class="g-c g-b">Again</text><rect x="218" y="258" width="120" height="38" rx="6" fill="#ffa657" fill-opacity="0.14" stroke="#ffa657" stroke-width="1.5"/><text x="278" y="282" font-size="14.5" class="g-c g-b">Hard</text><text x="0" y="331" font-size="14.5" class="g-s">8–12 moves</text><rect x="98" y="306" width="104" height="38" rx="6" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="1.5"/><text x="150" y="330" font-size="14.5" class="g-c g-b">Again</text><rect x="218" y="306" width="120" height="38" rx="6" fill="#39d2c0" fill-opacity="0.14" stroke="#39d2c0" stroke-width="1.5"/><text x="278" y="330" font-size="14.5" class="g-c g-b">Good/Hard</text><text x="0" y="379" font-size="14.5" class="g-s">13+ moves</text><rect x="98" y="354" width="104" height="38" rx="6" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="1.5"/><text x="150" y="378" font-size="14.5" class="g-c g-b">Again</text><rect x="218" y="354" width="120" height="38" rx="6" fill="#39d2c0" fill-opacity="0.14" stroke="#39d2c0" stroke-width="1.5"/><text x="278" y="378" font-size="14.5" class="g-c g-b">Good/Hard</text></svg></figure></div>
-<p class="slide-scope">Synthetic: 123,891 Repeating reviews of the 2026-11-13 run, graded by the earlier rule · human mistakes are unmeasured · the time grading differed too</p>
-<!-- /slide -->
-
-## The earlier rule failed every review with a mistake and graded time with the physical move removed
+<!-- fold: dead-end Why the earlier rule failed every review with a mistake -->
 
 <p class="bs-lead">Until commit <code>52e9535</code> on 2026-11-16, any mistake gave Again and the time per move, minus the player's physical move time, picked Easy, Good or Hard; every synthetic dataset and weight recorded before the move-recall experiment was graded this way.</p>
 
@@ -648,18 +641,11 @@ Kept unchanged without the baseline subtraction, the earlier boundaries would ha
 
 **What it graded.** Every synthetic dataset and trained weight recorded before the [move-recall experiment](move-recall.html) used this rule, and so did the app's weights until commit `fd3fe89`. Those experiments stay as results of the earlier rule. The session export cannot regrade them: its seven columns carry `accuracy` and `total_time_ms` but neither $M$, $k$ nor per-move times ([review dataset record, section 3.1](review-dataset-record.html#31-grading-inputs-in-the-export)). The rule and its evidence are in [record section 7.1](session-grading-record.html#71-earlier-rule-superseded) and [section 8.5](session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule); the [review dataset record](review-dataset-record.html#35-evidence-for-choosing-the-boundaries) owns the measurement and its per-profile shares.
 
-</section>
+<!-- /fold -->
 
-<section class="card" id="next">
+<span id="next"></span>
 
-<!-- slide -->
-<p class="slide-eyebrow">Grading a review · what remains open</p>
-<p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
-<div class="slide-main"><figure class="sg-face"><svg viewBox="0 0 1050 410" class="sgv sg-w" role="img" aria-label="The validation plan on the time axis, not run. Check 1, simulation, compares predicted and observed pass rates by line length and tests the mistake limits. Check 2, the physical floor from the fastest first-try moves, and check 4, mouse against touch, test the 1500 ms boundary. Check 3, more mistakes at the next review, tests 3500 and 8000 ms. No check targets the 20000 ms cap."><rect x="250" y="60" width="172.4" height="44" fill="#79c0ff" fill-opacity="0.12" stroke="#79c0ff" stroke-width="1"/><text x="336.2" y="88" font-size="19" class="g-c g-b">Fast</text><rect x="422.4" y="60" width="159.4" height="44" fill="#39d2c0" fill-opacity="0.12" stroke="#39d2c0" stroke-width="1"/><text x="502.1" y="88" font-size="19" class="g-c g-b">Normal</text><rect x="581.7" y="60" width="155.5" height="44" fill="#ffa657" fill-opacity="0.12" stroke="#ffa657" stroke-width="1"/><text x="659.5" y="88" font-size="19" class="g-c g-b">Slow</text><rect x="737.3" y="60" width="172.4" height="44" fill="#ff7b72" fill-opacity="0.12" stroke="#ff7b72" stroke-width="1"/><text x="823.4" y="88" font-size="19" class="g-c g-b">Very slow</text><rect x="909.6" y="60" width="130.4" height="44" fill="none" stroke="#7d8896" stroke-width="1" stroke-dasharray="4 4"/><line x1="422.4" y1="52" x2="422.4" y2="116" stroke="#e6edf3" stroke-width="1.5"/><text x="422.4" y="44" font-size="18" class="g-c g-b">1500</text><line x1="581.7" y1="52" x2="581.7" y2="116" stroke="#e6edf3" stroke-width="1.5"/><text x="581.7" y="44" font-size="18" class="g-c g-b">3500</text><line x1="737.3" y1="52" x2="737.3" y2="116" stroke="#e6edf3" stroke-width="1.5"/><text x="737.3" y="44" font-size="18" class="g-c g-b">8000</text><line x1="909.6" y1="52" x2="909.6" y2="116" stroke="#e6edf3" stroke-width="1.5"/><text x="909.6" y="44" font-size="18" class="g-c g-b">20000 cap</text><text x="0" y="88" font-size="19" class="g-s">Time boundaries (ms)</text><rect x="0" y="170" width="236" height="104" rx="8" fill="#bc8cff" fill-opacity="0.08" stroke="#bc8cff" stroke-width="1.5"/><text x="14" y="198" font-size="19" class="g-b">1 · Simulation</text><text x="14" y="224" font-size="18" class="g-s">pass chance vs pass</text><text x="14" y="246" font-size="18" class="g-s">rate by line length</text><text x="0" y="300" font-size="18" class="g-d">tests the mistake limits,</text><text x="0" y="322" font-size="18" class="g-d">not a time value</text><rect x="310.4" y="150" width="236" height="104" rx="8" fill="#39d2c0" fill-opacity="0.08" stroke="#39d2c0" stroke-width="1.5"/><text x="324.4" y="178" font-size="19" class="g-b">2 · Physical floor</text><text x="324.4" y="204" font-size="18" class="g-s">fastest first-try</text><text x="324.4" y="226" font-size="18" class="g-s">moves (5th percentile)</text><line x1="422.4" y1="148" x2="422.4" y2="116" stroke="#39d2c0" stroke-width="2"/><path d="M422.4 108 l-4.8 8 h9.6z" fill="#39d2c0"/><rect x="310.4" y="280" width="236" height="104" rx="8" fill="#39d2c0" fill-opacity="0.08" stroke="#39d2c0" stroke-width="1.5"/><text x="324.4" y="308" font-size="19" class="g-b">4 · Device</text><text x="324.4" y="334" font-size="18" class="g-s">mouse vs touch:</text><text x="324.4" y="356" font-size="18" class="g-s">share of Fast</text><path d="M310.36202656068485 332 h-22 V124 H414.36202656068485" fill="none" stroke="#39d2c0" stroke-width="1.5"/><path d="M420.36202656068485 124 l-9 -5 v10z" fill="#39d2c0"/><rect x="587.7" y="170" width="286" height="126" rx="8" fill="#ffa657" fill-opacity="0.08" stroke="#ffa657" stroke-width="1.5"/><text x="601.7" y="198" font-size="19" class="g-b">3 · Next review</text><text x="601.7" y="224" font-size="18" class="g-s">more mistakes at the line&#x27;s</text><text x="601.7" y="246" font-size="18" class="g-s">next review above the</text><text x="601.7" y="268" font-size="18" class="g-s">boundary? move it there</text><line x1="611.7" y1="168" x2="611.7" y2="116" stroke="#ffa657" stroke-width="2"/><path d="M611.7 108 l-4.8 8 h9.6z" fill="#ffa657"/><line x1="767.3" y1="168" x2="767.3" y2="116" stroke="#ffa657" stroke-width="2"/><path d="M767.3 108 l-4.8 8 h9.6z" fill="#ffa657"/><line x1="909.6" y1="116" x2="909.6" y2="186" stroke="#7d8896" stroke-width="1.2" stroke-dasharray="3 3"/><text x="903.6" y="210" font-size="18" class="g-d">cap: no</text><text x="903.6" y="232" font-size="18" class="g-d">planned</text><text x="903.6" y="254" font-size="18" class="g-d">check</text></svg><svg viewBox="0 0 340 420" class="sgv sg-n" role="img" aria-label="Planned checks: floor and device test 1500 ms, next-review mistakes test 3500 and 8000 ms, no check for the cap; simulation tests the limits."><rect x="0" y="20" width="70" height="67.6" fill="#79c0ff" fill-opacity="0.14" stroke="#79c0ff" stroke-width="1"/><text x="35" y="58.8" font-size="15" class="g-c g-b">Fast</text><rect x="0" y="87.6" width="70" height="62.5" fill="#39d2c0" fill-opacity="0.14" stroke="#39d2c0" stroke-width="1"/><text x="35" y="123.9" font-size="15" class="g-c g-b">Normal</text><rect x="0" y="150.2" width="70" height="61" fill="#ffa657" fill-opacity="0.14" stroke="#ffa657" stroke-width="1"/><text x="35" y="185.7" font-size="15" class="g-c g-b">Slow</text><rect x="0" y="211.2" width="70" height="67.6" fill="#ff7b72" fill-opacity="0.14" stroke="#ff7b72" stroke-width="1"/><text x="35" y="250" font-size="15" class="g-c g-b">V. slow</text><rect x="0" y="278.8" width="70" height="51.2" fill="none" stroke="#7d8896" stroke-width="1" stroke-dasharray="3 3"/><line x1="0" y1="87.6" x2="92" y2="87.6" stroke="#e6edf3" stroke-width="1.2"/><text x="96" y="92.6" font-size="14" class="g-b">1500</text><line x1="0" y1="150.2" x2="92" y2="150.2" stroke="#e6edf3" stroke-width="1.2"/><text x="96" y="155.2" font-size="14" class="g-b">3500</text><line x1="0" y1="211.2" x2="92" y2="211.2" stroke="#e6edf3" stroke-width="1.2"/><text x="96" y="216.2" font-size="14" class="g-b">8000</text><line x1="0" y1="278.8" x2="92" y2="278.8" stroke="#e6edf3" stroke-width="1.2"/><text x="96" y="283.8" font-size="14" class="g-b">20000</text><text x="146" y="77.6" font-size="14" class="g-a">2 · floor: fastest moves</text><text x="146" y="97.6" font-size="14" class="g-a">4 · mouse vs touch</text><text x="146" y="159.2" font-size="14" class="g-w">3 · next-review mistakes</text><text x="146" y="220.2" font-size="14" class="g-w">3 · next-review mistakes</text><text x="146" y="287.8" font-size="14" class="g-d">cap: no planned check</text><text x="0" y="366" font-size="14" class="g-v">1 · simulation: pass rate by line</text><text x="0" y="384" font-size="14" class="g-v">length tests the mistake limits</text><text x="0" y="410" font-size="14" class="g-d">time axis in ms, logarithmic</text></svg></figure></div>
-<p class="slide-scope">Validation plan, not run · also open: grading of guided Learning, grading inputs in the export, which weights ship with which scheduler</p>
-<!-- /slide -->
-
-## The app and the simulator run the rule; the time values, three questions and the weights decision remain open
+<!-- fold: experiment What is implemented and how the thresholds will be tested -->
 
 <p class="bs-lead">The rule runs in the app and the simulator since commit <code>52e9535</code>, and training uses data graded by it; the time values wait for real browser times, and three choices around the rule are not decided.</p>
 
@@ -702,5 +688,50 @@ $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 - **Check 4, the device.** Compare how often mouse and touch players land in each band. If touch players rarely reach Fast, the 1500 ms boundary measures the device, not the memory.
 
 The plan names no check for the 20000 ms cap. The simulator cannot set the time values: its times come from modelled players, not real ones ([record section 9](session-grading-record.html#9-validation-plan)). The record was written from the code at commit `d69e01d` and rechecked against the code at `54c6d0c`; the only run behind its numbers is the arithmetic script of Figures 2 and 5, with no simulation, training, app session or human measurement ([record section 10](session-grading-record.html#10-source-coverage-and-verification-limits)). [How the app is built](system-architecture.html#practice) explains the grading path the app runs.
+
+<!-- /fold -->
+
+</section>
+
+<section class="card" id="shared-moves">
+
+## Proposed: a second variation starts where your answers change
+
+<p class="bs-lead"><strong>Proposal under discussion.</strong> Give credit for shared moves you recalled on the first try in the preceding review. Ask you to play the part where the variations split.</p>
+
+Imagine playing White in two lines of the Alekhine Defense. Both reach the same position after Black's sixth move, **6…Nc6**. In the Tartakower Variation you play **7.Be3**, moving your bishop. In the Ilyin-Zhenevsky Variation you play **7.Nf3**, moving your knight. The second line ends on White's ninth move.
+
+| Your second review | Today | Proposed |
+|---|---|---|
+| First six White moves | Play all six again. | If all six were correct on the first try in the preceding line, resume after 6…Nc6. |
+| The branch | Play 7.Nf3, 8.e6 and 9.c5 at their turns. | Play those same three moves. A miss followed by a correct retry counts as one mistake. |
+| Which mistake allowance applies? | The whole nine-move line allows two mistakes. | Keep the nine-move allowance. Using only the three remaining moves would turn a single slip into Again. |
+| Which moves supply a time? | Use first-try correct moves after your first turn. | Time fresh answers only. Leave your first turn back at the board untimed and use the existing Normal fallback if no eligible time remains. |
+
+**If a shared move was missed:** resume at the earliest shared move that was wrong on the first try. Replay from there through the branch. Use the fresh attempts for that stretch. Credit applies only to the consecutive correct opening moves from the immediately preceding line in this session.
+
+**What grade would you get?** Suppose you recall the six shared moves, miss 7.Nf3 once, then play the final two moves correctly. With a one-second average on those two moves, the proposal gives **Good**: one mistake on a nine-move line. At four seconds it gives **Hard**, still a pass. These are worked cases using the existing [grade table](#grades). The move sequences come from the two named lines in the [opening catalog](opening-catalog.html). The outcomes illustrate the proposed rule.
+
+</section>
+
+<section class="card" id="stop-review">
+
+## Proposed: finish the review when the next mistake makes a pass impossible
+
+<p class="bs-lead"><strong>Proposal under discussion.</strong> Keep today's mistake allowance for the whole line. End the test as soon as the player exceeds it, then show the corrections.</p>
+
+Continue the same nine-move Ilyin-Zhenevsky review. This time you miss all three moves after the split on their first attempts. The limit is two, so the third distinct miss settles the grade.
+
+| Moment | Today on this branch | Proposed review |
+|---|---|---|
+| Miss 7.Nf3 | The board reveals the expected move. | Take back the move and let the player try again without a hint. One mistake. |
+| Miss 8.e6 | The board helps again. | Two mistakes. The line can still earn Hard if the player finishes. |
+| Miss 9.c5 | The board helps the player finish. The completed line earns Again. The general forced stop is at five distinct mistakes. | Stop immediately and save Again. Show the three missed positions and their correct moves. |
+
+**If you are stuck on one position**, the proposed **I don't know** action would end the review as Again and reveal the corrections. Repeated guesses at the same move would still count as one miss. The player could therefore finish without guessing indefinitely.
+
+**If the first test is due tomorrow**, the proposed flow lets you select **Review now** today. Completing that graded test saves one result and shows the new due date. The committed frontend baseline routes that early first attempt to ungraded practice; the early-review change on main already supports the proposed outcome.
+
+The team's [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) calls for a decision on grading shared moves and on the stopping limit. The full-line allowance, timing after a restart, and the voluntary stop above are proposals for that decision. Once agreed, the app and simulator should produce the same grades for these cases.
 
 </section>
