@@ -2,6 +2,26 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-02 The unit marks are pushed; their open item is deleted
+
+The commits from `6f29a03` on are on the remote since this day, merged with
+six commits of the remote `main` in `5a1b689`; the documentation workflow
+published the site. That was the last point of the open item
+`docs/open/units-in-capitals.md`, whose own text said to delete it then. The
+owner approved the deletion ("Yes, delete it"); the file and its line in
+open work are gone, and Git keeps the file at `5a1b689`. What it said beyond
+the push is in the entries below: the owner's decision on units and the names
+that stay in capitals in the entry of 2026-12-01, the 30 marked cells in the
+entry of this day.
+
+Two entries below link the deleted file. Entries are append-only, so
+`worklog_links_checked_from` in `docs/site/site.toml` moves from 2026-11-18
+to 2026-12-03, as the kit's rule for such links says: lint checks the links
+of entries from that day on. The entries of 18 November to 2 December are no
+longer checked for dead links.
+
+Checked: `docsite.py check --project .` on the commit.
+
 ## 2026-12-02 Mark the units kit 6.4.0 left in capitals
 
 Kit 6.5.0 keeps `<span class="keep-case">` on a file the site lists
