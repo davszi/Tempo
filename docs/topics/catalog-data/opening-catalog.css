@@ -29,3 +29,9 @@ figure.oc-figure figcaption {margin-top:12px;}
   .slide-face .oc-wide {display:none!important;}
   .slide-face .oc-narrow {display:block!important;max-width:460px!important;margin:0 auto!important;}
 }
+
+/* Generated number tables: numbers right-aligned in tabular figures. */
+table.oc-num td:not(:first-child), table.oc-num th:not(:first-child) {text-align:right;font-variant-numeric:tabular-nums;}
+table.oc-num td:not(:first-child) {white-space:nowrap;}
+/* On a phone the column headings wrap and the cells tighten so four columns fit. */
+@media (max-width:640px) {table.oc-num th, table.oc-num td {padding-left:6px;padding-right:6px;overflow-wrap:anywhere;}}

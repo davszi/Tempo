@@ -1,0 +1,136 @@
+{
+ "rules": {
+  "natural": {
+   "min_games": 50,
+   "main_move_share": 0.5,
+   "cap": 12
+  },
+  "hybrid": {
+   "floor": 5,
+   "floor_min_games": 10,
+   "min_games": 50,
+   "main_move_share": 0.5,
+   "cap": 10
+  }
+ },
+ "natural": {
+  "lines": 136,
+  "own_moves": {
+   "3": 3,
+   "4": 24,
+   "5": 27,
+   "6": 26,
+   "7": 12,
+   "8": 11,
+   "9": 11,
+   "10": 7,
+   "11": 5,
+   "12": 10
+  },
+  "median_own_moves": 6,
+  "stops": {
+   "cap": 10,
+   "no main move": 74,
+   "rare position": 52
+  },
+  "under_5": 27,
+  "over_5": 82,
+  "total_own_moves": 912,
+  "total_own_moves_at_5": 680
+ },
+ "hybrid": {
+  "lines": 131,
+  "own_moves": {
+   "5": 38,
+   "6": 27,
+   "7": 16,
+   "8": 12,
+   "9": 11,
+   "10": 27
+  },
+  "stops": {
+   "cap": 27,
+   "no main move": 50,
+   "rare position": 54
+  },
+  "merged_after_extension": 5
+ },
+ "catalog": {
+  "lines": 1384,
+  "learnable": 1211,
+  "under_floor": 4,
+  "median_own_moves": 7,
+  "decisions": {
+   "drop": 168,
+   "extend": 131,
+   "keep": 859,
+   "merge": 5,
+   "review": 221
+  }
+ },
+ "families": {
+  "Caro-Kann Defense": {
+   "lines": 41,
+   "learnable": 32,
+   "under_floor": 0,
+   "median_own_moves": 6,
+   "decisions": {
+    "drop": 8,
+    "extend": 10,
+    "keep": 20,
+    "merge": 1,
+    "review": 2
+   }
+  },
+  "Scotch Game": {
+   "lines": 27,
+   "learnable": 26,
+   "under_floor": 0,
+   "median_own_moves": 6,
+   "decisions": {
+    "drop": 1,
+    "extend": 1,
+    "keep": 12,
+    "review": 13
+   }
+  }
+ },
+ "learnable_by_own_moves": {
+  "3": 1,
+  "4": 3,
+  "5": 291,
+  "6": 281,
+  "7": 218,
+  "8": 141,
+  "9": 110,
+  "10": 98,
+  "11": 28,
+  "12": 16,
+  "13": 17,
+  "14": 6,
+  "18": 1
+ },
+ "learnable_over_cap": 68,
+ "cut_to_cap_what_if": {
+  "plies_removed": 286,
+  "lines_that_become_duplicates": 11,
+  "by_family": {
+   "Ruy Lopez": 18,
+   "Italian Game": 15,
+   "Queen's Gambit": 11,
+   "Sicilian Defense": 6,
+   "King's Indian Defense": 4,
+   "Semi-Slav Defense": 3,
+   "Caro-Kann Defense": 2,
+   "Tarrasch Defense": 2,
+   "Alekhine Defense": 1,
+   "Benoni Defense": 1,
+   "Catalan Opening": 1,
+   "Grünfeld Defense": 1,
+   "Scotch Game": 1,
+   "Slav Defense": 1,
+   "King's Gambit": 1
+  }
+ },
+ "fetched_now": 0
+}

@@ -103,7 +103,7 @@ toc = []
 <h3 class="hm-group-h" id="g-expl">Explanation and setup <span>9 pages</span></h3>
 <div class="hm-cards c3">
 <a class="hm-card" href="learning-and-repeating.html"><span class="hm-n">1</span><strong>Learning and Repeating</strong><span class="hm-t">Learning shows you the move; Repeating asks you to recall it.</span><span class="hm-step">loop steps 1–2</span></a>
-<a class="hm-card" href="opening-catalog.html"><span class="hm-n">2</span><strong>The opening catalog</strong><span class="hm-t">2,719 named Lichess lines in 82 families, read by both the app and the simulator.</span><span class="hm-step">loop step 1</span></a>
+<a class="hm-card" href="opening-catalog.html"><span class="hm-n">2</span><strong>The database and the catalog</strong><span class="hm-t">2,719 named Lichess lines in 82 families, read by both the app and the simulator, and a proposal to rebuild them.</span><span class="hm-step">loop step 1</span></a>
 <a class="hm-card" href="fsrs-memory.html"><span class="hm-n">3</span><strong>How FSRS models memory</strong><span class="hm-t">Recall falls along one curve, and stability is the day it reaches 90%.</span><span class="hm-step">loop step 4</span></a>
 <a class="hm-card" href="move-recall.html"><span class="hm-n">4</span><strong>From one move to a line</strong><span class="hm-t">A line's pass chance follows from the recall of one move and the line's length.</span><span class="hm-step">loop steps 4–5</span></a>
 <a class="hm-card" href="session-grading.html"><span class="hm-n">5</span><strong>Grading a review</strong><span class="hm-t">Mistakes decide first; only below the limit does time pick the grade.</span><span class="hm-step">loop step 3</span></a>
