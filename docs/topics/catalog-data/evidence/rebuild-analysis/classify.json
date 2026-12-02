@@ -1,0 +1,72 @@
+{
+ "thresholds": {
+  "min_own_moves": 5,
+  "common_games": 100,
+  "rare_games": 10
+ },
+ "catalog": {
+  "lines": 1384,
+  "decisions": {
+   "drop (joke line)": 55,
+   "drop (rare)": 113,
+   "extend": 136,
+   "keep": 855,
+   "keep (protected: online trap)": 4,
+   "review (rare at master level)": 221
+  }
+ },
+ "families": {
+  "Caro-Kann Defense": {
+   "lines": 41,
+   "decisions": {
+    "drop (joke line)": 5,
+    "drop (rare)": 3,
+    "extend": 11,
+    "keep": 20,
+    "review (rare at master level)": 2
+   }
+  },
+  "Scotch Game": {
+   "lines": 27,
+   "decisions": {
+    "drop (rare)": 1,
+    "extend": 1,
+    "keep": 12,
+    "review (rare at master level)": 13
+   }
+  }
+ },
+ "joke_named": 70,
+ "joke_named_kept": [
+  "Benko Gambit: Nescafe Frappe Attack",
+  "Benoni Defense: Modern Variation, Snake Variation",
+  "Caro-Kann Defense: Apocalypse Attack",
+  "English Opening: Symmetrical Variation, Duchamp Variation",
+  "English Opening: King's English Variation, Botvinnik System, Prickly Pawn Pass System",
+  "French Defense: Orthoschnapp Gambit",
+  "Pterodactyl Defense: Eastern, Rhamphorhynchus",
+  "Pterodactyl Defense: Eastern, Pteranodon",
+  "Queen's Pawn Game: Barry Attack, Tarzan Attack",
+  "Scandinavian Defense: Portuguese Gambit, Lusophobe Variation",
+  "Scandinavian Defense: Portuguese Gambit, Jadoul Variation",
+  "Sicilian Defense: Godiva Variation",
+  "Sicilian Defense: Kan Variation, Swiss Cheese Variation",
+  "Sicilian Defense: Kan Variation, Wing Attack, Christiansen's Dream",
+  "Sicilian Defense: Gaw-Paw Variation"
+ ],
+ "trap_named": 13,
+ "short": {
+  "lines": 281,
+  "decisions": {
+   "drop (joke line)": 28,
+   "drop (rare)": 113,
+   "extend": 136,
+   "keep (protected: online trap)": 4
+  },
+  "master_games_quartiles": [
+   3,
+   88,
+   467
+  ]
+ }
+}

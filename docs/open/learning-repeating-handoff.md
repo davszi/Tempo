@@ -1,0 +1,221 @@
+# Handoff: Learning and Repeating proposal pages
+
+Status: **proposal pending team confirmation.** Nothing in the app changes. This
+file hands the documentation work over to a teammate and their agent. It
+summarises what the owner (Bogdan) decided in chat between 2026-11-30 and
+2026-12-02.
+
+Read `AGENTS.md` first and follow its routes. The agents' build plan for the
+redesign is [learning-repeating-redesign.md](learning-repeating-redesign.md).
+That plan says not to start building the app until the team confirms. This
+handoff only covers the documentation pages.
+
+## 1. Do not modify
+
+- **`docs/topics/learning-why/index.md`** ("Why Learning works the way it
+  does") is finished and agreed with the owner. Do not change its text,
+  slides, order or figures. Its figures come from `learning_figures.py`
+  (`memory-chart`, `mainline-tree`, `journey`). Do not change those functions
+  either, unless the owner asks.
+- Do not refer to, or compare with, the **current** Learning and Repeating
+  modes on any page. The pages describe the proposed design on its own terms.
+
+## 2. Working rules the owner asked for
+
+- **Audience:** someone new to chess and to TEMPO. Explain every base concept
+  in plain words the first time it appears, especially on the first slide of
+  each page: opening, line, main line, variation, batch, review, your side,
+  and chess notation.
+- **Diagrams:** use one only where it helps people understand. Use real
+  diagrams and charts that carry information, not text placed in boxes.
+- **App screens:** draw mockups labelled "Mockup · proposed, not built ·
+  sample content". No screenshots.
+- **Proposal labels:** every page keeps `page_only = "proposal under
+  discussion"` and the orange Proposal banner on its first slide.
+- **Commits:** commit only when the owner asks. Never push; the owner pushes
+  himself.
+
+## 3. What exists
+
+### Pages (nav group "Learning (proposal)" in `docs/site/site.toml`)
+
+| Order | Page | Source | State |
+|---|---|---|---|
+| 1 | Why Learning works the way it does | `docs/topics/learning-why/index.md` | **Final: do not modify** |
+| 2 | Your repertoire | `docs/topics/learning-repertoire/index.md` | Draft for review |
+| 3 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | Draft for review |
+| 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | Draft for review |
+| 5 | How popularity is measured | `docs/topics/learning-popularity/index.md` | Draft for review |
+| 6 | Studying a batch | `docs/topics/learning-study/index.md` | Draft for review |
+| 7 | When you can start more | `docs/topics/learning-more/index.md` | Draft for review |
+| – | Repeating: proposed redesign | `docs/topics/repeating-redesign/index.md` | Older single page; to be replaced by a Repeating group |
+
+The slug of "Batching" stays `learning-redesign` so that older links still work.
+
+The old page `learning-and-repeating.html` is still built but hidden from the
+navigation.
+
+### Figures and styles
+
+- `docs/topics/learning-redesign/learning_figures.py` fills every
+  `<!-- fig:NAME --> … <!-- /fig -->` region on the seven Learning pages.
+  - Run `python docs/topics/learning-redesign/learning_figures.py` to write the
+    figures, and the same command with `--check` to compare only. The
+    generator check in `site.toml` runs `--check`.
+  - It reuses the boards from `docs/topics/app-practice/board_figures.py` and
+    checks catalog lines 982–996 (Alekhine Defense) in
+    `backend/tempo_demo.sqlite`.
+  - Figures:
+    - Boards: `board-start`, `board-white`, `board-you`, `board-show`,
+      `board-fade`, `board-wrong`.
+    - Graphs: `alekhine-static` and `alekhine-explorer` (the interactive
+      graph, driven by `docs/site/components/batch-explorer.js`).
+    - Charts on the Batching page: `caro-batches` (invented percentages,
+      labelled as such) and `batch-count` (lines 993 and 990).
+    - Charts on the Why page: `memory-chart` (an illustration, not data),
+      `mainline-tree` (real 365chess counts) and `journey`.
+    - Charts on the Studying page: `study-calendar` and `help-steps`.
+- All styles live in `docs/topics/learning-redesign/learning-redesign.css`.
+  Class prefixes are `lx-`, `lj-` (journey) and `lr-` (boards).
+
+### Building and checking
+
+The documentation kit needs Python 3.12. On the owner's machine the venv is
+`$HOME/docs312`.
+
+```
+python .docs-kit/docsite.py build --draft
+python .docs-kit/docsite.py lint --strict --draft
+python .docs-kit/docsite.py build --draft --check-reader
+```
+
+`--draft` is needed until the new pages are committed. Check new figures at
+1440 px and 390 px wide. Keep labels at 11 px or larger; wide charts scroll
+sideways on a phone.
+
+## 4. The agreed design (still a proposal)
+
+### Learning
+
+- **Repertoire:**
+  - You choose an opening and your side when you start it; the family's usual
+    side is preselected.
+  - The other side of the same opening is a separate repertoire entry.
+- **Opening graph:** each opening is drawn as a graph of named lines. Labels
+  say "move N: White chooses" or "move N: you choose one".
+  - Where it is your move, you keep exactly one move.
+  - Where it is the opponent's move, you may prepare any number of replies.
+- **Batches:**
+  - A batch holds at most **15 new moves**. Only your own moves count, and a
+    move shared by several lines counts once.
+  - The first suggested batch is the **main line**. This is a suggestion; you
+    can change it.
+- **Batch order:**
+  - Batches are suggested best-first by reach: the product of the opponent's
+    move shares along the line. Your own moves count as 100%.
+  - Suggestions stay in the main branch until the remaining candidates there
+    are under **5%**, then cover the whole opening.
+  - When the next candidate does not fit, the batch stops. This rule was
+    suggested, not agreed.
+- **Batch rules:**
+  1. One own move per position.
+  2. Any number of opponent moves.
+  3. No gaps.
+  4. The cap of 15 new moves.
+- **Popularity:**
+  - One measure over all ratings, from game counts by move sequence; the data
+    team provides the counts. Rating bands may come later.
+  - Leaving out bullet games was suggested, not agreed.
+  - Real example counts from 365chess, used on the pages:
+    - After `1.e4 c6` (147,559 games): `2.d4` 79.2%, `2.Nc3` 7.7%,
+      `2.Nf3` 4.8%, `2.c4` 4.1%.
+    - After `2.d4 d5` (113,391 games): `3.e5` 29.9%, `3.Nc3` 29.3%,
+      `3.exd5` 26.5%, `3.Nd2` 12.6%.
+- **Study sessions:** three sessions on different days within four days.
+  - Session 1 (day 0): show the moves, then less help (an arrow only after a
+    mistake), then recall alone, until each line is correct once.
+  - Session 2 (day 1 or 2) and session 3 (day 2 or 3): recall only. Mistakes
+    are shown at the end of the line.
+  - The schedule is lenient: after a pause, the sessions already done still
+    count and a new four-day window starts.
+  - Extra practice is allowed, but only one session per day counts.
+  - The first line of a session starts at move 1; every later line starts
+    from the last point it shares with the line before.
+  - All study moves are saved, but they do not feed FSRS (option 1). Using
+    them later is a question for the ML team.
+- **Starting more:**
+  - The app never prompts you to start something new; the next batch is
+    simply prepared.
+  - One batch at a time per opening.
+  - At most **3 openings in study** at once; openings that are only in
+    Repeating do not count.
+  - Overdue reviews block only the next batch of their own opening.
+
+### Repeating
+
+- **What is due:** FSRS schedules each line separately, as the planner does
+  today. The app groups due lines by opening, most due opening first and most
+  urgent line first.
+- **Reviewing early:** any opening can be reviewed at any time; early reviews
+  follow the FSRS rules.
+- **During a review:**
+  - Moves shared with another line count as recalled.
+  - No hints; corrections come after the review.
+- **Failed lines:**
+  - A failed line comes back soon.
+  - **Two fails in a row** lead to one study session like day 0 (show, less
+    help, recall).
+
+### Tunable values
+
+| Setting | Value |
+|---|---|
+| `BATCH_CAP` | 15 |
+| `MAIN_BRANCH_THRESHOLD` | 5% |
+| `MAX_OPENINGS_IN_STUDY` | 3 |
+| `STUDY_SESSIONS` | 3 |
+| `STUDY_WINDOW_DAYS` | 4 |
+| `FAILS_TO_RESTUDY` | 2 |
+
+The pages label all of these as starting values.
+
+## 5. Next work
+
+1. **Repeating group of pages.** Build it like the Learning group, with its
+   own nav group. The existing Repeating page is to be replaced by this
+   group.
+   - A first page on why Repeating works the way it does, for newcomers, with
+     useful diagrams.
+   - A short explanation of **FSRS** with visualisations and **calendars
+     showing due reviews**.
+   - A **calendar page**: the app calendar shows each opening's next review
+     date and a **forgetting date**, the date the chance of passing drops
+     below about **60%**. For now this is only in the app calendar.
+   - Pages on review order, the review session, and grading and forgetting.
+     Summarise the existing FSRS, move-recall and grading pages
+     (`fsrs-memory.html`, `move-recall.html`, `session-grading.html`) and
+     link to them.
+   - Remove the link from `repeating-redesign` to the old
+     `learning-and-repeating.html`.
+2. Add the calendar and forgetting-date feature to the
+   [plan](learning-repeating-redesign.md). It is not in the plan yet.
+3. **Optional, owner to decide:**
+   - Draw the Black-side boards from Black's side; today all boards are seen
+     from White.
+   - Lay the journey figure on the Why page out as three steps over two. That
+     figure is part of the frozen page, so ask the owner first.
+4. Keep `docs/worklog.md` up to date. The entry dated 2026-12-02 covers the
+   Learning group.
+
+## 6. State of the repository at handoff
+
+- The local branch is `main`, at `1f88997` plus uncommitted changes:
+  - the seven Learning pages;
+  - `learning_figures.py`;
+  - the CSS;
+  - `site.toml`;
+  - the home page, the Repeating page, the plan and the worklog.
+- They must be committed and pushed by the owner before a teammate can pull
+  them.
+- A private preview of the Learning pages is published as an artifact, owned
+  by the owner.

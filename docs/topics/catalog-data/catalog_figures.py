@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
-"""Draw the data figures of opening-catalog.html from the tracked seed catalog.
+"""Draw the data figures and tables of opening-catalog.html from tracked data.
 
-Reads `backend/tempo_demo.sqlite` read-only (SQLite URI `mode=ro`), checks its
-SHA-256 against the identity recorded in `catalog-data.md`, asserts every
-number the page states, and writes inline SVG into the marked regions of
-`index.md`:
+Two inputs:
+
+- Today's catalog: `backend/tempo_demo.sqlite`, read read-only (SQLite URI
+  `mode=ro`); its SHA-256 is checked against the identity recorded in
+  `catalog-data.md` and the numbers the record states are asserted.
+- The rebuild proposal: the outputs of the rebuild analysis in
+  `evidence/rebuild-analysis/` (`findings.json`, `rebuild.json`,
+  `classify.json`, `extend.json`, `trees.json`, `final.csv`). Every proposal
+  number in a drawing or table is read from these files, never typed here; the
+  script checks that they agree with each other and with the seed, and that
+  every number it reads appears in the page's prose.
+
+It writes inline SVG and HTML tables into the marked regions of `index.md`:
 
     <!-- figure-svg: NAME -->  ...generated...  <!-- /figure-svg: NAME -->
+    <!-- gen-table: NAME -->   ...generated...  <!-- /gen-table: NAME -->
 
-Each region holds a wide drawing and a narrow one; the page stylesheet shows
-the wide drawing in a container of 640 px or more and the narrow one below.
-The drawings use the kit's dark figure palette, as inline SVG on a page does.
+Each figure region holds a wide drawing and a narrow one; the page stylesheet
+shows the wide drawing in a container of 640 px or more and the narrow one
+below. The drawings use the kit's dark figure palette, as inline SVG on a page
+does.
 
 Move notation (SAN) for the drawn lines was converted once from their UCI
 moves with chess.js 1.4.0 (the frontend's dependency); the script checks that
@@ -25,8 +36,10 @@ Run from the repository root with the documentation interpreter:
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import html
+import json
 import math
 import re
 import sqlite3
@@ -41,6 +54,8 @@ from figure_themes import DARK as C  # noqa: E402
 
 DB = ROOT / "backend" / "tempo_demo.sqlite"
 PAGE = Path(__file__).with_name("index.md")
+EVIDENCE = Path(__file__).with_name("evidence") / "rebuild-analysis"
+DRAWN = ("Caro-Kann Defense", "Scotch Game")
 SEED_SHA256 = "5eb848f110d5f3634344b854038a4482a16c7d2ecc7da782b01c2b326188eaa0"
 HELD = "#5b6b80"
 
@@ -523,60 +538,6 @@ def family_sizes(d):
                 wide, narrow)
 
 
-# ---------------------------------------------------------------- Figure: line lengths
-
-def line_lengths(d):
-    leaf, head = d["hist"][1], d["hist"][0]
-    xs = list(range(7, 37))
-
-    def chart(W, H, left, bottom, top, fs, gap):
-        pw, ph = W - left - 10, H - bottom - top
-        bw = pw / len(xs)
-        y = lambda v: top + ph * (1 - v / 320)  # noqa: E731
-        out = []
-        for v in (100, 200, 300):
-            out.append(line_(left, y(v), W - 10, y(v), C.line, 1))
-            out.append(text(left - 8, y(v) + 5, str(v), fs - 2, C.dim, "end"))
-        out.append(line_(left, y(0), W - 10, y(0), C.dim, 1.2))
-        out.append(text(left - 8, y(0) + 5, "0", fs - 2, C.dim, "end"))
-        leaves, heads = [], []
-        for k, p in enumerate(xs):
-            x = left + k * bw + gap / 2
-            a, b = leaf.get(p, 0), head.get(p, 0)
-            if a:
-                leaves.append(bar(x, y(a), bw - gap, y(0) - y(a)))
-            if b:
-                heads.append(bar(x, y(a + b), bw - gap, y(a) - y(a + b)))
-            if p in (7, 11, 15, 20, 25, 30, 36):
-                out.append(text(x + (bw - gap) / 2, y(0) + fs + 4, str(p), fs - 2, C.dim, "middle"))
-        out.append(f'<path d="{"".join(leaves)}" fill="{C.accent}"/>')
-        out.append(f'<path d="{"".join(heads)}" fill="{C.violet}" fill-opacity="0.75"/>')
-        mx = left + (11 - 7) * bw + bw / 2
-        return out, y, mx
-
-    W, H = 1000, 340
-    out, y, mx = chart(W, H, 52, 58, 16, 17, 4)
-    out.append(line_(mx, y(0), mx, y(300), C.warm, 1.5, "6 4"))
-    out.append(text(mx + 8, y(300) + 6, "median leaf: 11 plies", 16, C.warm))
-    out.append(text(52, H - 6, "plies (half-moves) in the line", 16, C.dim))
-    lx = 640
-    out.append(rect(lx, 40, 16, 16, C.accent) + text(lx + 24, 54, "1,889 leaves (7 to 36 plies)", 17, C.ink))
-    out.append(rect(lx, 70, 16, 16, C.violet, extra=' fill-opacity="0.75"')
-               + text(lx + 24, 84, "830 headings (7 to 28 plies)", 17, C.ink))
-    wide = (W, H, "".join(out))
-    NW, NH = 300, 300
-    nout, ny, nmx = chart(NW, NH, 36, 74, 70, 14.5, 1)
-    nout.append(line_(nmx, ny(0), nmx, ny(300), C.warm, 1.5, "6 4"))
-    nout.append(text(nmx + 6, ny(300) + 4, "median leaf: 11", 13, C.warm))
-    nout.append(rect(8, 8, 12, 12, C.accent) + text(26, 19, "1,889 leaves, 7 to 36 plies", 13, C.ink))
-    nout.append(rect(8, 30, 12, 12, C.violet, extra=' fill-opacity="0.75"')
-                + text(26, 41, "830 headings, 7 to 28 plies", 13, C.ink))
-    nout.append(text(34, NH - 8, "plies (half-moves)", 13, C.dim))
-    narrow = (NW, NH, "".join(nout))
-    return pair("Number of lines by length in plies, leaves and headings stacked; leaves run from 7 to 36 plies "
-                "with median 11", wide, narrow)
-
-
 # ---------------------------------------------------------------- Figure: sides
 
 def sides(d, with_split):
@@ -888,44 +849,909 @@ def schema(_d):
                 "hold one player's rows and refer to a line by line_id", wide, narrow)
 
 
+# ================================================================ the rebuild proposal
+
+def load_proposal(d):
+    """The rebuild analysis outputs, checked against each other and against the seed."""
+    rd = lambda n: json.loads((EVIDENCE / n).read_text(encoding="utf-8"))  # noqa: E731
+    p = dict(findings=rd("findings.json"), rebuild=rd("rebuild.json"), classify=rd("classify.json"),
+             extend=rd("extend.json"), trees=rd("trees.json"))
+    with open(EVIDENCE / "final.csv", encoding="utf-8", newline="") as f:
+        p["final"] = {int(r["line_id"]): r for r in csv.DictReader(f)}
+    F, R, K, X = p["findings"], p["rebuild"], p["classify"], p["extend"]
+    seed_leaves = sum(1 for r in d["line"].values() if r[6])
+    assert F["lines"] == len(d["line"]) and F["families"] == len(d["fam"]) and F["leaves"] == seed_leaves
+    assert R["catalog"]["before"] == F["leaves"] and R["catalog"]["roots_before"] == EXPECT["roots"]
+    assert R["catalog"]["after"] == K["catalog"]["lines"] == X["catalog"]["lines"] == len(p["final"])
+    assert sum(F["leaves_by_own_moves"].values()) == F["leaves"]
+    assert sum(X["learnable_by_own_moves"].values()) == X["catalog"]["learnable"]
+    p["scopes"] = {"Whole catalog": scope(p, None)}
+    for fam in DRAWN:
+        p["scopes"][fam] = scope(p, fam)
+        fd = F["families_detail"][fam]
+        assert fd["leaves"] == R["families"][fam]["before"] and fd["roots"] == R["families"][fam]["roots_before"]
+    return p
+
+
+def scope(p, fam):
+    """One column of the results: every count of the proposal for the catalog or one family."""
+    R = p["rebuild"]["catalog"] if fam is None else p["rebuild"]["families"][fam]
+    K = (p["classify"]["catalog"] if fam is None else p["classify"]["families"][fam])["decisions"]
+    X = p["extend"]["catalog"] if fam is None else p["extend"]["families"][fam]
+    s = dict(before=R["before"], merged=R["merged"], after=R["after"], roots=R["roots_before"], transp=R["transp"],
+             new_heads=R["new_heads"], keep=X["decisions"].get("keep", 0),
+             protected=K.get("keep (protected: online trap)", 0), review=X["decisions"].get("review", 0),
+             extended=X["decisions"].get("extend", 0), merged_ext=X["decisions"].get("merge", 0),
+             drop_rare=K.get("drop (rare)", 0), drop_joke=K.get("drop (joke line)", 0),
+             learnable=X["learnable"], median=X["median_own_moves"])
+    assert s["before"] - s["merged"] == s["after"]
+    assert s["drop_rare"] + s["drop_joke"] == X["decisions"].get("drop", 0)
+    assert s["after"] - s["drop_rare"] - s["drop_joke"] - s["merged_ext"] == s["learnable"]
+    assert s["keep"] + s["review"] + s["extended"] == s["learnable"]
+    assert K.get("extend", 0) == s["extended"] + s["merged_ext"]
+    rows = [r for r in p["final"].values() if fam is None or r["family"] == fam]
+    assert len(rows) == s["after"]
+    return s
+
+
+# ---------------------------------------------------------------- tree drawings from trees.json
+
+KEPT, SHORT, MERGED, DROPPED, HEADING, NEW, FAMILY = "kept", "short", "merged", "dropped", "heading", "new", "family"
+
+
+def marker(kind, x, y, s=1.0):
+    r = 6.2 * s
+    if kind == FAMILY:
+        return rect(x - r, y - r, 2 * r, 2 * r, C.sub, rx=2)
+    if kind == HEADING:
+        return circle(x, y, r, C.bg, C.sub, 2.2 * s)
+    if kind == NEW:
+        return (f'<circle cx="{n1(x)}" cy="{n1(y)}" r="{n1(r)}" fill="{C.bg}" stroke="{C.accent}" '
+                f'stroke-width="{n1(2.2 * s)}" stroke-dasharray="{n1(3 * s)} {n1(2 * s)}"/>')
+    if kind == DROPPED:
+        k = 4.8 * s
+        return path(f"M{x - k:.1f} {y - k:.1f}L{x + k:.1f} {y + k:.1f}M{x - k:.1f} {y + k:.1f}L{x + k:.1f} {y - k:.1f}",
+                    C.alert, 2.4 * s)
+    return circle(x, y, r, {KEPT: C.accent, SHORT: C.warm, MERGED: C.violet}[kind])
+
+
+LEGEND = {
+    FAMILY: "family: the moves all its lines share",
+    HEADING: "heading: groups the lines below it",
+    NEW: "new heading where lines branch",
+    KEPT: "learnable line",
+    SHORT: "short: master games decide (rule 3.5)",
+    MERGED: "merged into another line",
+    DROPPED: "dropped",
+}
+
+
+def leaf_count(n):
+    return 1 if not n["children"] else sum(leaf_count(c) for c in n["children"])
+
+
+def tree_rows(root, mode, final=None, keep=None, collapse=()):
+    """Pre-order rows of a trees.json tree.
+
+    mode "before": today's tree, leaves marked by what trim and merge do to them.
+    mode "rules": the tree after rules 3.1 to 3.4 (trim, merge, position parents, headings).
+    mode "after": the same tree with the outcome of rules 3.5 and 3.6 from final.csv on each leaf.
+    keep(full_moves) filters an excerpt; a node whose full moves are in `collapse` hides its subtree.
+    """
+    rows = []
+
+    def walk(n, depth, path_moves, parent):
+        full = (path_moves + " " + n["moves"]).strip()
+        if keep and not keep(full):
+            return
+        row = dict(depth=depth, parent=parent, name=n["label"], moves=n["moves"], strike=False, tags=[], dim=False)
+        if n.get("is_root"):
+            row["kind"] = FAMILY
+        elif n["children"]:
+            row["kind"] = NEW if n.get("new") else HEADING
+            if n.get("new"):
+                row["tags"].append(("new", C.accent))
+        else:
+            row["kind"] = KEPT
+            if mode == "before":
+                st = n["st"]
+                row["strike"] = bool(n.get("cut"))
+                if st == "short":
+                    row["kind"] = SHORT
+                    row["tags"].append((f"{n['own']} own moves", C.warm))
+                elif st == "merge":
+                    row["kind"] = MERGED
+                    row["tags"].append(("→ " + n["merged_into"], C.violet))
+            elif mode == "after":
+                fr = final[n["line_id"]]
+                dec = fr["decision"]
+                assert int(fr["own_before"]) == n["own"], (n["line_id"], fr["own_before"], n["own"])
+                if dec.startswith("drop"):
+                    row["kind"], row["dim"] = DROPPED, True
+                    row["tags"].append(("dropped: joke name" if "joke" in dec else "dropped: rare in masters",
+                                        C.alert))
+                elif dec.startswith("merge"):
+                    row["kind"] = MERGED
+                    row["tags"].append(("→ merged after extension", C.violet))
+                elif dec == "extend":
+                    row["tags"].append(("+ " + fr["extension"], C.warm))
+                elif dec.startswith("review"):
+                    row["tags"].append(("kept for review", C.dim))
+        if mode != "before":
+            for v in n.get("also_via", []):
+                row["tags"].append(("also via " + v, C.dim))
+            if n.get("also_names"):
+                row["tags"].append(("also named: " + "; ".join(n["also_names"]), C.violet))
+        idx = len(rows)
+        rows.append(row)
+        if full in collapse and n["children"]:
+            k = leaf_count(n)
+            row["tags"].append((f"{k} lines below, not shown", C.dim))
+            return
+        for c in n["children"]:
+            walk(c, depth + 1, full, idx)
+
+    walk(root, 0, "", None)
+    return rows
+
+
+def wtext(s, size, kind):
+    f = {"bold": 0.6, "sans": 0.55, "mono": 0.6}[kind]
+    return len(s) * size * f
+
+
+def fit(pieces, room):
+    """Cut the pieces of one label line from the end so the line fits `room`; each piece is
+    (text, size, kind, fill, struck)."""
+    out, used = [], 0
+    for k, (s, size, kind, fill, struck) in enumerate(pieces):
+        gap = 9 if k else 0
+        w = wtext(s, size, kind) + gap
+        if used + w <= room:
+            out.append((s, size, kind, fill, struck))
+            used += w
+            continue
+        left = room - used - gap - wtext(" …", size, kind)
+        n = int(left / (size * {"bold": 0.6, "sans": 0.55, "mono": 0.6}[kind]))
+        if n >= 6:
+            out.append((s[:n].rstrip(" ,;") + " …", size, kind, fill, struck))
+        break
+    return out
+
+
+def label_line(x, y, pieces):
+    cls = {"bold": ' class="b"', "sans": "", "mono": ' class="m"'}
+    body = []
+    for k, (s, size, kind, fill, struck) in enumerate(pieces):
+        deco = ' text-decoration="line-through"' if struck else ""
+        dx = ' dx="9"' if k else ""
+        body.append(f'<tspan{dx} font-size="{n1(size)}" fill="{fill}"{cls[kind]}{deco}>{esc(s)}</tspan>')
+    return f'<text x="{n1(x)}" y="{n1(y)}">{"".join(body)}</text>' if body else ""
+
+
+def move_pieces(row, size, struck_fill=C.warm):
+    toks = row["moves"].split()
+    if row["strike"] and toks:
+        head = " ".join(toks[:-1])
+        out = [(head, size, "mono", C.sub, False)] if head else []
+        return out + [(toks[-1], size, "mono", struck_fill, True)]
+    return [(row["moves"], size, "mono", C.sub, False)] if row["moves"] else []
+
+
+def width_of_pieces(pieces):
+    return sum(wtext(t, size, kind) for t, size, kind, _f, _s in pieces) + 9 * (len(pieces) - 1)
+
+
+def tokens(pieces):
+    return [(w, size, kind, fill, struck) for t, size, kind, fill, struck in pieces for w in t.split()]
+
+
+def flow(toks, room):
+    """Fill words into lines of at most `room`; consecutive words of one style join into one piece."""
+    lines, cur, used = [], [], 0.0
+    for w, size, kind, fill, struck in toks:
+        same = cur and cur[-1][1:] == (size, kind, fill, struck)
+        sep = wtext(" ", size, kind) if same else (9 if cur else 0)
+        ww = wtext(w, size, kind)
+        if cur and used + sep + ww > room:
+            lines.append(cur)
+            cur, used, same, sep = [], 0.0, False, 0
+        if same:
+            cur[-1] = (cur[-1][0] + " " + w,) + cur[-1][1:]
+        else:
+            cur.append((w, size, kind, fill, struck))
+        used += sep + ww
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def row_lines(row, room, narrow):
+    """The label lines of one row: everything on one line when it fits, else wrapped onto lines below."""
+    name_fill = C.dim if row["dim"] else C.ink
+    if narrow:
+        lines = flow(tokens([(row["name"], 13.5, "bold", name_fill, False)]), room)
+        lines += flow(tokens(move_pieces(row, 12)), room) if row["moves"] else []
+        for t, c in row["tags"]:
+            lines += flow(tokens([(t, 12, "sans", c, False)]), room)
+        return lines
+    first = [(row["name"], 15.5, "bold", name_fill, False)] + move_pieces(row, 14)
+    tags = [(t, 14, "sans", c, False) for t, c in row["tags"]]
+    if width_of_pieces(first + tags) <= room:
+        return [first + tags]
+    lines = flow(tokens(first), room)
+    if tags and width_of_pieces(tags) <= room:
+        return lines + [tags]
+    for t in tags:
+        lines += flow(tokens([t]), room)
+    return lines
+
+
+def draw_rows(rows, x0, y0, W, narrow):
+    """Draw tree rows as an indented tree; returns (svg, height)."""
+    ind, s = (13, 0.82) if narrow else (24, 1.0)
+    step, pitch = (16.5, 29) if narrow else (20, 28)
+    pos, out, y, all_lines = [], [], y0, []
+    for row in rows:
+        mx = x0 + 7 * s + row["depth"] * ind
+        lines = row_lines(row, W - (mx + 13 * s) - 4, narrow)
+        all_lines.append(lines)
+        pos.append((mx, y))
+        y += pitch + step * (len(lines) - 1)
+    for row, (mx, my) in zip(rows, pos):
+        if row["parent"] is not None:
+            px, py = pos[row["parent"]]
+            out.append(path(f"M{px:.1f} {py + 6 * s:.1f} V{my:.1f} H{mx - 7 * s:.1f}", C.line, 1.5))
+    for row, (mx, my), lines in zip(rows, pos, all_lines):
+        out.append(marker(row["kind"], mx, my, s))
+        tx = mx + 13 * s
+        for k, pieces in enumerate(lines):
+            out.append(label_line(tx, my + (4.5 if narrow else 5.5) + k * step, fit(pieces, W - tx - 4)))
+    h = (y - y0 - pitch + 20) if rows else 0
+    return "".join(out), h
+
+
+def legend(kinds, x, y, W, narrow, extra=()):
+    """Legend items in rows that wrap at W; extra items are (sample svg-maker, label)."""
+    size = 12.5 if narrow else 14
+    s = 0.82 if narrow else 1.0
+    out, cx, cy = [], x, y
+    items = [(lambda xx, yy, k=k: marker(k, xx + 6 * s, yy - 4.5, s), LEGEND[k], 17 * s) for k in kinds]
+    items += list(extra)
+    for draw, lab, off in items:
+        w = off + wtext(lab, size, "sans") + 20
+        if cx + w > W and cx > x:
+            cx, cy = x, cy + 22
+        out.append(draw(cx, cy) + text(cx + off, cy, lab, size, C.sub))
+        cx += w
+    return "".join(out), cy - y + 8
+
+
+def strike_sample(narrow):
+    size = 12 if narrow else 14
+
+    def draw(x, y):
+        return (f'<text x="{n1(x)}" y="{n1(y)}" font-size="{size}" class="m" fill="{C.warm}" '
+                f'text-decoration="line-through">4.g4</text>')
+    return (draw, "struck: the opponent's last move, trimmed (rule 3.1)" if not narrow else "struck: last move trimmed",
+            wtext("4.g4", size, "mono") + 8)
+
+
+def tree_figure(rows, label, kinds, with_strike=False, panels=None):
+    """A wide and a narrow drawing of one tree, or of stacked titled panels [(title, rows)]."""
+    panels = panels or [(None, rows)]
+
+    def build(W, narrow):
+        out, y = [], 6
+        for title, rs in panels:
+            if title:
+                out.append(text(4, y + 16, title.upper(), 12.5 if narrow else 14, C.dim, weight=600, mono=True,
+                                extra=' letter-spacing="1.5"'))
+                y += 30
+            body, h = draw_rows(rs, 4, y + 10, W, narrow)
+            out.append(body)
+            y += h + 18
+        extra = [strike_sample(narrow)] if with_strike else []
+        lg, lh = legend(kinds, 4, y + 8, W, narrow, extra)
+        out.append(lg)
+        return (W, y + lh + 10, "".join(out))
+    return pair(label, build(1000, False), build(360, True))
+
+
+def path_moves_index(root):
+    """Full moves of every node, keyed by line_id or label path, for checks."""
+    out = {}
+
+    def walk(n, p):
+        full = (p + " " + n["moves"]).strip()
+        out.setdefault(n["label"], []).append((full, n))
+        for c in n["children"]:
+            walk(c, full)
+    walk(root, "")
+    return out
+
+
+def count_nodes(n, pred):
+    return int(pred(n)) + sum(count_nodes(c, pred) for c in n["children"])
+
+
+def family_trees(p, fam):
+    t = p["trees"][fam]
+    before, after = t["before"], t["after"]
+    s = p["scopes"][fam]
+    fd = p["findings"]["families_detail"][fam]
+    is_leaf = lambda n: not n["children"]  # noqa: E731
+    assert count_nodes(before, is_leaf) == fd["leaves"] == s["before"]
+    assert before["roots"] == fd["roots"] == s["roots"]
+    assert count_nodes(before, lambda n: is_leaf(n) and n["st"] == "merge") == s["merged"]
+    assert count_nodes(after, is_leaf) == s["after"]
+    assert count_nodes(after, lambda n: bool(n.get("new"))) == s["new_heads"]
+    learn = count_nodes(after, lambda n: is_leaf(n) and not p["final"][n["line_id"]]["decision"].startswith(
+        ("drop", "merge")))
+    assert learn == s["learnable"], (fam, learn)
+    lines = fd["lines"]
+    b = tree_figure(tree_rows(before, "before"),
+                    f"{fam} today: {lines} stored lines, {s['before']} of them learnable, under {s['roots']} lines "
+                    "with no parent; each learnable line marked by what trim and merge do to it",
+                    [FAMILY, HEADING, KEPT, SHORT, MERGED], with_strike=True)
+    a = tree_figure(tree_rows(after, "after", p["final"]),
+                    f"{fam} after the proposed rebuild: one tree of {s['after']} lines after trim and merge, "
+                    f"{s['new_heads']} new headings, and {s['learnable']} learnable lines after master games decide",
+                    [FAMILY, HEADING, NEW, KEPT, MERGED, DROPPED])
+    return b, a
+
+
+def excerpt(root, prefixes):
+    def keep(full):
+        return any(full.startswith(q) or q.startswith(full) for q in prefixes)
+    return keep
+
+
+def advance_figure(p):
+    t = p["trees"]["Caro-Kann Defense"]
+    pre = "1.e4 c6 2.d4 d5 3.e5 Bf5"
+    before = tree_rows(t["before"], "before", keep=excerpt(t["before"], [pre]))
+    after = tree_rows(t["after"], "rules", keep=excerpt(t["after"], [pre]))
+    # the record's example: five lines that end on White's 4th move and test only 1…c6 2…d5 3…Bf5
+    idx = path_moves_index(t["before"])
+    for name, mv in (("Bayonet Attack", "4.g4"), ("Tal Variation", "4.h4"), ("Prins Attack", "4.b4"),
+                     ("Bronstein Variation", "4.Ne2"), ("Short Variation", "4.Nf3")):
+        (full, n), = idx["Advance Variation, " + name]
+        assert full == f"{pre} {mv}" and n["cut"] and n["st"] == "merge", (name, full)
+    roots = [n for n in t["before"]["children"] if n["moves"].startswith("2.d4 d5 3.e5 Bf5")]
+    assert len(roots) == 7  # "seven lines with no parent and no common node today"
+    adv = [n for _, n in path_moves_index(t["after"])["Advance"]]
+    assert len(adv) == 1 and adv[0].get("new") and len(adv[0]["also_names"]) == 5
+    return tree_figure(None, "Caro-Kann Advance lines after 3.e5 Bf5: seven lines with no parent today; after "
+                       "trimming, five of them add nothing and merge, and a new heading Advance joins the rest",
+                       [FAMILY, HEADING, NEW, KEPT, SHORT, MERGED], with_strike=True,
+                       panels=[("Today", before), ("Proposed: after rules 3.1 to 3.4", after)])
+
+
+def main_line_figure(p):
+    t = p["trees"]["Caro-Kann Defense"]
+    pres = ["1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4", "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4"]
+    classical_b = "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 4…Bf5"
+    classical_a = "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 4…Bf5"
+    before = tree_rows(t["before"], "before", keep=excerpt(t["before"], pres), collapse={classical_b})
+    after = tree_rows(t["after"], "rules", keep=excerpt(t["after"], pres), collapse={classical_a})
+    assert any(r["name"] == "Classical Variation" and "not shown" in r["tags"][-1][0] for r in before)
+    ml = [n for full, n in path_moves_index(t["after"])["Main Line"] if full == pres[0]]
+    assert len(ml) == 1 and ml[0]["also_via"] == ["3.Nc3 dxe4 4.Nxe4"]
+    return tree_figure(None, "Caro-Kann lines after 3.Nd2 or 3.Nc3 dxe4 4.Nxe4: two unrelated groups today, "
+                       "one tree under Main Line when parents are found by position",
+                       [FAMILY, HEADING, NEW, KEPT, SHORT, MERGED], with_strike=True,
+                       panels=[("Today", before), ("Proposed: after rules 3.1 to 3.4", after)])
+
+
+# ---------------------------------------------------------------- Figure: database at a glance
+
+def overview(d, _p):
+    tables = [
+        ("Shared catalog", C.accent, [("opening_families", f"{num(EXPECT['families'])} rows, one per family"),
+                                      ("opening_lines", f"{num(EXPECT['lines'])} rows, one per line")]),
+        ("One player's practice", C.violet, [("player_lines", f"{EXPECT['player_lines']} rows in the seed"),
+                                             ("practice_events", f"{EXPECT['events']} rows in the seed")]),
+        ("Accounts, web app only", C.sub, [("users", "one row per account"), ("auth_sessions", "sign-in sessions"),
+                                           ("password_resets", "password reset links")]),
+    ]
+
+    def col(x, y, w, title, color, rows, fs, gap):
+        out = [text(x, y, title.upper(), fs - 3, color, weight=600, mono=True, extra=' letter-spacing="1.5"')]
+        yy = y + 14
+        for name, sub in rows:
+            out.append(rect(x, yy, w, 62 if fs > 15 else 54, C.panel, color, 10))
+            out.append(text(x + 14, yy + 25, name, fs, C.ink, weight=700, mono=True))
+            out.append(text(x + 14, yy + (48 if fs > 15 else 42), sub, fs - 2.5, C.sub))
+            yy += (62 if fs > 15 else 54) + gap
+        return out, yy
+
+    W, body = 1000, []
+    xs = (10, 365, 720)
+    bottoms = []
+    for (title, color, rows), x in zip(tables, xs):
+        o, yb = col(x, 22, 270, title, color, rows, 17, 14)
+        body += o
+        bottoms.append(yb)
+    body.append(arrow(361, 67, 286, 136, C.violet, 2))
+    body.append(arrow(361, 143, 286, 143, C.violet, 2))
+    body.append(text(322, 104, "line_id", 13, C.violet, "middle", mono=True, halo=True))
+    body.append(path("M716 67 H639", C.sub, 1.6, dash="5 4"))
+    body.append(text(677, 56, "player_id", 13, C.sub, "middle", mono=True, halo=True))
+    y = max(bottoms) + 10
+    body.append(rect(10, y, 980, 64, "none", C.warm, 10, ' stroke-dasharray="6 4"'))
+    body.append(text(26, y + 26, "PROPOSED, NOT BUILT", 14, C.warm, weight=600, mono=True, extra=' letter-spacing="1.5"'))
+    body.append(text(26, y + 49, "table opening_line_names; columns position and master_games on opening_lines; "
+                     "a rebuilt catalog", 15.5, C.ink))
+    wide = (W, y + 74, "".join(body))
+
+    NW, nb, y = 360, [], 18
+    for title, color, rows in tables:
+        o, y = col(8, y, 344, title, color, rows, 14.5, 8)
+        nb += o
+        y += 22
+    nb.append(rect(8, y - 8, 344, 84, "none", C.warm, 10, ' stroke-dasharray="6 4"'))
+    nb.append(text(20, y + 14, "PROPOSED, NOT BUILT", 12, C.warm, weight=600, mono=True))
+    nb.append(text(20, y + 36, "table opening_line_names;", 13, C.ink))
+    nb.append(text(20, y + 56, "position, master_games columns", 13, C.ink))
+    narrow = (NW, y + 84, "".join(nb))
+    return pair("The database file: two shared catalog tables, two tables of each player's practice that refer to "
+                "lines by line_id, the web app's account tables, and the proposed additions", wide, narrow)
+
+
+# ---------------------------------------------------------------- Figure: what the analysis found
+
+def findings_bars(_d, p):
+    F = p["findings"]
+    total = F["leaves"]
+    lob = F["leaves_by_own_moves"]
+    items = [
+        ("End on the opponent's move", "the app plays it; the player never answers it",
+         F["leaves_ending_on_opponent"]),
+        ("Add no own move after their split", "all they add is the opponent's", F["leaves_with_no_new_own_move"]),
+        ("Give 4 own moves or fewer", f"{num(lob['3'])} with 3, {num(lob['4'])} with 4", F["short_leaves"]),
+        ("End where another move order also arrives", "same position, different route",
+         F["leaves_with_transposed_end"]),
+    ]
+    assert F["short_leaves"] == lob["3"] + lob["4"]
+    W, body = 1000, [text(10, 20, f"OF THE {num(total)} LEARNABLE LINES TODAY", 14, C.dim, weight=600, mono=True,
+                          extra=' letter-spacing="1.5"')]
+    x0, bw = 470, 420
+    for k, (lab, sub, v) in enumerate(items):
+        y = 62 + k * 66
+        body.append(text(10, y, lab, 18, C.ink, weight=600))
+        body.append(text(10, y + 23, sub, 15, C.sub))
+        body.append(rect(x0, y - 16, bw, 26, "none", C.line, 4))
+        body.append(rect(x0, y - 16, bw * v / total, 26, C.warm if k < 3 else C.blue, rx=4))
+        body.append(text(x0 + bw + 12, y + 3, num(v), 20, C.ink, weight=700))
+    body.append(text(x0 + bw, 62 + 4 * 66 - 22, f"full bar: {num(total)}", 14, C.dim, "end"))
+    wide = (W, 62 + 4 * 66 - 14, "".join(body))
+    NW, nb = 360, [text(8, 16, f"OF {num(total)} LEARNABLE LINES", 12, C.dim, weight=600, mono=True)]
+    for k, (lab, sub, v) in enumerate(items):
+        y = 46 + k * 74
+        nb.append(text(8, y, clip(lab, 14, 344), 14, C.ink, weight=600))
+        nb.append(text(8, y + 18, sub, 12.5, C.sub))
+        nb.append(rect(8, y + 28, 280, 18, "none", C.line, 3))
+        nb.append(rect(8, y + 28, 280 * v / total, 18, C.warm if k < 3 else C.blue, rx=3))
+        nb.append(text(296, y + 42, num(v), 14, C.ink, weight=700))
+    narrow = (NW, 46 + 4 * 74 - 14, "".join(nb))
+    return pair(f"Of the {num(total)} learnable lines today: {num(items[0][2])} end on the opponent's move, "
+                f"{num(items[1][2])} add no own move after their split, {num(items[2][2])} give 4 own moves or fewer, "
+                f"{num(items[3][2])} end where another move order also arrives", wide, narrow)
+
+
+# ---------------------------------------------------------------- Figure: master games decide
+
+def masters_rules(_d, p):
+    K = p["classify"]
+    th, dec = K["thresholds"], K["catalog"]["decisions"]
+    m, common, rare = th["min_own_moves"], th["common_games"], th["rare_games"]
+    steps = [
+        (("Protected online trap", "one of the four named traps"), "keep", dec["keep (protected: online trap)"], C.accent),
+        (("Joke or novelty name", f"and fewer than {common} master games"), "drop", dec["drop (joke line)"], C.alert),
+        ((f"Fewer than {m} own moves", f"and {common} or more master games"), "extend", dec["extend"], C.warm),
+        ((f"Fewer than {m} own moves", f"and fewer than {common} master games"), "drop", dec["drop (rare)"], C.alert),
+        ((f"{m} or more own moves", f"and fewer than {rare} master games"), "keep, for review",
+         dec["review (rare at master level)"], C.accent),
+        (("Every other line", ""), "keep", dec["keep"], C.accent),
+    ]
+    total = K["catalog"]["lines"]
+    assert sum(s[2] for s in steps) == total
+
+    W, body = 1000, []
+    body.append(rect(10, 8, 520, 44, C.panel, C.line, 10))
+    body.append(text(26, 37, f"{num(total)} lines left after trim and merge", 18, C.ink, weight=600))
+    for k, ((a, b), out, n, col) in enumerate(steps):
+        y = 82 + k * 74
+        body.append(arrow(40, 52 if k == 0 else y - 18, 40, y - 2, C.dim, 2))
+        body.append(rect(10, y, 520, 56, "none", C.line, 10))
+        body.append(text(26, y + 24, a, 17, C.ink, weight=600))
+        if b:
+            body.append(text(26, y + 45, b, 15, C.sub))
+        body.append(arrow(536, y + 28, 600, y + 28, col, 2))
+        if k < len(steps) - 1:
+            body.append(text(568, y + 20, "yes", 13.5, C.dim, "middle"))
+        body.append(rect(606, y + 6, 384, 44, C.panel, col, 10,
+                         ' stroke-dasharray="5 4"' if out == "keep, for review" else ""))
+        body.append(text(624, y + 34, out, 17, col, weight=600))
+        body.append(text(974, y + 35, num(n), 22, C.ink, "end", 700))
+        if k < len(steps) - 1:
+            body.append(text(52, y + 72, "no", 13.5, C.dim))
+    wide = (W, 82 + len(steps) * 74 - 6, "".join(body))
+
+    NW, nb = 360, [text(8, 18, f"{num(total)} LINES AFTER TRIM AND MERGE", 12, C.dim, weight=600, mono=True)]
+    for k, ((a, b), out, n, col) in enumerate(steps):
+        y = 34 + k * 78
+        nb.append(rect(8, y, 344, 68, "none", C.line, 8))
+        nb.append(text(20, y + 21, a, 13.5, C.ink, weight=600))
+        if b:
+            nb.append(text(20, y + 39, b, 12.5, C.sub))
+        nb.append(text(20, y + 59, "→ " + out, 13.5, col, weight=600))
+        nb.append(text(340, y + 59, num(n), 15, C.ink, "end", 700))
+    narrow = (NW, 34 + len(steps) * 78, "".join(nb))
+    label = (f"Rule 3.5 checks each of the {num(total)} lines in order: "
+             + "; ".join(f"{a} {b}".strip() + f": {out}, {num(n)}" for (a, b), out, n, _ in steps))
+    return pair(label, wide, narrow)
+
+
+# ---------------------------------------------------------------- Figure: how far to extend
+
+def extension(_d, p):
+    X = p["extend"]
+    nat, hyb = X["natural"], X["hybrid"]
+    rn, rh = X["rules"]["natural"], X["rules"]["hybrid"]
+    xs = list(range(3, max(rn["cap"], rh["cap"]) + 1))
+    natc = {int(k): v for k, v in nat["own_moves"].items()}
+    hybc = {int(k): v for k, v in hyb["own_moves"].items()}
+    assert sum(natc.values()) == nat["lines"] == X["hybrid"]["lines"] + hyb["merged_after_extension"]
+    assert sum(v for k, v in natc.items() if k < rh["floor"]) == nat["under_5"]
+    assert sum(v for k, v in natc.items() if k > rh["floor"]) == nat["over_5"]
+    assert min(hybc) >= rh["floor"] and max(hybc) <= rh["cap"]
+    top = max(max(natc.values()), max(hybc.values()))
+    floor = rh["floor"]
+    panels = [
+        ("Natural stop", f"no floor, at most {rn['cap']} own moves", f"{nat['lines']} lines", natc, C.sub),
+        ("Hybrid rule, chosen", f"at least {floor}, at most {rh['cap']} own moves",
+         f"{hyb['lines']} lines, {hyb['merged_after_extension']} merged", hybc, C.accent),
+    ]
+
+    def hist(x, y, w, h, counts, color, fs, labels):
+        bw = w / len(xs)
+        out = [line_(x, y + h, x + w, y + h, C.dim, 1.2)]
+        for k, v in enumerate(xs):
+            c = counts.get(v, 0)
+            bx = x + k * bw
+            if c:
+                bh = h * c / top
+                out.append(rect(bx + 3, y + h - bh, bw - 6, bh, C.warm if v < floor else color, rx=2))
+                if labels:
+                    out.append(text(bx + bw / 2, y + h - bh - 6, str(c), fs - 1, C.sub, "middle"))
+            out.append(text(bx + bw / 2, y + h + fs + 4, str(v), fs - 1, C.dim, "middle"))
+        fx = x + (floor - 3) * bw
+        out.append(line_(fx, y - 6, fx, y + h, C.warm, 1.5, "6 4"))
+        return out
+
+    W, body = 1000, []
+    for k, (title, sub, n, counts, color) in enumerate(panels):
+        y = 20 + k * 196
+        body.append(text(10, y + 30, title, 18, C.ink, weight=600))
+        body.append(text(10, y + 54, sub, 15, C.sub))
+        body.append(text(10, y + 78, n, 15, C.sub))
+        body += hist(290, y + 10, 700, 130, counts, color, 15, True)
+    body.append(text(290 + 700 * (floor - 3) / len(xs) + 8, 22, f"{floor} own moves", 14, C.warm))
+    body.append(text(990, 20 + 2 * 196 - 6, "own moves at the end of the extended line", 14.5, C.dim, "end"))
+    wide = (W, 20 + 2 * 196 + 2, "".join(body))
+    NW, nb = 360, []
+    for k, (title, sub, n, counts, color) in enumerate(panels):
+        y = 10 + k * 200
+        nb.append(text(8, y + 14, title, 14, C.ink, weight=600))
+        nb.append(text(8, y + 32, f"{sub} · {n}", 12, C.sub))
+        nb += hist(8, y + 60, 344, 100, counts, color, 12.5, True)
+    nb.append(text(352, 10 + 2 * 200 - 2, "own moves", 12.5, C.dim, "end"))
+    narrow = (NW, 10 + 2 * 200 + 4, "".join(nb))
+    return pair(f"Own moves of the {nat['lines']} short lines marked for extension: the natural stop leaves "
+                f"{nat['under_5']} under {floor}; the hybrid rule ends every line at {floor} to {rh['cap']} own moves",
+                wide, narrow)
+
+
+# ---------------------------------------------------------------- Figure: results as a waterfall
+
+def waterfall(_d, p):
+    steps = [("Learnable now", "before", "total"), ("Merged by trim and merge", "merged", "merge"),
+             ("After trim and merge", "after", "total"), ("Dropped: rare short lines", "drop_rare", "drop"),
+             ("Dropped: joke lines", "drop_joke", "drop"), ("Merged after extension", "merged_ext", "merge"),
+             ("Learnable after", "learnable", "final")]
+    cols = list(p["scopes"].items())
+
+    def bars(x, y0, w, s, fs, pitch):
+        out, run = [], s["before"]
+        sc = w / s["before"]
+        for k, (_lab, key, kind) in enumerate(steps):
+            y = y0 + k * pitch
+            v = s[key]
+            if kind in ("total", "final"):
+                run = v
+                out.append(rect(x, y, v * sc, pitch - 14, C.accent if kind == "final" else C.sub, rx=3))
+                out.append(text(x + v * sc + 6, y + pitch / 2 - 2, num(v), fs, C.ink, weight=700))
+            else:
+                col = C.violet if kind == "merge" else C.alert
+                if v:
+                    out.append(rect(x + (run - v) * sc, y, v * sc, pitch - 14, col, rx=3))
+                out.append(text(x + run * sc + 6, y + pitch / 2 - 2, f"−{num(v)}", fs - 1, col if v else C.dim))
+                run -= v
+        assert run == s["learnable"]
+        return out
+
+    W, body, pitch = 1000, [], 40
+    for k, (lab, _key, kind) in enumerate(steps):
+        y = 46 + k * pitch
+        body.append(text(10, y + pitch / 2 - 2, lab, 15.5, C.ink if kind != "merge" and kind != "drop" else C.sub,
+                         weight=600 if kind in ("total", "final") else 400))
+    for j, (name, s) in enumerate(cols):
+        x = 270 + j * 245
+        body.append(text(x, 24, name.upper(), 13, C.dim, weight=600, mono=True))
+        body += bars(x, 46, 170, s, 15, pitch)
+    wide = (W, 46 + len(steps) * pitch - 4, "".join(body))
+    NW, nb, y = 360, [], 4
+    for name, s in cols:
+        nb.append(text(8, y + 16, name.upper(), 12, C.dim, weight=600, mono=True))
+        y += 26
+        for k, (lab, _key, kind) in enumerate(steps):
+            nb.append(text(8, y + k * 28 + 13, lab, 12, C.ink if kind in ("total", "final") else C.sub))
+        nb += bars(184, y, 118, s, 12.5, 28)
+        y += len(steps) * 28 + 16
+    narrow = (NW, y, "".join(nb))
+    label = "Learnable lines from today to after the rebuild: " + "; ".join(
+        f"{name} {num(s['before'])} to {num(s['learnable'])}" for name, s in cols)
+    return pair(label, wide, narrow)
+
+
+# ---------------------------------------------------------------- Figure: own moves before and after
+
+def own_moves(_d, p):
+    before = {int(k): v for k, v in p["findings"]["leaves_by_own_moves"].items()}
+    after = {int(k): v for k, v in p["extend"]["learnable_by_own_moves"].items()}
+    cats = sorted(set(before) | set(after))
+    top = max(max(before.values()), max(after.values()))
+    ymax = math.ceil(top / 100) * 100
+
+    def chart(W, H, left, bottom, topm, fs, labels):
+        pw, ph = W - left - 8, H - bottom - topm
+        cw = pw / len(cats)
+        y = lambda v: topm + ph * (1 - v / ymax)  # noqa: E731
+        out = []
+        for v in range(100, ymax + 1, 100):
+            out.append(line_(left, y(v), W - 8, y(v), C.line, 1))
+            out.append(text(left - 6, y(v) + 4, str(v), fs - 1.5, C.dim, "end"))
+        out.append(line_(left, y(0), W - 8, y(0), C.dim, 1.2))
+        bw = cw * 0.36
+        for k, c in enumerate(cats):
+            cx = left + k * cw + cw / 2
+            for off, vals, col in ((-bw - 1, before, C.sub), (1, after, C.accent)):
+                v = vals.get(c, 0)
+                if v:
+                    out.append(rect(cx + off, y(v), bw, y(0) - y(v), col, rx=1.5))
+                    if labels:
+                        out.append(text(cx + off + bw / 2, y(v) - 5, str(v), fs - 3.5, C.sub, "middle"))
+            out.append(text(cx, y(0) + fs + 3, str(c), fs - 1.5, C.dim, "middle"))
+        return out
+
+    W, H = 1000, 340
+    body = chart(W, H, 46, 48, 40, 16, True)
+    body.append(rect(560, 10, 16, 16, C.sub) + text(584, 23, f"today: {num(sum(before.values()))} learnable lines",
+                                                     15, C.ink))
+    body.append(rect(560, 34, 16, 16, C.accent)
+                + text(584, 47, f"after the rebuild: {num(sum(after.values()))}", 15, C.ink))
+    body.append(text(46, H - 6, "own moves in the line", 15, C.dim))
+    wide = (W, H, "".join(body))
+    NW, NH = 360, 290
+    nb = chart(NW, NH, 34, 40, 60, 13.5, False)
+    nb.append(rect(8, 8, 12, 12, C.sub) + text(26, 19, f"today: {num(sum(before.values()))}", 13, C.ink))
+    nb.append(rect(8, 30, 12, 12, C.accent) + text(26, 41, f"after the rebuild: {num(sum(after.values()))}", 13,
+                                                     C.ink))
+    nb.append(text(34, NH - 6, "own moves in the line", 12.5, C.dim))
+    narrow = (NW, NH, "".join(nb))
+    return pair("Learnable lines by own moves, today and after the rebuild: "
+                + ", ".join(f"{c}: {before.get(c, 0)} to {after.get(c, 0)}" for c in cats), wide, narrow)
+
+
+# ---------------------------------------------------------------- Figure: proposed schema additions
+
+def schema_additions(_d, _p):
+    cols = [("line_id", "key", C.sub), ("family_id", "", C.sub), ("parent_line_id", "computed by position", C.warm),
+            ("name, eco", "", C.sub), ("moves_uci", "unique", C.sub), ("+ position", "after the last move, as FEN",
+                                                                         C.warm),
+            ("+ master_games", "games that reach it", C.warm)]
+
+    def lines_box(x, y, w, fs, pitch):
+        out = [rect(x, y, w, 46 + pitch * len(cols), C.panel, C.accent, 12),
+               text(x + 16, y + 30, "opening_lines", fs + 1, C.ink, weight=700, mono=True)]
+        for k, (c, note, col) in enumerate(cols):
+            yy = y + 60 + k * pitch
+            out.append(text(x + 16, yy, c, fs - 1, C.warm if c.startswith("+") else C.ink, mono=True,
+                            weight=600 if c.startswith("+") else 400))
+            if note:
+                out.append(text(x + w - 14, yy, note, fs - 2.5, col if col == C.warm else C.dim, "end"))
+        return out
+
+    def names_box(x, y, w, fs):
+        out = [rect(x, y, w, 150, "none", C.warm, 12, ' stroke-dasharray="6 4"'),
+               text(x + 16, y + 30, "+ opening_line_names", fs + 1, C.warm, weight=700, mono=True),
+               text(x + 16, y + 54, "key: (line_id, name)", fs - 2, C.dim, mono=True),
+               text(x + 16, y + 84, "line_id, name, eco", fs - 1, C.ink, mono=True),
+               text(x + 16, y + 112, "every name a line answers to:", fs - 2.5, C.sub),
+               text(x + 16, y + 134, "its own and those merged into it", fs - 2.5, C.sub)]
+        return out
+
+    W, body = 1000, []
+    body += lines_box(10, 10, 470, 17, 30)
+    body += names_box(600, 10, 390, 17)
+    body.append(arrow(596, 94, 486, 70, C.warm, 2))
+    body.append(text(540, 110, "line_id", 14, C.warm, "middle", mono=True))
+    body.append(text(600, 200, "UNCHANGED", 14, C.dim, weight=600, mono=True, extra=' letter-spacing="1.5"'))
+    body.append(text(600, 226, "opening_families, player_lines,", 16, C.sub, mono=True))
+    body.append(text(600, 250, "practice_events", 16, C.sub, mono=True))
+    body.append(text(600, 282, "Headings, new ones too, stay ordinary", 15, C.sub))
+    body.append(text(600, 304, "opening_lines rows with children.", 15, C.sub))
+    wide = (W, max(10 + 46 + 30 * len(cols) + 14, 318), "".join(body))
+    NW, nb = 360, []
+    nb += lines_box(8, 8, 344, 14, 26)
+    y = 8 + 46 + 26 * len(cols) + 24
+    nb += names_box(8, y, 344, 14)
+    nb.append(arrow(60, y - 2, 60, y - 20, C.warm, 2))
+    nb.append(text(70, y - 8, "line_id", 12, C.warm, mono=True))
+    y += 174
+    nb.append(text(8, y, "UNCHANGED", 12, C.dim, weight=600, mono=True))
+    nb.append(text(8, y + 20, "opening_families, player_lines,", 12.5, C.sub, mono=True))
+    nb.append(text(8, y + 38, "practice_events", 12.5, C.sub, mono=True))
+    narrow = (NW, y + 48, "".join(nb))
+    return pair("Proposed schema additions: columns position and master_games on opening_lines, parent_line_id "
+                "computed by position, and a new table opening_line_names keyed by line and name; the other tables "
+                "are unchanged", wide, narrow)
+
+
+# ---------------------------------------------------------------- generated tables
+
+def results_table(p):
+    rows = [("Learnable lines now", "before"), ("Merged by trim and merge (3.1, 3.2)", "merged"),
+            ("Lines after trim and merge", "after"), ("Kept as they are", "keep"), ("of those, protected traps",
+                                                                                   "protected"),
+            ("Kept, rare in masters, for review", "review"), ("Extended (3.6)", "extended"),
+            ("Merged after extension", "merged_ext"), ("Dropped: rare short lines", "drop_rare"),
+            ("Dropped: joke lines", "drop_joke"), ("Learnable lines after", "learnable"),
+            ("Median own moves of learnable lines after", "median"), ("Lines with no parent now", "roots"),
+            ("Positions reached by two move orders in the new tree", "transp"), ("New headings", "new_heads")]
+    cols = list(p["scopes"].items())
+    head = "".join(f"<th>{esc(n)}</th>" for n, _ in cols)
+    body = []
+    for lab, key in rows:
+        strong = key == "learnable"
+        cells = "".join(f"<td>{'<strong>' if strong else ''}{num(s[key])}{'</strong>' if strong else ''}</td>"
+                        for _, s in cols)
+        body.append(f"<tr><td>{'<strong>' if strong else ''}{esc(lab)}{'</strong>' if strong else ''}</td>{cells}</tr>")
+    return (f'<table class="oc-num">\n<thead><tr><th></th>{head}</tr></thead>\n<tbody>\n' + "\n".join(body)
+            + "\n</tbody>\n</table>")
+
+
+def family_findings_table(p):
+    F = p["findings"]["families_detail"]
+    rows = [("Side", lambda f: p["trees"][f]["side"].capitalize()), ("Lines", lambda f: num(F[f]["lines"])),
+            ("Learnable lines", lambda f: num(F[f]["leaves"])), ("Lines with no parent", lambda f: num(F[f]["roots"])),
+            ("Learnable, 4 own moves or fewer", lambda f: num(F[f]["short_leaves"])),
+            ("Learnable, ending on the opponent's move", lambda f: num(F[f]["leaves_ending_on_opponent"])),
+            ("Learnable, adding no own move", lambda f: num(F[f]["leaves_with_no_new_own_move"]))]
+    head = "".join(f"<th>{esc(f)}</th>" for f in DRAWN)
+    body = "\n".join(f"<tr><td>{esc(lab)}</td>" + "".join(f"<td>{fn(f)}</td>" for f in DRAWN) + "</tr>"
+                     for lab, fn in rows)
+    return f'<table class="oc-num">\n<thead><tr><th></th>{head}</tr></thead>\n<tbody>\n{body}\n</tbody>\n</table>'
+
+
+# ---------------------------------------------------------------- prose numbers
+
+def prose_numbers(p):
+    """Every proposal number the page's prose states, read from the analysis outputs."""
+    F, X, K = p["findings"], p["extend"], p["classify"]
+    out = {
+        "findings: lines ending on the opponent's move": F["leaves_ending_on_opponent"],
+        "findings: of them in White families": F["leaves_ending_on_opponent_by_side"]["white"],
+        "findings: of them in Black families": F["leaves_ending_on_opponent_by_side"]["black"],
+        "findings: no new own move": F["leaves_with_no_new_own_move"],
+        "findings: short lines": F["short_leaves"],
+        "findings: short lines without parent": F["short_leaves_without_parent"],
+        "findings: lines with a transposed end": F["lines_with_transposed_end"],
+        "findings: learnable lines with a transposed end": F["leaves_with_transposed_end"],
+        "findings: own-move forks": F["own_move_forks"],
+        "findings: headings with one child": F["headings_with_one_child"],
+        "findings: median own moves": F["median_leaf_own_moves"],
+        "classify: lines marked for extension": K["catalog"]["decisions"]["extend"],
+        "classify: joke-named lines": K["joke_named"],
+        "classify: joke-named lines kept": len(K["joke_named_kept"]),
+        "classify: trap-named lines": K["trap_named"],
+        "classify: short lines after trim and merge": K["short"]["lines"],
+        "extend: natural under floor": X["natural"]["under_5"],
+        "extend: natural over floor": X["natural"]["over_5"],
+        "extend: stops at a rare position": X["hybrid"]["stops"]["rare position"],
+        "extend: stops where theory splits": X["hybrid"]["stops"]["no main move"],
+        "extend: stops at the cap": X["hybrid"]["stops"]["cap"],
+        "extend: learnable over the cap": X["learnable_over_cap"],
+        "extend: plies removed by a cut to the cap": X["cut_to_cap_what_if"]["plies_removed"],
+        "extend: duplicates after a cut to the cap": X["cut_to_cap_what_if"]["lines_that_become_duplicates"],
+    }
+    for name, s in p["scopes"].items():
+        for key in ("before", "merged", "after", "learnable", "new_heads"):
+            out[f"{name}: {key}"] = s[key]
+    return out
+
+
+def prose_of(page):
+    """The page's own words: frontmatter, generated regions and tags removed."""
+    body = page.split("+++", 2)[2]
+    body = re.sub(r"<!-- (figure-svg|gen-table): ([\w-]+) -->.*?<!-- /\1: \2 -->", " ", body, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", body)
+
+
 # ---------------------------------------------------------------- write
 
-def figures(d):
+def figures(d, p):
+    ck_b, ck_a = family_trees(p, "Caro-Kann Defense")
+    sc_b, sc_a = family_trees(p, "Scotch Game")
     return {
-        "provenance": provenance(d),
-        "tree-face": alekhine_tree(d, False),
-        "tree": alekhine_tree(d, True),
-        "family-sizes": family_sizes(d),
-        "line-lengths": line_lengths(d),
-        "sides-face": sides(d, True),
+        "overview": overview(d, p),
         "sides": sides(d, False),
-        "rows-982": rows_982(d),
+        "provenance": provenance(d),
+        "family-sizes": family_sizes(d),
+        "tree": alekhine_tree(d, True),
         "schema": schema(d),
+        "rows-982": rows_982(d),
         "identity": identity(d),
+        "findings": findings_bars(d, p),
+        "advance": advance_figure(p),
+        "main-line": main_line_figure(p),
+        "masters-rules": masters_rules(d, p),
+        "extension": extension(d, p),
+        "waterfall": waterfall(d, p),
+        "own-moves": own_moves(d, p),
+        "ck-before": ck_b,
+        "ck-after": ck_a,
+        "sc-before": sc_b,
+        "sc-after": sc_a,
+        "schema-additions": schema_additions(d, p),
     }
+
+
+def tables(p):
+    return {"results": results_table(p), "family-findings": family_findings_table(p)}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="compare the page with fresh drawings; write nothing")
     args = ap.parse_args()
-    figs = figures(load())
+    d = load()
+    p = load_proposal(d)
     page = PAGE.read_text(encoding="utf-8")
     new = page
-    for name, content in figs.items():
-        pat = re.compile(rf"(<!-- figure-svg: {re.escape(name)} -->\n).*?(\n<!-- /figure-svg: {re.escape(name)} -->)",
+    regions = [("figure-svg", k, v) for k, v in figures(d, p).items()] + [("gen-table", k, v)
+                                                                          for k, v in tables(p).items()]
+    for marker_, name, content in regions:
+        pat = re.compile(rf"(<!-- {marker_}: {re.escape(name)} -->\n)(?:.*?\n)?(<!-- /{marker_}: {re.escape(name)} -->)",
                          re.S)
         if not pat.search(new):
-            sys.exit(f"index.md has no region for figure {name}")
-        new = pat.sub(lambda m: m.group(1) + content + m.group(2), new)
+            sys.exit(f"index.md has no region for {marker_} {name}")
+        new = pat.sub(lambda m: m.group(1) + content + "\n" + m.group(2), new)
+    words = prose_of(new)
+    missing = {k: num(v) for k, v in prose_numbers(p).items()
+               if not re.search(rf"(?<![\d,.]){re.escape(num(v))}(?![\d,]|\.\d)", words)}
+    if missing:
+        sys.exit(f"the page's prose does not state these numbers of the analysis: {missing}")
     if args.check:
         if new != page:
             sys.exit("index.md figures are out of date; run catalog_figures.py")
-        print(f"ok: {len(figs)} figure regions match the seed catalog")
+        print(f"ok: {len(regions)} generated regions match the seed catalog and the rebuild analysis")
         return
     if new != page:
-        PAGE.write_text(new, encoding="utf-8")
-    print(f"wrote {len(figs)} figure regions")
+        PAGE.write_text(new, encoding="utf-8", newline="\n")
+    print(f"wrote {len(regions)} generated regions")
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ toc = []
 <div class="hm-hero-lead">
 <p class="hm-lead">TEMPO is a chess app with two modes. In <b>Learning</b> you pick an opening line and follow an arrow to each move; in <b>Repeating</b> a review planner picks a line you have learned and you play it from memory. Its aim is a planner that learns how each player remembers and forgets, and chooses the line to practise next.</p>
 <p class="hm-now">Today the app keeps an FSRS memory for every line a player has learned and schedules it with one set of weights fitted on simulated players. Nothing has been measured on people yet.</p>
-<div class="hm-cta"><a class="hm-btn" href="learning-and-repeating.html">Start with Learning and Repeating <span aria-hidden="true">→</span></a><a class="hm-link" href="#studies">What the studies found <span aria-hidden="true">↓</span></a><a class="hm-link" href="direction.html">Where it stands <span aria-hidden="true">→</span></a></div>
+<div class="hm-cta"><a class="hm-btn" href="learning-why.html">Start with Learning and Repeating <span aria-hidden="true">→</span></a><a class="hm-link" href="#studies">What the studies found <span aria-hidden="true">↓</span></a><a class="hm-link" href="direction.html">Where it stands <span aria-hidden="true">→</span></a></div>
 </div>
 </header>
 
@@ -34,12 +34,12 @@ toc = []
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="sq" d="M4 4h10v10H4zM24 4h10v10H24zM14 14h10v10H14zM34 14h10v10H34zM4 24h10v10H4zM24 24h10v10H24zM14 34h10v10H14zM34 34h10v10H34z"/><rect class="bd" x="4" y="4" width="40" height="40"/><path class="ar" d="M9 39L33 15"/><path class="ah" d="M38 10l-3 9-6-6z"/><path class="ln" d="M56 10h34M56 20h26M56 30h30M56 40h20"/><circle class="pt" cx="52" cy="20" r="2.5"/></svg>
 <h3>Learn a line with arrows</h3>
 <p>The player picks one of the catalog's 2,719 named lines and plays it with an arrow showing each move.</p>
-<p class="hm-go"><a href="learning-and-repeating.html">Learning and Repeating</a> · <a href="opening-catalog.html">The catalog</a></p></div>
+<p class="hm-go"><a href="learning-why.html">Learning (proposal)</a> · <a href="opening-catalog.html">The catalog</a></p></div>
 <div class="hm-node n2"><p class="hm-k"><b>2</b>Repeating</p>
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="sq" d="M4 4h10v10H4zM24 4h10v10H24zM14 14h10v10H14zM34 14h10v10H34zM4 24h10v10H4zM24 24h10v10H24zM14 34h10v10H14zM34 34h10v10H34z"/><rect class="bd" x="4" y="4" width="40" height="40"/><path class="ok" d="M60 26l6 6 12-14"/><path class="no" d="M80 30l8 8M88 30l-8 8"/><path class="ln" d="M56 8h34"/></svg>
 <h3>Play it from memory</h3>
 <p>The planner picks a learned line. No arrow: only the move the line prescribes lands on the board.</p>
-<p class="hm-go"><a href="learning-and-repeating.html#two-modes">Learning and Repeating</a></p></div>
+<p class="hm-go"><a href="repeating-redesign.html">Repeating (proposal)</a></p></div>
 <div class="hm-node n3"><p class="hm-k"><b>3</b>Grade</p>
 <div class="hm-grades" aria-hidden="true"><span class="g-a">Again</span><span class="g-h">Hard</span><span class="g-g">Good</span><span class="g-e">Easy</span></div>
 <h3>Grade the review</h3>
@@ -102,8 +102,8 @@ toc = []
 <section class="map-group hm-group" data-group="Explanation and setup" aria-labelledby="g-expl">
 <h3 class="hm-group-h" id="g-expl">Explanation and setup <span>9 pages</span></h3>
 <div class="hm-cards c3">
-<a class="hm-card" href="learning-and-repeating.html"><span class="hm-n">1</span><strong>Learning and Repeating</strong><span class="hm-t">Learning shows you the move; Repeating asks you to recall it.</span><span class="hm-step">loop steps 1–2</span></a>
-<a class="hm-card" href="opening-catalog.html"><span class="hm-n">2</span><strong>The opening catalog</strong><span class="hm-t">2,719 named Lichess lines in 82 families, read by both the app and the simulator.</span><span class="hm-step">loop step 1</span></a>
+<a class="hm-card" href="learning-why.html"><span class="hm-n">1</span><strong>Learning and Repeating</strong><span class="hm-t">Learning shows you the move; Repeating asks you to recall it.</span><span class="hm-step">loop steps 1–2</span></a>
+<a class="hm-card" href="opening-catalog.html"><span class="hm-n">2</span><strong>The database and the catalog</strong><span class="hm-t">2,719 named Lichess lines in 82 families, read by both the app and the simulator, and a proposal to rebuild them.</span><span class="hm-step">loop step 1</span></a>
 <a class="hm-card" href="fsrs-memory.html"><span class="hm-n">3</span><strong>How FSRS models memory</strong><span class="hm-t">Recall falls along one curve, and stability is the day it reaches 90%.</span><span class="hm-step">loop step 4</span></a>
 <a class="hm-card" href="move-recall.html"><span class="hm-n">4</span><strong>From one move to a line</strong><span class="hm-t">A line's pass chance follows from the recall of one move and the line's length.</span><span class="hm-step">loop steps 4–5</span></a>
 <a class="hm-card" href="session-grading.html"><span class="hm-n">5</span><strong>Grading a review</strong><span class="hm-t">Mistakes decide first; only below the limit does time pick the grade.</span><span class="hm-step">loop step 3</span></a>

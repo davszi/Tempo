@@ -60,6 +60,128 @@ Checks on 2026-12-02: `docsite.py build --project .` and
 `docsite.py lint --project . --strict` pass, 0 warnings and 448 formulas
 compiling.
 
+## 2026-12-02 Expand the Learning proposal into a group of pages
+
+The owner asked on 2026-12-01 for more depth: a group of pages for Learning
+and one for Repeating, each starting with a page on why the mode works the way
+it does, written for a newcomer, with app mockups and no comparison with the
+current modes. Learning comes first. The design is unchanged and still a
+proposal pending team confirmation.
+
+- Added six proposal pages:
+  [Why Learning works the way it does](topics/learning-why/index.md),
+  [Your repertoire](topics/learning-repertoire/index.md),
+  [An opening is a tree](topics/learning-opening-tree/index.md),
+  [How popularity is measured](topics/learning-popularity/index.md),
+  [Studying a batch](topics/learning-study/index.md) and
+  [When you can start more](topics/learning-more/index.md).
+- The former Learning page keeps its slug `learning-redesign.html` and is now
+  [Batching](topics/learning-redesign/index.md), with a mockup of the batch
+  panel; its study, side and start rules moved to the new pages.
+- Added the figure generator `learning_figures.py`, which draws the boards and
+  graphs from catalog lines 982 to 996 and is part of the generator check.
+- Navigation has a "Learning (proposal)" group; home and the Repeating page
+  link to the new pages; the [plan](open/learning-repeating-redesign.md) names
+  the group. The Repeating group is the next step.
+- After review with the owner, the first page was reworked into four slides
+  with a memory chart, a main-line tree from 365chess counts and a pictured
+  five-step journey; the owner marked it final. Batching gained a figure
+  counting new moves, and Studying a batch a session calendar and a help
+  chart.
+- Added a [documentation handoff](open/learning-repeating-handoff.md) so a
+  teammate's agent can continue with the Repeating group.
+
+## 2026-12-02 Record the opening catalog rebuild proposal
+
+The owner asked on 2026-11-30 to "rethink the openings database", with fewer
+short openings and no redundancy. An analysis of the seed catalog
+(read-only) found that 953 of 1,889 learnable lines end on the opponent's
+move, 511 add no own move after they split from a neighbour, 478 give the
+player 4 moves or fewer, and 228 lines end on a position another line
+reaches by a different move order. The agent proposed trimming, merging,
+parents by position, new headings, keep/extend/drop decisions from Lichess
+masters counts with a joke-line list and four protected traps, and a hybrid
+extension rule. The owner's decisions of 2026-12-01 and 2026-12-02 are in the
+[proposal](open/catalog-rebuild.md#7-decisions); on the seed catalog the rules
+leave 1,211 learnable lines. Nothing in the app changed; the owner asked for
+the reusable import tool not to be built yet.
+
+- Added: the [proposal record](open/catalog-rebuild.md), its route in
+  [Open work](open/OPEN.md), a pointer from the
+  [catalog record's open questions](topics/catalog-data/catalog-data.md#open-questions),
+  the import tool as a `missing` row in the
+  [capability map](CAPABILITY_MAP.md#capabilities), and the
+  [rebuild analysis](topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md):
+  scripts, cached masters counts (2,425 positions) and outputs.
+- At the owner's request the page `opening-catalog.html` was rewritten as
+  "The database and the catalog rebuild": the whole database explained for a
+  newcomer, then the proposal, labelled as not implemented, in 15 chapters.
+  Its generator `catalog_figures.py` now also reads the analysis outputs and
+  fails when a number it reads is missing from the page. The page has no
+  slide faces; asked, the owner answered "no slide faces" (2026-12-02). The nav label, the docs index row and the home page card
+  follow the new title; the
+  [catalog record's page sources](topics/catalog-data/catalog-data.md#catalog-and-data-overview-sources)
+  describe the page.
+- The scratch runs reported in chat broke ties between move orders by
+  Python's set ordering, so their counts after trim and merge varied between
+  runs; the kept scripts break ties alphabetically and gave identical outputs
+  under three hash seeds. The rebuild analysis records both.
+
+Checked: the four analysis commands rerun from the repository root with
+Python 3.14.0 on the seed of SHA-256 `5eb848f1…eaa0`; 3 positions were
+fetched on 2026-12-02, the rest came from the cache. Commit: assigned by its
+landing commit.
+
+## 2026-12-01 Refine the Learning and Repeating proposals
+
+At Bogdan's request, still pending team confirmation:
+
+- [Learning proposal](topics/learning-redesign/index.md): starting with the
+  main line is a suggestion, and batch 1 can be changed like any other. The
+  cap is one value, 15 new moves, instead of 12–15. Chapter 2, "What is a
+  batch?", defines a batch and opens an interactive graph of the Alekhine
+  Defense: it starts on the suggested first batch, and hovering a line shows
+  the batch it belongs to, with your other options dotted and later batches
+  greyed out; each group is taken to fill one batch to keep the example
+  simple. "How we suggest batches" follows it, with the 5% threshold in its
+  steps and a Caro-Kann graph coloured by batch whose shares are invented and
+  labelled so. Study sessions 2 and 3 are on day 1 or 2 and day 2 or 3; the
+  comparison says "User choice"; the delivery steps for the side choice stay
+  only in the plan; the open items name the game counts behind popularity and
+  explain the review load of the cap.
+- [Repeating proposal](topics/repeating-redesign/index.md): the planner still
+  picks the due lines and the app shows them by opening; the comparison has
+  two columns, proposed and today; a line failed twice gets one study session
+  like the first day of a batch.
+- The graph's script is `docs/site/components/batch-explorer.js`, registered
+  with `extra_components` in `docs/site/site.toml`.
+- [Implementation plan](open/learning-repeating-redesign.md): R5 cap 15, R8
+  suggested batch 1, R9 batch 1 adjustable, R19 planner order, R23 restudy
+  like session 1.
+
+Checked: `build --draft`, `lint --draft --strict` and `build --check-reader`
+clean before the commit; changed chapters and every hover case of the graph
+checked in a browser at 1440 px, with no script errors.
+
+## 2026-12-01 Rework the Learning proposal page
+
+At Bogdan's request, on the [Learning proposal](topics/learning-redesign/index.md):
+the opening graph is now one dot per named catalog line, as the catalog's
+family tree draws it, with a label under each line naming the move it
+branches on and who chooses there, instead of one node per move, which he
+found too full. The second chapter is renamed "Building the opening, starting
+with the main line" and stresses that later batches grow out from the main
+line. The fourth chapter, "How we suggest batches", gives three short steps
+and a Caro-Kann example with shares from the 365chess.com database, read on
+2026-12-01, cited in the figure. The comparison chapter, "Why we are
+choosing batches by popularity", drops the player's own games and a coach's
+order. Requirements R8 and R10 of the
+[implementation plan](open/learning-repeating-redesign.md) follow; the plan
+is still waiting for team confirmation.
+
+Checked: `build --draft` and `lint --draft --strict` clean before the commit;
+the changed chapters captured at 1440 px and 390 px.
+
 ## 2026-12-01 The units left in capitals are an open item
 
 The owner asked for the push, the kit release and the roll-out to be kept as
@@ -96,6 +218,33 @@ header cells with a unit in small letters before the change and 30 after, all
 in those two result files; `docsite.py check --project .` passes 5 steps.
 Left as they are: names in capitals, such as commit hashes in worklog
 headings, table names such as `opening_families`, "ReLU", and "v1" or "v2".
+
+## 2026-11-30 Propose Learning in batches and Repeating by line
+
+Bogdan and an agent discussed a redesign of Learning and Repeating; he chose
+its status in his words: "Proposal pending team confirmation". Nothing in the
+app or in the records that describe it changes.
+
+- Two proposal pages, each declaring `page_only = "proposal under discussion"`:
+  [Learning](topics/learning-redesign/index.md) (batches prepared by
+  popularity, four rules, batch order by reach, three study sessions within
+  four days, side choice) and [Repeating](topics/repeating-redesign/index.md)
+  (review by line, no hints until the review ends, restudy after two failed
+  reviews).
+- At his request they replace "Learning and Repeating" in navigation; that
+  page is hidden with `hidden = true`, still built and linked from other
+  pages, so the change can be reverted. The home page links the proposals.
+- [Implementation plan](open/learning-repeating-redesign.md), marked waiting
+  for team confirmation, with requirements R1–R25 and workstreams W1–W7, and
+  its route in [Open work](open/OPEN.md).
+
+Checked: `build --draft` and `lint --draft --strict` clean before the commit,
+then `build` and `lint --strict` on the commit. Pages captured with a browser
+at 1440 px and 390 px; two narrow-width overflows in the move tree's legend
+and locked node, and a hidden Proposal column on a phone, were fixed. No
+popularity data exists yet, so the pages show no worked numbers. Not done:
+the kit's delegated page author; the agent wrote the pages itself.
+
 
 ## 2026-11-30 Render the site once in the Pages workflow
 
