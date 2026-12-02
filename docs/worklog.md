@@ -2,6 +2,47 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-02 Record the opening catalog rebuild proposal
+
+The owner asked on 2026-11-30 to "rethink the openings database", with fewer
+short openings and no redundancy. An analysis of the seed catalog
+(read-only) found that 953 of 1,889 learnable lines end on the opponent's
+move, 511 add no own move after they split from a neighbour, 478 give the
+player 4 moves or fewer, and 228 lines end on a position another line
+reaches by a different move order. The agent proposed trimming, merging,
+parents by position, new headings, keep/extend/drop decisions from Lichess
+masters counts with a joke-line list and four protected traps, and a hybrid
+extension rule. The owner's decisions of 2026-12-01 and 2026-12-02 are in the
+[proposal](open/catalog-rebuild.md#7-decisions); on the seed catalog the rules
+leave 1,211 learnable lines. Nothing in the app changed; the owner asked for
+the reusable import tool not to be built yet.
+
+- Added: the [proposal record](open/catalog-rebuild.md), its route in
+  [Open work](open/OPEN.md), a pointer from the
+  [catalog record's open questions](topics/catalog-data/catalog-data.md#open-questions),
+  the import tool as a `missing` row in the
+  [capability map](CAPABILITY_MAP.md#capabilities), and the
+  [rebuild analysis](topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md):
+  scripts, cached masters counts (2,425 positions) and outputs.
+- At the owner's request the page `opening-catalog.html` was rewritten as
+  "The database and the catalog rebuild": the whole database explained for a
+  newcomer, then the proposal, labelled as not implemented, in 15 chapters.
+  Its generator `catalog_figures.py` now also reads the analysis outputs and
+  fails when a number it reads is missing from the page. The page has no
+  slide faces; asked, the owner answered "no slide faces" (2026-12-02). The nav label, the docs index row and the home page card
+  follow the new title; the
+  [catalog record's page sources](topics/catalog-data/catalog-data.md#catalog-and-data-overview-sources)
+  describe the page.
+- The scratch runs reported in chat broke ties between move orders by
+  Python's set ordering, so their counts after trim and merge varied between
+  runs; the kept scripts break ties alphabetically and gave identical outputs
+  under three hash seeds. The rebuild analysis records both.
+
+Checked: the four analysis commands rerun from the repository root with
+Python 3.14.0 on the seed of SHA-256 `5eb848f1…eaa0`; 3 positions were
+fetched on 2026-12-02, the rest came from the cache. Commit: assigned by its
+landing commit.
+
 ## 2026-12-01 Refine the Learning and Repeating proposals
 
 At Bogdan's request, still pending team confirmation:

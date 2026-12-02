@@ -30,6 +30,11 @@ slug = "catalog-data-record"
 description = "Catalog & Data record: line identity, catalog decisions, tables and store operations."
 
 [[source_pages]]
+source = "docs/open/catalog-rebuild.md"
+slug = "catalog-rebuild-proposal"
+description = "Catalog rebuild proposal: findings, proposed rules, results, schema additions, import tool and the owner's decisions."
+
+[[source_pages]]
 source = "docs/topics/catalog-data/provenance.md"
 slug = "catalog-provenance"
 description = "Historical opening-library classifier, inputs and side evidence."
@@ -140,7 +145,7 @@ group = "Explanation and setup"
 hidden = true
 
 [[nav]]
-label = "The opening catalog"
+label = "The database and catalog"
 file = "opening-catalog.html"
 group = "Explanation and setup"
 
