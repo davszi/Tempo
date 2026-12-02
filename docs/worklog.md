@@ -2,6 +2,40 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-02 Upgrade the kit to 6.5.0
+
+At the owner's request: moved the `.docs-kit` pin from `0898fce` (`v6.4.0`)
+to `f2666a3` (`v6.5.0`, on the kit's remote main), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`. 6.5.0 keeps
+`class="keep-case"` on a `span` and `<figure>` with its caption in a record
+the site lists automatically, lets lint read headings with the build's
+reader, tolerates tracked file names that are not UTF-8, and adds rules for
+result figures and the figure plan. `requirements.txt` is unchanged.
+
+- "New in 6.5.0" has one project-specific step, for pages with an element
+  `width-sampling-comparison`. `git grep -l 'width-sampling-comparison'`
+  finds no file here, so no step applies.
+- Lint now reads headings with the build's reader; it reports no link
+  fragment, so no link changed.
+- Of the twelve kit sections the lessons record and page cite, only
+  `rules/experiments/workflow.md` and `rules/site/authoring.md` changed
+  files between the tags, outside the cited sections **Show the total** and
+  **Generated figures**, which are word for word the same. The links move
+  from `blob/v6.4.0/` to `blob/v6.5.0/`.
+- Conformance check: the starter router did not change between the tags;
+  strict lint passes with the new pin; the project context names the new pin
+  and keeps 6.4.0 in its history.
+- The units that 6.4.0 left in capitals on two listed result files are
+  marked in a separate commit; see the next entry.
+
+Built-page comparison with the baseline of 6.4.0: of the built HTML files,
+the only changes besides the kit version and the versioned script and style
+names are the lessons page and record and the project context page.
+
+Checks on 2026-12-02: `docsite.py build --project .` and
+`docsite.py lint --project . --strict` pass, 0 warnings and 448 formulas
+compiling.
+
 ## 2026-12-01 The units left in capitals are an open item
 
 The owner asked for the push, the kit release and the roll-out to be kept as
