@@ -9,6 +9,8 @@ page_css = ["build-sheet.css", "session-grading/session-grading.css"]
 math = true
 +++
 
+<!-- tab: Grading today -->
+
 # Grading a review
 
 <section class="card" id="rule">
@@ -692,6 +694,8 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 <!-- /fold -->
 
 </section>
+
+<!-- tab: Proposed changes to grading -->
 
 <section class="card" id="shared-moves">
 
