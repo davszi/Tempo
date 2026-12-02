@@ -29,7 +29,7 @@ def prob_table(rows):
 
 
 def days_table(rows):
-    w("| Model | Sessions | Median error (d) | Median abs. error (d) | Median rel. error | Too early | Mean error (d) | Median true (d) | Median predicted (d) | Beyond 180 d |")
+    w("| Model | Sessions | Median error (<span class=\"keep-case\">d</span>) | Median abs. error (<span class=\"keep-case\">d</span>) | Median rel. error | Too early | Mean error (<span class=\"keep-case\">d</span>) | Median true (<span class=\"keep-case\">d</span>) | Median predicted (<span class=\"keep-case\">d</span>) | Beyond 180 <span class=\"keep-case\">d</span> |")
     w("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for n, m in rows:
         d = m["days"]
@@ -38,7 +38,7 @@ def days_table(rows):
 
 
 def band_table(rows, key, labels):
-    w("| Group | Model | Sessions | Median error (d) | Median abs. error (d) | Median rel. error |")
+    w("| Group | Model | Sessions | Median error (<span class=\"keep-case\">d</span>) | Median abs. error (<span class=\"keep-case\">d</span>) | Median rel. error |")
     w("|---|---|---:|---:|---:|---:|")
     for k, lab in labels:
         for n, m in rows:

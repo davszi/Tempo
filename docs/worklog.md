@@ -2,6 +2,30 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-02 Mark the units kit 6.4.0 left in capitals
+
+Kit 6.5.0 keeps `<span class="keep-case">` on a file the site lists
+automatically, so the 30 header cells that waited for it are marked, as the
+owner decided on 2026-12-01: 12 cells "< 7 d", "7–30 d" and "≥ 30 d" in
+`ml/experiments/2026-11-14-fsrs-memory/results/tables.md`, and 18 cells
+"Median error (d)", "Median abs. error (d)", "Mean error (d)",
+"Median true (d)", "Median predicted (d)" and "Beyond 180 d" in
+`ml/experiments/2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md`.
+The mark is written into their generators, `tables.py` and
+`benchmark_data.py`; rerun with the application environment, each writes
+its file byte for byte as committed. No visible wording changed.
+
+Checked on the built pages at 1600 px: the header cells keep their
+`uppercase` transform and the 30 marked units render in small letters, as
+"7–30 d" and "MEDIAN ERROR (d)". A scan of the built pages finds no unit of
+time set in capitals outside a mark. It still finds "pp" in seven headers on
+`results/tables.md`, the FSRS memory study record and the multiplicative
+memory study page, and "GB" in one deploy heading; the scan of 2026-12-01 did
+not count them, and they are left to the owner.
+
+[Units in capitals](open/units-in-capitals.md) now holds only the push of
+the local commits; [open work](open/OPEN.md) routes there.
+
 ## 2026-12-02 Upgrade the kit to 6.5.0
 
 At the owner's request: moved the `.docs-kit` pin from `0898fce` (`v6.4.0`)
