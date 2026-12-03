@@ -2,12 +2,14 @@
 toc = []
 title = "Grading a review"
 slug = "session-grading"
-description = "How one finished Repeating review becomes Again, Hard, Good or Easy: mistake limits by line length, time bands, the grade map, the app's hints, the earlier rule and what remains open."
+description = "How Tempo grades a full review today, and a proposal for grading two opening lines that share moves and ending a failed review."
 brand_sub = "mistake limits · time bands · FSRS grade"
 components = ["toc", "nav", "code", "filelinks"]
 page_css = ["build-sheet.css", "session-grading/session-grading.css"]
 math = true
 +++
+
+<!-- tab: How grading works today -->
 
 # Grading a review
 
@@ -702,5 +704,183 @@ $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 - **Check 4, the device.** Compare how often mouse and touch players land in each band. If touch players rarely reach Fast, the 1500 ms boundary measures the device, not the memory.
 
 The plan names no check for the 20000 ms cap. The simulator cannot set the time values: its times come from modelled players, not real ones ([record section 9](session-grading-record.html#9-validation-plan)). The record was written from the code at commit `d69e01d` and rechecked against the code at `54c6d0c`; the only run behind its numbers is the arithmetic script of Figures 2 and 5, with no simulation, training, app session or human measurement ([record section 10](session-grading-record.html#10-source-coverage-and-verification-limits)). [How the app is built](system-architecture.html#practice) explains the grading path the app runs.
+
+</section>
+
+<!-- tab: What we propose to change -->
+
+<section class="card" id="proposal-overview">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">A review grades accuracy first and speed only after a clean pass</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable overview diagram">{{PROP_OVERVIEW}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## A review grades accuracy first and speed only after a clean pass
+
+<p class="bs-lead"><strong>New proposal for discussion.</strong> Credit shared moves recalled in the preceding line, test the remaining moves without hints, and award one grade for the whole line.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-overview">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable overview diagram">{{PROP_OVERVIEW}}</div>
+<figcaption><strong>Figure P1.</strong> Three attempts at the same nine-move line. The second distinct miss ends the third attempt at move five.</figcaption>
+</figure>
+
+In [Figure P1](#new-rule-overview), a mistake means a position missed on the first attempt. Further attempts at that position do not add mistakes. A player may end a stuck review with Again and see the corrections.
+
+</section>
+
+<section class="card" id="proposal-accuracy">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The allowance grows with line length and stops at three mistakes</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable accuracy diagram">{{PROP_ACCURACY}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## The allowance grows with line length and stops at three mistakes
+
+<p class="bs-lead">The proposed allowance is 20% of the whole line, rounded down, with a maximum of three missed positions.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-limits">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable accuracy diagram">{{PROP_ACCURACY}}</div>
+<figcaption><strong>Figure P2.</strong> Calculated chance of Again with independent 10% miss probability per move and no credited prefix. The dashed curve ends the test on any miss.</figcaption>
+</figure>
+
+In [Figure P2](#new-rule-limits), the nine-move example allows one missed position. The second distinct miss ends the test as Again. The player can retry a missed position without hints until it is correct or choose “I don’t know” to finish with Again.
+
+</section>
+
+<section class="card" id="proposal-timing">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">Only fresh correct moves contribute to the average response time</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable timing diagram">{{PROP_TIMING}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## Only fresh correct moves contribute to the average response time
+
+<p class="bs-lead">Measure the time for a player's first-try correct moves after the first fresh move. Credited moves, wrong moves and retries contribute no time.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-timing">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable timing diagram">{{PROP_TIMING}}</div>
+<figcaption><strong>Figure P3.</strong> Six credited moves and the first fresh turn are excluded. The two remaining turns average 10.5 seconds after applying the cap.</figcaption>
+</figure>
+
+In [Figure P3](#new-rule-timing), an interruption is limited by capping each timed answer at 20 seconds. An average below 1.5 seconds is Fast. When there are no eligible timed moves, the proposal uses the Normal fallback. The threshold is a starting value awaiting human measurements.
+
+</section>
+
+<section class="card" id="proposal-grades">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">A clean fast review is Easy; a passed review with mistakes is Hard</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable grades diagram">{{PROP_GRADES}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## A clean fast review is Easy; a passed review with mistakes is Hard
+
+<p class="bs-lead">After the accuracy check, speed distinguishes Easy and Good only when every position was recalled on the first try.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-grades">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable grades diagram">{{PROP_GRADES}}</div>
+<figcaption><strong>Figure P4.</strong> Read across a row to see when speed can change the grade.</figcaption>
+</figure>
+
+For [Figure P4](#new-rule-grades), average only fresh moves that were right on the first attempt, excluding the first fresh move and capping each time at 20 seconds. If no eligible move is timed, use Good for a clean test. Timings are starting values and need human data before calibration.
+
+</section>
+
+<section class="card" id="proposal-shared">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">Shared moves are tested once and counted in every line that uses them</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared diagram">{{PROP_SHARED}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## Shared moves are tested once and counted in every line that uses them
+
+<p class="bs-lead">The second line starts where it diverges from the preceding line. Only consecutive moves recalled correctly on the first try carry forward.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-shared">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared diagram">{{PROP_SHARED}}</div>
+<figcaption><strong>Figure P5.</strong> Three examples of a nine-move line. The gray bars show the graded length and teal shows how many moves the player must play.</figcaption>
+</figure>
+
+If the first missed shared move was move 4, credit moves 1–3 and restart at move 4. In [Figure P5](#new-rule-shared), all six shared moves were correct. Credit applies only within the same review session and never creates response times.
+
+</section>
+
+<section class="card" id="proposal-result">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The saved grade updates the line before corrections are shown</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable result diagram">{{PROP_RESULT}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## The saved grade updates the line before corrections are shown
+
+<p class="bs-lead">Each completed or stopped review records one grade for its own line. FSRS uses that grade and its existing memory state to schedule the next review.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-result">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable result diagram">{{PROP_RESULT}}</div>
+<figcaption><strong>Figure P6.</strong> Each row ends at its red cell. Retrying the same position leaves the miss count unchanged.</figcaption>
+</figure>
+
+[Figure P6](#new-rule-result) distinguishes two missed moves in one test from two failed tests in a row. A completed early review is also graded and updates the schedule. The proposed rule requires team review, implementation in both app and simulator, and evaluation of the new allowance before adoption. [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md).
+
+</section>
+
+<section class="card" id="proposal-comparison">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The new rule changes the allowance and reserves speed for clean reviews</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARISON}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## The new rule changes the allowance and reserves speed for clean reviews
+
+<p class="bs-lead">The proposal calculates an allowance from 20% of the full line, rounded down and capped at three. A passed review with a mistake always earns Hard.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-comparison">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARISON}}</div>
+<figcaption><strong>Figure P7.</strong> The distribution describes these four worked examples only.</figcaption>
+</figure>
+
+[Figure P7](#new-rule-comparison) shows the trade-off: the proposed rule is stricter for four- and nine-move examples. Its percentage and cap are starting values, chosen as a proposal rather than estimated from player data.
+
+</section>
+
+<section class="card" id="proposal-validation">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The proposed thresholds need verification before they can guide scheduling</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable validation diagram">{{PROP_VALIDATION}}</div></figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
+## The proposed thresholds need verification before they can guide scheduling
+
+<p class="bs-lead">The allowance and timing boundary are design choices. Compare their outcomes with the current rule before selecting either for implementation.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-validation">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable validation diagram">{{PROP_VALIDATION}}</div>
+<figcaption><strong>Figure P8.</strong> Proposed checks for the allowance, the speed threshold and the cap. Human timing measurements are still needed.</figcaption>
+</figure>
+
+For [Figure P8](#new-rule-validation), use the same test vectors in app and simulator, including shared prefixes, retries, no timed moves, exact thresholds and every line-length boundary. Compare predicted pass chances with later outcomes by line length. Collect human timing evidence before calibrating the speed boundary. Decide how the new grading rule affects training data and FSRS weights before it is adopted.
 
 </section>
