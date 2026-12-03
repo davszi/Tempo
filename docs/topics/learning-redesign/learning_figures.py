@@ -14,6 +14,8 @@ inline SVG or HTML between them.
 - The memory chart is an illustration of shapes from memory research, not
   measured data; the page says so.
 - The main-line tree uses game counts read from the 365chess opening explorer.
+- The Repertoire mockups (`rep-*`) show sample openings and numbers, not data;
+  their boards are drawn from the player's side.
 
 Run from the repository root:
 
@@ -505,12 +507,323 @@ def journey():
     o.append('</ol><p class="lj-loop"><span aria-hidden="true">↺</span>Steps 2 to 5 repeat, one batch at a time, until you know the whole opening.</p>')
     return "".join(o)
 
+# ---------------------------------------------------------------- the loop of one batch (Why page, Figure 3)
+
+LOOP_STEPS = [  # (mode, title, text); the four stations of the loop, clockwise from the top left
+    ("Learning", "Pick a batch", ["The app suggests the next part of", "the opening: the main line first,", "then the most common variations."]),
+    ("Learning", "Study it on 3 days", ["Day 0: see the moves, then play", "them with less help. Two later", "days: play them from memory."]),
+    ("Repeating", "Repeating keeps it", ["Each line comes back as a short", "test when you are about to forget,", "with longer and longer gaps."]),
+    ("Learning", "Add the next batch", ["When you want to: it is prepared,", "never pushed. Your opening gets", "a new branch."]),
+]
+LOOP_FLOW = ["you start it", "after the 3rd day", "when you are ready", "and again"]
+# The opening in the middle, one moment in time: batch 1 learned (Repeating), batch 2 in study,
+# batch 3 prepared, the rest later. (class, path, label, label x, label y)
+LOOP_TREE = [
+    ("is-later", "M400 300C440 300 470 176 600 172", None),
+    ("is-prep", "M560 300C595 300 605 372 650 372", ("batch 3 · prepared", 650, 402, "is-prep")),
+    ("is-study", "M470 300C510 300 525 238 640 236", ("batch 2 · in study", 640, 222, "is-study")),
+    ("is-rep", "M335 300H665", ("batch 1 · in Repeating", 335, 334, "is-rep")),
+]
+LOOP_NODES = (335, 400, 470, 560, 665)
+
+
+def _loop_card(i, x, y, h):
+    mode, title, text = LOOP_STEPS[i]
+    rep = " is-rep" if mode == "Repeating" else ""
+    lines = "".join(f'<text class="lx-lp-desc" x="{x + 22}" y="{y + 108 + 23 * k}">{html.escape(t)}</text>' for k, t in enumerate(text))
+    return (f'<rect class="lx-lp-card{rep}" x="{x}" y="{y}" width="290" height="{h}" rx="14"/>'
+            f'<circle class="lx-lp-num{rep}" cx="{x + 34}" cy="{y + 34}" r="17"/>'
+            f'<text class="lx-lp-numt" x="{x + 34}" y="{y + 40}" text-anchor="middle">{i + 1}</text>'
+            f'<text class="lx-lp-mode{rep}" x="{x + 62}" y="{y + 39}">{mode.upper()}</text>'
+            f'<text class="lx-lp-title" x="{x + 22}" y="{y + 80}">{html.escape(title)}</text>{lines}')
+
+
+def learning_loop():
+    """Figure 3 of the Why page: the loop every batch goes round, around the opening it grows."""
+    assert [s[0] for s in LOOP_STEPS].count("Repeating") == 1 and len(LOOP_STEPS) == len(LOOP_FLOW) == 4
+    o = ['<svg class="lx-chart lx-lp-wide" viewBox="0 0 1000 540" role="img" aria-label="'
+         'A loop of four steps around an opening: 1 pick a batch, 2 study it on three days, 3 Repeating keeps it, '
+         '4 add the next batch, then back to 1. In the middle the opening grows: batch 1 is in Repeating, batch 2 is '
+         'being studied, batch 3 is prepared and later batches are dotted.">',
+         '<defs><marker id="lx-lp-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" '
+         'orient="auto-start-reverse"><path class="lx-lp-ahead" d="M0 0L10 5L0 10Z"/></marker></defs>']
+    flows = [("M314 96C424 48 576 48 686 96", 500, 44, "middle"), ("M846 222C870 270 870 312 846 352", 878, 292, "start"),
+             ("M686 448C576 496 424 496 314 448", 500, 512, "middle"), ("M154 352C130 312 130 270 154 222", 122, 292, "end")]
+    for (d, tx, ty, anchor), label in zip(flows, LOOP_FLOW):
+        o.append(f'<path class="lx-lp-flow" d="{d}" marker-end="url(#lx-lp-ah)"/>'
+                 f'<text class="lx-lp-flowt" x="{tx}" y="{ty}" text-anchor="{anchor}">{label}</text>')
+    o.append('<text class="lx-lp-head" x="500" y="142" text-anchor="middle">Your opening</text>')
+    for cls, d, label in LOOP_TREE:
+        o.append(f'<path class="lx-lp-br {cls}" d="{d}"/>')
+    for x in LOOP_NODES:
+        o.append(f'<circle class="lx-lp-nd" cx="{x}" cy="300" r="6"/>')
+    for cls, d, label in LOOP_TREE:
+        if label:
+            text, x, y, tcls = label
+            anchor = "start" if tcls == "is-rep" else "end"
+            o.append(f'<text class="lx-lp-brt {tcls}" x="{x}" y="{y}" text-anchor="{anchor}">{html.escape(text)}</text>')
+    for i, (x, y, h) in enumerate([(24, 22, 200), (686, 22, 200), (686, 352, 176), (24, 352, 176)]):
+        o.append(_loop_card(i, x, y, h))
+    o.append('</svg>')
+    # Narrow columns: the same loop as a list under a small tree.
+    o.append('<div class="lx-lp-narrow"><ol class="lx-lp-list">')
+    for i, (mode, title, text) in enumerate(LOOP_STEPS):
+        rep = " is-rep" if mode == "Repeating" else ""
+        o.append(f'<li class="lx-lp-item{rep}"><span class="lx-lp-n">{i + 1}</span><span class="lx-lp-m">{mode}</span>'
+                 f'<b>{html.escape(title)}</b><p>{html.escape(" ".join(text))}</p></li>')
+    o.append('</ol><p class="lx-lp-back"><span aria-hidden="true">↺</span> then back to 1 for the next batch</p></div>')
+    o.append('<div class="lx-legend lx-lp-legend" aria-hidden="true"><span><i class="lx-key lx-lp-k is-rep"></i>learned, kept by Repeating</span>'
+             '<span><i class="lx-key lx-lp-k is-study"></i>batch in study</span><span><i class="lx-key lx-lp-k is-prep"></i>prepared next</span>'
+             '<span><i class="lx-key lx-lp-k is-later"></i>later batches</span></div>')
+    return "".join(o)
+
+# ---------------------------------------------------------------- a student and a player, day by day (Why page, Figure 4)
+
+# The same days as the memory chart (Figure 1): sessions on days 0, 1 and 3, reviews on 7, 18 and 45.
+TL_DAYS = [0, 1, 3, 7, 18, 45]
+TL_X = {0: 344, 1: 464, 3: 584, 7: 708, 18: 826, 45: 938}
+TL_LANES = [
+    ("Sara", "biology exam at the end of term", "chapter 1 of 10,", "the biggest part of the exam",
+     ["teacher, hints,", "then alone", "from memory", "from memory", "quiz", "quiz", "exam"]),
+    ("You", "the Caro-Kann, as Black", "batch 1,", "the main line of Figure 2",
+     ["arrows, hints,", "then alone", "from memory", "from memory", "review", "review", "a real game"]),
+]
+
+
+def student_timeline():
+    """Figure 4 of the Why page: a student's term and a player's opening on the same days."""
+    assert sorted(TL_X) == TL_DAYS and TL_DAYS[:3] == [0, 1, 3] == [e[0] for e in MEM_EVENTS]
+    o = ['<svg class="lx-chart lx-tl-wide" viewBox="0 0 1000 380" role="img" aria-label="'
+         'Two timelines on the same days. Sara studies chapter 1 of her biology book on day 0 with help, then from memory '
+         'on days 1 and 3, takes quizzes on days 7 and 18 and sits the exam later. You study batch 1 of the Caro-Kann on day 0 '
+         'with arrows, then from memory on days 1 and 3, are reviewed on days 7 and 18 and play it in a real game later.">',
+         '<rect class="lx-zone-learn" x="284" y="44" width="362" height="300"/><rect class="lx-zone-rep" x="646" y="44" width="350" height="300"/>',
+         '<text class="lx-zone-name is-learn" x="465" y="32" text-anchor="middle">study the part</text>',
+         '<text class="lx-zone-name is-rep" x="821" y="32" text-anchor="middle">keep it until it counts</text>']
+    for d in TL_DAYS:
+        x = TL_X[d]
+        o.append(f'<line class="lx-tl-day" x1="{x}" x2="{x}" y1="56" y2="332"/>'
+                 f'<text class="lx-ax" x="{x}" y="368" text-anchor="middle">day {d}</text>')
+    for k, (who, what, part, why, labels) in enumerate(TL_LANES):
+        y = 120 + 150 * k
+        o.append(f'<text class="lx-tl-who" x="20" y="{y - 22}">{who}</text>'
+                 f'<text class="lx-tl-what" x="20" y="{y + 2}">{html.escape(what)}</text>'
+                 f'<text class="lx-tl-part" x="20" y="{y + 30}">{html.escape(part)}</text>'
+                 f'<text class="lx-tl-part" x="20" y="{y + 50}">{html.escape(why)}</text>'
+                 f'<line class="lx-tl-lane" x1="300" x2="986" y1="{y}" y2="{y}"/>')
+        for i, d in enumerate(TL_DAYS):
+            x, study = TL_X[d], i < 3
+            last = i == len(TL_DAYS) - 1
+            if last:
+                o.append(f'<path class="lx-tl-goal" d="M{x} {y - 15}l4.4 9 10 1.4-7.2 7 1.7 9.9-8.9-4.7-8.9 4.7 1.7-9.9-7.2-7 10-1.4z"/>')
+            else:
+                o.append(f'<circle class="lx-ev {"is-s" if study else "is-r"}" cx="{x}" cy="{y}" r="9"/>')
+            first, second = (labels[0], labels[1]) if i == 0 else (labels[i + 1], None)
+            cls = "is-goal" if last else ("is-s" if study else "is-r")
+            o.append(f'<text class="lx-tl-t {cls}" x="{x}" y="{y + 34}" text-anchor="middle">{html.escape(first)}</text>')
+            if second:
+                o.append(f'<text class="lx-tl-t {cls}" x="{x}" y="{y + 54}" text-anchor="middle">{html.escape(second)}</text>')
+    o.append('</svg>')
+    # Narrow columns: one row per day, Sara beside you.
+    o.append('<div class="lx-tl-narrow"><div class="lx-tl-row is-head"><span></span><b>Sara</b><b>You</b></div>')
+    for i, d in enumerate(TL_DAYS):
+        s, y = TL_LANES[0][4], TL_LANES[1][4]
+        a, b = (f"{s[0]} {s[1]}", f"{y[0]} {y[1]}") if i == 0 else (s[i + 1], y[i + 1])
+        cls = "is-s" if i < 3 else ("is-goal" if i == len(TL_DAYS) - 1 else "is-r")
+        o.append(f'<div class="lx-tl-row {cls}"><span>day {d}</span><p>{html.escape(a)}</p><p>{html.escape(b)}</p></div>')
+    o.append('</div>')
+    o.append('<div class="lx-legend" aria-hidden="true"><span><i class="lx-key is-sess"></i>study, with help that fades</span>'
+             '<span><i class="lx-key is-rev"></i>a short test later on</span><span><i class="lx-key lx-tl-k"></i>the day it counts</span></div>')
+    return "".join(o)
+
+# ---------------------------------------------------------------- repertoire mockups
+# Mockups of the proposed Repertoire screens: sample openings, not data. Boards are drawn from the player's side.
+
+REP_QGD = ["d2d4", "d7d5", "c2c4", "e7e6"]
+REP_CARO = ["e2e4", "c7c6", "d2d4", "d7d5", "e4e5", "c8f5"]
+REP_ITALIAN = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"]
+REP_CLASSICAL = ["e2e4", "c7c6", "d2d4", "d7d5", "b1c3", "d5e4", "c3e4", "c8f5"]
+REP_MOCKTAG = '<span class="lx-mock-tag">Mockup · proposed, not built · sample content</span>'
+REP_BATCH = {"r": "in Repeating", "s": "in study", "p": "prepared", "w": "prepared, waiting", "l": "later"}
+
+
+def rep_board(moves, black, label):
+    """A board seen from the player's side: from Black's side when `black`."""
+    S = bf.S
+
+    def xy(sq):
+        f, r = "abcdefgh".index(sq[0]), int(sq[1])
+        return ((7 - f) * S, (r - 1) * S) if black else (f * S, (8 - r) * S)
+
+    dark = "".join(f"M{c * S} {r * S}h{S}v{S}h-{S}z" for r in range(8) for c in range(8) if (r + c) % 2)
+    last = moves[-1]
+    marks = "".join(f'<rect x="{xy(s)[0]}" y="{xy(s)[1]}" width="{S}" height="{S}"/>' for s in (last[:2], last[2:4]))
+    pieces = "".join(f'<image href="{bf.PIECE_HREF}{p}.svg" x="{xy(s)[0] + 2}" y="{xy(s)[1] + 2}" width="46" height="46"/>'
+                     for s, p in sorted(bf.position(moves).items()))
+    return (f'<svg class="lr-board lx-rp-board" viewBox="0 0 400 400" role="img" aria-label="{html.escape(label)}">'
+            f'<rect width="400" height="400" fill="{bf.LIGHT}"/><path fill="{bf.DARK}" d="{dark}"/>'
+            f'<g fill="{bf.LAST_MOVE}" fill-opacity=".55">{marks}</g>{pieces}</svg>')
+
+
+def rep_bar(segs, label):
+    cells = "".join(f'<i class="is-{k}"></i>' for k in segs)
+    return f'<div class="lx-rp-bar" role="img" aria-label="{label}">{cells}</div>'
+
+
+def rep_card(name, side, moves, chip, kind, text, segs, barlabel, button, primary=True, pins=False):
+    pin = (lambda n: f'<span class="lx-rp-pin">{n}</span>') if pins else (lambda n: "")
+    btn = f'<span class="lx-btn{" is-primary" if primary else ""}">{button}</span>'
+    board = rep_board(moves, side == "Black", f"{name}, seen from {side}'s side")
+    return (f'<div class="lx-rp-card is-{kind}"><div class="lx-rp-thumb">{board}{pin(1)}</div><div class="lx-rp-cbody">'
+            f'<div class="lx-rp-ctop"><b>{html.escape(name)}</b><span class="lx-side is-{side.lower()}">{side}</span>{pin(2)}</div>'
+            f'<div class="lx-rp-row"><span class="lx-chip is-{kind}">{chip}</span>{pin(3)}</div>'
+            f'<p class="lx-rp-cline">{text}</p>'
+            f'<div class="lx-rp-row">{rep_bar(segs, barlabel)}{pin(4)}</div>'
+            f'<div class="lx-rp-row lx-rp-cfoot">{btn}{pin(5)}</div></div></div>')
+
+
+REP_CARO_CARD = ("Caro-Kann Defense", "Black", REP_CARO, "In Repeating", "rep", "8 lines in 2 batches · 1 review due today · batch 3 ready",
+                 "rrpll", "Batches 1 and 2 in Repeating, batch 3 prepared, 2 later batches", "Review 1 line")
+
+
+def rep_home():
+    cards = [
+        rep_card("Queen's Gambit Declined", "Black", REP_QGD, "Reviews overdue", "wait", "3 reviews overdue · batch 2 waits until they are done",
+                 "rwl", "Batch 1 in Repeating, batch 2 prepared but waiting, 1 later batch", "Review 3 lines"),
+        rep_card("Alekhine Defense", "Black", ALEKHINE, "In study", "study", "Batch 1 · 4 lines · session 2 of 3 is due today",
+                 "spll", "Batch 1 in study, batch 2 prepared, 2 later batches", "Start session 2"),
+        rep_card(*REP_CARO_CARD),
+        rep_card("Italian Game", "White", REP_ITALIAN, "In Repeating", "rep", "9 lines in 2 batches · next review Thu · batch 3 ready",
+                 "rrpl", "Batches 1 and 2 in Repeating, batch 3 prepared, 1 later batch", "Start batch 3", primary=False),
+    ]
+    return (f'<div class="lx-mock"><div class="lx-mock-bar">{REP_MOCKTAG}<b>Repertoire</b></div><div class="lx-mock-body">'
+            '<div class="lx-rp-today">'
+            '<div class="lx-rp-tile is-s"><span>Study today</span><b>1 session</b><small>Alekhine Defense, session 2 of 3</small></div>'
+            '<div class="lx-rp-tile is-r"><span>Reviews due</span><b>4 lines</b><small>Queen\'s Gambit Declined 3 · Caro-Kann 1</small></div>'
+            '<div class="lx-rp-tile is-n"><span>In study</span><b>1 of 3</b><small>You can start 2 more openings</small></div></div>'
+            '<div class="lx-rp-grid">' + "".join(cards)
+            + '<div class="lx-rp-add"><b>+ Start an opening</b><small>Pick an opening and your side</small></div></div></div></div>')
+
+
+def rep_card_parts():
+    return ('<div class="lx-rp-anat"><div>' + rep_card(*REP_CARO_CARD, pins=True) + '</div><ol class="lx-rp-anat-list">'
+            '<li><b>The opening from your side.</b> The board shows where the opening starts, turned so your pieces are at the bottom.</li>'
+            '<li><b>Its name and your side.</b> The same opening played from the other side is a separate card.</li>'
+            '<li><b>What is happening now.</b> One coloured label: <span class="lx-chip is-study">In study</span> '
+            '<span class="lx-chip is-rep">In Repeating</span> <span class="lx-chip is-wait">Reviews overdue</span></li>'
+            '<li><b>How far you are.</b> One block per batch: <span class="lx-rp-key is-r"></span> learned, in Repeating; '
+            '<span class="lx-rp-key is-s"></span> being studied; <span class="lx-rp-key is-p"></span> prepared next; '
+            '<span class="lx-rp-key is-l"></span> later.</li>'
+            '<li><b>The one thing to do next.</b> Review, study, or start the next batch; a card has one button.</li></ol></div>')
+
+
+REP_TREE = ('<svg class="lx-rp-tree" viewBox="0 0 560 300" role="img" aria-label="The Caro-Kann as a tree coloured by batch: '
+            'after 1.e4 c6 2.d4 d5, the Advance Variation 3.e5 is batch 1, 3.Nc3 and 3.Nd2 are batch 2, both in Repeating; '
+            'the Exchange Variation 3.exd5 is batch 3 and prepared; the rarer second moves 2.Nc3, 2.Nf3 and 2.c4 come later">'
+            '<g class="lx-rp-e is-r"><path d="M40 150 L150 150"/><path d="M150 150 C 200 150 200 70 250 70"/>'
+            '<path d="M250 70 C 295 70 295 40 335 40"/><path d="M250 70 C 295 70 295 95 335 95"/></g>'
+            '<g class="lx-rp-e is-r2"><path d="M150 150 L250 150"/><path d="M250 150 C 295 150 295 135 335 135"/>'
+            '<path d="M250 150 C 295 150 295 175 335 175"/></g>'
+            '<g class="lx-rp-e is-p"><path d="M150 150 C 200 150 200 225 250 225"/><path d="M250 225 L335 225"/></g>'
+            '<g class="lx-rp-e is-l"><path d="M40 150 C 90 150 90 275 150 275"/><path d="M150 275 L250 275"/></g>'
+            '<g class="lx-rp-dots"><circle cx="40" cy="150" r="7"/><circle cx="150" cy="150" r="7"/><circle cx="250" cy="70" r="7"/>'
+            '<circle cx="250" cy="150" r="7"/><circle cx="250" cy="225" r="7"/><circle cx="150" cy="275" r="6"/></g>'
+            '<text class="lx-rp-tt" x="44" y="128" text-anchor="middle">1.e4 c6</text>'
+            '<text class="lx-rp-tt" x="140" y="128" text-anchor="middle">2.d4 d5</text>'
+            '<text class="lx-rp-tt" x="218" y="60" text-anchor="end">3.e5</text>'
+            '<text class="lx-rp-tt" x="250" y="250" text-anchor="middle">3.exd5</text>'
+            '<text class="lx-rp-tn is-r" x="347" y="45">Advance · batch 1</text>'
+            '<text class="lx-rp-tn is-r" x="347" y="100">Advance, Short · batch 1</text>'
+            '<text class="lx-rp-tn is-r" x="347" y="140">3.Nc3, Classical · batch 2</text>'
+            '<text class="lx-rp-tn is-r" x="347" y="180">3.Nd2 · batch 2</text>'
+            '<text class="lx-rp-tn is-p" x="347" y="230">Exchange · batch 3, ready</text>'
+            '<text class="lx-rp-tn is-l" x="262" y="280">2.Nc3, 2.Nf3, 2.c4 · later</text></svg>')
+
+
+def rep_opening():
+    board = rep_board(REP_CLASSICAL, True, "Classical Variation after 4...Bf5, seen from Black's side")
+    return (f'<div class="lx-mock"><div class="lx-mock-bar">{REP_MOCKTAG}<b>Caro-Kann Defense · you play Black</b></div>'
+            '<div class="lx-mock-body lx-rp-open"><div class="lx-rp-col">'
+            '<p class="lx-rp-h">Your opening, batch by batch</p>' + REP_TREE + '<div class="lx-rp-batches">'
+            '<div class="lx-rp-b is-r"><span class="lx-rp-bn">1</span><div><b>Advance Variation</b><small>4 lines · in Repeating · next review Fri</small></div></div>'
+            '<div class="lx-rp-b is-r"><span class="lx-rp-bn">2</span><div><b>Classical and 3.Nd2</b><small>4 lines · in Repeating · <em>1 due today</em></small></div></div>'
+            '<div class="lx-rp-b is-p"><span class="lx-rp-bn">3</span><div><b>Exchange Variation</b><small>3 lines · 9 new moves · prepared</small></div><span class="lx-btn">Start</span></div>'
+            '<div class="lx-rp-b is-l"><span class="lx-rp-bn">…</span><div><b>Later</b><small>about 2 more batches: 2.Nc3, 2.Nf3, 2.c4</small></div></div></div>'
+            '<div class="lx-adj-btns"><span class="lx-btn is-primary">Review 1 line</span><span class="lx-btn">Change batch 3</span></div></div>'
+            '<div class="lx-rp-col"><p class="lx-rp-h">One line</p><div class="lx-rp-line"><b>Classical: 4...Bf5</b>'
+            f'<div class="lx-rp-lboard">{board}</div>'
+            '<p class="lx-rp-moves">1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 <b>Bf5</b></p>'
+            '<div class="lx-rp-mem"><span>Memory</span><div class="lx-rp-meter"><i style="width:58%"></i></div><small>Due today: a review now keeps it</small></div>'
+            '<div class="lx-rp-facts"><div><span>Learned</span><b>in batch 2</b></div><div><span>Reviews</span><b>3 passed</b></div>'
+            '<div><span>Next review</span><b>Today</b></div></div>'
+            '<div class="lx-adj-btns"><span class="lx-btn is-primary">Review now</span><span class="lx-btn">Practise</span></div></div></div></div></div>')
+
+
+def _rep_phone(step, title, body):
+    return (f'<div class="lx-rp-phone"><div class="lx-rp-step">Step {step}</div><div class="lx-rp-screen">'
+            f'<div class="lx-rp-pbar"><b>{title}</b></div><div class="lx-rp-pbody">{body}</div></div></div>')
+
+
+def _rep_pick(name, side, moves, note, on=False):
+    return (f'<div class="lx-rp-pick{" is-on" if on else ""}"><div>{rep_board(moves, side == "Black", name)}</div>'
+            f'<div><b>{name}</b><small>{note}</small></div></div>')
+
+
+def rep_start():
+    s1 = _rep_phone(1, "Start an opening", '<div class="lx-rp-search">Search openings</div>'
+                    + _rep_pick("Sicilian Defense", "Black", ["e2e4", "c7c5"], "1.e4 c5 · Black's choice")
+                    + _rep_pick("French Defense", "Black", ["e2e4", "e7e6"], "1.e4 e6 · Black's choice", on=True)
+                    + _rep_pick("Queen's Gambit", "White", REP_QGD[:3], "1.d4 d5 2.c4 · White's choice"))
+    s2 = _rep_phone(2, "French Defense", '<p class="lx-mock-q">Which side do you want to learn?</p><div class="lx-rp-sides">'
+                    '<div class="lx-sidebtn is-picked"><span class="lx-side is-black">Black</span><b>You play it</b><small>Suggested</small></div>'
+                    '<div class="lx-sidebtn"><span class="lx-side is-white">White</span><b>You face it</b><small>Prepare for Black</small></div></div>')
+    s3 = _rep_phone(3, "Your first batch", '<p class="lx-rp-ptitle">French Defense · Black</p>'
+                    '<p class="lx-rp-pnote">The main line, the moves most players choose:</p>'
+                    '<p class="lx-rp-moves">1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.e5 Nfd7 …</p>'
+                    '<div class="lx-adj-meter"><i style="width:73%"></i></div><p class="lx-rp-pnote">11 of 15 new moves · 3 lines</p>'
+                    '<p class="lx-rp-pnote">3 short sessions: today, then on two more days</p>'
+                    '<div class="lx-adj-btns"><span class="lx-btn is-primary">Start session 1</span><span class="lx-btn">Change</span></div>')
+    arrow = '<span class="lx-rp-arrow" aria-hidden="true">→</span>'
+    return f'<div class="lx-rp-phones">{s1}{arrow}{s2}{arrow}{s3}</div>'
+
+
+def rep_states():
+    return ('<svg class="lx-rp-states" viewBox="0 0 640 300" role="img" aria-label="The states of one opening: In study goes to In Repeating '
+            'when the batch is studied; In Repeating goes back to In study when you start the next batch; In Repeating goes to Reviews overdue '
+            'when a review is missed, and back when the reviews are done">'
+            '<defs><marker id="lx-rp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
+            '<path d="M0 0L10 5L0 10z" class="lx-rp-ahp"/></marker></defs>'
+            '<rect class="lx-rp-st is-s" x="20" y="40" width="200" height="74" rx="14"/>'
+            '<text class="lx-rp-stt is-s" x="120" y="72" text-anchor="middle">In study</text>'
+            '<text class="lx-rp-sts" x="120" y="96" text-anchor="middle">3 sessions on 3 days</text>'
+            '<rect class="lx-rp-st is-r" x="400" y="40" width="200" height="74" rx="14"/>'
+            '<text class="lx-rp-stt is-r" x="500" y="72" text-anchor="middle">In Repeating</text>'
+            '<text class="lx-rp-sts" x="500" y="96" text-anchor="middle">as long as you like</text>'
+            '<rect class="lx-rp-st is-w" x="400" y="216" width="200" height="66" rx="14"/>'
+            '<text class="lx-rp-stt is-w" x="500" y="244" text-anchor="middle">Reviews overdue</text>'
+            '<text class="lx-rp-sts" x="500" y="266" text-anchor="middle">next batch waits</text>'
+            '<path class="lx-rp-sa" d="M220 62 C 290 30 330 30 398 62" marker-end="url(#lx-rp-ah)"/>'
+            '<text class="lx-rp-sl" x="310" y="26" text-anchor="middle">batch studied</text>'
+            '<path class="lx-rp-sa" d="M398 96 C 330 130 290 130 222 96" marker-end="url(#lx-rp-ah)"/>'
+            '<text class="lx-rp-sl" x="310" y="142" text-anchor="middle">you start the next batch</text>'
+            '<path class="lx-rp-sa" d="M470 116 L470 212" marker-end="url(#lx-rp-ah)"/>'
+            '<text class="lx-rp-sl" x="460" y="186" text-anchor="end">a review is missed</text>'
+            '<path class="lx-rp-sa" d="M530 214 L530 118" marker-end="url(#lx-rp-ah)"/>'
+            '<text class="lx-rp-sl" x="540" y="186">reviews done</text></svg>'
+            '<ol class="lx-rp-states-narrow">'
+            '<li class="is-s"><b>In study</b>3 sessions on 3 days. When the batch is studied, the opening goes to Repeating.</li>'
+            '<li class="is-r"><b>In Repeating</b>As long as you like. When you start the next batch, it goes back to study.</li>'
+            '<li class="is-w"><b>Reviews overdue</b>A review was missed, so the next batch waits. When the reviews are done, it is back in Repeating.</li></ol>')
+
 # ---------------------------------------------------------------- page regions
 
 FIGS = dict(BOARDS)
 FIGS.update({"alekhine-static": alekhine_static, "alekhine-explorer": alekhine_explorer, "caro-batches": caro_svg,
              "memory-chart": memory_chart, "mainline-tree": mainline_tree, "study-calendar": study_calendar, "help-steps": help_steps,
-             "batch-count": batch_count, "journey": journey})
+             "batch-count": batch_count, "journey": journey,
+             "learning-loop": learning_loop, "student-timeline": student_timeline,
+             "rep-home": rep_home, "rep-card": rep_card_parts, "rep-opening": rep_opening, "rep-start": rep_start,
+             "rep-states": rep_states})
 REGION = re.compile(r"(<!-- fig:([a-z0-9-]+) -->)(.*?)(<!-- /fig -->)", re.S)
 
 

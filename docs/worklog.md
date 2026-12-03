@@ -201,6 +201,58 @@ Checks on 2026-12-02: `docsite.py build --project .` and
 `docsite.py lint --project . --strict` pass, 0 warnings and 448 formulas
 compiling.
 
+## 2026-12-02 Your repertoire: mockups of the proposed screens
+
+A teammate's professor asked for app screens on
+[Your repertoire](topics/learning-repertoire/index.md) that follow the Learning
+proposal, made visual and easy for a newcomer. The page was a draft for review;
+it now has five chapters, each with a mockup or diagram. The design is still a
+proposal and the screens are labelled as mockups with sample content.
+
+- Chapters: the Repertoire screen (a "today" row and one card per opening and
+  side), the parts of one card, one opening as a tree coloured by batch with
+  one line's memory, starting an opening in three steps (opening, side, first
+  batch), and the states of an opening.
+- **For the team to confirm:** the states chapter shows three states, In
+  study, In Repeating and Reviews overdue. The earlier draft had a fourth,
+  "Next batch ready"; the cards now show the prepared batch as a dashed block
+  of the batch bar instead, since every opening in Repeating has one.
+- The words table gained "batch" and "review"; the side choice and the catalog
+  paragraph moved into the chapter on starting an opening; the `#side` anchor
+  is kept for the pages that link to it.
+- `learning_figures.py` gained the `rep-*` figures; boards on them are drawn
+  from the player's side. The existing figure functions are unchanged. The tree
+  and the states diagram switch to lists below 720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the five chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+
+## 2026-12-02 Why Learning: a loop chapter and a day-by-day student example
+
+A teammate asked for a chapter between the second and third with a simple
+diagram of Learning, and for the student-and-exam comparison as a concrete,
+visual example instead of a table. The handoff had marked
+[Why Learning works the way it does](topics/learning-why/index.md) final, so
+these changes wait for the owner's review. The design is unchanged and still a
+proposal.
+
+- New chapter "Learning grows your opening one batch at a time" (Figure 3):
+  the loop every batch goes round, pick, study on three days, Repeating, next
+  batch, around an opening whose batches are in Repeating, in study, prepared
+  and later.
+- The student chapter (now Figure 4) follows Sara, with a biology exam at the
+  end of term, and you, with the Caro-Kann, on the days of Figure 1; the
+  six-row table and its styles are removed. The journey is now Figure 5.
+- The batch definition says that only your own moves count towards the 15.
+- `learning_figures.py` gained `learning_loop` and `student_timeline`; the
+  existing figure functions are unchanged. Both figures switch to a list below
+  720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the two chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+- Left for the owner: Figure 1's alternative text says 40 days while its
+  caption and axis say 50 and 45; `memory_chart` was not changed.
+
 ## 2026-12-02 Expand the Learning proposal into a group of pages
 
 The owner asked on 2026-12-01 for more depth: a group of pages for Learning
