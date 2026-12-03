@@ -711,13 +711,30 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <section class="card" id="proposal-overview">
 
-## A review carries shared moves forward and grades each line separately
+## A review carries shared moves forward and stops when the line can no longer pass
 
-<p class="bs-lead">Take the same nine-move line. Under the proposed review, the six shared moves you just recalled can count toward the next test.</p>
+<p class="bs-lead"><strong>Proposal under discussion.</strong> The test starts at the first new decision, retries give no hints, and corrections appear after the grade.</p>
 
-<ol class="sg-journey"><li><strong>Start at the split</strong><span>Begin with the knight move where the two variations diverge.</span></li><li><strong>Try from memory</strong><span>A wrong move comes back. Retry without an arrow or a revealed answer.</span></li><li><strong>Grade, then correct</strong><span>Save one grade and show the missed positions. After repeated failed reviews the line returns to study.</span></li></ol>
+<figure class="sg-proposal-visual" id="proposal-new-matrix">
+<div class="sg-proposal-label">PROPOSED REVIEW · NO HINTS</div>
+<p class="sg-proposal-heading">The first mistake above the line's allowance ends the review as Again</p>
+<div class="sg-proposal-timeline"><span>Wrong move</span><span>Retry without hints</span><span>Grade saved</span><span>Corrections shown</span></div>
+<div class="sg-proposal-scroll">
+<table class="sg-proposal-matrix">
+<thead><tr><th scope="col">Your moves</th><th scope="col">0 misses</th><th scope="col">1 miss</th><th scope="col">2 misses</th><th scope="col">3 misses</th><th scope="col">4 misses</th></tr></thead>
+<tbody>
+<tr><th scope="row">1–3</th><td class="sg-grade-blue">Easy / Good / Hard</td><td class="sg-grade-stop">Stop · Again</td><td class="sg-grade-na">—</td><td class="sg-grade-na">—</td><td class="sg-grade-na">—</td></tr>
+<tr><th scope="row">4–7</th><td class="sg-grade-blue">Easy / Good / Hard</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-stop">Stop · Again</td><td class="sg-grade-na">—</td><td class="sg-grade-na">—</td></tr>
+<tr><th scope="row">8–12</th><td class="sg-grade-blue">Easy / Good / Hard</td><td class="sg-grade-good">Good / Hard</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-stop">Stop · Again</td><td class="sg-grade-na">—</td></tr>
+<tr><th scope="row">13+</th><td class="sg-grade-blue">Easy / Good / Hard</td><td class="sg-grade-good">Good / Hard</td><td class="sg-grade-good">Good / Hard</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-stop">Stop · Again</td></tr>
+</tbody></table>
+</div>
+<figcaption><strong>Figure P5.</strong> Grade possibilities use the current mistake and time boundaries. The outlined stop points are the proposed change. Source: <a href="session-grading-record.html#proposal-examples">proposal examples</a> and <a href="#grades">current grade table</a>.</figcaption>
+</figure>
 
-**The proposal** specifies shared-move credit, unhinted retries and corrections after the review. **The team still needs to decide** how the shorter test earns its grade and when to end it. The worked proposal below uses the whole line for the mistake allowance, times fresh answers, and stops when a pass becomes impossible. [Team plan, R20–R23 and W4](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md)
+[Figure P5](#proposal-new-matrix) shows the whole rule at a glance. In the 8–12 row, a nine-move line remains passable after two missed positions. The third distinct miss ends it as Again under the proposal. Multiple guesses at the same position count once. Easy and Good depend on the response-time band.
+
+The team plan specifies shared-move credit, unhinted retries and corrections. The full-line allowance and early stop are proposals for the team to decide. [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md).
 
 </section>
 

@@ -54,3 +54,18 @@ svg.sgv .g-m {font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;}
 .sg-journey li::before {content:counter(step);display:inline-block;margin-right:.5rem;font-weight:700}
 .sg-journey span {display:block;margin-top:.4rem}
 @media(max-width:720px){.sg-journey{grid-template-columns:1fr}}
+
+.sg-proposal-visual {margin:1rem 0 2rem;padding:1.2rem;border:1px solid #53667a;border-radius:.6rem}
+.sg-proposal-label {color:#58c6b6;font-weight:700;letter-spacing:.08em}
+.sg-proposal-heading {font-size:1.35rem;font-weight:700}
+.sg-proposal-timeline {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.sg-proposal-timeline span {padding:.6rem;border:1px solid #a68aca;border-radius:.4rem}
+.sg-proposal-scroll {overflow-x:auto}
+.sg-proposal-matrix {width:100%;min-width:730px;border-collapse:separate;border-spacing:.35rem}
+.sg-proposal-matrix td,.sg-proposal-matrix th {padding:.65rem;text-align:center;border-radius:.35rem}
+.sg-proposal-matrix th:first-child {text-align:left}
+.sg-grade-blue {border:1px solid #75baf0;background:rgba(117,186,240,.12)}
+.sg-grade-good {border:1px solid #58c6b6;background:rgba(88,198,182,.12)}
+.sg-grade-hard {border:1px solid #e8ad67;background:rgba(232,173,103,.12)}
+.sg-grade-stop {border:2px solid #ff7b72;background:rgba(255,123,114,.14);font-weight:700}
+.sg-grade-na {opacity:.55}
