@@ -82,14 +82,14 @@ agent).**
 
 **C. Progress per line and side, catalog trimmed as proposed.**
 
-- `player_lines` gains the side, but rules 3.1 and 3.2 stay as they are.
+- `player_lines` gains the side, but rules 3.1 and 3.2 (CR4 to CR6) stay as they are.
 - Strongest case against: the other side gets lines that end on its
   opponent's move and loses lines that differ only in its own moves, as in
   section 3, so its repertoire is incomplete.
 
 ## 5. What waits on the answer
 
-- The rebuild's rules 3.1 and 3.2 and the design of its import tool.
+- The rebuild's rules 3.1 and 3.2 (CR4 to CR6) and the design of its import tool.
 - The `player_lines` key and the storage design of workstream W2.
 - R25 step 2 of the redesign.
 - Decision 4 of the Catalog & Data record.

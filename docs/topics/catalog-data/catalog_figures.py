@@ -920,7 +920,7 @@ LEGEND = {
     HEADING: "heading: groups the lines below it",
     NEW: "new heading where lines branch",
     KEPT: "learnable line",
-    SHORT: "short: master games decide (rule 3.5)",
+    SHORT: "short: master games decide (CR12)",
     MERGED: "merged into another line",
     DROPPED: "dropped",
 }
@@ -934,8 +934,8 @@ def tree_rows(root, mode, final=None, keep=None, collapse=()):
     """Pre-order rows of a trees.json tree.
 
     mode "before": today's tree, leaves marked by what trim and merge do to them.
-    mode "rules": the tree after rules 3.1 to 3.4 (trim, merge, position parents, headings).
-    mode "after": the same tree with the outcome of rules 3.5 and 3.6 from final.csv on each leaf.
+    mode "rules": the tree after CR4 to CR10 (trim, merge, position parents, headings).
+    mode "after": the same tree with the outcome of CR12 to CR14 from final.csv on each leaf.
     keep(full_moves) filters an excerpt; a node whose full moves are in `collapse` hides its subtree.
     """
     rows = []
@@ -1133,7 +1133,7 @@ def strike_sample(narrow):
     def draw(x, y):
         return (f'<text x="{n1(x)}" y="{n1(y)}" font-size="{size}" class="m" fill="{C.warm}" '
                 f'text-decoration="line-through">4.g4</text>')
-    return (draw, "struck: the opponent's last move, trimmed (rule 3.1)" if not narrow else "struck: last move trimmed",
+    return (draw, "struck: the opponent's last move, trimmed (CR4)" if not narrow else "struck: last move trimmed",
             wtext("4.g4", size, "mono") + 8)
 
 
@@ -1225,7 +1225,7 @@ def advance_figure(p):
     return tree_figure(None, "Caro-Kann Advance lines after 3.e5 Bf5: seven lines with no parent today; after "
                        "trimming, five of them add nothing and merge, and a new heading Advance joins the rest",
                        [FAMILY, HEADING, NEW, KEPT, SHORT, MERGED], with_strike=True,
-                       panels=[("Today", before), ("Proposed: after rules 3.1 to 3.4", after)])
+                       panels=[("Today", before), ("Proposed: after CR4 to CR10", after)])
 
 
 def main_line_figure(p):
@@ -1241,7 +1241,7 @@ def main_line_figure(p):
     return tree_figure(None, "Caro-Kann lines after 3.Nd2 or 3.Nc3 dxe4 4.Nxe4: two unrelated groups today, "
                        "one tree under Main Line when parents are found by position",
                        [FAMILY, HEADING, NEW, KEPT, SHORT, MERGED], with_strike=True,
-                       panels=[("Today", before), ("Proposed: after rules 3.1 to 3.4", after)])
+                       panels=[("Today", before), ("Proposed: after CR4 to CR10", after)])
 
 
 # ---------------------------------------------------------------- Figure: database at a glance
@@ -1389,7 +1389,7 @@ def masters_rules(_d, p):
         nb.append(text(20, y + 59, "→ " + out, 13.5, col, weight=600))
         nb.append(text(340, y + 59, num(n), 15, C.ink, "end", 700))
     narrow = (NW, 34 + len(steps) * 78, "".join(nb))
-    label = (f"Rule 3.5 checks each of the {num(total)} lines in order: "
+    label = (f"CR12 checks each of the {num(total)} lines in order: "
              + "; ".join(f"{a} {b}".strip() + f": {out}, {num(n)}" for (a, b), out, n, _ in steps))
     return pair(label, wide, narrow)
 
@@ -1613,10 +1613,10 @@ def schema_additions(_d, _p):
 # ---------------------------------------------------------------- generated tables
 
 def results_table(p):
-    rows = [("Learnable lines now", "before"), ("Merged by trim and merge (3.1, 3.2)", "merged"),
+    rows = [("Learnable lines now", "before"), ("Merged by trim and merge (CR4 to CR8)", "merged"),
             ("Lines after trim and merge", "after"), ("Kept as they are", "keep"), ("of those, protected traps",
                                                                                    "protected"),
-            ("Kept, rare in masters, for review", "review"), ("Extended (3.6)", "extended"),
+            ("Kept, rare in masters, for review", "review"), ("Extended (CR13)", "extended"),
             ("Merged after extension", "merged_ext"), ("Dropped: rare short lines", "drop_rare"),
             ("Dropped: joke lines", "drop_joke"), ("Learnable lines after", "learnable"),
             ("Median own moves of learnable lines after", "median"), ("Lines with no parent now", "roots"),

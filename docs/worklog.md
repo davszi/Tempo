@@ -2,6 +2,36 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-03 Write the catalog rebuild rules as requirements
+
+The owner asked for the rebuild's rules to be written as requirements in the
+proposal, and for the database page to state them with examples so that a
+reader understands how the rebuilt catalog shapes its lines without reading
+anything else. Section 3 of `docs/open/catalog-rebuild.md` now states
+CR1 to CR16: legal input, per family, same output every run, trim, merge
+(by the same moves, by another move order with the case split, the longer
+line survives, routes kept), parents by position, headings, master games,
+keep, extend or drop in order, the hybrid extension, merging after
+extension, identity after the rebuild and the output. Each has a check with
+a line from the seed catalog and its reason; 3.7 names the nine settings.
+Section anchors 3.1 to 3.6 are unchanged; sections 4 to 8 and the open
+choice on progress per side cite the requirement numbers. No rule changed
+and none is newly accepted; the requirements mark which parts the owner
+decided.
+
+The catalog page gains a chapter with the build order (Figure 11, so later
+figures are renumbered), the terms, CR1 to CR3 and the settings. The trim
+and merge, parents, master-games and tool chapters state their requirements
+in full with examples, the CR6 cases in a table with an example per case,
+and CR12's outcomes in a table with an example per outcome, instead of
+linking to the proposal. `catalog_figures.py` labels its drawings and the
+results table with the requirement numbers.
+
+Checked: `catalog_figures.py --check`; `docsite.py build --project .`,
+`build --check-reader` and `lint --project . --strict` pass (with
+`PYTHONUTF8=1`); the changed chapters reviewed in a browser at 1600 px and
+390 px, with no overflow and no text under 11 px at 390 px.
+
 ## 2026-12-03 Split the transposed lines by whose moves differ
 
 The owner asked how the 228 lines whose end position another line reaches by
