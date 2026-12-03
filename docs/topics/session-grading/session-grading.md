@@ -722,3 +722,16 @@ root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
 | Earlier rule 500 / 1,800 ms; baseline 220 / 300 / 380 ms, 150–500 ms | Section 7.1 |
 | Earlier-rule synthetic evidence (123,891; 76,287; 61.6%, 24.3%, 9.3%, 3.3%, 1.5%, 38.4%; 0.67–0.91; grade shares; 800 / 2,100 ms; 302 ms; 6.5%) | Section 8.5 |
+
+## Proposal examples
+
+The four proposal figures are source-authored diagrams in `page.tmpl`. They illustrate design cases. They do not report observed player outcomes or change the implemented grade rule.
+
+| Figure | Input and inference |
+|---|---|
+| P1 | The catalog's Alekhine Defense, Four Pawns Attack, Tartakower and Ilyin-Zhenevsky variations share six White moves through 6...Nc6. Their next moves are 7.Be3 and 7.Nf3. The diagram places White at the bottom. |
+| P2 | Ilyin-Zhenevsky has nine White moves. Under section 3 its limit is two. Credit six shared moves, miss the seventh, then correctly play the remaining two. The example mean times of one and four seconds use the Fast and Slow inputs from the grading test vectors. Grades are Good and Hard. |
+| P3 | On that same nine-move line, misses on 7.Nf3, 8.e6 and 9.c5 take the count from one to three. A proposed stop when the count exceeds two gives Again on the third distinct miss. |
+| P4 | R22 and R23 of the [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) place corrections after the review and suggest one study session after two consecutive failed reviews. The latter values are tunable. |
+
+R20 specifies credit for correctly played shared moves and R21 specifies retries without hints. W4 leaves the precise partial-line grading and stopping rules to the team. Crediting a consecutive first-try prefix, timing fresh answers after the first fresh turn, retaining the full-line allowance and offering a voluntary Again are proposals for that decision.
