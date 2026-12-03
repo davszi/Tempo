@@ -1,9 +1,11 @@
 """Extend the lines classify.py marked 'extend', under two stopping rules, and write the final catalog.
 
 Usage, from the repository root, after classify.py:
-    python docs/topics/catalog-data/evidence/rebuild-analysis/extend.py
+    python docs/topics/catalog-data/evidence/rebuild-analysis/extend.py [CARDS SUFFIX]
 Writes natural.csv (the natural-stop test), final.csv (every line with its
 final decision and moves) and extend.json (the counts) next to this script.
+With CARDS and SUFFIX, as for classify.py, it reads that file and
+decisions{SUFFIX}.csv and writes natural, final and extend with the suffix.
 
 Both rules follow the most-played masters move at each step and always end a
 line on the player's own move.
@@ -30,8 +32,9 @@ from board import replay  # noqa: E402
 NMIN, SHARE, CAP_NATURAL = 50, 0.5, 12
 FLOOR, FLOOR_NMIN, CAP = 5, 10, 10
 
-cards = {c['line_id']: c for c in json.load(open(os.path.join(HERE, 'cards.json'), encoding='utf-8'))['cards']}
-decisions = {int(r['line_id']): r for r in csv.DictReader(open(os.path.join(HERE, 'decisions.csv'), encoding='utf-8'))}
+CARDS, SUFFIX = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ('cards.json', '')
+cards = {c['line_id']: c for c in json.load(open(os.path.join(HERE, CARDS), encoding='utf-8'))['cards']}
+decisions = {int(r['line_id']): r for r in csv.DictReader(open(os.path.join(HERE, f'decisions{SUFFIX}.csv'), encoding='utf-8'))}
 
 
 def extend(c, floor, cap):
@@ -70,7 +73,7 @@ for lid, d in decisions.items():
         _, own, text, why = extend(c, 0, CAP_NATURAL)
         natural.append(dict(family=c['fam'], line_id=lid, name=c['name'], own_before=c['own'], own_natural=own,
                             stop=why, master_games=d['master_games'], natural_extension=text))
-with open(os.path.join(HERE, 'natural.csv'), 'w', newline='', encoding='utf-8') as f:
+with open(os.path.join(HERE, f'natural{SUFFIX}.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(natural[0]))
     w.writeheader()
     w.writerows(natural)
@@ -106,7 +109,7 @@ for r in sorted(kept, key=lambda r: r['line_id']):
 for r in rows:
     r.pop('keys', None)
     r['moves'] = ' '.join(r['moves'])
-with open(os.path.join(HERE, 'final.csv'), 'w', newline='', encoding='utf-8') as f:
+with open(os.path.join(HERE, f'final{SUFFIX}.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)
@@ -157,5 +160,5 @@ out = dict(
                             by_family=dict(Counter(r['family'] for r in over_cap).most_common())),
     fetched_now=masters.fetched,
 )
-json.dump(out, open(os.path.join(HERE, 'extend.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(HERE, f'extend{SUFFIX}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1))

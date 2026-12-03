@@ -172,11 +172,14 @@ in 3b; of the 79 learnable, 15, 17, 17 and 30
 ([transpositions](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#transpositions-by-whose-moves-differ-2026-12-03)).
 After trimming, of the 505 lines the analysis merges, 403 merge through the
 same moves, 27 through case 1, 27 through case 2, 20 through case 3a and 28
-only through case 3b; with the split those 28 stay, so 1,412 lines are left
-after trim and merge instead of 1,384
+only through case 3b
 ([after trimming](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#after-trimming-2026-12-03)).
-The counts of [section 4](#4-results) were computed without the split; the
-master-games steps have not been rerun with it.
+With the split those 28 stay; four of them merge into others of the 28, so
+24 are restored and 1,408 lines are left after trim and merge instead of
+1,384. The master-games steps then keep 21 of the 24, extend 2 and drop 1,
+which gives 1,234 learnable lines instead of 1,211
+([with the case split](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#master-games-steps-with-the-case-split-2026-12-03)).
+The counts of [section 4](#4-results) are without the split.
 
 **CR7. The longer line survives.** Longer lines are decided first, so a line
 merges only into a line that stays; of two equally long lines the one with
@@ -348,6 +351,13 @@ move in FEN without the move counters, and `master_games`) and
 
 From `rebuild.json`, `classify.json` and `extend.json`. Learnable lines are
 those neither dropped nor merged.
+
+These results merge every move-order case. With the case split of CR6, 24
+more lines stay after trim and merge (1,408) and 1,234 lines are learnable
+after the rebuild, 23 more than below; the median of 7 own moves and the 4
+lines under 5 own moves do not change, and the Caro-Kann and Scotch columns
+are the same
+([with the case split](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#master-games-steps-with-the-case-split-2026-12-03)).
 
 | | Whole catalog | Caro-Kann Defense | Scotch Game |
 |---|---:|---:|---:|

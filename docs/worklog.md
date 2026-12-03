@@ -2,6 +2,31 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-03 Rerun the master-games steps with the case split
+
+The owner asked to rerun the master-games steps with the 28 lines that the
+case split of CR6 keeps. The new `split_cards.py` adds them to the lines
+left after trim and merge, first merging them among themselves as CR5 to
+CR7 say; `classify.py` and `extend.py` gain an optional input file and
+output suffix and run on the result with `_split`. Four of the 28 merge
+into others of the 28, so 24 are restored: 1,408 lines after trim and
+merge, not the 1,412 the entry below gave, which did not merge the 28
+among themselves; the analysis record marks that figure as corrected. The
+master-games steps keep 21 of the 24, extend 2 and drop 1, which gives
+1,234 learnable lines instead of 1,211; no earlier line changes its
+decision and the median stays 7 own moves. The run fetched 42 positions
+from the Lichess masters explorer into `masters.json`. `case()` moves from
+`transpositions.py` to `board.py` so that both scripts use it;
+`transpositions.json` is unchanged. The analysis record, the proposal's CR6
+and section 4, and the page's merge and results chapters state the
+result.
+
+Checked: with no arguments, `classify.py` and `extend.py` write their
+earlier outputs byte for byte; the split outputs are identical under
+`PYTHONHASHSEED` 1, 2 and 3; `catalog_figures.py --check`; `docsite.py
+build --project .`, `build --check-reader` and `lint --project . --strict`
+pass (with `PYTHONUTF8=1`).
+
 ## 2026-12-03 Measure the move-order split after trimming
 
 The owner asked for the case-3b split after trimming. `transpositions.py`

@@ -17,6 +17,7 @@ proposed in the same record and not built.
 | `classify.py` → `decisions.csv`, `classify.json` | Keep, extend or drop for every line left, from its masters count |
 | `extend.py` → `natural.csv`, `final.csv`, `extend.json` | The natural-stop test, the hybrid extension and the final line list with counts |
 | `transpositions.py` → `transpositions.json` | The 228 lines whose end another line reaches by a different move order, split by whose moves differ (added 2026-12-03) |
+| `split_cards.py` → `cards_split.json`; then `classify.py` and `extend.py` with the suffix `_split` → `decisions_split.csv`, `classify_split.json`, `natural_split.csv`, `final_split.csv`, `extend_split.json` | The lines left after trim and merge with the case split of CR6, and the master-games steps on them (added 2026-12-03) |
 
 A position key is the piece placement and the side to move. Castling rights
 and en-passant squares are ignored; two positions that differ only in those
@@ -36,6 +37,9 @@ python docs/topics/catalog-data/evidence/rebuild-analysis/rebuild.py backend/tem
 python docs/topics/catalog-data/evidence/rebuild-analysis/classify.py
 python docs/topics/catalog-data/evidence/rebuild-analysis/extend.py
 python docs/topics/catalog-data/evidence/rebuild-analysis/transpositions.py backend/tempo_demo.sqlite
+python docs/topics/catalog-data/evidence/rebuild-analysis/split_cards.py backend/tempo_demo.sqlite
+python docs/topics/catalog-data/evidence/rebuild-analysis/classify.py cards_split.json _split
+python docs/topics/catalog-data/evidence/rebuild-analysis/extend.py cards_split.json _split
 ```
 
 `python docs/topics/catalog-data/evidence/rebuild-analysis/masters.py` fills
@@ -53,6 +57,11 @@ committed cache the commands above make no network request.
   2026-12-01 (2,422 positions) and 2026-12-02 (3 positions). `masters.json`
   SHA-256 after the 2026-12-02 run:
   `2e077b411ab1e39fc25b724db9e660a1ef171b06584fef12eea0bcf9878ad18d`. The
+  run with the case split fetched 42 more positions on 2026-12-03, for the
+  restored lines and their extensions; the cache then holds 2,470 positions,
+  SHA-256 `4f884c0dd50397623383d68a29bc29d2866e3c48641cc6eea325647d49051a82`.
+  It adds positions only, and the original `classify.py` and `extend.py`
+  outputs are byte for byte the same with it. The
   masters database changes slowly; a refetch may give slightly different
   counts. The explorer's online-games database answered 401 without a token on
   2026-12-01, so no online counts were used.
@@ -153,7 +162,8 @@ case 3b is one that the case split of CR6 would keep.
 
 - With the case split, 28 more lines stay: 1,412 lines after trim and merge
   instead of 1,384. The Caro-Kann keeps 41 and the Scotch 27, as without
-  it.
+  it. *Corrected on 2026-12-03 in the next section:* four of the 28 merge
+  into others of the 28, so 24 stay and 1,408 lines are left.
 - The 28 lines are in 16 families, 9 of them in the Queen's Gambit and 4 in
   the Semi-Slav Defense. Examples: French Defense, Exchange Variation,
   Svenonius Variation, 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.exd5 exd5, against
@@ -165,8 +175,8 @@ case 3b is one that the case split of CR6 would keep.
 
 **Limits.** A line kept by the split could in turn absorb a shorter line
 that `rebuild.py` merged elsewhere; that second-order effect is not
-computed. The master-games steps (CR11 to CR14) are not rerun, so the
-1,211 learnable lines after the rebuild do not yet include the 28.
+computed here. The next section merges the 28 among themselves and reruns
+the master-games steps (CR11 to CR14) on them.
 
 **Run.** 2026-12-03, Windows 11, Python 3.13.5, from the repository root
 on the seed identified above and `cards.json` (SHA-256
@@ -174,3 +184,67 @@ on the seed identified above and `cards.json` (SHA-256
 identical `transpositions.json` (SHA-256
 `792fcb01bc1c37c8278cbfd79d45ea148f3b481ba235fe4e916d0f583711fe14`) under
 `PYTHONHASHSEED` 1, 2 and 3.
+
+### Master-games steps with the case split (2026-12-03)
+
+Asked by the owner on 2026-12-03: rerun the master-games steps with the 28
+lines. Nothing earlier is rerun or changed; `classify.py` and `extend.py`
+take an optional input file and output suffix, and with no arguments write
+their earlier outputs byte for byte.
+
+**Method.** `split_cards.py` adds the 28 lines of `after_trim.only_3b` to
+`cards.json` with their trimmed moves, as `rebuild.py` would have kept them,
+and removes their names from the alternative names of the lines they had
+merged into. It first merges the 28 among themselves as CR5 to CR7 say:
+longest first, ties alphabetically first, a line merges into one of the 28
+whose route reaches its end position by the same moves or in case 1, 2 or
+3a. `classify.py` and `extend.py` then run on `cards_split.json` with the
+same rules and thresholds.
+
+**Results** (`extend_split.json`, `final_split.csv`):
+
+- Four of the 28 merge into others of the 28: Semi-Slav Defense, Normal
+  Variation into the Chigorin Defense; Queen's Gambit Declined, Cambridge
+  Springs Defense, Rubinstein Variation into the Bogoljubow Variation; the
+  Tartakower Defense into the Lasker Defense, Bernstein Variation; and
+  Grünfeld Defense, Modern Exchange Variation, Kramnik's Line, whose
+  trimmed moves equal those of the Modern Exchange Variation. 24 lines are
+  restored, and 1,408 lines are left after trim and merge.
+- Of the 24, the master-games steps keep 21, extend 2 and drop 1. Réti
+  Opening, Anglo-Slav Variation, with g3 (877 master games) grows from 4
+  to 10 own moves and stops at the cap; French Defense, Exchange Variation,
+  Svenonius Variation (466) grows by 5.Bg5 Be7 to 5 and stops where theory
+  splits; Latvian Gambit, Corkscrew Countergambit (0) is a rare short line
+  and is dropped. None of the 24 is kept for review.
+- No earlier line changes its decision; 21 earlier lines lose the restored
+  names from their alternative names.
+
+| | Without the split | With the split |
+|---|---:|---:|
+| Lines after trim and merge | 1,384 | 1,408 |
+| Extended | 131 | 133 |
+| Dropped | 168 | 169 |
+| Merged after extension | 5 | 5 |
+| Kept for review | 221 | 221 |
+| **Learnable lines after** | **1,211** | **1,234** |
+| Median own moves; learnable lines under 5 own moves | 7; 4 | 7; 4 |
+| Learnable lines over 10 own moves | 68 | 70 |
+
+The Caro-Kann and the Scotch are unchanged. Learnable lines by own moves
+with the split: 3: 1, 4: 3, 5: 296, 6: 286, 7: 222, 8: 144, 9: 111, 10: 101,
+11: 29, 12: 17, 13: 17, 14: 6, 18: 1.
+
+**Limits.** The tree, the headings and the second-order effect on lines
+`rebuild.py` merged into other lines are not recomputed; neither are
+`trees.json` and the drawn Caro-Kann and Scotch trees, which this split does
+not change.
+
+**Run.** 2026-12-03, Windows 11, Python 3.13.5, from the repository root,
+the three commands of [Reproduce](#reproduce) after `transpositions.py`;
+identical outputs under `PYTHONHASHSEED` 1, 2 and 3. SHA-256:
+`cards_split.json` `4dc3628e4b8ef5ded8e87f73bb962f64ec2e253f01b55481216a465bdfde5505`,
+`decisions_split.csv` `d9c5968ee817810a04cc17b2d2842a2717e60e536d8e8454e38fb7a85ba01f81`,
+`classify_split.json` `c590ddc6ba01f4d4b63f0013da19dee4d2ac019261239512bfde3c756bb13b53`,
+`natural_split.csv` `67b4737bcedff411bf3c6ef42e189027a45bdc727de77b1b04ee6d8edeff32d3`,
+`final_split.csv` `ffcdf9b8a3b929b39355e98566f6b08907eaeccc169248973b11aac02dfedee6`,
+`extend_split.json` `c08c56fefdc2f2996fac8bd0a05cbe681fb6ca5938d3ecc2052e187d5bd79991`.

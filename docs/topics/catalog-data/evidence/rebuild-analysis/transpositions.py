@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from board import replay  # noqa: E402
+from board import case, replay  # noqa: E402
 
 db = sqlite3.connect(f'file:{sys.argv[1]}?mode=ro', uri=True)
 fams = {f: (n, s) for f, n, s in db.execute('SELECT family_id, name, family_side FROM opening_families')}
@@ -50,16 +50,6 @@ for l in L.values():
 
 
 ORDER = {'1': 0, '2': 1, '3a': 2, '3b': 3}
-
-
-def case(mine, other, off):
-    """Case of the pair from the side that plays plies off, off+2, ..."""
-    if mine[off::2] == other[off::2]:
-        return '1'
-    if mine[1 - off::2] == other[1 - off::2]:
-        return '2'
-    first = next(i for i, (a, b) in enumerate(zip(mine, other)) if a != b)
-    return '3a' if first % 2 == off else '3b'
 
 
 def san_of(seq):
