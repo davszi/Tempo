@@ -769,13 +769,21 @@ For the one-miss row in [Figure P3](#proposal-score), an average of **1 second**
 <p class="bs-lead">In the proposed review, six opening moves you just played correctly can count toward a second line. You play from the point where the variations split.</p>
 
 <figure class="sg-example" id="proposal-fork">
-<div class="sg-moves"><div><b>Already recalled in the previous line</b><span>Moves 1–6</span><small>Credit all six. Add no new times.</small></div><div><b>Play these moves now</b><span>7.Nf3 → 8.e6 → 9.c5</span><small>Three new White answers, with Black’s replies in between.</small></div></div>
+<div class="sg-shared-demo" aria-label="Two chess lines share their first six moves">
+<div class="sg-demo-title">Line A · already reviewed</div>
+<div class="sg-demo-track"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="sg-a">7.Be3</span></div>
+<p>You played moves 1–6 correctly on your first try. Line A continues with the bishop.</p>
+<div class="sg-demo-title">Line B · your next review</div>
+<div class="sg-demo-track"><span>1 ✓</span><span>2 ✓</span><span>3 ✓</span><span>4 ✓</span><span>5 ✓</span><span>6 ✓</span><span class="sg-b">7.Nf3</span><span class="sg-b">8.e6</span><span class="sg-b">9.c5</span></div>
+<p><strong>✓ Credited:</strong> moves 1–6. <strong>Play now:</strong> moves 7–9, starting with the knight.</p>
+</div>
 <figcaption><strong>Figure P4.</strong> Two Alekhine Defense lines share their first six White moves. At move seven, Tartakower continues with the bishop (Be3) and Ilyin-Zhenevsky with the knight (Nf3). Source: <a href="session-grading-record.html#proposal-examples">catalog lines and example inputs</a>.</figcaption>
 </figure>
 
 **Which row do I use?** In [Figure P4](#proposal-fork), six credited moves plus three played now make **nine**. Use the **8–12 row** in [Figure P1](#proposal-limits). If you miss move 7 and then finish correctly, you have **one mistake in nine moves**. Counting only the three new moves would give zero allowance and turn the same slip into Again.
 
-The [team redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) specifies credit for shared correct moves. Our proposal is to replay from the first shared move missed on the first try, keep the whole-line allowance, and exclude the first fresh move from timing. Use the Normal band if no eligible times remain.
+The [team redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) specifies credit for shared correct moves. Our proposal is to replay from the first shared move missed on the first try, keep the whole-line allowance, and exclude the first fresh move from timing.
+For example, if you missed shared move 4 on the first try, replay moves 4–6 and then 7–9. Only moves 1–3 are credited. Use the Normal band if no eligible times remain.
 
 **Early first review:** if it is due tomorrow and you complete a graded review today, the proposed flow saves today’s grade and updates the next review date. The early-review change on main already supports this flow.
 

@@ -33,3 +33,10 @@ svg.sgv .g-m {font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;}
 .sg-moves>div+div {border-color:#ad7b33;background:rgba(198,151,65,.12)}
 .sg-moves span {display:block;font-weight:bold;margin:.6rem 0}
 @media(max-width:720px){.sg-attempts>div{grid-template-columns:1fr auto}.sg-attempts span{grid-column:1;grid-row:2}.sg-attempts strong{grid-column:2;grid-row:1 / span 2}.sg-moves{grid-template-columns:1fr}.sg-limits td,.sg-limits th{padding:.45em}}
+
+.sg-shared-demo {padding:1rem;border:1px solid #72818b;border-radius:.5rem}
+.sg-demo-title {font-weight:700;margin:.5rem 0}
+.sg-demo-track {display:flex;flex-wrap:wrap;gap:.35rem}
+.sg-demo-track span {min-width:2.6rem;padding:.5rem;text-align:center;border:1px solid #398f84;border-radius:.3rem;background:rgba(53,169,154,.12)}
+.sg-demo-track .sg-a {border-color:#a893ca;background:rgba(156,119,200,.15)}
+.sg-demo-track .sg-b {border-color:#ad7b33;background:rgba(198,151,65,.15)}
