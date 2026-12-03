@@ -2,6 +2,27 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-03 Record the conflict over progress per side
+
+The owner asked to record a conflict found while reading the proposed
+database changes: "record the conflict, we still need to discuss it".
+Catalog decision 4 keeps one review schedule per (player, line) and rejects
+a side in the key; the Learning and Repeating redesign (R24, R25, W2) wants
+a separate repertoire and schedule per side; the catalog rebuild keeps the
+practice tables' schema and trims lines from the family's side, which
+removes lines the other side needs. The new open choice
+`docs/open/progress-per-side.md` holds the conflict, three options with the
+agent's recommendation and the strongest case against each, and what waits
+on the answer. Decision 4, the redesign plan's "Not agreed yet" and the
+rebuild's open questions point to it, and `docs/open/OPEN.md` routes it.
+The catalog page's decision board gains one "Open" row for it. No rule or
+decision changed.
+
+Checked: `docsite.py build --project .` and `lint --project . --strict`
+pass, run with `PYTHONUTF8=1` (without it the kit's lint fails to read a
+UTF-8 file under the Windows code page) and with the new file marked for
+Git so the site lists it.
+
 ## 2026-12-02 The unit marks are pushed; their open item is deleted
 
 The commits from `6f29a03` on are on the remote since this day, merged with

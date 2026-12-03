@@ -338,3 +338,7 @@ joke list.
 - Online-game counts with a personal token, if masters counts later prove
   insufficient.
 - Team confirmation of the changes to decisions 6 to 8.
+- Whether rules 3.1 and 3.2 change stored moves from the family's side, and
+  whether the practice tables keep their schema: the Learning and Repeating
+  redesign proposes a separate repertoire per side. The
+  [open choice](progress-per-side.md) owns the conflict and its options.

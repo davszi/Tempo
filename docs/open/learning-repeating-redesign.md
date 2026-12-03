@@ -205,6 +205,10 @@ All are starting values to tune after testing, not measured choices.
 - Filling a batch: when the next candidate does not fit the cap, the batch
   stops (suggested) or skips to a smaller candidate further down.
 - W1: whether bullet games are left out of the counts (suggested, not decided).
+- Side in storage (R24, R25, W2): a separate schedule per side conflicts with
+  the accepted decision 4 of the Catalog & Data record, one schedule per
+  (player, line). The [open choice](progress-per-side.md) owns the conflict
+  and its options; W2's storage design waits on it.
 - The research the design leans on (retrieval practice, fading guidance,
   successive relearning) is cited on the Learning proposal page; nothing in
   this plan has been measured on players.

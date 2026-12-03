@@ -114,6 +114,11 @@ is a learning aid, not a second repertoire item.
 
 **Rejected:** keying `player_lines` on (player, line, side).
 
+**Under discussion since 2026-12-03:** the Learning and Repeating redesign
+proposes a separate schedule per side, which would replace this decision. The
+[open choice](../../open/progress-per-side.md) owns it; this decision stays in
+force until it is answered.
+
 ### 5. Lines with the same name are told apart by their moves
 
 The frontend shows each line's distinguishing move next to its name, for
