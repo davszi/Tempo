@@ -26,7 +26,7 @@ math = true
 
 <p class="bs-lead">A finished Repeating review is Again when it has more mistakes than its line length allows; otherwise the mean time of the moves the player knew picks Easy, Good or Hard.</p>
 
-Today a review starts from the beginning of one line. The first six chapters explain how Tempo grades a full review. Under **Proposed changes to grading**, follow one player from the [shared position](#shared-moves) through the [grade](#partial-grade), the [stopping point](#stop-review) and the [corrections](#after-grade).
+The current grading rule is explained below. In **Proposed changes to grading**, start with [how many mistakes your line allows](#mistake-allowance), see [what a retry counts as](#stop-review), [find your grade](#partial-grade), and [grade a line that starts halfway](#shared-moves).
 
 <figure id="fig-rule">
 <div role="region" aria-label="Three reviews of one line through the two checks; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
@@ -697,71 +697,87 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <!-- tab: Proposed changes to grading -->
 
-<section class="card" id="shared-moves">
+<section class="card" id="mistake-allowance">
 
-## Shared moves: where does the second test begin?
+## How many moves can I miss and still pass?
 
-<p class="bs-lead"><strong>Proposed.</strong> You have just played the Tartakower Variation as White. The next variation follows exactly the same moves until Black plays 6...Nc6. Which White move does Tempo actually need to test now?</p>
+<p class="bs-lead">Count your own moves in the whole line. Find that length in the first column. The middle column tells you how many different moves you can miss and still pass.</p>
 
-<figure class="sg-example" id="proposal-fork">
-<div class="sg-fork"><div class="sg-board" role="img" aria-label="Board after 6...Nc6, White at the bottom. Marked squares e3 and f3 are the destinations of the two variations."><span class="sg-light">&#9820;</span><span class="sg-dark"></span><span class="sg-light">&#9821;</span><span class="sg-dark">&#9819;</span><span class="sg-light">&#9818;</span><span class="sg-dark">&#9821;</span><span class="sg-light"></span><span class="sg-dark">&#9820;</span>
-<span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light"></span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span>
-<span class="sg-light"></span><span class="sg-dark">&#9822;</span><span class="sg-light">&#9822;</span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
-<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span>
-<span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
-<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark sg-target">e3</span><span class="sg-light sg-target">f3</span><span class="sg-dark"></span><span class="sg-light"></span>
-<span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span>
-<span class="sg-dark">&#9814;</span><span class="sg-light">&#9816;</span><span class="sg-dark">&#9815;</span><span class="sg-light">&#9813;</span><span class="sg-dark">&#9812;</span><span class="sg-light">&#9815;</span><span class="sg-dark">&#9816;</span><span class="sg-light">&#9814;</span></div><div class="sg-branches"><div class="sg-node"><strong>Shared position after 6...Nc6</strong><span>Six White moves already recalled on the first try.</span></div><div class="sg-fork-arms"><div class="sg-node"><strong>Previous line: 7.Be3</strong><span>Tartakower. The bishop goes from c1 to e3.</span></div><div class="sg-node"><strong>Next test: 7.Nf3</strong><span>Ilyin-Zhenevsky. The knight goes from g1 to f3.</span></div></div></div></div>
-<figcaption><strong>Figure P1.</strong> The board at the fork of two Alekhine Defense lines in the catalog. White moves upwards. <a href="session-grading-record.html#proposal-examples">Proposal inputs</a>.</figcaption>
+<figure id="proposal-limits" class="sg-example">
+<table class="sg-limits"><thead><tr><th scope="col">Your moves in the line</th><th scope="col">Still possible to pass</th><th scope="col">Grade becomes Again</th></tr></thead><tbody>
+<tr><th scope="row">1–3</th><td>0 misses</td><td>1st miss</td></tr>
+<tr><th scope="row">4–7</th><td>1 miss</td><td>2nd miss</td></tr>
+<tr class="sg-worked"><th scope="row">8–12 <small>Our example: 9 moves</small></th><td><strong>2 misses</strong></td><td><strong>3rd miss</strong></td></tr>
+<tr><th scope="row">13 or more</th><td>3 misses</td><td>4th miss</td></tr>
+</tbody></table>
+<figcaption><strong>Figure P1.</strong> The existing line-length rule. Source: <a href="session-grading-record.html#32-mistake-limits-by-line-length">mistake limits</a>.</figcaption>
 </figure>
 
-[Figure P1](#proposal-fork) shows why starting again at move one adds six repeated answers before the first different move. R20 in the [team plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) gives credit for correctly played shared moves from the preceding line. Our proposed restart rule credits the consecutive first-try successes and replays from the earliest missed shared move. For example, a miss at White's fourth move would reopen the board there.
-
-</section>
-
-<section class="card" id="partial-grade">
-
-## Three fresh answers can complete a nine-move grade
-
-<p class="bs-lead"><strong>Proposed.</strong> Use the full line to set the mistake allowance. Use the newly played moves to measure speed.</p>
-
-<figure class="sg-example" id="proposal-score">
-<div class="sg-strip"><div class="sg-node"><strong>1&#8211;6 &middot; credited</strong><span>No new clock readings.</span></div><div class="sg-node"><strong>7.Nf3 &middot; one miss</strong><span>Correct on retry. No time used.</span></div><div class="sg-node"><strong>8.e6 and 9.c5 &middot; correct</strong><span>Two fresh first-try times.</span></div></div><div class="sg-fork-arms sg-outcomes"><div class="sg-node"><strong>1 second average &rarr; Good</strong><span>One mistake below the limit of two.</span></div><div class="sg-node"><strong>4 seconds average &rarr; Hard</strong><span>Same mistake count, slower answers.</span></div></div>
-<figcaption><strong>Figure P2.</strong> Two worked outcomes for the same line and the same missed move. The times are example inputs. <a href="session-grading-record.html#proposal-examples">Proposal inputs</a>.</figcaption>
-</figure>
-
-Read [Figure P2](#proposal-score) from left to right. Counting only the last three moves for the allowance would give a limit of zero and turn this one slip into **Again**. The proposed rule keeps the nine-move limit of two. A restart also gives the player a moment to read the board: exclude the first fresh move from timing even if it was correct. When no eligible times remain, use the existing Normal time band. Carrying over credit never creates a new time measurement.
+In the highlighted row of [Figure P1](#proposal-limits), the second missed move still allows a pass. **Today**, exceeding the allowance determines the grade, but the board can keep asking for moves. **Proposed change:** end the test when that next miss makes a pass impossible. On this nine-move line, that is the third different move you miss.
 
 </section>
 
 <section class="card" id="stop-review">
 
-## When does another mistake settle the grade?
+## Can I try the same move again?
 
-<p class="bs-lead"><strong>Proposed.</strong> Suppose you miss all three moves after the fork. Each first-try miss uses one of the line's two allowed mistakes. Corrections wait until the test ends.</p>
+<p class="bs-lead">Yes, while you are within the allowance. The proposed test returns the piece to its square and lets you retry without showing the answer. One position can add only one mistake.</p>
 
 <figure class="sg-example" id="proposal-stop">
-<ol class="sg-steps"><li><strong>Miss 7.Nf3 &middot; 1 of 2</strong><span>Try again without a hint. Another guess at this position adds no mistake.</span></li><li><strong>Miss 8.e6 &middot; 2 of 2</strong><span>Continue. You can still finish with Hard.</span></li><li><strong>Miss 9.c5 &middot; 3 of 2</strong><span>End the test, save Again, then show the missed positions.</span></li></ol>
-<figcaption><strong>Figure P3.</strong> The proposed stopping point on the nine-move Ilyin-Zhenevsky line. <a href="session-grading-record.html#proposal-examples">Proposal inputs</a>.</figcaption>
+<div class="sg-attempts">
+<div><b>Move 7 · first try</b><span>Wrong move. Try again.</span><strong>1 mistake</strong></div>
+<div><b>Move 7 · second try</b><span>Wrong again at the same position.</span><strong>Still 1</strong></div>
+<div><b>Move 7 · third try</b><span>Correct. Continue to move 8.</span><strong>Still 1</strong></div>
+<div><b>Move 8 · first try</b><span>Wrong at a new position. Retry allowed.</span><strong>2 mistakes</strong></div>
+<div class="sg-stop"><b>Move 9 · first try</b><span>Wrong at a third position. End the test.</span><strong>Again</strong></div>
+</div>
+<figcaption><strong>Figure P2.</strong> Follow the mistake counter down the right side. Source: <a href="session-grading-record.html#proposal-examples">worked nine-move review</a>.</figcaption>
 </figure>
 
-[Figure P3](#proposal-stop) shows the first moment a pass is impossible. Today the board reveals the expected move after each of the first four misses and forces a stop at the fifth. The team plan calls for retries without hints. Stopping as soon as the line exceeds its allowance is our proposal. A player stuck on one position could also choose **I don't know** to finish with Again and see the answer.
+In [Figure P2](#proposal-stop), the player gets move 8 right on retry before reaching move 9. If move 9 were correct on the first try, the finished review would instead earn **Hard**. Today the board gives a hint after a mistake. Under the proposal, corrections appear after the grade is saved. A player stuck on one move could choose **I don’t know** to end the test as Again.
 
 </section>
 
-<section class="card" id="after-grade">
+<section class="card" id="partial-grade">
 
-## What does the player see after Again?
+## Which grade do I get if I finish?
 
-<p class="bs-lead"><strong>Proposed.</strong> Show the corrections as soon as the grade is saved. The next activity depends on the line's recent review history.</p>
+<p class="bs-lead">First count the missed moves. Check speed only where it can change the result. Hard, Good and Easy are passes.</p>
 
-<figure class="sg-example" id="proposal-return">
-<div class="sg-route"><div class="sg-node"><strong>Again saved &rarr; review the corrections</strong><span>On this line: 7.Nf3, 8.e6 and 9.c5.</span></div><div class="sg-fork-arms"><div class="sg-node"><strong>First failed review</strong><span>FSRS schedules another review of this line.</span></div><div class="sg-node"><strong>Second failed review in a row</strong><span>Return to Learning for one study session, then resume Repeating.</span></div></div></div>
-<figcaption><strong>Figure P4.</strong> One finished test produces one grade. The two paths show different histories of the same line. <a href="session-grading-record.html#proposal-examples">Proposal inputs</a>.</figcaption>
+<figure class="sg-example" id="proposal-score">
+<table class="sg-limits"><thead><tr><th scope="col">Misses on our 9-move line</th><th scope="col">Your grade</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td><b>Easy</b> if fast, <b>Good</b> if normal or slow, <b>Hard</b> if very slow.</td></tr>
+<tr><th scope="row">1</th><td><b>Good</b> if fast or normal, <b>Hard</b> if slow or very slow.</td></tr>
+<tr class="sg-worked"><th scope="row">2 · at the limit</th><td><b>Hard</b> at any speed.</td></tr>
+<tr><th scope="row">3 · over the limit</th><td><b>Again</b> at any speed.</td></tr>
+</tbody></table>
+<figcaption><strong>Figure P3.</strong> The existing grade table applied to nine player moves. Source: <a href="#grades">current grades and worked examples</a>.</figcaption>
 </figure>
 
-[Figure P4](#proposal-return) distinguishes three missed moves in one test from two failed tests in a row. R22 and R23 in the [team plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) describe corrections and returning to study. Two consecutive failures and one study session are proposed starting values.
+For the one-miss row in [Figure P3](#proposal-score), an average of **1 second** gives **Good** and **4 seconds** gives **Hard**. Count only first-try correct answers after the first player move. A retry never adds time to the average. The [timing chapter](#time) gives all four time bands.
 
-**What if the first test is due tomorrow?** Choosing **Review now** and completing it today should save today's grade and display the updated next review date. The committed frontend baseline routes an early first attempt to ungraded practice. The early-review change on main already supports the graded outcome.
+<span id="after-grade"></span><span id="proposal-return"></span>
+
+**After Again:** see the missed moves and their correct answers. The redesign suggests scheduling another review after one failed test, and returning to Learning for one study session after two consecutive failed tests. Two misses *in one test* can still earn Hard, as the highlighted row shows.
+
+</section>
+
+<section class="card" id="shared-moves">
+
+## What if I already played the first six moves?
+
+<p class="bs-lead">In the proposed review, six opening moves you just played correctly can count toward a second line. You play from the point where the variations split.</p>
+
+<figure class="sg-example" id="proposal-fork">
+<div class="sg-moves"><div><b>Already recalled in the previous line</b><span>Moves 1–6</span><small>Credit all six. Add no new times.</small></div><div><b>Play these moves now</b><span>7.Nf3 → 8.e6 → 9.c5</span><small>Three new White answers, with Black’s replies in between.</small></div></div>
+<figcaption><strong>Figure P4.</strong> Two Alekhine Defense lines share their first six White moves. At move seven, Tartakower continues with the bishop (Be3) and Ilyin-Zhenevsky with the knight (Nf3). Source: <a href="session-grading-record.html#proposal-examples">catalog lines and example inputs</a>.</figcaption>
+</figure>
+
+**Which row do I use?** In [Figure P4](#proposal-fork), six credited moves plus three played now make **nine**. Use the **8–12 row** in [Figure P1](#proposal-limits). If you miss move 7 and then finish correctly, you have **one mistake in nine moves**. Counting only the three new moves would give zero allowance and turn the same slip into Again.
+
+The [team redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) specifies credit for shared correct moves. Our proposal is to replay from the first shared move missed on the first try, keep the whole-line allowance, and exclude the first fresh move from timing. Use the Normal band if no eligible times remain.
+
+**Early first review:** if it is due tomorrow and you complete a graded review today, the proposed flow saves today’s grade and updates the next review date. The early-review change on main already supports this flow.
+
 
 </section>

@@ -725,13 +725,8 @@ root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
 
 ## Proposal examples
 
-The four proposal figures are source-authored diagrams in `page.tmpl`. They illustrate design cases. They do not report observed player outcomes or change the implemented grade rule.
+The source-authored figures in `page.tmpl` are worked design examples. P1 uses section 3.2's four line-length bands and the first distinct miss above each limit. P2 traces retries on move seven and distinct first-try misses on moves seven through nine. For nine player moves the limit is two. P3 applies section 3.5 across all four time bands: zero misses allows Easy, Good or Hard; one miss gives Good or Hard; two gives Hard; three gives Again. One and four seconds are example inputs from the existing grade vectors.
 
-| Figure | Input and inference |
-|---|---|
-| P1 | The catalog's Alekhine Defense, Four Pawns Attack, Tartakower and Ilyin-Zhenevsky variations share six White moves through 6...Nc6. Their next moves are 7.Be3 and 7.Nf3. The diagram places White at the bottom. |
-| P2 | Ilyin-Zhenevsky has nine White moves. Under section 3 its limit is two. Credit six shared moves, miss the seventh, then correctly play the remaining two. The example mean times of one and four seconds use the Fast and Slow inputs from the grading test vectors. Grades are Good and Hard. |
-| P3 | On that same nine-move line, misses on 7.Nf3, 8.e6 and 9.c5 take the count from one to three. A proposed stop when the count exceeds two gives Again on the third distinct miss. |
-| P4 | R22 and R23 of the [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) place corrections after the review and suggest one study session after two consecutive failed reviews. The latter values are tunable. |
+P4 uses the catalog's Alekhine Defense Four Pawns Attack, Tartakower and Ilyin-Zhenevsky variations. They share six White moves through 6...Nc6. The second line's three remaining White moves are 7.Nf3, 8.e6 and 9.c5. Its full length is nine.
 
-R20 specifies credit for correctly played shared moves and R21 specifies retries without hints. W4 leaves the precise partial-line grading and stopping rules to the team. Crediting a consecutive first-try prefix, timing fresh answers after the first fresh turn, retaining the full-line allowance and offering a voluntary Again are proposals for that decision.
+R20–R23 in the [Repeating plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) cover shared credit, unhinted retries, corrections and returning to study. W4 leaves the exact partial-line grading and stopping rules to the team. The full-line allowance, timing after a restart, early stop and voluntary Again are proposals.
