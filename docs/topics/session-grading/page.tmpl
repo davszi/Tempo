@@ -746,7 +746,7 @@ If the first missed shared move was move 4, credit moves 1–3 and restart at mo
 
 <section class="card" id="proposal-accuracy">
 
-## A player passes when at least four out of five moves are recalled
+## The allowance grows with line length and stops at three mistakes
 
 <p class="bs-lead">The proposed allowance is 20% of the whole line, rounded down, with a maximum of three missed positions.</p>
 
@@ -763,6 +763,23 @@ If the first missed shared move was move 4, credit moves 1–3 and restart at mo
 </figure>
 
 In [Figure P3](#new-rule-limits), the nine-move example allows one missed position. The second distinct miss ends the test as Again. The player can retry a missed position without hints until it is correct or choose “I don’t know” to finish with Again.
+
+</section>
+
+<section class="card" id="proposal-timing">
+
+## Only fresh correct moves contribute to the average response time
+
+<p class="bs-lead">Measure the time for a player's first-try correct moves after the first fresh move. Credited moves, wrong moves and retries contribute no time.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-timing">
+<div class="sg-proposal-label">PROPOSED TIMING · NINE-MOVE EXAMPLE</div>
+<p class="sg-proposal-heading">Two fresh correct answers provide the average</p>
+<div class="sg-proposal-timeline"><span>Moves 1–6 · credited · no time</span><span>Move 7 · first fresh turn · excluded</span><span>Move 8 · correct · timed</span><span>Move 9 · correct · timed</span></div>
+<figcaption><strong>Figure P6.</strong> Timing inputs for an example review. Source: proposed rule.</figcaption>
+</figure>
+
+In [Figure P6](#new-rule-timing), an interruption is limited by capping each timed answer at 20 seconds. An average below 1.5 seconds is Fast. When there are no eligible timed moves, the proposal uses the Normal fallback. The threshold is a starting value awaiting human measurements.
 
 </section>
 
@@ -801,5 +818,44 @@ For [Figure P4](#new-rule-grades), average only fresh moves that were right on t
 </figure>
 
 [Figure P5](#new-rule-result) distinguishes two missed moves in one test from two failed tests in a row. A completed early review is also graded and updates the schedule. The proposed rule requires team review, implementation in both app and simulator, and evaluation of the new allowance before adoption. [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md).
+
+</section>
+
+<section class="card" id="proposal-comparison">
+
+## The new rule changes the allowance and reserves speed for clean reviews
+
+<p class="bs-lead">The proposal calculates an allowance from 20% of the full line, rounded down and capped at three. A passed review with a mistake always earns Hard.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-comparison">
+<div class="sg-proposal-label">CURRENT RULE · PROPOSED RULE</div>
+<p class="sg-proposal-heading">The same first-try results can produce a different grade</p>
+<div class="sg-proposal-scroll"><table class="sg-proposal-matrix">
+<thead><tr><th>One line · player moves</th><th>Mistakes</th><th>Today</th><th>Proposed</th></tr></thead>
+<tbody><tr><th>4 moves</th><td>1</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-stop">Again</td></tr>
+<tr><th>9 moves · fast</th><td>1</td><td class="sg-grade-good">Good</td><td class="sg-grade-hard">Hard</td></tr>
+<tr><th>9 moves</th><td>2</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-stop">Again</td></tr>
+<tr><th>10 moves</th><td>2</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-hard">Hard</td></tr></tbody></table></div>
+<figcaption><strong>Figure P7.</strong> Worked comparisons using today’s decision procedure and the proposed rule. “Fast” means below 1.5 seconds.</figcaption>
+</figure>
+
+[Figure P7](#new-rule-comparison) shows the trade-off: the proposed rule is stricter for four- and nine-move examples. Its percentage and cap are starting values, chosen as a proposal rather than estimated from player data.
+
+</section>
+
+<section class="card" id="proposal-validation">
+
+## The proposed thresholds need verification before they can guide scheduling
+
+<p class="bs-lead">The allowance and timing boundary are design choices. Compare their outcomes with the current rule before selecting either for implementation.</p>
+
+<figure class="sg-proposal-visual" id="new-rule-validation">
+<div class="sg-proposal-label">PROPOSAL · EVALUATION PLAN</div>
+<p class="sg-proposal-heading">Trace the same review through both rules, then check future reviews</p>
+<div class="sg-proposal-timeline"><span>Record first attempts and times</span><span>Calculate both grades</span><span>Compare results by line length</span><span>Check the next review</span></div>
+<figcaption><strong>Figure P8.</strong> A proposed validation sequence. No results are claimed.</figcaption>
+</figure>
+
+For [Figure P8](#new-rule-validation), use the same test vectors in app and simulator, including shared prefixes, retries, no timed moves, exact thresholds and every line-length boundary. Compare predicted pass chances with later outcomes by line length. Collect human timing evidence before calibrating the speed boundary. Decide how the new grading rule affects training data and FSRS weights before it is adopted.
 
 </section>
