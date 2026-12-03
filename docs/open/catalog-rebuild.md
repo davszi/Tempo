@@ -170,8 +170,13 @@ onto one. The owner agreed on 2026-12-03 that cases 1 and 2 are harmless;
 transposed end, before trimming: 52 in case 1, 46 in case 2, 43 in 3a and 87
 in 3b; of the 79 learnable, 15, 17, 17 and 30
 ([transpositions](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#transpositions-by-whose-moves-differ-2026-12-03)).
-The merge counts of [section 4](#4-results) were computed before this split
-and would change.
+After trimming, of the 505 lines the analysis merges, 403 merge through the
+same moves, 27 through case 1, 27 through case 2, 20 through case 3a and 28
+only through case 3b; with the split those 28 stay, so 1,412 lines are left
+after trim and merge instead of 1,384
+([after trimming](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#after-trimming-2026-12-03)).
+The counts of [section 4](#4-results) were computed without the split; the
+master-games steps have not been rerun with it.
 
 **CR7. The longer line survives.** Longer lines are decided first, so a line
 merges only into a line that stays; of two equally long lines the one with

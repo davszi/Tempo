@@ -117,6 +117,50 @@ for c in ('1', '2', '3a', '3b'):
     same.sort(key=lambda p: (len(p['line']), p['line_id'], p['other_route']))
     examples[c] = same[:3]
 
+# ---- After trimming (added 2026-12-03). cards.json, written by rebuild.py, holds the lines left after
+# trim and merge with their trimmed moves. Every other learnable line was merged. For each merged line,
+# every route along a kept line of its family to the merged line's trimmed end is classified: the same
+# moves, or case 1, 2, 3a or 3b. A merged line reachable only through case-3b routes would stay under
+# the case split. Lines kept that way could in turn absorb others; that second-order effect is not
+# computed.
+
+cards = json.load(open(os.path.join(HERE, 'cards.json'), encoding='utf-8'))['cards']
+kept_ids = {c['line_id'] for c in cards}
+kept_routes = defaultdict(lambda: defaultdict(list))  # family name -> position -> [route]
+for c in cards:
+    _, keys = replay(c['moves'])
+    for i in range(1, len(c['moves']) + 1):
+        kept_routes[c['fam']][keys[i]].append(tuple(c['moves'][:i]))
+
+
+def after_trim(select=None):
+    kinds, only_3b = Counter(), []
+    learnable = 0
+    for l in L.values():
+        family = fams[l['fam']][0]
+        if not l['leaf'] or (select and family != select):
+            continue
+        learnable += 1
+        if l['id'] in kept_ids:
+            continue
+        t = len(l['mv'])
+        while t and (t - 1) % 2 != l['off']:
+            t -= 1
+        mine = tuple(l['mv'][:t])
+        found = {'same' if r == mine else case(mine, r, l['off'])
+                 for r in kept_routes[family].get(l['keys'][t], [])}
+        kind = next((k for k in ('same', '1', '2', '3a', '3b') if k in found), 'no kept route')
+        kinds[kind] += 1
+        if kind == '3b':
+            r = sorted(kept_routes[family][l['keys'][t]])[0]
+            only_3b.append(dict(line_id=l['id'], family=family, name=l['name'], line=san_of(mine), other_route=san_of(r)))
+    merged = sum(kinds.values())
+    return dict(learnable=learnable, merged=merged, left=learnable - merged,
+                merged_through=dict(sorted(kinds.items())),
+                left_with_case_split=learnable - merged + kinds['3b'],
+                only_3b=sorted(only_3b, key=lambda p: (p['family'], p['line_id'])))
+
+
 out = dict(
     source=sys.argv[1],
     definition='A line is counted under the highest case among its other routes; a pair is one line and one other route to its end position.',
@@ -124,9 +168,16 @@ out = dict(
     other_route_in_same_family=summary(lambda p: p['same_family']),
     pairs_of_different_length=sum(1 for p in pairs if not p['same_length']),
     examples_same_family_learnable=examples,
+    after_trim=dict(
+        definition=('The 505 learnable lines that rebuild.py merges after trimming, by the best route along a kept '
+                    'line to their trimmed end: the same moves, then case 1, 2, 3a, 3b; a line counted under 3b is '
+                    'reachable only through case-3b routes and would stay under the case split.'),
+        whole_catalog=after_trim(),
+        **{name: after_trim(name) for name in ('Caro-Kann Defense', 'Scotch Game')},
+    ),
 )
 json.dump(out, open(os.path.join(HERE, 'transpositions.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(json.dumps({k: v for k, v in out.items() if k != 'examples_same_family_learnable'}, ensure_ascii=False, indent=1))
+print(json.dumps({k: v for k, v in out.items() if k not in ('examples_same_family_learnable', 'all_routes', 'other_route_in_same_family')}, ensure_ascii=False, indent=1))
 for c, ps in examples.items():
     for p in ps:
         print(c, p['family'], p['side'], '|', p['line'], '|', p['other_route'])

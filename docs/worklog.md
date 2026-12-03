@@ -2,6 +2,24 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-03 Measure the move-order split after trimming
+
+The owner asked for the case-3b split after trimming. `transpositions.py`
+gains `after_trim`: for each of the 505 lines that `rebuild.py` merges, it
+classifies every route along a kept line (`cards.json`) to the merged
+line's trimmed end. 403 merge through the same moves, 27 through case 1, 27
+through case 2, 20 through case 3a and 28 only through case 3b; with the
+CR6 split those 28 stay, so 1,412 lines are left after trim and merge
+instead of 1,384. The Caro-Kann and Scotch are unchanged. The second-order
+effect and the master-games steps are not rerun. The analysis record holds
+the method, limits and run; the proposal's CR6 and the page's merge chapter
+state the result.
+
+Checked: `transpositions.py` identical under `PYTHONHASHSEED` 1, 2 and 3,
+with its earlier keys unchanged; `catalog_figures.py --check`;
+`docsite.py build --project .`, `build --check-reader` and `lint --project
+. --strict` pass (with `PYTHONUTF8=1`).
+
 ## 2026-12-03 Write the catalog rebuild rules as requirements
 
 The owner asked for the rebuild's rules to be written as requirements in the

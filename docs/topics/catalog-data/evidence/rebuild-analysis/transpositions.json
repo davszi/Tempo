@@ -227,5 +227,242 @@
     "other_route": "1.c4 c5 2.Nf3 Nc6 3.Nc3 Nf6 4.e3 e6 5.d4 d5"
    }
   ]
+ },
+ "after_trim": {
+  "definition": "The 505 learnable lines that rebuild.py merges after trimming, by the best route along a kept line to their trimmed end: the same moves, then case 1, 2, 3a, 3b; a line counted under 3b is reachable only through case-3b routes and would stay under the case split.",
+  "whole_catalog": {
+   "learnable": 1889,
+   "merged": 505,
+   "left": 1384,
+   "merged_through": {
+    "1": 27,
+    "2": 27,
+    "3a": 20,
+    "3b": 28,
+    "same": 403
+   },
+   "left_with_case_split": 1412,
+   "only_3b": [
+    {
+     "line_id": 1008,
+     "family": "Alekhine Defense",
+     "name": "Alekhine Defense: Modern Variation, Vitolins Attack",
+     "line": "1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.c4 Nb6",
+     "other_route": "1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.c4 Nb6 5.Nf3 Bg4"
+    },
+    {
+     "line_id": 3528,
+     "family": "Catalan Opening",
+     "name": "Catalan Opening: Closed Variation, Rabinovich Variation",
+     "line": "1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Qc2 e6 5.Nbd2 Be7 6.g3 Nbd7 7.Bg2 O-O 8.O-O",
+     "other_route": "1.d4 Nf6 2.c4 e6 3.g3 d5 4.Bg2 Be7 5.Nf3 O-O 6.O-O Nbd7 7.Qc2 c6 8.Nbd2"
+    },
+    {
+     "line_id": 1653,
+     "family": "French Defense",
+     "name": "French Defense: Exchange Variation, Svenonius Variation",
+     "line": "1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.exd5 exd5",
+     "other_route": "1.e4 e6 2.d4 d5 3.exd5 exd5 4.Nc3 Nf6"
+    },
+    {
+     "line_id": 3459,
+     "family": "Grünfeld Defense",
+     "name": "Grünfeld Defense: Exchange Variation, Modern Exchange Variation",
+     "line": "1.d4 Nf6 2.Nf3 g6 3.c4 Bg7 4.Nc3 d5 5.cxd5 Nxd5 6.e4 Nxc3 7.bxc3 c5",
+     "other_route": "1.d4 Nf6 2.c4 g6 3.Nc3 d5 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3 Bg7 7.Nf3 c5"
+    },
+    {
+     "line_id": 3460,
+     "family": "Grünfeld Defense",
+     "name": "Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Kramnik's Line",
+     "line": "1.d4 Nf6 2.Nf3 g6 3.c4 Bg7 4.Nc3 d5 5.cxd5 Nxd5 6.e4 Nxc3 7.bxc3 c5",
+     "other_route": "1.d4 Nf6 2.c4 g6 3.Nc3 d5 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3 Bg7 7.Nf3 c5"
+    },
+    {
+     "line_id": 2034,
+     "family": "King's Gambit",
+     "name": "King's Gambit Accepted: Bishop's Gambit, Boren-Svenonius Variation",
+     "line": "1.e4 e5 2.f4 exf4 3.Bc4 d5 4.Bxd5 Qh4 5.Kf1",
+     "other_route": "1.e4 e5 2.f4 exf4 3.Bc4 Qh4 4.Kf1 d5 5.Bxd5"
+    },
+    {
+     "line_id": 3779,
+     "family": "King's Indian Defense",
+     "name": "King's Indian Defense: Fianchetto Variation, Debrecen Defense",
+     "line": "1.d4 Nf6 2.c4 g6 3.g3 Bg7 4.Bg2 O-O 5.Nc3 d6 6.Nf3 Nbd7",
+     "other_route": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.Nf3 d6 5.g3 O-O 6.Bg2 Nbd7"
+    },
+    {
+     "line_id": 2187,
+     "family": "Latvian Gambit",
+     "name": "Latvian Gambit: Corkscrew Countergambit",
+     "line": "1.e4 e5 2.Nf3 f5 3.Bc4 fxe4 4.Nxe5 Nf6",
+     "other_route": "1.e4 e5 2.Nf3 f5 3.Nxe5 Nf6 4.Bc4 fxe4"
+    },
+    {
+     "line_id": 3421,
+     "family": "Neo-Grünfeld Defense",
+     "name": "Neo-Grünfeld Defense: Exchange Variation",
+     "line": "1.c4 Nf6 2.g3 g6 3.Bg2 Bg7 4.d4 d5 5.cxd5 Nxd5",
+     "other_route": "1.d4 Nf6 2.c4 g6 3.g3 d5 4.Bg2 Bg7 5.cxd5 Nxd5"
+    },
+    {
+     "line_id": 3259,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Semi-Tarrasch Defense, with e3",
+     "line": "1.d4 d5 2.c4 c5 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nc6 6.Bd3",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 c5 5.e3 Nc6 6.Bd3"
+    },
+    {
+     "line_id": 3266,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Semi-Tarrasch Defense, Exchange Variation",
+     "line": "1.d4 Nf6 2.c4 e6 3.Nf3 d5 4.Nc3 c5 5.cxd5 Nxd5 6.e4 Nxc3 7.bxc3",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 c5 5.cxd5 Nxd5 6.e4 Nxc3 7.bxc3"
+    },
+    {
+     "line_id": 3346,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Cambridge Springs Defense, Bogoljubow Variation",
+     "line": "1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.Bg5 Nbd7 6.e3 Qa5 7.Nd2 Bb4 8.Qc2",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.e3 c6 6.Nf3 Qa5 7.Nd2 Bb4 8.Qc2"
+    },
+    {
+     "line_id": 3348,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Cambridge Springs Defense, Rubinstein Variation",
+     "line": "1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.Bg5 Nbd7 6.e3 Qa5 7.Nd2",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.e3 c6 6.Nf3 Qa5 7.Nd2"
+    },
+    {
+     "line_id": 3370,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Lasker Defense, Teichmann Variation",
+     "line": "1.d4 Nf6 2.c4 e6 3.Nf3 d5 4.Nc3 Be7 5.Bg5 h6 6.Bh4 O-O 7.e3 Ne4 8.Bxe7 Qxe7 9.Qc2",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4 8.Bxe7 Qxe7 9.Qc2"
+    },
+    {
+     "line_id": 3371,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Lasker Defense, Bernstein Variation",
+     "line": "1.d4 Nf6 2.c4 e6 3.Nc3 d5 4.Bg5 Be7 5.e3 h6 6.Bh4 O-O 7.Nf3 Ne4 8.Bxe7 Qxe7 9.cxd5 Nxc3 10.bxc3 exd5 11.Qb3",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4 8.Bxe7 Qxe7 9.cxd5 Nxc3 10.bxc3 exd5 11.Qb3"
+    },
+    {
+     "line_id": 3373,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Lasker Defense, Main Line",
+     "line": "1.d4 d5 2.c4 e6 3.Nc3 Be7 4.Nf3 Nf6 5.Bg5 h6 6.Bh4 O-O 7.e3 Ne4 8.Bxe7 Qxe7 9.cxd5 Nxc3 10.bxc3",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4 8.Bxe7 Qxe7 9.cxd5 Nxc3 10.bxc3"
+    },
+    {
+     "line_id": 3374,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Tartakower Defense",
+     "line": "1.d4 Nf6 2.c4 e6 3.Nf3 d5 4.Nc3 Be7 5.Bg5 h6 6.Bh4 O-O 7.e3",
+     "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Be7 4.Nf3 Nf6 5.Bg5 h6 6.Bh4 O-O 7.e3"
+    },
+    {
+     "line_id": 3401,
+     "family": "Queen's Gambit",
+     "name": "Queen's Gambit Declined: Orthodox Defense, Rubinstein Attack",
+     "line": "1.d4 Nf6 2.c4 e6 3.Nf3 d5 4.Nc3 Be7 5.Bg5 O-O 6.e3 Nbd7 7.Rc1 c6 8.Qc2",
+     "other_route": "1.d4 d5 2.Nf3 Nf6 3.c4 e6 4.Nc3 Be7 5.Bg5 O-O 6.e3 Nbd7 7.Rc1 c6 8.Qc2"
+    },
+    {
+     "line_id": 3589,
+     "family": "Queen's Indian Defense",
+     "name": "Queen's Indian Defense, with e3",
+     "line": "1.d4 Nf6 2.c4 e6 3.Nf3 d5 4.e3 Be7 5.Nc3 O-O 6.b3 b6",
+     "other_route": "1.Nf3 d5 2.e3 Nf6 3.c4 e6 4.Nc3 Be7 5.d4 O-O 6.b3 b6"
+    },
+    {
+     "line_id": 2790,
+     "family": "Ruy Lopez",
+     "name": "Ruy Lopez: Open, Classical Defense, Main Line",
+     "line": "1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 Be7 7.Re1 b5 8.Bb3 d5 9.dxe5 Be6 10.c3",
+     "other_route": "1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6 9.c3 Be7 10.Re1"
+    },
+    {
+     "line_id": 306,
+     "family": "Réti Opening",
+     "name": "Réti Opening: Anglo-Slav Variation, with g3",
+     "line": "1.c4 c6 2.Nf3 d5 3.g3 Nf6 4.b3",
+     "other_route": "1.c4 Nf6 2.g3 c6 3.Nf3 d5 4.b3"
+    },
+    {
+     "line_id": 3286,
+     "family": "Semi-Slav Defense",
+     "name": "Semi-Slav Defense: Normal Variation",
+     "line": "1.d4 d5 2.c4 e6 3.Nc3 c6 4.Nf3 Nf6 5.e3 Nbd7 6.b3 Bd6 7.Bb2 O-O",
+     "other_route": "1.Nf3 d5 2.e3 Nf6 3.c4 c6 4.Nc3 e6 5.b3 Bd6 6.Bb2 O-O 7.d4 Nbd7"
+    },
+    {
+     "line_id": 3292,
+     "family": "Semi-Slav Defense",
+     "name": "Semi-Slav Defense: Stoltz Variation",
+     "line": "1.d4 d5 2.Nf3 Nf6 3.c4 c6 4.e3 e6 5.Nc3 Nbd7 6.Qc2 Bd6 7.b3 O-O",
+     "other_route": "1.d4 d5 2.c4 c6 3.Nc3 Nf6 4.e3 e6 5.Nf3 Nbd7 6.Qc2 Bd6 7.b3 O-O"
+    },
+    {
+     "line_id": 3300,
+     "family": "Semi-Slav Defense",
+     "name": "Semi-Slav Defense: Chigorin Defense",
+     "line": "1.d4 d5 2.c4 c6 3.Nc3 Nf6 4.e3 e6 5.Nf3 Nbd7 6.b3 Bd6 7.Bb2 O-O",
+     "other_route": "1.Nf3 d5 2.e3 Nf6 3.c4 c6 4.Nc3 e6 5.b3 Bd6 6.Bb2 O-O 7.d4 Nbd7"
+    },
+    {
+     "line_id": 3327,
+     "family": "Semi-Slav Defense",
+     "name": "Semi-Slav Defense: Meran Variation, Sozin Variation",
+     "line": "1.d4 d5 2.Nf3 Nf6 3.c4 c6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 a6 9.e4 c5 10.e5 cxd4 11.Nxb5 Nxe5 12.Nxe5 axb5",
+     "other_route": "1.d4 d5 2.c4 c6 3.Nc3 Nf6 4.Nf3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 a6 9.e4 c5 10.e5 cxd4 11.Nxb5 Nxe5 12.Nxe5 axb5"
+    },
+    {
+     "line_id": 1254,
+     "family": "Sicilian Defense",
+     "name": "Sicilian Defense: Smith-Morra Gambit Accepted, Scheveningen Formation",
+     "line": "1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 Nc6 5.Nf3 d6 6.Bc4 e6",
+     "other_route": "1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 Nc6 5.Bc4 e6 6.Nf3 d6"
+    },
+    {
+     "line_id": 3053,
+     "family": "Slav Defense",
+     "name": "Slav Defense: Exchange Variation, Symmetrical Line",
+     "line": "1.d4 d5 2.c4 c6 3.cxd5 cxd5 4.Nc3 Nf6 5.Nf3 Nc6 6.Bf4 Bf5",
+     "other_route": "1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.cxd5 cxd5 5.Nc3 Nc6 6.Bf4 Bf5"
+    },
+    {
+     "line_id": 3188,
+     "family": "Tarrasch Defense",
+     "name": "Tarrasch Defense: Symmetrical Variation",
+     "line": "1.d4 d5 2.c4 e6 3.Nc3 c5 4.e3 Nf6 5.Nf3 Nc6",
+     "other_route": "1.c4 c5 2.Nf3 Nc6 3.Nc3 Nf6 4.e3 e6 5.d4 d5"
+    }
+   ]
+  },
+  "Caro-Kann Defense": {
+   "learnable": 57,
+   "merged": 16,
+   "left": 41,
+   "merged_through": {
+    "2": 1,
+    "same": 15
+   },
+   "left_with_case_split": 41,
+   "only_3b": []
+  },
+  "Scotch Game": {
+   "learnable": 33,
+   "merged": 6,
+   "left": 27,
+   "merged_through": {
+    "1": 1,
+    "3a": 1,
+    "same": 4
+   },
+   "left_with_case_split": 27,
+   "only_3b": []
+  }
  }
 }

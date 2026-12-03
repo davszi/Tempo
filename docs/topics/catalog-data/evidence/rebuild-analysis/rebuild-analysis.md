@@ -119,12 +119,58 @@ A line counts under its highest case among its pairs, in the order 1, 2,
   4.exd5 exd5 5.Bg5 and 3.exd5 exd5 4.Nc3 Nf6 5.Bg5, where Black plays
   …exd5 before …Nf6.
 
-**Limits.** The lines are untrimmed; after rule 3.1 some ends move and the
-pairs change. A route counts only when it is the start of a stored line, so
+**Limits.** The lines are untrimmed; after trimming (CR4) some ends move and
+the pairs change; the next section measures the split after trimming. A route counts only when it is the start of a stored line, so
 move orders that no line stores are not found. Castling and en-passant
 rights are ignored, as in `board.py`.
 
 **Run.** 2026-12-03, Windows 11, Python 3.13.5, from the repository root
 on the seed identified above: identical `transpositions.json` (SHA-256
 `e57f68fbf01342d014ba15f0cd41f6c60ec0399de80b4adb119173ec59f84ea4`) under
+`PYTHONHASHSEED` 1, 2 and 3.
+
+### After trimming (2026-12-03)
+
+Asked by the owner on 2026-12-03: the same split after trimming. Added to
+`transpositions.py` as `after_trim` in `transpositions.json`; the earlier
+keys of that file are unchanged. It reruns no other script.
+
+**Method.** `rebuild.py` trims every learnable line to end on an own move
+and merges 505 of the 1,889; `cards.json` holds the 1,384 lines it keeps,
+with their trimmed moves. For each merged line, every route along a kept
+line of its family to the merged line's trimmed end position is compared
+with the merged line's trimmed moves and given the best kind found, in the
+order: the same moves, case 1, 2, 3a, 3b. A line whose only routes are in
+case 3b is one that the case split of CR6 would keep.
+
+**Results:**
+
+| | Merged | Same moves | Case 1 | Case 2 | Case 3a | Only case 3b |
+|---|---:|---:|---:|---:|---:|---:|
+| Whole catalog | 505 | 403 | 27 | 27 | 20 | 28 |
+| Caro-Kann Defense | 16 | 15 | 0 | 1 | 0 | 0 |
+| Scotch Game | 6 | 4 | 1 | 0 | 1 | 0 |
+
+- With the case split, 28 more lines stay: 1,412 lines after trim and merge
+  instead of 1,384. The Caro-Kann keeps 41 and the Scotch 27, as without
+  it.
+- The 28 lines are in 16 families, 9 of them in the Queen's Gambit and 4 in
+  the Semi-Slav Defense. Examples: French Defense, Exchange Variation,
+  Svenonius Variation, 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.exd5 exd5, against
+  3.exd5 exd5 4.Nc3 Nf6; Latvian Gambit, Corkscrew Countergambit, 3.Bc4
+  fxe4 4.Nxe5 Nf6 against 3.Nxe5 Nf6 4.Bc4 fxe4; Queen's Gambit Declined,
+  Lasker Defense, Bernstein Variation, which starts 1.d4 Nf6 2.c4 e6 3.Nc3
+  d5 against the kept 1.d4 d5 2.c4 e6 3.Nc3 Nf6. `transpositions.json`
+  lists all 28 with both routes.
+
+**Limits.** A line kept by the split could in turn absorb a shorter line
+that `rebuild.py` merged elsewhere; that second-order effect is not
+computed. The master-games steps (CR11 to CR14) are not rerun, so the
+1,211 learnable lines after the rebuild do not yet include the 28.
+
+**Run.** 2026-12-03, Windows 11, Python 3.13.5, from the repository root
+on the seed identified above and `cards.json` (SHA-256
+`9a4d027ef51c06ec0eba654480065c923b4e160d6e41a04512892f3b7c89c8dd`):
+identical `transpositions.json` (SHA-256
+`792fcb01bc1c37c8278cbfd79d45ea148f3b481ba235fe4e916d0f583711fe14`) under
 `PYTHONHASHSEED` 1, 2 and 3.
