@@ -13,18 +13,6 @@ math = true
 
 # Grading a review
 
-<section class="card" id="today-overview">
-
-## How grading works today
-
-<p class="bs-lead">You finish one Alekhine variation and select another. Today you play the second line from its first move, even when six moves are shared.</p>
-
-<ol class="sg-journey"><li><strong>Start at move 1</strong><span>Play all nine White moves in the second variation.</span></li><li><strong>Miss and retry</strong><span>The board shows the expected move. Several wrong tries at the same position count as one mistake.</span></li><li><strong>Finish and grade</strong><span>Count missed positions and time the eligible correct moves. Two misses can still earn Hard on this line.</span></li></ol>
-
-A third distinct miss settles the grade as Again. Today the review can continue until the line ends or the fifth missed position. [Follow the same line under the proposal](#proposal-overview).
-
-</section>
-
 <section class="card" id="rule">
 
 <!-- slide -->
@@ -34,14 +22,12 @@ A third distinct miss settles the grade as Again. Today the review can continue 
 <p class="slide-scope">Test vectors 8 and 9 of the record and one review with 3 mistakes · rule decided on 2026-11-16, run by the app and the simulator · time values not yet calibrated on people</p>
 <!-- /slide -->
 
-## Today Tempo counts mistakes first, then considers move time
+## A review is graded by its mistakes first and its time second
 
 <p class="bs-lead">A finished Repeating review is Again when it has more mistakes than its line length allows; otherwise the mean time of the moves the player knew picks Easy, Good or Hard.</p>
 
-The current grading rule is explained below. In **Proposed changes to grading**, start with [how many mistakes your line allows](#mistake-allowance), see [what a retry counts as](#stop-review), [find your grade](#partial-grade), and [grade a line that starts halfway](#shared-moves).
-
 <figure id="fig-rule">
-<div role="region" aria-label="Three reviews of one line through the two checks; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div>
 {{FIG_RULE}}
 </div>
 <figcaption><strong>Figure 1.</strong> Three reviews of the same 10-move line, whose mistake limit is 2. The first two are test vectors 8 and 9 of the <a href="session-grading-record.html#37-test-vectors">record</a>; the third applies the <a href="session-grading-record.html#35-decision-procedure">decision procedure</a> to 3 mistakes. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
@@ -60,7 +46,7 @@ The rule uses two signals, recall counted as mistakes and fluency measured as ti
 <div class="bs-checks">
 <div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Rule decided on 2026-11-16</h3><p>Mistake limits by line length, four time bands, Easy only without mistakes.</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">Implemented</span><h3>The app and the simulator run it</h3><p>Since commit <code>52e9535</code>. Synthetic data and weights were regenerated under it; older ones used <a href="#earlier-rule">the earlier rule</a>.</p></div>
-<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>The time values are starting values</h3><p>Chosen from published orders of magnitude, not from human data; <a href="#next">the validation plan</a> says how they will be checked.</p></div>
+<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>The time values are starting values</h3><p>Chosen from published orders of magnitude, not from human data; <a href="#next">the last chapter</a> says how they will be checked.</p></div>
 </div>
 
 The [session grading record](session-grading-record.html#3-the-decided-rule) is the canonical text of the rule; its [decisions section](session-grading-record.html#7-decisions-and-rationale) gives each choice with its reason and the alternatives not taken.
@@ -101,8 +87,8 @@ The [session grading record](session-grading-record.html#3-the-decided-rule) is 
 The catalog counts are measured on the 2,719 lines of the app's catalog ([record section 8.1](session-grading-record.html#81-catalog-line-lengths-measured)). With a largest limit of 3, a review with 4 mistakes is Again on every line.
 
 <figure id="fig-again-chance">
-<div role="region" aria-label="Again chance by line length for the compared rules; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<svg viewBox="0 0 780 420" role="img" aria-labelledby="again-title again-desc" style="display:block;width:100%;min-width:716px;max-width:1100px;height:auto">
+<div>
+<svg viewBox="0 0 780 420" role="img" aria-labelledby="again-title again-desc" style="display:block;width:100%;max-width:1100px;height:auto">
 <title id="again-title">Again chance by line length at per-move recall 0.9, for the four compared mistake rules</title>
 <desc id="again-desc">With any mistake giving Again, the Again chance climbs from 27% on 3-move lines to 77% on 14-move lines. The decided limits keep it between 3% and 15% for lines of 4 to 14 moves: it rises within each length band and drops where the limit rises, from 15% at 7 moves to 4% at 8. 3-move lines stay at 27% under every rule. Design arithmetic assuming independent per-move recall, not a measurement.</desc>
 <rect x="82" y="60" width="56" height="300" fill="#18202b"/>
@@ -255,7 +241,7 @@ At recall 0.9 the catalog averages are 45.4% for any mistake, 11.8% for 0/1/2, 9
 
 <span id="fig-timing"></span>
 <figure id="fig-bands">
-<div role="region" aria-label="Time bands on a logarithmic axis with one review placed on them; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div>
 {{FIG_BANDS}}
 </div>
 <figcaption><strong>Figure 3.</strong> The four time bands on a logarithmic axis, from <a href="session-grading-record.html#34-time-bands">record section 3.4</a>, with test vector 14 of <a href="session-grading-record.html#37-test-vectors">section 3.7</a> placed on it: 900, 30000 and six moves of 1000 ms. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
@@ -316,8 +302,8 @@ These are decisions 7.6 to 7.8 of the [record](session-grading-record.html#77-ti
 <p class="bs-lead">Mistakes decide first: a review over its limit is Again and one at the limit is Hard whatever the time; below the limit the time band picks the grade, and Easy needs no mistakes at all.</p>
 
 <figure id="fig-grade-matrix">
-<div role="region" aria-label="Grade by mistakes and time band; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<svg viewBox="0 0 780 300" role="img" aria-labelledby="grade-title grade-desc" style="display:block;width:100%;min-width:716px;max-width:1100px;height:auto">
+<div>
+<svg viewBox="0 0 780 300" role="img" aria-labelledby="grade-title grade-desc" style="display:block;width:100%;max-width:1100px;height:auto">
 <title id="grade-title">Grade by mistakes against the line's limits and by time band</title>
 <desc id="grade-desc">Rows compare the mistake count with the line's limits; columns are the time bands Fast, Normal, Slow and Very slow. No mistakes: Easy, Good, Good, Hard. Mistakes below the limit, possible only on lines of 8 or more moves: Good, Good, Hard, Hard. At the limit: Hard in every band. Over the limit: Again in every band.</desc>
 <text x="333" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#e6edf3">Fast</text>
@@ -435,7 +421,7 @@ These reviews are the record's [test vectors](session-grading-record.html#37-tes
 <div class="scroll" role="region" aria-label="Worked grading examples; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:900px">
 
-| Vector | $M$ | Move times (ms) | $k$ | $\bar{T}$ (ms) | Band | Grade | What it shows |
+| Vector | $M$ | Move times (<span class="keep-case">ms</span>) | $k$ | $\bar{T}$ (<span class="keep-case">ms</span>) | Band | Grade | What it shows |
 |---|---|---|---|---|---|---|---|
 | 1 | 3 | 5000, 900, 1100 | 0 | 1000 | Fast | **Easy** | The slow first move does not count. |
 | 3 | 3 | 900, 20000, 1000 | 0 | 10500 | Very slow | **Hard** | On a 3-move line one long pause makes the review Very slow. |
@@ -473,8 +459,8 @@ Vectors 3 and 4 show a trade-off accepted on 2026-11-16. A 3-move line has only 
 <p class="bs-lead">If any mistake capped a review at Hard, a player who knows a long line well would still get Hard most of the time from chance slips; letting Good go up to one mistake below the limit avoids that.</p>
 
 <figure id="fig-hard-share">
-<div role="region" aria-label="Share of Hard grades caused by mistakes under two Good rules; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<svg viewBox="0 0 780 340" role="img" aria-labelledby="hard-title hard-desc" style="display:block;width:100%;min-width:716px;max-width:1100px;height:auto">
+<div>
+<svg viewBox="0 0 780 340" role="img" aria-labelledby="hard-title hard-desc" style="display:block;width:100%;max-width:1100px;height:auto">
 <title id="hard-title">Share of reviews that are Hard because of mistakes, by line length, under two Good rules</title>
 <desc id="hard-desc">Two panels, per-move recall 0.95 and 0.9. On 4- and 7-move lines both rules give the same Hard share: 17% and 26% at 0.95, 29% and 37% at 0.9. From 8 moves up, if any mistake capped the grade at Hard, the Hard share keeps rising, to 51% at 0.95 and 73% at 0.9 on 14-move lines; with Good allowed below the limit it stays between 3% and 23%. Design arithmetic, not a measurement.</desc>
 <text x="70" y="66" font-size="14" font-weight="700" fill="#e6edf3">Per-move recall r = 0.95</text>
@@ -585,12 +571,12 @@ With Good allowed up to $L(M) - 1$ mistakes, Hard marks a review that is at the 
 <p class="slide-scope">Inferred from the browser code since commit 42a6810, not observed in a session · the hints themselves are a product choice still open in the App &amp; Practice record</p>
 <!-- /slide -->
 
-## Today the board helps after a mistake and stops at the fifth missed move
+## The app's hints and its relearn prompt fit the rule
 
 <p class="bs-lead">The Repeating screen shows the expected move after each of the first four mistakes and ends the review at the fifth, saving it as Again; a finished review is graded by the rule, which already gives Again at 4 mistakes on every line.</p>
 
 <figure id="fig-relearn">
-<div role="region" aria-label="Hints and the end of a review against the mistake limits; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div>
 {{FIG_APP}}
 </div>
 <figcaption><strong>Figure 6.</strong> What the Repeating screen does after each mistake (top) and the grade a finished review gets for each mistake count and line length (rows), from <a href="session-grading-record.html#4-interaction-with-the-apps-repeating-screen">record section 4</a>. The outlined column is 4 mistakes. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
@@ -604,14 +590,23 @@ The hints do not touch the time either. A move with a mistake is not timed, so c
 
 The rule grades unassisted Repeating reviews only. Grading of guided Learning sessions is not covered and is [still open](#next).
 
-<span id="earlier-rule"></span>
+</section>
 
-<!-- fold: dead-end Why the earlier rule failed every review with a mistake -->
+<section class="card" id="earlier-rule">
+
+<!-- slide -->
+<p class="slide-eyebrow">Grading a review · the earlier rule</p>
+<p class="slide-title">The earlier rule made any mistake Again; the decided rule judges one mistake by line length</p>
+<div class="slide-main"><figure class="sg-face">{{FACE_EARLIER_W}}{{FACE_EARLIER_N}}</figure></div>
+<p class="slide-scope">Synthetic: 123,891 Repeating reviews of the 2026-11-13 run, graded by the earlier rule · human mistakes are unmeasured · the time grading differed too</p>
+<!-- /slide -->
+
+## The earlier rule failed every review with a mistake and graded time with the physical move removed
 
 <p class="bs-lead">Until commit <code>52e9535</code> on 2026-11-16, any mistake gave Again and the time per move, minus the player's physical move time, picked Easy, Good or Hard; every synthetic dataset and weight recorded before the move-recall experiment was graded this way.</p>
 
 <figure id="fig-earlier">
-<div role="region" aria-label="The earlier rule's treatment of mistakes and time; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div>
 {{FIG_EARLIER}}
 </div>
 <figcaption><strong>Figure 7.</strong> Panel A: mistakes per review in the synthetic reviews of the 2026-11-13 run, all graded by the earlier rule (<a href="session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule">record section 8.5</a>). Panel B: the earlier and the decided time boundaries on one logarithmic axis; the two rules time different things (<a href="session-grading-record.html#71-earlier-rule-superseded">record section 7.1</a>). Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
@@ -655,11 +650,18 @@ Kept unchanged without the baseline subtraction, the earlier boundaries would ha
 
 **What it graded.** Every synthetic dataset and trained weight recorded before the [move-recall experiment](move-recall.html) used this rule, and so did the app's weights until commit `fd3fe89`. Those experiments stay as results of the earlier rule. The session export cannot regrade them: its seven columns carry `accuracy` and `total_time_ms` but neither $M$, $k$ nor per-move times ([review dataset record, section 3.1](review-dataset-record.html#31-grading-inputs-in-the-export)). The rule and its evidence are in [record section 7.1](session-grading-record.html#71-earlier-rule-superseded) and [section 8.5](session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule); the [review dataset record](review-dataset-record.html#35-evidence-for-choosing-the-boundaries) owns the measurement and its per-profile shares.
 
-<!-- /fold -->
+</section>
 
-<span id="next"></span>
+<section class="card" id="next">
 
-<!-- fold: experiment What is implemented and how the thresholds will be tested -->
+<!-- slide -->
+<p class="slide-eyebrow">Grading a review · what remains open</p>
+<p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
+<div class="slide-main"><figure class="sg-face">{{FACE_CHECKS_W}}{{FACE_CHECKS_N}}</figure></div>
+<p class="slide-scope">Validation plan, not run · also open: grading of guided Learning, grading inputs in the export, which weights ship with which scheduler</p>
+<!-- /slide -->
+
+## The app and the simulator run the rule; the time values, three questions and the weights decision remain open
 
 <p class="bs-lead">The rule runs in the app and the simulator since commit <code>52e9535</code>, and training uses data graded by it; the time values wait for real browser times, and three choices around the rule are not decided.</p>
 
@@ -688,7 +690,7 @@ $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 ### How the time values will be checked
 
 <figure id="fig-checks">
-<div role="region" aria-label="Which planned check tests which boundary; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div>
 {{FIG_CHECKS}}
 </div>
 <figcaption><strong>Figure 8.</strong> The four checks of the <a href="session-grading-record.html#9-validation-plan">validation plan</a>, placed at the boundary each one tests. None has been run. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
@@ -702,8 +704,6 @@ $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 - **Check 4, the device.** Compare how often mouse and touch players land in each band. If touch players rarely reach Fast, the 1500 ms boundary measures the device, not the memory.
 
 The plan names no check for the 20000 ms cap. The simulator cannot set the time values: its times come from modelled players, not real ones ([record section 9](session-grading-record.html#9-validation-plan)). The record was written from the code at commit `d69e01d` and rechecked against the code at `54c6d0c`; the only run behind its numbers is the arithmetic script of Figures 2 and 5, with no simulation, training, app session or human measurement ([record section 10](session-grading-record.html#10-source-coverage-and-verification-limits)). [How the app is built](system-architecture.html#practice) explains the grading path the app runs.
-
-<!-- /fold -->
 
 </section>
 
