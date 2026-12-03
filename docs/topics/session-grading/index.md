@@ -711,6 +711,18 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <section class="card" id="proposal-overview">
 
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">A review grades accuracy first and speed only after a clean pass</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">PROPOSED GRADING · ONE LINE</div>
+<p class="sg-proposal-heading">Count missed positions, then choose the grade</p>
+<div class="sg-proposal-timeline"><span>Shared moves credited</span><span>Play remaining moves</span><span>Count missed positions</span><span>Choose grade</span><span>Show corrections</span></div>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
 ## A review grades accuracy first and speed only after a clean pass
 
 <p class="bs-lead"><strong>New proposal for discussion.</strong> Credit shared moves recalled in the preceding line, test the remaining moves without hints, and award one grade for the whole line.</p>
@@ -727,6 +739,19 @@ In [Figure P1](#new-rule-overview), a mistake means a position missed on the fir
 </section>
 
 <section class="card" id="proposal-shared">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">Shared moves are tested once and counted in every line that uses them</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">EXAMPLE · NINE-MOVE LINE</div>
+<p class="sg-proposal-heading">Six shared moves + three fresh moves = nine moves in the grade</p>
+<div class="sg-demo-track"><span>1 ✓</span><span>2 ✓</span><span>3 ✓</span><span>4 ✓</span><span>5 ✓</span><span>6 ✓</span><span class="sg-b">7</span><span class="sg-b">8</span><span class="sg-b">9</span></div>
+<p>✓ Credited from the preceding line · Amber moves are played now</p>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
 
 ## Shared moves are tested once and counted in every line that uses them
 
@@ -745,6 +770,23 @@ If the first missed shared move was move 4, credit moves 1–3 and restart at mo
 </section>
 
 <section class="card" id="proposal-accuracy">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The allowance grows with line length and stops at three mistakes</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">PROPOSED PASS RULE</div>
+<p class="sg-proposal-heading">Longer lines allow more missed positions before Again</p>
+<div class="sg-proposal-scroll"><table class="sg-proposal-matrix">
+<thead><tr><th>Player moves</th><th>Maximum misses for a pass</th><th>Review ends Again</th></tr></thead>
+<tbody><tr><th>1–4</th><td class="sg-grade-blue">0</td><td class="sg-grade-stop">1st miss</td></tr>
+<tr><th>5–9</th><td class="sg-grade-hard">1</td><td class="sg-grade-stop">2nd miss</td></tr>
+<tr><th>10–14</th><td class="sg-grade-hard">2</td><td class="sg-grade-stop">3rd miss</td></tr>
+<tr><th>15 or more</th><td class="sg-grade-hard">3</td><td class="sg-grade-stop">4th miss</td></tr></tbody></table></div>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
 
 ## The allowance grows with line length and stops at three mistakes
 
@@ -768,6 +810,18 @@ In [Figure P3](#new-rule-limits), the nine-move example allows one missed positi
 
 <section class="card" id="proposal-timing">
 
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">Only fresh correct moves contribute to the average response time</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">PROPOSED TIMING · NINE-MOVE EXAMPLE</div>
+<p class="sg-proposal-heading">Two fresh correct answers provide the average</p>
+<div class="sg-proposal-timeline"><span>Moves 1–6 · credited · no time</span><span>Move 7 · first fresh turn · excluded</span><span>Move 8 · correct · timed</span><span>Move 9 · correct · timed</span></div>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
 ## Only fresh correct moves contribute to the average response time
 
 <p class="bs-lead">Measure the time for a player's first-try correct moves after the first fresh move. Credited moves, wrong moves and retries contribute no time.</p>
@@ -784,6 +838,22 @@ In [Figure P6](#new-rule-timing), an interruption is limited by capping each tim
 </section>
 
 <section class="card" id="proposal-grades">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">A clean fast review is Easy; a passed review with mistakes is Hard</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">GRADE DECISION</div>
+<p class="sg-proposal-heading">One missed move in the nine-move example gives Hard</p>
+<div class="sg-proposal-scroll"><table class="sg-proposal-matrix">
+<thead><tr><th>Outcome</th><th>Fast average below 1.5 s</th><th>Average 1.5 s or more</th></tr></thead>
+<tbody><tr><th>No mistakes</th><td class="sg-grade-blue">Easy</td><td class="sg-grade-good">Good</td></tr>
+<tr><th>Within allowance with mistakes</th><td class="sg-grade-hard">Hard</td><td class="sg-grade-hard">Hard</td></tr>
+<tr><th>Above allowance or voluntary stop</th><td class="sg-grade-stop">Again</td><td class="sg-grade-stop">Again</td></tr></tbody></table></div>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
 
 ## A clean fast review is Easy; a passed review with mistakes is Hard
 
@@ -806,6 +876,18 @@ For [Figure P4](#new-rule-grades), average only fresh moves that were right on t
 
 <section class="card" id="proposal-result">
 
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The saved grade updates the line before corrections are shown</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">AFTER THE REVIEW</div>
+<p class="sg-proposal-heading">See the answer, then return when the line is due</p>
+<div class="sg-proposal-timeline"><span>Grade saved</span><span>Missed moves shown</span><span>Next review scheduled</span><span>Two Agains in a row → study</span></div>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
+
 ## The saved grade updates the line before corrections are shown
 
 <p class="bs-lead">Each completed or stopped review records one grade for its own line. FSRS uses that grade and its existing memory state to schedule the next review.</p>
@@ -822,6 +904,23 @@ For [Figure P4](#new-rule-grades), average only fresh moves that were right on t
 </section>
 
 <section class="card" id="proposal-comparison">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The new rule changes the allowance and reserves speed for clean reviews</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">CURRENT RULE · PROPOSED RULE</div>
+<p class="sg-proposal-heading">The same first-try results can produce a different grade</p>
+<div class="sg-proposal-scroll"><table class="sg-proposal-matrix">
+<thead><tr><th>One line · player moves</th><th>Mistakes</th><th>Today</th><th>Proposed</th></tr></thead>
+<tbody><tr><th>4 moves</th><td>1</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-stop">Again</td></tr>
+<tr><th>9 moves · fast</th><td>1</td><td class="sg-grade-good">Good</td><td class="sg-grade-hard">Hard</td></tr>
+<tr><th>9 moves</th><td>2</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-stop">Again</td></tr>
+<tr><th>10 moves</th><td>2</td><td class="sg-grade-hard">Hard</td><td class="sg-grade-hard">Hard</td></tr></tbody></table></div>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
 
 ## The new rule changes the allowance and reserves speed for clean reviews
 
@@ -844,6 +943,18 @@ For [Figure P4](#new-rule-grades), average only fresh moves that were right on t
 </section>
 
 <section class="card" id="proposal-validation">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The proposed thresholds need verification before they can guide scheduling</p>
+<div class="slide-main"><figure class="sg-proposal-visual">
+<div class="sg-proposal-label">PROPOSAL · EVALUATION PLAN</div>
+<p class="sg-proposal-heading">Trace the same review through both rules, then check future reviews</p>
+<div class="sg-proposal-timeline"><span>Record first attempts and times</span><span>Calculate both grades</span><span>Compare results by line length</span><span>Check the next review</span></div>
+
+</figure></div>
+<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<!-- /slide -->
 
 ## The proposed thresholds need verification before they can guide scheduling
 
