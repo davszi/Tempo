@@ -9,9 +9,21 @@ page_css = ["build-sheet.css", "session-grading/session-grading.css"]
 math = true
 +++
 
-<!-- tab: Grading today -->
+<!-- tab: How grading works today -->
 
 # Grading a review
+
+<section class="card" id="today-overview">
+
+## How grading works today
+
+<p class="bs-lead">You finish one Alekhine variation and select another. Today you play the second line from its first move, even when six moves are shared.</p>
+
+<ol class="sg-journey"><li><strong>Start at move 1</strong><span>Play all nine White moves in the second variation.</span></li><li><strong>Miss and retry</strong><span>The board shows the expected move. Several wrong tries at the same position count as one mistake.</span></li><li><strong>Finish and grade</strong><span>Count missed positions and time the eligible correct moves. Two misses can still earn Hard on this line.</span></li></ol>
+
+A third distinct miss settles the grade as Again. Today the review can continue until the line ends or the fifth missed position. [Follow the same line under the proposal](#proposal-overview).
+
+</section>
 
 <section class="card" id="rule">
 
@@ -695,7 +707,55 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 </section>
 
-<!-- tab: Proposed changes to grading -->
+<!-- tab: What we propose to change -->
+
+<section class="card" id="proposal-overview">
+
+## What would change in a graded review?
+
+<p class="bs-lead">Take the same nine-move line. Under the proposed review, the six shared moves you just recalled can count toward the next test.</p>
+
+<ol class="sg-journey"><li><strong>Start at the split</strong><span>Begin with the knight move where the two variations diverge.</span></li><li><strong>Try from memory</strong><span>A wrong move comes back. Retry without an arrow or a revealed answer.</span></li><li><strong>Grade, then correct</strong><span>Save one grade and show the missed positions. After repeated failed reviews the line returns to study.</span></li></ol>
+
+**David’s redesign** specifies shared-move credit, unhinted retries and corrections after the review. **The team still needs to decide** how the shorter test earns its grade and when to end it. The worked proposal below uses the whole line for the mistake allowance, times fresh answers, and stops when a pass becomes impossible. [Team plan, R20–R23 and W4](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md)
+
+</section>
+
+<section class="card" id="shared-moves">
+
+## Shared-move proposal: where the two lines split
+
+<p class="bs-lead">In the proposed review, six opening moves you just played correctly can count toward a second line. You play from the point where the variations split.</p>
+
+<figure class="sg-example" id="proposal-fork">
+<div class="sg-fork-view"><div class="sg-board" role="img" aria-label="Board after 6...Nc6, White at the bottom. Marked squares e3 and f3 are the destinations of the two variations."><span class="sg-light">&#9820;</span><span class="sg-dark"></span><span class="sg-light">&#9821;</span><span class="sg-dark">&#9819;</span><span class="sg-light">&#9818;</span><span class="sg-dark">&#9821;</span><span class="sg-light"></span><span class="sg-dark">&#9820;</span>
+<span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light"></span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span>
+<span class="sg-light"></span><span class="sg-dark">&#9822;</span><span class="sg-light">&#9822;</span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
+<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span>
+<span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
+<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark sg-target">e3</span><span class="sg-light sg-target">f3</span><span class="sg-dark"></span><span class="sg-light"></span>
+<span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span>
+<span class="sg-dark">&#9814;</span><span class="sg-light">&#9816;</span><span class="sg-dark">&#9815;</span><span class="sg-light">&#9813;</span><span class="sg-dark">&#9812;</span><span class="sg-light">&#9815;</span><span class="sg-dark">&#9816;</span><span class="sg-light">&#9814;</span></div><div><strong>White to move after 6...Nc6</strong><p>Line A: bishop from c1 to <b>e3</b>.</p><p>Line B: knight from g1 to <b>f3</b>.</p><p>The marked squares show where the two lines diverge. Start the second test here if all six shared moves were correct.</p></div></div>
+<div class="sg-shared-demo" aria-label="Two chess lines share their first six moves">
+<div class="sg-demo-title">Line A · already reviewed</div>
+<div class="sg-demo-track"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="sg-a">7.Be3</span></div>
+<p>You played moves 1–6 correctly on your first try. Line A continues with the bishop.</p>
+<div class="sg-demo-title">Line B · your next review</div>
+<div class="sg-demo-track"><span>1 ✓</span><span>2 ✓</span><span>3 ✓</span><span>4 ✓</span><span>5 ✓</span><span>6 ✓</span><span class="sg-b">7.Nf3</span><span class="sg-b">8.e6</span><span class="sg-b">9.c5</span></div>
+<p><strong>✓ Credited:</strong> moves 1–6. <strong>Play now:</strong> moves 7–9, starting with the knight.</p>
+</div>
+<figcaption><strong>Figure P4.</strong> Two Alekhine Defense lines share their first six White moves. At move seven, Tartakower continues with the bishop (Be3) and Ilyin-Zhenevsky with the knight (Nf3). Source: <a href="session-grading-record.html#proposal-examples">catalog lines and example inputs</a>.</figcaption>
+</figure>
+
+**Which row do I use?** In [Figure P4](#proposal-fork), six credited moves plus three played now make **nine**. Use the **8–12 row** in [Figure P1](#proposal-limits). If you miss move 7 and then finish correctly, you have **one mistake in nine moves**. Counting only the three new moves would give zero allowance and turn the same slip into Again.
+
+The [team redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) specifies credit for shared correct moves. Our proposal is to replay from the first shared move missed on the first try, keep the whole-line allowance, and exclude the first fresh move from timing.
+For example, if you missed shared move 4 on the first try, replay moves 4–6 and then 7–9. Only moves 1–3 are credited. Use the Normal band if no eligible times remain.
+
+**Early first review:** if it is due tomorrow and you complete a graded review today, the proposed flow saves today’s grade and updates the next review date. The early-review change on main already supports this flow.
+
+
+</section>
 
 <section class="card" id="mistake-allowance">
 
@@ -759,41 +819,5 @@ For the one-miss row in [Figure P3](#proposal-score), an average of **1 second**
 <span id="after-grade"></span><span id="proposal-return"></span>
 
 **After Again:** see the missed moves and their correct answers. The redesign suggests scheduling another review after one failed test, and returning to Learning for one study session after two consecutive failed tests. Two misses *in one test* can still earn Hard, as the highlighted row shows.
-
-</section>
-
-<section class="card" id="shared-moves">
-
-## Shared-move proposal: where the two lines split
-
-<p class="bs-lead">In the proposed review, six opening moves you just played correctly can count toward a second line. You play from the point where the variations split.</p>
-
-<figure class="sg-example" id="proposal-fork">
-<div class="sg-fork-view"><div class="sg-board" role="img" aria-label="Board after 6...Nc6, White at the bottom. Marked squares e3 and f3 are the destinations of the two variations."><span class="sg-light">&#9820;</span><span class="sg-dark"></span><span class="sg-light">&#9821;</span><span class="sg-dark">&#9819;</span><span class="sg-light">&#9818;</span><span class="sg-dark">&#9821;</span><span class="sg-light"></span><span class="sg-dark">&#9820;</span>
-<span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light"></span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span>
-<span class="sg-light"></span><span class="sg-dark">&#9822;</span><span class="sg-light">&#9822;</span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
-<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span>
-<span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
-<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark sg-target">e3</span><span class="sg-light sg-target">f3</span><span class="sg-dark"></span><span class="sg-light"></span>
-<span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span>
-<span class="sg-dark">&#9814;</span><span class="sg-light">&#9816;</span><span class="sg-dark">&#9815;</span><span class="sg-light">&#9813;</span><span class="sg-dark">&#9812;</span><span class="sg-light">&#9815;</span><span class="sg-dark">&#9816;</span><span class="sg-light">&#9814;</span></div><div><strong>White to move after 6...Nc6</strong><p>Line A: bishop from c1 to <b>e3</b>.</p><p>Line B: knight from g1 to <b>f3</b>.</p><p>The marked squares show where the two lines diverge. Start the second test here if all six shared moves were correct.</p></div></div>
-<div class="sg-shared-demo" aria-label="Two chess lines share their first six moves">
-<div class="sg-demo-title">Line A · already reviewed</div>
-<div class="sg-demo-track"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="sg-a">7.Be3</span></div>
-<p>You played moves 1–6 correctly on your first try. Line A continues with the bishop.</p>
-<div class="sg-demo-title">Line B · your next review</div>
-<div class="sg-demo-track"><span>1 ✓</span><span>2 ✓</span><span>3 ✓</span><span>4 ✓</span><span>5 ✓</span><span>6 ✓</span><span class="sg-b">7.Nf3</span><span class="sg-b">8.e6</span><span class="sg-b">9.c5</span></div>
-<p><strong>✓ Credited:</strong> moves 1–6. <strong>Play now:</strong> moves 7–9, starting with the knight.</p>
-</div>
-<figcaption><strong>Figure P4.</strong> Two Alekhine Defense lines share their first six White moves. At move seven, Tartakower continues with the bishop (Be3) and Ilyin-Zhenevsky with the knight (Nf3). Source: <a href="session-grading-record.html#proposal-examples">catalog lines and example inputs</a>.</figcaption>
-</figure>
-
-**Which row do I use?** In [Figure P4](#proposal-fork), six credited moves plus three played now make **nine**. Use the **8–12 row** in [Figure P1](#proposal-limits). If you miss move 7 and then finish correctly, you have **one mistake in nine moves**. Counting only the three new moves would give zero allowance and turn the same slip into Again.
-
-The [team redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) specifies credit for shared correct moves. Our proposal is to replay from the first shared move missed on the first try, keep the whole-line allowance, and exclude the first fresh move from timing.
-For example, if you missed shared move 4 on the first try, replay moves 4–6 and then 7–9. Only moves 1–3 are credited. Use the Normal band if no eligible times remain.
-
-**Early first review:** if it is due tomorrow and you complete a graded review today, the proposed flow saves today’s grade and updates the next review date. The early-review change on main already supports this flow.
-
 
 </section>

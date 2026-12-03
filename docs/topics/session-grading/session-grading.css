@@ -47,3 +47,10 @@ svg.sgv .g-m {font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;}
 
 .sg-fork-view {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1rem;margin-bottom:1rem}
 @media(max-width:720px){.sg-fork-view{grid-template-columns:1fr}}
+
+.sg-journey {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:0;list-style:none;counter-reset:step}
+.sg-journey li {counter-increment:step;border-top:3px solid #7990a0;padding:.8rem;background:rgba(123,145,158,.1)}
+#proposal-overview .sg-journey li {border-color:#398f84;background:rgba(53,169,154,.12)}
+.sg-journey li::before {content:counter(step);display:inline-block;margin-right:.5rem;font-weight:700}
+.sg-journey span {display:block;margin-top:.4rem}
+@media(max-width:720px){.sg-journey{grid-template-columns:1fr}}
