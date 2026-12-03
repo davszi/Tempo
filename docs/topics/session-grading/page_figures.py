@@ -72,7 +72,7 @@ def svg(w, h, body, label, cls="", fid=None, title=None, desc=None, minw=None):
     """Chapter figures get title/desc ids; slide faces get an aria-label and no ids."""
     c = f' class="sgv {cls}"' if cls else ' class="sgv"'
     if fid:
-        style = f' style="display:block;width:100%;min-width:{minw}px;max-width:1100px;height:auto"' if minw else ' style="display:block;width:100%;height:auto"'
+        style = f' style="display:block;width:100%;max-width:1100px;height:auto"' if minw else ' style="display:block;width:100%;height:auto"'
         head = f'<title id="{fid}-title">{escape(title)}</title><desc id="{fid}-desc">{escape(desc)}</desc>'
         return f'<svg viewBox="0 0 {w} {h}"{c} role="img" aria-labelledby="{fid}-title {fid}-desc"{style}>{head}{body}</svg>'
     return f'<svg viewBox="0 0 {w} {h}"{c} role="img" aria-label="{escape(label)}">{body}</svg>'
@@ -713,7 +713,187 @@ def fig_checks_narrow():
     return svg(W, H, "".join(b), label, "sg-n")
 
 
+def proposal_tile(x, y, w, h, label, color, detail=None, dashed=False):
+    box = R(x, y, w, h, fill=color, stroke=color, op=0.1, rx=7,
+            dash="5 4" if dashed else None)
+    middle = x + w / 2
+    if detail:
+        return (box + T(middle, y + h / 2 - 2, label, 20, INK, "middle", 700)
+                + T(middle, y + h / 2 + 20, detail, 16, SUB, "middle"))
+    return box + T(middle, y + h / 2 + 6, label, 19, INK, "middle", 600)
+
+
+def proposal_overview():
+    b = [T(12, 27, "THREE REVIEWS OF A NINE-MOVE LINE", 17, DIM, mono=True),
+         T(490, 27, "1 · MISTAKES", 17, WARM, mono=True),
+         T(755, 27, "2 · TIME", 17, ACC, mono=True),
+         T(993, 27, "GRADE", 17, DIM, "middle", mono=True)]
+    rows = [("ftttttttt", "All nine right on the first try", "0 missed", "Clean review", "1.0 s average", "Fast", "Easy"),
+            ("ftxtttttt", "Move 3 took a retry", "1 missed", "At the allowance", "Skip timing", "Accuracy decides", "Hard"),
+            ("ftxtx", "Test stops at move 5", "2 missed", "Over the allowance", "Skip timing", "Review ends", "Again")]
+    for i, (moves, note, count, limit, time, band, grade) in enumerate(rows):
+        y = 88 + 110 * i
+        for j in range(9):
+            x = 26 + 46 * j
+            b.append(move_dot(x, y, 15, moves[j]) if j < len(moves) else L(x-7, y, x+7, y, DIM))
+        b.extend([T(12, y+42, note, 17, SUB), arrow(426, y, 476),
+                  proposal_tile(480, y-32, 206, 64, count, ALERT if grade == "Again" else WARM, limit),
+                  arrow(690, y, 722), proposal_tile(726, y-32, 182, 64, time, ACC if i == 0 else DIM, band, i != 0),
+                  arrow(911, y, 943), pill(946, y-23, 96, 46, grade, 20)])
+    b.append(T(12, 383, "Dashed circle = first turn (untimed)     × = missed position     – = unplayed", 17, SUB))
+    return svg(1050, 400, "".join(b), "Nine moves allow one miss. A clean one-second average earns Easy, one miss earns Hard, and a second miss ends the review as Again.")
+
+
+def proposal_accuracy():
+    from math import comb
+    b = [L(65, 23, 102, 23, DIM, 3, "6 4"), T(111, 29, "Any miss ends the review", 17, SUB),
+         L(375, 23, 413, 23, ACC, 4), T(422, 29, "Proposed allowance", 17, INK, weight=700)]
+    lengths = range(1, 17)
+    x = lambda m: 65 + (m-1)*45
+    y = lambda p: 312-250*p
+    for a, z, limit in [(1,4,0),(5,9,1),(10,14,2),(15,16,3)]:
+        left, right = max(52,x(a)-22), min(758,x(z)+22)
+        b.extend([R(left, 59, right-left, 254, SUB, op=0.035 if limit%2 else 0.075),
+                  T((left+right)/2, 83, str(limit), 24, ACC, "middle", 700)])
+    for pct in range(0, 81, 20):
+        yy = y(pct/100)
+        b.extend([L(53,yy,758,yy,LINE,1), T(48,yy+5,f"{pct}%",15,SUB,"end")])
+    for baseline, color in [(True,DIM),(False,ACC)]:
+        prev = None
+        for m in lengths:
+            limit = 0 if baseline else min(3,m//5)
+            p = sum(comb(m,k)*0.1**k*0.9**(m-k) for k in range(limit+1,m+1))
+            point = (x(m),y(p))
+            if prev:
+                b.append(L(*prev,*point,color,2 if baseline else 4,"6 4" if baseline else None))
+            if not baseline:
+                b.append(C(*point,4.5,ACC))
+            prev = point
+    for m in [1,4,5,9,10,14,15,16]:
+        b.append(T(x(m),339,str(m),15,SUB,"middle"))
+    b.extend([T(410,369,"Player moves in the line",18,SUB,"middle"),
+              T(788,85,"0 → 3",38,ACC,weight=700),T(788,113,"allowed misses",18,SUB),
+              T(788,173,"34%",36,INK,weight=700),T(788,200,"Again on 4 moves",18,SUB),
+              T(788,259,"8%",36,ACC,weight=700),T(788,286,"Again on 5 moves",18,SUB),
+              T(55,399,"Model: each fresh move independently has a 10% chance of a miss. No shared credit.",16,DIM)])
+    return svg(1050,415,"".join(b),"Modeled probability of Again. With independent 10% misses, moving from four to five moves introduces one allowed miss and reduces Again from 34% to 8%.")
+
+
+def proposal_time(checks=False):
+    # Place marks on a logarithmic scale, shared by timing and validation.
+    x = lambda t: 45 + 960 * (log10(t)-log10(400))/(log10(40000)-log10(400))
+    a, edge, cap, end = [x(t) for t in (400,1500,20000,40000)]
+    y = 66 if checks else 215
+    b = []
+    for left,right,label,col in [(a,edge,"Fast",BLUE),(edge,cap,"Normal",ACC),(cap,end,"Capped",DIM)]:
+        b.extend([R(left,y,right-left,60,fill=col,stroke=col,op=.13,dash="4 3" if col==DIM else None),
+                  T((left+right)/2,y+38,label,21,INK,"middle",700)])
+    for value,label in [(edge,"1.5 s"),(cap,"20 s cap")]:
+        b.extend([L(value,y-8,value,y+68,INK),T(value,y-16 if checks else y+91,label,17,INK,"middle",700)])
+    if checks:
+        for left,top,w,title,detail,col,target in [
+            (24,205,280,"1 · Accuracy","Replay 4/5 and 9/10 moves",VIO,None),
+            (361,160,285,"2 · Speed boundary","Test 1,499 and 1,500 ms",ACC,edge),
+            (710,160,313,"3 · Long pauses","Replay 20 s and 30 s turns",WARM,cap),
+            (361,275,285,"4 · Next review","Compare errors after Easy / Good",ACC,None)]:
+            if target is not None:
+                b.extend([L(left+w/2,top,left+w/2,top-17,col),L(left+w/2,top-17,target,top-17,col),varrow(target,top-17,y+61,col)])
+            b.append(proposal_tile(left,top,w,74,title,col,detail))
+        b.append(T(25,390,"Planned checks · collect mouse and touch timings before calibrating the boundary.",17,SUB))
+    else:
+        for j in range(6):
+            b.append(C(46+22*j,49,8,ACC,ACC,1,0.2))
+        b.extend([T(30,82,"Six credited moves",16,SUB), move_dot(241,49,10,"f"),T(194,82,"First fresh turn",16,SUB),
+                  T(30,109,"These seven turns supply no time.",17,DIM),
+                  T(400,62,"Two eligible turns: 1 s and 30 s",21,INK,weight=700),
+                  T(400,92,"Cap the second at 20 s. Mean = (1 + 20) / 2 = 10.5 s.",18,SUB),
+                  T(x(10500)-12,164,"10.5 s → Good",19,ACC,"end",700),
+                  varrow(x(10500),138,y,INK),C(x(30000),144,10,stroke=WARM),
+                  L(cap,144,x(30000)-10,144,WARM),C(cap,144,8,WARM),
+                  T(cap,119,"30 s counts as 20 s",16,WARM,"middle"),
+                  T(45,356,"Clean review · under 1.5 s earns Easy. Exactly 1.5 s or an empty timing sample earns Good.",18,SUB)])
+    return svg(1050,410,"".join(b),"Planned boundary checks for accuracy, timing and next-review outcomes." if checks else "Six shared moves and the first fresh move are untimed. A one-second turn and a thirty-second turn yield a capped mean of 10.5 seconds and Good.")
+
+
+def proposal_matrix():
+    b = []
+    for j, (name, detail) in enumerate([("Fast","< 1.5 s"),("Normal","≥ 1.5 s"),("No timed moves","Fallback")]):
+        cx = 378+253*j
+        b.extend([T(cx,35,name,22,INK,"middle",700),T(cx,60,detail,17,SUB,"middle")])
+    for i, (label, sub, grades) in enumerate([
+            ("Clean finish","0 missed positions",("Easy","Good","Good")),
+            ("Within allowance","1 or more misses",("Hard",)*3),
+            ("Over allowance","Test ends immediately",("Again",)*3),
+            ("Player stops","Chooses “I don’t know”",("Again",)*3)]):
+        y=83+i*76
+        b.extend([T(15,y+26,label,21,INK,weight=700),T(15,y+50,sub,16,SUB)])
+        for j,g in enumerate(grades):
+            b.append(proposal_tile(254+253*j,y,245,64,g,GRADE[g]))
+    return svg(1050,392,"".join(b),"Clean reviews earn Easy when fast and Good otherwise. Passing with any misses earns Hard. Exceeding the allowance or stopping earns Again.")
+
+
+def proposal_shared():
+    b=[R(62,12,20,14,DIM),T(92,25,"Whole line graded",18,SUB),R(322,12,20,14,ACC),T(352,25,"Fresh moves played",18,INK,weight=700)]
+    for v in (0,3,6,9):
+        yy=303-v*22
+        b.extend([L(58,yy,704,yy,LINE,1),T(46,yy+5,str(v),17,SUB,"end")])
+    for j,(name,fresh) in enumerate([("No shared moves",9),("First 3 credited",6),("First 6 credited",3)]):
+        cx=160+217*j
+        for k,(value,col) in enumerate([(9,DIM),(fresh,ACC)]):
+            left=cx-47+50*k
+            b.extend([R(left,303-value*22,43,value*22,col),T(left+21,294-value*22,str(value),19,col,"middle",700)])
+        b.append(T(cx,335,name,16,SUB,"middle"))
+    b.extend([T(750,97,"6 credited",35,ACC,weight=700),T(750,125,"from the previous line",17,SUB),
+              T(750,195,"3 fresh",35,INK,weight=700),T(750,222,"played after the split",17,SUB),
+              T(750,286,"1 miss allowed",26,WARM,weight=700),T(750,313,"across the nine moves",17,SUB),
+              T(58,381,"Only a consecutive first-try prefix carries over. A miss at move 4 leaves six fresh moves.",17,SUB)])
+    return svg(1050,402,"".join(b),"Nine-move examples. Crediting zero, three or six consecutive moves leaves nine, six or three fresh moves. The nine-move allowance stays one.")
+
+
+def proposal_result():
+    b=[T(12,36,"REPEATING SCREEN",17,VIO,mono=True)]
+    for j,(txt,detail,col) in enumerate([("First miss","Count once",VIO),("Retry","Same position",VIO),("Over limit","Save Again",ALERT),("After saving","Show corrections",ACC)]):
+        b.append(proposal_tile(207+208*j,9,198,61,txt,col,detail))
+    b.append(T(13,105,"DISTINCT MISSES",16,DIM,mono=True))
+    for j in range(5):
+        b.append(T(290+166*j,106,str(j),22,INK,"middle",700))
+    for i,name in enumerate(["1–4 moves","5–9 moves","10–14 moves","15+ moves"]):
+        y=123+55*i
+        b.append(T(12,y+31,name,19,INK,weight=700))
+        for misses in range(5):
+            label=("Easy / Good" if not misses else "Hard" if misses<=i else "Save Again" if misses==i+1 else "Unreached")
+            color={"Easy / Good":BLUE,"Hard":WARM,"Save Again":ALERT,"Unreached":DIM}[label]
+            b.append(proposal_tile(211+166*misses,y,157,47,label,color,dashed=label=="Unreached"))
+    b.extend([T(12,373,"Early or due: save one grade and update the schedule. Two consecutive Agains send the line to Learning.",17,SUB)])
+    return svg(1050,394,"".join(b),"Stop on the first, second, third or fourth distinct miss for lengths 1–4, 5–9, 10–14 or 15+. Retries of a missed position do not add another miss.")
+
+
+def proposal_comparison():
+    cases=[("4 moves","1 miss","Hard","Again"),("9 moves","1 miss · fast","Good","Hard"),("9 moves","2 misses","Hard","Again"),("10 moves","2 misses","Hard","Hard")]
+    b=[T(15,31,"FOUR WORKED REVIEWS",17,DIM,mono=True)]
+    for left,width,label,col in [(15,753,"3 grades change",ALERT),(768,251,"1 stays Hard",ACC)]:
+        b.extend([R(left,75,width,59,col,op=.38),T(left+width/2,112,label,21,INK,"middle",700)])
+    b.extend([L(16,60,767,60,ALERT,2),L(16,60,16,69,ALERT,2),L(767,60,767,69,ALERT,2),
+              T(14,270,"Today",20,INK,weight=700),T(14,341,"Proposed",20,INK,weight=700)])
+    for j,(name,detail,old,new) in enumerate(cases):
+        x=173+215*j
+        b.extend([T(x+102,191,name,20,INK,"middle",700),T(x+102,216,detail,17,SUB,"middle"),
+                  proposal_tile(x,236,204,55,old,GRADE[old]),proposal_tile(x,307,204,55,new,GRADE[new])])
+    return svg(1050,383,"".join(b),"Four illustrative cases, not population rates. Hard becomes Again for one miss in four or two in nine. Fast with one miss in nine changes from Good to Hard. Two in ten stays Hard.")
+
+
+
+
 FIGS = {
+    "PROP_OVERVIEW": proposal_overview,
+    "PROP_ACCURACY": proposal_accuracy,
+    "PROP_TIMING": proposal_time,
+    "PROP_GRADES": proposal_matrix,
+    "PROP_SHARED": proposal_shared,
+    "PROP_RESULT": proposal_result,
+    "PROP_COMPARISON": proposal_comparison,
+    "PROP_VALIDATION": lambda: proposal_time(True),
+
     "FIG_RULE": lambda: fig_rule_wide("fig-rule-svg"),
     "FACE_RULE_W": fig_rule_wide,
     "FACE_RULE_N": fig_rule_narrow,

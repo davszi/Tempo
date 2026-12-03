@@ -79,3 +79,9 @@ svg.sgv .g-m {font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;}
 .sg-proposal-visual .sg-attempts>div {border:1px solid #a68aca;border-radius:.35rem;margin:.35rem 0}
 .sg-proposal-visual .sg-attempts>div.sg-stop {border:2px solid #ff7b72}
 .sg-proposal-visual .sg-demo-track span {font-weight:700}
+
+/* Match the Today drawings at slide size. Keep fine labels legible on phones. */
+.slide-face .sg-prop-face {display:block!important;min-width:0}
+.sg-prop-pan {width:100%;max-width:100%;overflow-x:auto}
+.sg-prop-pan svg.sgv {display:block;width:100%;height:auto;min-width:690px}
+.sg-prop-pan:focus-visible {outline:2px solid #39d2c0;outline-offset:-2px}
