@@ -744,7 +744,9 @@ The team plan specifies shared-move credit, unhinted retries and corrections. Th
 
 <p class="bs-lead">In the proposed review, six opening moves you just played correctly can count toward a second line. You play from the point where the variations split.</p>
 
-<figure class="sg-example" id="proposal-fork">
+<figure class="sg-example sg-proposal-visual" id="proposal-fork">
+<div class="sg-proposal-label">SHARED MOVES · TWO VARIATIONS</div>
+<p class="sg-proposal-heading">Six correct moves carry forward; the new variation starts at move 7</p>
 <div class="sg-fork-view"><div class="sg-board" role="img" aria-label="Board after 6...Nc6, White at the bottom. Marked squares e3 and f3 are the destinations of the two variations."><span class="sg-light">&#9820;</span><span class="sg-dark"></span><span class="sg-light">&#9821;</span><span class="sg-dark">&#9819;</span><span class="sg-light">&#9818;</span><span class="sg-dark">&#9821;</span><span class="sg-light"></span><span class="sg-dark">&#9820;</span>
 <span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light"></span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span>
 <span class="sg-light"></span><span class="sg-dark">&#9822;</span><span class="sg-light">&#9822;</span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
@@ -780,7 +782,9 @@ For example, if you missed shared move 4 on the first try, replay moves 4–6 an
 
 <p class="bs-lead">Count your own moves in the whole line. Find that length in the first column. The middle column tells you how many different moves you can miss and still pass.</p>
 
-<figure id="proposal-limits" class="sg-example">
+<figure id="proposal-limits" class="sg-example sg-proposal-visual">
+<div class="sg-proposal-label">FULL-LINE MISTAKE ALLOWANCE</div>
+<p class="sg-proposal-heading">The first miss above the line’s limit ends the test as Again</p>
 <table class="sg-limits"><thead><tr><th scope="col">Your moves in the line</th><th scope="col">Still possible to pass</th><th scope="col">Grade becomes Again</th></tr></thead><tbody>
 <tr><th scope="row">1–3</th><td>0 misses</td><td>1st miss</td></tr>
 <tr><th scope="row">4–7</th><td>1 miss</td><td>2nd miss</td></tr>
@@ -800,7 +804,9 @@ In the highlighted row of [Figure P1](#proposal-limits), the second missed move 
 
 <p class="bs-lead">Yes, while you are within the allowance. The proposed test returns the piece to its square and lets you retry without showing the answer. One position can add only one mistake.</p>
 
-<figure class="sg-example" id="proposal-stop">
+<figure class="sg-example sg-proposal-visual" id="proposal-stop">
+<div class="sg-proposal-label">NINE-MOVE LINE · LIMIT 2</div>
+<p class="sg-proposal-heading">Repeated guesses at one position count as one mistake</p>
 <div class="sg-attempts">
 <div><b>Move 7 · first try</b><span>Wrong move. Try again.</span><strong>1 mistake</strong></div>
 <div><b>Move 7 · second try</b><span>Wrong again at the same position.</span><strong>Still 1</strong></div>
@@ -821,7 +827,9 @@ In [Figure P2](#proposal-stop), the player gets move 8 right on retry before rea
 
 <p class="bs-lead">First count the missed moves. Check speed only where it can change the result. Hard, Good and Easy are passes.</p>
 
-<figure class="sg-example" id="proposal-score">
+<figure class="sg-example sg-proposal-visual" id="proposal-score">
+<div class="sg-proposal-label">GRADE A NINE-MOVE LINE</div>
+<p class="sg-proposal-heading">Mistakes decide first; time selects the grade when it matters</p>
 <table class="sg-limits"><thead><tr><th scope="col">Misses on our 9-move line</th><th scope="col">Your grade</th></tr></thead><tbody>
 <tr><th scope="row">0</th><td><b>Easy</b> if fast, <b>Good</b> if normal or slow, <b>Hard</b> if very slow.</td></tr>
 <tr><th scope="row">1</th><td><b>Good</b> if fast or normal, <b>Hard</b> if slow or very slow.</td></tr>
