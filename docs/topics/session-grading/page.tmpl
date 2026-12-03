@@ -717,7 +717,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <ol class="sg-journey"><li><strong>Start at the split</strong><span>Begin with the knight move where the two variations diverge.</span></li><li><strong>Try from memory</strong><span>A wrong move comes back. Retry without an arrow or a revealed answer.</span></li><li><strong>Grade, then correct</strong><span>Save one grade and show the missed positions. After repeated failed reviews the line returns to study.</span></li></ol>
 
-**David’s redesign** specifies shared-move credit, unhinted retries and corrections after the review. **The team still needs to decide** how the shorter test earns its grade and when to end it. The worked proposal below uses the whole line for the mistake allowance, times fresh answers, and stops when a pass becomes impossible. [Team plan, R20–R23 and W4](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md)
+**The proposal** specifies shared-move credit, unhinted retries and corrections after the review. **The team still needs to decide** how the shorter test earns its grade and when to end it. The worked proposal below uses the whole line for the mistake allowance, times fresh answers, and stops when a pass becomes impossible. [Team plan, R20–R23 and W4](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md)
 
 </section>
 
