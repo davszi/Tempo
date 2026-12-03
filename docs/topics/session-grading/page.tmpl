@@ -711,7 +711,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <section class="card" id="proposal-overview">
 
-## What would change in a graded review?
+## A review carries shared moves forward and grades each line separately
 
 <p class="bs-lead">Take the same nine-move line. Under the proposed review, the six shared moves you just recalled can count toward the next test.</p>
 
@@ -723,7 +723,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <section class="card" id="shared-moves">
 
-## Shared-move proposal: where the two lines split
+## Correct shared moves carry forward to the next variation
 
 <p class="bs-lead">In the proposed review, six opening moves you just played correctly can count toward a second line. You play from the point where the variations split.</p>
 
@@ -759,7 +759,7 @@ For example, if you missed shared move 4 on the first try, replay moves 4–6 an
 
 <section class="card" id="mistake-allowance">
 
-## How many moves can I miss and still pass?
+## The full line sets the mistake allowance
 
 <p class="bs-lead">Count your own moves in the whole line. Find that length in the first column. The middle column tells you how many different moves you can miss and still pass.</p>
 
@@ -779,7 +779,7 @@ In the highlighted row of [Figure P1](#proposal-limits), the second missed move 
 
 <section class="card" id="stop-review">
 
-## Can I try the same move again?
+## Unhinted retries count once per missed position
 
 <p class="bs-lead">Yes, while you are within the allowance. The proposed test returns the piece to its square and lets you retry without showing the answer. One position can add only one mistake.</p>
 
@@ -800,7 +800,7 @@ In [Figure P2](#proposal-stop), the player gets move 8 right on retry before rea
 
 <section class="card" id="partial-grade">
 
-## Which grade do I get if I finish?
+## Mistakes decide the outcome before response time selects the grade
 
 <p class="bs-lead">First count the missed moves. Check speed only where it can change the result. Hard, Good and Easy are passes.</p>
 
@@ -817,6 +817,17 @@ In [Figure P2](#proposal-stop), the player gets move 8 right on retry before rea
 For the one-miss row in [Figure P3](#proposal-score), an average of **1 second** gives **Good** and **4 seconds** gives **Hard**. Count only first-try correct answers after the first player move. A retry never adds time to the average. The [timing chapter](#time) gives all four time bands.
 
 <span id="after-grade"></span><span id="proposal-return"></span>
+
+### Proposed decision procedure for every line
+
+1. Count all player moves in the line, including the consecutive shared moves credited from the preceding line. If a shared move was missed on its first attempt, restart at that move and test every following move.
+2. Count one mistake for each position whose first fresh attempt is wrong. Retries on that position add no mistakes. Give no hints during the test.
+3. Set the allowance from the full line length: 0 mistakes for 1–3 moves, 1 for 4–7, 2 for 8–12 and 3 for 13 or more. End with Again as soon as the allowance is exceeded. A voluntary “I don’t know” also ends with Again.
+4. Calculate the average only from fresh first-try correct moves after the first fresh turn. Cap each at 20 seconds. If no eligible move is timed, use Normal.
+5. For a completed test at the allowance with at least one mistake, award Hard. With no mistakes, award Easy below 1.5 seconds, Hard above 8 seconds, and Good otherwise. With mistakes below the allowance, award Good up to 3.5 seconds and Hard above it.
+6. Save the grade, update the line’s FSRS state, and show corrections. Two failed reviews in a row lead to one study session under the Repeating proposal.
+
+The thresholds and allowance originate in today’s rule. Applying them to a line that starts part-way, excluding its first fresh move from timing, stopping early and offering a voluntary Again are proposals for the team to decide.
 
 **After Again:** see the missed moves and their correct answers. The redesign suggests scheduling another review after one failed test, and returning to Learning for one study session after two consecutive failed tests. Two misses *in one test* can still earn Hard, as the highlighted row shows.
 
