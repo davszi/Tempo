@@ -2,6 +2,33 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-03 Split the transposed lines by whose moves differ
+
+The owner asked how the 228 lines whose end position another line reaches by
+a different move order split by whose moves differ, and decided to keep the
+alternative move sequences: "I also would like to keep the alternative move
+sequences though". The new `transpositions.py` in the rebuild analysis reads
+the seed catalog untrimmed and finds 52 lines in case 1 (the player's moves
+the same), 46 in case 2 (the opponent's the same), 43 in 3a (both differ,
+the player parts the routes) and 87 in 3b (both differ, the opponent parts
+them); of the 79 learnable, 15, 17, 17 and 30. The analysis record holds the
+method, limits and run.
+
+The rebuild proposal records the owner's decision in section 7 and adds the
+agent's proposals: rule 3.2 merges cases 1, 2 and 3a and keeps 3b as two
+lines, and `opening_line_routes` replaces `opening_line_names` so a merged
+line keeps its whole move list. Both are open in section 8. The catalog page
+explains the split with a table of the four cases in its merge chapter,
+draws `opening_line_routes` in Figures 1 and 21 (`catalog_figures.py`), says
+which table the owner agreed to and which the agent now proposes, and gains
+two rows on its decision board.
+
+Checked: `transpositions.py` gave identical output under `PYTHONHASHSEED`
+1, 2 and 3; `catalog_figures.py --check` matches; `docsite.py build --project
+.`, `build --check-reader` and `lint --project . --strict` pass (with
+`PYTHONUTF8=1`). The changed chapters were reviewed in a browser at 1440 px
+and 390 px; at 390 px the case table scrolls sideways in its box.
+
 ## 2026-12-03 Record the conflict over progress per side
 
 The owner asked to record a conflict found while reading the proposed

@@ -108,6 +108,26 @@ the line that absorbs it, or, when lines branch there, the heading of
 names that way; its "before" tree names the longer line that covers each
 merged line. **Why:** practising the longer line plays the same position.
 
+**Proposed amendment, 2026-12-03 (agent's proposal).** Two lines that end on
+one position by different move orders are not all alike for the player.
+Split the moves of the two routes by side; from the family's side:
+
+| Case | Player's moves | Opponent's moves | Proposed |
+|---|---|---|---|
+| 1 | same, same order | differ | merge |
+| 2 | differ | same, same order | merge: the other order is the player's own choice |
+| 3a | differ | differ, the routes part on a player's move | merge: the player reaches the other route only by choosing it |
+| 3b | differ | differ, the routes part on an opponent's move | keep both lines, marked as transposing into each other: the opponent can lead the player onto a route whose moves they have not practised |
+
+The owner agreed on 2026-12-03 that cases 1 and 2 are harmless; 3a and 3b
+are the agent's split of the remaining case. A merged route is kept, not
+discarded ([section 5](#5-proposed-schema-additions)). Measured on the 228
+stored lines with a transposed end, before trimming: 52 in case 1, 46 in
+case 2, 43 in 3a and 87 in 3b; of the 79 learnable, 15, 17, 17 and 30
+([transpositions](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#transpositions-by-whose-moves-differ-2026-12-03)).
+The merge counts of [section 4](#4-results) were computed without this split
+and would change.
+
 ### 3.3 Parents by position
 
 A line's parent is the closest earlier branch point on its route, found by
@@ -259,6 +279,24 @@ are the agent's proposal.
 | `opening_lines.position` | The position after the line's last move, in standard FEN without the move counters. Used for position parents, duplicate checks and explorer lookups. |
 | `opening_lines.master_games` | Master games that reach that position, from the counts the import used. |
 
+**Proposed on 2026-12-03 to replace `opening_line_names`** (agent's
+proposal, after the owner's decision to keep alternative move sequences,
+[section 7](#7-decisions)): every merged line keeps its full move list.
+
+| Addition | What it stores |
+|---|---|
+| `opening_line_routes (moves_uci, line_id, name, eco)`, primary key `moves_uci` | Each merged line's own moves, name and ECO code, and the line it was merged into |
+
+- **Identity.** A later import that meets a merged line's moves finds them
+  here and maps them to the surviving `line_id`, so decision 6 keeps working
+  for merged lines instead of adding them back as new lines.
+- **Display and search.** The app can show "also reached by …" and find the
+  old name.
+- **Practice.** In case 1 the app, which plays the opponent, may choose among
+  the stored routes in Repeating, without a second review schedule. In cases
+  2 and 3a the other order is the player's own choice and is shown, not
+  tested.
+
 Heading rows, including new ones, are ordinary `opening_lines` rows with
 children; decision 8 already makes them unlearnable. `parent_line_id` is kept
 and computed by position (3.3). `moves_uci` stays unique.
@@ -320,8 +358,15 @@ Each with its date, who decided, the words and the known weakness.
   reproducible import: "good idea"; 2026-12-02: "Reusable import tool, but
   don't implement it yet".
 
-Not yet accepted in words: rules 3.1 to 3.4, the thresholds of 3.5 and the
-joke list.
+- **Alternative move sequences are kept.** 2026-12-03, the owner, after
+  agreeing that "case 1 and 2 are harmless": "I also would like to keep the
+  alternative move sequences though". Weakness: the catalog keeps rows that
+  no player learns as lines; a stored route is only shown or played by the
+  opponent, never scheduled.
+
+Not yet accepted in words: rules 3.1 to 3.4, the split of rule 3.2 by case
+and the `opening_line_routes` table, the thresholds of 3.5 and the joke
+list.
 
 ## 8. Open questions
 
@@ -338,6 +383,9 @@ joke list.
 - Online-game counts with a personal token, if masters counts later prove
   insufficient.
 - Team confirmation of the changes to decisions 6 to 8.
+- The split of rule 3.2 by case (1, 2 and 3a merged; 3b kept as two lines),
+  the `opening_line_routes` table, and how the app chooses among stored
+  routes in Repeating so that each is played.
 - Whether rules 3.1 and 3.2 change stored moves from the family's side, and
   whether the practice tables keep their schema: the Learning and Repeating
   redesign proposes a separate repertoire per side. The

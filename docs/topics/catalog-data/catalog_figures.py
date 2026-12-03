@@ -1281,7 +1281,7 @@ def overview(d, _p):
     y = max(bottoms) + 10
     body.append(rect(10, y, 980, 64, "none", C.warm, 10, ' stroke-dasharray="6 4"'))
     body.append(text(26, y + 26, "PROPOSED, NOT BUILT", 14, C.warm, weight=600, mono=True, extra=' letter-spacing="1.5"'))
-    body.append(text(26, y + 49, "table opening_line_names; columns position and master_games on opening_lines; "
+    body.append(text(26, y + 49, "table opening_line_routes; columns position and master_games on opening_lines; "
                      "a rebuilt catalog", 15.5, C.ink))
     wide = (W, y + 74, "".join(body))
 
@@ -1292,7 +1292,7 @@ def overview(d, _p):
         y += 22
     nb.append(rect(8, y - 8, 344, 84, "none", C.warm, 10, ' stroke-dasharray="6 4"'))
     nb.append(text(20, y + 14, "PROPOSED, NOT BUILT", 12, C.warm, weight=600, mono=True))
-    nb.append(text(20, y + 36, "table opening_line_names;", 13, C.ink))
+    nb.append(text(20, y + 36, "table opening_line_routes;", 13, C.ink))
     nb.append(text(20, y + 56, "position, master_games columns", 13, C.ink))
     narrow = (NW, y + 84, "".join(nb))
     return pair("The database file: two shared catalog tables, two tables of each player's practice that refer to "
@@ -1576,11 +1576,11 @@ def schema_additions(_d, _p):
 
     def names_box(x, y, w, fs):
         out = [rect(x, y, w, 150, "none", C.warm, 12, ' stroke-dasharray="6 4"'),
-               text(x + 16, y + 30, "+ opening_line_names", fs + 1, C.warm, weight=700, mono=True),
-               text(x + 16, y + 54, "key: (line_id, name)", fs - 2, C.dim, mono=True),
-               text(x + 16, y + 84, "line_id, name, eco", fs - 1, C.ink, mono=True),
-               text(x + 16, y + 112, "every name a line answers to:", fs - 2.5, C.sub),
-               text(x + 16, y + 134, "its own and those merged into it", fs - 2.5, C.sub)]
+               text(x + 16, y + 30, "+ opening_line_routes", fs + 1, C.warm, weight=700, mono=True),
+               text(x + 16, y + 54, "key: moves_uci", fs - 2, C.dim, mono=True),
+               text(x + 16, y + 84, "moves_uci, line_id, name, eco", fs - 1, C.ink, mono=True),
+               text(x + 16, y + 112, "each merged line's own moves and", fs - 2.5, C.sub),
+               text(x + 16, y + 134, "name, and the line it merged into", fs - 2.5, C.sub)]
         return out
 
     W, body = 1000, []
@@ -1606,7 +1606,7 @@ def schema_additions(_d, _p):
     nb.append(text(8, y + 38, "practice_events", 12.5, C.sub, mono=True))
     narrow = (NW, y + 48, "".join(nb))
     return pair("Proposed schema additions: columns position and master_games on opening_lines, parent_line_id "
-                "computed by position, and a new table opening_line_names keyed by line and name; the other tables "
+                "computed by position, and a new table opening_line_routes keyed by the merged line's moves; the other tables "
                 "are unchanged", wide, narrow)
 
 

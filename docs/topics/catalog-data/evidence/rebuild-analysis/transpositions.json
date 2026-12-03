@@ -1,0 +1,231 @@
+{
+ "source": "backend/tempo_demo.sqlite",
+ "definition": "A line is counted under the highest case among its other routes; a pair is one line and one other route to its end position.",
+ "all_routes": {
+  "lines": 228,
+  "lines_by_case": {
+   "1": 52,
+   "2": 46,
+   "3a": 43,
+   "3b": 87
+  },
+  "learnable_lines": 79,
+  "learnable_lines_by_case": {
+   "1": 15,
+   "2": 17,
+   "3a": 17,
+   "3b": 30
+  },
+  "lines_by_case_from_other_side": {
+   "1": 44,
+   "2": 54,
+   "3a": 67,
+   "3b": 63
+  },
+  "pairs": 351,
+  "pairs_by_case": {
+   "1": 93,
+   "2": 78,
+   "3a": 72,
+   "3b": 108
+  },
+  "pairs_3b_with_the_same_own_moves_reordered": 107
+ },
+ "other_route_in_same_family": {
+  "lines": 208,
+  "lines_by_case": {
+   "1": 46,
+   "2": 43,
+   "3a": 38,
+   "3b": 81
+  },
+  "learnable_lines": 68,
+  "learnable_lines_by_case": {
+   "1": 13,
+   "2": 15,
+   "3a": 13,
+   "3b": 27
+  },
+  "lines_by_case_from_other_side": {
+   "1": 42,
+   "2": 47,
+   "3a": 67,
+   "3b": 52
+  },
+  "pairs": 317,
+  "pairs_by_case": {
+   "1": 82,
+   "2": 75,
+   "3a": 58,
+   "3b": 102
+  },
+  "pairs_3b_with_the_same_own_moves_reordered": 102
+ },
+ "pairs_of_different_length": 2,
+ "examples_same_family_learnable": {
+  "1": [
+   {
+    "line_id": 1042,
+    "leaf": true,
+    "family": "Pterodactyl Defense",
+    "side": "black",
+    "same_family": true,
+    "same_length": true,
+    "case": "1",
+    "case_other_side": "2",
+    "same_own_moves_reordered": true,
+    "line": "1.d4 g6 2.e4 Bg7 3.Nc3 c5 4.d5",
+    "other_route": "1.d4 g6 2.Nc3 Bg7 3.e4 c5 4.d5"
+   },
+   {
+    "line_id": 1042,
+    "leaf": true,
+    "family": "Pterodactyl Defense",
+    "side": "black",
+    "same_family": true,
+    "same_length": true,
+    "case": "1",
+    "case_other_side": "2",
+    "same_own_moves_reordered": true,
+    "line": "1.d4 g6 2.e4 Bg7 3.Nc3 c5 4.d5",
+    "other_route": "1.e4 g6 2.d4 Bg7 3.Nc3 c5 4.d5"
+   },
+   {
+    "line_id": 2446,
+    "leaf": true,
+    "family": "Italian Game",
+    "side": "white",
+    "same_family": true,
+    "same_length": true,
+    "case": "1",
+    "case_other_side": "2",
+    "same_own_moves_reordered": true,
+    "line": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Bc5",
+    "other_route": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6"
+   }
+  ],
+  "2": [
+   {
+    "line_id": 1031,
+    "leaf": true,
+    "family": "Modern Defense",
+    "side": "black",
+    "same_family": true,
+    "same_length": true,
+    "case": "2",
+    "case_other_side": "1",
+    "same_own_moves_reordered": true,
+    "line": "1.e4 g6 2.d4 Bg7 3.Nc3 c6 4.Nf3 d6",
+    "other_route": "1.e4 g6 2.d4 Bg7 3.Nc3 d6 4.Nf3 c6"
+   },
+   {
+    "line_id": 3257,
+    "leaf": true,
+    "family": "Queen's Gambit",
+    "side": "white",
+    "same_family": true,
+    "same_length": true,
+    "case": "2",
+    "case_other_side": "1",
+    "same_own_moves_reordered": true,
+    "line": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 c5 5.Bg5",
+    "other_route": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 c5 5.Nf3"
+   },
+   {
+    "line_id": 3282,
+    "leaf": true,
+    "family": "Semi-Slav Defense",
+    "side": "black",
+    "same_family": true,
+    "same_length": true,
+    "case": "2",
+    "case_other_side": "1",
+    "same_own_moves_reordered": true,
+    "line": "1.d4 d5 2.c4 c6 3.Nc3 Nf6 4.e3 e6 5.Nf3 a6",
+    "other_route": "1.d4 d5 2.c4 e6 3.Nc3 c6 4.e3 Nf6 5.Nf3 a6"
+   }
+  ],
+  "3a": [
+   {
+    "line_id": 1906,
+    "leaf": true,
+    "family": "Bishop's Opening",
+    "side": "white",
+    "same_family": true,
+    "same_length": true,
+    "case": "3a",
+    "case_other_side": "3b",
+    "same_own_moves_reordered": true,
+    "line": "1.e4 e5 2.Bc4 Nf6 3.d3 Nc6 4.Nc3",
+    "other_route": "1.e4 e5 2.Nc3 Nc6 3.Bc4 Nf6 4.d3"
+   },
+   {
+    "line_id": 477,
+    "leaf": true,
+    "family": "English Opening",
+    "side": "white",
+    "same_family": true,
+    "same_length": true,
+    "case": "3a",
+    "case_other_side": "3b",
+    "same_own_moves_reordered": true,
+    "line": "1.c4 c5 2.g3 g6 3.Bg2 Bg7 4.Nc3 Nc6",
+    "other_route": "1.c4 c5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7"
+   },
+   {
+    "line_id": 2341,
+    "leaf": true,
+    "family": "Scotch Game",
+    "side": "white",
+    "same_family": true,
+    "same_length": true,
+    "case": "3a",
+    "case_other_side": "3b",
+    "same_own_moves_reordered": true,
+    "line": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Nf6 5.e5",
+    "other_route": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d4 exd4 5.e5"
+   }
+  ],
+  "3b": [
+   {
+    "line_id": 2187,
+    "leaf": true,
+    "family": "Latvian Gambit",
+    "side": "black",
+    "same_family": true,
+    "same_length": true,
+    "case": "3b",
+    "case_other_side": "3a",
+    "same_own_moves_reordered": true,
+    "line": "1.e4 e5 2.Nf3 f5 3.Bc4 fxe4 4.Nxe5 Nf6",
+    "other_route": "1.e4 e5 2.Nf3 f5 3.Nxe5 Nf6 4.Bc4 fxe4"
+   },
+   {
+    "line_id": 1653,
+    "leaf": true,
+    "family": "French Defense",
+    "side": "black",
+    "same_family": true,
+    "same_length": true,
+    "case": "3b",
+    "case_other_side": "3a",
+    "same_own_moves_reordered": true,
+    "line": "1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.exd5 exd5 5.Bg5",
+    "other_route": "1.e4 e6 2.d4 d5 3.exd5 exd5 4.Nc3 Nf6 5.Bg5"
+   },
+   {
+    "line_id": 3188,
+    "leaf": true,
+    "family": "Tarrasch Defense",
+    "side": "black",
+    "same_family": true,
+    "same_length": true,
+    "case": "3b",
+    "case_other_side": "3a",
+    "same_own_moves_reordered": true,
+    "line": "1.d4 d5 2.c4 e6 3.Nc3 c5 4.e3 Nf6 5.Nf3 Nc6",
+    "other_route": "1.c4 c5 2.Nf3 Nc6 3.Nc3 Nf6 4.e3 e6 5.d4 d5"
+   }
+  ]
+ }
+}

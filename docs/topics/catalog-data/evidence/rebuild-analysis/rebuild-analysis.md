@@ -16,6 +16,7 @@ proposed in the same record and not built.
 | `masters.py`, `masters.json` | Lichess masters-explorer counts, cached; fetches a missing position once |
 | `classify.py` → `decisions.csv`, `classify.json` | Keep, extend or drop for every line left, from its masters count |
 | `extend.py` → `natural.csv`, `final.csv`, `extend.json` | The natural-stop test, the hybrid extension and the final line list with counts |
+| `transpositions.py` → `transpositions.json` | The 228 lines whose end another line reaches by a different move order, split by whose moves differ (added 2026-12-03) |
 
 A position key is the piece placement and the side to move. Castling rights
 and en-passant squares are ignored; two positions that differ only in those
@@ -34,12 +35,13 @@ python docs/topics/catalog-data/evidence/rebuild-analysis/findings.py backend/te
 python docs/topics/catalog-data/evidence/rebuild-analysis/rebuild.py backend/tempo_demo.sqlite
 python docs/topics/catalog-data/evidence/rebuild-analysis/classify.py
 python docs/topics/catalog-data/evidence/rebuild-analysis/extend.py
+python docs/topics/catalog-data/evidence/rebuild-analysis/transpositions.py backend/tempo_demo.sqlite
 ```
 
 `python docs/topics/catalog-data/evidence/rebuild-analysis/masters.py` fills
 the cache for every line in `cards.json`; `classify.py` and `extend.py` fetch
 any position they need that the cache lacks, one request per second. With the
-committed cache the four commands above make no network request.
+committed cache the commands above make no network request.
 
 ## Inputs and identities
 
@@ -70,3 +72,59 @@ because lines later merged still added edges to the tree. `rebuild.py` breaks
 ties alphabetically and decides merges before it builds the tree, longest line
 first; its counts are 1,384 and 110. The final learnable count, 1,211, is the
 same in both.
+
+## Transpositions by whose moves differ (2026-12-03)
+
+Asked by the owner on 2026-12-03: how the 228 lines of `findings.json` whose
+end position another line reaches by a different move order split by whose
+moves differ. `transpositions.py` reads the seed catalog untrimmed, as
+`findings.py` does, so it measures the lines as stored, before the
+proposal's trim and merge. It reruns nothing else and changes no earlier
+number.
+
+**Method.** A route is a line's first moves up to a position. For each of
+the 228 lines, every other route in the catalog to its end position is
+paired with it; a pair is put in one case from the line's family side (the
+player):
+
+| Case | Player's moves | Opponent's moves |
+|---|---|---|
+| 1 | same, same order | differ |
+| 2 | differ | same, same order |
+| 3a | differ | differ; the routes part on a player's move, so the player reaches the other route only by choosing it |
+| 3b | differ | differ; the routes part on an opponent's move, so the opponent can lead the player onto it |
+
+A line counts under its highest case among its pairs, in the order 1, 2,
+3a, 3b. Positions are keyed as in `board.py`.
+
+**Results** (`transpositions.json`):
+
+| | Lines | Case 1 | Case 2 | Case 3a | Case 3b |
+|---|---:|---:|---:|---:|---:|
+| All 228 lines | 228 | 52 | 46 | 43 | 87 |
+| Of them learnable | 79 | 15 | 17 | 17 | 30 |
+| Other route in the same family | 208 | 46 | 43 | 38 | 81 |
+| Of them learnable | 68 | 13 | 15 | 13 | 27 |
+
+- 351 pairs in all: 93 in case 1, 78 in case 2, 72 in 3a and 108 in 3b. In
+  107 of the 108 pairs in 3b the player plays the same moves in another
+  order; only the order differs.
+- Seen from the other side, cases 1 and 2 swap and 3a and 3b swap: 44, 54,
+  67 and 63 of the 228 lines.
+- 2 pairs have routes of different lengths.
+- Examples, learnable, other route in the same family: case 1, Pterodactyl
+  Defense 1.d4 g6 2.e4 Bg7 3.Nc3 c5 4.d5 and 1.d4 g6 2.Nc3 Bg7 3.e4 c5 4.d5;
+  case 2, Modern Defense 3…c6 4.Nf3 d6 and 3…d6 4.Nf3 c6; case 3a, Bishop's
+  Opening 2.Bc4 and 2.Nc3; case 3b, French Defense 1.e4 e6 2.d4 d5 3.Nc3 Nf6
+  4.exd5 exd5 5.Bg5 and 3.exd5 exd5 4.Nc3 Nf6 5.Bg5, where Black plays
+  …exd5 before …Nf6.
+
+**Limits.** The lines are untrimmed; after rule 3.1 some ends move and the
+pairs change. A route counts only when it is the start of a stored line, so
+move orders that no line stores are not found. Castling and en-passant
+rights are ignored, as in `board.py`.
+
+**Run.** 2026-12-03, Windows 11, Python 3.13.5, from the repository root
+on the seed identified above: identical `transpositions.json` (SHA-256
+`e57f68fbf01342d014ba15f0cd41f6c60ec0399de80b4adb119173ec59f84ea4`) under
+`PYTHONHASHSEED` 1, 2 and 3.
