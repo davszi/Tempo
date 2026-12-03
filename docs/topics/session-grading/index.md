@@ -764,11 +764,19 @@ For the one-miss row in [Figure P3](#proposal-score), an average of **1 second**
 
 <section class="card" id="shared-moves">
 
-## What if I already played the first six moves?
+## Shared-move proposal: where the two lines split
 
 <p class="bs-lead">In the proposed review, six opening moves you just played correctly can count toward a second line. You play from the point where the variations split.</p>
 
 <figure class="sg-example" id="proposal-fork">
+<div class="sg-fork-view"><div class="sg-board" role="img" aria-label="Board after 6...Nc6, White at the bottom. Marked squares e3 and f3 are the destinations of the two variations."><span class="sg-light">&#9820;</span><span class="sg-dark"></span><span class="sg-light">&#9821;</span><span class="sg-dark">&#9819;</span><span class="sg-light">&#9818;</span><span class="sg-dark">&#9821;</span><span class="sg-light"></span><span class="sg-dark">&#9820;</span>
+<span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light"></span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span><span class="sg-dark">&#9823;</span><span class="sg-light">&#9823;</span>
+<span class="sg-light"></span><span class="sg-dark">&#9822;</span><span class="sg-light">&#9822;</span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
+<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span>
+<span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span>
+<span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark sg-target">e3</span><span class="sg-light sg-target">f3</span><span class="sg-dark"></span><span class="sg-light"></span>
+<span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light"></span><span class="sg-dark"></span><span class="sg-light">&#9817;</span><span class="sg-dark">&#9817;</span>
+<span class="sg-dark">&#9814;</span><span class="sg-light">&#9816;</span><span class="sg-dark">&#9815;</span><span class="sg-light">&#9813;</span><span class="sg-dark">&#9812;</span><span class="sg-light">&#9815;</span><span class="sg-dark">&#9816;</span><span class="sg-light">&#9814;</span></div><div><strong>White to move after 6...Nc6</strong><p>Line A: bishop from c1 to <b>e3</b>.</p><p>Line B: knight from g1 to <b>f3</b>.</p><p>The marked squares show where the two lines diverge. Start the second test here if all six shared moves were correct.</p></div></div>
 <div class="sg-shared-demo" aria-label="Two chess lines share their first six moves">
 <div class="sg-demo-title">Line A · already reviewed</div>
 <div class="sg-demo-track"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="sg-a">7.Be3</span></div>
