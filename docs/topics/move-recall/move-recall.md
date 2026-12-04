@@ -105,6 +105,7 @@ part 1; design arithmetic):
 | `L(M)` | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 |
 | `R*(M)` | 0.9000 | 0.9487 | 0.9655 | 0.8574 | 0.8878 | 0.9074 | 0.9212 | 0.8531 | 0.8705 | 0.8842 | 0.8952 | 0.9043 | 0.8584 | 0.8691 | 0.8994 |
 | Days (C = 0.5, S = 10) | 10.0 | 4.7 | 3.1 | 15.4 | 11.5 | 9.1 | 7.6 | 15.9 | 13.6 | 11.9 | 10.6 | 9.5 | 15.2 | 13.8 | 10.1 |
+| Days (app decay, S = 10) | 10.0 | 3.9 | 2.4 | 18.5 | 12.1 | 8.9 | 7.0 | 19.6 | 15.5 | 12.7 | 10.8 | 9.3 | 18.3 | 15.8 | 10.1 |
 | Pass chance at `R` = 0.9 | 0.900 | 0.810 | 0.729 | 0.948 | 0.919 | 0.886 | 0.850 | 0.962 | 0.947 | 0.930 | 0.910 | 0.889 | 0.966 | 0.956 | 0.902 |
 | Catalog lines | – | – | 164 | 601 | 574 | 481 | 344 | 218 | 146 | 98 | 45 | 21 | 19 | 7 | 1 |
 
@@ -113,6 +114,13 @@ chance at R = 0.9"), reproduced on 2026-11-25. The catalog row is the
 measured count of lines per length in `backend/tempo_demo.sqlite`
 ([session grading, section 8.1](../session-grading/session-grading.md#81-catalog-line-lengths-measured));
 the catalog has no 1- or 2-move lines and no lines of 15 to 17 moves.
+
+The example decay `C = 0.5` is not the app's. The row "Days (app decay)"
+uses the decay of the weights the app loads, `w20 = 0.119761` in
+`backend/fitted_global.csv`, with the same `S = 10`
+([evidence script](evidence/2026-12-04-clustering-and-app-decay/clustering_and_app_decay.py),
+part 2; design arithmetic, 2026-12-04). Both decays put a line due at the
+same per-move recall `R*(M)`; the decay changes only how many days that takes.
 
 Rationale: the team's 90% target keeps its meaning, a 90% chance to pass
 the line under the decided grading rule. The binomial assumption is used
@@ -171,8 +179,16 @@ The simulator draws every player move of a review with the same per-move
 recall `R` of the line, independently
 (`SyntheticClient.review`, `ml/tempo_ml/simulator/clients.py`). So the
 binomial `p_pass` is exact in simulation by construction. Real players may
-make mistakes in clusters, for example after forgetting a branch point;
-then `p_pass` overstates the pass chance at a given mean per-move recall.
+make mistakes in clusters, for example after forgetting a branch point.
+At a given mean per-move recall, clustering moves reviews towards no
+mistakes and towards many. For lines that allow a mistake (4 moves or more)
+`p_pass` then overstates the pass chance; for lines of up to 3 moves, which
+allow none, it understates it. In one model of clustering, a beta-binomial
+mistake count with intra-review correlation 0.05, at `R = 0.9`: 14 moves
+0.956 binomial against 0.910 clustered, 6 moves 0.886 against 0.867, and
+3 moves 0.729 against 0.741
+([evidence script](evidence/2026-12-04-clustering-and-app-decay/clustering_and_app_decay.py),
+part 1; design arithmetic).
 Simulation therefore cannot show how well either per-move approach handles
 real players; section 7.3 says how to check it.
 

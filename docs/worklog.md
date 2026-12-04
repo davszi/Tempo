@@ -2,6 +2,22 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-04 Record clustering in both directions and the days with the app's decay
+
+The owner asked to check the per-move recall record against the app. The new
+evidence script `clustering_and_app_decay.py` (design arithmetic, no
+simulation) shows two things. Under one beta-binomial model of clustered
+mistakes the binomial pass chance is too high for lines that allow a mistake
+and too low for lines of up to 3 moves (at R = 0.9, 14 moves: 0.956 against
+0.910; 3 moves: 0.729 against 0.741); the record had said only "too high".
+With the decay of the weights the app loads (w20 = 0.119761) and S = 10, a
+line is due after 2.4 to 19.6 days depending on its length; the per-move
+target R*(M) is unchanged. `move-recall.md` sections 3.3 and 4,
+`approaches.md` and `fsrs-memory.md` (R is the recall of one move with the
+app's weights; the app applies 0.9 to R directly) state this.
+
+Checked: the script reproduces every value it adds to the record.
+
 ## 2026-12-03 Rerun the master-games steps with the case split
 
 The owner asked to rerun the master-games steps with the 28 lines that the

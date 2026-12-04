@@ -53,6 +53,11 @@ A card's memory has three quantities:
 - **Retrievability** $R$: the predicted chance of recall now. It is not
   stored; it follows from $S$ and the time $t$ since the last review.
 
+What is recalled depends on the weights. The weights the app loads
+(section 8) were fitted with $R$ as the recall of one player move; a line's
+pass chance then follows from $R$ and the line's length
+([move recall record, 3.2](../move-recall/move-recall.md#32-fsrs-recall-means-one-move)).
+
 The FSRS-6 forgetting curve (`forgetting_curve`, `model.py:59-62`;
 `MLEngine.recall_after`, `ml_engine.py:176-183`; `recallNow`,
 `frontend/src/lib/memory.ts:22-26`; py-fsrs `get_card_retrievability`,
@@ -209,7 +214,9 @@ crossing, not the exact crossing.
 
 The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
 decided on 2026-11-16 that a line should instead be due when its pass
-chance falls to 0.9; that scheduler is not implemented.
+chance falls to 0.9; that scheduler is not implemented. The app applies the
+0.9 target to $R$ directly, and with the weights it loads $R$ is the recall
+of one move, so the due date does not depend on the line's length.
 
 ## 7. Elapsed time: whole and fractional days
 
@@ -281,18 +288,21 @@ weight; the next largest moves are w13 (−0.19) and w12 (−0.16)
 analysed.
 
 **What fitting means.** Before each review that counts toward the loss, the
-model predicts recall from the card's earlier grades and elapsed times;
-the review's outcome says whether the line was recalled (grade above Again).
-Fitting chooses the 21 weights, within their bounds, that make these
-predictions match the outcomes best, measured by binary cross-entropy
-(`ml/tempo_ml/fsrs/train.py:101-110`). The arms, the optimizer and the
+model predicts $R$ from the card's earlier grades and elapsed times; the
+review's outcome says whether the line passed (grade above Again). In the
+line-level arms the prediction compared with the outcome is $R$ itself; in
+the per-move arms, the app's weights among them, it is the line's pass chance
+computed from $R$ and the line's length, or, in the accuracy arm, $R$ against
+the share of correct moves. Fitting chooses the 21 weights, within their
+bounds, that make these predictions match the outcomes best, measured by
+binary cross-entropy (`Objective.loss`, `ml/tempo_ml/fsrs/train.py`). The arms, the optimizer and the
 results belong to [FSRS training](../fsrs-training/fsrs-training.md#fitting-and-state-replay).
 
 **Scope of the app's weights.** They are the A1c-pass fit of seed 20261111
 from the 2026-11-16 move-recall experiment, on synthetic players only. That
 arm fits recall of one move, and its predictions pass through the pass
-chance of a line; the app's scheduler still uses the curve as recall of the
-whole line. The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
+chance of a line; the app's scheduler applies the 0.9 target to that
+per-move recall directly, without the pass-chance target (section 6). The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
 states that per-move weights and the pass-chance scheduler must ship
 together; [project context](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences)
 lists this pairing as an unresolved difference. Nothing here shows that
