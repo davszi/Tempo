@@ -1,5 +1,14 @@
 +++
-toc = []
+toc = [
+  ["The question and the answer", "#question"],
+  ["Fixed in advance", "#fixed-in-advance"],
+  ["Five arms", "#setup"],
+  ["Verdicts", "#verdicts"],
+  ["By line length", "#by-length"],
+  ["Timing", "#timing"],
+  ["What shipped", "#shipped"],
+  ["Limits and what comes next", "#limits-next"],
+]
 title = "Line-level or per-move recall"
 slug = "study-move-recall"
 description = "The move-recall study on simulated players: under the decided grading rule, per-move FSRS predicts the pass chance better than line-level FSRS, and the two per-move training targets tie."
@@ -41,13 +50,13 @@ page_only = "Study page of the 2026-11-16 experiment; its record is the experime
 
 ## Does per-move FSRS predict the pass chance better than line-level FSRS?
 
-<p class="bs-lead">Yes, on simulated players: under the decided grading rule, an FSRS model whose recall means one move predicts whether a review passes better than one whose recall means the whole line, and the choice between the two per-move training targets made no difference.</p>
+<p class="bs-lead">Yes, on simulated players: under the decided grading rule, an FSRS model whose recall means one move predicts whether a review passes better than a model whose recall means the whole line, and no difference was shown between the two per-move training targets.</p>
 
-**The question.** A Repeating review of a line passes when the player makes at most a fixed number of mistakes, which grows with the line's length ([Grading a review](session-grading.html)). To decide when a line is due, the app needs the chance that the next review passes: the *pass chance*. FSRS can give it in two ways. In a **line-level** model the FSRS forgetting curve predicts passing the whole line directly. In a **per-move** model FSRS predicts recalling one move of the line, and a binomial formula turns that into the pass chance of a line of that length. [From one move to a line](move-recall.html) teaches both ideas; this page reports the study that compared them.
+**The question.** Under the decided grading rule, a Repeating review of a line passes when the player makes no more mistakes than a set limit. That limit grows with the line's length ([Grading a review](session-grading.html)). To decide when a line is due, the app needs the chance that the next review passes, the *pass chance*. FSRS can provide this chance in two ways. In a **line-level** model, the FSRS forgetting curve directly predicts whether the player passes the whole line. In a **per-move** model, FSRS predicts whether the player recalls one move of the line. A binomial formula then turns that per-move recall into the pass chance of a line of that length. [Per-move recall and line pass chance](move-recall.html) teaches both ideas, and this page reports the study that compared them.
 
-Design arithmetic had predicted the outcome: no single FSRS curve can draw the new-rule pass chance for several line lengths at once (it misses by up to 0.136), while per-move recall followed by the formula fits it exactly ([move recall record, section 3.2](move-recall-record.html#32-fsrs-recall-means-one-move)). The study asks whether that matters when models are fitted to the reviews of simulated players. The study also asks which of two per-move training targets to use, and whether the trainer matters.
+Design arithmetic had predicted the outcome. No single FSRS curve can draw the new-rule pass chance for several line lengths at once; a fitted curve misses by up to 0.136. Per-move recall followed by the formula fits the pass chance exactly ([move recall record, section 3.2](move-recall-record.html#32-fsrs-recall-means-one-move)). The study asks whether this advantage matters when models are fitted to the reviews of simulated players. The study also asks which of two per-move training targets to use, and whether the trainer matters.
 
-**The answer.** [Figure 1](#fig-gap) places each trained arm on one scale: 0% is the untrained FSRS-6 defaults, 100% is a perfect predictor that knows each simulated player's hidden pass chance. The line-level arms close 33–34% of that gap; the per-move arms close 80–81%. Hold-out players, who were not used in any fit, give the same order: 30–31% and 75–76%. Between the two per-move arms there is no difference shown, also when they are fitted on only the first 60 of 180 days.
+**The answer.** The study compares five training variants, called arms. [Figure 1](#fig-gap) places each trained arm on one scale. The scale runs from 0%, the untrained FSRS-6 defaults, to 100%, a perfect predictor that knows each simulated player's hidden pass chance. That chance exists only in the simulator. The line-level arms close 33–34% of the gap, and the per-move arms close 80–81%. Hold-out players, who were not used in any fit, give the same order: 30–31% and 75–76%. Between the two per-move arms there is no difference shown, also when they are fitted on only the first 60 of 180 days.
 
 <figure class="smr-fig" id="fig-gap">
 <div class="smr-scroll" role="region" aria-label="Figure 1, gap closed per arm; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal>
@@ -66,10 +75,10 @@ Design arithmetic had predicted the outcome: no single FSRS curve can draw the n
 <p class="smr-key"><span><i></i>test players</span><span><i class="is-thin"></i>hold-out players</span><span><i class="is-ref"></i>reference, not usable with real players</span></p>
 </div>
 </div>
-<figcaption><strong>Figure 1.</strong> Share of the log-loss gap between the untrained FSRS-6 defaults and the perfect predictor that each arm closes, mean over three simulated populations. Thick bars: test players; thin bars: hold-out players. Values from <a href="ml.experiments.2026-11-16-move-recall.results.tables.md.html">results/tables.md</a>; drawn in this page's source.</figcaption>
+<figcaption><strong>Figure 1.</strong> Share of the log-loss gap that each arm closes between the untrained FSRS-6 defaults and the perfect predictor, as a mean over three simulated populations. Thick bars: test players; thin bars: hold-out players. Values from <a href="ml.experiments.2026-11-16-move-recall.results.tables.md.html">results/tables.md</a>; drawn in this page's source.</figcaption>
 </figure>
 
-**Log-loss** scores a predicted chance against what happened: it is small when the model gave a high chance to reviews that passed and a low chance to reviews that failed, and it punishes confident mistakes hardest. Lower is better. The scale of Figure 1 is $(\text{defaults} - \text{arm}) / (\text{defaults} - \text{perfect})$ on mean test log-loss:
+**Log-loss** scores a predicted chance against what happened. It is small when the model gave a high chance to reviews that passed and a low chance to reviews that failed. It punishes confident mistakes hardest. Lower is better. The scale of Figure 1 is $(\text{defaults} - \text{arm}) / (\text{defaults} - \text{perfect})$ on mean test log-loss:
 
 <div class="scroll" role="region" aria-label="Log-loss per arm; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:620px">
@@ -87,9 +96,9 @@ Design arithmetic had predicted the outcome: no single FSRS curve can draw the n
 </div>
 </div>
 
-**Why not 100%.** Every simulated player has its own 21 FSRS weights; each arm fits one shared set for all of them, so part of the gap is player variation that no shared set can remove. Fitting weights per player was not part of this study.
+**Why not 100%.** Every simulated player has its own 21 FSRS weights. Each arm fits one shared set for all of them, so part of the gap is player variation that no shared set can remove. Fitting weights per player was not part of this study.
 
-**Scope.** Everything here comes from simulated players: test players of three populations, 22,851 scored reviews, 92.7% of them passed. Nothing is measured on people. The [experiment record](study-move-recall-record.html#page-figures-and-number-sources) cites every number to its file.
+**Scope.** Every result here comes from simulated players: the test players of three populations, with 22,851 scored reviews, of which 92.7% passed. Nothing is measured on people. The [experiment record](study-move-recall-record.html#page-figures-and-number-sources) cites the source file of every number.
 
 </section>
 
@@ -120,17 +129,17 @@ Design arithmetic had predicted the outcome: no single FSRS curve can draw the n
 <p class="slide-scope">PLAN.md written 2026-11-16 before any run · metric: log-loss of the predicted pass chance on test players · the bar is not changed after results</p>
 <!-- /slide -->
 
-## Which questions were confirmatory, and what counted as an answer
+## Three questions and the bar for a verdict were fixed before any fit
 
 <p class="bs-lead">Three comparisons, their metric and their bar were fixed in the study's plan before any model was fitted; every other result on this page is exploratory and is labelled so.</p>
 
 The [plan](ml.experiments.2026-11-16-move-recall.plan.md.html) was written on 2026-11-16, before the run. Its three confirmatory questions each compare two arms that differ in one respect:
 
 - **Q1, meaning of R.** Does a per-move model (A1c-pass) predict the pass outcome better than the line-level model (A1c), with everything else equal?
-- **Q2, training target.** Between the two per-move arms, does training on accuracy (A1c-acc) predict better than training on pass/fail through the pass chance (A1c-pass)? And with less history, the first 60 of 180 days?
+- **Q2, training target.** Between the two per-move arms, does training on accuracy (A1c-acc) predict better than training on pass/fail through the pass chance (A1c-pass)? Does it also do so with less history, the first 60 of 180 days?
 - **Q3, trainer.** Do the official py-fsrs Optimizer (A1) and the project's shared trainer (A1c) differ when both use the app's clock?
 
-**The metric** is the log-loss of the predicted pass chance against pass or fail on the test players' reviews. **The bar** turns a comparison into a verdict in two steps, drawn in [Figure 2](#fig-bar). For every test player, take the mean log-loss difference between the two arms over that player's reviews. Resample the 180 test players of all three populations 2,000 times (a paired bootstrap) to get a 95% interval for the mean difference. The difference is **established** when the interval excludes 0 *and* the mean difference has the same sign in each of the three populations; **inconclusive** when the interval excludes 0 but the signs differ; otherwise **no difference shown**. The plan says the bar is not changed after results.
+**The metric** is the log-loss of the predicted pass chance against pass or fail, on the test players' reviews. **The bar** turns a comparison into a verdict in two steps, which [Figure 2](#fig-bar) draws. For every test player, take the mean log-loss difference between the two arms over that player's reviews. Resample the 180 test players of all three populations 2,000 times (a paired bootstrap) to get a 95% interval for the mean difference. The difference is **established** when the interval excludes 0 *and* the mean difference has the same sign in each of the three populations. It is **inconclusive** when the interval excludes 0 but the signs differ. Otherwise the verdict is **no difference shown**. The plan states that the bar is not changed after results.
 
 <figure class="smr-fig" id="fig-bar">
 <div class="smr-scroll" role="region" aria-label="Figure 2, the bar; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal>
@@ -149,7 +158,7 @@ The [plan](ml.experiments.2026-11-16-move-recall.plan.md.html) was written on 20
 <figcaption><strong>Figure 2.</strong> The bar of the plan as a decision: two tests in order, three possible verdicts. Source: <a href="ml.experiments.2026-11-16-move-recall.plan.md.html#metrics-and-analysis">PLAN.md, Metrics and analysis</a>; drawn in this page's source.</figcaption>
 </figure>
 
-**Exploratory.** The plan names everything else as exploratory: results per player archetype, the error in days until a review is due, how well per-move recall itself is recovered, the reference arm A1c-R and personalisation (which was not run). Two views on this page were added after the run, when the comparison script was extended: the pass rate by line length and the perfect-predictor scale of Figure 1. They change no planned number. The [experiment record](study-move-recall-record.html#question-and-kinds-of-result) gives the plan's lines.
+**Exploratory.** The plan names everything else as exploratory. That covers results per player archetype, the error in days until a review is due, how well per-move recall itself is recovered, the reference arm A1c-R and personalization, which was not run. Two views on this page were added after the run, when the comparison script was extended. They are the pass rate by line length and the perfect-predictor scale of Figure 1. These views change no planned number. The [experiment record](study-move-recall-record.html#question-and-kinds-of-result) gives the plan's lines.
 
 </section>
 
@@ -169,14 +178,14 @@ The [plan](ml.experiments.2026-11-16-move-recall.plan.md.html) was written on 20
 </div>
 <dl class="slide-facts"><div><dt>Populations</dt><dd>3 seeds</dd></div><div><dt>Players</dt><dd>300 each, 180 days</dd></div><div><dt>Split</dt><dd>70% / 10% / 20% fit, val., test</dd></div><div><dt>Hold-out</dt><dd>60 new per population</dd></div><div><dt>Fits</dt><dd>24 on one A100</dd></div></dl>
 </div>
-<p class="slide-scope">Simulated players with FSRS-6 hidden memory · decided grading rule · catalog of 2,719 lines · app clock · personalisation not run</p>
+<p class="slide-scope">Simulated players with FSRS-6 hidden memory · decided grading rule · catalog of 2,719 lines · app clock · personalization not run</p>
 <!-- /slide -->
 
-## Setup: five arms, three simulated populations, one clock
+## Five arms differ only in trainer, training target and what R means
 
 <p class="bs-lead">All arms see the same simulated reviews, start from the FSRS-6 defaults and use the app's clock; they differ only in the trainer, the training target and whether R means one move or the whole line.</p>
 
-**The arms.** Two line-level baselines and two per-move approaches, plus one reference that only a simulator can train:
+**The arms.** The study has two line-level baselines, two per-move approaches and one reference that only a simulator can train:
 
 <div class="scroll" role="region" aria-label="The five arms; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:680px">
@@ -192,11 +201,11 @@ The [plan](ml.experiments.2026-11-16-move-recall.plan.md.html) was written on 20
 </div>
 </div>
 
-Here M is the number of the player's moves in the line and `p_pass(R, M)` the binomial pass chance taught on [From one move to a line](move-recall.html). "Trainer" in Q3 is a package of differences, not one setting: the optimizer, how gradients are computed, py-fsrs's own memory replay with learning steps, and py-fsrs's cap of 64 reviews per card. The [training approaches](move-recall-approaches.html) record describes the two per-move targets.
+Here M is the number of the player's moves in the line, and `p_pass(R, M)` is the binomial pass chance that [Per-move recall and line pass chance](move-recall.html) teaches. "Trainer" in Q3 is a package of differences, not one setting. The package covers the optimizer and how gradients are computed. It also covers py-fsrs's own memory replay with learning steps, which recomputes the memory state from the review history. Finally, it covers py-fsrs's cap of 64 reviews per card, where a card is one player's line as FSRS tracks it. The [training approaches](move-recall-approaches.html) record describes the two per-move targets.
 
-**The players.** Three populations of simulated players, generated from seeds 20261111, 20261121 and 20261131, each with 300 players (100 per archetype) practising for 180 days. Every population is split by archetype into 70% for fitting, 10% for validation and 20% for testing, so each arm is fitted on 210 players and tested on 60 per population. Each population also has 60 new hold-out players from their own seeds, who are used only to score the fitted weights. For the reduced-data version of Q2 the same players are cut to their first 60 days for fitting; scoring still uses the full 180 days. All players have FSRS-6 hidden memory and are graded by the decided rule on the current catalog of 2,719 lines.
+**The players.** The study uses three populations of simulated players, generated from seeds 20261111, 20261121 and 20261131. Each population has 300 players, 100 per archetype (that is, per player profile), who practise for 180 days. Every population is split by archetype into 70% for fitting, 10% for validation and 20% for testing. Each arm is therefore fitted on 210 players and tested on 60 per population. Each population also has 60 new hold-out players from their own seeds; these players are used only to score the fitted weights. For the reduced-data version of Q2, the fits use the same players cut to their first 60 days; scoring still uses the full 180 days. All players have FSRS-6 hidden memory, and the decided rule grades them on the current catalog of 2,719 lines.
 
-**The run.** 24 fits: 3 populations × 5 arms, plus 3 × 3 reduced-data arms. They ran on one A100 for 47 min 12 s, 0.8 of the 3 A100-hours agreed. All 21 shared-trainer fits converged. A1 failed twice for environment reasons before it ran; every score was then recomputed locally from the saved weights and matched the cluster's within 6e-17. The [experiment record](study-move-recall-record.html#attempts) lists all seven attempts.
+**The run.** The study made 24 fits: 3 populations × 5 arms, plus 3 × 3 reduced-data arms. They ran on one A100 for 47 min 12 s, 0.8 of the 3 A100-hours agreed. All 21 shared-trainer fits converged. A1 failed twice for environment reasons before it succeeded. Every score was then recomputed locally from the saved weights and matched the cluster's scores within 6e-17. The [experiment record](study-move-recall-record.html#attempts) lists all seven attempts.
 
 </section>
 
@@ -204,7 +213,7 @@ Here M is the number of the player's moves in the line and `p_pass(R, M)` the bi
 
 <!-- slide -->
 <p class="slide-eyebrow">Verdicts on the three questions</p>
-<p class="slide-title">Only the meaning of R passes the bar: per-move recall lowers log-loss by 0.0121, in all three populations</p>
+<p class="slide-title">Only per-move recall meets the pre-set bar: it lowers log-loss by 0.0121, in all three populations</p>
 <div class="slide-main"><div class="smr smr-stack">
 <div class="smr-forest" role="img" aria-label="Change in test log-loss, arm b minus arm a, with 95% intervals. Q1 A1c to A1c-pass: −0.0121, interval −0.0143 to −0.0099, established. Q2 A1c-pass to A1c-acc: −0.0002, interval −0.0004 to +0.0001, no difference shown. Q2 on 60 days: −0.0000, interval −0.0004 to +0.0003, no difference shown. Q3 A1 to A1c: −0.0003, interval −0.0006 to −0.0000, inconclusive.">
 <p class="smr-flab">Q1 meaning of R<small>A1c → A1c-pass</small></p>
@@ -226,9 +235,9 @@ Here M is the number of the player's moves in the line and `p_pass(R, M)` the bi
 <p class="slide-scope">Paired bootstrap over 180 test players, 2,000 resamples · simulated players · Q2 and Q3 differences are too small to show at this scale</p>
 <!-- /slide -->
 
-## Verdicts: the meaning of R matters, the per-move target and the trainer do not
+## Only per-move recall meets the pre-set bar
 
-<p class="bs-lead">By the plan's bar, per-move recall is established as the better predictor of the pass outcome; the two per-move targets show no difference, also with a third of the history; the trainer comparison is inconclusive and small.</p>
+<p class="bs-lead">By the plan's bar, per-move recall is established as the better predictor of the pass outcome, the two per-move targets show no difference even with a third of the history, and the trainer comparison is inconclusive and small.</p>
 
 [Figure 3](#fig-verdicts) draws each comparison on one axis. A difference left of zero means the second arm (b) predicts better.
 
@@ -269,12 +278,12 @@ Here M is the number of the player's moves in the line and `p_pass(R, M)` the bi
 </div>
 </div>
 
-- **Q1.** Per-move recall lowers test log-loss by 0.0121 on average, every population agrees, and hold-out players show the same order (Figure 1). It is the only established difference.
-- **Q2.** The two per-move targets are equivalent here. The records had expected the accuracy target to fit better, and more so with less data ([training approaches, section 6](move-recall-approaches.html#6-expectations-and-how-they-are-tested)); that was not borne out. With only the first 60 days for fitting, the two arms reach the same mean test log-loss, 0.1905, against 0.2036 for the line-level A1c.
-- **Q3.** The trainers differ by 0.0003, and the sign changes between populations: inconclusive by the bar, and small in any case.
+- **Q1.** Per-move recall lowers test log-loss by 0.0121 on average. Every population agrees, and hold-out players show the same order (Figure 1). This is the only established difference.
+- **Q2.** The two per-move targets are equivalent here. The records had expected the accuracy target to fit better, and more so with less data ([training approaches, section 6](move-recall-approaches.html#6-expectations-and-how-they-are-tested)). That expectation was not borne out. With only the first 60 days for fitting, the two arms reach the same mean test log-loss, 0.1905, against 0.2036 for the line-level A1c.
+- **Q3.** The trainers differ by 0.0003, and the sign changes between populations. The difference is inconclusive by the bar, and small in any case.
 
 <!-- fold: experiment Gap closed on the scale the plan defined -->
-The plan measured the gap against the reference arm A1c-R instead of a perfect predictor. On that scale A1c-pass reaches 98.4% on test players and 100.8% on hold-out players: more than the reference, because A1c-R is trained on the hidden per-move recall, not on the pass outcome, so it is not a ceiling. The experiment record and this page therefore use the perfect predictor; both scales are in [results/tables.md](ml.experiments.2026-11-16-move-recall.results.tables.md.html).
+The plan measured the gap against the reference arm A1c-R instead of a perfect predictor. On that scale, A1c-pass reaches 98.4% on test players and 100.8% on hold-out players, where it exceeds the reference. A1c-pass can exceed A1c-R because A1c-R is trained on the hidden per-move recall, not on the pass outcome. A1c-R is therefore not a ceiling. For this reason, the experiment record and this page use the perfect predictor; both scales are in [results/tables.md](ml.experiments.2026-11-16-move-recall.results.tables.md.html).
 <!-- /fold -->
 
 </section>
@@ -301,11 +310,11 @@ The plan measured the gap against the reference arm A1c-R instead of a perfect p
 <p class="slide-scope">Test players of all three populations · 22,851 reviews, from 2,496 at 3 moves to 102 at 13 or more · exploratory, added after the run · simulated players</p>
 <!-- /slide -->
 
-## By line length: the line-level model cannot follow the mistake limits
+## The line-level model cannot follow the mistake limits across line lengths
 
 <p class="bs-lead">The observed pass rate jumps up wherever the grading rule allows one more mistake and falls within each band; the per-move arms follow it, while the line-level arm predicts nearly the same rate for every length.</p>
 
-The decided rule allows no mistake on lines of up to 3 player moves, one on 4–7, two on 8–12 and three on 13 or more. A line with one more move is harder to pass inside a band, but the first line of the next band gets an extra mistake and becomes much easier. [Figure 4](#fig-length) shows the result on the test players' 22,851 reviews: the observed rate (white dots) rises from 73.1% at 3 moves to 98.0% at 4, falls to 89.2% at 7, and jumps again to 99.0% at 8.
+The decided rule allows no mistake on lines of up to 3 player moves, one on 4–7, two on 8–12 and three on 13 or more. A band is a range of lengths with the same mistake limit. Inside a band, each extra move makes a line harder to pass. The first length of the next band allows one more mistake, so lines of that length become much easier to pass. [Figure 4](#fig-length) shows the result on the test players' 22,851 reviews. The observed rate (white dots) rises from 73.1% at 3 moves to 98.0% at 4, falls to 89.2% at 7, and jumps again to 99.0% at 8.
 
 <figure class="smr-fig" id="fig-length">
 <div class="smr-scroll" role="region" aria-label="Figure 4, pass rate by line length; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal>
@@ -327,7 +336,7 @@ The decided rule allows no mistake on lines of up to 3 player moves, one on 4–
 <figcaption><strong>Figure 4.</strong> Pass rate by the player's moves in the line on test players of all populations: observed, and the mean pass chance predicted by A1c-pass and A1c. Shaded bands: the mistake limit of the decided rule. Values from <a href="ml.experiments.2026-11-16-move-recall.results.tables.md.html">results/tables.md</a>; drawn in this page's source.</figcaption>
 </figure>
 
-A1c-pass tracks the observed rate at every length: 71.7% at 3 moves, 97.9% at 4. The line-level A1c cannot: its one forgetting curve has no input for the line's length, so it predicts 81.2% at 3 moves and 94–96% at 4–5, too high for short lines and too low after each jump. A1c-acc lies within 0.3 percentage points of A1c-pass at every length. Few reviews come from lines of 11 or more moves, so the right end of the plot is noisier.
+A1c-pass tracks the observed rate at every length: 71.7% at 3 moves, 97.9% at 4. The line-level A1c cannot. Its single forgetting curve has no input for the line's length. It therefore predicts 81.2% at 3 moves and 94–96% at 4–5 moves, which is too high for short lines and too low after each jump. A1c-acc lies within 0.3 percentage points of A1c-pass at every length. Few reviews come from lines of 11 or more moves, so the right end of the plot is noisier.
 
 <!-- fold: experiment All lengths, all arms -->
 <div class="scroll" role="region" aria-label="Pass rate by line length; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
@@ -378,11 +387,11 @@ A1c-pass tracks the observed rate at every length: 71.7% at 3 moves, 97.9% at 4.
 <p class="slide-scope">Days until the hidden pass chance falls to 0.9 · median absolute error on test players, mean over three populations · not comparable with the 2026-11-13 and 2026-11-14 experiments</p>
 <!-- /slide -->
 
-## Timing: when would each arm make a line due?
+## In an exploratory check, training worsens line-level timing and improves per-move timing
 
-<p class="bs-lead">Asked when a line's pass chance will fall to 0.9, the per-move arms are off by a median 5.5–5.8 days, better than the untrained defaults; the line-level arms are off by more after training than before.</p>
+<p class="bs-lead">In predicting when a line's pass chance will fall to 0.9, the per-move arms are off by a median 5.5–5.8 days, better than the untrained defaults; the line-level arms are off by more after training than before.</p>
 
-The scheduler's question is not only how likely a pass is now, but when the pass chance will reach the 0.9 target. For each test review the study compares the predicted number of days until that crossing with the true number from the player's hidden memory. [Figure 5](#fig-days) shows the median absolute error.
+The scheduler needs more than the chance of a pass now. It also needs to know when the pass chance will reach the 0.9 target. For each test review, the study compares the predicted number of days until that crossing with the true number from the player's hidden memory. [Figure 5](#fig-days) shows the median absolute error.
 
 <figure class="smr-fig" id="fig-days">
 <div class="smr-scroll" role="region" aria-label="Figure 5, days error per arm; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal>
@@ -399,12 +408,12 @@ The scheduler's question is not only how likely a pass is now, but when the pass
 <p class="smr-key"><span><i class="is-dash"></i>untrained defaults, 6.42 days</span></p>
 </div>
 </div>
-<figcaption><strong>Figure 5.</strong> Median absolute error, in days, of the predicted time until the pass chance falls to 0.9, test players, mean over three populations. Dashed line: the untrained defaults. Values from <a href="ml.experiments.2026-11-16-move-recall.results.tables.md.html">results/tables.md</a>; drawn in this page's source.</figcaption>
+<figcaption><strong>Figure 5.</strong> Median absolute error, in days, of the predicted time until the pass chance falls to 0.9, on test players, as a mean over three populations. Dashed line: the untrained defaults. Values from <a href="ml.experiments.2026-11-16-move-recall.results.tables.md.html">results/tables.md</a>; drawn in this page's source.</figcaption>
 </figure>
 
-Training a line-level model lowers its log-loss but worsens its timing: A1 is off by 8.47 days, A1c by 11.48 (11.5), against 6.42 for the untrained defaults. The per-move arms improve both: A1c-pass 5.53 (5.5), A1c-acc 5.75. Signed, the median A1c-pass prediction is +0.25 days late and A1c's +3.4 days late. A line-level model has only one decay for all lengths, so a curve fitted to pass rates averaged over lengths places the 0.9 crossing badly for short and long lines; this is an inference from Figure 4, not a separate measurement.
+Training a line-level model lowers its log-loss but worsens its timing. A1 is off by 8.47 days and A1c by 11.48 (11.5), against 6.42 for the untrained defaults. The per-move arms improve both log-loss and timing: A1c-pass is off by 5.53 days (5.5) and A1c-acc by 5.75. With sign, the median A1c-pass prediction is +0.25 days late, and the median A1c prediction is +3.4 days late. A line-level model has only one decay for all lengths. A curve fitted to pass rates averaged over lengths therefore places the 0.9 crossing badly for short and long lines. This explanation is an inference from Figure 4, not a separate measurement.
 
-The days are defined with the pass chance of the decided rule, introduced on 2026-11-16. They are not comparable with the days reported by the 2026-11-13 and 2026-11-14 experiments, which used the earlier rule.
+The days metric uses the pass chance of the decided rule, introduced on 2026-11-16. Its values are therefore not comparable with the days reported by the 2026-11-13 and 2026-11-14 experiments, which used the earlier rule.
 
 </section>
 
@@ -434,13 +443,13 @@ The days are defined with the pass chance of the decided rule, introduced on 202
 <p class="slide-scope">Design arithmetic: pass chance at per-move recall 0.9 under the binomial assumption, not a measurement · which weights ship is a team decision</p>
 <!-- /slide -->
 
-## What shipped, and the pairing that is still open
+## The app loads per-move weights into a scheduler that ignores line length
 
-<p class="bs-lead">Since commit fd3fe89 the app loads the per-move A1c-pass weights of one population, but it still makes a line due when that recall falls to 0.9, without the line's length; the decided records say the two must change together.</p>
+<p class="bs-lead">Since commit fd3fe89 the app loads the per-move A1c-pass weights of one population, but it still makes a line due when the fitted recall falls to 0.9, whatever the line's length; the decided records say that the weights and the scheduler must change together.</p>
 
-**What the app loads.** `backend/fitted_global.csv` holds the A1c-pass fit of population 20261111. Its 21 values equal the experiment's saved parameters for that arm, whose file says the recall means one move. Commit `fd3fe89` made this the default for the web app and the terminal demo. The weights are fitted on simulated players, not on people.
+**What the app loads.** `backend/fitted_global.csv` holds the A1c-pass fit of population 20261111. Its 21 values equal the experiment's saved parameters for that arm. The header of that parameter file says that recall means one move. Commit `fd3fe89` made this file the default for the web app and the terminal demo. The weights are fitted on simulated players, not on people.
 
-**How the app schedules.** The app's engine gives those weights to a py-fsrs `Scheduler` with its default desired retention of 0.9. A line is therefore due when the fitted recall falls to 0.9, whatever its length. With per-move weights that recall is the recall of *one move*, so the pass chance of the whole line at its due date depends on the length, as [Figure 6](#fig-shipped) shows: a 3-move line, which allows no mistake, is due only when its pass chance has fallen to 0.729; a 14-move line, which allows three, is due at 0.956.
+**How the app schedules.** The app's engine gives those weights to a py-fsrs `Scheduler` with its default desired retention of 0.9. A line is therefore due when the fitted recall falls to 0.9, whatever its length. With per-move weights, that recall is the recall of *one move*. The pass chance of the whole line at its due date therefore depends on the length ([Figure 6](#fig-shipped)). A 3-move line allows no mistake, and it becomes due only when its pass chance has fallen to 0.729. A 14-move line allows three mistakes and becomes due at 0.956.
 
 <figure class="smr-fig" id="fig-shipped">
 <div class="smr-scroll" role="region" aria-label="Figure 6, pass chance at the due date; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal>
@@ -458,7 +467,7 @@ The days are defined with the pass chance of the decided rule, introduced on 202
 <figcaption><strong>Figure 6.</strong> Pass chance of a line when its per-move recall is 0.9, the point at which the current scheduler makes it due, for four line lengths. Design arithmetic under the binomial assumption, from the <a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">move recall record, sections 3.3</a> and <a href="move-recall-record.html#5-rejected-alternatives">5</a>; drawn in this page's source.</figcaption>
 </figure>
 
-**What was decided instead.** The decided scheduler makes each line due when its *pass chance* falls to 0.9, which means a different per-move recall for each length, $R^*(M)$:
+**What was decided instead.** The decided scheduler makes each line due when its *pass chance* falls to 0.9. That rule means a different per-move recall for each length, $R^*(M)$:
 
 <div class="scroll" role="region" aria-label="Per-move target by line length; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:520px">
@@ -473,7 +482,7 @@ The days are defined with the pass chance of the decided rule, introduced on 202
 
 **INVARIANT:** per-move weights and the $R^*(M)$ scheduler ship together; line-level weights in the new scheduler would be equally wrong. This is the [move recall record's rule](move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance), not a new one.
 
-**Why the pairing is open.** The per-length scheduler is not implemented in the app ([implementation targets](move-recall-record.html#6-implementation-targets)), and which weights ship is a team decision taken together with that change; the study's input to it is "either per-move arm, not a line-level arm" ([which weights ship](move-recall-record.html#74-which-weights-ship)). Until then, per-move weights in the line-level scheduler are an unresolved difference, not an accepted choice. The [experiment record](study-move-recall-record.html#what-shipped-and-the-unresolved-pairing) cites the code lines.
+**Why the pairing is open.** The per-length scheduler is not implemented in the app ([implementation targets](move-recall-record.html#6-implementation-targets)). Which weights ship is a team decision, to be taken together with that scheduler change. The study's input to the decision is "either per-move arm, not a line-level arm" ([which weights ship](move-recall-record.html#74-which-weights-ship)). Until the team decides, per-move weights in the line-level scheduler are an unresolved difference, not an accepted choice. The [experiment record](study-move-recall-record.html#what-shipped-and-the-unresolved-pairing) cites the code lines.
 
 </section>
 
@@ -490,29 +499,29 @@ The days are defined with the pass chance of the decided rule, introduced on 202
 <div class="smr-col"><span class="is-head">The app</span><span data-k="Per-move predicts passes better" class="smr-cell"><b>Per-move weights loaded</b><small>fd3fe89</small></span><span data-k="The two per-move targets" class="smr-cell is-open"><b>Team decision</b></span><span data-k="Mistakes are independent" class="smr-cell"><b>Not applicable</b></span><span data-k="Due at a 0.9 pass chance" class="smr-cell is-alert"><b>Not implemented</b><small>due at per-move recall 0.9</small></span></div>
 </div>
 </div>
-<p class="slide-scope">One shared set of weights per arm · personalisation not run · next steps across studies: Direction</p>
+<p class="slide-scope">One shared set of weights per arm · personalization not run · next steps across studies: Direction</p>
 <!-- /slide -->
 
-## Limits, and what comes next
+## Every result comes from simulated players only
 
-<p class="bs-lead">The study settles a modelling question for simulated players only; whether real players' mistakes behave the same way, which per-move target suits them and how the app should schedule are still open.</p>
+<p class="bs-lead">The study settles a modelling question for simulated players only, and three questions remain open: whether real players' mistakes behave the same way, which per-move target suits them and how the app should schedule.</p>
 
-**Where each result stands.** On simulated players, Q1 is established and Q2 shows no difference, also with 60 days of history; the per-move arms time the crossing of a 0.9 pass chance within a median 5.5–5.8 days (exploratory). None of this is measured on real players, and the app does not yet schedule by the pass chance.
+**Where each result stands.** On simulated players, Q1 is established and Q2 shows no difference, also with 60 days of history. The per-move arms predict when the pass chance crosses 0.9 to within a median 5.5–5.8 days (exploratory). None of these results is measured on real players, and the app does not yet schedule by the pass chance.
 
 **Limits that change what the results mean.**
 
-- **Simulated players only.** In the simulator every move of a review is recalled independently with the same per-move recall, so the binomial pass chance is exact by construction. Real players may make mistakes in clusters, for example after forgetting a branch point; then the formula overstates the pass chance, and which per-move target suits them is open ([move recall record, section 4](move-recall-record.html#4-simulator-assumption)). The Q2 tie may not carry over: the two targets differ exactly in how they react to clustered mistakes ([training approaches](move-recall-approaches.html#5-side-by-side)).
-- **One shared set of weights per arm.** Each simulated player has its own weights; personalisation was not run, so the part of the gap the per-move arms leave open (Figure 1) is attributed to player variation but not measured further.
-- **One generator.** The three populations and the hold-out players come from one simulator configuration with different seeds; agreement across them shows the result is stable to resampling, not that it holds for differently built players.
-- **The app does not match the decided scheduler** (previous chapter); the timing results describe the decided scheduler, not what the app does today.
-- **Days are not comparable** with the 2026-11-13 and 2026-11-14 experiments, and the logs of A1's two failed attempts were overwritten.
+- **Simulated players only.** In the simulator every move of a review is recalled independently with the same per-move recall, so the binomial pass chance is exact by construction. Real players may make mistakes in clusters, for example after forgetting a branch point. The formula would then overstate the pass chance of lines that allow a mistake and understate it for lines of up to 3 moves. Which per-move target suits such players is open ([move recall record, section 4](move-recall-record.html#4-simulator-assumption)). The Q2 tie may not carry over, because the two targets differ exactly in how they react to clustered mistakes ([training approaches](move-recall-approaches.html#5-side-by-side)).
+- **One shared set of weights per arm.** Each simulated player has its own weights, but personalization, which fits weights per player, was not run. The gap that the per-move arms leave open (Figure 1) is therefore attributed to player variation, but not measured further.
+- **One generator.** The three populations and the hold-out players come from one simulator configuration with different seeds. Agreement across them shows that the result is stable to resampling, not that it holds for differently built players.
+- **The app does not match the decided scheduler** (previous chapter). The timing results describe the decided scheduler, not what the app does today.
+- **Days are not comparable** with the 2026-11-13 and 2026-11-14 experiments. Separately, the logs of A1's two failed attempts were overwritten.
 
 **What comes next**, from the experiment record and the move recall record:
 
 - The team decides which weights ship, together with the app's per-length scheduler at $R^*(M)$ ([move recall record, section 7.4](move-recall-record.html#74-which-weights-ship)).
-- Once the app records the number of moves and mistakes of each review, real reviews can check the binomial assumption: the pass rate at the due date by line length, and the spread of mistakes ([section 7.3](move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews)).
+- Once the app records the number of moves and mistakes of each review, real reviews can check the binomial assumption. The checks are the pass rate at the due date by line length, and the spread of mistakes ([section 7.3](move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews)).
 - The step-back review across the three finished experiments (2026-11-13, 2026-11-14, 2026-11-16) is due, pending the go-ahead.
-- Whether the study's datasets stay outside Git is still to be decided; until then the experiment is formally not complete.
+- Whether the study's datasets stay outside Git is not yet decided. Until that decision, the experiment is formally not complete.
 
 The project's direction across all studies is on [Direction](direction.html). The [experiment record](study-move-recall-record.html#limits) holds the full limits, with the [limits the page adds](study-move-recall-record.html#limits-added-by-the-study-page).
 

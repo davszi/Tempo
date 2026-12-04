@@ -166,54 +166,54 @@ group = "Learning (proposal)"
 [[nav]]
 label = "Repeating (proposal)"
 file = "repeating-redesign.html"
-group = "Explanation and setup"
+group = "The app"
+
+[[nav]]
+label = "How the app is built"
+file = "system-architecture.html"
+group = "The app"
+
+[[nav]]
+label = "The database and catalog"
+file = "opening-catalog.html"
+group = "The app"
 
 # The current-app page stays built and reachable by its links while the two redesign proposals replace it in navigation.
 [[nav]]
 label = "Learning and Repeating"
 file = "learning-and-repeating.html"
-group = "Explanation and setup"
+group = "The app"
 hidden = true
-
-[[nav]]
-label = "The database and catalog"
-file = "opening-catalog.html"
-group = "Explanation and setup"
 
 [[nav]]
 label = "How FSRS models memory"
 file = "fsrs-memory.html"
-group = "Explanation and setup"
+group = "Memory and scheduling"
 
 [[nav]]
-label = "From one move to a line"
+label = "Per-move recall and line pass chance"
 file = "move-recall.html"
-group = "Explanation and setup"
+group = "Memory and scheduling"
 
 [[nav]]
 label = "Grading a review"
 file = "session-grading.html"
-group = "Explanation and setup"
+group = "Memory and scheduling"
 
 [[nav]]
 label = "Synthetic players"
 file = "synthetic-clients.html"
-group = "Explanation and setup"
+group = "Simulator and training"
 
 [[nav]]
-label = "What the simulator records"
+label = "Simulated review dataset"
 file = "review-dataset.html"
-group = "Explanation and setup"
-
-[[nav]]
-label = "How the app is built"
-file = "system-architecture.html"
-group = "Explanation and setup"
+group = "Simulator and training"
 
 [[nav]]
 label = "Fitting FSRS weights"
 file = "fsrs-training.html"
-group = "Explanation and setup"
+group = "Simulator and training"
 
 [[nav]]
 label = "Fitting on multiplicative memory"

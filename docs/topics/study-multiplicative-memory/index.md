@@ -1,5 +1,14 @@
 +++
-toc = []
+toc = [
+  ["The question and the answer", "#question"],
+  ["How these players forget", "#memory"],
+  ["Two fits", "#arms"],
+  ["Prediction", "#prediction"],
+  ["The remaining error", "#remaining-gap"],
+  ["Days error", "#days"],
+  ["Limits", "#limits"],
+  ["What came next", "#next"],
+]
 title = "Fitting on multiplicative memory"
 slug = "study-multiplicative-memory"
 description = "Study of 2026-11-13: does fitting FSRS-6 weights pay off when the players' hidden memory is multiplicative, and do perfect labels help?"
@@ -256,12 +265,12 @@ page_only = "Study page of the 2026-11-13 experiment; its record is the experime
 
 ## Does fitting FSRS-6 still pay off when memory is not FSRS?
 
-<p class="bs-lead">On these synthetic players, yes for prediction: fitting on pass/fail halves the error against the hidden chance, and fitting on the hidden chance itself adds only 0.3 pp; in days, both fits call long-lived lines early.</p>
+<p class="bs-lead">Yes for prediction on these synthetic players: fitting on pass/fail halves the error against the hidden chance, and fitting on the hidden chance itself adds only 0.3 pp; both fits, however, make long-lived lines come due early.</p>
 
-The app schedules lines with FSRS-6, a memory model with 21 weights; [How FSRS models memory](fsrs-memory.html) explains them. This study, run on 2026-11-13, asked two questions on simulated players whose hidden memory is deliberately not FSRS:
+The app schedules lines with FSRS-6, a memory model with 21 weights; [How FSRS models memory](fsrs-memory.html) explains them. This study ran on 2026-11-13. It used simulated players, called *synthetic clients*, whose hidden memory is deliberately not FSRS. The study asked two questions:
 
 1. Do FSRS-6 weights fitted on pass/fail still beat the default weights, in percentage points and in days?
-2. How much closer do the weights get when they are fitted on the hidden true chance of a clean session instead of pass/fail? Real players supply only pass or fail, so this second fit is a diagnostic: it shows how much better labels could help.
+2. How much closer do the weights get when they are fitted on the *hidden chance* instead of pass/fail? The hidden chance is the simulator's true chance of a *clean session*, a session in which every move is right. Real players supply only pass or fail, so this second fit is a diagnostic. It shows how much better labels could help.
 
 <figure id="fig-answer">
 
@@ -281,9 +290,9 @@ The app schedules lines with FSRS-6, a memory model with 21 weights; [How FSRS m
 <figcaption><strong>Figure 1.</strong> The answer on 60 synthetic test clients. Source: <a href="study-multiplicative-memory-record.html#results">the experiment's Results</a>; every number and its source is in the <a href="study-multiplicative-memory-record.html#results-predicting-pass-and-the-hidden-chance">experiment record</a>.</figcaption>
 </figure>
 
-[Figure 1](#fig-answer) gives both answers. Fitting pays off: A2 halves the error against the hidden chance (27.7 to 14.1 pp) and removes most of the calibration error (19.2 to 2.6 pp). Better labels help little: B2 ends 0.3 pp closer to the truth than A2. The last row is the limit: on lines that truly last 30 days or more, both fitted models expect the player to forget weeks too soon, by a median of 45 to 47 days, more so than the defaults.
+[Figure 1](#fig-answer) gives both answers. First, fitting pays off. A2 halves the error against the hidden chance (27.7 to 14.1 pp) and removes most of the calibration error (19.2 to 2.6 pp). Second, better labels help little: B2 ends 0.3 pp closer to the truth than A2. The last row of the table shows the limit of both fits. On lines whose true time is 30 days or more, both fitted models expect the player to forget weeks too soon, by a median of 45 to 47 days. The defaults are also early on these lines, but by less.
 
-Every number on this page is synthetic. The players, their memory and the hidden chance come from a simulator; nothing here was measured on people. The [experiment record](study-multiplicative-memory-record.html#page-figures-and-number-sources) lists each number with its source.
+Every number on this page is synthetic. The players, their memory and the hidden chance come from a simulator; nothing on this page was measured on people. The [experiment record](study-multiplicative-memory-record.html#page-figures-and-number-sources) lists each number with its source.
 
 </section>
 
@@ -314,11 +323,11 @@ Every number on this page is synthetic. The players, their memory and the hidden
 <p class="slide-scope">Multiplicative memory of the 2026-11-13 study, removed from the code on 2026-11-16 · worked example from the package's update functions, not a simulation run</p>
 <!-- /slide -->
 
-## The players forget move by move, and a line needs every move
+## The players recall each move separately, and a clean session needs every move
 
-<p class="bs-lead">The simulated players hold a memory per line that is recalled move by move, so a clean session gets much harder as lines get longer; FSRS-6 treats the whole line as one card.</p>
+<p class="bs-lead">The simulated players hold one memory per line but recall it move by move, so a clean session gets much harder as lines get longer; FSRS-6 instead treats the whole line as one card with a single recall curve.</p>
 
-The study ran on 300 simulated players, called synthetic clients; [Synthetic players](synthetic-clients.html) explains how they play. Each client has a hidden memory of every line. In this study that memory was the **multiplicative** model, which the code no longer contains: it was removed on 2026-11-16 in favour of FSRS-style hidden memory.
+The study ran on 300 simulated players, called synthetic clients. [Synthetic players](synthetic-clients.html) explains how they play. Each client has a hidden memory of every line. In this study, that memory followed the **multiplicative** model. The code no longer contains this model: it was removed on 2026-11-16 and replaced by FSRS-style hidden memory.
 
 **Recall of one move.** After $t$ days, each move of a line with stability $S$ is recalled with chance
 
@@ -328,7 +337,7 @@ so $R = 0.9$ when $t = S$. $C$ is the client's own decay power.
 
 **A clean session.** A session passes only when all $M$ moves of the line are right, so its hidden chance is $p_\text{clean} = R^M$. This was the pass rule before 2026-11-16; [Grading a review](session-grading.html) explains the rule that replaced it.
 
-**Stability.** A first exposure sets $S$ to 1 day. A clean session multiplies $S$ by $1 + 1.5\,e^{2(1-R)}$: 2.83 at $R = 0.9$, 5.08 at $R = 0.5$. A session with a mistake sets $S$ to $\min(S, \max(1\text{ day}, 0.3\,S))$.
+**Stability.** A first exposure sets $S$ to 1 day. A clean session multiplies $S$ by $1 + 1.5\,e^{2(1-R)}$; the factor is 2.83 at $R = 0.9$ and 5.08 at $R = 0.5$. A session with a mistake sets $S$ to $\min(S, \max(1\text{ day}, 0.3\,S))$.
 
 <figure id="fig-worked-review">
 
@@ -345,12 +354,12 @@ so $R = 0.9$ when $t = S$. $C$ is the client's own decay power.
 </div>
 </div>
 
-<figcaption><strong>Figure 2.</strong> One review under multiplicative memory, for a balanced client ($C = 0.5$). Computed with the package's own update functions on 2026-11-16, not taken from a simulation run. Source: <a href="synthetic-clients-record.html#worked-example-one-review-under-both-rules">synthetic-clients record, worked example</a>.</figcaption>
+<figcaption><strong>Figure 2.</strong> One review under multiplicative memory, for a balanced client ($C = 0.5$). The values were computed with the package's own update functions on 2026-11-16; they are not taken from a simulation run. Source: <a href="synthetic-clients-record.html#worked-example-one-review-under-both-rules">synthetic-clients record, worked example</a>.</figcaption>
 </figure>
 
-[Figure 2](#fig-worked-review) shows the two features that matter for the 2026-11-13 study. First, even a perfectly timed review of a 6-move line is clean only 53% of the time, because six recalls at 0.900, 90% each, must all succeed. Second, every clean on-time review grows stability by the same ×2.83, whatever the grade and however strong the line already is.
+[Figure 2](#fig-worked-review) shows the two features that matter for the 2026-11-13 study. First, even a perfectly timed review of a 6-move line is clean only 53% of the time. All six moves must be recalled, each with chance 0.900 (90%). Second, every clean on-time review grows stability by the same factor, ×2.83. The factor does not depend on the grade or on how strong the line already is.
 
-FSRS-6 cannot represent either feature exactly. It gives the whole line one recall curve and lets growth depend on grade, difficulty and current stability. A fitted FSRS-6 model can only approximate this memory, so the study has no "true weights" to recover: there is no oracle.
+FSRS-6 cannot represent either feature exactly. It gives the whole line one recall curve, and its stability growth depends on grade, difficulty and current stability. A fitted FSRS-6 model can only approximate this memory, so the study has no "true weights" to recover. In other words, there is no oracle.
 
 </section>
 
@@ -378,11 +387,11 @@ FSRS-6 cannot represent either feature exactly. It gives the whole line one reca
 <p class="slide-scope">Split by player type with seed 7 · hold-out clients from seed 20261112 · no per-player fine-tuning · baselines: default weights and a constant 58.1%</p>
 <!-- /slide -->
 
-## Two fits that differ only in their target
+## The two fits differ only in their target
 
-<p class="bs-lead">A2 and B2 share data, split, optimizer and starting point; only the target and its loss differ, so any difference between them is the effect of better labels.</p>
+<p class="bs-lead">Any difference between A2 and B2 is the effect of better labels, because the two fits share data, split, optimizer and starting point and differ only in the target and its loss.</p>
 
-The 300 clients belong to three player types, called balanced, blitzer and diligent. They produced 131,981 sessions, 101,090 of them tested reviews. The clients were split by player type with seed 7 into 210 fit clients, 30 validation clients and 60 test clients. A separate run generated 60 new hold-out clients with seed 20261112.
+The 300 clients belong to three player types: balanced, blitzer and diligent. Together they produced 131,981 sessions, of which 101,090 were tested reviews. A split within each player type, with seed 7, gave 210 *fit clients*, 30 validation clients and 60 test clients. The fit clients' reviews train the weights. A separate run generated 60 new *hold-out* clients with seed 20261112. This second population is only scored.
 
 <figure id="fig-arms-flow">
 <div class="bs-flow" role="img" aria-label="210 fit clients feed two fits: A2 on pass or fail with log-loss, and B2 on the hidden chance with mean squared error. Both fits and the two baselines are then scored on 60 test clients and 60 hold-out clients.">
@@ -395,14 +404,14 @@ The 300 clients belong to three player types, called balanced, blitzer and dilig
 <figcaption><strong>Figure 3.</strong> How the arms were fitted and scored. Drawn in this page from the <a href="study-multiplicative-memory-record.html#protocol-from-the-plan-fixed-before-the-run">experiment protocol</a> and its <a href="study-multiplicative-memory-record.html#inputs-code-and-environment">inputs</a>.</figcaption>
 </figure>
 
-[Figure 3](#fig-arms-flow) shows that no test or hold-out player trains the weights. Both arms used the same optimizer, L-BFGS-B within the FSRS-6 bounds, started at the default weights and limited to 300 iterations. Each returns one global set of 21 weights for all players; per-player fine-tuning was switched off.
+[Figure 3](#fig-arms-flow) shows that no test or hold-out player trains the weights. The study calls each fit an *arm*: one training variant that the experiment compares. Both arms used the same optimizer: L-BFGS-B within the FSRS-6 bounds, started at the default weights and limited to 300 iterations. Each arm returns one global set of 21 weights for all players. Per-player fine-tuning was switched off.
 
 - **A2** predicts pass or fail of each session and minimises log-loss.
 - **B2** predicts the hidden chance of a clean session, $p_\text{clean}$, and minimises mean squared error. Real players have no $p_\text{clean}$, so B2 is a diagnostic, not a candidate for the app.
 
-Two baselines are scored beside them: the FSRS-6 default weights, and a constant that always predicts the fit clients' pass rate, 58.1%.
+The study also scores two baselines: the FSRS-6 default weights, and a constant that always predicts the fit clients' pass rate of 58.1%.
 
-The metrics are those of [Fitting FSRS weights](fsrs-training.html): log-loss, calibration RMSE (the gap between predicted and observed pass rates across 20 probability bins), RMSE against the hidden chance, and the days metric. This study used the clean-session days metric: predicted minus true days until the chance of a clean session falls to 90%; negative means the review comes early. Its days are not comparable with the later pass-chance definition.
+The study uses the metrics of [Fitting FSRS weights](fsrs-training.html): log-loss, calibration RMSE, RMSE against the hidden chance, and the days metric. Calibration RMSE is the gap between predicted and observed pass rates across 20 probability bins. This study used the clean-session days metric: the predicted minus the true days until the chance of a clean session falls to 90%. A negative error means the review comes early. These days errors are not comparable with those under the later pass-chance definition.
 
 </section>
 
@@ -449,7 +458,7 @@ The metrics are those of [Fitting FSRS weights](fsrs-training.html): log-loss, c
 
 ## Fitting fixes calibration and halves the error against the truth
 
-<p class="bs-lead">The default weights expect 76.9% of reviews to pass when 58.2% do; both fits correct that and halve the error against the hidden chance, on test and hold-out clients alike.</p>
+<p class="bs-lead">Both fits correct the default weights, which expect 76.9% of test reviews to pass where 58.2% do, and halve the error against the hidden chance on test and hold-out clients alike.</p>
 
 <figure id="fig-prediction">
 <p class="mm-legend"><span><span class="mm-sw mm-k-con"></span>constant 58.1%</span><span><span class="mm-sw mm-k-def"></span>FSRS-6 defaults</span><span><span class="mm-sw mm-k-a2"></span>A2 · pass/fail</span><span><span class="mm-sw mm-k-b2"></span>B2 · hidden chance</span><span><span class="mm-hold"></span>hold-out clients</span><span>bars: test clients</span></p>
@@ -482,11 +491,11 @@ The metrics are those of [Fitting FSRS weights](fsrs-training.html): log-loss, c
 <figcaption><strong>Figure 4.</strong> Prediction metrics on 60 test clients (bars) and 60 hold-out clients (thin marks); values read test · hold-out. Scales are linear from zero: 0–20 pp, 0–30 pp, 0–0.8 nats and 0–80%; the grey line in the last panel is the observed test pass rate. Drawn in this page from the <a href="study-multiplicative-memory-record.html#results">experiment's test and hold-out tables</a>.</figcaption>
 </figure>
 
-[Figure 4](#fig-prediction) reads from left to right as one story; it covers 20,503 test reviews and 20,269 hold-out reviews. The default weights are badly calibrated: they predict a mean of 76.9% while 58.2% of test reviews pass, a calibration RMSE of 19.2 pp. Their log-loss, 0.723, is even worse than the constant guess of 58.1% (0.680), although the defaults rank reviews better than chance (AUC 0.701 against 0.500).
+[Figure 4](#fig-prediction) covers 20,503 test reviews and 20,269 hold-out reviews. Its panels read from left to right. The default weights are badly calibrated. They predict a mean of 76.9% while 58.2% of test reviews pass; their calibration RMSE is 19.2 pp. Their log-loss of 0.723 is even worse than that of the constant guess of 58.1% (0.680). Yet the defaults rank reviews better than chance (AUC 0.701 against 0.500).
 
-Both fits move the mean prediction to the observed rate (58.6% and 58.5%), cut calibration RMSE to 2.6 and 2.1 pp, lower log-loss to 0.562 and 0.560, and raise AUC to 0.774 and 0.775. The error against the hidden chance falls from 27.7 to 14.1 pp for A2 and 13.8 pp for B2.
+Both fits move the mean prediction to the observed rate: A2 predicts 58.6% and B2 58.5%. In the same order, they cut calibration RMSE to 2.6 and 2.1 pp and lower log-loss to 0.562 and 0.560. They also raise AUC to 0.774 and 0.775. The error against the hidden chance falls from 27.7 pp to 14.1 pp for A2 and to 13.8 pp for B2.
 
-The hold-out clients, generated separately and never seen during fitting or setting choice, give the same picture: RMSE against the hidden chance 27.7, 13.8 and 13.5 pp, calibration RMSE 19.5, 3.1 and 2.6 pp. [Fitting FSRS weights](fsrs-training.html) explains what each metric measures.
+The hold-out clients give the same picture. They were generated separately and never seen during fitting or setting choice. For the defaults, A2 and B2, the RMSE against the hidden chance is 27.7, 13.8 and 13.5 pp. Their calibration RMSE is 19.5, 3.1 and 2.6 pp. [Fitting FSRS weights](fsrs-training.html) explains what each metric measures.
 
 </section>
 
@@ -494,7 +503,7 @@ The hold-out clients, generated separately and never seen during fitting or sett
 
 <!-- slide -->
 <p class="slide-eyebrow">Do better labels help?</p>
-<p class="slide-title">Fitting on the hidden chance gains only 0.2–0.3 pp; about 13.5–14 pp of error remains for every player type.</p>
+<p class="slide-title">Fitting on the hidden chance instead of pass/fail lowers the error by only 0.2–0.3 pp; about 13.5–14 pp of error remains for every player type.</p>
 <div class="slide-main">
 <div class="mm-gapplot">
 <div class="mm-pl" role="img" aria-label="RMSE against the hidden chance per player type, test clients, for defaults, A2 and B2. Balanced 26.0, 11.8, 11.5. Blitzer 31.4, 17.2, 16.9. Diligent 24.5, 12.2, 12.0. All test clients 27.7, 14.1, 13.8 percentage points. The shaded band from zero to B2 is the error that remains.">
@@ -515,9 +524,9 @@ The hold-out clients, generated separately and never seen during fitting or sett
 <p class="slide-scope">60 synthetic test clients · B2 stopped at the 300-iteration limit without converging · no run isolated the cause of the remaining gap</p>
 <!-- /slide -->
 
-## Better labels add little: the remaining error is the model
+## Fitting on the hidden chance instead of pass/fail lowers the error by only 0.2–0.3 pp
 
-<p class="bs-lead">B2 sees the hidden chance itself, yet ends only 0.2–0.3 pp closer to the truth than A2; what remains is the distance between one global FSRS-6 and this memory, not noise in pass/fail.</p>
+<p class="bs-lead">The study reads the remaining error as the distance between one global FSRS-6 and this memory, not as noise in pass/fail, because B2 sees the hidden chance itself yet ends only 0.2–0.3 pp closer to the truth than A2.</p>
 
 <figure id="fig-per-type">
 
@@ -537,11 +546,11 @@ The hold-out clients, generated separately and never seen during fitting or sett
 <figcaption><strong>Figure 5.</strong> Error against the hidden chance per player type, 60 test clients. Source: <a href="study-multiplicative-memory-record.html#results">experiment Results, by archetype</a>.</figcaption>
 </figure>
 
-[Figure 5](#fig-per-type) shows the same pattern for every player type. Fitting cuts the error roughly in half, B2 gains 0.2 to 0.3 pp over A2, and 11.5 to 16.9 pp remains. Across all test clients, 13.8 pp remains after B2 and 13.5 pp on the hold-out clients. B2 stopped at the 300-iteration limit without converging, so its edge is that of one unfinished fit; the [limits](#limits) explain this.
+[Figure 5](#fig-per-type) shows the same pattern for every player type. Fitting cuts the error roughly in half, and B2 gains 0.2 to 0.3 pp over A2. Between 11.5 and 16.9 pp of error remains. After B2, 13.8 pp remains across all test clients and 13.5 pp across the hold-out clients. B2 stopped at the 300-iteration limit without converging, so its edge comes from one unfinished fit; the [limits](#limits) explain this.
 
-If the remaining error came from noisy pass/fail labels, training on the noiseless hidden chance should have removed much of it. It did not. The study reads the remaining 13.5–14 pp as the gap between FSRS-6 with one global weight set and this memory: recall per move, a clean session that needs all moves, and a decay power per client. That reading is the study's interpretation; no run here tested it directly. It suggests that richer labels would not close the gap, while a model closer to the memory, or per-player parameters, might.
+If the remaining error came from noisy pass/fail labels, training on the noiseless hidden chance should have removed much of it. It did not. The study therefore reads the remaining 13.5–14 pp as the gap between FSRS-6 with one global weight set and this memory. This memory has recall per move, a clean session that needs all moves, and a decay power per client. The reading is the study's interpretation; no run here tested it directly. On this reading, richer labels would not close the gap, while a model closer to the memory, or per-player parameters, might.
 
-The fitted weights point the same way. The decay weight `w20` moves from 0.154 (defaults) to 0.510 (A2) and 0.715 (B2). Both arms push several weights onto a bound (`w9` = 0, `w13` = 0.9, `w15` and `w16` = 1.0), and A2 and B2 differ strongly in `w8` (0.779 and 4.500), `w10` (0.328 and 0.009) and `w12` (0.250 and 0.001), yet predict almost the same. The weights compensate each other, so a single fitted value should not be read as a property of the players.
+The fitted weights point the same way. The decay weight `w20` moves from 0.154 (defaults) to 0.510 (A2) and 0.715 (B2). Both arms push several weights onto a bound (`w9` = 0, `w13` = 0.9, `w15` and `w16` = 1.0). A2 and B2 also differ strongly in `w8` (0.779 and 4.500), `w10` (0.328 and 0.009) and `w12` (0.250 and 0.001). Yet the two arms predict almost the same. The weights compensate for each other, so a single fitted value should not be read as a property of the players.
 
 </section>
 
@@ -581,9 +590,9 @@ The fitted weights point the same way. The decay weight `w20` moves from 0.154 (
 
 ## Long-lived lines come due weeks early
 
-<p class="bs-lead">Over all sessions the fitted models look accurate in days, but split by how long a line truly lasts, both call the long-lived lines early by a median of 45–47 days, more than the defaults.</p>
+<p class="bs-lead">On lines whose true time is 30 days or more, both fitted models schedule the review a median of 45–47 days early, more than the defaults, even though they look accurate in days over all sessions.</p>
 
-The days metric asks a scheduling question: after each session, how many days until the chance of a clean session falls to 90%? The error is predicted minus true days, so a negative error means the review would come too early. Most sessions have a very short true time: the median is 0.57 days, because a long line's clean chance drops below 90% quickly.
+The days metric asks a scheduling question: after each session, how many days pass until the chance of a clean session falls to 90%? The simulator reads the answer from the hidden memory; this answer is the *true time*. The error is the predicted minus the true days, so a negative error means the review would come too early. Most sessions have a very short true time, with a median of 0.57 days. The reason is that a long line's clean chance drops below 90% quickly.
 
 <figure id="fig-days">
 
@@ -603,11 +612,11 @@ The days metric asks a scheduling question: after each session, how many days un
 <figcaption><strong>Figure 6.</strong> Median days error by true time to 90%, with median relative error in brackets; negative is early. Sources: <a href="study-multiplicative-memory-record.html#results">experiment Results, days tables</a> for test clients and <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.results.benchmark-data.md.html#2-days-to-90">the collected benchmark data</a> for hold-out clients.</figcaption>
 </figure>
 
-[Figure 6](#fig-days) shows why the overall median hides the problem. Across all 26,763 sessions of the 60 test clients, the median errors are small: +0.00 days for the defaults, −0.14 for A2 and −0.10 for B2. But 82% of A2's and 77% of B2's predictions are early, against 50% for the defaults, and the median predicted time is 0.42 and 0.46 days against a true 0.57. The fitted models predict about half of the true time.
+[Figure 6](#fig-days) shows why the overall median hides the problem. Across all 26,763 sessions of the 60 test clients, the median errors are small: +0.00 days for the defaults, −0.14 for A2 and −0.10 for B2. However, 82% of A2's predictions and 77% of B2's are early, against 50% for the defaults. The median predicted time is 0.42 days for A2 and 0.46 days for B2, against a true median of 0.57 days. The fitted models predict about half of the true time.
 
-On the 2,603 sessions whose true time is 30 days or more, the fitted models are a median of 47.0 (A2) and 45.0 (B2) days early, worse than the defaults' 38.6. The 486 sessions whose true time lies beyond the 180-day simulated horizon cannot be checked by the data.
+On the 2,603 sessions whose true time is 30 days or more, A2 is a median of 47.0 days early and B2 45.0 days early. Both are worse than the defaults, which are 38.6 days early. The data cannot check the 486 sessions whose true time lies beyond the 180-day simulated horizon.
 
-Early is the safe direction: more reviews, no extra forgetting. But a scheduler using these weights would over-review strong lines. The probability metrics and the days metric look at different parts of the curve. Log-loss and calibration weigh the region near the observed 58% pass rate; the days metric reads the curve near 90%, where few reviews happen. A model can improve on one while getting worse on the other.
+Early is the safe direction, because it means more reviews and no extra forgetting. However, a scheduler that used these weights would over-review strong lines. The probability metrics and the days metric look at different parts of the curve. Log-loss and calibration weigh the region near the observed 58% pass rate. The days metric reads the curve near 90%, where few reviews happen. A model can therefore improve on one metric while it gets worse on the other.
 
 </section>
 
@@ -636,11 +645,11 @@ Early is the safe direction: more reviews, no extra forgetting. But a scheduler 
 <p class="slide-scope">Synthetic multiplicative memory, not FSRS and not people · one generator and one seed per dataset · reruns with other settings would be new attempts</p>
 <!-- /slide -->
 
-## One fit per arm, on one kind of memory
+## Each arm is one fit, on one kind of memory
 
 <p class="bs-lead">Three limits change how far the results reach: the memory is synthetic and multiplicative, B2 did not converge, and each arm is a single recorded fit that did not find the best weights.</p>
 
-**Synthetic, multiplicative memory.** The players, their memory and the hidden chance are generated. Multiplicative memory is not FSRS and has since been removed from the code; which hidden model resembles real players is open. The results show what fitting does to prediction on these clients. They do not show better retention for people, and the fitted weights must not be used as real-player weights.
+**Synthetic, multiplicative memory.** The simulator generates the players, their memory and the hidden chance. Multiplicative memory is not FSRS, and it has since been removed from the code. Which hidden model resembles real players is an open question. The results show what fitting does to prediction on these clients. They do not show better retention for people. The fitted weights must not be used as weights for real players.
 
 <figure id="fig-optimizer">
 
@@ -658,11 +667,11 @@ Early is the safe direction: more reviews, no extra forgetting. But a scheduler 
 <figcaption><strong>Figure 7.</strong> The two optimizer runs. Source: the arms' training logs, collected in <a href="ml.experiments.2026-11-13-fsrs-synthetic-v2.results.benchmark-data.md.html#4-training-runs">benchmark data, training runs</a>.</figcaption>
 </figure>
 
-**B2 did not converge.** [Figure 7](#fig-optimizer) shows B2 stopping at the 300-iteration limit without meeting the convergence test. The limit was the plan's setting and was not changed after the results; a run with a higher limit would be a new attempt. B2's 0.2–0.3 pp edge over A2 is therefore the result of one unconverged fit, not the most that hidden-chance training can give.
+**B2 did not converge.** [Figure 7](#fig-optimizer) shows that B2 stopped at the 300-iteration limit without meeting the convergence test. The limit was the plan's setting and was not changed after the results were seen. A run with a higher limit would be a new attempt. B2's 0.2–0.3 pp edge over A2 is therefore the result of one unconverged fit. It is not the most that hidden-chance training can give.
 
-**A2 found a worse optimum.** A2 converged after 90 iterations, but the earlier v1 weights, fitted on the old catalog, reach a lower log-loss on A2's own 210 fit clients: 0.5532 against 0.5602. A2's run, started at the defaults, stopped in a worse local optimum. A2 is still better calibrated than v1 and slightly less early in days. Starting A2 from the v1 weights, or from several starts with the best chosen on validation, was not run.
+**A2 found a worse optimum.** A2 converged after 90 iterations. Yet the earlier v1 weights, fitted on the old catalog, reach a lower log-loss on A2's own 210 fit clients: 0.5532 against 0.5602. A2's run started at the defaults and stopped in a worse local optimum. A2 is still better calibrated than v1, and slightly less early in days. A2 was not rerun from the v1 weights, nor from several starts with the best chosen on validation.
 
-**One generator, one seed.** Each dataset comes from one generator and one seed, with families drawn uniformly from a 91-family grouping that was later regrouped to 82 families. The days metric compares a whole-line FSRS-6 curve with a per-move hidden memory, two different curve shapes.
+**One generator, one seed.** Each dataset comes from one generator and one seed. Its families were drawn uniformly from a 91-family grouping, which was later regrouped to 82 families. The days metric compares a whole-line FSRS-6 curve with a per-move hidden memory; the two curves have different shapes.
 
 </section>
 
@@ -686,13 +695,13 @@ Early is the safe direction: more reviews, no extra forgetting. But a scheduler 
 <p class="slide-scope">Studies on synthetic players only · each later study is a separate within-run comparison, not a controlled change of one factor</p>
 <!-- /slide -->
 
-## What came next
+## The follow-ups changed the hidden memory; the fixes for these fits were not run
 
-<p class="bs-lead">The next study kept the setup but made the hidden memory FSRS-6 itself; the untried fixes for this study's two fits remain new attempts.</p>
+<p class="bs-lead">The next study kept the setup but made the hidden memory FSRS-6 itself; each untried fix for this study's two fits would be a new attempt.</p>
 
-This study, run on 2026-11-13, left one question open: is the remaining error the price of fitting a memory that FSRS-6 cannot represent? The follow-up on 2026-11-14 answered part of it by changing the hidden memory to FSRS-6 itself and running arms A1, A1c and B1 with the same configuration, split, trainer and metrics. Its catalog grouping had 82 families instead of 91, so the two studies do not isolate the change of memory alone. [The FSRS-memory study](study-fsrs-memory.html) reports what it found.
+This study, run on 2026-11-13, left one question open: is the remaining error the price of fitting a memory that FSRS-6 cannot represent? The follow-up on 2026-11-14 answered part of that question. It changed the hidden memory to FSRS-6 itself and ran arms A1, A1c and B1 with the same configuration, split, trainer and metrics. Its catalog grouping had 82 families instead of 91, so the two studies together do not isolate the change of memory alone. [The FSRS-memory study](study-fsrs-memory.html) reports what the follow-up found.
 
-On 2026-11-16 the project removed multiplicative memory, adopted the decided grading rule and compared line-level FSRS with per-move FSRS, a model closer to per-move memory; [the move-recall study](study-move-recall.html) reports it. Its days metric uses the pass-chance definition, so its days are not comparable with this page.
+On 2026-11-16, the project removed multiplicative memory and adopted the decided grading rule. The project also compared line-level FSRS, which treats the whole line as one card, with per-move FSRS, a model closer to per-move memory. [The move-recall study](study-move-recall.html) reports that comparison. Its days metric uses the pass-chance definition, so its days errors are not comparable with those on this page.
 
 <figure id="fig-next">
 
@@ -713,6 +722,6 @@ On 2026-11-16 the project removed multiplicative memory, adopted the decided gra
 <figcaption><strong>Figure 8.</strong> What followed this study and what it left untried. Source: <a href="study-multiplicative-memory-record.html#what-next">experiment record, What next</a>.</figcaption>
 </figure>
 
-[Figure 8](#fig-next) separates the studies that were run from the attempts that were only named. None of them was run on people. Where the project goes from here, including which weights the app should load, is on [Direction](direction.html).
+[Figure 8](#fig-next) separates the studies that were run from the attempts that were only named. None of the studies was run on people. [Direction](direction.html) describes where the project goes from here, including which weights the app should load.
 
 </section>

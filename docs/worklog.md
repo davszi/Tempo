@@ -2,6 +2,40 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
+
+The owner asked to split "Explanation and setup" and to make nine pages
+easier to read. The sidebar now has The app, Memory and scheduling, and
+Simulator and training; "From one move to a line" is renamed "Per-move
+recall and line pass chance" and "What the simulator records" "Simulated
+review dataset". The nine pages (FSRS memory, per-move recall, grading
+today's rule, synthetic players, review dataset, fitting, and the three
+studies) get short sidebar chapter labels, opening examples, folds for
+secondary tables, defined terms and shorter claim-first sentences; every
+number, formula, link and anchor is kept, and study pages keep their
+research question as a heading. Krunal's proposal tab, the Learning,
+Lessons, Supporting and Direction groups are unchanged.
+
+Two audits checked every edit against the kit's writing rules and the
+records; all failures were fixed. They also corrected wording the records
+contradict: the A1 script, not py-fsrs, stamps sessions at midnight; "no
+difference was shown" between per-move targets; metrics and loss share the
+eligibility rule, not the rows; the first Good review sets S = 2; hidden
+truth also trains the diagnostic arm (anatomy figure text changed); the
+76.9%/58.2% pass rates are test reviews. The "21 weights per player" face
+label rises from 13 to 14 so it renders above 11 px.
+
+Open for record owners: fsrs-training.md says the FSRS optimizers do not
+replay learning steps, but py-fsrs 6.3.2 does; "four places" against three
+in fsrs-memory.md; "about half" of the true time in the 2026-11-13 study
+is 74-81% by its medians; 3 of the 24 move-recall fits ran on CPU, not the
+A100; PROJECT_CONTEXT says Repeating shows no arrows, which changed in
+42a6810.
+
+Checked: page generators `--check`; `docsite.py build`, `build
+--check-reader` and `lint --strict` (0 warnings, 473 formulas); browser
+checks at 1600 px (no text under 11 px) and 390 px (no overflow).
+
 ## 2026-12-04 Record clustering in both directions and the days with the app's decay
 
 The owner asked to check the per-move recall record against the app. The new
