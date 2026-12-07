@@ -32,7 +32,7 @@ page_only = "proposal under discussion"
 <figcaption><strong>Figure 1.</strong> One Repeating session in the proposal. Help comes only after the review ends, so the grade measures recall without help. Source: this proposal.</figcaption>
 </figure>
 
-Reviewing by line uses the decided [per-move recall model](move-recall.html) unchanged: each line is due when its chance of being passed falls to 0.9. Lines studied together forget at different speeds, so a weak line comes back sooner and a strong one later. A line studied as White and the same line studied as Black are two lines with separate schedules ([your side](learning-repertoire.html#side)).
+Reviewing by line uses the decided [per-move recall model](move-recall.html) unchanged: each line is due when its chance of being passed falls to 0.9. Lines studied together forget at different speeds, so a weak line comes back sooner and a strong one later. A line studied as White and the same line studied as Black are two lines with separate schedules ([your side](learning-study.html#side)).
 
 </section>
 

@@ -1,7 +1,7 @@
 +++
 title = "How popularity is measured"
 slug = "learning-popularity"
-description = "A proposal pending team confirmation: how Learning measures how often a line comes up in real games, by counting games at each branch and multiplying the shares along the way."
+description = "A proposal pending team confirmation: how the optional popularity order measures how often a line comes up in real games, by counting games at each branch and multiplying the shares along the way."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
@@ -16,7 +16,7 @@ page_only = "proposal under discussion"
 
 <p class="bs-lead">Out of all games that reach a position, some share continue with each of your opponent's moves; that share is how likely you are to meet the move in your own games.</p>
 
-<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>A proposed design, pending team confirmation; none of it is built yet.</strong> <a href="learning-redesign.html">Batching</a> uses the numbers on this page to suggest the next batch.</p></div>
+<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>A proposed design, pending team confirmation; none of it is built yet.</strong> The numbers on this page are used only by the <strong>popularity option</strong> of <a href="learning-redesign.html#order">Batching</a>; by default the app suggests batches from the main line outwards and needs no game counts.</p></div>
 
 Take the **Caro-Kann Defense**, played as Black, which starts with `1.e4 c6`. In a large database of games, that position was reached 147,559 times. <a href="#fig-shares">Figure 1</a> shows what White played next, and in the main line what White played a move later.
 
@@ -54,7 +54,11 @@ The Advance Variation, `3.e5`, needs White to play `2.d4` and then `3.e5`:
 <div class="is-total"><span>= games in which you meet the Advance Variation</span><b>23.7%</b></div>
 </div>
 
-Worked out the same way, the Classical with `3.Nc3` is reached in 23.2% of games, the Exchange with `3.exd5` in 21.0% and `3.Nd2` in 10.0%, while `2.Nc3` on its own is reached in 7.7%. So although `2.Nc3` comes a move earlier, it is met less often than the three common answers on move 3, and Learning would suggest those first.
+Worked out the same way, the Classical with `3.Nc3` is reached in 23.2% of games, the Exchange with `3.exd5` in 21.0% and `3.Nd2` in 10.0%, while `2.Nc3` on its own is reached in 7.7%. So although `2.Nc3` comes a move earlier, it is met less often than the three common answers on move 3, and the popularity option would suggest those first.
+
+**Why the family's total is not simply divided.** The number of games that reach the end of a line also leaves out every player who chose a different move of yours on the way; some Black players answer `2.d4` with something other than `2...d5`. That does not make the line rarer for you, because you will always play `2...d5`. Multiplying only your opponent's shares removes that effect.
+
+**Rare moves stay in the total.** Each share is divided by all the games at the position, including moves that are too rare to be in the catalog. So the shares at one position add up to less than 100%, and each line keeps its true chance of coming up.
 
 **Your own moves do not lower the reach.** Between `2.d4` and `3.e5` there is your move `2...d5`. In a game you decide to play it, so it happens every time and counts as 100%. Only your opponent's choices are multiplied.
 
@@ -62,11 +66,11 @@ Worked out the same way, the Classical with `3.Nc3` is reached in 23.2% of games
 
 <section class="card" id="order">
 
-## Learning suggests lines in order of reach, staying in the main branch first
+## The popularity option suggests lines in order of reach, staying in the main branch first
 
-<p class="bs-lead">The line with the highest reach comes first; Learning keeps to the branch of the main line until only rare options are left there, then looks across the whole opening.</p>
+<p class="bs-lead">If you switch the popularity option on, the line with the highest reach comes first; the app keeps to the branch of the main line until only rare options are left there, then looks across the whole opening.</p>
 
-[Batching](learning-redesign.html#order) explains the order in full. In short:
+[Batching](learning-redesign.html#order) explains this option and the default order. In short, with the option on:
 
 1. **The main line comes first**, as the suggested first batch.
 2. **Then the line with the highest reach** that you do not know yet, as long as it is in the main branch and its reach is at least **5%**.
@@ -88,6 +92,6 @@ The 5% is a starting value that can be tuned. In the Caro-Kann example, `3.e5`, 
 <div class="bs-check"><span class="bs-badge bs-wait">Suggested</span><h3>Very fast games left out</h3><p>Bullet games, with a minute or less per player, are often played with odd moves on purpose. Leaving them out is suggested, not yet agreed.</p></div>
 </div>
 
-Until the counts exist, the app cannot suggest batches by popularity; the counts are listed as open on [Batching](learning-redesign.html#open).
+Until the counts exist, the popularity option cannot be offered; the counts are listed as open on [Batching](learning-redesign.html#open).
 
 </section>

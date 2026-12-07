@@ -2,6 +2,52 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Make Learning's limits suggestions and its batch order depth first
+
+The owner changed four parts of the Learning proposal on 2026-12-07; the
+design is still a proposal pending team confirmation.
+
+- Batch order: the default is now the main line, then a depth-first walk of
+  the opening's tree, which needs no game counts. The popularity order with
+  its 5% threshold stays as a player option. [Batching](topics/learning-redesign/index.md)
+  gains a figure of the walk on the Caro-Kann (`caro-dfs`, computed by the
+  figure script) next to the popularity figure.
+- Limits: the 15 new moves per batch, one batch at a time per opening, three
+  openings in study and doing overdue reviews first are now recommendations
+  with a warning, never blocks. [When you can start more](topics/learning-more/index.md)
+  is rewritten around the warnings; the repertoire mockups and the Why page
+  wording follow.
+- Repertoire ([Your repertoire](topics/learning-repertoire/index.md)): the
+  screen suggests nothing new and shows what is learned, to review and to
+  relearn; reviews start per opening; inside an opening every learned line
+  shows its predicted pass chance and a Relearn button (one unrecorded
+  session like session 1); a new batch is shown only after "Learn a new
+  batch"; the state diagram shows a line failed twice going back to study.
+  Lines are tapped on the tree itself, which opens a menu with Relearn and
+  Review; the moves are never shown in the repertoire.
+  At the owner's request the chapter on starting an opening and your side
+  moved to [Studying a batch](topics/learning-study/index.md), and the chapter
+  on the states of an opening was removed for now; where it goes (possibly
+  Repeating) is to be discussed.
+- [An opening is a tree](topics/learning-opening-tree/index.md): its third
+  chapter is renamed and redrawn as an explanatory tree of the Alekhine in the
+  style of the repertoire's tree, with a label at every split saying who
+  chooses on which move; the last chapter gains the same splits from both
+  sides. A block-shaped branch map tried first was not taken; the plan's R10
+  says the app shows the repertoire-style tree and that large openings are
+  still open.
+  The word table on its first slide was removed and the card legend now
+  points with grey arrows. Plan: R9, R26 and the new R27.
+- Study: in the show step of session 1 the player can step back through the
+  moves to look at them again, without replaying
+  ([Studying a batch](topics/learning-study/index.md)).
+- The [plan](open/learning-repeating-redesign.md) records these as R5, R7, R8,
+  R11, R12 and the new R26, and lists which line is each opening's main line
+  as open; the [handoff](open/learning-repeating-handoff.md) follows.
+- How to show an opening with hundreds of lines (R10) is being designed with
+  the owner: on the catalog, keeping one own move per position shrinks the
+  Sicilian as Black from 293 lines to 37.
+
 ## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
 
 The owner asked to split "Explanation and setup" and to make nine pages
