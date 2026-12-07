@@ -2,22 +2,26 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
-## 2026-12-07 Add five new grading proposals to Grading a review
+## 2026-12-07 Replace the grading proposal tab with one answer per position
 
-On `feature/frontend-learning`, at the user's request: five new ideas for
-grading a review, N1 to N5 (a minimum timing sample, a missed shared move
-counted in the next line, a stuck-move exit, replaying corrections once,
-and no pass with every fresh move missed), written first as
-[session grading record, section 11](topics/session-grading/session-grading.md#11-new-grading-proposals-2026-12-07-under-discussion-not-decided)
-with worked lines 993 and 990, five worked scenarios and the checks owed
-before adoption. The page gained seven chapters at the end of its tab
-"What we propose to change", each with today against proposed, the whole
-flow, a figure drawn by `page_figures.py` and open questions. The record's
-earlier sections, its "Proposal examples" and the page's existing chapters
-are unchanged, as the user asked. All are proposals: nothing is decided or
-built. Checked with the docs build, strict lint, the page generator check
-and the project browser check at 1600 and 390 px; not deployed (Pages
-publishes from main).
+On `feature/frontend-learning`, at the user's request: the tab "What we
+propose to change" of Grading a review now holds one proposal, one answer
+per position. A Repeating session of several due lines, as the Repeating
+redesign proposes, asks each position once; the first attempt is the
+answer and counts in every line through the position; each line keeps
+today's limits, bands and grade table; a line over its limit is settled as
+Again; grades are saved before corrections. It uses the catalog rebuild's
+positions and own-move line ends, and answers the Repeating plan's open
+workstream W4. The rule, worked lines 993 and 990, sessions A to C, the
+data change (one nullable `practice_events.position` column), open
+questions and checks are in
+[session grading record, section 11](topics/session-grading/session-grading.md#11-proposed-one-answer-per-position-under-discussion-not-decided).
+The earlier eight proposal chapters, the five ideas added earlier the same
+day and the record's "Proposal examples" were replaced; they stay in Git at
+`d359cb6`. The tab "How grading works today" is unchanged. Nothing is
+decided or built. Checked with the docs build, strict lint, the page
+generator check and the project browser check at 1600 and 390 px; not
+deployed (Pages publishes from main).
 
 ## 2026-12-07 Schedule each line at its per-move target R*(M)
 

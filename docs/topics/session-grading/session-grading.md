@@ -34,8 +34,8 @@ team decision
 [worklog, 2026-11-17](../../worklog.md#2026-11-17-record-the-per-move-runtime-weights-in-the-project-context)).
 Before `fd3fe89` the app's weights were graded with the earlier rule.
 Section 5 tracks the implementation work; section 6 lists what is still
-open. Section 11 holds new proposals under discussion, added on
-2026-12-07; none of them is decided or built.
+open. Section 11 holds a proposed change under discussion; it is not
+decided or built.
 
 The time boundaries in section 3.4 are **starting values chosen from
 published orders of magnitude, not calibrated against human data**
@@ -700,172 +700,163 @@ Page sync check on 2026-11-25 at `54c6d0c`: targeted reads of
 4's statement that wrong attempts equal mistakes in the browser is read from
 the code; no browser session was run.
 
-## 11. New grading proposals (2026-12-07, under discussion, not decided)
+## 11. Proposed: one answer per position (under discussion, not decided)
 
-**Status (2026-12-07): proposals only. Nothing in this section is decided,
+**Status (2026-12-07): a proposal only. Nothing in this section is decided,
 implemented or measured.** Sections 3 to 10 describe the rule the app and
-the simulator run today; they stay in force until the team accepts a
-change in words. The existing proposals are in "Proposal examples" below
-and on the page's tab "What we propose to change"; this section does not
-change them. It adds five new ideas, N1 to N5, each with what happens today,
-what is proposed, its whole flow and what is still open. The page shows them
-as new chapters after the existing proposal chapters.
+the simulator run today; they stay in force until the team accepts this
+proposal in words. It replaces the earlier proposal notes of this record
+and the earlier chapters of the page's tab "What we propose to change"
+(kept in Git at `d359cb6`), at the user's request on 2026-12-07.
 
-### 11.1 What the new ideas build on
+### 11.1 What it builds on
 
-The new ideas assume the existing proposals: a line after the first in a
-session starts where it leaves the line before, and the unbroken run of
-shared moves right on the first try is credited (R20); a wrong move is
-retried without hints (R21); corrections come after the review (R22); the
-review stops when the allowance is exceeded, and the player may end it with
-Again; the allowance is taken from the full line length. They work with
-either allowance the team chooses, written `A(M)` below: today's limit
-`L(M)` (section 3.2), which "Proposal examples" uses, or the 20% allowance
-capped at 3 shown in the tab's allowance chapter.
+The proposal is one grading rule for the review sessions that two other
+proposals describe. It depends on both; neither is accepted yet.
 
-| Term | Definition |
-|---|---|
-| Credited move | A shared player move right on its first attempt in the line before, in the same session. It counts as right and is not played again. |
-| Fresh move | A player move played in this review. `F` is their number. |
-| Branch point | The last position a line shares with the line played before it in the session. |
+- **Learning and Repeating redesign**
+  ([plan](../../open/learning-repeating-redesign.md)): Repeating shows due
+  lines by opening (R19); in a session the first line starts from move 1
+  and each next line from the last position it shares with a line already
+  played (R15, R20); shared moves played correctly count as recalled (R20);
+  no hints (R21); corrections after the review (R22); `FAILS_TO_RESTUDY = 2`
+  Again grades in a row send a line back to one study session (R23).
+  Workstream W4 leaves open how a line that starts part-way is graded and
+  which mistake limit ends a review; this proposal answers W4.
+- **Catalog rebuild** ([proposal](../../open/catalog-rebuild.md)): every
+  learnable line ends on an own move (CR4); lines are compared by position,
+  and parents are found by position (CR9); a heading row stands where lines
+  branch (CR10); `opening_lines.position` stores a position in standard FEN
+  without the move counters, and `opening_line_routes` keeps the other move
+  orders of merged lines (section 5 of that proposal).
 
-### 11.2 Worked lines
+### 11.2 The rule
 
-Two Black lines of the catalog's Alekhine Defense family
-(`backend/tempo_demo.sqlite`) share their first six Black moves and branch
-at White's seventh move:
+- **G1. A session asks each position once.** A *position* is a board
+  position, compared as in CR9, where the player is to move on the route of
+  at least one line in the session. The session follows R15 and R20; a
+  position already answered in the session is not asked again, also when a
+  later line reaches it by another move order.
+- **G2. The first attempt is the answer.** A wrong first attempt is a
+  *missed position*. It is taken back and retried without hints (R21);
+  retries are not answers and are not timed.
+- **G3. An answer belongs to every line through its position.** A line's
+  mistakes `k` are the missed positions on its route, wherever in the
+  session they were answered. A shared position answered right counts as
+  right in every line through it (R20); answered wrong, it counts as one
+  mistake in every line through it.
+- **G4. Each line keeps its own length and limits.** `M` is the line's own
+  moves, which after CR4 are all its player moves. `L(M)`, `G(M)`, the time
+  bands and the decision procedure are those of sections 3.2 to 3.5,
+  unchanged.
+- **G5. Time is pooled from the line's answers.** `T̄` of a line is the mean
+  of the capped times (section 3.3) of the right first answers on its route
+  given in this session. The session's first answer is not timed. With no
+  timed answers the band is Normal, as today.
+- **G6. A line is settled when it is decided.** A line is graded when the
+  last position on its route is answered, or Again as soon as its `k`
+  exceeds `L(M)`. A settled line is not played further; its remaining
+  positions are asked only for a line still open. The session ends when every
+  line is settled, or when the player ends it, which settles every open
+  line as Again.
+- **G7. Grades first, then corrections.** At the end of the session each line
+  saves its grade and updates its own FSRS state, as each review does today;
+  then each missed position is shown once with the right move, however many
+  lines run through it (R22). R23 is unchanged and counts each line's own
+  grades.
 
-| Line | `line_id` | Player moves `M` | `L(M)` | `G(M)` | Black moves |
+### 11.3 Worked lines
+
+Two learnable Black lines of the seed catalog's Alekhine Defense family
+(`backend/tempo_demo.sqlite`):
+
+| Line | `line_id` | Own moves `M` | `L(M)` | `G(M)` | Black moves |
 |---|---|---|---|---|---|
 | Four Pawns Attack, Tartakower Variation | 993 | 11 | 2 | 1 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bf5 8…e6 9…Qd7 10…O-O-O 11…Be7 |
 | Four Pawns Attack, Ilyin-Zhenevsky Variation | 990 | 8 | 2 | 1 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bg4 8…fxe6 |
 
-After 6…Nc6 White plays 7.Be3 in the Tartakower line and 7.Nf3 in the
-Ilyin-Zhenevsky line. Played after a Tartakower review whose six shared
-moves were all right on the first try, the Ilyin-Zhenevsky line has 2 fresh
-player moves, 7…Bg4 and 8…fxe6. It ends on White's 9.c5, which the player
-does not answer. The worked examples use `A(M) = L(M)`; under the 20%
-allowance `A(8) = 1`.
+They share six Black positions; after 6…Nc6 White chooses 7.Be3
+(Tartakower) or 7.Nf3 (Ilyin-Zhenevsky), so the branch is the opponent's.
+The Ilyin-Zhenevsky line ends on White's 9.c5 in the seed; CR4 trims it, and
+its own moves stay 8. Reviewed today, the two lines are two reviews from
+move 1: 11 + 8 = 19 questions. Under G1 a session asks 11 + 2 = 13.
 
-### 11.3 The five new ideas
+The Korchnoi Variation (line 991) of the same family leaves these lines at
+Black's own sixth move, 6…Bf5 instead of 6…Nc6. Under G1 one position has
+one answer, so a repertoire holding the Korchnoi line and either line above
+would ask one position for two different answers (section 11.6).
 
-- **N1. A minimum timing sample.**
-  *Today:* the time band comes from the mean of all timed moves, however
-  few; with none it is Normal (section 3.3, step 5).
-  *Proposed:* time may change the grade only when at least
-  `MIN_TIMED = 3` moves are timed; with fewer the band is Normal.
-  *Flow:* count the timed moves (first-try right, not the first fresh move,
-  not credited); below 3, use Normal; otherwise compute `T̄` and its band as
-  today; look up the grade as today.
-  *Why:* after credit the Ilyin-Zhenevsky line has one timed move (7…Bg4 is
-  the first fresh move and untimed; 8…fxe6 is timed), so one move would
-  decide Easy against Good.
-  *Side effect on today's rule:* a 3-move line has at most 2 timed moves, so
-  its reviews without mistakes are always Good: 164 lines (6.0%,
-  section 8.1) lose Easy and lose the single-pause Hard of section 6.4.
-  *Open:* the number 3; the alternative of also counting the credited
-  moves' times measured in the line before in the same session.
-- **N2. A missed shared move counts in the next line too.**
-  *Today:* each review starts at move 1, so a shared move is tested again
-  in every line.
-  *Under the existing proposal:* credit stops at the first missed shared
-  move `j`, and the next line restarts at move `j` and tests it again,
-  moments after its retry in the line before, so that attempt is not a
-  recall test.
-  *Proposed:* the missed shared move counts as one mistake in the next line
-  as well, and it is replayed without being judged or timed; later shared
-  moves are tested as fresh moves.
-  *Flow:* line 1 records the miss at `j` and its retry; line 2 restarts at
-  `j`, the board plays the right move at `j` for the player (no hint
-  needed, the retry already showed it), `k` starts at 1, and the rest is
-  graded as usual.
-  *Why:* under per-move recall a line passes only if every move is
-  recalled ([move recall record](../move-recall/move-recall.md)), and the
-  shared move belongs to both lines.
-  *Open:* whether the board plays the move or the player must play it
-  without it counting; whether the carried mistake also counts towards the
-  stop rule.
-- **N3. A stuck-move exit.**
-  *Today:* an arrow shows the move after each of the first four mistakes
-  (section 4.1), so a player is never stuck on one position.
-  *Under the existing proposal:* no hints, so a player who does not know a
-  move can only guess until a guess is right.
-  *Proposed:* after `STUCK_ATTEMPTS = 3` wrong attempts on the same
-  position the review ends as Again, as the player's own Again would, and
-  the corrections follow.
-  *Flow:* first wrong attempt, one mistake, retry; second and third wrong
-  attempts on that position add no mistakes; the third ends the review;
-  grade Again saved; corrections shown.
-  *Why:* guessing gives no recall evidence and turns the review into trial
-  and error; mistakes still count once per move, so the grade rule is
-  unchanged.
-  *Open:* the number 3; whether the screen shows the attempts left.
-- **N4. Replay the corrections once.**
-  *Today:* after a review with mistakes the screen shows the grade and, after
-  Again, offers Learn this line again (section 4.2).
-  *Under the existing proposal:* the missed moves are shown with the right
-  move after the review.
-  *Proposed:* after the corrections the player plays each missed position
-  once more without hints. The replay is saved as practice and does not
-  feed FSRS, like study moves in the Learning proposal.
-  *Flow:* review ends; grade saved and FSRS updated; corrections shown;
-  the board sets up each missed position in line order and the player plays
-  it; a wrong replay shows the right move again and moves on; the next
-  review date is the one FSRS already set.
-  *Why:* seeing a correction is passive; playing it once is active recall
-  of exactly the moves that failed, without touching the grade.
-  *Open:* whether the replay is offered or required; whether replay moves
-  are kept for later analysis of first-review memory.
-- **N5. Never pass with every fresh move missed.**
-  *Today:* every review plays the whole line, so `F = M`.
-  *Under the existing proposal:* the allowance `A(M)` of the full line
-  applies to `F` fresh moves; when `F ≤ A(M)`, a review with every fresh
-  move wrong still passes.
-  *Proposed:* a review is Again when `k > min(A(M), max(0, F − 1))`;
-  otherwise it is graded as today with the full line's limits.
-  *Flow:* count the fresh moves; take the smaller of the full-line
-  allowance and `F − 1`; Again above it; otherwise the grade of
-  section 3.5 with `M`.
-  *Why:* a pass should mean at least one fresh move was recalled.
-  *Effect:* nothing changes when `F > A(M)`. For the Ilyin-Zhenevsky line
-  after credit (`F = 2`, `A = L(8) = 2`), the N5 limit is 1: one miss is
-  graded as today (`k = 1 ≤ G(8) = 1`, Good when Fast or Normal), two are
-  Again. Under the 20% allowance `A(8) = 1` and N5 changes
-  nothing for this line.
-  *Open:* whether a review at the N5 limit is Hard, as a review at `L(M)`
-  is today (here one miss would then be Hard).
+### 11.4 Worked sessions
 
-### 11.4 Worked scenarios
+Both lines due in one session, Tartakower first. Every right answer takes
+1000 ms.
 
-Times are example inputs. `A(M) = L(M)`.
+| # | Answers | Today (two reviews) | Proposed |
+|---|---|---|---|
+| A | 4…Nb6 missed while playing the Tartakower line; all else right | Tartakower `k = 1`, Good; Ilyin-Zhenevsky asked again from move 1, right: `k = 0`, 7 timed moves, Fast, Easy | 13 questions. Tartakower `k = 1 ≤ G(11)`, 9 timed answers, Fast: **Good**. Ilyin-Zhenevsky: 4…Nb6 counts, `k = 1 ≤ G(8)`, 6 timed answers (2…Nd5, 3…d6, 5…dxe5, 6…Nc6, 7…Bg4, 8…fxe6), Fast: **Good** |
+| B | 7…Bg4 and 8…fxe6 missed; all else right | Tartakower Easy; Ilyin-Zhenevsky `k = 2 = L(8)`: Hard | Tartakower `k = 0`, 10 timed answers, Fast: **Easy**. Ilyin-Zhenevsky `k = 2 = L(8)`: **Hard** |
+| C | 2…Nd5, 4…Nb6 and 6…Nc6 missed | Tartakower `k = 3`: Again; Ilyin-Zhenevsky asked again from move 1 | After 6…Nc6 both lines have `k = 3 > 2`: both **Again**, settled after 6 questions; 7…Bf5 onward and 7…Bg4 onward are not asked; three corrections |
 
-| # | Review | Today | Existing proposals | With the new idea |
-|---|---|---|---|---|
-| S1 | Ilyin-Zhenevsky alone, 7…Bg4 missed, every other move 1000 ms | `M = 8`, `k = 1 ≤ G = 1`; 6 timed moves, `T̄ = 1000`, Fast: **Good** | Same, from move 1: **Good** | N1: 6 timed moves, unchanged: **Good** |
-| S2 | Tartakower clean, then Ilyin-Zhenevsky with 7…Bg4 missed, 8…fxe6 at 1000 ms | Two reviews from move 1 | 6 credited, `F = 2`, `k = 1`; 1 timed move, Fast: **Good** | N1: Normal band; `k = 1 ≤ G`: **Good** |
-| S3 | Tartakower clean, then Ilyin-Zhenevsky with both fresh moves missed | Two reviews from move 1 | `k = 2 = L(8)`: **Hard** | N5: limit 1, `k = 2 > 1`: **Again** |
-| S4 | Tartakower with 4…Nb6 missed, then Ilyin-Zhenevsky with its other moves right at 1000 ms | Two reviews from move 1 | Credit 1…Nf6 to 3…d6; 4…Nb6 tested again, right: `k = 0`, `F = 5`; 4 timed moves, Fast: **Easy** | N2: `k = 1` carried, 4 judged moves; 3 timed, Fast: **Good** |
-| S5 | Ilyin-Zhenevsky alone, 7…Bg4 wrong three times | Arrow after the first wrong attempt; played on; `k = 1`: **Good** or **Hard** by time | Retries without an arrow until right | N3: third wrong attempt ends the review: **Again**, corrections, then N4 replay of 7…Bg4 |
+In C, a second session that ends the same way sends both lines back to one
+study session each (R23).
 
-### 11.5 Checks before any adoption
+### 11.5 Data
 
-Not run. Add test vectors S1 to S5 to section 3.7's set and run them in the
-app and the simulator; add zero, one, two and three timed moves (N1), a
-shared miss at the first and at the last shared move (N2), two and three
-wrong attempts on one position (N3), a replay with a wrong move (N4) and
-`F` equal to 1, `A(M)` and `A(M) + 1` (N5). The simulator must produce the
-stuck exit and store replay moves apart from reviews. Section 9's checks
-then compare predicted pass chance with later outcomes by line length. A
-person plays S1 to S5 in the browser before the change is reported as
-working, and the record and the page change in the same deliverable as the
-code.
+Today each Repeating review is one session of one line: `practice_events`
+holds one `move_attempted` row per attempt (`session_id`, `line_id`,
+`move_index`, `is_correct`, `response_time_ms`) and one
+`session_completed` row with `fsrs_rating`; `player_lines` holds the line's
+FSRS state.
 
-| Setting | Starting value | Idea |
-|---|---|---|
-| `MIN_TIMED` | 3 timed moves | N1 |
-| `STUCK_ATTEMPTS` | 3 wrong attempts on one position | N3 |
+Proposed:
 
-Both are starting values, not measured choices.
+- One `session_id` for the whole session of several lines.
+- One `move_attempted` row per attempt, stored once, with the `line_id` and
+  `move_index` of the line being played when it was asked.
+- A new nullable column `practice_events.position`: the position the
+  attempt answers, in the FEN form of `opening_lines.position` (catalog
+  rebuild, section 5). The grader matches a line's route to the session's
+  answers by position, which also covers a route stored in
+  `opening_line_routes`.
+- One `session_completed` row per line with its own `fsrs_rating`, and one
+  `player_lines` update per line, as today.
+
+No new table. The catalog rebuild proposal keeps the practice tables'
+schema; the new column changes that (section 11.6). Study attempts of the
+Learning redesign (R16) could carry the same position; they still do not
+feed FSRS (R17).
+
+Catalog lengths after the rebuild, from its section 4 (1,211 learnable
+lines), in the bands of section 3.2: 3 moves or fewer 1 (0.1%), 4–7 moves
+793 (65.5%), 8–12 moves 393 (32.5%), 13 or more 24 (2.0%). In the seed
+(section 8.1) the shares are 6.0%, 73.6%, 19.4% and 1.0%.
+
+### 11.6 Open questions
+
+- One answer per position needs one own move per position in a
+  repertoire. The catalog rebuild leaves conflicting answers to the
+  Learning and Repeating redesign (its section 7); a repertoire with the
+  Korchnoi line and the Tartakower line would break G1.
+- G5 counts one answer's time in every line through its position, so the
+  lines' times are not independent.
+- Whether the player may end a session early (G6) before the first
+  mistake, and whether that is Again for lines not yet started.
+- The new column against "the practice tables keep their schema"; the
+  alternative is to compute each attempt's position from the line's stored
+  moves when grading.
+- Whether R23's restudy session is one per line or one for the lines of a
+  shared branch that failed together.
+- Team confirmation of the redesign and the rebuild, which this depends on.
+
+### 11.7 Checks before adoption
+
+Not run. Add sessions A to C and a transposition case to section 3.7's test
+vectors and run them in the app and the simulator; the simulator must
+generate sessions of several lines with shared positions. Section 9's
+checks then compare predicted pass chance with later outcomes by line
+length. A person plays sessions A to C in the browser before the change is
+reported as working, and the record, the page and the code change in the
+same deliverable.
 
 ## Page presentation and numeric sources
 
@@ -890,12 +881,4 @@ root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
 | Earlier rule 500 / 1,800 ms; baseline 220 / 300 / 380 ms, 150–500 ms | Section 7.1 |
 | Earlier-rule synthetic evidence (123,891; 76,287; 61.6%, 24.3%, 9.3%, 3.3%, 1.5%, 38.4%; 0.67–0.91; grade shares; 800 / 2,100 ms; 302 ms; 6.5%) | Section 8.5 |
-| New-proposal chapters: worked lines 993 and 990 (11 and 8 moves, 6 shared, 2 fresh), scenarios S1–S5, `MIN_TIMED` 3, `STUCK_ATTEMPTS` 3, 164 lines (6.0%) of 3 moves | Section 11 |
-
-## Proposal examples
-
-The source-authored figures in `page.tmpl` are worked design examples. P1 uses section 3.2's four line-length bands and the first distinct miss above each limit. P2 traces retries on move seven and distinct first-try misses on moves seven through nine. For nine player moves the limit is two. P3 applies section 3.5 across all four time bands: zero misses allows Easy, Good or Hard; one miss gives Good or Hard; two gives Hard; three gives Again. One and four seconds are example inputs from the existing grade vectors.
-
-P4 uses the catalog's Alekhine Defense Four Pawns Attack, Tartakower and Ilyin-Zhenevsky variations. They share six White moves through 6...Nc6. The second line's three remaining White moves are 7.Nf3, 8.e6 and 9.c5. Its full length is nine.
-
-R20–R23 in the [Repeating plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md) cover shared credit, unhinted retries, corrections and returning to study. W4 leaves the exact partial-line grading and stopping rules to the team. The full-line allowance, timing after a restart, early stop and voluntary Again are proposals.
+| Proposal tab: lines 993 and 990 (11 and 8 own moves, 6 shared positions), 19 and 13 questions, sessions A–C, catalog shares after the rebuild (1, 793, 393, 24 of 1,211; 0.1%, 65.5%, 32.5%, 2.0%) | Section 11 |

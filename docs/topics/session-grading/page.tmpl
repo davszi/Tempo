@@ -11,7 +11,7 @@ toc = [
 ]
 title = "Grading a review"
 slug = "session-grading"
-description = "How Tempo grades a full review today, and a proposal for grading two opening lines that share moves and ending a failed review."
+description = "How Tempo grades a full review today, and a proposal: a review session of several lines asks each position once and grades every line from those answers."
 brand_sub = "mistake limits · time bands · FSRS grade"
 components = ["toc", "nav", "code", "filelinks"]
 page_css = ["build-sheet.css", "session-grading/session-grading.css"]
@@ -740,400 +740,264 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <!-- slide -->
 <p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">A review grades accuracy first and speed only after a clean pass</p>
+<p class="slide-title">A review session asks each of your positions once, and every line through it shares the answer</p>
 <div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable overview diagram">{{PROP_OVERVIEW}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<p class="slide-scope">Proposal under discussion · nothing decided or built · it joins the Repeating redesign and the catalog rebuild, also proposals</p>
 <!-- /slide -->
 
-## A review grades accuracy first and speed only after a clean pass
+## A review session asks each of your positions once, and every line through it shares the answer
 
-<p class="bs-lead"><strong>New proposal for discussion.</strong> Credit shared moves recalled in the preceding line, test the remaining moves without hints, and award one grade for the whole line.</p>
+<p class="bs-lead"><strong>Proposal under discussion.</strong> When Repeating reviews the due lines of an opening together, as its redesign proposes, each position where you are to move is asked once, your first attempt is the answer, and every due line through that position is graded with it.</p>
 
-<figure class="sg-proposal-visual" id="new-rule-overview">
+<div class="sg-banner"><span class="sg-banner-tag">Proposal</span><p><strong>Nothing on this tab is decided or built.</strong> The app grades as the first tab describes, one line per review. This tab holds one proposed grading rule, called <em>one answer per position</em>, for the team to accept, change or reject; its rules G1 to G7 are in the <a href="session-grading-record.html#11-proposed-one-answer-per-position-under-discussion-not-decided">record, section 11</a>. It needs two other proposals that are not accepted either: <a href="repeating-redesign.html">Repeating: proposed redesign</a> and <a href="opening-catalog.html">the catalog rebuild</a>.</p></div>
+
+<figure class="sg-proposal-visual" id="prop-overview">
 <div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable overview diagram">{{PROP_OVERVIEW}}</div>
-<figcaption><strong>Figure P1.</strong> Three attempts at the same nine-move line. The second distinct miss ends the third attempt at move five.</figcaption>
+<figcaption><strong>Figure P1.</strong> One review today and one session in the proposal, step by step, and the two proposals it joins. Source: <a href="session-grading-record.html#111-what-it-builds-on">record, sections 11.1</a> and <a href="session-grading-record.html#112-the-rule">11.2</a>.</figcaption>
 </figure>
 
-In [Figure P1](#new-rule-overview), a mistake means a position missed on the first attempt. Further attempts at that position do not add mistakes. A player may end a stuck review with Again and see the corrections.
+[Figure P1](#prop-overview) reads left to right. Today a review is one line from move 1; a move that two lines share is asked again in each line, and each line is graded from its own moves alone. The proposed Repeating session plays the due lines of one opening in the order its tree branches, and the proposed catalog compares lines by position and ends every line on your own move. One answer per position is the grading rule that fits both: it decides what counts as a mistake in a line that starts part-way, which the Repeating plan leaves open (workstream W4).
+
+<div class="sg-ab">
+<div><span class="sg-ab-tag">A · What happens today</span><p>You review the Tartakower and the Ilyin-Zhenevsky lines of the Alekhine Defense on two separate reviews. Both start at move 1, so the six Black moves they share are asked twice. Each review has its own mistakes, its own time and its own grade.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Both lines are due, so one session plays them. The six shared positions are asked once, then the Tartakower branch, then the Ilyin-Zhenevsky branch from where White's moves differ. Each line is graded from every answer on its route, with today's limits, bands and grade table.</p></div>
+</div>
+
+<div class="sg-open"><b>Open questions</b><ul><li>Team confirmation of the Repeating redesign and the catalog rebuild, which this rule depends on.</li><li>One answer per position needs one own move per position in your repertoire; the chapter on the path to a decision lists this with the other open points.</li></ul></div>
 
 </section>
 
-<section class="card" id="proposal-accuracy">
+<section class="card" id="proposal-order">
 
 <!-- slide -->
 <p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">The allowance grows with line length and stops at three mistakes</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable accuracy diagram">{{PROP_ACCURACY}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
+<p class="slide-title">Two due lines that share six moves take 13 questions in one session instead of 19 in two reviews</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable question order diagram">{{PROP_ORDER}}</div></figure></div>
+<p class="slide-scope">Catalog lines 993 and 990, played as Black · question counts, not times</p>
 <!-- /slide -->
 
-## The allowance grows with line length and stops at three mistakes
+## Two due lines that share six moves take 13 questions in one session instead of 19 in two reviews
 
-<p class="bs-lead">The proposed allowance is 20% of the whole line, rounded down, with a maximum of three missed positions.</p>
+<p class="bs-lead">The session walks the opening's tree: the shared positions once, then each branch from the point where it leaves the line before (G1).</p>
 
-<figure class="sg-proposal-visual" id="new-rule-limits">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable accuracy diagram">{{PROP_ACCURACY}}</div>
-<figcaption><strong>Figure P2.</strong> Calculated chance of Again with independent 10% miss probability per move and no credited prefix. The dashed curve ends the test on any miss.</figcaption>
-</figure>
-
-In [Figure P2](#new-rule-limits), the nine-move example allows one missed position. The second distinct miss ends the test as Again. The player can retry a missed position without hints until it is correct or choose “I don’t know” to finish with Again.
-
-</section>
-
-<section class="card" id="proposal-timing">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">Only fresh correct moves contribute to the average response time</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable timing diagram">{{PROP_TIMING}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
-<!-- /slide -->
-
-## Only fresh correct moves contribute to the average response time
-
-<p class="bs-lead">Measure the time for a player's first-try correct moves after the first fresh move. Credited moves, wrong moves and retries contribute no time.</p>
-
-<figure class="sg-proposal-visual" id="new-rule-timing">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable timing diagram">{{PROP_TIMING}}</div>
-<figcaption><strong>Figure P3.</strong> Six credited moves and the first fresh turn are excluded. The two remaining turns average 10.5 seconds after applying the cap.</figcaption>
-</figure>
-
-In [Figure P3](#new-rule-timing), an interruption is limited by capping each timed answer at 20 seconds. An average below 1.5 seconds is Fast. When there are no eligible timed moves, the proposal uses the Normal fallback. The threshold is a starting value awaiting human measurements.
-
-</section>
-
-<section class="card" id="proposal-grades">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">A clean fast review is Easy; a passed review with mistakes is Hard</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable grades diagram">{{PROP_GRADES}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
-<!-- /slide -->
-
-## A clean fast review is Easy; a passed review with mistakes is Hard
-
-<p class="bs-lead">After the accuracy check, speed distinguishes Easy and Good only when every position was recalled on the first try.</p>
-
-<figure class="sg-proposal-visual" id="new-rule-grades">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable grades diagram">{{PROP_GRADES}}</div>
-<figcaption><strong>Figure P4.</strong> Read across a row to see when speed can change the grade.</figcaption>
-</figure>
-
-For [Figure P4](#new-rule-grades), average only fresh moves that were right on the first attempt, excluding the first fresh move and capping each time at 20 seconds. If no eligible move is timed, use Good for a clean test. Timings are starting values and need human data before calibration.
-
-</section>
-
-<section class="card" id="proposal-shared">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">Shared moves are tested once and counted in every line that uses them</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared diagram">{{PROP_SHARED}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
-<!-- /slide -->
-
-## Shared moves are tested once and counted in every line that uses them
-
-<p class="bs-lead">The second line starts where it diverges from the preceding line. Only consecutive moves recalled correctly on the first try carry forward.</p>
-
-<figure class="sg-proposal-visual" id="new-rule-shared">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared diagram">{{PROP_SHARED}}</div>
-<figcaption><strong>Figure P5.</strong> Three examples of a nine-move line. The gray bars show the graded length and teal shows how many moves the player must play.</figcaption>
-</figure>
-
-If the first missed shared move was move 4, credit moves 1–3 and restart at move 4. In [Figure P5](#new-rule-shared), all six shared moves were correct. Credit applies only within the same review session and never creates response times.
-
-</section>
-
-<section class="card" id="proposal-result">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">The saved grade updates the line before corrections are shown</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable result diagram">{{PROP_RESULT}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
-<!-- /slide -->
-
-## The saved grade updates the line before corrections are shown
-
-<p class="bs-lead">Each completed or stopped review records one grade for its own line. FSRS uses that grade and its existing memory state to schedule the next review.</p>
-
-<figure class="sg-proposal-visual" id="new-rule-result">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable result diagram">{{PROP_RESULT}}</div>
-<figcaption><strong>Figure P6.</strong> Each row ends at its red cell. Retrying the same position leaves the miss count unchanged.</figcaption>
-</figure>
-
-[Figure P6](#new-rule-result) distinguishes two missed moves in one test from two failed tests in a row. A completed early review is also graded and updates the schedule. The proposed rule requires team review, implementation in both app and simulator, and evaluation of the new allowance before adoption. [Repeating redesign plan](https://github.com/davszi/Tempo/blob/0292752942136b511f5cd4f361c902983dade409/docs/open/learning-repeating-redesign.md).
-
-</section>
-
-<section class="card" id="proposal-comparison">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">The new rule changes the allowance and reserves speed for clean reviews</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARISON}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
-<!-- /slide -->
-
-## The new rule changes the allowance and reserves speed for clean reviews
-
-<p class="bs-lead">The proposal calculates an allowance from 20% of the full line, rounded down and capped at three. A passed review with a mistake always earns Hard.</p>
-
-<figure class="sg-proposal-visual" id="new-rule-comparison">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARISON}}</div>
-<figcaption><strong>Figure P7.</strong> The distribution describes these four worked examples only.</figcaption>
-</figure>
-
-[Figure P7](#new-rule-comparison) shows the trade-off: the proposed rule is stricter for four- and nine-move examples. Its percentage and cap are starting values, chosen as a proposal rather than estimated from player data.
-
-</section>
-
-<section class="card" id="proposal-validation">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">The proposed thresholds need verification before they can guide scheduling</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable validation diagram">{{PROP_VALIDATION}}</div></figure></div>
-<p class="slide-scope">Proposed rule · examples and thresholds await team review and validation</p>
-<!-- /slide -->
-
-## The proposed thresholds need verification before they can guide scheduling
-
-<p class="bs-lead">The allowance and timing boundary are design choices. Compare their outcomes with the current rule before selecting either for implementation.</p>
-
-<figure class="sg-proposal-visual" id="new-rule-validation">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable validation diagram">{{PROP_VALIDATION}}</div>
-<figcaption><strong>Figure P8.</strong> Proposed checks for the allowance, the speed threshold and the cap. Human timing measurements are still needed.</figcaption>
-</figure>
-
-For [Figure P8](#new-rule-validation), use the same test vectors in app and simulator, including shared prefixes, retries, no timed moves, exact thresholds and every line-length boundary. Compare predicted pass chances with later outcomes by line length. Collect human timing evidence before calibrating the speed boundary. Decide how the new grading rule affects training data and FSRS weights before it is adopted.
-
-</section>
-
-<section class="card" id="new-ideas">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · NEW PROPOSALS</p>
-<p class="slide-title">Five new ideas act at five steps of one review, from the start to after the grade</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable map of the new ideas">{{NEW_MAP}}</div></figure></div>
-<p class="slide-scope">New proposals of 2026-12-07 · nothing decided or built · they build on the proposal chapters above and leave them unchanged</p>
-<!-- /slide -->
-
-## Five new ideas act at five steps of one review, from the start to after the grade
-
-<p class="bs-lead"><strong>New proposals for discussion, added on 2026-12-07.</strong> Each closes a gap that the proposal chapters above leave open: one timed move deciding the grade, a shared move tested right after its retry, endless guessing without hints, corrections that are only read, and a line passed with every fresh move wrong.</p>
-
-<div class="sg-banner"><span class="sg-banner-tag">New proposals</span><p><strong>Nothing in these chapters is decided or built.</strong> The app grades as the first tab describes. The chapters above this one stay as they are; these five ideas are added for the team to accept, change or reject, and each is named N1 to N5 in the <a href="session-grading-record.html#11-new-grading-proposals-2026-12-07-under-discussion-not-decided">record, section 11</a>.</p></div>
-
-<figure class="sg-proposal-visual" id="new-ideas-map">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable map of the new ideas">{{NEW_MAP}}</div>
-<figcaption><strong>Figure N1.</strong> One review under the existing proposals, and the step where each new idea acts. Source: <a href="session-grading-record.html#113-the-five-new-ideas">record, section 11.3</a>.</figcaption>
-</figure>
-
-[Figure N1](#new-ideas-map) reads left to right. The grey row is a review as the proposal chapters above describe it: a line after the first in a session starts at its branch point with the shared moves credited, wrong moves are retried without hints, the review stops when the allowance is exceeded or the player gives up, and corrections follow the grade. The violet boxes are the new ideas. Each one changes a single step and leaves the grade table of the first tab as it is.
-
-All examples use two real lines of the catalog, played as Black: the Tartakower and the Ilyin-Zhenevsky variations of the Alekhine Defense Four Pawns Attack. They share six Black moves and branch at White's seventh move ([Figure N2](#new-ideas-lines)).
-
-<figure class="sg-proposal-visual" id="new-ideas-lines">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable worked lines diagram">{{NEW_LINES}}</div>
-<figcaption><strong>Figure N2.</strong> Catalog lines 993 (Tartakower, 11 Black moves) and 990 (Ilyin-Zhenevsky, 8 Black moves). Played after the Tartakower line, the Ilyin-Zhenevsky line has 6 credited and 2 fresh moves. Source: <a href="session-grading-record.html#112-worked-lines">record, section 11.2</a>.</figcaption>
-</figure>
-
-</section>
-
-<section class="card" id="new-timing">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · NEW PROPOSAL N1</p>
-<p class="slide-title">Time changes the grade only when at least three moves are timed</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable timing sample diagram">{{NEW_TIMING}}</div></figure></div>
-<p class="slide-scope">New proposal N1 · example times · the number 3 is a starting value, not measured</p>
-<!-- /slide -->
-
-## Time changes the grade only when at least three moves are timed
-
-<p class="bs-lead">With fewer than three timed moves the time band is Normal, as it already is today with none, so a single move can no longer decide between Easy and Good.</p>
-
-<figure class="sg-proposal-visual" id="new-timing-sample">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable timing sample diagram">{{NEW_TIMING}}</div>
-<figcaption><strong>Figure N3.</strong> The Ilyin-Zhenevsky line with 7…Bg4 missed. Played alone it has 6 timed moves; after credit it has 1. Source: <a href="session-grading-record.html#113-the-five-new-ideas">record, section 11.3, N1</a>.</figcaption>
+<figure class="sg-proposal-visual" id="prop-order">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable question order diagram">{{PROP_ORDER}}</div>
+<figcaption><strong>Figure P2.</strong> The order of the questions for the Tartakower (catalog line 993, 11 own moves) and Ilyin-Zhenevsky (line 990, 8 own moves) lines. Source: <a href="session-grading-record.html#113-worked-lines">record, section 11.3</a>.</figcaption>
 </figure>
 
 <div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>The band comes from the mean of the timed moves, however few there are; with none it is Normal (<a href="#time">time bands</a>). Played alone with 7…Bg4 missed and every other move at 1000 <span class="keep-case">ms</span>, the Ilyin-Zhenevsky line has 6 timed moves, a mean of 1000 <span class="keep-case">ms</span>, Fast, and one mistake below the Good limit: Good.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>After the Tartakower line, the same review credits six moves; 7…Bg4 is the first fresh move and a mistake, so only 8…fxe6 is timed. One quick move would make the band Fast. Under N1 fewer than 3 timed moves give the Normal band; the grade is still Good here, but a clean review could no longer be Easy on one move.</p></div>
+<div><span class="sg-ab-tag">A · What happens today</span><p>Two reviews, 11 and 8 questions: 19 in all. Questions 12 to 17 repeat 1…Nf6 to 6…Nc6, which you answered in the first review.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>One session, 13 questions. After 6…Nc6 the opponent chooses: 7.Be3 leads to the Tartakower line, 7.Nf3 to the Ilyin-Zhenevsky line. When the Tartakower line is done, the board returns to the position after 6…Nc6, White plays 7.Nf3, and only 7…Bg4 and 8…fxe6 are new. A position reached by another move order, which the rebuild keeps as a stored route, is the same question.</p></div>
 </div>
 
-<ol class="sg-steps"><li>Count the timed moves: right on the first try, not the first fresh move, not credited.</li><li>Fewer than 3: the band is Normal.</li><li>Otherwise: the capped mean and its band, as today.</li><li>Look up the grade in today's table.</li></ol>
+<ol class="sg-steps"><li>The planner picks the due lines; the app groups them by opening.</li><li>The first line starts at move 1.</li><li>Each next line starts at the last position it shares with a line already played.</li><li>A position already answered in the session is not asked again.</li></ol>
 
-<div class="sg-open"><b>Open questions</b><ul><li>Is 3 the right number? It is a starting value.</li><li>Side effect on today's rule: a 3-move line has at most 2 timed moves, so its clean reviews would always be Good. The 164 lines of 3 moves (6.0%) lose Easy, and lose the single-pause Hard described under <a href="#next">what remains open</a>.</li><li>Alternative: also count the times of the credited moves, measured in the line before in the same session.</li></ul></div>
+<div class="sg-open"><b>Open questions</b><ul><li>In the seed catalog the Ilyin-Zhenevsky line ends on White's 9.c5; the rebuild's trim removes it, and its own moves stay 8.</li></ul></div>
 
 </section>
 
-<section class="card" id="new-shared-miss">
+<section class="card" id="proposal-answers">
 
 <!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · NEW PROPOSAL N2</p>
-<p class="slide-title">A shared move missed in one line counts as a mistake in the next line too</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared miss diagram">{{NEW_CARRY}}</div></figure></div>
-<p class="slide-scope">New proposal N2 · example times · grades from today's table with M = 8</p>
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">A shared position missed once is one mistake in every line that runs through it</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared answer diagram">{{PROP_ANSWERS}}</div></figure></div>
+<p class="slide-scope">Worked session A · the first attempt is the answer; retries are not answers</p>
 <!-- /slide -->
 
-## A shared move missed in one line counts as a mistake in the next line too
+## A shared position missed once is one mistake in every line that runs through it
 
-<p class="bs-lead">A move retried a few seconds ago is not a recall test, so the next line replays it without judging it and carries its mistake, because both lines need that move.</p>
+<p class="bs-lead">Your first attempt at a position is its answer; right, it counts as right in every line through the position, and wrong, it counts as one mistake in each of them (G2, G3).</p>
 
-<figure class="sg-proposal-visual" id="new-shared-miss-flow">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared miss diagram">{{NEW_CARRY}}</div>
-<figcaption><strong>Figure N4.</strong> The Tartakower line misses 4…Nb6; the Ilyin-Zhenevsky line follows. Under the existing proposal 4…Nb6 is tested again; under N2 it carries its mistake. Source: <a href="session-grading-record.html#114-worked-scenarios">record, section 11.4, S4</a>.</figcaption>
+<figure class="sg-proposal-visual" id="prop-answers">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable shared answer diagram">{{PROP_ANSWERS}}</div>
+<figcaption><strong>Figure P3.</strong> Session A: 4…Nb6, on the trunk both lines share, is missed while playing the Tartakower line. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
 </figure>
 
 <div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>Every review starts at move 1, so each line tests its shared moves again, on another day. Under the existing proposal the credit stops at the first missed shared move and the next line restarts there: after missing 4…Nb6 in the Tartakower line, the Ilyin-Zhenevsky line credits moves 1 to 3 and tests 4…Nb6 again, moments after its retry. Played right, the review has no mistakes and 4 timed moves at 1000 <span class="keep-case">ms</span>: Easy.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>The missed shared move counts as one mistake in the next line as well, and the board replays it without judging or timing it. The Ilyin-Zhenevsky review then has one mistake, 4 judged moves and 3 timed moves at 1000 <span class="keep-case">ms</span>: Fast, one mistake below the Good limit, Good. Under per-move recall a line passes only if every move is recalled, and 4…Nb6 belongs to both lines.</p></div>
+<div><span class="sg-ab-tag">A · What happens today</span><p>The Tartakower review counts the miss at 4…Nb6. The Ilyin-Zhenevsky review comes later and asks 4…Nb6 again; if you play it right, that review has no mistakes, although the same move was missed earlier.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>The wrong move is taken back and you retry without an arrow, as the Repeating redesign proposes. The retry is not an answer. The one answer at 4…Nb6 belongs to both lines, so each has one mistake. A move retried seconds ago is not asked again as if it were a fresh test of memory.</p></div>
 </div>
 
-<ol class="sg-steps"><li>Line 1 records the miss at the shared move and its retry.</li><li>Line 2 restarts at that move; the board plays it; the mistake count starts at 1.</li><li>The later shared moves and the moves after the branch are judged and timed as usual.</li><li>The grade comes from today's table with the full line length.</li></ol>
+<ol class="sg-steps"><li>First attempt at a position: the answer.</li><li>Wrong: taken back, retried without an arrow; the retry is not an answer.</li><li>The answer is stored once, with the position.</li><li>Every line through the position counts it.</li></ol>
 
-<div class="sg-open"><b>Open questions</b><ul><li>Does the board play the move, or does the player play it without it being judged?</li><li>Does the carried mistake count towards the stop rule of the existing proposal?</li><li>Alternative: test the move again, as the existing proposal does.</li></ul></div>
+<div class="sg-open"><b>Open questions</b><ul><li>Under the per-move recall model a line passes only if every move is recalled, which supports counting the shared miss in each line; whether the lines' grades are then too closely tied is for the validation below.</li></ul></div>
 
 </section>
 
-<section class="card" id="new-stuck">
+<section class="card" id="proposal-grade">
 
 <!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · NEW PROPOSAL N3</p>
-<p class="slide-title">Three wrong attempts on one position end the review as Again</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable stuck move diagram">{{NEW_STUCK}}</div></figure></div>
-<p class="slide-scope">New proposal N3 · the number 3 is a starting value, not measured</p>
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">Each line keeps today's limits and grade table, and reads them from all the answers on its route</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable line grade diagram">{{PROP_GRADE}}</div></figure></div>
+<p class="slide-scope">Worked session A, every right answer 1000 ms · length bands from the seed catalog and the rebuild's measured result</p>
 <!-- /slide -->
 
-## Three wrong attempts on one position end the review as Again
+## Each line keeps today's limits and grade table, and reads them from all the answers on its route
 
-<p class="bs-lead">Without hints a player who does not know a move can only guess; after the third wrong attempt on the same position the review ends as Again and the corrections follow.</p>
+<p class="bs-lead">A line's mistakes, length, limits and time band are today's; only the answers they read change, and the time comes from every right first answer on the line's route in the session (G4, G5).</p>
 
-<figure class="sg-proposal-visual" id="new-stuck-flow">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable stuck move diagram">{{NEW_STUCK}}</div>
-<figcaption><strong>Figure N5.</strong> The Ilyin-Zhenevsky line played alone by a player who does not know 7…Bg4: today, under the existing proposal and under N3. Source: <a href="session-grading-record.html#114-worked-scenarios">record, section 11.4, S5</a>.</figcaption>
+<figure class="sg-proposal-visual" id="prop-grade">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable line grade diagram">{{PROP_GRADE}}</div>
+<figcaption><strong>Figure P4.</strong> Left: both grades of session A. Right: the share of lines in each length band, seed catalog against the rebuild's 1,211 learnable lines. Source: <a href="session-grading-record.html#114-worked-sessions">record, sections 11.4</a> and <a href="session-grading-record.html#115-data">11.5</a>.</figcaption>
 </figure>
 
 <div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>The first wrong attempt shows 7…Bg4 as an arrow and the board accepts only that move (<a href="#app">the Repeating screen</a>), so the player is never stuck. The review counts one mistake and is Good when Fast or Normal, Hard when Slow. Under the existing proposal there is no arrow, so the player keeps guessing until a guess is right.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>The first wrong attempt is a mistake and is retried without an arrow. The second and third wrong attempts on the same position add no mistakes; the third ends the review, which is saved as Again, as the player's own Again would be, and the corrections follow. A guessed move gives no evidence of memory, so the review stops instead of turning into trial and error.</p></div>
+<div><span class="sg-ab-tag">A · What happens today</span><p>A review's time comes from its own moves. Played alone and clean, the Ilyin-Zhenevsky review has 7 timed moves at 1000 <span class="keep-case">ms</span>: Fast, no mistakes, Easy. A review that started part-way would have very few timed moves; the app has no such review today.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>In session A the Tartakower line has one mistake, limit 2 for 11 moves, 9 timed answers: Fast, Good. The Ilyin-Zhenevsky line has the same mistake, limit 2 for 8 moves, and 6 timed answers, four of them given while playing the Tartakower line: Fast, Good. The session's first answer is not timed. After the rebuild the 8–12 band, limit 2, holds 32.5% of lines instead of 19.4%.</p></div>
 </div>
 
-<ol class="sg-steps"><li>First wrong attempt: one mistake, retry without an arrow.</li><li>Second wrong attempt on the same position: no new mistake, retry.</li><li>Third wrong attempt: the review ends; Again is saved and FSRS updated.</li><li>Corrections are shown, then the replay of N4 if it is accepted.</li></ol>
+<ol class="sg-steps"><li>Mistakes: the missed positions on the line's route.</li><li>Length: the line's own moves, all of them after the rebuild's trim.</li><li>Time: right first answers on the route in this session, capped, the session's first answer left out.</li><li>Today's decision procedure gives the grade.</li></ol>
 
-<div class="sg-open"><b>Open questions</b><ul><li>Is 3 the right number of attempts? It is a starting value.</li><li>Does the screen show how many attempts are left?</li></ul></div>
+<div class="sg-open"><b>Open questions</b><ul><li>One answer's time counts in every line through its position, so the lines' times are not independent.</li><li>The time bands are uncalibrated today and stay so.</li></ul></div>
 
 </section>
 
-<section class="card" id="new-replay">
+<section class="card" id="proposal-stop">
 
 <!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · NEW PROPOSAL N4</p>
-<p class="slide-title">After the corrections the player replays each missed position once, and the grade stays as saved</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable replay diagram">{{NEW_REPLAY}}</div></figure></div>
-<p class="slide-scope">New proposal N4 · replay moves are saved as practice and never feed FSRS</p>
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">A line over its limit is settled as Again at once, and its remaining positions are not asked</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable settling diagram">{{PROP_STOP}}</div></figure></div>
+<p class="slide-scope">Worked session C · stopping never changes a grade: every review over its limit is Again</p>
 <!-- /slide -->
 
-## After the corrections the player replays each missed position once, and the grade stays as saved
+## A line over its limit is settled as Again at once, and its remaining positions are not asked
 
-<p class="bs-lead">Reading a correction is passive; playing it once is active recall of exactly the moves that failed, and because the grade is saved first, the replay cannot change it.</p>
+<p class="bs-lead">A line is graded when its last position is answered, or Again as soon as its mistakes exceed its limit; positions that only settled lines need are skipped (G6).</p>
 
-<figure class="sg-proposal-visual" id="new-replay-flow">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable replay diagram">{{NEW_REPLAY}}</div>
-<figcaption><strong>Figure N6.</strong> The end of a review with misses at 3…d6 and 7…Bg4, and what each step writes. Source: <a href="session-grading-record.html#113-the-five-new-ideas">record, section 11.3, N4</a>.</figcaption>
+<figure class="sg-proposal-visual" id="prop-stop">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable settling diagram">{{PROP_STOP}}</div>
+<figcaption><strong>Figure P5.</strong> Session C: misses at 2…Nd5, 4…Nb6 and 6…Nc6, all on the shared trunk. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
 </figure>
 
 <div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>The result screen shows the grade; after Again it offers Learn this line again (<a href="#app">the Repeating screen</a>). The existing proposal adds corrections after the review: each missed move is shown with the right move.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>After the corrections the board sets up each missed position in line order, here after 3.d4 and after 7.Nf3, and the player plays the move once without hints. A wrong replay shows the right move again and moves on. Replay moves are saved as practice, apart from reviews, like study moves in the Learning proposal; the next review date stays the one FSRS set when the grade was saved.</p></div>
+<div><span class="sg-ab-tag">A · What happens today</span><p>Each of the first four mistakes shows an arrow, and the review runs on to its last move or ends at the fifth mistake (<a href="#app">the Repeating screen</a>). The Tartakower review has 3 mistakes, over its limit of 2: Again, after all 11 moves. The Ilyin-Zhenevsky line is a second review from move 1.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>After question 6 both lines have 3 mistakes, over their limit of 2, so both are Again and settled; 7…Bf5 onward and 7…Bg4 onward are not asked. Because any review over its limit is Again, settling early gives the grade the line would get if played to the end. Ending the session yourself settles every open line as Again.</p></div>
 </div>
 
-<ol class="sg-steps"><li>The review ends.</li><li>The grade is saved and FSRS updated.</li><li>Each missed move is shown with the right move.</li><li>The player plays each missed position once; the replay is saved as practice.</li></ol>
+<ol class="sg-steps"><li>After each answer, update each open line's mistakes.</li><li>A line over its limit: Again, settled.</li><li>A line whose last position is answered: graded.</li><li>The session ends when every line is settled.</li></ol>
 
-<div class="sg-open"><b>Open questions</b><ul><li>Is the replay offered or required?</li><li>Are replay moves kept for later analysis of a line's memory, as study moves are?</li></ul></div>
+<div class="sg-open"><b>Open questions</b><ul><li>May you end the session before your first mistake, and is that Again for lines not yet started?</li><li>Positions not asked are stored as not asked, never as right.</li></ul></div>
 
 </section>
 
-<section class="card" id="new-fresh">
+<section class="card" id="proposal-after">
 
 <!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · NEW PROPOSAL N5</p>
-<p class="slide-title">A line that starts part-way cannot pass with every fresh move missed</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable fresh move limit diagram">{{NEW_FRESH}}</div></figure></div>
-<p class="slide-scope">New proposal N5 · worked with today's limits L(M); it changes nothing once the fresh moves outnumber the allowance</p>
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">Grades are saved line by line before any correction, and each line counts its own failures</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable after-session diagram">{{PROP_AFTER}}</div></figure></div>
+<p class="slide-scope">Worked session C and an example next session · FAILS_TO_RESTUDY = 2 is the Repeating plan's starting value</p>
 <!-- /slide -->
 
-## A line that starts part-way cannot pass with every fresh move missed
+## Grades are saved line by line before any correction, and each line counts its own failures
 
-<p class="bs-lead">A review is Again when its mistakes exceed the smaller of the full-line allowance and one less than its fresh moves; below that it is graded exactly as today.</p>
+<p class="bs-lead">Each line saves its grade and updates its own memory state, then each missed position is shown once; two Again grades in a row send a line back to one study session (G7).</p>
 
-<figure class="sg-proposal-visual" id="new-fresh-limit">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable fresh move limit diagram">{{NEW_FRESH}}</div>
-<figcaption><strong>Figure N7.</strong> Left: the Ilyin-Zhenevsky line after credit, with 2 fresh moves. Right: the N5 limit for 1 to 5 fresh moves and allowances 0 to 3; violet cells differ from the allowance. Source: <a href="session-grading-record.html#113-the-five-new-ideas">record, section 11.3, N5</a>.</figcaption>
+<figure class="sg-proposal-visual" id="prop-after">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable after-session diagram">{{PROP_AFTER}}</div>
+<figcaption><strong>Figure P6.</strong> The end of session C, and what an example next session does to each line. Source: <a href="session-grading-record.html#112-the-rule">record, section 11.2, G7</a>.</figcaption>
 </figure>
 
 <div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>Every review plays the whole line, so all its moves are fresh. The existing proposal keeps the allowance of the full line when a line starts part-way: the Ilyin-Zhenevsky line after credit keeps the limit of 8 moves, 2, with only 2 fresh moves. Missing both is then at the limit: Hard, a pass.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>The review is Again when the mistakes exceed the smaller of the allowance and one less than the fresh moves: here the smaller of 2 and 1, so two missed fresh moves are Again. One miss is graded as today, one mistake below the Good limit of 8 moves: Good when Fast or Normal. A pass then always means at least one fresh move was recalled.</p></div>
+<div><span class="sg-ab-tag">A · What happens today</span><p>The result screen shows the grade of one review. After the fifth mistake, Learn this line again saves the review as Again and starts Learning (<a href="#app">the Repeating screen</a>).</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Session C saves Again for both lines and updates each line's FSRS state, as each review does today. Then the three missed positions are shown once each, not once per line. If the Tartakower line is Again again in the next session, it goes back to one study session like the first day of a batch in the Learning proposal: shown, played with help that fades, then from memory. The Ilyin-Zhenevsky line, passed, starts its count over.</p></div>
 </div>
 
-<ol class="sg-steps"><li>Count the fresh moves.</li><li>Take the smaller of the full-line allowance and one less than the fresh moves.</li><li>More mistakes than that: Again.</li><li>Otherwise: today's grade with the full line length.</li></ol>
+<ol class="sg-steps"><li>Save each line's grade.</li><li>Update each line's FSRS state and due date.</li><li>Show each missed position once.</li><li>Two Again in a row for a line: one study session for it.</li></ol>
 
-<div class="sg-open"><b>Open questions</b><ul><li>Is a review at the N5 limit Hard, as a review at the full-line limit is today? One miss here would then be Hard.</li><li>With the 20% allowance shown in the allowance chapter above, an 8-move line allows 1 mistake and N5 changes nothing for this line; it still changes lines whose fresh moves do not exceed their allowance.</li></ul></div>
+<div class="sg-open"><b>Open questions</b><ul><li>One study session per line, or one for lines of a shared branch that failed together?</li><li>Study sessions save every move and do not feed FSRS, as the Learning proposal says.</li></ul></div>
 
 </section>
 
-<section class="card" id="new-scenarios">
+<section class="card" id="proposal-data">
 
 <!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · NEW PROPOSALS</p>
-<p class="slide-title">Three of five worked reviews change grade under a new idea; two keep it</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable worked reviews diagram">{{NEW_SCENARIOS}}</div></figure></div>
-<p class="slide-scope">Five worked examples, not population rates · example times · today's limits L(M)</p>
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">The proposed catalog's positions let one stored answer serve every line; no new table is needed</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable data diagram">{{PROP_DATA}}</div></figure></div>
+<p class="slide-scope">Proposed data · one new nullable column in practice_events · the catalog rebuild's columns are themselves proposed</p>
 <!-- /slide -->
 
-## Three of five worked reviews change grade under a new idea; two keep it
+## The proposed catalog's positions let one stored answer serve every line; no new table is needed
 
-<p class="bs-lead">The same Ilyin-Zhenevsky line, reviewed five ways, shows each new idea against today and against the existing proposals.</p>
+<p class="bs-lead">Each answer is stored once, with the position it answers in the form the catalog rebuild proposes for <code>opening_lines.position</code>, and the grader matches each line's route to the session's answers by position.</p>
 
-<figure class="sg-proposal-visual" id="new-scenarios-grid">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable worked reviews diagram">{{NEW_SCENARIOS}}</div>
-<figcaption><strong>Figure N8.</strong> Five worked reviews. "Two reviews" means today each line is reviewed on its own from move 1. Source: <a href="session-grading-record.html#114-worked-scenarios">record, section 11.4</a>.</figcaption>
+<figure class="sg-proposal-visual" id="prop-data">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable data diagram">{{PROP_DATA}}</div>
+<figcaption><strong>Figure P7.</strong> <code>practice_events</code> rows for the two lines, today and proposed; positions are named here and stored as FEN. Source: <a href="session-grading-record.html#115-data">record, section 11.5</a>.</figcaption>
 </figure>
 
-| Review | Today | Existing proposals | With the new idea |
-|---|---|---|---|
-| S1 · alone, 7…Bg4 missed | 6 timed moves, Fast, one mistake: Good | the same review from move 1: Good | N1: 6 timed moves, unchanged: Good |
-| S2 · after the Tartakower line, 7…Bg4 missed | two reviews from move 1 | 2 fresh moves, 1 timed, Fast: Good | N1: Normal band, still Good |
-| S3 · after the Tartakower line, both fresh moves missed | two reviews from move 1 | at the full-line limit: Hard | N5: over the limit of 1: Again |
-| S4 · Tartakower with 4…Nb6 missed, then Ilyin-Zhenevsky | two reviews from move 1 | 4…Nb6 tested again, right: Easy | N2: one carried mistake: Good |
-| S5 · alone, 7…Bg4 wrong three times | arrow, then by time: Good or Hard | guesses until right | N3: Again, corrections, N4 replay |
+<div class="sg-ab">
+<div><span class="sg-ab-tag">A · What happens today</span><p>Each review is one session of one line: one row per attempt with the line, the move's index, right or wrong and the time, then one completed row with the grade. The two lines take two sessions and 19 attempt rows; the six shared moves are stored twice.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>One session, 13 attempt rows, each stored once with the line being played and a new nullable column <code>position</code>. Each line still writes one completed row with its grade and one <code>player_lines</code> update. A position reached by a move order kept in <code>opening_line_routes</code> matches too. Study attempts of the Learning proposal could carry the same column.</p></div>
+</div>
 
-S1, S2, S4 and S5 assume every other move right at 1000 <span class="keep-case">ms</span>. Only S3, S4 and S5 change grade, and each change goes towards a stricter grade where the existing proposal would credit memory the review did not show.
+<ol class="sg-steps"><li>Store each answer once, with its position.</li><li>For each line, list the positions on its route.</li><li>Match them to the session's answers.</li><li>Write one completed row and one memory update per line.</li></ol>
 
+<div class="sg-open"><b>Open questions</b><ul><li>The catalog rebuild keeps the practice tables' schema; this column changes that. The alternative is to compute each answer's position from the line's stored moves when grading.</li></ul></div>
 
-### Each new idea needs its test vectors and a person's check in the browser before adoption
+</section>
 
-None of these checks has run; they come before a team decision, and the record, the page and the code change together when one is accepted.
+<section class="card" id="proposal-compare">
 
-| Idea | Test vectors to add, run in the app and the simulator | Status |
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">Of three worked sessions, one changes a grade, one only saves questions, and one ends both lines early</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARE}}</div></figure></div>
+<p class="slide-scope">Three worked examples, not population rates · every right answer 1000 ms</p>
+<!-- /slide -->
+
+## Of three worked sessions, one changes a grade, one only saves questions, and one ends both lines early
+
+<p class="bs-lead">The same two lines, reviewed today and under the proposal, show where one answer per position changes a grade and where it only changes how much you play.</p>
+
+<figure class="sg-proposal-visual" id="prop-compare">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARE}}</div>
+<figcaption><strong>Figure P8.</strong> Sessions A to C, Tartakower and Ilyin-Zhenevsky lines, today and proposed. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
+</figure>
+
+| Session | Today | Proposed |
 |---|---|---|
-| N1 timing sample | zero, one, two and three timed moves; S1 and S2 | not run |
-| N2 shared miss | a miss at the first and at the last shared move; S4 | not run |
-| N3 stuck exit | two and three wrong attempts on one position; S5 | not run |
-| N4 replay | a replay with a wrong move; replay moves stored apart from reviews | not run |
-| N5 fresh limit | fresh moves equal to 1, to the allowance, and one more; S3 | not run |
+| A · 4…Nb6 missed | Tartakower Good; Ilyin-Zhenevsky asked again, right: Easy | Good and Good: the shared miss counts in both |
+| B · 7…Bg4 and 8…fxe6 missed | Tartakower Easy; Ilyin-Zhenevsky 2 mistakes, at its limit: Hard | Easy and Hard, in 13 questions instead of 19 |
+| C · 2…Nd5, 4…Nb6 and 6…Nc6 missed | Tartakower Again after 11 moves; Ilyin-Zhenevsky a second review | Again and Again after 6 questions, then three corrections |
 
-The simulator must produce the stuck exit and keep replay moves out of the training data. The validation plan of the first tab then compares predicted pass chance with later outcomes by line length under each accepted idea. A person plays S1 to S5 in the browser before the change is reported as working.
+| | Today | Proposed |
+|---|---|---|
+| What is reviewed | one line, from move 1 | the due lines of an opening, in tree order |
+| A shared move | asked in every line | asked once per session |
+| After a wrong move | an arrow, for the first four mistakes | taken back, retried without an arrow |
+| A line's mistakes | its own wrong first attempts | the missed positions on its route |
+| Limits, bands, grade table | sections of the first tab | unchanged |
+| When a line ends | its last move, or the fifth mistake | its last position, or its limit exceeded |
+| After the grade | Learn this line again, after Again | corrections once per position; two Again in a row, one study session |
+| Stored answers | one session per line | one session, each answer once, with its position |
 
-<div class="bs-specs">
-<div><span class="bs-label">Timed moves needed, N1</span><b>3<small> starting value</small></b></div>
-<div><span class="bs-label">Attempts on one position, N3</span><b>3<small> starting value</small></b></div>
-</div>
+</section>
+
+<section class="card" id="proposal-path">
+
+<!-- slide -->
+<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
+<p class="slide-title">This proposal is at the discussion step; nothing is built before the team says yes</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable path diagram">{{PROP_PATH}}</div></figure></div>
+<p class="slide-scope">The documentation kit's path of work · no check of this proposal has run</p>
+<!-- /slide -->
+
+## This proposal is at the discussion step; nothing is built before the team says yes
+
+<p class="bs-lead">A proposal stays a proposal until it is accepted in words; after that, the code, the record and this page change together, and the worked sessions become test vectors that a person also plays in the browser.</p>
+
+<figure class="sg-proposal-visual" id="prop-path">
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable path diagram">{{PROP_PATH}}</div>
+<figcaption><strong>Figure P9.</strong> The path of this proposal, and what its acceptance depends on. Source: <a href="session-grading-record.html#116-open-questions">record, sections 11.6</a> and <a href="session-grading-record.html#117-checks-before-adoption">11.7</a>.</figcaption>
+</figure>
+
+None of these checks has run. Before a team decision, sessions A to C and a transposition case join the test vectors of the first tab and run in the app and the simulator; the simulator has to generate sessions of several lines with shared positions. The validation plan of the first tab then compares predicted pass chance with later outcomes by line length. A person plays sessions A to C in the browser before the change is reported as working.
+
+<div class="sg-open"><b>Open questions</b><ul><li>One answer per position needs one own move per position. The Korchnoi Variation leaves these lines at Black's own sixth move, 6…Bf5 instead of 6…Nc6, so a repertoire with it and the Tartakower line would ask one position for two answers; the catalog rebuild leaves such conflicts to the Learning and Repeating redesign.</li><li>The new <code>position</code> column, or computing positions when grading.</li><li>Ending a session early before the first mistake.</li><li>One restudy session per line or per failed branch.</li><li>Team confirmation of the Repeating redesign and the catalog rebuild.</li></ul></div>
 
 </section>
