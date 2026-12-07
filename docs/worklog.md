@@ -2,6 +2,24 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Ignore the local graphify output
+
+The owner built a knowledge graph of the repository with the graphify skill
+(`/graphify .`), scoped to Tempo's code and documents without `.docs-kit/`
+and SVG/WebP images. Its output folder `graphify-out/` is about 9.8 MB of
+generated files (graph JSON and HTML, report, extraction cache) and holds
+absolute interpreter and root paths of this machine, so it is not shared
+through Git.
+
+- Added `/graphify-out/` to `.gitignore` and listed the folder with the other
+  ignored output in [Project context](PROJECT_CONTEXT.md).
+- Checks: `git check-ignore` matches `graphify-out/graph.json` to the new
+  rule, and `git status` no longer lists the folder. The site build and
+  `docsite.py lint --project . --strict` pass (run with `PYTHONUTF8=1`: on
+  this Windows machine lint otherwise stops with a cp1252 decode error). No
+  code changed, so the backend and `ml` tests were not run.
+- Commit: assigned by this entry's landing commit.
+
 ## 2026-12-02 Record the opening catalog rebuild proposal
 
 The owner asked on 2026-11-30 to "rethink the openings database", with fewer

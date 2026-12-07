@@ -3,3 +3,4 @@
 /backend/*.sqlite-shm
 /backend/*.sqlite-wal
 __pycache__/
+/graphify-out/
