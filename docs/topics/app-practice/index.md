@@ -104,7 +104,7 @@ These are the settled rules for the two modes, recorded in <a href="docs.project
 
 You can drag a piece, click it and then its square, or use the keyboard; all three make the same attempt. <a href="#move-check">Figure 2</a> follows that attempt through three checks.
 
-<div class="scroll lr-scroll" role="region" aria-label="Figure 2, the path of one move attempt; scroll sideways on narrow screens" tabindex="0" data-reader-horizontal>
+<div class="scroll lr-scroll">
 <figure id="move-check" class="lr-wide">
 <svg class="lr-lanes" viewBox="0 0 960 384" role="img" aria-label="Swimlane of one move attempt. You play a move. The browser checks that it is legal; an illegal move is ignored and nothing is sent. A legal move goes to the server, which checks whether it is exactly the line's move at this point and saves the attempt, right or wrong, in the practice record. A right move makes the board move, with the opponent's reply. A wrong move leaves the board where it was.">
 <rect class="lane-band" x="0" y="0" width="960" height="92"/><rect class="lane-band alt" x="0" y="92" width="960" height="100"/><rect class="lane-band" x="0" y="192" width="960" height="100"/><rect class="lane-band alt" x="0" y="292" width="960" height="92"/>
@@ -251,7 +251,7 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 
 **Finishing a Repeating review.** With the last move, the server grades the review as Again, Hard, Good or Easy, updates the line's memory state and sets its next review date, all in the same save as that last move. <a href="session-grading.html">Grading a review</a> explains how the attempts become a grade, and <a href="fsrs-memory.html">How FSRS models memory</a> explains how the grade sets the next date. Choosing to learn the line again after a mistake also finishes the review: it is saved as Again and rescheduled before Learning starts.
 
-**Finishing a Learning session.** The first time you complete a line in Learning, it joins your repertoire. Its first review is due at 04:00 on your next local day, so the line gets a night before it is tested. Until then the app offers practice without hints, which does not change the schedule. Learning a line again later does not reset its schedule.
+**Finishing a Learning session.** The first time you complete a line in Learning, it joins your repertoire. Its first review is due at 04:00 on your next local day, so the line gets a night before it is tested. You can review early for a grade, or practise without hints without changing the schedule. Learning a line again later does not reset its schedule.
 
 **Starting a review.** Start review saves which line the planner suggested; the planner picks the line that has been due the longest. When nothing is due the app says so rather than pulling a future line forward, and with an empty repertoire it sends you to Learning.
 

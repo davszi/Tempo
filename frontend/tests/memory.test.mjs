@@ -22,7 +22,8 @@ test("an untested line waits for its first review on the next day", () => {
   const fourTomorrow = new Date(2026, 10, 15, 4, 0).getTime();
   const tomorrow = dueInfo({ next_review_at: new Date(fourTomorrow).toISOString(), stability_days: null }, noon, 0.9);
   assert.equal(tomorrow.text, "First test tomorrow");
-  assert.match(tomorrow.long, /opens tomorrow from /);
+  assert.match(tomorrow.long, /scheduled for tomorrow from /);
+  assert.match(tomorrow.long, /review early for a grade/);
   const lateNight = new Date(2026, 10, 15, 1, 30).getTime();   // learned after midnight: opens at 04:00 the same morning
   assert.equal(dueInfo({ next_review_at: new Date(fourTomorrow).toISOString(), stability_days: null }, lateNight, 0.9).text,
     "First test later today");

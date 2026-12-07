@@ -2,6 +2,993 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Schedule each line at its per-move target R*(M)
+
+The app loaded per-move weights but made every line due when per-move
+recall fell to 0.9, a pass chance of 0.729 for 3-move lines and 0.956 for
+14-move lines. The owner proposed matching the move recall record in the
+team chat on 2026-12-03 and, with no concern raised, asked for the
+scheduler fix alone. `MLEngine.schedule_review` now takes the review's
+player moves `M` (from the line and the side chosen for that review) and
+schedules with a copy of the scheduler whose `desired_retention` is
+`R*(M)`, so each line is due at a pass chance of 0.9; `p_pass` and
+`per_move_target` follow `ml/tempo_ml/pass_chance.py`. `/api/repertoire`
+adds each line's `target_recall` and each review's side; the browser keeps
+showing per-move recall, now against the line's own target. Stored due
+dates are not recomputed. The demo seed takes the shortest line whose
+history still fits its calendar offset, because 3-move lines now get
+shorter intervals. `backend/synthetic_reviews.csv` was not regenerated.
+
+Left to their owners: showing the pass chance instead of recall
+(frontend), progress per side ([open choice](open/progress-per-side.md)),
+and which weights ship (move recall record, section 7.4).
+
+Records and pages that described the line-level scheduler as current now
+date it: the move recall, direction, FSRS memory, FSRS training and system
+architecture records, project context, open routes and first-review timing;
+the pages home, direction, the move-recall study, per-move recall, FSRS
+memory, FSRS training, session grading and system architecture. The
+direction page now sets `math = true`, so its formulas render.
+
+Checked: backend unittest 52 tests (11 new in `test_line_scheduling.py`,
+against the section 3.3 table and end to end for White, Black and Both);
+frontend `npm test` 18, `npm run build`; the seeded demo adds 16 of 16
+lines; the built app at 1440 px and 390 px (no horizontal overflow, no
+console errors); docs generators `--check`, `docsite.py build`,
+`build --check-reader` and `lint --strict` (0 warnings, 486 formulas);
+changed chapters at 1600 px and 390 px (no text under 11 px, no overflow).
+Commit hash assigned by its landing commit.
+
+## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
+
+The owner asked to split "Explanation and setup" and to make nine pages
+easier to read. The sidebar now has The app, Memory and scheduling, and
+Simulator and training; "From one move to a line" is renamed "Per-move
+recall and line pass chance" and "What the simulator records" "Simulated
+review dataset". The nine pages (FSRS memory, per-move recall, grading
+today's rule, synthetic players, review dataset, fitting, and the three
+studies) get short sidebar chapter labels, opening examples, folds for
+secondary tables, defined terms and shorter claim-first sentences; every
+number, formula, link and anchor is kept, and study pages keep their
+research question as a heading. Krunal's proposal tab, the Learning,
+Lessons, Supporting and Direction groups are unchanged.
+
+Two audits checked every edit against the kit's writing rules and the
+records; all failures were fixed. They also corrected wording the records
+contradict: the A1 script, not py-fsrs, stamps sessions at midnight; "no
+difference was shown" between per-move targets; metrics and loss share the
+eligibility rule, not the rows; the first Good review sets S = 2; hidden
+truth also trains the diagnostic arm (anatomy figure text changed); the
+76.9%/58.2% pass rates are test reviews. The "21 weights per player" face
+label rises from 13 to 14 so it renders above 11 px.
+
+Open for record owners: fsrs-training.md says the FSRS optimizers do not
+replay learning steps, but py-fsrs 6.3.2 does; "four places" against three
+in fsrs-memory.md; "about half" of the true time in the 2026-11-13 study
+is 74-81% by its medians; 3 of the 24 move-recall fits ran on CPU, not the
+A100; PROJECT_CONTEXT says Repeating shows no arrows, which changed in
+42a6810.
+
+Checked: page generators `--check`; `docsite.py build`, `build
+--check-reader` and `lint --strict` (0 warnings, 473 formulas); browser
+checks at 1600 px (no text under 11 px) and 390 px (no overflow).
+
+## 2026-12-04 Record clustering in both directions and the days with the app's decay
+
+The owner asked to check the per-move recall record against the app. The new
+evidence script `clustering_and_app_decay.py` (design arithmetic, no
+simulation) shows two things. Under one beta-binomial model of clustered
+mistakes the binomial pass chance is too high for lines that allow a mistake
+and too low for lines of up to 3 moves (at R = 0.9, 14 moves: 0.956 against
+0.910; 3 moves: 0.729 against 0.741); the record had said only "too high".
+With the decay of the weights the app loads (w20 = 0.119761) and S = 10, a
+line is due after 2.4 to 19.6 days depending on its length; the per-move
+target R*(M) is unchanged. `move-recall.md` sections 3.3 and 4,
+`approaches.md` and `fsrs-memory.md` (R is the recall of one move with the
+app's weights; the app applies 0.9 to R directly) state this.
+
+Checked: the script reproduces every value it adds to the record.
+
+## 2026-12-03 Rerun the master-games steps with the case split
+
+The owner asked to rerun the master-games steps with the 28 lines that the
+case split of CR6 keeps. The new `split_cards.py` adds them to the lines
+left after trim and merge, first merging them among themselves as CR5 to
+CR7 say; `classify.py` and `extend.py` gain an optional input file and
+output suffix and run on the result with `_split`. Four of the 28 merge
+into others of the 28, so 24 are restored: 1,408 lines after trim and
+merge, not the 1,412 the entry below gave, which did not merge the 28
+among themselves; the analysis record marks that figure as corrected. The
+master-games steps keep 21 of the 24, extend 2 and drop 1, which gives
+1,234 learnable lines instead of 1,211; no earlier line changes its
+decision and the median stays 7 own moves. The run fetched 42 positions
+from the Lichess masters explorer into `masters.json`. `case()` moves from
+`transpositions.py` to `board.py` so that both scripts use it;
+`transpositions.json` is unchanged. The analysis record, the proposal's CR6
+and section 4, and the page's merge and results chapters state the
+result.
+
+Checked: with no arguments, `classify.py` and `extend.py` write their
+earlier outputs byte for byte; the split outputs are identical under
+`PYTHONHASHSEED` 1, 2 and 3; `catalog_figures.py --check`; `docsite.py
+build --project .`, `build --check-reader` and `lint --project . --strict`
+pass (with `PYTHONUTF8=1`).
+
+## 2026-12-03 Measure the move-order split after trimming
+
+The owner asked for the case-3b split after trimming. `transpositions.py`
+gains `after_trim`: for each of the 505 lines that `rebuild.py` merges, it
+classifies every route along a kept line (`cards.json`) to the merged
+line's trimmed end. 403 merge through the same moves, 27 through case 1, 27
+through case 2, 20 through case 3a and 28 only through case 3b; with the
+CR6 split those 28 stay, so 1,412 lines are left after trim and merge
+instead of 1,384. The Caro-Kann and Scotch are unchanged. The second-order
+effect and the master-games steps are not rerun. The analysis record holds
+the method, limits and run; the proposal's CR6 and the page's merge chapter
+state the result.
+
+Checked: `transpositions.py` identical under `PYTHONHASHSEED` 1, 2 and 3,
+with its earlier keys unchanged; `catalog_figures.py --check`;
+`docsite.py build --project .`, `build --check-reader` and `lint --project
+. --strict` pass (with `PYTHONUTF8=1`).
+
+## 2026-12-03 Write the catalog rebuild rules as requirements
+
+The owner asked for the rebuild's rules to be written as requirements in the
+proposal, and for the database page to state them with examples so that a
+reader understands how the rebuilt catalog shapes its lines without reading
+anything else. Section 3 of `docs/open/catalog-rebuild.md` now states
+CR1 to CR16: legal input, per family, same output every run, trim, merge
+(by the same moves, by another move order with the case split, the longer
+line survives, routes kept), parents by position, headings, master games,
+keep, extend or drop in order, the hybrid extension, merging after
+extension, identity after the rebuild and the output. Each has a check with
+a line from the seed catalog and its reason; 3.7 names the nine settings.
+Section anchors 3.1 to 3.6 are unchanged; sections 4 to 8 and the open
+choice on progress per side cite the requirement numbers. No rule changed
+and none is newly accepted; the requirements mark which parts the owner
+decided.
+
+The catalog page gains a chapter with the build order (Figure 11, so later
+figures are renumbered), the terms, CR1 to CR3 and the settings. The trim
+and merge, parents, master-games and tool chapters state their requirements
+in full with examples, the CR6 cases in a table with an example per case,
+and CR12's outcomes in a table with an example per outcome, instead of
+linking to the proposal. `catalog_figures.py` labels its drawings and the
+results table with the requirement numbers.
+
+Checked: `catalog_figures.py --check`; `docsite.py build --project .`,
+`build --check-reader` and `lint --project . --strict` pass (with
+`PYTHONUTF8=1`); the changed chapters reviewed in a browser at 1600 px and
+390 px, with no overflow and no text under 11 px at 390 px.
+
+## 2026-12-03 Split the transposed lines by whose moves differ
+
+The owner asked how the 228 lines whose end position another line reaches by
+a different move order split by whose moves differ, and decided to keep the
+alternative move sequences: "I also would like to keep the alternative move
+sequences though". The new `transpositions.py` in the rebuild analysis reads
+the seed catalog untrimmed and finds 52 lines in case 1 (the player's moves
+the same), 46 in case 2 (the opponent's the same), 43 in 3a (both differ,
+the player parts the routes) and 87 in 3b (both differ, the opponent parts
+them); of the 79 learnable, 15, 17, 17 and 30. The analysis record holds the
+method, limits and run.
+
+The rebuild proposal records the owner's decision in section 7 and adds the
+agent's proposals: rule 3.2 merges cases 1, 2 and 3a and keeps 3b as two
+lines, and `opening_line_routes` replaces `opening_line_names` so a merged
+line keeps its whole move list. Both are open in section 8. The catalog page
+explains the split with a table of the four cases in its merge chapter,
+draws `opening_line_routes` in Figures 1 and 21 (`catalog_figures.py`), says
+which table the owner agreed to and which the agent now proposes, and gains
+two rows on its decision board.
+
+Checked: `transpositions.py` gave identical output under `PYTHONHASHSEED`
+1, 2 and 3; `catalog_figures.py --check` matches; `docsite.py build --project
+.`, `build --check-reader` and `lint --project . --strict` pass (with
+`PYTHONUTF8=1`). The changed chapters were reviewed in a browser at 1440 px
+and 390 px; at 390 px the case table scrolls sideways in its box.
+
+## 2026-12-03 Record the conflict over progress per side
+
+The owner asked to record a conflict found while reading the proposed
+database changes: "record the conflict, we still need to discuss it".
+Catalog decision 4 keeps one review schedule per (player, line) and rejects
+a side in the key; the Learning and Repeating redesign (R24, R25, W2) wants
+a separate repertoire and schedule per side; the catalog rebuild keeps the
+practice tables' schema and trims lines from the family's side, which
+removes lines the other side needs. The new open choice
+`docs/open/progress-per-side.md` holds the conflict, three options with the
+agent's recommendation and the strongest case against each, and what waits
+on the answer. Decision 4, the redesign plan's "Not agreed yet" and the
+rebuild's open questions point to it, and `docs/open/OPEN.md` routes it.
+The catalog page's decision board gains one "Open" row for it. No rule or
+decision changed.
+
+Checked: `docsite.py build --project .` and `lint --project . --strict`
+pass, run with `PYTHONUTF8=1` (without it the kit's lint fails to read a
+UTF-8 file under the Windows code page) and with the new file marked for
+Git so the site lists it.
+
+## 2026-12-02 The unit marks are pushed; their open item is deleted
+
+The commits from `6f29a03` on are on the remote since this day, merged with
+six commits of the remote `main` in `5a1b689`; the documentation workflow
+published the site. That was the last point of the open item
+`docs/open/units-in-capitals.md`, whose own text said to delete it then. The
+owner approved the deletion ("Yes, delete it"); the file and its line in
+open work are gone, and Git keeps the file at `5a1b689`. What it said beyond
+the push is in the entries below: the owner's decision on units and the names
+that stay in capitals in the entry of 2026-12-01, the 30 marked cells in the
+entry of this day.
+
+Two entries below link the deleted file. Entries are append-only, so
+`worklog_links_checked_from` in `docs/site/site.toml` moves from 2026-11-18
+to 2026-12-03, as the kit's rule for such links says: lint checks the links
+of entries from that day on. The entries of 18 November to 2 December are no
+longer checked for dead links.
+
+Checked: `docsite.py check --project .` on the commit.
+
+## 2026-12-02 Mark the units kit 6.4.0 left in capitals
+
+Kit 6.5.0 keeps `<span class="keep-case">` on a file the site lists
+automatically, so the 30 header cells that waited for it are marked, as the
+owner decided on 2026-12-01: 12 cells "< 7 d", "7–30 d" and "≥ 30 d" in
+`ml/experiments/2026-11-14-fsrs-memory/results/tables.md`, and 18 cells
+"Median error (d)", "Median abs. error (d)", "Mean error (d)",
+"Median true (d)", "Median predicted (d)" and "Beyond 180 d" in
+`ml/experiments/2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md`.
+The mark is written into their generators, `tables.py` and
+`benchmark_data.py`; rerun with the application environment, each writes
+its file byte for byte as committed. No visible wording changed.
+
+Checked on the built pages at 1600 px: the header cells keep their
+`uppercase` transform and the 30 marked units render in small letters, as
+"7–30 d" and "MEDIAN ERROR (d)". A scan of the built pages finds no unit of
+time set in capitals outside a mark. It still finds "pp" in seven headers on
+`results/tables.md`, the FSRS memory study record and the multiplicative
+memory study page, and "GB" in one deploy heading; the scan of 2026-12-01 did
+not count them, and they are left to the owner.
+
+[Units in capitals](open/units-in-capitals.md) now holds only the push of
+the local commits; [open work](open/OPEN.md) routes there.
+
+## 2026-12-02 Upgrade the kit to 6.5.0
+
+At the owner's request: moved the `.docs-kit` pin from `0898fce` (`v6.4.0`)
+to `f2666a3` (`v6.5.0`, on the kit's remote main), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`. 6.5.0 keeps
+`class="keep-case"` on a `span` and `<figure>` with its caption in a record
+the site lists automatically, lets lint read headings with the build's
+reader, tolerates tracked file names that are not UTF-8, and adds rules for
+result figures and the figure plan. `requirements.txt` is unchanged.
+
+- "New in 6.5.0" has one project-specific step, for pages with an element
+  `width-sampling-comparison`. `git grep -l 'width-sampling-comparison'`
+  finds no file here, so no step applies.
+- Lint now reads headings with the build's reader; it reports no link
+  fragment, so no link changed.
+- Of the twelve kit sections the lessons record and page cite, only
+  `rules/experiments/workflow.md` and `rules/site/authoring.md` changed
+  files between the tags, outside the cited sections **Show the total** and
+  **Generated figures**, which are word for word the same. The links move
+  from `blob/v6.4.0/` to `blob/v6.5.0/`.
+- Conformance check: the starter router did not change between the tags;
+  strict lint passes with the new pin; the project context names the new pin
+  and keeps 6.4.0 in its history.
+- The units that 6.4.0 left in capitals on two listed result files are
+  marked in a separate commit; see the next entry.
+
+Built-page comparison with the baseline of 6.4.0: of the built HTML files,
+the only changes besides the kit version and the versioned script and style
+names are the lessons page and record and the project context page.
+
+Checks on 2026-12-02: `docsite.py build --project .` and
+`docsite.py lint --project . --strict` pass, 0 warnings and 448 formulas
+compiling.
+
+## 2026-12-02 Your repertoire: mockups of the proposed screens
+
+A teammate's professor asked for app screens on
+[Your repertoire](topics/learning-repertoire/index.md) that follow the Learning
+proposal, made visual and easy for a newcomer. The page was a draft for review;
+it now has five chapters, each with a mockup or diagram. The design is still a
+proposal and the screens are labelled as mockups with sample content.
+
+- Chapters: the Repertoire screen (a "today" row and one card per opening and
+  side), the parts of one card, one opening as a tree coloured by batch with
+  one line's memory, starting an opening in three steps (opening, side, first
+  batch), and the states of an opening.
+- **For the team to confirm:** the states chapter shows three states, In
+  study, In Repeating and Reviews overdue. The earlier draft had a fourth,
+  "Next batch ready"; the cards now show the prepared batch as a dashed block
+  of the batch bar instead, since every opening in Repeating has one.
+- The words table gained "batch" and "review"; the side choice and the catalog
+  paragraph moved into the chapter on starting an opening; the `#side` anchor
+  is kept for the pages that link to it.
+- `learning_figures.py` gained the `rep-*` figures; boards on them are drawn
+  from the player's side. The existing figure functions are unchanged. The tree
+  and the states diagram switch to lists below 720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the five chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+
+## 2026-12-02 Why Learning: a loop chapter and a day-by-day student example
+
+A teammate asked for a chapter between the second and third with a simple
+diagram of Learning, and for the student-and-exam comparison as a concrete,
+visual example instead of a table. The handoff had marked
+[Why Learning works the way it does](topics/learning-why/index.md) final, so
+these changes wait for the owner's review. The design is unchanged and still a
+proposal.
+
+- New chapter "Learning grows your opening one batch at a time" (Figure 3):
+  the loop every batch goes round, pick, study on three days, Repeating, next
+  batch, around an opening whose batches are in Repeating, in study, prepared
+  and later.
+- The student chapter (now Figure 4) follows Sara, with a biology exam at the
+  end of term, and you, with the Caro-Kann, on the days of Figure 1; the
+  six-row table and its styles are removed. The journey is now Figure 5.
+- The batch definition says that only your own moves count towards the 15.
+- `learning_figures.py` gained `learning_loop` and `student_timeline`; the
+  existing figure functions are unchanged. Both figures switch to a list below
+  720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the two chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+- Left for the owner: Figure 1's alternative text says 40 days while its
+  caption and axis say 50 and 45; `memory_chart` was not changed.
+
+## 2026-12-02 Expand the Learning proposal into a group of pages
+
+The owner asked on 2026-12-01 for more depth: a group of pages for Learning
+and one for Repeating, each starting with a page on why the mode works the way
+it does, written for a newcomer, with app mockups and no comparison with the
+current modes. Learning comes first. The design is unchanged and still a
+proposal pending team confirmation.
+
+- Added six proposal pages:
+  [Why Learning works the way it does](topics/learning-why/index.md),
+  [Your repertoire](topics/learning-repertoire/index.md),
+  [An opening is a tree](topics/learning-opening-tree/index.md),
+  [How popularity is measured](topics/learning-popularity/index.md),
+  [Studying a batch](topics/learning-study/index.md) and
+  [When you can start more](topics/learning-more/index.md).
+- The former Learning page keeps its slug `learning-redesign.html` and is now
+  [Batching](topics/learning-redesign/index.md), with a mockup of the batch
+  panel; its study, side and start rules moved to the new pages.
+- Added the figure generator `learning_figures.py`, which draws the boards and
+  graphs from catalog lines 982 to 996 and is part of the generator check.
+- Navigation has a "Learning (proposal)" group; home and the Repeating page
+  link to the new pages; the [plan](open/learning-repeating-redesign.md) names
+  the group. The Repeating group is the next step.
+- After review with the owner, the first page was reworked into four slides
+  with a memory chart, a main-line tree from 365chess counts and a pictured
+  five-step journey; the owner marked it final. Batching gained a figure
+  counting new moves, and Studying a batch a session calendar and a help
+  chart.
+- Added a [documentation handoff](open/learning-repeating-handoff.md) so a
+  teammate's agent can continue with the Repeating group.
+
+## 2026-12-02 Record the opening catalog rebuild proposal
+
+The owner asked on 2026-11-30 to "rethink the openings database", with fewer
+short openings and no redundancy. An analysis of the seed catalog
+(read-only) found that 953 of 1,889 learnable lines end on the opponent's
+move, 511 add no own move after they split from a neighbour, 478 give the
+player 4 moves or fewer, and 228 lines end on a position another line
+reaches by a different move order. The agent proposed trimming, merging,
+parents by position, new headings, keep/extend/drop decisions from Lichess
+masters counts with a joke-line list and four protected traps, and a hybrid
+extension rule. The owner's decisions of 2026-12-01 and 2026-12-02 are in the
+[proposal](open/catalog-rebuild.md#7-decisions); on the seed catalog the rules
+leave 1,211 learnable lines. Nothing in the app changed; the owner asked for
+the reusable import tool not to be built yet.
+
+- Added: the [proposal record](open/catalog-rebuild.md), its route in
+  [Open work](open/OPEN.md), a pointer from the
+  [catalog record's open questions](topics/catalog-data/catalog-data.md#open-questions),
+  the import tool as a `missing` row in the
+  [capability map](CAPABILITY_MAP.md#capabilities), and the
+  [rebuild analysis](topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md):
+  scripts, cached masters counts (2,425 positions) and outputs.
+- At the owner's request the page `opening-catalog.html` was rewritten as
+  "The database and the catalog rebuild": the whole database explained for a
+  newcomer, then the proposal, labelled as not implemented, in 15 chapters.
+  Its generator `catalog_figures.py` now also reads the analysis outputs and
+  fails when a number it reads is missing from the page. The page has no
+  slide faces; asked, the owner answered "no slide faces" (2026-12-02). The nav label, the docs index row and the home page card
+  follow the new title; the
+  [catalog record's page sources](topics/catalog-data/catalog-data.md#catalog-and-data-overview-sources)
+  describe the page.
+- The scratch runs reported in chat broke ties between move orders by
+  Python's set ordering, so their counts after trim and merge varied between
+  runs; the kept scripts break ties alphabetically and gave identical outputs
+  under three hash seeds. The rebuild analysis records both.
+
+Checked: the four analysis commands rerun from the repository root with
+Python 3.14.0 on the seed of SHA-256 `5eb848f1…eaa0`; 3 positions were
+fetched on 2026-12-02, the rest came from the cache. Commit: assigned by its
+landing commit.
+
+## 2026-12-01 Refine the Learning and Repeating proposals
+
+At Bogdan's request, still pending team confirmation:
+
+- [Learning proposal](topics/learning-redesign/index.md): starting with the
+  main line is a suggestion, and batch 1 can be changed like any other. The
+  cap is one value, 15 new moves, instead of 12–15. Chapter 2, "What is a
+  batch?", defines a batch and opens an interactive graph of the Alekhine
+  Defense: it starts on the suggested first batch, and hovering a line shows
+  the batch it belongs to, with your other options dotted and later batches
+  greyed out; each group is taken to fill one batch to keep the example
+  simple. "How we suggest batches" follows it, with the 5% threshold in its
+  steps and a Caro-Kann graph coloured by batch whose shares are invented and
+  labelled so. Study sessions 2 and 3 are on day 1 or 2 and day 2 or 3; the
+  comparison says "User choice"; the delivery steps for the side choice stay
+  only in the plan; the open items name the game counts behind popularity and
+  explain the review load of the cap.
+- [Repeating proposal](topics/repeating-redesign/index.md): the planner still
+  picks the due lines and the app shows them by opening; the comparison has
+  two columns, proposed and today; a line failed twice gets one study session
+  like the first day of a batch.
+- The graph's script is `docs/site/components/batch-explorer.js`, registered
+  with `extra_components` in `docs/site/site.toml`.
+- [Implementation plan](open/learning-repeating-redesign.md): R5 cap 15, R8
+  suggested batch 1, R9 batch 1 adjustable, R19 planner order, R23 restudy
+  like session 1.
+
+Checked: `build --draft`, `lint --draft --strict` and `build --check-reader`
+clean before the commit; changed chapters and every hover case of the graph
+checked in a browser at 1440 px, with no script errors.
+
+## 2026-12-01 Rework the Learning proposal page
+
+At Bogdan's request, on the [Learning proposal](topics/learning-redesign/index.md):
+the opening graph is now one dot per named catalog line, as the catalog's
+family tree draws it, with a label under each line naming the move it
+branches on and who chooses there, instead of one node per move, which he
+found too full. The second chapter is renamed "Building the opening, starting
+with the main line" and stresses that later batches grow out from the main
+line. The fourth chapter, "How we suggest batches", gives three short steps
+and a Caro-Kann example with shares from the 365chess.com database, read on
+2026-12-01, cited in the figure. The comparison chapter, "Why we are
+choosing batches by popularity", drops the player's own games and a coach's
+order. Requirements R8 and R10 of the
+[implementation plan](open/learning-repeating-redesign.md) follow; the plan
+is still waiting for team confirmation.
+
+Checked: `build --draft` and `lint --draft --strict` clean before the commit;
+the changed chapters captured at 1440 px and 390 px.
+
+## 2026-12-01 The units left in capitals are an open item
+
+The owner asked for the push, the kit release and the roll-out to be kept as
+open items. [Units in capitals](open/units-in-capitals.md) holds the 30 header
+cells that wait for a kit release and the push of the ten already marked;
+[open work](open/OPEN.md) routes there. No page changed.
+
+## 2026-12-01 Keep the letters of units in headers set in capitals
+
+The owner decided that a unit inside a header the theme sets in capitals keeps
+its letters, as the kit's rule in `.docs-kit/rules/writing/pages.md`
+(**Build-sheet pages**) asks: the unit alone goes in
+`<span class="keep-case">`. This settles the point the kit 6.4.0 upgrade left
+open. Before, "Move times (ms)" read as "MOVE TIMES (MS)" and "7–30 d" as
+"7–30 D". No visible wording changed.
+
+- Session grading: the header row of the grading table, "Move times (ms)" and
+  "T̄ (ms)", in the page template `docs/topics/session-grading/page.tmpl` (and
+  the page it generates) and in the record `session-grading.md`.
+- FSRS memory study: the header "< 7 d", "7–30 d", "≥ 30 d" of the days table
+  in `docs/topics/study-fsrs-memory/build_page.py` (and the page it generates),
+  and in the experiment record `2026-11-14-fsrs-memory.md`.
+
+Not marked: the result files `2026-11-14-fsrs-memory/results/tables.md` (12
+header cells with "d") and `2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md`
+(18). The site lists them automatically, and the kit admits no `class`
+attribute in the raw HTML of such a file (`ADMITTED_HTML` in
+`.docs-kit/tooling/source_pages.py`), so a `keep-case` span there renders
+without its class and the unit stays in capitals. These headers wait for the
+owner's choice.
+
+Checked: a scan of all 67 built pages for text set in capitals found 40
+header cells with a unit in small letters before the change and 30 after, all
+in those two result files; `docsite.py check --project .` passes 5 steps.
+Left as they are: names in capitals, such as commit hashes in worklog
+headings, table names such as `opening_families`, "ReLU", and "v1" or "v2".
+
+## 2026-11-30 Propose Learning in batches and Repeating by line
+
+Bogdan and an agent discussed a redesign of Learning and Repeating; he chose
+its status in his words: "Proposal pending team confirmation". Nothing in the
+app or in the records that describe it changes.
+
+- Two proposal pages, each declaring `page_only = "proposal under discussion"`:
+  [Learning](topics/learning-redesign/index.md) (batches prepared by
+  popularity, four rules, batch order by reach, three study sessions within
+  four days, side choice) and [Repeating](topics/repeating-redesign/index.md)
+  (review by line, no hints until the review ends, restudy after two failed
+  reviews).
+- At his request they replace "Learning and Repeating" in navigation; that
+  page is hidden with `hidden = true`, still built and linked from other
+  pages, so the change can be reverted. The home page links the proposals.
+- [Implementation plan](open/learning-repeating-redesign.md), marked waiting
+  for team confirmation, with requirements R1–R25 and workstreams W1–W7, and
+  its route in [Open work](open/OPEN.md).
+
+Checked: `build --draft` and `lint --draft --strict` clean before the commit,
+then `build` and `lint --strict` on the commit. Pages captured with a browser
+at 1440 px and 390 px; two narrow-width overflows in the move tree's legend
+and locked node, and a hidden Proposal column on a phone, were fixed. No
+popularity data exists yet, so the pages show no worked numbers. Not done:
+the kit's delegated page author; the agent wrote the pages itself.
+
+
+## 2026-11-30 Render the site once in the Pages workflow
+
+The owner asked for it ("fix ci renders") after the upgrade to kit 6.4.0
+reported that the [Pages workflow](../.github/workflows/pages.yml) rendered
+the site twice: its build step, and strict lint, which rendered every page
+again to prove the build current. The build step now runs
+`docsite.py build --project . --notes` and the lint step
+`lint --project . --strict --built`, the two commands `docsite.py check`
+runs since 6.4.0. No step between them changes a source, which is the
+condition the kit's validation rule names for `--built`. The uploaded
+artifact is `.build/docs` as before.
+
+Checked: `docsite.py check --project .` passes 5 steps locally with the same
+two commands. Not measured: the workflow's time before and after; the first
+run on `main` after this commit is its check.
+
+## 2026-11-30 Upgrade the kit to 6.4.0
+
+At the owner's request: moved the `.docs-kit` pin from `d943a36` (`v6.3.1`)
+to `0898fce` (`v6.4.0`, on the kit's remote main), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`. 6.4.0 lets
+`docsite.py check` render the site once: its build runs with `--notes`, and
+its lint and trial publish run with the new `--built`, which reads that build
+and refuses a site built with the new `--draft`. The shared theme keeps the
+letters of code, formulas and text marked `class="keep-case"` inside
+headings and labels set in capitals. Six rule sentences changed.
+`requirements.txt` is unchanged.
+
+- "New in 6.4.0" asks nothing of a project. `docs/site/site.toml` declares no
+  `build --check` among its `[[checks]]`; the two it declares, the page
+  generators and the backend tests, are unchanged. No step applies.
+- The kit's rule files changed between the tags in `rules/records.md`,
+  `rules/site/publication.md`, `rules/site/validation.md` and
+  `rules/writing/` (explanations, figures, math, pages). Of the twelve kit
+  sections the lessons record and page cite, only
+  `rules/records.md#numbers-and-staleness` changed: it gained one sentence
+  about ratios. Its three quoted phrases are still there word for word, as
+  are the quotes of the other eleven sections, so the links move from
+  `blob/v6.3.1/` to `blob/v6.4.0/`.
+- Conformance check: the starter router did not change between the tags;
+  strict lint passes with the new pin; the project context names the new pin
+  and keeps 6.3.1 in its history.
+- A look at the capitals: some table headers and headings, set in capitals
+  by the theme, hold a plain unit or name whose small letters carry meaning,
+  such as "(ms)" and "d" for days. Marking them `keep-case` is left to the
+  owner; no page changed in this upgrade.
+
+Built-page comparison with the baseline of 6.3.1: of 67 built HTML files, the
+only change besides the kit version and the versioned script and style names
+is the project context page.
+
+Checks on 2026-11-30: `docsite.py check` passes (build, `lint --strict` with
+0 warnings and 448 formulas compiling, trial publish, page generators, 41
+backend tests), run in this checkout and again in a fresh clone of the final
+commit.
+
+## 2026-11-29 Upgrade the kit to 6.3.1
+
+At the owner's request: moved the `.docs-kit` pin from `17393e9` (`v6.2.0`)
+to `d943a36` (`v6.3.1`, on the kit's remote main), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`. 6.3.0
+remembers the reader's Also show switches and the Slides switch once for the
+site, under the local-storage keys `reader-also-show:<site name>` and
+`reader-slides:<site name>`, where each page had `foldlayers:<path>` and
+`readerslides:<path>`; it lets a topic page name chapter groups with a line
+`<!-- group: Name -->`, keeps `data-reader-group` on a section, and adds the
+frontmatter keys `reader_title` and `reader_unit`. 6.3.1 keeps a page's own
+`<details class="topic-overview">` before its first chapter as the reader's
+About box. `requirements.txt` is unchanged.
+
+- "New in 6.3.0" asks nothing of a project. `git grep` outside `.docs-kit`
+  finds no `chapter-reader`, `topic-overview`, `data-reader-group`,
+  `data-reader-title`, `data-reader-unit`, `reader_title`, `reader_unit`,
+  `<!-- group:`, `foldlayers`, `readerslides`, `reader-also-show` or
+  `reader-slides`. The project's one browser check,
+  `docs/site/checks/browser_checks.cjs`, reads no local-storage key; the
+  `localStorage` matches are the app's own storage in `frontend/`,
+  `prototype/` and the pages that describe it. No step applies.
+- The kit's rule files changed between the tags only in
+  `rules/site/authoring.md` (section "Authoring paths": group marker, the two
+  frontmatter keys, leaving a page's own reader) and `rules/site/reader.md`
+  (Also show and Slides for the whole site, `reader_unit`). The lessons record
+  and page cite `rules/site/authoring.md#generated-figures`, which did not
+  change; every cited heading and quote is as it was, so their links move from
+  `blob/v6.2.0/` to `blob/v6.3.1/`. `lint --since 9c72a71` names only the
+  lessons page, for those links.
+- Conformance check: the starter router did not change between the tags;
+  strict lint passes with the new pin; the project context names the new pin
+  and keeps 6.2.0 in its history.
+
+Built-page comparison with the baseline of 6.2.0: of 50 built pages, the only
+HTML change besides the kit version and the versioned script and style names
+is the project context page.
+
+Checks on 2026-11-29 (Playwright, 1600x1000, against a loopback server):
+on How FSRS models memory, Math under Also show was off; switched on, its
+fold opened and local storage held `reader-also-show:Tempo` = `["math"]`.
+On From one move to a line, opened next, Math was on and its fold open. At
+1600 px and 390 px From one move to a line has no horizontal overflow
+(`scrollWidth` equals `clientWidth`) and no broken image. Build and
+`lint --strict` pass (0 warnings, 448 formulas compile), and
+`docsite.py check` passes, run again on the final commit.
+
+## 2026-11-29 Upgrade the kit to 6.2.0
+
+At the owner's request: moved the `.docs-kit` pin from `5c5a911` (`v6.1.1`)
+to `17393e9` (`v6.2.0`), following the kit's migration guide,
+`.docs-kit/docs/topics/releases/migration.md`. 6.2.0 corrects the zoom view
+(every picture and drawing a reader can enlarge is now a stop for the Tab
+key, Enter or Space opens it, Esc returns focus to it) and changes what the
+figure helper `figure` writes: the box around a drawing is a plain
+`<div class="figure-scroll">`. `requirements.txt` is unchanged.
+
+- Step "Regenerate figures written with the kit's helper". Point 1: the two
+  generators that import the helper are
+  `docs/topics/fsrs-memory/fsrs_memory_figures.py` and
+  `docs/topics/move-recall/draw_figures.py`; both `--check` pass with the
+  pages unchanged, because yesterday's workaround already wrote the plain
+  box. The workaround, a regular expression after the call in `chart()`, is
+  deleted: the helper writes the plain box itself, and the nine built
+  figure boxes of the FSRS memory page are byte for byte the same. Point 2:
+  no project style sheet gives a drawing a minimum width or a
+  `.figure-scroll` an `overflow-x`; the one remaining rule,
+  `.network-plate .figure-scroll`, only paints the plate. The focus rule
+  `.sa-scroll:focus-visible` in `system-architecture.css` matched a box that
+  lost its `tabindex` on 2026-11-28, so it is deleted. Point 3: four
+  hand-written boxes were left around the drawings of From one move to a
+  line (`docs/topics/move-recall/index.md`, its Figures 1 to 4); they lost `role="region"`, `aria-label`, `tabindex="0"` and
+  `data-reader-horizontal` after `scrollWidth` equalled `clientWidth` in
+  each at 390 px (291) and at 1920 px (1,383). The tables' scroll boxes keep
+  theirs. Done when: `git grep -n 'figure-scroll" r[o]le' -- docs` finds
+  nothing.
+- Correction to the entry of 2026-11-28 "Drop the scroll regions around
+  drawings that no longer scroll", which says "the four chart wrappers of the
+  move-recall page" stay. Measured on 2026-11-29: the topic `move-recall`
+  has four such wrappers, in the page source, not written by the helper
+  (the open-work record said so); the study page `study-move-recall` has six
+  chart wrappers (`smr-scroll`) that do scroll at 390 px, owned by
+  [the open-work record](open/study-move-recall-charts.md) and left as they are.
+  The four of `move-recall` are cleaned now, as said above.
+- "Look at three things" and "New in 6.2.0": the sidebar foot shows
+  the kit version and the build time; `html/build-info.js` is written; no
+  check of the project lists the files of the built site or names a menu
+  element. Every drawing the reader can enlarge is a Tab stop; no check of
+  the project counts stops or roles.
+- The kit's rule files changed between the tags in `rules/engineering/code.md`
+  (size of an option), `rules/engineering/delivery.md` (new section "What an
+  approval covers") and `rules/site/authoring.md` (zoom view text). Every
+  heading and quote the lessons record and page cite is as it was, so their
+  links move from `blob/v6.1.1/` to `blob/v6.2.0/`.
+- The project context names the new pin and keeps 6.1.1 in its history.
+
+Built-page comparison with the baseline of 6.1.1: of 50 built pages, the only
+HTML changes besides the kit version and the versioned script and style
+names are From one move to a line (the four boxes above), and the lessons page and record (kit links).
+`system-architecture.css` changed by the deleted rule.
+
+Checks on the How FSRS models memory page at 1920x1080 and 390x844 (Playwright):
+the box has no role and no tabindex and does not scroll (`scrollWidth` 1,381
+and 289 against `clientWidth` the same); the drawing has `tabindex="0"` and
+`data-zoom-key`; Enter on it opens `.lb-overlay`, Esc closes it and focus is
+back on the drawing; after a click on the drawing and Esc, ArrowRight still
+turns the chapter. The project's browser check (`browser_checks.cjs`) passes on the FSRS
+memory and From one move to a line pages. Build and `lint --strict` pass (0
+warnings, 448 formulas compile), both generators pass `--check`, and
+`docsite.py check` passes all five steps (backend tests 41 OK), run again
+on the final commit.
+
+## 2026-11-28 Drop the scroll regions around drawings that no longer scroll
+
+Since the drawings fit their column, 26 wrappers around drawings no
+longer scrolled at 390 px or at 1920 px (`scrollWidth` equal to
+`clientWidth`) but still announced a focusable region to scroll
+horizontally. Each lost `role="region"`, `tabindex="0"`,
+`data-reader-horizontal`, its `aria-label` and any `overflow-x:auto`
+style; every drawing keeps its own `aria-label` or `<title>`/`<desc>` and
+its caption. Eight are in Grading a review (`page.tmpl`), seven in How the
+app is built (`index.md.tmpl`), one in Learning and Repeating (Figure 2,
+`index.md`), one in Fitting FSRS weights (Figure 4, `index.md.tmpl`) and
+nine in How FSRS models memory. The kit's `figure()` helper writes the
+wrapper of those nine, so `fsrs_memory_figures.py` replaces it with a plain
+`<div class="figure-scroll">` after the call; the three generated pages are
+regenerated. Table wrappers keep theirs, and the four chart wrappers of the
+move-recall page still carry `role="region"` and `tabindex="0"` (they fit
+too) until the owner decides on that topic.
+
+## 2026-11-28 Fit drawings to their column instead of panning them
+
+The owner's decision on the drawings that kept a minimum width inside a
+sideways-scrolling box (kept for the owner in the 6.1.0 entry): "the img
+shouldnt go out on the side of the slide, it sohuld fit the slide and if u
+wanna see it better on small screens u zom in", and for this round: "do the
+cleanups". The kit's figure rule since 6.1.0
+(`.docs-kit/rules/writing/figures.md`, "Figures and comparisons") says the
+same: a drawing fits its column and nothing makes the reader pan it; its
+labels are at least 11 px in a window of 1280 px or wider; in a narrower
+column it shrinks and the reader opens it full-screen and zooms.
+
+Removed every rule that gave a drawing a minimum width wider than its
+column or scrolled one sideways; tables keep their scroll boxes and minimum
+widths:
+
+- How FSRS models memory: `.figure-scroll` lost `overflow-x:auto` and `svg.fm-chart`
+  lost `min-width:720px` in `fsrs-memory.css` (nine figures).
+- Fitting FSRS weights: `.ft-wide {min-width:660px}` and the minimum width
+  of `.ft-fig` (600 px; its 760 px maximum stays) in `fsrs-training.css`;
+  `build_page.py` no longer wraps a chapter figure in a scroll region, and
+  the page is regenerated (six figures, plus Figure 4 in the template).
+- Learning and Repeating: `.lr-scroll {overflow-x:auto}` and
+  `.lr-scroll > .lr-wide {min-width:900px}` in
+  `learning-and-repeating.css` (Figure 2, `#move-check`).
+- Fitting on FSRS memory: `build_page.py` no longer wraps a figure in a
+  scroll region with `min-width` 900 or 1066 px; the page is regenerated
+  (six figures).
+- Grading a review: `page_figures.py` no longer gives its five figures
+  `min-width:716px`, and the three drawings written in `page.tmpl` lost the
+  same; the page is regenerated.
+- How the app is built: `.sa-scroll` lost `overflow-x:auto` and
+  `overscroll-behavior-x:contain`, and the 780 and 900 px minimum widths of
+  its drawings and picture went, in `system-architecture.css`.
+
+Kept, for the owner to decide: the six figures of the Line-level or
+per-move recall page are charts built of HTML boxes, not drawings, and keep
+`.smr-scroll > .smr {min-width:620px}` in a sideways-scrolling box. Without
+it they shrank at 390 px, but their HTML labels overlapped (the axis ends
+of Figure 1, the band names of Figure 4), and the zoom view opens only a
+drawing or a picture. Figure 4 holds one drawing inside such a chart; it is
+the one drawing that still scrolls, at 390 and 768 px and in the Two
+chapters view at 1600 px. Fitting them needs those charts redrawn.
+
+Hand-written wrappers keep their `role="region"`, `tabindex` and
+`aria-label`, some of which still say the box scrolls; they are page text
+and left for a later page edit. The standalone
+`system-architecture/system-architecture.html`, which `build_page.py` reads
+only for its drawing, keeps its own `min-width: 900px`; no page loads its
+style.
+
+The browser check `docs/site/checks/browser_checks.cjs` follows the rule:
+below a 1280 px window its text-size check leaves out the labels of
+drawings in the content, which now shrink with the column. HTML text is
+still checked at 390 px.
+
+Fit, measured on all 15 reader pages at 390, 768 and 1600 px in the One
+and Two chapters views (every `main svg[viewBox]` and `main img` of the
+shown chapters wider than its box or panned by a scroll box): before
+39, 39, 33, 39, 0 and 39 drawings (390 One, 390 Two, 768 One, 768 Two,
+1600 One, 1600 Two; 189 in all); after 1, 1, 1, 1, 0 and 1, all of them
+Figure 4 of the Line-level or per-move recall page above. No page
+overflows sideways at any width, before or after. In the Two chapters view at 1600 px the column is
+about 560 px, so the How FSRS models memory figures were panned there too. In the One
+chapter view at 1600 px the smallest label of the three drawings looked at
+is 16.8 px (How FSRS models memory, Figure 1), 18.6 px (Fitting FSRS weights, Figure 4)
+and 14.8 px (Learning and Repeating, Figure 2). A click opens each in the
+zoom view at 390 px.
+
+Checks: build and `lint --strict` pass (0 warnings, 448 formulas on 11
+pages compile); the three changed generators pass `--check`; and
+`docsite.py check` passes all five steps (build, strict lint, trial
+publish, page generators, backend tests 41 OK). Before its change the
+browser check failed on the How FSRS models memory page only at 390 px, with drawing
+labels of 4.3 px; after it, the check passes on the How FSRS models memory, Fitting FSRS weights,
+Learning and Repeating, Fitting on FSRS memory, Grading a review and How
+the app is built pages. The
+captures are in the untracked `.build/upgrade-6.1.1/`. The commit hash of
+this entry is assigned by its landing commit.
+
+## 2026-11-28 Upgrade the kit to 6.1.1
+
+At the owner's request: moved the `.docs-kit` pin from `293b9f8` (`v6.1.0`)
+to `5c5a911` (`v6.1.1`), following the kit's migration guide,
+`.docs-kit/docs/topics/releases/migration.md`. 6.1.1 is a patch with no
+migration step: the zoom view now enlarges a drawing by its own size, so
+lines set to keep their width keep it. `requirements.txt` is unchanged.
+
+- No kit rule file changed between `v6.1.0` and `v6.1.1`, so the lessons
+  record and page move their links from `blob/v6.1.0/` to `blob/v6.1.1/`
+  and every cited heading and quote stays as it was.
+- The project context names the new pin and keeps 6.1.0 in its history.
+
+Checks: see the entry above, which lands the drawing cleanup on this pin and
+runs the checks on the final commit.
+
+## 2026-11-28 Upgrade the kit to 6.1.0
+
+At the owner's request: moved the `.docs-kit` pin from `5afd204` (`v6.0.0`)
+to `293b9f8` (`v6.1.0`, on the kit's `origin/main`), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`.
+`requirements.txt` is unchanged.
+
+- The one step for a project from 6.0.0, "Add the offer of the owner's
+  global instructions", needs nothing: `AGENTS.md` already has the section
+  "Offer the kit owner's global instructions", word for word as in the
+  starter router, and it names
+  `.docs-kit/docs/topics/global-agent-instructions/global-agent-instructions.md`.
+- The Open work entry is the menu's first line on every page, with 15
+  lines; the site is not locked, so nothing changes for it.
+- Every page with a drawing or picture in its content now loads
+  `lightbox.js` and opens it full-screen on a click: 15 built pages, the
+  page of the weight-space record included. A click on the first drawing of
+  the FSRS memory page opened the zoom view.
+- The math renderer now loads only on the 11 pages with a formula. None of
+  the 15 pages with the chapter reader loads `fold-controls.js`; four of
+  them load `assets/fold-controls.css`. The built fonts folder no longer holds the
+  IBM Plex Sans files for the weights 500 and 600; no project stylesheet
+  named them. No project style or check relied on the dimmed neighbours of
+  the shown chapter.
+- `slideFaces` no longer reports small drawing labels below 1280 px. The
+  project's browser check never expected that problem, so it needs no
+  change.
+- Kept, for the owner to decide: some drawings still get a minimum width
+  inside a sideways-scrolling box so their labels stay at 11 px in a phone
+  column. The kit's figure rule now asks that a drawing fit its column and
+  that the reader enlarge it instead. They are the nine `network-plate`
+  figures of the FSRS memory page (`min-width: 720px`), the six `ft-fig`
+  drawings of the FSRS training page (`min-width: 600px`) and the
+  `move-check` figure of the Learning and Repeating page
+  (`min-width: 900px`). No kit check fails on them.
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v6.0.0/` to `blob/v6.1.0/`. Of the cited rule files
+  only `rules/site/authoring.md` changed, outside the cited section
+  "Generated figures"; every cited heading and quote exists at `v6.1.0`.
+- The project context names the new pin and keeps 6.0.0 in its history.
+
+Checks: build and `lint --strict` pass (0 warnings, 448 formulas on 11
+pages compile), and `docsite.py check` passes all five steps (build, strict
+lint, trial publish, page generators, backend tests 41 OK). The browser
+check `docs/site/checks/browser_checks.cjs` passes on the lessons, FSRS
+memory, FSRS training and Learning and Repeating pages: at 1600 and 390 px
+every chapter shows one slide face (9, 8, 8 and 5 chapters), no text is
+below 11 px, no drawing label is below 11 px, and nothing overflows
+sideways. A capture script checked the home page and the FSRS memory page
+at 1600 by 1000 and 390 by 844 px: no horizontal overflow, no script
+error, and the sidebar's last line reads "Built with the documentation kit
+6.1.0". The captures are in the untracked `.build/upgrade-6.1/`. The
+commit hash of this entry is assigned by its landing commit.
+
+## 2026-11-28 Upgrade the kit to 6.0.0
+
+At the owner's request: moved the `.docs-kit` pin from `eb9086d` (`v5.10.0`)
+to `5afd204` (`v6.0.0`, on the kit's `origin/main`), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`.
+`requirements.txt` is unchanged.
+
+- The one step for 6.0.0: the kit's copy of its owner's global agent
+  instructions moved to
+  `.docs-kit/docs/topics/global-agent-instructions/global-agent-instructions.md`.
+  The section "Offer the kit owner's global instructions" in `AGENTS.md` now
+  names that path, with the text the guide gives; it matches the starter
+  router. No other project file named or linked the old path.
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v5.10.0/` to `blob/v6.0.0/`. No file under `rules/`
+  changed between the two versions, and every cited heading exists at
+  `v6.0.0`.
+- The project context names the new pin and keeps 5.10.0 in its history.
+
+Checks: build and `lint --strict` pass (0 warnings), and `docsite.py check`
+passes all five steps (build, strict lint, trial publish, page generators,
+backend tests 41 OK). The browser check `docs/site/checks/browser_checks.cjs`
+on the lessons page passes again: at 1600 and 390 px all nine chapters show
+one slide face each and every face is captured, with no text below 11 px,
+no horizontal overflow and no broken image. At 5.10.0 the same check had 18
+failures, one per face capture, because the reader kept growing the
+document once the capture removed a face's height limits; 6.0.0 corrects
+that in the reader. A capture script checked the home page, the Learning and
+Repeating page and the sidebar at 1600 by 1000 and 390 by 844 px: no
+horizontal overflow, no text below 11 px, the kit line reads 6.0.0,
+"Open work" (15) is the menu's first entry, and the Studies group closes and
+opens again. The captures are in the untracked `.build/upgrade-6.0/`. The
+commit hash of this entry is assigned by its landing commit.
+
+## 2026-11-28 Upgrade the kit to 5.10.0
+
+At the owner's request: moved the `.docs-kit` pin from `679c4bf` (`v5.8.0`)
+to `eb9086d` (`v5.10.0`, on the kit's `origin/main`) in `3a1dba9`, following
+the kit's single migration guide, `.docs-kit/docs/topics/releases/migration.md`.
+`requirements.txt` is unchanged.
+
+- Router: `AGENTS.md` gains the row for discussing a feature, an experiment
+  or a change of direction before work starts, before the row for assigning
+  work, and its upgrade row now names the one migration guide instead of the
+  removed per-version guides. Its rows now match the starter router's rows.
+- Links to removed guides: no current project file links a per-version
+  migration guide, so lint gives no such note. Older worklog entries keep
+  their links as written.
+- Sidebar: every page now ends its menu with the repository link and the kit
+  line ("Built with the documentation kit 5.10.0" and the build time), every
+  menu group can be closed and opened again, and the menu starts with
+  "Open work" and the number of lines in `docs/open/OPEN.md` (15). The site
+  is public and not locked, so the entry shows by default; the open-work list
+  was already published as a Reference page, so the entry exposes nothing new.
+- Folds: the one `dead-end` fold, "The compared rules in numbers" on the
+  session grading page, is now labelled "Not chosen"; it stays as it is.
+- New lint notes: the home page's Figure 1 was never cited, so the text that
+  introduces the practice loop now links it. The other notes are the
+  worklog's historical links (11) and the generated
+  `benchmark-data.md` link to the experiment's former `SUMMARY.md` (1),
+  which point to project files moved or removed earlier, not to kit files,
+  and the slide-face notes the lessons and
+  multiplicative-memory pages already accept.
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v5.8.0/` to `blob/v5.10.0/`. Every cited heading
+  still exists at `v5.10.0`; the cited guides changed only by added
+  sentences, and the quoted sentences are unchanged.
+
+Checks: after the move, build and `lint --strict` pass (0 warnings),
+`--check-reader` passes (15 reader pages), and `docsite.py check` passes all
+five steps (build, strict lint, trial publish, page generators, backend tests
+41 OK). A capture script checked the home page, the Learning and Repeating
+page and the sidebar at 1600 by 1000 and 390 by 844 px: no horizontal
+overflow, no text below 11 px, the kit line reads 5.10.0, "Open work" is the
+menu's first entry, and the Studies group closes and opens again on a click.
+The captures are in the untracked `.build/upgrade-5.10/`.
+
+The project's browser check `docs/site/checks/browser_checks.cjs` on the
+lessons page does not pass at 5.10.0. At 1600 and 390 px all nine chapters
+show one slide face each, no text is below 11 px, and there is no horizontal
+overflow and no broken image, but the capture of every slide face fails (18
+failures): the kit's `captureElement` times out in `scrollIntoViewIfNeeded`
+because the face never stops moving. Measured on the `drift` chapter at
+1600 px after the helper removes the height limits of the face's ancestors:
+at 5.10.0 the document grows by about 1,550 px every frame (2,678, then
+5,343, 6,894 and 8,445 px), while a build of the same project sources at
+5.8.0 stays at 2,347 px with the face at rest. This is a defect between the
+kit's reader and its capture helper, not in Tempo's sources, and is reported
+to the owner of the kit; the required checks above do not run this check.
+The commit hash of this entry is assigned by its landing commit.
+
+## 2026-11-27 Allow early first reviews
+
+A selected line can receive its first graded review before its scheduled time. The review saves the grade, initializes memory and schedules the next review. Unhinted practice remains ungraded. Locally, 41 backend tests, 18 frontend tests and the frontend build passed. Hosted deployment remains to be verified.
+
+## 2026-11-27 Upgrade the kit to 5.8.0
+
+At the owner's request: moved the `.docs-kit` pin from `b176311` (`v5.6.1`)
+to `679c4bf` (`v5.8.0`, on the kit's `origin/main`). 5.7.0 needs no
+migration step; `requirements.txt` is unchanged.
+
+- 5.8.0 opening decision: no topic page has text before its first chapter,
+  so strict lint gives no "word(s) stand before the first chapter" warning
+  and no page needs `opening = "keep"` or a restructure. The release notes
+  predicted this for Tempo.
+- 5.7.0 changes checked against the project: no `[theme_colors]` table, so
+  the site and generated figures keep the kit's colours; the page generators
+  still pass `--check` under the tighter figure palette check; the browser
+  check `docs/site/checks/browser_checks.cjs` and the pages use none of the
+  removed reader hooks and no fold title that starts with "(open) ".
+- The lessons record and page cite kit rules at the pinned version, so their
+  links move from `blob/v5.6.1/` to `blob/v5.8.0/`. Of the cited guides only
+  `rules/site/authoring.md` changed; its **Generated figures** section still
+  holds the quoted sentence, and the other cited files are unchanged.
+
+Checks: before the move, build and `lint --strict` pass (0 warnings). After
+it, `docsite.py check` passes all five steps (build, strict lint, trial
+publish, page generators, backend tests 41 OK) and `--check-reader` passes
+(15 reader pages). The browser check passes on the lessons page at 1600
+and 390 px: nine chapters with one slide face each, no small text, no
+horizontal overflow and no broken image. In the captures the new icon row,
+the floating stepper ("1 of 9") and the Full chapter row show at 1600 px.
+At 390 px "Continue reading" sits just above the stepper, as the kit's
+reader styles intend, and covers the last lines of a chapter's opening view
+until the reader scrolls. The commit hash is assigned by this entry's
+landing commit.
+
 ## 2026-11-26 Lead the lessons page with four lessons; mark the refactor done
 
 Merged `page/lessons-2` (`150967b`). At the owner's request the lessons page

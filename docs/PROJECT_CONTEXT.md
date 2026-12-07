@@ -72,11 +72,12 @@ implementation facts, not additional accepted product decisions:
   since `54446db` they train on [per-move recall](topics/move-recall/move-recall.md),
   which beat line-level recall on synthetic data. Since `fd3fe89` the web and
   terminal demos load the per-move A1c-pass fit (seed 20261111) from that
-  experiment as `backend/fitted_global.csv`, but the scheduler still works at
-  line level rather than by the per-move pass chance. The move recall record
-  says those weights and that scheduler should ship together, and leaves which
-  weights ship to a team decision, so this pairing is an unresolved
-  difference, not an accepted choice. The dated
+  experiment as `backend/fitted_global.csv`. Since 2026-12-07 the scheduler
+  makes each line due when its pass chance falls to 0.9, at the per-move
+  recall `R*(M)` for the moves `M` the player plays in that review
+  ([move recall record, section 6.1](topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
+  The browser still shows per-move recall, not the pass chance; which
+  weights ship stays a team decision. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early
@@ -264,7 +265,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/topics/catalog-data/index.md`: Catalog & data, combining catalog rules, schema and historical provenance for readers.
 - `docs/topics/synthetic-clients/index.md`, `docs/topics/review-dataset/index.md`, `docs/topics/fsrs-training/index.md`: producer model (FSRS hidden memory; the multiplicative model is historical), telemetry/grading contract and parameter fitting/evaluation, respectively.
 - `docs/topics/session-grading/session-grading.md`: the decided session grading rule (mistake limits by line length, time bands), its rationale, implementation targets and validation plan; implemented in the app, the simulator, training and evaluation.
-- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, not in the app's scheduler.
+- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, and since 2026-12-07 in the app's scheduler; the app does not show the pass chance.
 - `docs/topics/fsrs-training/fsrs-training.md`: fitting, evaluation, accepted metric criteria and scoped historical results.
 - `docs/topics/catalog-data/provenance.md`: historical opening-library classifier, inputs and side evidence within Catalog & Data.
 - `docs/development/ml.md`, `ml/pyproject.toml`: install and run commands for the `tempo_ml` package.
@@ -315,7 +316,7 @@ Run `npm test` in `frontend/` for the helper and sample-line tests, including me
 
 ### Documentation website
 
-The project pins Documentation Kit 5.6.1. Run from the project root after
+The project pins Documentation Kit 6.5.0. Run from the project root after
 `git submodule update --init --recursive`. Use Python 3.12 or a later supported
 version and Node.js for formula checking. Keep the documentation environment
 separate from the application environment. On Windows:
@@ -366,12 +367,18 @@ git config core.hooksPath "$(git rev-parse --show-toplevel)/.docs-kit/hooks"
 A new worktree needs `git submodule update --init .docs-kit` before its
 first push. `git push --no-verify` skips the gate once. The browser check
 `docs/site/checks/browser_checks.cjs` (slide faces and text size of one page
-at 1600 and 390 px, with the kit's `assertSlideFaces` and `assertTextSize`)
-is run by hand against a loopback server; it needs Node 22 and Playwright,
+at 1600 and 390 px, with the kit's `assertSlideFaces` and `assertTextSize`;
+at 390 px the text size leaves out drawing labels, which the kit's figure
+rule asks to be 11 px only in a window of 1280 px or wider) is run by hand against a loopback server; it needs Node 22 and Playwright,
 which the project does not install.
 
-The kit is pinned at `b1763117` (`v5.6.1`; 5.0.0 `25c058d` until 2026-11-25,
-then 5.5.1 `e0433b4` until 2026-11-26); its requirements file declares
+The kit is pinned at `f2666a3` (`v6.5.0`; 5.0.0 `25c058d` until 2026-11-25,
+then 5.5.1 `e0433b4` until 2026-11-26, then 5.6.1 `b176311` until
+2026-11-27, then 5.8.0 `679c4bf` until 2026-11-28, then 5.10.0 `eb9086d` until
+2026-11-28, then 6.0.0 `5afd204` until 2026-11-28, then 6.1.0 `293b9f8` until
+2026-11-28, then 6.1.1 `5c5a911` until 2026-11-29, then 6.2.0 `17393e9` until
+2026-11-29, then 6.3.1 `d943a36` until 2026-11-30, then 6.4.0 `0898fce` until
+2026-12-02); its requirements file declares
 the documentation dependencies. The [worklog](worklog.md#2026-11-15-relocate-the-kit-audit)
 records the interpreter and packages used for the completed audit. A fresh
 machine still needs its environment installed. Manifest-hashed SVG figures

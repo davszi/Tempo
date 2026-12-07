@@ -5,12 +5,14 @@ chapter_reader = true
 reference_listing = true
 tooling_roots = ["docs/site/checks/"]
 capability_map = "docs/CAPABILITY_MAP.md"
-worklog_links_checked_from = "2026-11-18"
+worklog_links_checked_from = "2026-12-03"
 reference_roots = ["docs", "ml/experiments"]
 record_roots = ["ml/experiments"]
 # Run output of a finished experiment, never edited: its generated header still
 # links the record's former name SUMMARY.md, renamed on 2026-11-26.
 record_roots_exclude = ["ml/experiments/2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md"]
+# Interactive batch explorer on the Batching proposal page.
+extra_components = ["batch-explorer"]
 
 [[source_pages]]
 source = "docs/topics/weight-space-programming/weight-space-programming.md"
@@ -26,6 +28,11 @@ description = "App & Practice record: journey, screens, identity, HTTP contract 
 source = "docs/topics/catalog-data/catalog-data.md"
 slug = "catalog-data-record"
 description = "Catalog & Data record: line identity, catalog decisions, tables and store operations."
+
+[[source_pages]]
+source = "docs/open/catalog-rebuild.md"
+slug = "catalog-rebuild-proposal"
+description = "Catalog rebuild proposal: findings, proposed rules, results, schema additions, import tool and the owner's decisions."
 
 [[source_pages]]
 source = "docs/topics/catalog-data/provenance.md"
@@ -105,7 +112,7 @@ pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "f
 
 [[checks]]
 name = "page generators are current"
-command = ["sh", "-c", "py=${TEMPO_APP_PYTHON:-.build/app-env/bin/python}; for g in app-practice/board_figures.py catalog-data/catalog_figures.py fsrs-memory/fsrs_memory_figures.py move-recall/draw_figures.py session-grading/page_figures.py synthetic-clients/figures.py system-architecture/build_page.py fsrs-training/build_page.py study-fsrs-memory/build_page.py weight-space-programming/figures.py direction/build_page.py; do $py docs/topics/$g --check >/dev/null || { echo out of date: $g; exit 1; }; done"]
+command = ["sh", "-c", "py=${TEMPO_APP_PYTHON:-.build/app-env/bin/python}; for g in app-practice/board_figures.py catalog-data/catalog_figures.py fsrs-memory/fsrs_memory_figures.py move-recall/draw_figures.py session-grading/page_figures.py synthetic-clients/figures.py system-architecture/build_page.py fsrs-training/build_page.py study-fsrs-memory/build_page.py weight-space-programming/figures.py direction/build_page.py learning-redesign/learning_figures.py; do $py docs/topics/$g --check >/dev/null || { echo out of date: $g; exit 1; }; done"]
 
 [[checks]]
 name = "backend tests"
@@ -120,50 +127,93 @@ command = ["sh", "-c", "${TEMPO_APP_PYTHON:-.build/app-env/bin/python} -m unitte
 label = "Home"
 file = "index.html"
 
+# Learning proposal group: pending team confirmation.
 [[nav]]
-label = "Learning and Repeating"
-file = "learning-and-repeating.html"
-group = "Explanation and setup"
+label = "Why Learning works the way it does"
+file = "learning-why.html"
+group = "Learning (proposal)"
 
 [[nav]]
-label = "The opening catalog"
-file = "opening-catalog.html"
-group = "Explanation and setup"
+label = "Your repertoire"
+file = "learning-repertoire.html"
+group = "Learning (proposal)"
 
 [[nav]]
-label = "How FSRS models memory"
-file = "fsrs-memory.html"
-group = "Explanation and setup"
+label = "An opening is a tree"
+file = "learning-opening-tree.html"
+group = "Learning (proposal)"
 
 [[nav]]
-label = "From one move to a line"
-file = "move-recall.html"
-group = "Explanation and setup"
+label = "Batching"
+file = "learning-redesign.html"
+group = "Learning (proposal)"
 
 [[nav]]
-label = "Grading a review"
-file = "session-grading.html"
-group = "Explanation and setup"
+label = "How popularity is measured"
+file = "learning-popularity.html"
+group = "Learning (proposal)"
 
 [[nav]]
-label = "Synthetic players"
-file = "synthetic-clients.html"
-group = "Explanation and setup"
+label = "Studying a batch"
+file = "learning-study.html"
+group = "Learning (proposal)"
 
 [[nav]]
-label = "What the simulator records"
-file = "review-dataset.html"
-group = "Explanation and setup"
+label = "When you can start more"
+file = "learning-more.html"
+group = "Learning (proposal)"
+
+[[nav]]
+label = "Repeating (proposal)"
+file = "repeating-redesign.html"
+group = "The app"
 
 [[nav]]
 label = "How the app is built"
 file = "system-architecture.html"
-group = "Explanation and setup"
+group = "The app"
+
+[[nav]]
+label = "The database and catalog"
+file = "opening-catalog.html"
+group = "The app"
+
+# The current-app page stays built and reachable by its links while the two redesign proposals replace it in navigation.
+[[nav]]
+label = "Learning and Repeating"
+file = "learning-and-repeating.html"
+group = "The app"
+hidden = true
+
+[[nav]]
+label = "How FSRS models memory"
+file = "fsrs-memory.html"
+group = "Memory and scheduling"
+
+[[nav]]
+label = "Per-move recall and line pass chance"
+file = "move-recall.html"
+group = "Memory and scheduling"
+
+[[nav]]
+label = "Grading a review"
+file = "session-grading.html"
+group = "Memory and scheduling"
+
+[[nav]]
+label = "Synthetic players"
+file = "synthetic-clients.html"
+group = "Simulator and training"
+
+[[nav]]
+label = "Simulated review dataset"
+file = "review-dataset.html"
+group = "Simulator and training"
 
 [[nav]]
 label = "Fitting FSRS weights"
 file = "fsrs-training.html"
-group = "Explanation and setup"
+group = "Simulator and training"
 
 [[nav]]
 label = "Fitting on multiplicative memory"

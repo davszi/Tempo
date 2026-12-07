@@ -24,7 +24,7 @@ Paired log-loss gain (positive = the second-named weights are better), 95% inter
 
 Days to a 90% pass chance, predicted minus true (median; negative = too early):
 
-| Weights | All sessions | < 7 d | 7–30 d | ≥ 30 d | Share too early |
+| Weights | All sessions | < 7 <span class="keep-case">d</span> | 7–30 <span class="keep-case">d</span> | ≥ 30 <span class="keep-case">d</span> | Share too early |
 |---|---:|---:|---:|---:|---:|
 | FSRS-6 defaults | +0.01 | -0.01 | +54.2 | +236.4 | 49.3% |
 | A1: py-fsrs, pass/fail | -0.01 | -0.01 | -5.5 | -18.0 | 53.5% |
@@ -53,7 +53,7 @@ Paired log-loss gain (positive = the second-named weights are better), 95% inter
 
 Days to a 90% pass chance, predicted minus true (median; negative = too early):
 
-| Weights | All sessions | < 7 d | 7–30 d | ≥ 30 d | Share too early |
+| Weights | All sessions | < 7 <span class="keep-case">d</span> | 7–30 <span class="keep-case">d</span> | ≥ 30 <span class="keep-case">d</span> | Share too early |
 |---|---:|---:|---:|---:|---:|
 | FSRS-6 defaults | +0.12 | +0.10 | +54.2 | +236.2 | 35.7% |
 | A1: py-fsrs, pass/fail | -0.09 | -0.09 | -5.7 | -18.2 | 90.3% |
@@ -82,7 +82,7 @@ Paired log-loss gain (positive = the second-named weights are better), 95% inter
 
 Days to a 90% pass chance, predicted minus true (median; negative = too early):
 
-| Weights | All sessions | < 7 d | 7–30 d | ≥ 30 d | Share too early |
+| Weights | All sessions | < 7 <span class="keep-case">d</span> | 7–30 <span class="keep-case">d</span> | ≥ 30 <span class="keep-case">d</span> | Share too early |
 |---|---:|---:|---:|---:|---:|
 | FSRS-6 defaults | -0.01 | -0.02 | +54.9 | +229.7 | 50.9% |
 | A1: py-fsrs, pass/fail | +0.00 | +0.00 | -5.6 | -16.2 | 49.7% |
@@ -111,7 +111,7 @@ Paired log-loss gain (positive = the second-named weights are better), 95% inter
 
 Days to a 90% pass chance, predicted minus true (median; negative = too early):
 
-| Weights | All sessions | < 7 d | 7–30 d | ≥ 30 d | Share too early |
+| Weights | All sessions | < 7 <span class="keep-case">d</span> | 7–30 <span class="keep-case">d</span> | ≥ 30 <span class="keep-case">d</span> | Share too early |
 |---|---:|---:|---:|---:|---:|
 | FSRS-6 defaults | +0.11 | +0.10 | +54.3 | +230.0 | 35.9% |
 | A1: py-fsrs, pass/fail | -0.09 | -0.09 | -5.7 | -16.0 | 90.3% |

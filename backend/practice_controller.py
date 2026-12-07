@@ -7,7 +7,7 @@ from time import monotonic
 from uuid import uuid4
 
 from .ml_controller import MLController
-from .ml_engine import MLEngine, player_zone
+from .ml_engine import TARGET_PASS, MLEngine, player_moves, player_zone
 from .store import Store, add_event, is_learnable, repertoire_rows, timestamp
 
 
@@ -82,15 +82,21 @@ class PracticeController:
         lines = []
         for row in rows:
             stability, recall = engine.memory(row.pop("fsrs_state"), now)
-            lines.append({**row, "stability_days": stability, "recall": recall})
-        return {"now": timestamp(now), "target_recall": engine.target_recall, "decay": engine.decay, "lines": lines}
+            # The line is due at the target of the side its last review was played from.
+            side = row["reviews"][-1]["side"] if row["reviews"] else row["family_side"]
+            moves = player_moves(len(row["moves_uci"].split()), side)
+            lines.append({**row, "stability_days": stability, "recall": recall,
+                          "target_recall": engine.target_recall(moves)})
+        # The top-level target is the pass chance every line is scheduled at; each line's own
+        # target_recall is the per-move recall at which its pass chance reaches it.
+        return {"now": timestamp(now), "target_recall": TARGET_PASS, "decay": engine.decay, "lines": lines}
 
     def start_review_line(self, player_id, line_id):
         """Review one chosen repertoire line now, from its opening family's side."""
         with self.lock:
             with self.store.transaction() as db:
                 row = db.execute(
-                    """SELECT f.family_side, p.next_review_at, p.fsrs_state FROM player_lines AS p
+                    """SELECT f.family_side FROM player_lines AS p
                        JOIN opening_lines AS o USING (line_id)
                        JOIN opening_families AS f USING (family_id)
                        WHERE p.player_id = ? AND p.line_id = ?""",
@@ -98,11 +104,6 @@ class PracticeController:
                 ).fetchone()
             if row is None:
                 raise LookupError("This line is not in your repertoire")
-            # The first review sets the line's memory, so it waits for the player's next day;
-            # until then the line can only be practised in Learning, which leaves the schedule alone.
-            if (self.ml.engine.stability_days(row["fsrs_state"]) is None
-                    and datetime.fromisoformat(row["next_review_at"]) > self.now()):
-                raise ValueError("The first review of this line opens on your next day; practise it without hints until then")
             return self._open_line(player_id, line_id, "repeating", row["family_side"])
 
     def abandon_review(self, player_id, session_id):
@@ -120,7 +121,10 @@ class PracticeController:
                 ).fetchone()
                 if mistake is None:
                     raise ValueError("Only a review with a mistake can be closed early")
-                grade, _ = self.ml.complete_review(db, player_id, session.line_id, session_id, now, forced_grade="Again")
+                grade, _ = self.ml.complete_review(
+                    db, player_id, session.line_id, session_id, now,
+                    moves=player_moves(len(session.moves), session.side), forced_grade="Again",
+                )
                 add_event(
                     db, player_id, session.line_id, "session_completed", session.mode, now,
                     session_id=session_id, side=session.side, fsrs_rating=grade,
@@ -230,7 +234,10 @@ class PracticeController:
                     if session.mode == "learning":
                         self.ml.initialize_progress(db, player_id, session.line_id, now, session.zone)
                     else:
-                        grade, grading = self.ml.complete_review(db, player_id, session.line_id, session_id, now)
+                        grade, grading = self.ml.complete_review(
+                            db, player_id, session.line_id, session_id, now,
+                            moves=player_moves(len(session.moves), session.side),
+                        )
                     add_event(
                         db, player_id, session.line_id, "session_completed", session.mode, now,
                         session_id=session_id, side=session.side, fsrs_rating=grade,

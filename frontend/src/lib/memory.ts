@@ -38,7 +38,7 @@ export function dueInfo(line: Memory, now: number, target: number): DueInfo {
   if (line.stability_days == null) {
     if (due <= now) return { text: "First test ready", long: "Learned, not tested yet. The first recall test starts its memory clock.", tone: "" };
     const text = days === 0 ? "First test later today" : days === 1 ? "First test tomorrow" : `First test in ${plural(days, "day")}`;
-    return { text, long: `Learned, not tested yet. The first recall test opens ${firstReviewWhen(due, now)} and starts its memory clock.`, tone: "plain" };
+    return { text, long: `Learned, not tested yet. The first test is scheduled for ${firstReviewWhen(due, now)}. You can review early for a grade.`, tone: "plain" };
   }
   if (days < 0) return { text: `Overdue ${plural(-days, "day")}`, long: `Overdue by ${plural(-days, "day")}: recall is already below ${percent}%.`, tone: "bad" };
   if (due <= now) return { text: "Due now", long: `Due today: recall has reached ${percent}%.`, tone: "warn" };

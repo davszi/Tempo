@@ -174,7 +174,7 @@ function LineRow({ item, on, onPick }: { item: Item; on: boolean; onPick: () => 
 }
 
 function Detail({ item, family }: { item: Item; family: Family }) {
-  const { now, repertoire, startLearning, startReview } = useApp();
+  const { now, startLearning, startReview } = useApp();
   if (item.fresh) {
     const line = item.fresh;
     const moves = line.moves_uci.split(" ");
@@ -204,7 +204,7 @@ function Detail({ item, family }: { item: Item; family: Family }) {
   const line = item.rep!;
   const moves = line.moves_uci.split(" ");
   const position = positionAt(moves, moves.length);
-  const info = dueInfo(line, now, repertoire?.target_recall ?? 0.9);
+  const info = dueInfo(line, now, line.target_recall);
   const last = line.reviews.at(-1);
   const due = isDue(line, now);
   // Days waited before each review: from learning (first review) or from the review before it.
@@ -213,7 +213,7 @@ function Detail({ item, family }: { item: Item; family: Family }) {
   return <aside className="card detail" aria-label="Selected line">
     <p className="eyebrow">{line.opening_family} · {line.eco}</p><h2><LineTitle line={line} /></h2>
     <div className="big-status"><b>{info.long}</b><Meter line={line} /><small>{recallText(line)} · playing {sideName(line.family_side)}</small></div>
-    <div className="detail-actions"><button className="btn primary" onClick={() => void startReview(line.line_id)}><RotateCcw size={16} /> {due ? "Review now" : "Practise early"}</button>
+    <div className="detail-actions"><button className="btn primary" onClick={() => void startReview(line.line_id)}><RotateCcw size={16} /> {due ? "Review now" : "Review early"}</button>
       <button className="btn ghost" onClick={() => void startLearning(line.line_id, { restart: true })}><BookOpen size={16} /> Learn again</button></div>
     <div className="detail-board"><div className="board-frame"><ChessBoard fen={position.fen()} flipped={line.family_side === "black"} /></div></div>
     <MoveChips moves={moves} />

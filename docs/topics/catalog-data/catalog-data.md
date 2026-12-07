@@ -114,6 +114,11 @@ is a learning aid, not a second repertoire item.
 
 **Rejected:** keying `player_lines` on (player, line, side).
 
+**Under discussion since 2026-12-03:** the Learning and Repeating redesign
+proposes a separate schedule per side, which would replace this decision. The
+[open choice](../../open/progress-per-side.md) owns it; this decision stays in
+force until it is answered.
+
 ### 5. Lines with the same name are told apart by their moves
 
 The frontend shows each line's distinguishing move next to its name, for
@@ -419,29 +424,48 @@ db.close()
   parent-link rule and startup migration, which the worklog records as settled.
   The [opening library open questions](provenance.md#open-questions)
   include confirmation of side labels.
+- A proposed rebuild of the catalog, not implemented, would change decisions
+  6 to 8 and the catalog's content: trimmed, merged and extended lines, parents
+  by position, new headings, alternative names and master game counts. The
+  [catalog rebuild proposal](../../open/catalog-rebuild.md) owns it, with the
+  owner's decisions of 2026-12-01 and 2026-12-02.
 
 ## Catalog and data overview sources
 
-The requested `opening-catalog.html` explains, in six chapters, where the
-lines come from, the line tree and learnability, the catalog's shape, family
-and session sides, the four practice tables and how updates keep a line's
-identity. This record owns catalog rationale, field mappings, storage
-operations and migration. `provenance.md` retains the historical classifier
-and side evidence inside the same topic. That is retired tooling, not a
-current import command. Plans, checks and full evidence remain in Reference
-rather than separate main pages.
+`opening-catalog.html`, titled "The database and the catalog rebuild" since
+2026-12-02 at the owner's request, explains the whole database to a reader
+new to the project, then the [catalog rebuild proposal](../../open/catalog-rebuild.md).
+Its first group of chapters covers what the app does today: chess terms and
+session sides, where the lines come from, the line tree and learnability, the
+four tables and the account tables, and how updates keep a line's identity.
+Its second group presents the proposal, labelled as not implemented: the
+analysis findings, the proposed rules, the results, the Caro-Kann and Scotch
+trees, the schema additions and import tool, and the owner's decisions. This
+record owns catalog rationale, field mappings, storage operations and
+migration; the proposal record owns the proposal. `provenance.md` retains the
+historical classifier and side evidence inside the same topic. That is retired
+tooling, not a current import command. Plans, checks and full evidence remain
+in Reference rather than separate main pages.
 
-The page's data drawings (Figures 1 to 7 and 9) are inline SVG written by
+The page's data drawings and its two generated number tables are written by
 `docs/topics/catalog-data/catalog_figures.py` into marked regions of
-`index.md`. Its input is the seed catalog identified below; it checks the
-seed's SHA-256, asserts every number listed under
+`index.md` (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
+the today chapters its input is the seed catalog identified below: it checks
+the seed's SHA-256, asserts the numbers listed under
 [catalog shape and figures](#catalog-shape-and-figures-2026-11-25) and fails
-when one differs. Its `--check` option compares the page with fresh drawings
-without writing. Figure 8, the `add_line` steps, is source-authored HTML in
-`index.md` and is its own generator; it follows
-[storage operations](#storage-operations-and-constraints). The schema drawing
-uses the field mapping retained here; its arrows mean foreign-key references,
-with the composite `player_lines` key shown explicitly.
+when one differs. For the proposal chapters it reads the outputs of the
+[rebuild analysis](evidence/rebuild-analysis/rebuild-analysis.md)
+(`findings.json`, `rebuild.json`, `classify.json`, `extend.json`,
+`trees.json`, `final.csv`), asserts that they agree with each other and with
+the seed, and fails when a number it reads does not appear in the page's
+prose. Its `--check` option compares the page with fresh drawings without
+writing. Three figures are source-authored HTML in `index.md` and are their own
+generators: the `add_line` steps, which follow
+[storage operations](#storage-operations-and-constraints), and the proposed
+import tool and the decision board, which follow the proposal record. The
+schema drawing uses the field mapping retained here; its arrows mean
+foreign-key references, with the composite `player_lines` key shown
+explicitly.
 
 A read-only SQLite query on 2026-11-15 supplied the illustrated tree example.
 The input SHA-256 is

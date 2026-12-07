@@ -18,13 +18,14 @@ that follow from that meaning. The two training approaches are described in
 | Fitting, metrics and dated results | [FSRS training record](../fsrs-training/fsrs-training.md) |
 | Runtime scheduling in the app | [System architecture record](../system-architecture/system-architecture.md) |
 
-**Status (2026-11-16): decided; implemented in the simulator, training and
-evaluation; the app's per-length scheduling is not implemented.** The decisions in section 3 were taken on
+**Status: decided 2026-11-16; implemented in the simulator, training and
+evaluation the same day, and in the app's scheduler on 2026-12-07; the app
+does not yet show the pass chance.** The decisions in section 3 were taken on
 2026-11-16 by the ML owner. The ML implementation (section 6) landed the
 same day; the retraining is the experiment
 [`ml/experiments/2026-11-16-move-recall/`](../../../ml/experiments/2026-11-16-move-recall/PLAN.md).
-The app grades with the decided rule (`52e9535`) and since `fd3fe89` loads
-per-move weights, but still schedules every line at one 0.9 target
+The app grades with the decided rule (`52e9535`), loads per-move weights
+since `fd3fe89` and schedules each line at `R*(M)` since 2026-12-07
 (section 6.1). Section 7 lists what is still open.
 
 This record answers the unresolved choice in the
@@ -105,6 +106,7 @@ part 1; design arithmetic):
 | `L(M)` | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 |
 | `R*(M)` | 0.9000 | 0.9487 | 0.9655 | 0.8574 | 0.8878 | 0.9074 | 0.9212 | 0.8531 | 0.8705 | 0.8842 | 0.8952 | 0.9043 | 0.8584 | 0.8691 | 0.8994 |
 | Days (C = 0.5, S = 10) | 10.0 | 4.7 | 3.1 | 15.4 | 11.5 | 9.1 | 7.6 | 15.9 | 13.6 | 11.9 | 10.6 | 9.5 | 15.2 | 13.8 | 10.1 |
+| Days (app decay, S = 10) | 10.0 | 3.9 | 2.4 | 18.5 | 12.1 | 8.9 | 7.0 | 19.6 | 15.5 | 12.7 | 10.8 | 9.3 | 18.3 | 15.8 | 10.1 |
 | Pass chance at `R` = 0.9 | 0.900 | 0.810 | 0.729 | 0.948 | 0.919 | 0.886 | 0.850 | 0.962 | 0.947 | 0.930 | 0.910 | 0.889 | 0.966 | 0.956 | 0.902 |
 | Catalog lines | – | – | 164 | 601 | 574 | 481 | 344 | 218 | 146 | 98 | 45 | 21 | 19 | 7 | 1 |
 
@@ -114,17 +116,24 @@ measured count of lines per length in `backend/tempo_demo.sqlite`
 ([session grading, section 8.1](../session-grading/session-grading.md#81-catalog-line-lengths-measured));
 the catalog has no 1- or 2-move lines and no lines of 15 to 17 moves.
 
+The example decay `C = 0.5` is not the app's. The row "Days (app decay)"
+uses the decay of the weights the app loads, `w20 = 0.119761` in
+`backend/fitted_global.csv`, with the same `S = 10`
+([evidence script](evidence/2026-12-04-clustering-and-app-decay/clustering_and_app_decay.py),
+part 2; design arithmetic, 2026-12-04). Both decays put a line due at the
+same per-move recall `R*(M)`; the decay changes only how many days that takes.
+
 Rationale: the team's 90% target keeps its meaning, a 90% chance to pass
 the line under the decided grading rule. The binomial assumption is used
 only here; real reviews can check it directly (section 7.3).
 
 **INVARIANT:** weights fitted on per-move recall and the `R*(M)` scheduler
-ship together. Per-move weights in the current line-level scheduler would
-schedule 3-move lines at a pass chance of 0.729 and 14-move lines at 0.956
+ship together. Per-move weights in a line-level scheduler, as in the app
+until 2026-12-07, schedule 3-move lines at a pass chance of 0.729 and 14-move lines at 0.956
 (the pass-chance row above); line-level weights, such as the
 `backend/fitted_global.csv` shipped before `fd3fe89`, in the new scheduler
 are equally wrong. A weights file records which recall it means. The app
-does not meet this invariant today (section 6.1).
+meets this invariant since 2026-12-07 (section 6.1).
 
 ### 3.4 Training arms
 
@@ -171,8 +180,16 @@ The simulator draws every player move of a review with the same per-move
 recall `R` of the line, independently
 (`SyntheticClient.review`, `ml/tempo_ml/simulator/clients.py`). So the
 binomial `p_pass` is exact in simulation by construction. Real players may
-make mistakes in clusters, for example after forgetting a branch point;
-then `p_pass` overstates the pass chance at a given mean per-move recall.
+make mistakes in clusters, for example after forgetting a branch point.
+At a given mean per-move recall, clustering moves reviews towards no
+mistakes and towards many. For lines that allow a mistake (4 moves or more)
+`p_pass` then overstates the pass chance; for lines of up to 3 moves, which
+allow none, it understates it. In one model of clustering, a beta-binomial
+mistake count with intra-review correlation 0.05, at `R = 0.9`: 14 moves
+0.956 binomial against 0.910 clustered, 6 moves 0.886 against 0.867, and
+3 moves 0.729 against 0.741
+([evidence script](evidence/2026-12-04-clustering-and-app-decay/clustering_and_app_decay.py),
+part 1; design arithmetic).
 Simulation therefore cannot show how well either per-move approach handles
 real players; section 7.3 says how to check it.
 
@@ -194,8 +211,8 @@ link-aware scoring in `evaluate/metrics.py` and the days metric in
 `evaluate/days.py`. The reference `p_pass` and `R*(M)` for the app are
 `pass_chance.py` and its tests in `ml/tests/test_metrics.py` (enumeration
 of all outcomes, and the section 3.3 table). Of the app rows, the grading
-rule and browser timing landed in `52e9535`; per-line scheduling at `R*(M)`
-is not started.
+rule and browser timing landed in `52e9535`. Per-line scheduling at `R*(M)`
+is implemented (section 6.1); the displayed pass chance is not.
 
 | Work | Owner |
 |---|---|
@@ -209,26 +226,43 @@ is not started.
 The app changes for scheduling are needed only if a per-move arm is chosen
 for the shipped weights.
 
-### 6.1 Current app pairing (checked 2026-11-25)
+### 6.1 Per-line scheduling in the app (2026-12-07)
 
-Read in the source at `54c6d0c`, not changed by this record:
+The web and terminal demos load the per-move A1c-pass fit of seed 20261111
+as `backend/fitted_global.csv` (since `fd3fe89`, 2026-11-17); its 21 values
+equal
+[`results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`](../../../ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json),
+whose `recall_means` is `one move`. Until this change the app built one
+py-fsrs `Scheduler` with the default `desired_retention` of 0.9 for every
+line, so a line was due when its per-move recall fell to 0.9: a pass chance
+of 0.729 for 3-move lines and 0.956 for 14-move lines (section 3.3).
 
-- Since `fd3fe89` (2026-11-17) the web and terminal demos load the per-move
-  A1c-pass fit of seed 20261111 as `backend/fitted_global.csv`; its 21
-  values equal
-  [`results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`](../../../ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json),
-  whose `recall_means` is `one move`.
-- `backend/ml_engine.py` builds one py-fsrs `Scheduler(parameters=weights,
-  learning_steps=(), relearning_steps=())` for every line. py-fsrs 6.3.2
-  (`fsrs>=6,<7` in `backend/requirements.txt`) defaults
-  `desired_retention` to 0.9, and `target_recall` reports that value.
+What the app does now (`backend/ml_engine.py`):
 
-So the app makes a line due when its per-move recall falls to 0.9, not to
-`R*(M)`. Under the binomial assumption the pass chance at that moment is
-the "pass chance at `R` = 0.9" row of section 3.3: 0.729 for 3-move lines,
-0.956 for 14-move lines. This is the pairing the section 3.3 invariant
-rules out. It is an unresolved difference, not an accepted choice; which
-weights ship and the scheduler change stay a team decision (section 7.4).
+- `p_pass` and `per_move_target` follow `ml/tempo_ml/pass_chance.py` in the
+  standard library; `backend/tests/test_line_scheduling.py` checks them
+  against the section 3.3 table.
+- `schedule_review` takes the review's `M` and uses a copy of the
+  scheduler, with the same weights and settings, whose `desired_retention`
+  is `R*(M)`. A line is due when its pass chance falls to 0.9. Stability and
+  difficulty do not depend on the target, so only the date changes.
+- `M` is the number of moves the player plays in that review, from the line
+  and the side chosen for it: White counts odd plies, Black even plies, Both
+  every ply, as in the
+  [session grading rule](../session-grading/session-grading.md). Whether a
+  line's progress should be kept per side is open
+  ([progress per side](../../open/progress-per-side.md)); taking `M` from
+  the review played needs no answer to it.
+- Due dates already stored are not recomputed. A line moves to its own
+  target at its next review.
+- `POST /api/repertoire` gives each line its `target_recall`, `R*(M)` for
+  the side of its last review (the family side before any review), and keeps
+  the top-level `target_recall` at the 0.9 pass-chance target. The browser
+  still shows per-move recall, compared with the line's own target.
+
+Not changed: the displayed recall is not yet the pass chance `p_pass(R, M)`
+that section 3.3 names. That display choice belongs to the frontend owner
+([App & Practice](../app-practice/app-practice.md)).
 
 ## 7. Open items
 
@@ -256,11 +290,10 @@ need not change.
 
 ### 7.4 Which weights ship
 
-A team decision, together with the app's scheduler change. Input from the
-retraining (section 8): either per-move arm, not a line-level arm; the two
-per-move arms did not differ on simulated clients.
-Meanwhile the demos load per-move weights with the line-level scheduler
-(section 6.1).
+A team decision. Input from the retraining (section 8): either per-move
+arm, not a line-level arm; the two per-move arms did not differ on
+simulated clients. The demos load the per-move A1c-pass fit, and since the
+change of section 6.1 the scheduler matches it.
 
 ## 8. Results (2026-11-16)
 

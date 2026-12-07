@@ -271,7 +271,7 @@ def poly(points):
 
 ANATOMY_ALT = ("A synthetic player: the collection policy chooses the day and the line; the player holds fixed traits "
                "and a hidden memory per line; each session writes an observable row that FSRS fitting reads, and "
-               "hidden truth that only scores the fit.")
+               "hidden truth that scores the fit and never enters ordinary training.")
 
 
 def anatomy(c, narrow, face=False):
@@ -314,7 +314,7 @@ def anatomy(c, narrow, face=False):
         k.text(18, y + 28, "HIDDEN TRUTH", 13.5, "dim", weight=600, mono=True)
         for i, s in enumerate(["true R and pass chance", "S before and after, familiarity", "each player's FSRS weights"]):
             k.text(18, y + 56 + i * 22, s, 13.5, "sub")
-        k.text(18, y + 126, "→ only scores the fit", 13.5, "sub")
+        k.text(18, y + 126, "→ scores the fit", 13.5, "sub")
         return k.svg()
     k = Canvas(c, 1200, 560, ANATOMY_ALT)
     # policy
@@ -363,7 +363,7 @@ def anatomy(c, narrow, face=False):
     if face:
         k.text(890, 502, "kept back to score the fit", 19, "ink", weight=600)
     else:
-        k.text(890, 500, "only scores the fit", 17, "sub")
+        k.text(890, 500, "scores the fit", 17, "sub")
     return k.svg()
 
 

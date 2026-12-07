@@ -30,7 +30,7 @@ page_css = ["build-sheet.css", "system-architecture/system-architecture.css"]
 <a href="#architecture-diagram">Figure 1</a> shows who calls whom. Follow the blue arrows from the browser: every request enters the Flask handler, which first decides which player the request is for and then hands the action to the part that owns it. Every part reads and writes the same SQLite file. The green lane at the bottom is offline work that never runs inside the app.
 
 <figure id="architecture-diagram">
-<div class="sa-scroll" role="region" aria-label="Scrollable component diagram" tabindex="0" data-reader-horizontal>
+<div class="sa-scroll">
 <img src="../figures/tempo-system-architecture.svg" alt="The React app in the browser sends JSON over HTTP to the Flask handler in one Python process. The handler asks Accounts which player the request is for and passes practice actions to the Practice controller, which calls the ML controller and the ML engine with Py-FSRS. Accounts may call Google when configured. Every read and write goes to one SQLite file holding the catalog, practice events, repertoire cards and accounts. Offline, ml/tempo_ml fits weights; a commit by hand copies one fit into backend/fitted_global.csv, which the engine reads at start.">
 </div>
 <figcaption><strong>Figure 1.</strong> Components of the running app and the offline lane. Blue arrows point from caller to callee; the dashed one is an optional call to Google. Green arrows are offline data and the weight file. Generated from the <a href="system-architecture-record.html#standalone-architecture-html">record's standalone drawing</a>; inputs: the <a href="system-architecture-record.html#components-and-deployment">components section</a> of the record.</figcaption>
@@ -69,7 +69,7 @@ The same app runs in two shapes. Locally, `python -m backend.web` starts Flask's
 <a href="#runtime-review">Figure 2</a> follows one Repeating review that the planner chooses. Read it top to bottom: each shaded band is one HTTP request, and the arrows inside it are the calls that request causes. The highlighted band is the last move, the only request that changes the schedule.
 
 <figure id="runtime-review">
-<div class="sa-scroll" role="region" aria-label="Scrollable sequence diagram of one review" tabindex="0" data-reader-horizontal>
+<div class="sa-scroll">
 @@fig-sequence@@
 </div>
 <figcaption><strong>Figure 2.</strong> Sequence of one planner review. Each band is one request; arrows go from caller to callee, dashed arrows are replies, and the bar on the SQLite line is the final transaction. Drawn in this page from the <a href="system-architecture-record.html#path-of-one-review">path of one review</a> in the record.</figcaption>
@@ -102,7 +102,7 @@ A Learning session takes the same move path. Its last move creates the repertoir
 <a href="#completion-boundary">Figure 3</a> zooms into the last move of a review. The open session in memory and the saved rows in SQLite are two copies of the player's progress, and the order of the steps decides which copy can be ahead. Follow the dots from left to right: the session in memory changes only after the commit.
 
 <figure id="completion-boundary">
-<div class="sa-scroll" role="region" aria-label="Scrollable timeline of the last move" tabindex="0" data-reader-horizontal>
+<div class="sa-scroll">
 @@fig-timeline@@
 </div>
 <figcaption><strong>Figure 3.</strong> Order of the steps inside <code>submit_move</code> for the last move, with the two failure outcomes. The shaded bar is the SQLite transaction; the grey bar is the time the controller lock is held. Drawn in this page from the record's <a href="system-architecture-record.html#session-and-transaction-boundaries">session and transaction boundaries</a>.</figcaption>
@@ -115,7 +115,7 @@ The other order of failure is not covered. If the commit succeeds and the reply 
 <a href="#process-lock">Figure 4</a> shows why one lock is enough. The practice controller is shared by every request in the process and holds a single lock around every step that changes a session: start, side choice, each move and early close. Reading the catalog or the repertoire does not take it. The hosted start runs one Gunicorn worker with four threads, so the threads take turns at that lock, and the local server is one process as well.
 
 <figure id="process-lock">
-<div class="sa-scroll" role="region" aria-label="Scrollable drawing of threads and the controller lock" tabindex="0" data-reader-horizontal>
+<div class="sa-scroll">
 @@fig-threads@@
 </div>
 <figcaption><strong>Figure 4.</strong> Requests on four threads take turns at the one controller lock, which guards the dictionary of open sessions. A second process, drawn dashed, is not used: it would have its own dictionary. Drawn in this page from the record's <a href="system-architecture-record.html#hosting">hosting section</a>.</figcaption>
@@ -138,22 +138,22 @@ Sessions have no expiry and are not saved. Starting another line replaces the pl
 
 ## The FSRS runtime uses one weight file, chosen by a commit
 
-<p class="bs-lead">At start the engine reads 21 FSRS weights from one CSV file, checks them and builds one Py-FSRS scheduler; each review then turns the player's saved card into a new one.</p>
+<p class="bs-lead">At start the engine reads 21 FSRS weights from one CSV file, checks them and builds one Py-FSRS scheduler; each review then turns the player's saved card into a new one, due when the line's pass chance falls to 0.9.</p>
 
 <a href="#weight-boundary">Figure 5</a> follows the weights from the offline fit to a player's card. FSRS describes each line a player knows with a card: how stable the memory is, how difficult the line is, and when it is next due. The 21 weights set how a review changes that card. [How FSRS models memory](fsrs-memory.html) explains the model itself.
 
 <figure id="weight-boundary">
-<div class="sa-scroll" role="region" aria-label="Scrollable drawing of the weight path" tabindex="0" data-reader-horizontal>
+<div class="sa-scroll">
 @@fig-weights@@
 </div>
 <figcaption><strong>Figure 5.</strong> Path of the weights from an offline run to each review. Violet marks offline work and the file a commit copied; teal marks what happens inside the app. Drawn in this page from the record's <a href="system-architecture-record.html#weight-and-dependency-boundary">weight and dependency boundary</a>.</figcaption>
 </figure>
 
-**Where the weights come from.** `backend/fitted_global.csv` holds one row with columns `w0` to `w20`. Since commit `fd3fe89` it is the fit of arm A1c-pass for seed 20261111 from the move-recall experiment; the 21 values in the file equal that run's parameter file. That fit was made on simulated players whose recall is counted per move. The app's scheduler still treats a line as one item, and the move-recall record leaves the choice of shipped weights to a team decision, so this pairing is an open difference, not an accepted design. [Fitting FSRS weights](fsrs-training.html) explains the fit and its synthetic evidence.
+**Where the weights come from.** `backend/fitted_global.csv` holds one row with columns `w0` to `w20`. Since commit `fd3fe89` it is the fit of arm A1c-pass for seed 20261111 from the move-recall experiment; the 21 values in the file equal that run's parameter file. That fit was made on simulated players whose recall is counted per move. Since 2026-12-07 the app's scheduler reads recall the same way (see what a review does, below), so the weights it loads and its scheduler match; the move-recall record still leaves the choice of shipped weights to a team decision ([section 7.4](move-recall-record.html#74-which-weights-ship)). [Fitting FSRS weights](fsrs-training.html) explains the fit and its synthetic evidence.
 
-**What the loader checks.** The engine refuses a file whose columns are not `w0` to `w20` in order, that has more or less than one complete row, or whose values are not finite numbers. It also builds the Py-FSRS scheduler and refuses the file if Py-FSRS changed any value to fit its own bounds. The scheduler gets no learning or relearning steps, so every review is scheduled by the FSRS interval alone. The app leaves the target recall and the date fuzzing at the library's defaults; in the installed `fsrs` 6.3.2 those are 0.9 and on, which means a due date is not an exact moment when recall reaches 0.9.
+**What the loader checks.** The engine refuses a file whose columns are not `w0` to `w20` in order, that has more or less than one complete row, or whose values are not finite numbers. It also builds the Py-FSRS scheduler and refuses the file if Py-FSRS changed any value to fit its own bounds. The scheduler gets no learning or relearning steps, so every review is scheduled by the FSRS interval alone. The app leaves date fuzzing at the library's default, on in the installed `fsrs` 6.3.2, so a due date is not an exact moment when recall reaches its target.
 
-**What a review does.** The player's card is stored as JSON in the repertoire row. A review reads it, passes it with the grade and the time to Py-FSRS, and stores the card that comes back. The current chance of recall shown in the app is computed from that card's stability and the time since its last review.
+**What a review does.** The player's card is stored as JSON in the repertoire row. A review reads it, passes it with the grade and the time to Py-FSRS, and stores the card that comes back. Since 2026-12-07 the review also passes its number of player moves M, from the line and the side chosen for it. Py-FSRS then works on a copy of the scheduler whose target recall is R\*(M), the recall of one move at which a line of M moves has a 0.9 chance to pass. Stability and difficulty come out as before; only the due date depends on the target. Due dates stored before the change stay until the line's next review ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)). The current chance of recall shown in the app is computed from that card's stability and the time since its last review.
 
 Nothing in the app reads experiment output. A newer fit changes the app only when someone commits a new CSV, and nothing fits weights from real players' history. The terminal demo described on [Learning and Repeating](learning-and-repeating.html) loads the same file.
 
@@ -179,7 +179,7 @@ A guest ID is a random UUID that the browser creates and keeps in `localStorage`
 <a href="#sign-in-routes">Figure 6</a> shows the three ways to get a session cookie.
 
 <figure id="sign-in-routes">
-<div class="sa-scroll" role="region" aria-label="Scrollable drawing of the sign-in routes" tabindex="0" data-reader-horizontal>
+<div class="sa-scroll">
 @@fig-signin@@
 </div>
 <figcaption><strong>Figure 6.</strong> Email and password, Google, and a password reset all lead to the same sign-in step, which stores only a hash of the token and sends the token in a cookie. Drawn in this page from the record's <a href="system-architecture-record.html#accounts-and-sign-in-sessions">accounts and sign-in sessions</a>.</figcaption>
@@ -210,7 +210,7 @@ Deleting an account removes its sessions, practice rows and repertoire in one tr
 <a href="#run-shapes">Figure 7</a> compares the two ways the same Flask app runs. Both call the same `create_app`; they differ in the server, the address and the cookie flag.
 
 <figure id="run-shapes">
-<div class="sa-scroll" role="region" aria-label="Scrollable comparison of the local and hosted runs" tabindex="0" data-reader-horizontal>
+<div class="sa-scroll">
 @@fig-hosting@@
 </div>
 <figcaption><strong>Figure 7.</strong> The local run and the hosting image side by side. Drawn in this page from the record's <a href="system-architecture-record.html#hosting">hosting section</a>.</figcaption>

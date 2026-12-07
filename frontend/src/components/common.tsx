@@ -36,8 +36,7 @@ export function MoveChips({ moves, upTo, nextIndex }: { moves: string[]; upTo?: 
 
 /** Recall ring: the chance of recalling a line right now, as a small gauge. */
 export function Ring({ line, size = 46 }: { line: RepertoireLine; size?: number }) {
-  const { repertoire } = useApp();
-  const target = repertoire?.target_recall ?? 0.9;
+  const target = line.target_recall;
   const circumference = 2 * Math.PI * 18;
   if (line.recall == null) {
     return <span className="ring new" style={{ width: size, height: size }} title="Not tested yet">
@@ -52,9 +51,8 @@ export function Ring({ line, size = 46 }: { line: RepertoireLine; size?: number 
 
 /** Memory bar: the same chance of recall as a horizontal meter. */
 export function Meter({ line }: { line: RepertoireLine }) {
-  const { repertoire } = useApp();
   if (line.recall == null) return <span className="meter new" title="Not tested yet"><i style={{ width: "100%" }} /></span>;
-  const level = recallLevel(line.recall, repertoire?.target_recall ?? 0.9);
+  const level = recallLevel(line.recall, line.target_recall);
   return <span className={`meter ${level === "ok" ? "" : level}`} title={`${Math.round(line.recall * 100)}% chance you recall it now`}>
     <i style={{ width: `${Math.round(line.recall * 100)}%` }} /></span>;
 }
@@ -62,8 +60,8 @@ export function Meter({ line }: { line: RepertoireLine }) {
 export const recallText = (line: RepertoireLine) => line.recall == null ? "Not tested yet" : `${Math.round(line.recall * 100)}% recall now`;
 
 export function DueChip({ line }: { line: RepertoireLine }) {
-  const { now, repertoire } = useApp();
-  const info = dueInfo(line, now, repertoire?.target_recall ?? 0.9);
+  const { now } = useApp();
+  const info = dueInfo(line, now, line.target_recall);
   return <span className={`chip ${info.tone}`} title={info.long}>{info.text}</span>;
 }
 
@@ -73,7 +71,7 @@ export function MemCard({ line }: { line: RepertoireLine }) {
   const due = isDue(line, now);
   return <div className={`mcard ${due ? "due" : ""}`}><Ring line={line} />
     <span className="mc-text"><b><LineTitle line={line} /></b><small>{line.opening_family} · {sideName(line.family_side)}</small><DueChip line={line} /></span>
-    <button className={`btn sm ${due ? "primary" : "ghost"}`} onClick={() => void startReview(line.line_id)}>{due ? "Review" : "Practise"}</button></div>;
+    <button className={`btn sm ${due ? "primary" : "ghost"}`} onClick={() => void startReview(line.line_id)}>{due ? "Review" : "Review early"}</button></div>;
 }
 
 /** The same line as a full-width row, used in the review queue. */

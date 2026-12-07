@@ -28,7 +28,7 @@ INK, SUB, DIM = "ink", "", "dim"
 INKC, SUBC = "#e6edf3", "#a9b4c2"
 TEXT_CLASS = {ACC: "acc", ALT: "alt", WARM: "warm"}
 
-# (moves, pass chance when due today rounded to 3 places, learnable leaves of that length)
+# (moves, pass chance when due under the scheduler used until 2026-12-07, rounded to 3 places, learnable leaves of that length)
 DATA = [(m, round(p, 3), leaf) for m, _lim, p, leaf, _all in evidence.rows]
 MAX_LEAVES = max(n for _m, _p, n in DATA)
 
@@ -76,10 +76,10 @@ def t(x, y, s, size=13, fill=SUB, anchor="start", weight=400, mono=False, extra=
 
 LOW, HIGH = min(DATA, key=lambda r: r[1]), max(DATA, key=lambda r: r[1])
 assert (LOW[0], LOW[1], HIGH[0], HIGH[1]) == (3, 0.729, 13, 0.966)
-PLOT_LABEL = ("Pass chance of a line at the moment today's scheduler makes it due, by line length. "
-              "The decided target is 0.9 for every length. Values: "
+PLOT_LABEL = ("Pass chance of a line at the moment the app's scheduler made it due until 2026-12-07, by line length. "
+              "The decided target, used by the app since 2026-12-07, is 0.9 for every length. Values: "
               + ", ".join(f"{m} moves {p:.3f}" for m, p, _ in DATA) + ". Lengths "
-              + ", ".join(str(m) for m, p, _ in DATA if p < 0.9) + " fall below 0.9 before they are due.")
+              + ", ".join(str(m) for m, p, _ in DATA if p < 0.9) + " fell below 0.9 before they were due.")
 
 
 def plot_wide(values: bool):
@@ -92,6 +92,8 @@ def plot_wide(values: bool):
     b.append(t(x0 + 18, 21, "due below 0.9: reviewed late", 13, SUB))
     b.append(f'<circle cx="{x0 + 250}" cy="16" r="6" fill="{ALT}"/>')
     b.append(t(x0 + 262, 21, "due above 0.9: reviewed early", 13, SUB))
+    b.append(f'<line x1="{x0 + 478}" x2="{x0 + 506}" y1="16" y2="16" stroke="{ACC}" stroke-width="2.5" stroke-dasharray="8 5"/>')
+    b.append(t(x0 + 514, 21, "app since 2026-12-07", 13, SUB))
     for p in (0.7, 0.8, 1.0):
         b.append(f'<line x1="{x0}" x2="{x1}" y1="{y(p):.1f}" y2="{y(p):.1f}" stroke="{LINE}" stroke-width="1"/>')
         b.append(t(x0 - 10, y(p) + 4.5, f"{p:.1f}", 13, DIM, "end", mono=True))

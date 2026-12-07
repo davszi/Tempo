@@ -47,7 +47,7 @@ Test clients: 60 of the 300 in `ml/data/fsrs-synthetic-v2/train/` (split per typ
 
 ### Test clients
 
-| Model | Sessions | Median error (d) | Median abs. error (d) | Median rel. error | Too early | Mean error (d) | Median true (d) | Median predicted (d) | Beyond 180 d |
+| Model | Sessions | Median error (<span class="keep-case">d</span>) | Median abs. error (<span class="keep-case">d</span>) | Median rel. error | Too early | Mean error (<span class="keep-case">d</span>) | Median true (<span class="keep-case">d</span>) | Median predicted (<span class="keep-case">d</span>) | Beyond 180 <span class="keep-case">d</span> |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Defaults | 26,763 | +0.003 | 1.116 | +1.0% | 49.78% | -2.436 | 0.573 | 1.784 | 486 |
 | v1 (old catalog) | 26,763 | -0.167 | 0.250 | -57.4% | 85.77% | -10.765 | 0.573 | 0.307 | 486 |
@@ -56,7 +56,7 @@ Test clients: 60 of the 300 in `ml/data/fsrs-synthetic-v2/train/` (split per typ
 
 ### Hold-out clients
 
-| Model | Sessions | Median error (d) | Median abs. error (d) | Median rel. error | Too early | Mean error (d) | Median true (d) | Median predicted (d) | Beyond 180 d |
+| Model | Sessions | Median error (<span class="keep-case">d</span>) | Median abs. error (<span class="keep-case">d</span>) | Median rel. error | Too early | Mean error (<span class="keep-case">d</span>) | Median true (<span class="keep-case">d</span>) | Median predicted (<span class="keep-case">d</span>) | Beyond 180 <span class="keep-case">d</span> |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Defaults | 26,444 | +0.001 | 1.070 | +0.2% | 49.92% | -1.778 | 0.569 | 1.732 | 413 |
 | v1 (old catalog) | 26,444 | -0.167 | 0.247 | -57.1% | 85.75% | -9.763 | 0.569 | 0.296 | 413 |
@@ -65,7 +65,7 @@ Test clients: 60 of the 300 in `ml/data/fsrs-synthetic-v2/train/` (split per typ
 
 ### By true time, test clients
 
-| Group | Model | Sessions | Median error (d) | Median abs. error (d) | Median rel. error |
+| Group | Model | Sessions | Median error (<span class="keep-case">d</span>) | Median abs. error (<span class="keep-case">d</span>) | Median rel. error |
 |---|---|---:|---:|---:|---:|
 | True time < 7 d | Defaults | 21,185 | +0.078 | 0.450 | +22.6% |
 | True time < 7 d | v1 (old catalog) | 21,185 | -0.130 | 0.167 | -60.6% |
@@ -82,7 +82,7 @@ Test clients: 60 of the 300 in `ml/data/fsrs-synthetic-v2/train/` (split per typ
 
 ### By true time, hold-out clients
 
-| Group | Model | Sessions | Median error (d) | Median abs. error (d) | Median rel. error |
+| Group | Model | Sessions | Median error (<span class="keep-case">d</span>) | Median abs. error (<span class="keep-case">d</span>) | Median rel. error |
 |---|---|---:|---:|---:|---:|
 | True time < 7 d | Defaults | 21,023 | +0.072 | 0.457 | +22.1% |
 | True time < 7 d | v1 (old catalog) | 21,023 | -0.133 | 0.169 | -60.4% |
@@ -99,7 +99,7 @@ Test clients: 60 of the 300 in `ml/data/fsrs-synthetic-v2/train/` (split per typ
 
 ### By session type, test clients
 
-| Group | Model | Sessions | Median error (d) | Median abs. error (d) | Median rel. error |
+| Group | Model | Sessions | Median error (<span class="keep-case">d</span>) | Median abs. error (<span class="keep-case">d</span>) | Median rel. error |
 |---|---|---:|---:|---:|---:|
 | After a Learning session | Defaults | 1,633 | +2.131 | 2.131 | +1217.6% |
 | After a Learning session | v1 (old catalog) | 1,633 | -0.129 | 0.129 | -73.3% |
