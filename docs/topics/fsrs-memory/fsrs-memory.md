@@ -189,8 +189,11 @@ The app's scheduler is `fsrs.Scheduler(parameters=weights,
 learning_steps=(), relearning_steps=())` (`ml_engine.py:89`). Everything
 else keeps py-fsrs 6.3.2 defaults (`scheduler.py:164-188`):
 `desired_retention` = 0.9, `maximum_interval` = 36500 days,
-`enable_fuzzing` = True. `MLEngine.target_recall` returns
-`desired_retention` (lines 167–169).
+`enable_fuzzing` = True. Since 2026-12-07 each review is scheduled by a copy
+of that scheduler whose `desired_retention` is `R*(M)` for the review's
+player moves `M` (`MLEngine.scheduler_for`), so the 0.9 target applies to
+the line's pass chance, not to `R`
+([move recall record, section 6.1](../move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
 
 With no learning or relearning steps, every review, including the first and
 an Again, schedules the next one from the new stability
@@ -214,9 +217,9 @@ crossing, not the exact crossing.
 
 The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
 decided on 2026-11-16 that a line should instead be due when its pass
-chance falls to 0.9; that scheduler is not implemented. The app applies the
-0.9 target to $R$ directly, and with the weights it loads $R$ is the recall
-of one move, so the due date does not depend on the line's length.
+chance falls to 0.9. Until 2026-12-07 the app applied the 0.9 target to $R$
+directly, and with the weights it loads $R$ is the recall of one move, so the
+due date did not depend on the line's length; since then it uses `R*(M)`.
 
 ## 7. Elapsed time: whole and fractional days
 
@@ -301,11 +304,10 @@ results belong to [FSRS training](../fsrs-training/fsrs-training.md#fitting-and-
 **Scope of the app's weights.** They are the A1c-pass fit of seed 20261111
 from the 2026-11-16 move-recall experiment, on synthetic players only. That
 arm fits recall of one move, and its predictions pass through the pass
-chance of a line; the app's scheduler applies the 0.9 target to that
-per-move recall directly, without the pass-chance target (section 6). The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
+chance of a line; since 2026-12-07 the app's scheduler applies the 0.9
+target to that pass chance, through `R*(M)` (section 6). The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
 states that per-move weights and the pass-chance scheduler must ship
-together; [project context](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences)
-lists this pairing as an unresolved difference. Nothing here shows that
+together, and which weights ship stays a team decision. Nothing here shows that
 these weights describe real players.
 
 ## 9. Worked numbers

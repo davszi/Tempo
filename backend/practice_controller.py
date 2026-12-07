@@ -7,7 +7,7 @@ from time import monotonic
 from uuid import uuid4
 
 from .ml_controller import MLController
-from .ml_engine import MLEngine, player_zone
+from .ml_engine import TARGET_PASS, MLEngine, player_moves, player_zone
 from .store import Store, add_event, is_learnable, repertoire_rows, timestamp
 
 
@@ -82,8 +82,14 @@ class PracticeController:
         lines = []
         for row in rows:
             stability, recall = engine.memory(row.pop("fsrs_state"), now)
-            lines.append({**row, "stability_days": stability, "recall": recall})
-        return {"now": timestamp(now), "target_recall": engine.target_recall, "decay": engine.decay, "lines": lines}
+            # The line is due at the target of the side its last review was played from.
+            side = row["reviews"][-1]["side"] if row["reviews"] else row["family_side"]
+            moves = player_moves(len(row["moves_uci"].split()), side)
+            lines.append({**row, "stability_days": stability, "recall": recall,
+                          "target_recall": engine.target_recall(moves)})
+        # The top-level target is the pass chance every line is scheduled at; each line's own
+        # target_recall is the per-move recall at which its pass chance reaches it.
+        return {"now": timestamp(now), "target_recall": TARGET_PASS, "decay": engine.decay, "lines": lines}
 
     def start_review_line(self, player_id, line_id):
         """Review one chosen repertoire line now, from its opening family's side."""
@@ -115,7 +121,10 @@ class PracticeController:
                 ).fetchone()
                 if mistake is None:
                     raise ValueError("Only a review with a mistake can be closed early")
-                grade, _ = self.ml.complete_review(db, player_id, session.line_id, session_id, now, forced_grade="Again")
+                grade, _ = self.ml.complete_review(
+                    db, player_id, session.line_id, session_id, now,
+                    moves=player_moves(len(session.moves), session.side), forced_grade="Again",
+                )
                 add_event(
                     db, player_id, session.line_id, "session_completed", session.mode, now,
                     session_id=session_id, side=session.side, fsrs_rating=grade,
@@ -225,7 +234,10 @@ class PracticeController:
                     if session.mode == "learning":
                         self.ml.initialize_progress(db, player_id, session.line_id, now, session.zone)
                     else:
-                        grade, grading = self.ml.complete_review(db, player_id, session.line_id, session_id, now)
+                        grade, grading = self.ml.complete_review(
+                            db, player_id, session.line_id, session_id, now,
+                            moves=player_moves(len(session.moves), session.side),
+                        )
                     add_event(
                         db, player_id, session.line_id, "session_completed", session.mode, now,
                         session_id=session_id, side=session.side, fsrs_rating=grade,

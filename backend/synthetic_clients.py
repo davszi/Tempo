@@ -81,7 +81,7 @@ def simulate_line(profile, agent_name, opening, move_count, sessions, rng, sched
                     response_time_ms=profile.latency(rng, 1.0, familiarity),
                 ))
 
-        grade, due, state = engine.schedule_review(state, attempts, now)
+        grade, due, state = engine.schedule_review(state, attempts, now, moves=move_count)
         yield dict(
             agent_name=agent_name,
             opening_name=opening,

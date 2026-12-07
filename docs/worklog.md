@@ -2,6 +2,43 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Schedule each line at its per-move target R*(M)
+
+The app loaded per-move weights but made every line due when per-move
+recall fell to 0.9, a pass chance of 0.729 for 3-move lines and 0.956 for
+14-move lines. The owner proposed matching the move recall record in the
+team chat on 2026-12-03 and, with no concern raised, asked for the
+scheduler fix alone. `MLEngine.schedule_review` now takes the review's
+player moves `M` (from the line and the side chosen for that review) and
+schedules with a copy of the scheduler whose `desired_retention` is
+`R*(M)`, so each line is due at a pass chance of 0.9; `p_pass` and
+`per_move_target` follow `ml/tempo_ml/pass_chance.py`. `/api/repertoire`
+adds each line's `target_recall` and each review's side; the browser keeps
+showing per-move recall, now against the line's own target. Stored due
+dates are not recomputed. The demo seed takes the shortest line whose
+history still fits its calendar offset, because 3-move lines now get
+shorter intervals. `backend/synthetic_reviews.csv` was not regenerated.
+
+Left to their owners: showing the pass chance instead of recall
+(frontend), progress per side ([open choice](open/progress-per-side.md)),
+and which weights ship (move recall record, section 7.4).
+
+Records and pages that described the line-level scheduler as current now
+date it: the move recall, direction, FSRS memory, FSRS training and system
+architecture records, project context, open routes and first-review timing;
+the pages home, direction, the move-recall study, per-move recall, FSRS
+memory, FSRS training, session grading and system architecture. The
+direction page now sets `math = true`, so its formulas render.
+
+Checked: backend unittest 52 tests (11 new in `test_line_scheduling.py`,
+against the section 3.3 table and end to end for White, Black and Both);
+frontend `npm test` 18, `npm run build`; the seeded demo adds 16 of 16
+lines; the built app at 1440 px and 390 px (no horizontal overflow, no
+console errors); docs generators `--check`, `docsite.py build`,
+`build --check-reader` and `lint --strict` (0 warnings, 486 formulas);
+changed chapters at 1600 px and 390 px (no text under 11 px, no overflow).
+Commit hash assigned by its landing commit.
+
 ## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
 
 The owner asked to split "Explanation and setup" and to make nine pages

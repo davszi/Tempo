@@ -63,10 +63,13 @@ export type RepertoireLine = {
   stability_days: number | null;
   /** Chance of recalling the line now; null until the first review. */
   recall: number | null;
-  reviews: { at: string; grade: Grade }[];
+  /** Per-move recall at which this line is due: higher for short lines, lower for long ones (move-recall record, section 3.3). */
+  target_recall: number;
+  reviews: { at: string; grade: Grade; side: string | null }[];
 };
 
-/** `decay` is the FSRS-6 forgetting-curve decay (w20), used to keep recall current between fetches. */
+/** `decay` is the FSRS-6 forgetting-curve decay (w20), used to keep recall current between fetches.
+ * `target_recall` is the pass chance every line is scheduled at; each line carries its own per-move target. */
 export type Repertoire = { now: string; target_recall: number; decay: number; lines: RepertoireLine[] };
 
 /** The browser's IANA time zone as a request field, or nothing when the browser cannot tell (the server then uses UTC). */

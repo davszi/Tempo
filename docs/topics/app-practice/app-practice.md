@@ -239,7 +239,7 @@ implemented behaviors.
 | `POST /api/review/line` | `line_id` | Chosen learned-line review from family side; `start_review_line`; see the unresolved deviation below |
 | `POST /api/review/abandon` | `session_id` | Close a running review with a recorded mistake, save Again and reschedule; `abandon_review` |
 | `POST /api/move` | `session_id`, `move_index`, `move_uci` | Correctness and updated session; completion may include `fsrs_rating`; a wrong review move includes `expected_move`; `submit_move` |
-| `POST /api/repertoire` | None | Server `now`, `target_recall`, forgetting-curve `decay`, learned lines with dates, stability, current recall and completed review history; `repertoire` |
+| `POST /api/repertoire` | None | Server `now`, top-level `target_recall` (the 0.9 pass-chance target), forgetting-curve `decay`, learned lines with dates, stability, current recall, the line's own `target_recall` (`R*(M)`, the per-move recall it is due at) and completed review history with each review's side; `repertoire` |
 
 Session responses contain status, session and line IDs, name, mode, side, available sides, move index, total plies, played moves and a Learning-only `hint`. The move index is zero-based across the full line. The browser chooses a side after a planner response before opening the board. Both-side sessions advance one ply; single-side sessions include the opponent reply automatically.
 

@@ -54,6 +54,47 @@ def mistake_limit(moves):
     return 3
 
 
+# Scheduling target, from docs/topics/move-recall/move-recall.md (section 3.3): the shipped
+# weights mean recall of one player move, and a line is due when its pass chance, not that
+# per-move recall, falls to this value.
+TARGET_PASS = 0.9
+
+
+def player_moves(plies, side):
+    """M: the moves the player plays in a line of `plies` half-moves from `side` (every ply for Both)."""
+    if side == "both":
+        return plies
+    if side == "white":
+        return (plies + 1) // 2
+    if side == "black":
+        return plies // 2
+    raise ValueError("side must be white, black or both")
+
+
+def p_pass(recall, moves):
+    """Chance of a non-Again review: at most mistake_limit(moves) misses among `moves` independent moves."""
+    from math import comb
+
+    return sum(
+        comb(moves, k) * (1 - recall) ** k * recall ** (moves - k)
+        for k in range(mistake_limit(moves) + 1)
+    )
+
+
+def per_move_target(moves, target=TARGET_PASS):
+    """R*(M): the per-move recall at which p_pass equals `target` (bisection; p_pass rises with recall)."""
+    if moves < 1:
+        raise ValueError("A line needs at least one player move")
+    low, high = 0.0, 1.0
+    for _ in range(100):
+        middle = (low + high) / 2
+        if p_pass(middle, moves) < target:
+            low = middle
+        else:
+            high = middle
+    return (low + high) / 2
+
+
 def time_band(mean_ms):
     """Fast, normal, slow or very_slow, from the mean of the capped times of the timed moves."""
     if mean_ms is None or T_EASY_MS <= mean_ms <= T_SLOW_MS:
@@ -97,6 +138,17 @@ class MLEngine:
 
             scheduler = Scheduler(learning_steps=(), relearning_steps=())
         self.scheduler = scheduler
+        self._schedulers = {}
+
+    def scheduler_for(self, moves):
+        """The scheduler with this scheduler's settings and desired retention R*(moves), built once per M."""
+        if moves not in self._schedulers:
+            from fsrs import Scheduler
+
+            settings = self.scheduler.to_dict()
+            settings["desired_retention"] = self.target_recall(moves)
+            self._schedulers[moves] = Scheduler.from_dict(settings)
+        return self._schedulers[moves]
 
     @staticmethod
     def select_line(repertoire, now):
@@ -163,10 +215,10 @@ class MLEngine:
         card = Card(due=first_review_due(now, zone))
         return card.due, json.dumps(card.to_dict())
 
-    @property
-    def target_recall(self):
-        """The recall probability reviews are scheduled at (the scheduler's desired retention)."""
-        return self.scheduler.desired_retention
+    @staticmethod
+    def target_recall(moves):
+        """The per-move recall a line of `moves` player moves is scheduled at: R*(moves), pass chance 0.9."""
+        return per_move_target(moves)
 
     @property
     def decay(self):
@@ -203,10 +255,14 @@ class MLEngine:
 
         return Card.from_dict(json.loads(state)).stability
 
-    def schedule_review(self, state, attempts, now, grade=None):
+    def schedule_review(self, state, attempts, now, *, moves, grade=None):
+        """Grade a review of a line with `moves` player moves and schedule the next one.
+
+        The line is due when its per-move recall falls to R*(moves), so that its pass chance is 0.9.
+        """
         from fsrs import Card, Rating
 
         grade = grade or self.grade_session(attempts)
         card = Card.from_dict(json.loads(state))
-        card, _ = self.scheduler.review_card(card, Rating[grade], review_datetime=now)
+        card, _ = self.scheduler_for(moves).review_card(card, Rating[grade], review_datetime=now)
         return grade, card.due, json.dumps(card.to_dict())

@@ -288,8 +288,9 @@ def face4_wide():
     s = Svg(1000, 440, "Left, offline: simulated players with seed 20261111 are fitted with arm A1c-pass into a parameter file. A commit "
             "copies its 21 values into backend/fitted_global.csv. Right, at app start: the loader checks columns w0 to w20 in order, one "
             "complete row, finite numbers, and that Py-FSRS keeps them unchanged, then builds one Scheduler with no learning steps. "
-            "Each review updates the player's card, stored as JSON in player_lines. Limit: these are per-move weights while the "
-            "scheduler works at line level, an unresolved difference.")
+            "Each review is scheduled by a copy of it whose target is R*(M), the per-move recall at which a line of M player moves has a "
+            "0.9 pass chance, and updates the player's card, stored as JSON in player_lines. Since 2026-12-07 the scheduler matches the "
+            "per-move weights; which weights ship is a team decision.")
     # offline region
     s.rect(0, 30, 300, 300, "sa-region is-held", rx=12)
     s.text(16, 20, "OFFLINE  ml/tempo_ml", 17, "sa-cap is-alt")
@@ -324,21 +325,22 @@ def face4_wide():
         s.text(686, 92 + i * 30, t, 17, "sa-s", maxw=300)
     s.line([(820, 180), (820, 206)], "sa-a is-key", hs=8)
     s.rect(640, 206, 360, 70, "sa-node is-key", rx=10)
-    s.text(660, 236, "One Scheduler", 20, "sa-t is-key")
-    s.text(660, 262, "no learning steps; target 0.9", 17, "sa-s")
+    s.text(660, 236, "One Scheduler, no learning steps", 18, "sa-t is-key", maxw=330)
+    s.text(660, 262, "per review: a copy at R*(M)", 17, "sa-s", maxw=330)
     s.line([(820, 276), (820, 300)], "sa-a", hs=8)
     s.text(660, 322, "each review: new card JSON", 17, "sa-t")
     s.text(660, 344, "in player_lines.fsrs_state", 17, "sa-m")
     # limit
     s.add('<path class="sa-rule" d="M0 372H1000"/>')
-    s.text(0, 402, "UNRESOLVED", 17, "sa-cap is-warm")
-    s.text(130, 402, "Per-move weights now drive a line-level scheduler; which weights ship is a team decision.", 18, "sa-s", maxw=870)
+    s.text(0, 402, "STILL OPEN", 17, "sa-cap is-warm")
+    s.text(130, 402, "Scheduler and per-move weights match since 2026-12-07; the team picks the weights.", 18, "sa-s", maxw=870)
     s.text(130, 428, "Updating the weights is a manual commit; the app never reads experiment output.", 18, "sa-s", maxw=870)
     save("face4-wide", s)
 
 def face4_narrow():
     s = Svg(320, 560, "Vertical: offline fit with seed 20261111, arm A1c-pass; a commit copies 21 values into backend/fitted_global.csv; "
-            "the loader checks them; one Scheduler with no learning steps; each review stores a new card JSON.")
+            "the loader checks them; one Scheduler with no learning steps; each review is scheduled by a copy at target R*(M) and stores a new card JSON. "
+            "Still open: which weights ship.")
     s.rect(0, 0, 320, 120, "sa-region is-held", rx=10)
     s.text(14, 24, "OFFLINE  ml/tempo_ml", 13, "sa-cap is-alt")
     s.text(14, 50, "Simulated players, seed 20261111", 14, "sa-t", maxw=292)
@@ -359,10 +361,10 @@ def face4_narrow():
         s.text(34, 340 + i * 24, t, 14, "sa-s", maxw=280)
     s.line([(160, 412), (160, 436)], "sa-a is-key", hs=7)
     s.rect(0, 436, 320, 64, "sa-node is-key", rx=10)
-    s.text(14, 462, "One Scheduler", 16, "sa-t is-key")
-    s.text(14, 486, "no learning steps; target 0.9", 14, "sa-s")
-    s.text(0, 526, "UNRESOLVED", 12, "sa-cap is-warm")
-    s.text(0, 548, "per-move weights, line-level scheduler", 14, "sa-s", maxw=320)
+    s.text(14, 462, "One Scheduler, no learning steps", 16, "sa-t is-key", maxw=300)
+    s.text(14, 486, "each review: a copy at target R*(M)", 14, "sa-s", maxw=300)
+    s.text(0, 526, "STILL OPEN", 12, "sa-cap is-warm")
+    s.text(0, 548, "which weights ship, a team decision", 14, "sa-s", maxw=320)
     save("face4-narrow", s)
 
 # ------------------------------------------------------------------ face 5: which player
@@ -654,12 +656,12 @@ def fig_threads():
 def fig_weights():
     s = Svg(1000, 330, "From experiment to card: the offline fit writes a parameter file; commit fd3fe89 copied its 21 values into backend/fitted_global.csv; "
             "web.main, hosting.hosted_app and the terminal demo pass that file to MLEngine.from_weights_file, which checks it and builds one Scheduler; "
-            "each review reads the player's card JSON, calls review_card and writes the new card back.")
+            "each review reads the player's card JSON, calls review_card on a copy of the Scheduler at target R*(M) and writes the new card back.")
     cols = [
         (0, 190, "OFFLINE", "is-alt", ["move-recall run", "seed 20261111", "arm A1c-pass"], "sa-region is-held"),
         (230, 190, "IN GIT", "is-alt", ["fitted_global.csv", "one row, w0 to w20", "copied in fd3fe89"], "sa-node"),
         (460, 250, "AT START", "is-key", ["from_weights_file", "checks the file, then", "builds one Scheduler"], "sa-node is-key"),
-        (750, 250, "EVERY REVIEW", "is-key", ["card from player_lines", "review_card", "new card JSON back"], "sa-node"),
+        (750, 250, "EVERY REVIEW", "is-key", ["card from player_lines", "review_card at R*(M)", "new card JSON back"], "sa-node"),
     ]
     for x, w, cap, ccls, lines, ncls in cols:
         s.text(x, 20, cap, 15, "sa-cap " + ccls)
@@ -672,7 +674,7 @@ def fig_weights():
     s.text(0, 244, "WHO PASSES THE FILE", 15, "sa-cap")
     s.text(0, 270, "web.main, hosting.hosted_app and the terminal demo pass backend/fitted_global.csv.", 15, "sa-s")
     s.text(0, 294, "Without a file, create_backend uses the Py-FSRS default weights. Nothing reads newer experiment output.", 15, "sa-s")
-    s.text(0, 318, "Left unset: desired_retention (0.9) and enable_fuzzing (True) in the local fsrs 6.3.2.", 15, "sa-s")
+    s.text(0, 318, "desired_retention is the review's R*(M) since 2026-12-07; enable_fuzzing is left at True (local fsrs 6.3.2).", 15, "sa-s")
     save("fig-weights", s)
 
 def fig_signin():

@@ -39,8 +39,11 @@ class MLController:
             (player_id, line_id, timestamp(now), timestamp(due), state),
         )
 
-    def complete_review(self, db, player_id, line_id, session_id, now, forced_grade=None):
-        """Schedule a finished review. Returns (grade, grading details); details are None when the grade is forced."""
+    def complete_review(self, db, player_id, line_id, session_id, now, *, moves, forced_grade=None):
+        """Schedule a finished review of a line with `moves` player moves.
+
+        Returns (grade, grading details); details are None when the grade is forced.
+        """
         progress = db.execute(
             "SELECT fsrs_state FROM player_lines WHERE player_id = ? AND line_id = ?",
             (player_id, line_id),
@@ -52,7 +55,7 @@ class MLController:
             (player_id, line_id, session_id),
         ).fetchall()
         grade, due, state = self.engine.schedule_review(
-            progress["fsrs_state"], attempts, now, grade=forced_grade
+            progress["fsrs_state"], attempts, now, moves=moves, grade=forced_grade
         )
         db.execute(
             """UPDATE player_lines SET last_reviewed_at = ?, next_review_at = ?, fsrs_state = ?
