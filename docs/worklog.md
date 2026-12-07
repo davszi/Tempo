@@ -2,6 +2,24 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Add when the answer is shown to one answer per position
+
+On `feature/frontend-learning`, at the user's request: a wrong move is taken
+back without showing the answer and the player retries the same position;
+every wrong retry is another wrong move of the line (G2). The grade and the
+end of the line are now separate: the second wrong move fixes the grade at
+Again and the line is played on from memory; the fifth wrong move, the
+cut-off the Repeating screen uses today, shows the right move, ends the line
+and offers "Learn this line again" (G6). Otherwise right moves appear only
+in the corrections after the session. Session C now plays the Tartakower
+line on (18 questions) and session D shows the fifth-wrong-move cut-off;
+playing on after Again is listed as an open question. Record
+[section 11](topics/session-grading/session-grading.md#11-proposed-one-answer-per-position-under-discussion-not-decided)
+and the page's proposal chapters and figures changed together. Nothing is
+decided or built. Checked with the docs build, strict lint, the page
+generators (fsrs-memory float drift as before), the backend tests and the
+project browser check at 1600 and 390 px.
+
 ## 2026-12-07 Revise one answer per position after the user's review
 
 On `feature/frontend-learning`, at the user's request after reviewing the

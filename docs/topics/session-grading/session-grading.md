@@ -711,7 +711,11 @@ and the earlier chapters of the page's tab "What we propose to change"
 day the user revised it: a missed shared move splits the session at the
 mistake instead of counting in every line (G3); the first wrong move in a
 line is a free takeback and the second ends the line (G2, G4); no database
-change (section 11.5); grades first, then corrections, stays (G7).
+change (section 11.5); grades first, then corrections, stays (G7). Later
+the same day the user added that a wrong move is taken back without showing
+the answer and retried (G2), and that the answer is shown at the fifth wrong
+move in a line, today's cut-off, which ends the line and offers relearning
+(G6).
 
 ### 11.1 What it builds on
 
@@ -740,38 +744,47 @@ proposals describe. It depends on both; neither is accepted yet.
   R20; a position answered right in the session is not asked again, also
   when a later line reaches it by another move order. A missed position is
   asked again in the next line through it (G3).
-- **G2. The first wrong move in a line is a free takeback.** A wrong move is
-  taken back and retried without hints (R21). The first wrong move in a line
-  costs nothing: it protects against a misclick. The retry is not timed and
-  does not count as an answer.
+- **G2. A wrong move is taken back without the answer, and you retry.**
+  After a wrong move the board takes it back and the player plays the same
+  position again. The right move is not shown: no arrow, no hint, no answer
+  (R21). Every wrong attempt is a wrong move of the line, also a wrong retry
+  at the same position. The first wrong move in a line costs nothing: it
+  protects against a misclick. A retry is not timed and does not count as an
+  answer.
 - **G3. Split at the mistake.** A line takes credit for the shared positions
   answered right before the first missed one, in route order: the unbroken
   right prefix. If a shared position on its route was missed in an earlier
   line, the line restarts at the position before that move, and the player
   plays the move and the rest of the line again. Those new answers count for
   this line. A miss counts only in the line where it was played.
-- **G4. The second wrong move ends the line.** Two wrong moves in one line,
-  at the same position or at any two positions, grade the line Again. With
-  no wrong move or one free takeback the line is graded by time alone, with
-  the no-mistake row of section 3.5: Fast Easy, Normal or Slow Good, Very
-  slow Hard. The length-based limits `L(M)` and `G(M)` of section 3.2 are not
-  used; every line, whatever its length, allows one takeback.
+- **G4. The second wrong move makes the line Again.** Two wrong moves in
+  one line, at the same position or at any two positions, fix the line's
+  grade at Again; later answers do not change it. With no wrong move or one
+  free takeback the line is graded by time alone, with the no-mistake row of
+  section 3.5: Fast Easy, Normal or Slow Good, Very slow Hard. The
+  length-based limits `L(M)` and `G(M)` of section 3.2 are not used; every
+  line, whatever its length, allows one takeback.
 - **G5. Time is pooled from the line's answers.** `T̄` of a line is the mean
   of the capped times (section 3.3) of the right first answers that count
   for it (G3). The first answer after the board is set up, at the start of
   the session and at the start of each next line or restart, is not timed,
   like the first move today. With no timed answers the band is Normal, as
   today.
-- **G6. A line is settled when it is decided.** A line is graded when the
-  last position on its route is answered right, or Again at its second wrong
-  move. A settled line is not played further; its remaining positions are
-  asked only for a line still open. The session ends when every line is
-  settled, or when the player ends it, which settles every open line as
-  Again.
+- **G6. When the answer is shown and the line ends.** The grade (G4) and
+  the end of the line are separate. A line that is Again goes on: the
+  player keeps playing it from memory, still without answers. The line ends
+  when its last position is answered right, or at its fifth wrong move, the
+  cut-off the Repeating screen uses today (section 4): there the right move
+  is shown, the line ends as Again, its remaining positions are not asked
+  for it, and "Learn this line again" is offered, as today. Otherwise a right
+  move is shown only in the corrections after the session (G7). The session
+  ends when every line has ended, or when the player ends it, which makes
+  every open line Again.
 - **G7. Grades first, then corrections.** At the end of the session each line
   saves its grade and updates its own FSRS state, as each review does today;
   then each missed position is shown once with the right move, however many
-  lines run through it (R22). R23 is unchanged and counts each line's own
+  lines run through it (R22); a position whose answer was shown at a fifth
+  wrong move is shown again here. R23 is unchanged and counts each line's own
   grades.
 
 ### 11.3 Worked lines
@@ -804,7 +817,8 @@ Both lines due in one session, Tartakower first. Every right answer takes
 |---|---|---|---|
 | A | 4…Nb6 missed while playing the Tartakower line; all else right | 19 questions. Tartakower `k = 1 ≤ G(11)`, Fast: Good. Ilyin-Zhenevsky asked again from move 1, right: Easy | 16 questions. Tartakower: one free takeback, 9 timed answers: **Easy**. Ilyin-Zhenevsky keeps 1…Nf6 to 3…d6, restarts before 4…Nb6 and plays 4…Nb6 to 8…fxe6 (5 questions), all right: 6 timed answers (2…Nd5, 3…d6, 5…dxe5, 6…Nc6, 7…Bg4, 8…fxe6): **Easy**. One correction |
 | B | 7…Bg4 and 8…fxe6 missed; all else right | 19 questions. Tartakower Easy; Ilyin-Zhenevsky `k = 2 = L(8)`: Hard | 13 questions. Tartakower, 10 timed answers: **Easy**. Ilyin-Zhenevsky starts after 7.Nf3: 7…Bg4 is its free takeback, 8…fxe6 its second wrong move: **Again**. Two corrections |
-| C | 2…Nd5 and 4…Nb6 missed while playing the Tartakower line; all else right | 19 questions. Tartakower `k = 2 = L(11)`: Hard; Ilyin-Zhenevsky asked again from move 1, right: Easy | 11 questions. Tartakower: 2…Nd5 is its free takeback, 4…Nb6 its second wrong move: **Again**, settled after 4 questions. Ilyin-Zhenevsky keeps 1…Nf6, restarts before 2…Nd5 and plays 2…Nd5 to 8…fxe6 (7 questions), all right, 6 timed answers: **Easy**. Two corrections |
+| C | 2…Nd5 and 4…Nb6 missed while playing the Tartakower line; all else right | 19 questions. Tartakower `k = 2 = L(11)`: Hard; Ilyin-Zhenevsky asked again from move 1, right: Easy | 18 questions. Tartakower: 2…Nd5 is its free takeback, 4…Nb6 its second wrong move: **Again** from question 4; the line goes on and 5…dxe5 to 11…Be7 are played, right, without changing the grade. Ilyin-Zhenevsky keeps 1…Nf6, restarts before 2…Nd5 and plays 2…Nd5 to 8…fxe6 (7 questions), all right, 6 timed answers: **Easy**. Two corrections |
+| D | Tartakower all right; in the Ilyin-Zhenevsky line 7…Bg4 wrong five times in a row | Tartakower Easy. Ilyin-Zhenevsky: an arrow shows 7…Bg4 after the first wrong attempt; retries count once, `k = 1 ≤ G(8)`, Fast: Good | 12 questions. Tartakower **Easy**. Ilyin-Zhenevsky: the first wrong 7…Bg4 is its takeback, the second makes it **Again**, the third and fourth show nothing, the fifth shows 7…Bg4; the line ends, 8…fxe6 is not asked, and "Learn this line again" is offered |
 
 In B, a second session that ends the same way sends the Ilyin-Zhenevsky line
 back to one study session (R23).
@@ -869,6 +883,9 @@ arithmetic does not model.
   times are not independent.
 - Whether a missed position should still be corrected (G7) when the player
   later answered it right in a replay (sessions A and C).
+- Whether a line that is already Again should be played on to its end or
+  to the fifth wrong move (G6), as the user proposed, or stop at once: playing
+  on keeps practice without hints but costs time and changes no grade.
 - Whether the player may end a session early (G6), and whether that is
   Again for lines not yet started.
 - Whether R23's restudy session is one per line or one for the lines of a
@@ -877,12 +894,12 @@ arithmetic does not model.
 
 ### 11.8 Checks before adoption
 
-Not run. Add sessions A to C, a misclick that stays Easy, a transposition
+Not run. Add sessions A to D, a misclick that stays Easy, a transposition
 case and a replay after a missed shared move to section 3.7's test vectors
 and run them in the app and the simulator; the simulator must generate
 sessions of several lines with shared positions. Section 9's checks then
 compare predicted pass chance with later outcomes by line length. A person
-plays sessions A to C in the browser before the change is reported as
+plays sessions A to D in the browser before the change is reported as
 working, and the record, the page and the code change in the same
 deliverable.
 
@@ -909,4 +926,4 @@ root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
 | Earlier rule 500 / 1,800 ms; baseline 220 / 300 / 380 ms, 150–500 ms | Section 7.1 |
 | Earlier-rule synthetic evidence (123,891; 76,287; 61.6%, 24.3%, 9.3%, 3.3%, 1.5%, 38.4%; 0.67–0.91; grade shares; 800 / 2,100 ms; 302 ms; 6.5%) | Section 8.5 |
-| Proposal tab: lines 993 and 990 (11 and 8 own moves, 6 shared positions), 19, 16, 13 and 11 questions, sessions A–C, Again chances today and proposed with catalog averages (seed 9.5% / 11.8%, rebuild 9.3% / 15.6% at `r = 0.9`), rebuild shares (793 and 393 of 1,211; 65.5%, 32.5%) | Section 11 |
+| Proposal tab: lines 993 and 990 (11 and 8 own moves, 6 shared positions), 19, 18, 16, 13 and 12 questions, sessions A–D, the fifth-wrong-move cut-off, Again chances today and proposed with catalog averages (seed 9.5% / 11.8%, rebuild 9.3% / 15.6% at `r = 0.9`), rebuild shares (793 and 393 of 1,211; 65.5%, 32.5%) | Section 11 |

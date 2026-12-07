@@ -747,7 +747,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 ## A review session plays your due lines together, asks each position once, and forgives one misclick per line
 
-<p class="bs-lead"><strong>Proposal under discussion.</strong> When Repeating reviews the due lines of an opening together, as its redesign proposes, a position you answered right is not asked again, a missed one is played again in the next line, your first wrong move in a line is a free takeback, and the second ends that line as Again.</p>
+<p class="bs-lead"><strong>Proposal under discussion.</strong> When Repeating reviews the due lines of an opening together, as its redesign proposes, a position you answered right is not asked again, a missed one is played again in the next line, a wrong move is taken back without showing you the answer, your first wrong move in a line is free, the second makes that line Again, and the answer is shown only at the fifth wrong move, which ends the line as today, or in the corrections at the end.</p>
 
 <div class="sg-banner"><span class="sg-banner-tag">Proposal</span><p><strong>Nothing on this tab is decided or built.</strong> The app grades as the first tab describes, one line per review. This tab holds one proposed grading rule, called <em>one answer per position</em>, for the team to accept, change or reject; its rules G1 to G7 are in the <a href="session-grading-record.html#11-proposed-one-answer-per-position-under-discussion-not-decided">record, section 11</a>. It needs two other proposals that are not accepted either: <a href="repeating-redesign.html">Repeating: proposed redesign</a> and <a href="opening-catalog.html">the catalog rebuild</a>.</p></div>
 
@@ -760,7 +760,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <div class="sg-ab">
 <div><span class="sg-ab-tag">A · What happens today</span><p>You review the Tartakower and the Ilyin-Zhenevsky lines of the Alekhine Defense on two separate reviews. Both start at move 1, so the six Black moves they share are asked twice. Each review has its own mistakes, its own time and its own grade; an 11-move line may have 2 mistakes and still pass.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Both lines are due, so one session plays them: the shared positions, then the Tartakower branch, then the Ilyin-Zhenevsky branch from where White's moves differ. A wrong move is taken back once for free, to protect you from a misclick; a second wrong move in the same line makes it Again. Otherwise only your time sets the grade.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Both lines are due, so one session plays them: the shared positions, then the Tartakower branch, then the Ilyin-Zhenevsky branch from where White's moves differ. A wrong move is taken back once for free, to protect you from a misclick, and you are not shown the right move: you find it yourself, and the right moves come only in the corrections at the end. A second wrong move in the same line makes it Again, and you play on; at a fifth wrong move the answer is shown, the line ends and Learn this line again is offered, as today. Otherwise only your time sets the grade.</p></div>
 </div>
 
 <div class="sg-open"><b>Open questions</b><ul><li>Team confirmation of the Repeating redesign and the catalog rebuild, which this rule depends on.</li><li>One answer per position needs one own move per position in your repertoire; the chapter on the path to a decision lists this with the other open points.</li></ul></div>
@@ -836,7 +836,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 ## Your first wrong move in a line is a free takeback, and the line is graded by your time alone
 
-<p class="bs-lead">Takebacks are there to protect you from a misclick, so the first wrong move in a line costs nothing; with at most one, the time band gives the grade as today's no-mistake row does (G2, G4, G5).</p>
+<p class="bs-lead">Takebacks are there to protect you from a misclick, so the first wrong move in a line costs nothing; you are not shown the right move, you find it yourself. With at most one, the time band gives the grade as today's no-mistake row does (G2, G4, G5).</p>
 
 <figure class="sg-proposal-visual" id="prop-grade">
 <div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable line grade diagram">{{PROP_GRADE}}</div>
@@ -848,7 +848,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 <div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Every line allows one takeback, whatever its length. In session A the Tartakower line has one takeback and 9 timed answers at 1000 <span class="keep-case">ms</span>: Fast, Easy. The Ilyin-Zhenevsky line has no wrong move and 6 timed answers, four of them given in the line before: Easy. Lines of 4 to 7 moves keep today's Again chance; longer lines become stricter, 3-move lines easier.</p></div>
 </div>
 
-<ol class="sg-steps"><li>Count the wrong moves in the line: the first is a free takeback.</li><li>A second wrong move: Again (next chapter).</li><li>Time: right first answers that count for the line, capped; the first answer after the board is set up is not timed.</li><li>The time band gives the grade: Fast Easy, Normal or Slow Good, Very slow Hard.</li></ol>
+<ol class="sg-steps"><li>Count the wrong moves in the line: the first is a free takeback, and you retry without being shown the right move.</li><li>A second wrong move: Again (next chapter).</li><li>Time: right first answers that count for the line, capped; the first answer after the board is set up is not timed.</li><li>The time band gives the grade: Fast Easy, Normal or Slow Good, Very slow Hard.</li></ol>
 
 <div class="sg-open"><b>Open questions</b><ul><li>One takeback for every length makes long lines stricter than today: at 9 right moves in 10, 30% Again at 11 moves instead of 9%, and catalog averages after the rebuild 15.6% instead of 9.3%.</li><li>One answer's time can count in two lines, so the lines' times are not independent.</li><li>The time bands are uncalibrated today and stay so.</li></ul></div>
 
@@ -858,28 +858,28 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <!-- slide -->
 <p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">A second wrong move ends the line as Again, at the same position or any other</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable settling diagram">{{PROP_STOP}}</div></figure></div>
-<p class="slide-scope">Worked sessions C and B · a line that is out is not played further</p>
+<p class="slide-title">A second wrong move makes the line Again; the answer is shown only at the fifth, which ends the line as today</p>
+<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable wrong move diagram">{{PROP_STOP}}</div></figure></div>
+<p class="slide-scope">Worked sessions C and D · the grade and the end of the line are separate</p>
 <!-- /slide -->
 
-## A second wrong move ends the line as Again, at the same position or any other
+## A second wrong move makes the line Again; the answer is shown only at the fifth, which ends the line as today
 
-<p class="bs-lead">Any two wrong moves in one line make it Again at once; its remaining positions are asked only for a line still open, and a line through a missed shared move replays it (G4, G6).</p>
+<p class="bs-lead">Each wrong move is taken back without the answer and you retry. The second wrong move in a line fixes its grade at Again, and you keep playing from memory; at the fifth the right move is shown, the line ends and Learn this line again is offered, the cut-off the Repeating screen uses today (G2, G4, G6).</p>
 
 <figure class="sg-proposal-visual" id="prop-stop">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable settling diagram">{{PROP_STOP}}</div>
-<figcaption><strong>Figure P5.</strong> Session C: 2…Nd5 and 4…Nb6 missed while playing the Tartakower line, and the Ilyin-Zhenevsky line after it. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
+<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable wrong move diagram">{{PROP_STOP}}</div>
+<figcaption><strong>Figure P5.</strong> Top: what each wrong move in one line does. Below: session C, 2…Nd5 and 4…Nb6 missed while playing the Tartakower line, and session D, 7…Bg4 wrong five times in the Ilyin-Zhenevsky line. Source: <a href="session-grading-record.html#112-the-rule">record, sections 11.2</a> and <a href="session-grading-record.html#114-worked-sessions">11.4</a>.</figcaption>
 </figure>
 
 <div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>Each of the first four mistakes shows an arrow, and the review runs on to its last move or ends at the fifth mistake (<a href="#app">the Repeating screen</a>). In session C the Tartakower review has 2 mistakes, at its limit for 11 moves: Hard, after all 11 moves. The Ilyin-Zhenevsky line is a second review from move 1: Easy.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>2…Nd5 wrong is the Tartakower line's takeback; 4…Nb6 wrong is its second wrong move, so it is Again after 4 questions and 5…dxe5 to 11…Be7 are not asked. The Ilyin-Zhenevsky line keeps 1…Nf6, restarts before 2…Nd5, and you play its 7 moves right: Easy, in 11 questions in all. In session B the Ilyin-Zhenevsky line misses 7…Bg4 and 8…fxe6: Again.</p></div>
+<div><span class="sg-ab-tag">A · What happens today</span><p>Each of the first four mistakes shows an arrow with the right move, and the review runs on to its last move or ends at the fifth mistake, which offers Learn this line again (<a href="#app">the Repeating screen</a>). Retries at one position count once. In session C the Tartakower review has 2 mistakes, at its limit for 11 moves: Hard.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>No arrow: a wrong move is taken back and you find the move yourself; a wrong retry counts as another wrong move. In session C 2…Nd5 is the takeback and 4…Nb6 makes the Tartakower line Again; you still play 5…dxe5 to 11…Be7, which changes nothing in the grade. In session D the fifth wrong 7…Bg4 shows the answer, ends the Ilyin-Zhenevsky line, leaves 8…fxe6 unasked and offers Learn this line again.</p></div>
 </div>
 
-<ol class="sg-steps"><li>First wrong move in a line: taken back, retried without an arrow.</li><li>Second wrong move in that line, anywhere: Again, the line is settled.</li><li>A line whose last position is answered right: graded by time.</li><li>The session ends when every line is settled.</li></ol>
+<ol class="sg-steps"><li>Wrong move: taken back, no answer shown, you retry the same position.</li><li>First wrong move in a line: free. Second: the grade is Again and stays Again.</li><li>Third and fourth: still no answer; you keep playing.</li><li>Fifth: the right move is shown, the line ends, Learn this line again is offered.</li></ol>
 
-<div class="sg-open"><b>Open questions</b><ul><li>May you end the session early, and is that Again for lines not yet started?</li><li>Positions not asked are stored as not asked, never as right.</li></ul></div>
+<div class="sg-open"><b>Open questions</b><ul><li>Should a line that is already Again be played on to its end or the fifth wrong move, as proposed, or stop at once? Playing on keeps practice without hints but costs time and changes no grade.</li><li>May you end the session early, and is that Again for lines not yet started?</li></ul></div>
 
 </section>
 
@@ -903,7 +903,7 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <div class="sg-ab">
 <div><span class="sg-ab-tag">A · What happens today</span><p>The result screen shows the grade of one review. After the fifth mistake, Learn this line again saves the review as Again and starts Learning (<a href="#app">the Repeating screen</a>).</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Session C saves Again for the Tartakower line and Easy for the Ilyin-Zhenevsky line, and updates each line's FSRS state, as each review does today. Then the two missed positions are shown once each, not once per line. If both lines are Again in the next session, the Tartakower line, Again twice in a row, goes back to one study session like the first day of a batch in the Learning proposal: shown, played with help that fades, then from memory. The Ilyin-Zhenevsky line has one Again and stays in Repeating.</p></div>
+<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Session C saves Again for the Tartakower line and Easy for the Ilyin-Zhenevsky line, and updates each line's FSRS state, as each review does today. Only then are you shown the right moves: the two missed positions once each, not once per line. During the session only a fifth wrong move in a line shows the answer. If both lines are Again in the next session, the Tartakower line, Again twice in a row, goes back to one study session like the first day of a batch in the Learning proposal: shown, played with help that fades, then from memory. The Ilyin-Zhenevsky line has one Again and stays in Repeating.</p></div>
 </div>
 
 <ol class="sg-steps"><li>Save each line's grade.</li><li>Update each line's FSRS state and due date.</li><li>Show each missed position once.</li><li>Two Again in a row for a line: one study session for it.</li></ol>
@@ -945,34 +945,36 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 
 <!-- slide -->
 <p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">In three worked sessions a misclick gets easier, two wrong moves get stricter, and a split saves the other line</p>
+<p class="slide-title">In four worked sessions a misclick gets easier, two wrong moves get stricter, and the answer waits for the fifth</p>
 <div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARE}}</div></figure></div>
-<p class="slide-scope">Three worked examples, not population rates · every right answer 1000 ms</p>
+<p class="slide-scope">Four worked examples, not population rates · every right answer 1000 ms</p>
 <!-- /slide -->
 
-## In three worked sessions a misclick gets easier, two wrong moves get stricter, and a split saves the other line
+## In four worked sessions a misclick gets easier, two wrong moves get stricter, and the answer waits for the fifth
 
-<p class="bs-lead">The same two lines, reviewed today and under the proposal, show where the takeback rule changes a grade and how many questions each session asks.</p>
+<p class="bs-lead">The same two lines, reviewed today and under the proposal, show where the takeback rule changes a grade, how many questions each session asks, and when the answer is shown.</p>
 
 <figure class="sg-proposal-visual" id="prop-compare">
 <div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARE}}</div>
-<figcaption><strong>Figure P8.</strong> Sessions A to C, Tartakower and Ilyin-Zhenevsky lines, today and proposed. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
+<figcaption><strong>Figure P8.</strong> Sessions A to D, Tartakower and Ilyin-Zhenevsky lines, today and proposed. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
 </figure>
 
 | Session | Today, 19 questions | Proposed |
 |---|---|---|
 | A · 4…Nb6 missed | Tartakower Good; Ilyin-Zhenevsky asked again, right: Easy | Easy and Easy in 16 questions: the takeback is free, and the other line replays from 4…Nb6 |
 | B · 7…Bg4 and 8…fxe6 missed | Tartakower Easy; Ilyin-Zhenevsky 2 mistakes, at its limit: Hard | Easy and Again in 13 questions: the second wrong move ends the line |
-| C · 2…Nd5 and 4…Nb6 missed | Tartakower 2 mistakes, at its limit: Hard; Ilyin-Zhenevsky a second review: Easy | Again after 4 questions, and Easy after a replay from 2…Nd5: 11 questions |
+| C · 2…Nd5 and 4…Nb6 missed | Tartakower 2 mistakes, at its limit: Hard; Ilyin-Zhenevsky a second review: Easy | Again from question 4, played on to 11…Be7; Easy after a replay from 2…Nd5: 18 questions |
+| D · 7…Bg4 wrong five times | Tartakower Easy; Ilyin-Zhenevsky an arrow after the first try, retries count once: Good | Easy and Again: the fifth wrong move shows 7…Bg4, ends the line and offers Learn this line again; 12 questions |
 
 | | Today | Proposed |
 |---|---|---|
 | What is reviewed | one line, from move 1 | the due lines of an opening, in tree order |
 | A shared move | asked in every line | answered right: asked once; missed: replayed in the next line |
-| After a wrong move | an arrow, for the first four mistakes | the first in a line: taken back, retried without an arrow, no cost |
-| Mistakes allowed | 0 to 3, by length | none counted; the second wrong move is Again |
+| After a wrong move | an arrow shows the right move, for the first four mistakes | taken back, no answer shown, you retry; the first in a line costs nothing |
+| When the answer is shown | at each of the first four mistakes | at the fifth wrong move in a line, or in the corrections at the end |
+| Mistakes allowed | 0 to 3, by length | one free takeback; the second wrong move is Again |
 | Time bands, grade table | sections of the first tab | today's no-mistake row: Fast Easy, Normal or Slow Good, Very slow Hard |
-| When a line ends | its last move, or the fifth mistake | its last position, or its second wrong move |
+| When a line ends | its last move, or the fifth mistake, with Learn this line again | its last position, or the fifth wrong move, with Learn this line again |
 | After the grade | Learn this line again, after Again | corrections once per position; two Again in a row, one study session |
 | Stored answers | one session per line | one session, same tables and columns; positions computed |
 
@@ -996,8 +998,8 @@ The plan names no check for the 20000 ms cap. The simulator cannot set the time 
 <figcaption><strong>Figure P9.</strong> The path of this proposal, and what its acceptance depends on. Source: <a href="session-grading-record.html#117-open-questions">record, sections 11.7</a> and <a href="session-grading-record.html#118-checks-before-adoption">11.8</a>.</figcaption>
 </figure>
 
-None of these checks has run. Before a team decision, sessions A to C, a misclick that stays Easy, a transposition case and a replay after a missed shared move join the test vectors of the first tab and run in the app and the simulator; the simulator has to generate sessions of several lines with shared positions. The validation plan of the first tab then compares predicted pass chance with later outcomes by line length. A person plays sessions A to C in the browser before the change is reported as working.
+None of these checks has run. Before a team decision, sessions A to D, a misclick that stays Easy, a transposition case and a replay after a missed shared move join the test vectors of the first tab and run in the app and the simulator; the simulator has to generate sessions of several lines with shared positions. The validation plan of the first tab then compares predicted pass chance with later outcomes by line length. A person plays sessions A to D in the browser before the change is reported as working.
 
-<div class="sg-open"><b>Open questions</b><ul><li>One answer per position needs one own move per position. The Korchnoi Variation leaves these lines at Black's own sixth move, 6…Bf5 instead of 6…Nc6, so a repertoire with it and the Tartakower line would ask one position for two answers; the catalog rebuild leaves such conflicts to the Learning and Repeating redesign.</li><li>One takeback for every length, against today's limits that grow with length.</li><li>Corrections for a missed move answered right later in a replay.</li><li>Ending a session early.</li><li>One restudy session per line or per failed branch.</li><li>Team confirmation of the Repeating redesign and the catalog rebuild.</li></ul></div>
+<div class="sg-open"><b>Open questions</b><ul><li>One answer per position needs one own move per position. The Korchnoi Variation leaves these lines at Black's own sixth move, 6…Bf5 instead of 6…Nc6, so a repertoire with it and the Tartakower line would ask one position for two answers; the catalog rebuild leaves such conflicts to the Learning and Repeating redesign.</li><li>One takeback for every length, against today's limits that grow with length.</li><li>Corrections for a missed move answered right later in a replay.</li><li>Playing on after Again, or stopping at once.</li><li>Ending a session early.</li><li>One restudy session per line or per failed branch.</li><li>Team confirmation of the Repeating redesign and the catalog rebuild.</li></ul></div>
 
 </section>

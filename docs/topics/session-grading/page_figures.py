@@ -789,8 +789,8 @@ def prop_overview():
     cols = [("START", 210), ("SHARED MOVE", 382), ("WRONG MOVE", 554), ("GRADE", 726), ("AFTER", 898)]
     today = [("One line", "from move 1"), ("Asked again", "in every line"), ("Arrow shows", "first 4 mistakes"),
              ("Limit by length", "0–3 mistakes, time"), ("Its grade", "then next line")]
-    prop = [("Due lines", "of an opening"), ("Asked once", "missed: replayed"), ("1st: takeback", "free, no arrow"),
-            ("2nd wrong: Again", "else time alone"), ("All grades,", "then corrections")]
+    prop = [("Due lines", "of an opening"), ("Asked once", "missed: replayed"), ("1st: takeback", "free, no answer"),
+            ("2nd wrong: Again", "else time alone"), ("Answer at 5th,", "else in corrections")]
     b = []
     for name, cx in cols:
         b.append(T(cx, 26, name, 15, DIM, "middle", mono=True))
@@ -807,7 +807,7 @@ def prop_overview():
           T(12, 326, "FROM THE PROPOSALS IT JOINS", 14, DIM, mono=True),
           T(12, 352, "Repeating redesign: lines by opening, next line from the branch point, no hints, corrections after, 2 × Again → study", 15, SUB),
           T(12, 378, "Catalog rebuild: every line ends on an own move, lines compared by position. No database change for grading.", 15, SUB)]
-    return svg(1050, 392, "".join(b), "One review today and one session in the proposal, step by step. Today: one line from move 1, every shared move asked again in every line, an arrow after each of the first four mistakes, a mistake limit by length and the time give the grade, then the next line. Proposed: the due lines of an opening in tree order; a shared move answered right is asked once, a missed one is replayed in the next line; the first wrong move in a line is a free takeback; the second wrong move makes the line Again, otherwise the time alone gives the grade; all grades are saved and then corrections are shown. It joins the Repeating redesign and the catalog rebuild and needs no database change.")
+    return svg(1050, 392, "".join(b), "One review today and one session in the proposal, step by step. Today: one line from move 1, every shared move asked again in every line, an arrow after each of the first four mistakes, a mistake limit by length and the time give the grade, then the next line. Proposed: the due lines of an opening in tree order; a shared move answered right is asked once, a missed one is replayed in the next line; a wrong move is taken back without showing the answer and the first in a line is free; the second wrong move makes the line Again, otherwise the time alone gives the grade; the answer is shown at the fifth wrong move in a line, which ends it, or else in the corrections after all grades are saved. It joins the Repeating redesign and the catalog rebuild and needs no database change.")
 
 
 def prop_order():
@@ -907,26 +907,38 @@ def prop_grade():
 
 
 def prop_stop():
-    b = [T(12, 26, "SESSION C · 2…Nd5 AND 4…Nb6 MISSED IN THE TARTAKOWER LINE", 15, DIM, mono=True)]
+    b = [T(12, 26, "WHAT EACH WRONG MOVE IN ONE LINE DOES · NO ANSWER UNTIL THE FIFTH", 15, DIM, mono=True)]
+    steps = [("1st: takeback", "free · no answer", ACC), ("2nd: Again", "grade fixed · play on", ALERT),
+             ("3rd", "no answer · play on", DIM), ("4th", "no answer · play on", DIM),
+             ("5th: answer", "line ends · learn again", VIO)]
+    w, gap = 186, 23
+    for j, (a, d, c) in enumerate(steps):
+        x = 12 + (w + gap) * j
+        b.append(tile(x, 44, w, 68, a, c, d, op=0.14, size=18))
+        if j < len(steps) - 1:
+            b.append(arrow(x + w + 2, 78, x + w + gap - 1, DIM, 2, 7))
+    b += [L(12, 134, 1040, 134, LINE, 1)]
     x0, dx = 200, 60
-    kinds_t = ["f", "x", "t", "x"] + ["n"] * 7
-    b.append(T(12, 96, "Tartakower", 17, INK, weight=700))
-    for j, kd in enumerate(kinds_t):
-        b += [qdot(x0 + dx * j, 90, 15, kd), T(x0 + dx * j, 64, str(j + 1), 13, DIM, "middle")]
-    b += [T(x0 + dx, 130, "takeback", 14, ALERT, "middle", 700), T(x0 + dx * 3, 130, "out", 14, ALERT, "middle", 700),
-          R(x0 + dx * 4 - 24, 68, dx * 6 + 48, 44, stroke=DIM, sw=1, rx=8, dash="4 4"), T(x0 + dx * 7, 132, "not asked", 14, DIM, "middle"),
-          pill(880, 72, 96, 38, "Again", 16), T(928, 132, "after 4 questions", 14, SUB, "middle")]
-    b.append(T(12, 226, "Ilyin-Zhenevsky", 17, INK, weight=700))
-    kinds_i = ["c", "f", "t", "t", "t", "t", "v", "v"]
-    for j, kd in enumerate(kinds_i):
-        b += [kdot(x0 + dx * j, 220, 15, kd), T(x0 + dx * j, 194, f"{j+1}…{ILYIN_ROUTE[j]}", 12, SUB, "middle")]
-    restart_mark(b, x0 + dx * 0.5, 220, "restart before 2…Nd5: 7 questions")
-    b += [pill(880, 202, 96, 38, "Easy", 16), T(928, 262, "6 timed, Fast", 14, SUB, "middle"),
-          L(12, 290, 1040, 290, LINE, 1),
-          T(12, 318, "Today: the Tartakower review has 2 mistakes, at its limit for 11 moves: Hard; the other line is a second review: Easy.", 15, SUB),
-          T(12, 344, "Session B: the Ilyin-Zhenevsky line starts after 7.Nf3; 7…Bg4 wrong is its takeback, 8…fxe6 wrong ends it: Again.", 15, SUB),
-          T(12, 370, "The wrong moves need not be at the same position: any two in one line end it.", 15, DIM)]
-    return svg(1050, 386, "".join(b), "Session C. In the Tartakower line 2...Nd5 is wrong and taken back, then 4...Nb6 is wrong: the second wrong move ends the line as Again after 4 questions, and its remaining 7 positions are not asked. The Ilyin-Zhenevsky line keeps 1...Nf6, restarts before 2...Nd5 and plays 7 questions, all right: Easy. Today the Tartakower review would be Hard and the other line a second review, Easy. In session B the Ilyin-Zhenevsky line's 7...Bg4 is its takeback and 8...fxe6 ends it: Again.")
+    # session C, Tartakower
+    b += [T(12, 160, "SESSION C", 13, DIM, mono=True), T(12, 192, "Tartakower", 17, INK, weight=700)]
+    for j, kd in enumerate(["f", "x", "t", "x"] + ["t"] * 7):
+        b.append(qdot(x0 + dx * j, 186, 15, kd))
+    b += [T(x0 + dx, 224, "takeback", 14, ALERT, "middle", 700), T(x0 + dx * 3, 224, "Again", 14, ALERT, "middle", 700),
+          L(x0 + dx * 4 - 15, 160, x0 + dx * 10 + 15, 160, SUB, 1.5), T(x0 + dx * 7, 152, "played on from memory; the grade stays Again", 14, SUB, "middle"),
+          pill(880, 167, 96, 38, "Again", 16)]
+    # session D, Ilyin-Zhenevsky
+    b += [T(12, 262, "SESSION D", 13, DIM, mono=True), T(12, 300, "Ilyin-Zhenevsky", 17, INK, weight=700)]
+    for j in range(6):
+        b.append(kdot(x0 + dx * j, 294, 15, "c"))
+    b.append(T(x0 + dx * 2.5, 330, "1…Nf6 to 6…Nc6 kept from the line before", 13, SUB, "middle"))
+    for i in range(5):
+        b.append(qdot(552 + 24 * i, 294, 10, "x"))
+    b += [T(600, 270, "7…Bg4, wrong 5 times", 14, SUB, "middle"), T(600, 330, "5th: answer shown", 14, VIO, "middle", 700),
+          qdot(720, 294, 15, "n"), T(720, 270, "8…fxe6", 13, SUB, "middle"), T(720, 330, "not asked", 13, DIM, "middle"),
+          pill(880, 275, 96, 38, "Again", 16), T(928, 334, "Learn this line again", 13, SUB, "middle"),
+          L(12, 352, 1040, 352, LINE, 1),
+          T(12, 380, "Today an arrow shows the right move at each of the first four mistakes; the fifth ends the review and offers Learn this line again.", 15, DIM)]
+    return svg(1050, 394, "".join(b), "Top: what each wrong move in one line does. Every wrong move is taken back without showing the answer and retried. The first is a free takeback. The second fixes the grade at Again and the line goes on. The third and fourth show nothing. The fifth shows the right move, ends the line and offers Learn this line again. Session C: in the Tartakower line 2...Nd5 is the takeback, 4...Nb6 makes it Again, and 5...dxe5 to 11...Be7 are still played from memory. Session D: the Ilyin-Zhenevsky line keeps 1...Nf6 to 6...Nc6, 7...Bg4 is wrong five times, the fifth shows the answer, and 8...fxe6 is not asked. Today an arrow shows the right move at each of the first four mistakes.")
 
 
 def prop_after():
@@ -994,21 +1006,22 @@ def prop_data():
 
 def prop_compare():
     rows = [("A", "4…Nb6 missed", ("Good", "Easy"), ("Easy", "Easy"), "misclick forgiven; 16 questions"),
-            ("B", "7…Bg4, 8…fxe6 missed", ("Easy", "Hard"), ("Easy", "Again"), "second wrong ends it; 13 questions"),
-            ("C", "2…Nd5, 4…Nb6 missed", ("Hard", "Easy"), ("Again", "Easy"), "out at question 4; 11 questions")]
-    b = [T(12, 26, "THREE WORKED SESSIONS · BOTH LINES DUE", 15, DIM, mono=True),
+            ("B", "7…Bg4, 8…fxe6 missed", ("Easy", "Hard"), ("Easy", "Again"), "2nd wrong: Again; 13 questions"),
+            ("C", "2…Nd5, 4…Nb6 missed", ("Hard", "Easy"), ("Again", "Easy"), "Again at q. 4, played on; 18 q."),
+            ("D", "7…Bg4 wrong 5 times", ("Easy", "Good"), ("Easy", "Again"), "5th shows answer; 12 questions")]
+    b = [T(12, 26, "FOUR WORKED SESSIONS · BOTH LINES DUE", 15, DIM, mono=True),
          T(470, 26, "TODAY", 15, DIM, "middle", mono=True), T(690, 26, "PROPOSED", 15, VIO, "middle", mono=True)]
     for x, t in [(420, "Tart."), (520, "Ilyin"), (640, "Tart."), (740, "Ilyin")]:
         b.append(T(x, 54, t, 14, SUB, "middle"))
     for i, (sid, desc, today, prop, note) in enumerate(rows):
-        y = 74 + 92 * i
+        y = 66 + 72 * i
         b += [T(12, y + 30, sid, 22, VIO, weight=700, mono=True), T(52, y + 30, desc, 17, INK)]
         for x, g in [(374, today[0]), (474, today[1]), (594, prop[0]), (694, prop[1])]:
             b.append(pill(x, y + 8, 92, 38, g, 16))
         b.append(T(810, y + 32, note, 15, SUB))
-    b += [L(12, 352, 1040, 352, LINE, 1),
-          T(12, 380, "Every right answer 1000 ms. Questions today 19 each; proposed 16, 13 and 11.", 15, DIM)]
-    return svg(1050, 392, "".join(b), "Three worked sessions with both lines due. A, 4...Nb6 missed: today Good and Easy; proposed Easy and Easy, because the first wrong move is a free takeback and the other line replays from 4...Nb6. B, 7...Bg4 and 8...fxe6 missed: today Easy and Hard; proposed Easy and Again, because the second wrong move ends the line. C, 2...Nd5 and 4...Nb6 missed: today Hard and Easy; proposed Again and Easy, the Tartakower line out at question 4. Questions today 19 each; proposed 16, 13 and 11.")
+    b += [L(12, 364, 1040, 364, LINE, 1),
+          T(12, 390, "Every right answer 1000 ms. Questions today 19 each; proposed 16, 13, 18 and 12.", 15, DIM)]
+    return svg(1050, 402, "".join(b), "Four worked sessions with both lines due. A, 4...Nb6 missed: today Good and Easy; proposed Easy and Easy, because the first wrong move is a free takeback and the other line replays from 4...Nb6. B, 7...Bg4 and 8...fxe6 missed: today Easy and Hard; proposed Easy and Again, because the second wrong move ends the line. C, 2...Nd5 and 4...Nb6 missed: today Hard and Easy; proposed Again and Easy, the Tartakower line Again from question 4 and played on. D, 7...Bg4 wrong five times: today Easy and Good, with an arrow after the first try; proposed Easy and Again, the fifth wrong move shows the answer and ends the line. Questions today 19 each; proposed 16, 13, 18 and 12.")
 
 
 def prop_path():
@@ -1024,13 +1037,13 @@ def prop_path():
     b += [T(12 + w / 2, 60, "we are here", 15, VIO, "middle", 700), T(12 + (w + gap) + w / 2, 162, "nothing is built before it", 14, ACC, "middle"),
           L(12, 190, 1040, 190, LINE, 1), T(12, 220, "WHAT THE YES DEPENDS ON", 15, DIM, mono=True)]
     deps = [("Repeating redesign confirmed", "sessions by opening, R15–R23", DIM), ("Catalog rebuild confirmed", "positions, own-move ends", DIM),
-            ("One answer per position", "no conflicting own moves", WARM), ("Sessions A–C as test vectors", "app and simulator, not run", DIM)]
+            ("One answer per position", "no conflicting own moves", WARM), ("Sessions A–D as test vectors", "app and simulator, not run", DIM)]
     for j, (a, d, c) in enumerate(deps):
         x = 12 + 259 * j
         b.append(tile(x, 240, 245, 72, a, c, d, op=0.1, size=16))
     b += [T(12, 346, "A proposal stays a proposal until it is accepted in words; silence or more discussion is not a yes.", 15, SUB),
           T(12, 372, "After the yes: the record and this page change in the same deliverable as the code.", 15, DIM)]
-    return svg(1050, 386, "".join(b), "The proposal's path: discuss, which is where it is now; the team's yes in words, before which nothing is built; build in the app and the simulator; the record first, then the page; land and close with a worklog entry and a browser check. The yes depends on the Repeating redesign and the catalog rebuild being confirmed, on one answer per position, and on sessions A to C passing as test vectors.")
+    return svg(1050, 386, "".join(b), "The proposal's path: discuss, which is where it is now; the team's yes in words, before which nothing is built; build in the app and the simulator; the record first, then the page; land and close with a worklog entry and a browser check. The yes depends on the Repeating redesign and the catalog rebuild being confirmed, on one answer per position, and on sessions A to D passing as test vectors.")
 
 
 FIGS = {
