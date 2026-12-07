@@ -685,7 +685,7 @@ If the earlier boundaries had been kept unchanged without the baseline subtracti
 <p class="slide-eyebrow">Grading a review · what remains open</p>
 <p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_CHECKS_W}}{{FACE_CHECKS_N}}</figure></div>
-<p class="slide-scope">Validation plan, not run · also open: grading of guided Learning, grading inputs in the export, which weights ship with which scheduler</p>
+<p class="slide-scope">Validation plan, not run · also open: grading of guided Learning, grading inputs in the export, which weights ship</p>
 <!-- /slide -->
 
 ## The rule is in use, but its time values and three related choices remain open
@@ -706,7 +706,7 @@ $$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
 [Record section 5](session-grading-record.html#5-implementation-targets) names the files, functions and constants of each change.
 
 <div class="bs-board">
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Which weights ship</b><span>Since commit <code>fd3fe89</code>, the app loads per-move weights from the move-recall experiment. These weights were trained on data graded by this rule. The app's scheduler, however, still works line by line. Which weights ship with which scheduler is a team decision (<a href="move-recall-record.html#74-which-weights-ship">move recall record</a>).</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Which weights ship</b><span>Since commit <code>fd3fe89</code>, the app loads per-move weights from the move-recall experiment. These weights were trained on data graded by this rule. Since 2026-12-07 the app's scheduler makes each line due when its chance of passing under this rule falls to 0.9 (<a href="move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07">move recall record, section 6.1</a>). Which weights ship is still a team decision (<a href="move-recall-record.html#74-which-weights-ship">section 7.4</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Guided Learning sessions</b><span>It is not decided whether they use the time bands, a fixed grade or no grade. The app grades no Learning session. The simulator grades Learning sessions by the time bands, with no mistakes.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Grading inputs in the export</b><span>The session CSV has neither \(M\), \(k\) nor \(\bar{T}\), so a dataset cannot be regraded from it. Adding them is recommended, not decided.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Time values</b><span>1500, 3500, 8000 and 20000 ms await the checks below.</span></div>

@@ -48,7 +48,7 @@ SOURCES = "ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS
 
 GRADES = ("Again", "Hard", "Good", "Easy")
 GRADE_COLOR = {1: ALERT, 2: WARM, 3: ACCENT, 4: VIOLET}
-TARGET = 0.9  # py-fsrs Scheduler default desired_retention, which MLEngine keeps
+TARGET = 0.9  # py-fsrs Scheduler default desired_retention; the worked examples use it (MLEngine uses R*(M) per review since 2026-12-07)
 
 
 # ---------------------------------------------------------------- numbers

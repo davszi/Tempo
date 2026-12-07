@@ -221,7 +221,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   } else if (finished) {
     const grade = session.fsrs_rating ?? "Again";
     const after = reviewAfter;
-    const recallBefore = before.current?.recall;
+    const passBefore = before.current?.pass_chance;
     panel = <div className="card"><p className="eyebrow">REVIEW SAVED</p>
       <h2>{after?.reviews.length === 1 ? "First test complete" : "Review complete"}</h2>
       <p className="muted">{title}</p>
@@ -231,7 +231,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
           ? gradeExplanation(session.grading)
           : `This review was graded ${grade}.`}</p>
         <div className="facts">
-          <div className="fact"><span>Recall before</span><b>{recallBefore == null ? "first test" : `${Math.round(recallBefore * 100)}%`}</b></div>
+          <div className="fact"><span>Chance to pass before</span><b>{passBefore == null ? "first test" : `${Math.round(passBefore * 100)}%`}</b></div>
           <div className="fact"><span>Memory strength</span><b>{before.current?.stability_days != null ? `${before.current.stability_days.toFixed(1)} → ` : ""}{after?.stability_days != null ? `${after.stability_days.toFixed(1)} d` : "—"}</b></div>
           <div className="fact"><span>Next review</span><b>{after ? fmtDate(after.next_review_at) : "—"}</b></div>
           <div className="fact"><span>At</span><b>{after ? new Date(after.next_review_at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "—"}</b></div>

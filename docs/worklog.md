@@ -48,6 +48,69 @@ design is still a proposal pending team confirmation.
   the owner: on the catalog, keeping one own move per position shrinks the
   Sicilian as Black from 293 lines to 37.
 
+## 2026-12-07 Show each line's pass chance instead of per-move recall
+
+After the scheduler change the app still showed per-move recall against
+each line's own target, so a 3-move line could read "97%, Due now"
+(its target is 96.6%). The owner asked to show the pass chance, as the
+move recall record decided. `/api/repertoire` now gives each line its
+`moves` `M`, `mistake_limit` `L(M)` and `pass_chance` `p_pass(R, M)` in
+place of the per-line `target_recall`; the browser recomputes the pass
+chance each minute from the live recall (`passChance` in
+`frontend/src/lib/memory.ts`). Rings, bars, "chance to pass now", the due
+texts, the weakest line and "Chance to pass before" show it against 0.9,
+so every line is due when its shown chance reaches 90%. The per-move
+recall stays in the API.
+
+Records (move recall section 6.1, app-practice, FSRS memory, direction,
+project context, open routes) and pages (direction, home, the move-recall
+study, per-move recall, app-practice, FSRS memory) now say the display is
+done; which weights ship stays open.
+
+Checked: backend unittest (end to end: `moves`, `mistake_limit` and
+`pass_chance` for White, Black and Both); frontend `npm test` 19 (pass
+chance against the section 3.3 table), `npm run typecheck`, `npm run
+build`; the built app at 1440 px and 390 px (a 3-move line due at 90%, no
+horizontal overflow, no console errors). Commit hash assigned by its
+landing commit.
+
+## 2026-12-07 Schedule each line at its per-move target R*(M)
+
+The app loaded per-move weights but made every line due when per-move
+recall fell to 0.9, a pass chance of 0.729 for 3-move lines and 0.956 for
+14-move lines. The owner proposed matching the move recall record in the
+team chat on 2026-12-03 and, with no concern raised, asked for the
+scheduler fix alone. `MLEngine.schedule_review` now takes the review's
+player moves `M` (from the line and the side chosen for that review) and
+schedules with a copy of the scheduler whose `desired_retention` is
+`R*(M)`, so each line is due at a pass chance of 0.9; `p_pass` and
+`per_move_target` follow `ml/tempo_ml/pass_chance.py`. `/api/repertoire`
+adds each line's `target_recall` and each review's side; the browser keeps
+showing per-move recall, now against the line's own target. Stored due
+dates are not recomputed. The demo seed takes the shortest line whose
+history still fits its calendar offset, because 3-move lines now get
+shorter intervals. `backend/synthetic_reviews.csv` was not regenerated.
+
+Left to their owners: showing the pass chance instead of recall
+(frontend), progress per side ([open choice](open/progress-per-side.md)),
+and which weights ship (move recall record, section 7.4).
+
+Records and pages that described the line-level scheduler as current now
+date it: the move recall, direction, FSRS memory, FSRS training and system
+architecture records, project context, open routes and first-review timing;
+the pages home, direction, the move-recall study, per-move recall, FSRS
+memory, FSRS training, session grading and system architecture. The
+direction page now sets `math = true`, so its formulas render.
+
+Checked: backend unittest 52 tests (11 new in `test_line_scheduling.py`,
+against the section 3.3 table and end to end for White, Black and Both);
+frontend `npm test` 18, `npm run build`; the seeded demo adds 16 of 16
+lines; the built app at 1440 px and 390 px (no horizontal overflow, no
+console errors); docs generators `--check`, `docsite.py build`,
+`build --check-reader` and `lint --strict` (0 warnings, 486 formulas);
+changed chapters at 1600 px and 390 px (no text under 11 px, no overflow).
+Commit hash assigned by its landing commit.
+
 ## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
 
 The owner asked to split "Explanation and setup" and to make nine pages

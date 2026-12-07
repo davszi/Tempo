@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from fsrs import Card
 
-from .ml_engine import MLEngine
+from .ml_engine import MLEngine, player_moves
 from .store import LEARNABLE, add_event, timestamp
 
 
@@ -33,14 +33,14 @@ DEMO_LINES = (
 )
 
 
-def demo_schedule(engine, now, days_until_due, grades):
+def demo_schedule(engine, now, days_until_due, grades, moves):
     """Replay grades and move the history in time so its schedule fits the demo calendar."""
     due, state = engine.initial_schedule(now)
     reviewed_at = now
     reviews = []
     for grade in grades:
         reviewed_at = min(due, reviewed_at + timedelta(days=2))
-        _, due, state = engine.schedule_review(state, (), reviewed_at, grade=grade)
+        _, due, state = engine.schedule_review(state, (), reviewed_at, moves=moves, grade=grade)
         reviews.append((reviewed_at, grade))
 
     target = now + timedelta(days=days_until_due)
@@ -78,20 +78,28 @@ def seed_demo_repertoire(store, weights, email):
         engine = MLEngine.from_weights_file(weights)
         added = 0
         for family, offset, grades in DEMO_LINES:
-            line = db.execute(
-                f"""SELECT o.line_id, f.family_side
+            # The shortest free line whose review history reaches the demo's calendar offset: a
+            # line of few moves is scheduled at a higher per-move recall, so its intervals are shorter.
+            candidates = db.execute(
+                f"""SELECT o.line_id, o.moves_uci, f.family_side
                     FROM opening_lines AS o JOIN opening_families AS f USING (family_id)
                     WHERE f.name = ? AND {LEARNABLE}
                       AND NOT EXISTS (
                           SELECT 1 FROM player_lines AS p WHERE p.player_id = ? AND p.line_id = o.line_id
                       )
-                    ORDER BY length(o.moves_uci), o.line_id LIMIT 1""",
+                    ORDER BY length(o.moves_uci), o.line_id""",
                 (family, player_id),
-            ).fetchone()
-            if line is None:
+            ).fetchall()
+            for line in candidates:
+                line_id, side = line["line_id"], line["family_side"]
+                moves = player_moves(len(line["moves_uci"].split()), side)
+                try:
+                    learned, due, state, reviews = demo_schedule(engine, now, offset, grades, moves)
+                except ValueError:
+                    continue
+                break
+            else:
                 continue
-            line_id, side = line["line_id"], line["family_side"]
-            learned, due, state, reviews = demo_schedule(engine, now, offset, grades)
             last_review = timestamp(reviews[-1][0]) if reviews else None
             db.execute(
                 """INSERT INTO player_lines

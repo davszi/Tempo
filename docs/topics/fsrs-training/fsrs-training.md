@@ -327,12 +327,11 @@ file by default (`backend/web.py` `--weights`, `backend/hosting.py`), and
 `MLEngine.from_weights_file` (`backend/ml_engine.py`) gives its 21 values
 unchanged to a py-fsrs `Scheduler`; the terminal demo takes a file through
 `--weights`. Copying a fit into the app is a manual commit. Those weights were fitted with R as one move's
-recall, while the runtime scheduler still uses R as the line's recall; the
-[move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship)
-says the per-move weights and the scheduler change should ship together.
+recall, and since 2026-12-07 the runtime scheduler reads R the same way
+([move recall record, 6.1](../move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
 
-Not accepted by the team: which weights the app ships, and the pairing of
-the current per-move weights with the line-level scheduler.
+Not accepted by the team: which weights the app ships
+([move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship)).
 
 ## Historical evidence gaps
 
@@ -470,8 +469,8 @@ the first run's global fit against the hidden truth.
 ## Open research and implementation choices
 
 - Which weights should the demo load? Since `fd3fe89` it loads the
-  per-move A1c-pass fit of seed 20261111 with the line-level scheduler
-  (see [Limits](#limits)); the team has not accepted that pairing. B-arm
+  per-move A1c-pass fit of seed 20261111, scheduled at `R*(M)` since
+  2026-12-07 (see [Limits](#limits)); the team has not chosen the weights. B-arm
   diagnostic weights remain excluded.
 - Whether to rerun historical `agent_curve.py` and per-player experiments
   on the cleaned catalog remains undecided; neither A/B study required it.

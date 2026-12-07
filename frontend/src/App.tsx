@@ -3,7 +3,7 @@ import { allOpeningTypes, buildFamilies, variantMoves, type OpeningSort, type Op
 import { AppearanceContext, loadAppearance, storeAppearance, type Appearance } from "./lib/appearance";
 import { playerTimeZone, practiceRequest, type OpeningLine, type Repertoire, type ReviewStart, type Session } from "./lib/practiceApi";
 import { clearProgress, saveProgress, useProgress } from "./lib/progress";
-import { isDue, recallNow } from "./lib/memory";
+import { isDue, passChance, recallNow } from "./lib/memory";
 import { AppContext, learningSideKey, type AppData, type LearningSide, type Route } from "./lib/app";
 import { Shell } from "./components/Shell";
 import { Toast } from "./components/common";
@@ -193,10 +193,13 @@ export default function App() {
   }, [account, route.view, replaceRoute]);
 
   const dueCount = repertoire ? repertoire.lines.filter((line) => isDue(line, now)).length : 0;
-  // Recall keeps falling between fetches; recompute it whenever the one-minute clock ticks.
+  // Recall and pass chance keep falling between fetches; recompute them whenever the one-minute clock ticks.
   const liveRepertoire = useMemo(() => repertoire && {
     ...repertoire,
-    lines: repertoire.lines.map((line) => ({ ...line, recall: recallNow(line, now, repertoire.decay) })),
+    lines: repertoire.lines.map((line) => {
+      const recall = recallNow(line, now, repertoire.decay);
+      return { ...line, recall, pass_chance: recall == null ? null : passChance(recall, line.moves, line.mistake_limit) };
+    }),
   }, [repertoire, now]);
   const data: AppData = {
     catalog, families, variants, lineById, repertoire: liveRepertoire, progress, now, go, showToast,

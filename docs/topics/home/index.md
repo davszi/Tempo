@@ -86,10 +86,10 @@ toc = []
 </figure>
 
 <div class="hm-state" aria-labelledby="state-title">
-<p class="hm-state-h" id="state-title">Where it stands <span>summary of <a href="direction.html">What comes next</a>, written 2026-11-25; that page and its records own the status</span></p>
+<p class="hm-state-h" id="state-title">Where it stands <span>summary of <a href="direction.html">What comes next</a>, written 2026-11-25, scheduling updated 2026-12-07; that page and its records own the status</span></p>
 <div class="hm-state-row">
 <div class="hm-st is-dec"><p class="hm-st-k">Decided</p><p>How a review is graded (step 3). FSRS recall means one move, and a line is due when its pass chance falls to 0.9 (steps 4 and 5).</p></div>
-<div class="hm-st is-imp"><p class="hm-st-k">Implemented</p><p>The grading rule, in the app and the simulator. Per-move recall, in the simulator and training; the app loads per-move weights but still makes a line due when one move's recall falls to 0.9. The app's Repeating also lets a player choose the line and shows hints; which version stays is open.</p></div>
+<div class="hm-st is-imp"><p class="hm-st-k">Implemented</p><p>The grading rule, in the app and the simulator. Per-move recall, in the simulator and training; the app loads per-move weights and, since 2026-12-07, makes a line due when its pass chance falls to 0.9 and shows that chance. The app's Repeating also lets a player choose the line and shows hints; which version stays is open.</p></div>
 <div class="hm-st is-ppl"><p class="hm-st-k">Checked on people</p><p>Nothing yet. The grading time bands are starting values, and every fitted result comes from simulated players.</p></div>
 </div>
 </div>
