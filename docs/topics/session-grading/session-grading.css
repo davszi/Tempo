@@ -85,3 +85,20 @@ svg.sgv .g-m {font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;}
 .sg-prop-pan {width:100%;max-width:100%;overflow-x:auto}
 .sg-prop-pan svg.sgv {display:block;width:100%;height:auto;min-width:690px}
 .sg-prop-pan:focus-visible {outline:2px solid #39d2c0;outline-offset:-2px}
+
+/* New proposals of 2026-12-07 (record section 11): banner, today/proposed pair, flow steps, open questions. */
+.sg-banner {display:flex;gap:1rem;align-items:flex-start;margin:1rem 0;padding:.9rem 1.1rem;border:1px solid #bc8cff;border-radius:.6rem;background:rgba(188,140,255,.08)}
+.sg-banner p {margin:0}
+.sg-banner-tag,.sg-ab-tag {font:600 12px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#bc8cff;white-space:nowrap}
+.sg-banner-tag {padding:.3rem .55rem;border:1px solid #bc8cff;border-radius:.3rem}
+.sg-ab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin:1rem 0}
+.sg-ab>div {padding:.9rem 1rem;border-top:3px solid #7d8896;background:rgba(125,136,150,.08);border-radius:0 0 .4rem .4rem}
+.sg-ab>div.is-new {border-top-color:#bc8cff;background:rgba(188,140,255,.08)}
+.sg-ab>div:not(.is-new) .sg-ab-tag {color:#a9b4c2}
+.sg-ab p {margin:.5rem 0 0}
+.sg-steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1rem 0;padding:0;list-style:none;counter-reset:sgstep}
+.sg-steps li {counter-increment:sgstep;padding:.7rem .8rem;border:1px solid #53667a;border-radius:.4rem}
+.sg-steps li::before {content:counter(sgstep);display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.45rem;border-radius:50%;background:rgba(188,140,255,.2);color:#e6edf3;font-weight:700}
+.sg-open {margin:1rem 0;padding:.8rem 1rem;border-left:3px solid #ffa657;background:rgba(255,166,87,.07)}
+.sg-open ul {margin:.4rem 0 0}
+@media(max-width:720px){.sg-ab{grid-template-columns:1fr}.sg-steps{grid-template-columns:1fr 1fr}.sg-banner{flex-direction:column}}

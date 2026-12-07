@@ -1,7 +1,7 @@
 """Writes the session grading page (index.md) from page.tmpl and draws its inline SVG figures.
 
 Every number drawn comes from the session grading record, session-grading.md
-(sections 3.2-3.7, 4, 7.1, 8.1-8.3, 8.5 and 9). The page's {{NAME}} markers are
+(sections 3.2-3.7, 4, 7.1, 8.1-8.3, 8.5, 9 and 11). The page's {{NAME}} markers are
 replaced by the drawings below; the hand-drawn Figures 2, 4 and 5 stay in
 page.tmpl as they are.
 
@@ -884,6 +884,223 @@ def proposal_comparison():
 
 
 
+# ---------------------------------------------------------------- Proposal tab (record section 11)
+# Worked lines of record section 11.1: Tartakower (line 993, 11 Black moves) and
+# Ilyin-Zhenevsky (line 990, 8 Black moves), sharing six Black moves through 6...Nc6.
+SHARED = ["Nf6", "Nd5", "d6", "Nb6", "dxe5", "Nc6"]
+TARTAKOWER = ["Bf5", "e6", "Qd7", "O-O-O", "Be7"]
+ILYIN = ["Bg4", "fxe6"]
+LIMIT_BANDS = [("≤ 3 moves", 0), ("4–7 moves", 1), ("8–12 moves", 2), ("13+ moves", 3)]
+
+
+def mistake_limit(m):
+    return 0 if m <= 3 else 1 if m <= 7 else 2 if m <= 12 else 3
+
+
+def tile(x, y, w, h, label, color, detail=None, dashed=False, op=0.1, size=19):
+    box = R(x, y, w, h, fill=color, stroke=color, op=op, rx=7, dash="5 4" if dashed else None)
+    mid = x + w / 2
+    if detail:
+        return box + T(mid, y + h / 2 - 3, label, size, INK, "middle", 700) + T(mid, y + h / 2 + 19, detail, 15, SUB, "middle")
+    return box + T(mid, y + h / 2 + 6, label, size, INK, "middle", 600)
+
+
+def credited_dot(x, y, r):
+    return C(x, y, r, fill=ACC, op=0.08, stroke=ACC, sw=1.5, dash="2 3")
+
+
+def prop_shared():
+    b = [T(12, 26, "TWO ALEKHINE LINES, PLAYED AS BLACK IN ONE SESSION", 15, DIM, mono=True)]
+    x0, dx, r = 40, 62, 17
+    y_t, y_i = 96, 196
+    # trunk
+    for j, mv in enumerate(SHARED):
+        x = x0 + dx * j
+        b += [move_dot(x, 146, r, "t"), T(x, 186, f"{j+1}…{mv}", 14, SUB, "middle")]
+    bx = x0 + dx * 5
+    b += [T(bx + 12, 126, "branch point", 14, WARM, weight=700),
+          L(bx + r, 146, bx + 46, y_t, WARM, 2), L(bx + r, 146, bx + 46, y_i + 30, WARM, 2)]
+    for j, mv in enumerate(TARTAKOWER):
+        x = bx + 64 + 74 * j
+        b += [move_dot(x, y_t, r, "t"), T(x, y_t - 26, f"{j+7}…{mv}", 14, SUB, "middle")]
+    b.append(T(bx + 64 + 74 * 5 - 20, y_t + 6, "Tartakower · 11", 17, INK, weight=700))
+    for j, mv in enumerate(ILYIN):
+        x = bx + 64 + dx * j
+        b += [C(x, y_i + 30, r, fill=VIO, op=0.22, stroke=VIO, sw=2.5), T(x, y_i + 66, f"{j+7}…{mv}", 14, SUB, "middle")]
+    b.append(T(bx + 64 + dx * 2 - 10, y_i + 36, "Ilyin-Zhenevsky · 8", 17, INK, weight=700))
+    # bottom comparison rows
+    y = 300
+    b += [L(12, 272, 1040, 272, LINE, 1), T(12, y + 6, "Second line today", 17, INK, weight=700),
+          T(12, y + 56, "Proposed (P1)", 17, VIO, weight=700)]
+    for j in range(8):
+        x = 230 + 40 * j
+        b.append(move_dot(x, y, 13, "f" if j == 0 else "t"))
+        b.append(credited_dot(x, y + 50, 13) if j < 6 else C(x, y + 50, 13, fill=VIO, op=0.22, stroke=VIO, sw=2.5))
+    b += [T(560, y + 6, "8 moves from move 1, each a fresh test", 16, SUB),
+          T(560, y + 56, "6 credited, 2 fresh from the branch point", 16, SUB),
+          T(1040, y + 6, "M = 8", 17, INK, "end", 700), T(1040, y + 56, "M = 8, F = 2", 17, VIO, "end", 700),
+          move_dot(240, 378, 8, "t"), T(254, 383, "played", 14, SUB), credited_dot(330, 378, 8), T(344, 383, "credited", 14, SUB),
+          C(430, 378, 8, fill=VIO, op=0.22, stroke=VIO, sw=2), T(444, 383, "fresh after the branch", 14, SUB),
+          move_dot(640, 378, 8, "f"), T(654, 383, "first move, not timed", 14, SUB)]
+    return svg(1050, 392, "".join(b), "The Tartakower and Ilyin-Zhenevsky lines share six Black moves, 1...Nf6 to 6...Nc6, and branch there. Today the second line is replayed from move 1, eight fresh moves. Proposed: its six shared moves are credited and only 7...Bg4 and 8...fxe6 are played; the graded length stays 8.")
+
+
+def prop_timing():
+    b = [T(12, 26, "ILYIN-ZHENEVSKY BY PLAYER MOVE · 7…Bg4 MISSED · OTHER MOVES 1000 ms", 15, DIM, mono=True)]
+    rows = [("Alone, today", ["f", "t", "t", "t", "t", "t", "x", "t"], "6 timed", "T̄ = 1000 ms · Fast", ACC),
+            ("After credit", ["c", "c", "c", "c", "c", "c", "x", "t"], "1 timed", "Fast today · N1: Normal", VIO)]
+    for i, (name, kinds, count, band, col) in enumerate(rows):
+        y = 92 + 104 * i
+        b.append(T(12, y + 6, name, 18, INK, weight=700))
+        for j, k in enumerate(kinds):
+            xx = 210 + 46 * j
+            b.append(credited_dot(xx, y, 15) if k == "c" else move_dot(xx, y, 15, k))
+            if i == 0:
+                b.append(T(xx, y - 26, str(j + 1), 14, SUB, "middle"))
+        b += [arrow(580, y, 616, DIM), tile(620, y - 32, 160, 64, count, col, None, op=0.12, size=20),
+              arrow(784, y, 816, DIM), T(822, y + 6, band, 17, INK, weight=600)]
+    # N1 rule strip
+    y = 290
+    b += [L(12, 252, 1040, 252, LINE, 1), T(12, y - 8, "N1 · TIMED MOVES NEEDED BEFORE TIME CAN CHANGE THE GRADE", 15, VIO, mono=True)]
+    for j, (label, today_band, n1_band) in enumerate([("0 timed", "Normal", "Normal"), ("1–2 timed", "band of T̄", "Normal"), ("3 or more", "band of T̄", "band of T̄")]):
+        xx = 12 + 345 * j
+        b += [T(xx, y + 26, label, 18, INK, weight=700),
+              T(xx, y + 52, f"today: {today_band}", 16, SUB), T(xx, y + 76, f"N1: {n1_band}", 16, VIO if today_band != n1_band else SUB, weight=600 if today_band != n1_band else None)]
+    b += [credited_dot(20, 382, 8), T(34, 387, "credited, no time", 14, SUB), move_dot(200, 382, 8, "x"), T(214, 387, "mistake, no time", 14, SUB),
+          move_dot(370, 382, 8, "f"), T(384, 387, "first move, no time", 14, SUB), move_dot(560, 382, 8, "t"), T(574, 387, "timed", 14, SUB)]
+    return svg(1050, 398, "".join(b), "The Ilyin-Zhenevsky line with 7...Bg4 missed. Played alone it has 6 timed moves averaging 1000 ms, Fast. After credit only 8...fxe6 is timed. Under N1, fewer than three timed moves use the Normal band, as zero timed moves do today.")
+
+
+def prop_map():
+    """The proposed review, step by step, with the point where each new idea acts."""
+    steps = [("Start", "branch point, shared", "moves credited"), ("Fresh moves", "played without", "hints"),
+             ("Wrong move", "taken back,", "retried"), ("Review ends", "last move, limit", "or Again"),
+             ("Grade", "table of section 3,", "full-line allowance"), ("Afterwards", "grade saved,", "corrections")]
+    ideas = {0: ("N2", "a shared miss counts", "in the next line too"), 1: ("N1", "time needs at least", "3 timed moves"),
+             2: ("N3", "3 wrong attempts on", "one position end it"), 4: ("N5", "Again when k is", "over min(A, F − 1)"),
+             5: ("N4", "replay each missed", "position once")}
+    b = [T(12, 26, "ONE REVIEW UNDER THE EXISTING PROPOSALS · WHERE EACH NEW IDEA ACTS", 15, DIM, mono=True)]
+    w, gap = 150, 23
+    for j, (a, d1, d2) in enumerate(steps):
+        x = 12 + (w + gap) * j
+        b += [R(x, 48, w, 96, DIM, op=0.08, stroke=DIM, rx=8), T(x + w / 2, 80, a, 18, INK, "middle", 700),
+              T(x + w / 2, 106, d1, 14, SUB, "middle"), T(x + w / 2, 126, d2, 14, SUB, "middle")]
+        if j < len(steps) - 1:
+            b.append(arrow(x + w + 2, 96, x + w + gap - 1, DIM, 2, 7))
+        if j in ideas:
+            nid, l1, l2 = ideas[j]
+            b += [varrow(x + w / 2, 146, 196, VIO, 2), R(x, 200, w, 120, VIO, op=0.14, stroke=VIO, sw=2, rx=8),
+                  T(x + w / 2, 236, nid, 24, VIO, "middle", 700), T(x + w / 2, 268, l1, 14, INK, "middle"),
+                  T(x + w / 2, 288, l2, 14, INK, "middle")]
+    b += [T(12, 356, "Grey: the existing proposals of this tab, unchanged. Violet: new ideas, proposals for discussion.", 15, SUB),
+          T(12, 380, "Nothing here is decided or built; the app runs the rule of the first tab.", 15, DIM)]
+    return svg(1050, 392, "".join(b), "One review under the existing proposals: start at the branch point with shared moves credited, play the fresh moves without hints, retry a wrong move, end at the last move, the limit or the player's Again, grade with the table of section 3, then save the grade and show corrections. N2 acts at the start, N1 on the fresh moves, N3 on retries, N5 on the grade and N4 afterwards.")
+
+
+def lane(b, y, label, color, steps, x0=150, w=170, gap=22, h=64):
+    b.append(T(12, y + h / 2 + 6, label, 17, color if color != DIM else INK, weight=700))
+    for j, (a, d, c) in enumerate(steps):
+        x = x0 + (w + gap) * j
+        b.append(tile(x, y, w, h, a, c, d, op=0.14 if c != DIM else 0.07, size=17))
+        if j < len(steps) - 1:
+            b.append(arrow(x + w + 2, y + h / 2, x + w + gap - 1, DIM, 2, 7))
+
+
+def prop_carry():
+    b = [T(12, 26, "TARTAKOWER WITH 4…Nb6 MISSED, THEN ILYIN-ZHENEVSKY", 15, DIM, mono=True)]
+    lane(b, 46, "Line 1", DIM, [("1…Nf6 – 3…d6", "right, credited", ACC), ("4…Nb6 wrong", "k = 1, retried", ALERT),
+                                 ("5…dxe5 – 11…Be7", "rest of the line", DIM), ("Grade line 1", "k = 1 of L = 2", DIM)])
+    lane(b, 150, "Existing", DIM, [("Restart at 4", "credit 1–3", DIM), ("4…Nb6 tested", "just retried: right", WARM),
+                                    ("5…dxe5 – 8…fxe6", "4 fresh moves", DIM), ("k = 0, F = 5", "Fast: Easy", GRADE["Easy"])])
+    lane(b, 254, "N2", VIO, [("Restart at 4", "credit 1–3", DIM), ("4…Nb6 replayed", "not judged, k = 1", VIO),
+                              ("5…dxe5 – 8…fxe6", "4 judged moves", DIM), ("k = 1 ≤ G = 1", "Fast: Good", ACC)])
+    b += [T(12, 362, "The retry in line 1 has just shown 4…Nb6, so testing it again in line 2 measures the last few seconds, not memory.", 15, SUB),
+          T(12, 384, "Example times: every other move right at 1000 ms. Grades from the table of section 3 with M = 8.", 15, DIM)]
+    return svg(1050, 396, "".join(b), "Line 1, the Tartakower, misses 4...Nb6 and retries it. Under the existing proposal the Ilyin-Zhenevsky line restarts at move 4 and tests 4...Nb6 again right after its retry: no mistakes, Easy. Under N2 the move is replayed without being judged and counts as one mistake: Good.")
+
+
+def prop_stuck():
+    b = [T(12, 26, "ILYIN-ZHENEVSKY ALONE · THE PLAYER DOES NOT KNOW 7…Bg4", 15, DIM, mono=True)]
+    lane(b, 46, "Today", DIM, [("1st wrong", "k = 1", ALERT), ("Arrow shows", "7…Bg4", WARM), ("Rest of line", "8…fxe6", DIM),
+                                ("Grade by time", "Good or Hard", DIM)])
+    lane(b, 150, "Existing", DIM, [("1st wrong", "k = 1, no arrow", ALERT), ("Guess again", "no limit", WARM), ("Until a guess", "is right", WARM),
+                                    ("Grade", "k = 1", DIM)])
+    lane(b, 254, "N3", VIO, [("1st wrong", "k = 1, no arrow", ALERT), ("2nd, 3rd wrong", "same position", VIO), ("Review ends", "Again saved", ALERT),
+                              ("Corrections", "then N4 replay", VIO)])
+    b += [T(12, 362, "Wrong attempts on one position still count as one mistake; only the end of the review changes.", 15, SUB),
+          T(12, 384, "STUCK_ATTEMPTS = 3 is a starting value.", 15, DIM)]
+    return svg(1050, 396, "".join(b), "Today the first wrong attempt shows an arrow and the line goes on. Under the existing proposal there is no arrow, so the player guesses until a guess is right. Under N3 the third wrong attempt on the same position ends the review as Again and the corrections follow.")
+
+
+def prop_replay():
+    b = [T(12, 26, "AFTER A REVIEW WITH MISSES AT 3…d6 AND 7…Bg4", 15, DIM, mono=True)]
+    steps = [("Review ends", "last move or stop", DIM), ("Grade saved", "FSRS updated", ACC), ("Corrections", "two moves shown", DIM),
+             ("Replay 3…d6", "player plays it", VIO), ("Replay 7…Bg4", "player plays it", VIO)]
+    w, gap = 186, 23
+    for j, (a, d, c) in enumerate(steps):
+        x = 12 + (w + gap) * j
+        b.append(tile(x, 50, w, 70, a, c, d, op=0.14 if c != DIM else 0.07, size=18))
+        if j < len(steps) - 1:
+            b.append(arrow(x + w + 2, 85, x + w + gap - 1, DIM, 2, 7))
+    b += [L(12, 150, 1040, 150, LINE, 1), T(12, 182, "WHAT EACH STEP WRITES", 15, DIM, mono=True)]
+    rows = [("Review moves", "the practice record and the grade", "feed FSRS, as today", ACC),
+            ("Replay moves", "the practice record, marked as replay", "do not feed FSRS", VIO),
+            ("A wrong replay", "shows the right move again, moves on", "changes nothing", DIM)]
+    for i, (a, bb, c, col) in enumerate(rows):
+        y = 214 + 50 * i
+        b += [T(12, y + 6, a, 17, INK, weight=700), T(250, y + 6, bb, 16, SUB), T(700, y + 6, c, 16, col if col != DIM else SUB, weight=700)]
+    b += [T(12, 380, "The next review date is the one FSRS set when the grade was saved; the replay cannot change it.", 15, DIM)]
+    return svg(1050, 392, "".join(b), "After the review ends, the grade is saved and FSRS updated, the corrections are shown, and the player then plays each missed position once, here 3...d6 and 7...Bg4. Review moves feed FSRS; replay moves are saved as practice and do not; a wrong replay shows the right move again.")
+
+
+def prop_fresh():
+    b = [T(12, 26, "ILYIN-ZHENEVSKY AFTER CREDIT · M = 8, F = 2", 15, DIM, mono=True),
+         T(560, 26, "AGAIN ABOVE min(A, F − 1) · CHANGED IN VIOLET", 15, DIM, mono=True)]
+    rows = [("Existing: A(8)", "L(8) = 2", ["Good", "Good", "Hard"], DIM), ("N5: Again above", "min(2, 2 − 1) = 1", ["Good", "Good", "Again"], VIO)]
+    for j, h in enumerate(["0 missed", "1 missed", "2 missed"]):
+        b.append(T(290 + 86 * j, 70, h, 14, SUB, "middle"))
+    for i, (name, val, grades, col) in enumerate(rows):
+        y = 90 + 96 * i
+        b += [T(12, y + 24, name, 17, INK if col == DIM else VIO, weight=700), T(12, y + 48, val, 15, SUB, mono=True)]
+        for j, g in enumerate(grades):
+            b.append(pill(248 + 86 * j, y + 10, 80, 40, g, 16))
+    b += [T(12, 312, "Clean, unhurried reviews. Up to the N5 limit", 14, DIM), T(12, 332, "the grade is today's: k ≤ G(8) = 1 is Good.", 14, DIM),
+          T(12, 360, "Open: make k at the N5 limit Hard, as at L(M).", 14, DIM)]
+    # matrix of effective limit
+    for j in range(4):
+        b.append(T(680 + 84 * j, 64, f"A = {j}", 15, SUB, "middle"))
+    for i, f in enumerate(range(1, 6)):
+        y = 78 + 52 * i
+        b.append(T(590, y + 30, f"F = {f}", 15, SUB, "end"))
+        for a in range(4):
+            eff = min(a, max(0, f - 1))
+            changed = eff != a
+            b.append(R(642 + 84 * a, y + 4, 76, 42, VIO if changed else DIM, op=0.2 if changed else 0.06, stroke=VIO if changed else DIM, rx=6))
+            b.append(T(680 + 84 * a, y + 32, str(eff), 18, INK, "middle", 700 if changed else None))
+    b += [R(806, 130, 84, 54, stroke=WARM, sw=2.5, rx=8), T(1040, 164, "S3", 16, WARM, "end", 700),
+          T(560, 380, "A is the full-line allowance; nothing changes once F > A.", 14, DIM)]
+    return svg(1050, 392, "".join(b), "Left: the Ilyin-Zhenevsky line after credit has 2 fresh moves. With the full-line allowance 2, missing both is Hard; with N5 the limit is 1 and missing both is Again. Right: the limit min(A, F minus 1) for fresh moves 1 to 5 and allowances 0 to 3; it differs from A only when F is not more than A.")
+
+
+def prop_scenarios():
+    rows = [("S1", "alone, 7…Bg4 missed", "Good", "Good", "Good", "N1: 6 timed"),
+            ("S2", "after Tartakower, 7…Bg4 missed", None, "Good", "Good", "N1: Normal"),
+            ("S3", "after Tartakower, both fresh missed", None, "Hard", "Again", "N5"),
+            ("S4", "Tartakower 4…Nb6 missed, then Ilyin", None, "Easy", "Good", "N2"),
+            ("S5", "alone, 7…Bg4 wrong three times", "Good", None, "Again", "N3, then N4")]
+    b = [T(12, 26, "FIVE WORKED REVIEWS OF THE ILYIN-ZHENEVSKY LINE", 15, DIM, mono=True),
+         T(520, 26, "TODAY", 15, DIM, "middle", mono=True), T(650, 26, "EXISTING", 15, DIM, "middle", mono=True),
+         T(780, 26, "NEW IDEA", 15, VIO, "middle", mono=True)]
+    for i, (sid, desc, today, ex, new, note) in enumerate(rows):
+        y = 46 + 64 * i
+        b += [T(12, y + 30, sid, 19, VIO, weight=700, mono=True), T(62, y + 30, desc, 17, INK)]
+        for x, g, txt in [(472, today, "two reviews"), (602, ex, "until right")]:
+            b.append(pill(x, y + 8, 96, 38, g, 16) if g else T(x + 48, y + 32, txt, 15, DIM, "middle"))
+        b += [pill(732, y + 8, 96, 38, new, 16), T(848, y + 32, note, 16, VIO)]
+    b.append(T(12, 384, "Every other move right at 1000 ms. S5 today: Good when Fast or Normal, Hard when Slow.", 15, DIM))
+    return svg(1050, 396, "".join(b), "Five worked reviews from record section 11.4, today, under the existing proposals and with the new idea. S1: Good in all three. S2: Good. S3: Hard, Again with N5. S4: Easy under the existing proposal, Good with N2. S5: Good today, Again with N3.")
+
+
 FIGS = {
     "PROP_OVERVIEW": proposal_overview,
     "PROP_ACCURACY": proposal_accuracy,
@@ -893,6 +1110,14 @@ FIGS = {
     "PROP_RESULT": proposal_result,
     "PROP_COMPARISON": proposal_comparison,
     "PROP_VALIDATION": lambda: proposal_time(True),
+    "NEW_MAP": prop_map,
+    "NEW_LINES": prop_shared,
+    "NEW_TIMING": prop_timing,
+    "NEW_CARRY": prop_carry,
+    "NEW_STUCK": prop_stuck,
+    "NEW_REPLAY": prop_replay,
+    "NEW_FRESH": prop_fresh,
+    "NEW_SCENARIOS": prop_scenarios,
 
     "FIG_RULE": lambda: fig_rule_wide("fig-rule-svg"),
     "FACE_RULE_W": fig_rule_wide,

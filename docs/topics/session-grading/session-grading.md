@@ -34,7 +34,8 @@ team decision
 [worklog, 2026-11-17](../../worklog.md#2026-11-17-record-the-per-move-runtime-weights-in-the-project-context)).
 Before `fd3fe89` the app's weights were graded with the earlier rule.
 Section 5 tracks the implementation work; section 6 lists what is still
-open.
+open. Section 11 holds new proposals under discussion, added on
+2026-12-07; none of them is decided or built.
 
 The time boundaries in section 3.4 are **starting values chosen from
 published orders of magnitude, not calibrated against human data**
@@ -699,6 +700,173 @@ Page sync check on 2026-11-25 at `54c6d0c`: targeted reads of
 4's statement that wrong attempts equal mistakes in the browser is read from
 the code; no browser session was run.
 
+## 11. New grading proposals (2026-12-07, under discussion, not decided)
+
+**Status (2026-12-07): proposals only. Nothing in this section is decided,
+implemented or measured.** Sections 3 to 10 describe the rule the app and
+the simulator run today; they stay in force until the team accepts a
+change in words. The existing proposals are in "Proposal examples" below
+and on the page's tab "What we propose to change"; this section does not
+change them. It adds five new ideas, N1 to N5, each with what happens today,
+what is proposed, its whole flow and what is still open. The page shows them
+as new chapters after the existing proposal chapters.
+
+### 11.1 What the new ideas build on
+
+The new ideas assume the existing proposals: a line after the first in a
+session starts where it leaves the line before, and the unbroken run of
+shared moves right on the first try is credited (R20); a wrong move is
+retried without hints (R21); corrections come after the review (R22); the
+review stops when the allowance is exceeded, and the player may end it with
+Again; the allowance is taken from the full line length. They work with
+either allowance the team chooses, written `A(M)` below: today's limit
+`L(M)` (section 3.2), which "Proposal examples" uses, or the 20% allowance
+capped at 3 shown in the tab's allowance chapter.
+
+| Term | Definition |
+|---|---|
+| Credited move | A shared player move right on its first attempt in the line before, in the same session. It counts as right and is not played again. |
+| Fresh move | A player move played in this review. `F` is their number. |
+| Branch point | The last position a line shares with the line played before it in the session. |
+
+### 11.2 Worked lines
+
+Two Black lines of the catalog's Alekhine Defense family
+(`backend/tempo_demo.sqlite`) share their first six Black moves and branch
+at White's seventh move:
+
+| Line | `line_id` | Player moves `M` | `L(M)` | `G(M)` | Black moves |
+|---|---|---|---|---|---|
+| Four Pawns Attack, Tartakower Variation | 993 | 11 | 2 | 1 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bf5 8…e6 9…Qd7 10…O-O-O 11…Be7 |
+| Four Pawns Attack, Ilyin-Zhenevsky Variation | 990 | 8 | 2 | 1 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bg4 8…fxe6 |
+
+After 6…Nc6 White plays 7.Be3 in the Tartakower line and 7.Nf3 in the
+Ilyin-Zhenevsky line. Played after a Tartakower review whose six shared
+moves were all right on the first try, the Ilyin-Zhenevsky line has 2 fresh
+player moves, 7…Bg4 and 8…fxe6. It ends on White's 9.c5, which the player
+does not answer. The worked examples use `A(M) = L(M)`; under the 20%
+allowance `A(8) = 1`.
+
+### 11.3 The five new ideas
+
+- **N1. A minimum timing sample.**
+  *Today:* the time band comes from the mean of all timed moves, however
+  few; with none it is Normal (section 3.3, step 5).
+  *Proposed:* time may change the grade only when at least
+  `MIN_TIMED = 3` moves are timed; with fewer the band is Normal.
+  *Flow:* count the timed moves (first-try right, not the first fresh move,
+  not credited); below 3, use Normal; otherwise compute `T̄` and its band as
+  today; look up the grade as today.
+  *Why:* after credit the Ilyin-Zhenevsky line has one timed move (7…Bg4 is
+  the first fresh move and untimed; 8…fxe6 is timed), so one move would
+  decide Easy against Good.
+  *Side effect on today's rule:* a 3-move line has at most 2 timed moves, so
+  its reviews without mistakes are always Good: 164 lines (6.0%,
+  section 8.1) lose Easy and lose the single-pause Hard of section 6.4.
+  *Open:* the number 3; the alternative of also counting the credited
+  moves' times measured in the line before in the same session.
+- **N2. A missed shared move counts in the next line too.**
+  *Today:* each review starts at move 1, so a shared move is tested again
+  in every line.
+  *Under the existing proposal:* credit stops at the first missed shared
+  move `j`, and the next line restarts at move `j` and tests it again,
+  moments after its retry in the line before, so that attempt is not a
+  recall test.
+  *Proposed:* the missed shared move counts as one mistake in the next line
+  as well, and it is replayed without being judged or timed; later shared
+  moves are tested as fresh moves.
+  *Flow:* line 1 records the miss at `j` and its retry; line 2 restarts at
+  `j`, the board plays the right move at `j` for the player (no hint
+  needed, the retry already showed it), `k` starts at 1, and the rest is
+  graded as usual.
+  *Why:* under per-move recall a line passes only if every move is
+  recalled ([move recall record](../move-recall/move-recall.md)), and the
+  shared move belongs to both lines.
+  *Open:* whether the board plays the move or the player must play it
+  without it counting; whether the carried mistake also counts towards the
+  stop rule.
+- **N3. A stuck-move exit.**
+  *Today:* an arrow shows the move after each of the first four mistakes
+  (section 4.1), so a player is never stuck on one position.
+  *Under the existing proposal:* no hints, so a player who does not know a
+  move can only guess until a guess is right.
+  *Proposed:* after `STUCK_ATTEMPTS = 3` wrong attempts on the same
+  position the review ends as Again, as the player's own Again would, and
+  the corrections follow.
+  *Flow:* first wrong attempt, one mistake, retry; second and third wrong
+  attempts on that position add no mistakes; the third ends the review;
+  grade Again saved; corrections shown.
+  *Why:* guessing gives no recall evidence and turns the review into trial
+  and error; mistakes still count once per move, so the grade rule is
+  unchanged.
+  *Open:* the number 3; whether the screen shows the attempts left.
+- **N4. Replay the corrections once.**
+  *Today:* after a review with mistakes the screen shows the grade and, after
+  Again, offers Learn this line again (section 4.2).
+  *Under the existing proposal:* the missed moves are shown with the right
+  move after the review.
+  *Proposed:* after the corrections the player plays each missed position
+  once more without hints. The replay is saved as practice and does not
+  feed FSRS, like study moves in the Learning proposal.
+  *Flow:* review ends; grade saved and FSRS updated; corrections shown;
+  the board sets up each missed position in line order and the player plays
+  it; a wrong replay shows the right move again and moves on; the next
+  review date is the one FSRS already set.
+  *Why:* seeing a correction is passive; playing it once is active recall
+  of exactly the moves that failed, without touching the grade.
+  *Open:* whether the replay is offered or required; whether replay moves
+  are kept for later analysis of first-review memory.
+- **N5. Never pass with every fresh move missed.**
+  *Today:* every review plays the whole line, so `F = M`.
+  *Under the existing proposal:* the allowance `A(M)` of the full line
+  applies to `F` fresh moves; when `F ≤ A(M)`, a review with every fresh
+  move wrong still passes.
+  *Proposed:* a review is Again when `k > min(A(M), max(0, F − 1))`;
+  otherwise it is graded as today with the full line's limits.
+  *Flow:* count the fresh moves; take the smaller of the full-line
+  allowance and `F − 1`; Again above it; otherwise the grade of
+  section 3.5 with `M`.
+  *Why:* a pass should mean at least one fresh move was recalled.
+  *Effect:* nothing changes when `F > A(M)`. For the Ilyin-Zhenevsky line
+  after credit (`F = 2`, `A = L(8) = 2`), the N5 limit is 1: one miss is
+  graded as today (`k = 1 ≤ G(8) = 1`, Good when Fast or Normal), two are
+  Again. Under the 20% allowance `A(8) = 1` and N5 changes
+  nothing for this line.
+  *Open:* whether a review at the N5 limit is Hard, as a review at `L(M)`
+  is today (here one miss would then be Hard).
+
+### 11.4 Worked scenarios
+
+Times are example inputs. `A(M) = L(M)`.
+
+| # | Review | Today | Existing proposals | With the new idea |
+|---|---|---|---|---|
+| S1 | Ilyin-Zhenevsky alone, 7…Bg4 missed, every other move 1000 ms | `M = 8`, `k = 1 ≤ G = 1`; 6 timed moves, `T̄ = 1000`, Fast: **Good** | Same, from move 1: **Good** | N1: 6 timed moves, unchanged: **Good** |
+| S2 | Tartakower clean, then Ilyin-Zhenevsky with 7…Bg4 missed, 8…fxe6 at 1000 ms | Two reviews from move 1 | 6 credited, `F = 2`, `k = 1`; 1 timed move, Fast: **Good** | N1: Normal band; `k = 1 ≤ G`: **Good** |
+| S3 | Tartakower clean, then Ilyin-Zhenevsky with both fresh moves missed | Two reviews from move 1 | `k = 2 = L(8)`: **Hard** | N5: limit 1, `k = 2 > 1`: **Again** |
+| S4 | Tartakower with 4…Nb6 missed, then Ilyin-Zhenevsky with its other moves right at 1000 ms | Two reviews from move 1 | Credit 1…Nf6 to 3…d6; 4…Nb6 tested again, right: `k = 0`, `F = 5`; 4 timed moves, Fast: **Easy** | N2: `k = 1` carried, 4 judged moves; 3 timed, Fast: **Good** |
+| S5 | Ilyin-Zhenevsky alone, 7…Bg4 wrong three times | Arrow after the first wrong attempt; played on; `k = 1`: **Good** or **Hard** by time | Retries without an arrow until right | N3: third wrong attempt ends the review: **Again**, corrections, then N4 replay of 7…Bg4 |
+
+### 11.5 Checks before any adoption
+
+Not run. Add test vectors S1 to S5 to section 3.7's set and run them in the
+app and the simulator; add zero, one, two and three timed moves (N1), a
+shared miss at the first and at the last shared move (N2), two and three
+wrong attempts on one position (N3), a replay with a wrong move (N4) and
+`F` equal to 1, `A(M)` and `A(M) + 1` (N5). The simulator must produce the
+stuck exit and store replay moves apart from reviews. Section 9's checks
+then compare predicted pass chance with later outcomes by line length. A
+person plays S1 to S5 in the browser before the change is reported as
+working, and the record and the page change in the same deliverable as the
+code.
+
+| Setting | Starting value | Idea |
+|---|---|---|
+| `MIN_TIMED` | 3 timed moves | N1 |
+| `STUCK_ATTEMPTS` | 3 wrong attempts on one position | N3 |
+
+Both are starting values, not measured choices.
+
 ## Page presentation and numeric sources
 
 The page `index.md` is generated: `page.tmpl` holds its text and the
@@ -722,6 +890,7 @@ root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
 | Earlier rule 500 / 1,800 ms; baseline 220 / 300 / 380 ms, 150–500 ms | Section 7.1 |
 | Earlier-rule synthetic evidence (123,891; 76,287; 61.6%, 24.3%, 9.3%, 3.3%, 1.5%, 38.4%; 0.67–0.91; grade shares; 800 / 2,100 ms; 302 ms; 6.5%) | Section 8.5 |
+| New-proposal chapters: worked lines 993 and 990 (11 and 8 moves, 6 shared, 2 fresh), scenarios S1–S5, `MIN_TIMED` 3, `STUCK_ATTEMPTS` 3, 164 lines (6.0%) of 3 moves | Section 11 |
 
 ## Proposal examples
 
