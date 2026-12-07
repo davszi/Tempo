@@ -61,15 +61,19 @@ export type RepertoireLine = {
   next_review_at: string;
   /** FSRS stability in days; null until the first review. */
   stability_days: number | null;
-  /** Chance of recalling the line now; null until the first review. */
+  /** FSRS recall of one player move now; null until the first review. */
   recall: number | null;
-  /** Per-move recall at which this line is due: higher for short lines, lower for long ones (move-recall record, section 3.3). */
-  target_recall: number;
+  /** Player moves M in this line from the side of its last review (family side before any review). */
+  moves: number;
+  /** Most mistakes a review of this line may have without being Again. */
+  mistake_limit: number;
+  /** Chance a review now passes (at most mistake_limit mistakes in M moves); null until the first review. */
+  pass_chance: number | null;
   reviews: { at: string; grade: Grade; side: string | null }[];
 };
 
 /** `decay` is the FSRS-6 forgetting-curve decay (w20), used to keep recall current between fetches.
- * `target_recall` is the pass chance every line is scheduled at; each line carries its own per-move target. */
+ * `target_recall` is the pass chance every line is due at (move-recall record, section 3.3). */
 export type Repertoire = { now: string; target_recall: number; decay: number; lines: RepertoireLine[] };
 
 /** The browser's IANA time zone as a request field, or nothing when the browser cannot tell (the server then uses UTC). */

@@ -2,6 +2,32 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Show each line's pass chance instead of per-move recall
+
+After the scheduler change the app still showed per-move recall against
+each line's own target, so a 3-move line could read "97%, Due now"
+(its target is 96.6%). The owner asked to show the pass chance, as the
+move recall record decided. `/api/repertoire` now gives each line its
+`moves` `M`, `mistake_limit` `L(M)` and `pass_chance` `p_pass(R, M)` in
+place of the per-line `target_recall`; the browser recomputes the pass
+chance each minute from the live recall (`passChance` in
+`frontend/src/lib/memory.ts`). Rings, bars, "chance to pass now", the due
+texts, the weakest line and "Chance to pass before" show it against 0.9,
+so every line is due when its shown chance reaches 90%. The per-move
+recall stays in the API.
+
+Records (move recall section 6.1, app-practice, FSRS memory, direction,
+project context, open routes) and pages (direction, home, the move-recall
+study, per-move recall, app-practice, FSRS memory) now say the display is
+done; which weights ship stays open.
+
+Checked: backend unittest (end to end: `moves`, `mistake_limit` and
+`pass_chance` for White, Black and Both); frontend `npm test` 19 (pass
+chance against the section 3.3 table), `npm run typecheck`, `npm run
+build`; the built app at 1440 px and 390 px (a 3-move line due at 90%, no
+horizontal overflow, no console errors). Commit hash assigned by its
+landing commit.
+
 ## 2026-12-07 Schedule each line at its per-move target R*(M)
 
 The app loaded per-move weights but made every line due when per-move

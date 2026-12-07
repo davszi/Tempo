@@ -21,7 +21,7 @@ export function DashboardPage() {
       <button className="btn" onClick={() => void startReview()}><Play size={16} /> Start review</button></div>
     : lines.length && next
       ? <div className="card"><p className="eyebrow">REPEATING</p><h2>All caught up</h2>
-        <p className="muted">Next review: <b>{lineLabel(next)}</b>, {dueInfo(next, now, next.target_recall).long.toLowerCase()}</p>
+        <p className="muted">Next review: <b>{lineLabel(next)}</b>, {dueInfo(next, now, repertoire?.target_recall ?? 0.9).long.toLowerCase()}</p>
         <button className="btn ghost" onClick={() => go("#/review")}>Open the queue</button></div>
       : <div className="card"><p className="eyebrow">REPEATING</p><h2>Nothing to review yet</h2>
         <p className="muted">Learn your first opening line. It joins your repertoire, and its first recall test is ready straight away.</p>
@@ -71,7 +71,7 @@ function MemoryTimeline() {
   const summary = lines.length > 0 && <div className="mem-sum"><span><b>{days[0].lines.length}</b> today</span><span><b>{week}</b> rest of the week</span>
     <span><b>{lines.length - days[0].lines.length - week - later}</b> later this month</span>{later > 0 && <span><b>{later}</b> after 30 days</span>}</div>;
   const head = <div className="mem-head"><div><p className="eyebrow">MEMORY TIMELINE</p><h2>When each line starts to fade</h2>
-    <p>Each line sits on the day its predicted recall drops to that line's target, which is when TEMPO brings it back.</p></div>{summary}</div>;
+    <p>Each line sits on the day its chance to pass a review drops to 90%, which is when TEMPO brings it back.</p></div>{summary}</div>;
 
   if (!lines.length) {
     return <section className="card mem mem-empty">{head}{strip}

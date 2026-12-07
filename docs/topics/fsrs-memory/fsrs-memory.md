@@ -235,7 +235,9 @@ due date did not depend on the line's length; since then it uses `R*(M)`.
   for the first 24 hours after every review. The browser recomputes the same
   curve every minute (`recallNow`, `frontend/src/lib/memory.ts:22-26`;
   [App & practice](../app-practice/app-practice.md#memory-displays-and-limits)).
-  At whole days the two agree.
+  At whole days the two agree. Since 2026-12-07 the screens show the line's
+  pass chance, which the browser computes from this per-move recall; the
+  recall values below are that per-move recall.
 - **Fitting (whole days).** `load_cards` floors the exported elapsed time by
   default (`clock="app"`, `model.py:222`), as the app's scheduler counts it,
   and only reviews at least one whole day after the previous one count

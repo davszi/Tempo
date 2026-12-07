@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from fsrs import Card, Rating, Scheduler
 
-from backend.ml_engine import TARGET_PASS, MLEngine, p_pass, per_move_target, player_moves
+from backend.ml_engine import TARGET_PASS, MLEngine, mistake_limit, p_pass, per_move_target, player_moves
 from backend.practice_controller import create_backend
 from backend.store import LEARNABLE
 
@@ -95,7 +95,7 @@ class ScheduleAtTheLinesTarget(unittest.TestCase):
 
 
 class ReviewsUseTheSidePlayed(unittest.TestCase):
-    """End to end: the side chosen for a review sets M for its next due date and the shown target."""
+    """End to end: the side chosen for a review sets M for its next due date and its shown pass chance."""
 
     def setUp(self):
         folder = Path(tempfile.mkdtemp())
@@ -134,7 +134,8 @@ class ReviewsUseTheSidePlayed(unittest.TestCase):
         engine = self.backend.ml.engine
         days = (datetime.fromisoformat(line["next_review_at"]) - self.now) / timedelta(days=1)
         self.assertEqual(days, expected_days(engine, line["stability_days"], per_move_target(moves)))
-        self.assertAlmostEqual(line["target_recall"], per_move_target(moves))
+        self.assertEqual((line["moves"], line["mistake_limit"]), (moves, mistake_limit(moves)))
+        self.assertAlmostEqual(line["pass_chance"], p_pass(line["recall"], moves))
         self.assertEqual(self.backend.repertoire(self.player)["target_recall"], TARGET_PASS)
 
     def test_white_counts_seven_moves(self):

@@ -19,8 +19,8 @@ that follow from that meaning. The two training approaches are described in
 | Runtime scheduling in the app | [System architecture record](../system-architecture/system-architecture.md) |
 
 **Status: decided 2026-11-16; implemented in the simulator, training and
-evaluation the same day, and in the app's scheduler on 2026-12-07; the app
-does not yet show the pass chance.** The decisions in section 3 were taken on
+evaluation the same day, and in the app's scheduler and display on
+2026-12-07.** The decisions in section 3 were taken on
 2026-11-16 by the ML owner. The ML implementation (section 6) landed the
 same day; the retraining is the experiment
 [`ml/experiments/2026-11-16-move-recall/`](../../../ml/experiments/2026-11-16-move-recall/PLAN.md).
@@ -212,7 +212,7 @@ link-aware scoring in `evaluate/metrics.py` and the days metric in
 `pass_chance.py` and its tests in `ml/tests/test_metrics.py` (enumeration
 of all outcomes, and the section 3.3 table). Of the app rows, the grading
 rule and browser timing landed in `52e9535`. Per-line scheduling at `R*(M)`
-is implemented (section 6.1); the displayed pass chance is not.
+and the displayed pass chance are implemented (section 6.1).
 
 | Work | Owner |
 |---|---|
@@ -255,14 +255,15 @@ What the app does now (`backend/ml_engine.py`):
   the review played needs no answer to it.
 - Due dates already stored are not recomputed. A line moves to its own
   target at its next review.
-- `POST /api/repertoire` gives each line its `target_recall`, `R*(M)` for
-  the side of its last review (the family side before any review), and keeps
-  the top-level `target_recall` at the 0.9 pass-chance target. The browser
-  still shows per-move recall, compared with the line's own target.
-
-Not changed: the displayed recall is not yet the pass chance `p_pass(R, M)`
-that section 3.3 names. That display choice belongs to the frontend owner
-([App & Practice](../app-practice/app-practice.md)).
+- `POST /api/repertoire` gives each line its `moves` (`M` for the side of
+  its last review, the family side before any review), its `mistake_limit`
+  `L(M)`, its per-move `recall` and its `pass_chance` `p_pass(R, M)`; the
+  top-level `target_recall` is the 0.9 pass-chance target.
+- The browser shows the pass chance, not per-move recall, against 0.9: the
+  recall ring, the memory bar, "chance to pass now", the due texts and the
+  chance before a review. `passChance` in `frontend/src/lib/memory.ts`
+  recomputes it each minute from the live recall, so every line is due when
+  its shown chance reaches 90%. The per-move recall stays in the API.
 
 ## 7. Open items
 

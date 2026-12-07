@@ -7,7 +7,7 @@ from time import monotonic
 from uuid import uuid4
 
 from .ml_controller import MLController
-from .ml_engine import TARGET_PASS, MLEngine, player_moves, player_zone
+from .ml_engine import TARGET_PASS, MLEngine, mistake_limit, p_pass, player_moves, player_zone
 from .store import Store, add_event, is_learnable, repertoire_rows, timestamp
 
 
@@ -74,7 +74,7 @@ class PracticeController:
             return view
 
     def repertoire(self, player_id):
-        """Every learned line with its schedule, current chance of recall and review history."""
+        """Every learned line with its schedule, current recall, pass chance and review history."""
         now = self.now()
         engine = self.ml.engine
         with self.store.transaction() as db:
@@ -82,13 +82,13 @@ class PracticeController:
         lines = []
         for row in rows:
             stability, recall = engine.memory(row.pop("fsrs_state"), now)
-            # The line is due at the target of the side its last review was played from.
+            # The line's moves M come from the side its last review was played from, as its due date does.
             side = row["reviews"][-1]["side"] if row["reviews"] else row["family_side"]
             moves = player_moves(len(row["moves_uci"].split()), side)
-            lines.append({**row, "stability_days": stability, "recall": recall,
-                          "target_recall": engine.target_recall(moves)})
-        # The top-level target is the pass chance every line is scheduled at; each line's own
-        # target_recall is the per-move recall at which its pass chance reaches it.
+            lines.append({**row, "stability_days": stability, "recall": recall, "moves": moves,
+                          "mistake_limit": mistake_limit(moves),
+                          "pass_chance": None if recall is None else p_pass(recall, moves)})
+        # target_recall is the pass chance every line is due at; the browser shows pass_chance against it.
         return {"now": timestamp(now), "target_recall": TARGET_PASS, "decay": engine.decay, "lines": lines}
 
     def start_review_line(self, player_id, line_id):

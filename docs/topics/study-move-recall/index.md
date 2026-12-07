@@ -440,7 +440,7 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 <p class="smr-key"><span><i class="is-dash"></i>since 2026-12-07: due at a 0.9 pass chance, at per-move recall R*(M)</span></p>
 </div>
 </div></div>
-<p class="slide-scope">Design arithmetic under the binomial assumption, not a measurement · the app still shows per-move recall, not the pass chance · which weights ship is a team decision</p>
+<p class="slide-scope">Design arithmetic under the binomial assumption, not a measurement · the app shows the pass chance since 2026-12-07 · which weights ship is a team decision</p>
 <!-- /slide -->
 
 ## Since 2026-12-07 the app schedules each line at its own per-move target R*(M)
@@ -484,7 +484,7 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 
 **How the app schedules now.** Since 2026-12-07 each review passes its number of player moves $M$ to the engine: White counts the odd plies of the line, Black the even plies, and Both every ply, depending on the side chosen for that review. The engine schedules the review with a copy of the scheduler, with the same weights, whose desired retention is $R^*(M)$. A line is then due when its pass chance falls to 0.9. Stability and difficulty do not depend on the target, so only the due date changes. Due dates stored before the change are not recomputed; a line moves to its own target at its next review ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)). The per-move weights the app loads and its scheduler now meet the invariant above.
 
-**What is still open.** The app still shows per-move recall, compared with each line's own target, rather than the pass chance; that display choice belongs to the frontend owner. Which weights ship is a team decision. The study's input to it is "either per-move arm, not a line-level arm" ([which weights ship](move-recall-record.html#74-which-weights-ship)). The [experiment record](study-move-recall-record.html#what-shipped-and-the-unresolved-pairing) cites the code lines of the earlier pairing, as it stood when the study was written.
+**What is still open.** Since 2026-12-07 the app also shows each line's pass chance instead of per-move recall, so a line is due when the shown chance reaches 90%. Which weights ship is a team decision. The study's input to it is "either per-move arm, not a line-level arm" ([which weights ship](move-recall-record.html#74-which-weights-ship)). The [experiment record](study-move-recall-record.html#what-shipped-and-the-unresolved-pairing) cites the code lines of the earlier pairing, as it stood when the study was written.
 
 </section>
 

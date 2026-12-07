@@ -29,7 +29,7 @@ This record and the page add none.
 | App | React app over a Python API: catalog, Learning, Repeating, repertoire, a 30-day review schedule, accounts. Hosting image not yet built on Render | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
 | Catalog | 2,719 lines in 82 families after cleaning and regrouping; 1,889 are learnable leaves, the rest headings | [Opening catalog record](../catalog-data/catalog-data.md) |
 | Grading rule | Decided 2026-11-16; implemented in the app and the simulator in `52e9535` | [Session grading record, section 1](../session-grading/session-grading.md#1-scope-and-status) |
-| Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation, and in the app's scheduler since 2026-12-07; the app does not show the pass chance | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
+| Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation, and in the app's scheduler and display since 2026-12-07 | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
 | First review on the next day | Implemented in the app on 2026-11-17 (due at 04:00 on the player's next local day); simulator and training deferred by the owner | [First review timing](../../open/first-review-timing.md) |
 | Shipped weights | Since `fd3fe89` `backend/fitted_global.csv` holds the per-move A1c-pass fit of seed 20261111; since 2026-12-07 the scheduler makes each line due at a pass chance of 0.9. Which weights ship stays a team decision | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
 | Evidence | Every fitted result is on simulated players; nothing is measured on people | [Move-recall experiment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md), [synthetic players record, section 1](../synthetic-clients/record.md#1-scope--ownership) |
@@ -45,7 +45,7 @@ Where each decided item has landed (the page's first figure):
 | Decided item | Simulator and training | App | Checked on people |
 |---|---|---|---|
 | Grading rule | Yes | Yes | No |
-| Per-move recall and pass chance | Yes | Weights and scheduler; display no | No |
+| Per-move recall and pass chance | Yes | Weights, scheduler and display | No |
 | First review on the next day | No (deferred) | Yes | No |
 | Grading time constants | Used as starting values | Used as starting values | No; not calibrated |
 
@@ -60,13 +60,12 @@ line due when its pass chance `p_pass(R, M)` falls to 0.9, that is at a fixed
 per-move target `R*(M)` per line length; the app's displayed recall becomes
 the pass chance. Invariant: per-move weights and the `R*(M)` scheduler ship
 together. Since 2026-12-07 the app schedules each line at `R*(M)` with the
-per-move weights it loads; the displayed recall is not yet the pass chance.
+per-move weights it loads and shows the pass chance.
 Which weights ship is a team decision; the experiment's input is "either per-move arm, not a line-level arm".
 Known: on simulated players per-move recall predicted the pass outcome better
 than line-level recall (per-move arms closed 80–81% of the gap from the FSRS-6
 defaults to a perfect predictor, line-level arms 33–34%). Not known: how the
-pairing behaves on people. Settles it: the team's weights decision and the
-frontend owner's choice to show the pass chance. Owner:
+pairing behaves on people. Settles it: the team's weights decision. Owner:
 [move recall record, sections 6 and 7.4](../move-recall/move-recall.md#6-implementation-targets);
 [experiment Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next).
 Section 5 gives the arithmetic of the current pairing.
@@ -208,7 +207,7 @@ page links `OPEN.md` for them.
 
 | Direction | Waits on |
 |---|---|
-| Per-move scheduler with the shipped weights | Team decision on which weights ship; frontend owner's choice to show the pass chance (the scheduler landed on 2026-12-07) |
+| Per-move scheduler with the shipped weights | Team decision on which weights ship (the scheduler and the displayed pass chance landed on 2026-12-07) |
 | First-review timing in the simulator | The owner's go-ahead (deferred), then regeneration and retraining |
 | Hints and selected-line review | The owner's decision between three options |
 | Side labels | Team confirmation |

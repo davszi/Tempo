@@ -1558,7 +1558,7 @@ The app counts elapsed time in two ways ([record, section 7](fsrs-memory-record.
 - **Showing recall: the exact time.** The repertoire screens compute recall from fractional days. With whole days, they would show 100% for the first 24 hours after every review.
 
 <!-- fold: code Where each count happens -->
-The scheduler is py-fsrs, which counts whole days since the last review. The app's server computes the shown recall from the exact seconds, and the browser recomputes it every minute.
+The scheduler is py-fsrs, which counts whole days since the last review. The app's server computes recall from the exact seconds, and the browser recomputes it every minute. Since 2026-12-07 the screens show the line's pass chance, computed from that recall; the percentages in this chapter are the per-move recall.
 <!-- /fold -->
 
 [Figure 8](#fig-elapsed) shows the gap after a Good first review, which gives a stability of 2.01 days. After 0.5 days the app shows 96.5%, and after 0.99 days it shows 93.9%. At both moments the scheduler still counts zero days and uses 100.0%. After 1.5 days the app shows 91.8%, while the scheduler counts one whole day and uses 93.8%. At whole days the two agree.
