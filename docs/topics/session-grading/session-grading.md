@@ -707,7 +707,11 @@ implemented or measured.** Sections 3 to 10 describe the rule the app and
 the simulator run today; they stay in force until the team accepts this
 proposal in words. It replaces the earlier proposal notes of this record
 and the earlier chapters of the page's tab "What we propose to change"
-(kept in Git at `d359cb6`), at the user's request on 2026-12-07.
+(kept in Git at `d359cb6`), at the user's request on 2026-12-07. The same
+day the user revised it: a missed shared move splits the session at the
+mistake instead of counting in every line (G3); the first wrong move in a
+line is a free takeback and the second ends the line (G2, G4); no database
+change (section 11.5); grades first, then corrections, stays (G7).
 
 ### 11.1 What it builds on
 
@@ -726,39 +730,44 @@ proposals describe. It depends on both; neither is accepted yet.
 - **Catalog rebuild** ([proposal](../../open/catalog-rebuild.md)): every
   learnable line ends on an own move (CR4); lines are compared by position,
   and parents are found by position (CR9); a heading row stands where lines
-  branch (CR10); `opening_lines.position` stores a position in standard FEN
-  without the move counters, and `opening_line_routes` keeps the other move
-  orders of merged lines (section 5 of that proposal).
+  branch (CR10).
 
 ### 11.2 The rule
 
-- **G1. A session asks each position once.** A *position* is a board
-  position, compared as in CR9, where the player is to move on the route of
-  at least one line in the session. The session follows R15 and R20; a
-  position already answered in the session is not asked again, also when a
-  later line reaches it by another move order.
-- **G2. The first attempt is the answer.** A wrong first attempt is a
-  *missed position*. It is taken back and retried without hints (R21);
-  retries are not answers and are not timed.
-- **G3. An answer belongs to every line through its position.** A line's
-  mistakes `k` are the missed positions on its route, wherever in the
-  session they were answered. A shared position answered right counts as
-  right in every line through it (R20); answered wrong, it counts as one
-  mistake in every line through it.
-- **G4. Each line keeps its own length and limits.** `M` is the line's own
-  moves, which after CR4 are all its player moves. `L(M)`, `G(M)`, the time
-  bands and the decision procedure are those of sections 3.2 to 3.5,
-  unchanged.
+- **G1. A position answered right is not asked again.** A *position* is a
+  board position, compared as in CR9, where the player is to move on the
+  route of at least one line in the session. The session follows R15 and
+  R20; a position answered right in the session is not asked again, also
+  when a later line reaches it by another move order. A missed position is
+  asked again in the next line through it (G3).
+- **G2. The first wrong move in a line is a free takeback.** A wrong move is
+  taken back and retried without hints (R21). The first wrong move in a line
+  costs nothing: it protects against a misclick. The retry is not timed and
+  does not count as an answer.
+- **G3. Split at the mistake.** A line takes credit for the shared positions
+  answered right before the first missed one, in route order: the unbroken
+  right prefix. If a shared position on its route was missed in an earlier
+  line, the line restarts at the position before that move, and the player
+  plays the move and the rest of the line again. Those new answers count for
+  this line. A miss counts only in the line where it was played.
+- **G4. The second wrong move ends the line.** Two wrong moves in one line,
+  at the same position or at any two positions, grade the line Again. With
+  no wrong move or one free takeback the line is graded by time alone, with
+  the no-mistake row of section 3.5: Fast Easy, Normal or Slow Good, Very
+  slow Hard. The length-based limits `L(M)` and `G(M)` of section 3.2 are not
+  used; every line, whatever its length, allows one takeback.
 - **G5. Time is pooled from the line's answers.** `T̄` of a line is the mean
-  of the capped times (section 3.3) of the right first answers on its route
-  given in this session. The session's first answer is not timed. With no
-  timed answers the band is Normal, as today.
+  of the capped times (section 3.3) of the right first answers that count
+  for it (G3). The first answer after the board is set up, at the start of
+  the session and at the start of each next line or restart, is not timed,
+  like the first move today. With no timed answers the band is Normal, as
+  today.
 - **G6. A line is settled when it is decided.** A line is graded when the
-  last position on its route is answered, or Again as soon as its `k`
-  exceeds `L(M)`. A settled line is not played further; its remaining
-  positions are asked only for a line still open. The session ends when every
-  line is settled, or when the player ends it, which settles every open
-  line as Again.
+  last position on its route is answered right, or Again at its second wrong
+  move. A settled line is not played further; its remaining positions are
+  asked only for a line still open. The session ends when every line is
+  settled, or when the player ends it, which settles every open line as
+  Again.
 - **G7. Grades first, then corrections.** At the end of the session each line
   saves its grade and updates its own FSRS state, as each review does today;
   then each missed position is shown once with the right move, however many
@@ -770,93 +779,112 @@ proposals describe. It depends on both; neither is accepted yet.
 Two learnable Black lines of the seed catalog's Alekhine Defense family
 (`backend/tempo_demo.sqlite`):
 
-| Line | `line_id` | Own moves `M` | `L(M)` | `G(M)` | Black moves |
-|---|---|---|---|---|---|
-| Four Pawns Attack, Tartakower Variation | 993 | 11 | 2 | 1 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bf5 8…e6 9…Qd7 10…O-O-O 11…Be7 |
-| Four Pawns Attack, Ilyin-Zhenevsky Variation | 990 | 8 | 2 | 1 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bg4 8…fxe6 |
+| Line | `line_id` | Own moves `M` | Black moves |
+|---|---|---|---|
+| Four Pawns Attack, Tartakower Variation | 993 | 11 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bf5 8…e6 9…Qd7 10…O-O-O 11…Be7 |
+| Four Pawns Attack, Ilyin-Zhenevsky Variation | 990 | 8 | 1…Nf6 2…Nd5 3…d6 4…Nb6 5…dxe5 6…Nc6 7…Bg4 8…fxe6 |
 
 They share six Black positions; after 6…Nc6 White chooses 7.Be3
 (Tartakower) or 7.Nf3 (Ilyin-Zhenevsky), so the branch is the opponent's.
 The Ilyin-Zhenevsky line ends on White's 9.c5 in the seed; CR4 trims it, and
 its own moves stay 8. Reviewed today, the two lines are two reviews from
-move 1: 11 + 8 = 19 questions. Under G1 a session asks 11 + 2 = 13.
+move 1: 11 + 8 = 19 questions. With no miss, a session asks 11 + 2 = 13.
 
 The Korchnoi Variation (line 991) of the same family leaves these lines at
 Black's own sixth move, 6…Bf5 instead of 6…Nc6. Under G1 one position has
 one answer, so a repertoire holding the Korchnoi line and either line above
-would ask one position for two different answers (section 11.6).
+would ask one position for two different answers (section 11.7).
 
 ### 11.4 Worked sessions
 
 Both lines due in one session, Tartakower first. Every right answer takes
-1000 ms.
+1000 ms, so every timed line is Fast.
 
 | # | Answers | Today (two reviews) | Proposed |
 |---|---|---|---|
-| A | 4…Nb6 missed while playing the Tartakower line; all else right | Tartakower `k = 1`, Good; Ilyin-Zhenevsky asked again from move 1, right: `k = 0`, 7 timed moves, Fast, Easy | 13 questions. Tartakower `k = 1 ≤ G(11)`, 9 timed answers, Fast: **Good**. Ilyin-Zhenevsky: 4…Nb6 counts, `k = 1 ≤ G(8)`, 6 timed answers (2…Nd5, 3…d6, 5…dxe5, 6…Nc6, 7…Bg4, 8…fxe6), Fast: **Good** |
-| B | 7…Bg4 and 8…fxe6 missed; all else right | Tartakower Easy; Ilyin-Zhenevsky `k = 2 = L(8)`: Hard | Tartakower `k = 0`, 10 timed answers, Fast: **Easy**. Ilyin-Zhenevsky `k = 2 = L(8)`: **Hard** |
-| C | 2…Nd5, 4…Nb6 and 6…Nc6 missed | Tartakower `k = 3`: Again; Ilyin-Zhenevsky asked again from move 1 | After 6…Nc6 both lines have `k = 3 > 2`: both **Again**, settled after 6 questions; 7…Bf5 onward and 7…Bg4 onward are not asked; three corrections |
+| A | 4…Nb6 missed while playing the Tartakower line; all else right | 19 questions. Tartakower `k = 1 ≤ G(11)`, Fast: Good. Ilyin-Zhenevsky asked again from move 1, right: Easy | 16 questions. Tartakower: one free takeback, 9 timed answers: **Easy**. Ilyin-Zhenevsky keeps 1…Nf6 to 3…d6, restarts before 4…Nb6 and plays 4…Nb6 to 8…fxe6 (5 questions), all right: 6 timed answers (2…Nd5, 3…d6, 5…dxe5, 6…Nc6, 7…Bg4, 8…fxe6): **Easy**. One correction |
+| B | 7…Bg4 and 8…fxe6 missed; all else right | 19 questions. Tartakower Easy; Ilyin-Zhenevsky `k = 2 = L(8)`: Hard | 13 questions. Tartakower, 10 timed answers: **Easy**. Ilyin-Zhenevsky starts after 7.Nf3: 7…Bg4 is its free takeback, 8…fxe6 its second wrong move: **Again**. Two corrections |
+| C | 2…Nd5 and 4…Nb6 missed while playing the Tartakower line; all else right | 19 questions. Tartakower `k = 2 = L(11)`: Hard; Ilyin-Zhenevsky asked again from move 1, right: Easy | 11 questions. Tartakower: 2…Nd5 is its free takeback, 4…Nb6 its second wrong move: **Again**, settled after 4 questions. Ilyin-Zhenevsky keeps 1…Nf6, restarts before 2…Nd5 and plays 2…Nd5 to 8…fxe6 (7 questions), all right, 6 timed answers: **Easy**. Two corrections |
 
-In C, a second session that ends the same way sends both lines back to one
-study session each (R23).
+In B, a second session that ends the same way sends the Ilyin-Zhenevsky line
+back to one study session (R23).
 
 ### 11.5 Data
 
-Today each Repeating review is one session of one line: `practice_events`
-holds one `move_attempted` row per attempt (`session_id`, `line_id`,
-`move_index`, `is_correct`, `response_time_ms`) and one
+No database change. Today each Repeating review is one session of one line:
+`practice_events` holds one `move_attempted` row per attempt (`session_id`,
+`line_id`, `move_index`, `is_correct`, `response_time_ms`) and one
 `session_completed` row with `fsrs_rating`; `player_lines` holds the line's
 FSRS state.
 
-Proposed:
+Proposed, in the same tables and columns:
 
 - One `session_id` for the whole session of several lines.
-- One `move_attempted` row per attempt, stored once, with the `line_id` and
-  `move_index` of the line being played when it was asked.
-- A new nullable column `practice_events.position`: the position the
-  attempt answers, in the FEN form of `opening_lines.position` (catalog
-  rebuild, section 5). The grader matches a line's route to the session's
-  answers by position, which also covers a route stored in
-  `opening_line_routes`.
+- One `move_attempted` row per attempt, with the `line_id` and `move_index`
+  of the line being played when it was asked.
+- When grading, the position of each attempt is computed by replaying that
+  line's stored moves (`opening_lines.moves_uci`) to `move_index`, and the
+  grader matches each line's route to the session's answers by position.
+  Nothing new is stored, so the catalog rebuild's "the practice tables keep
+  their schema" holds.
 - One `session_completed` row per line with its own `fsrs_rating`, and one
   `player_lines` update per line, as today.
 
-No new table. The catalog rebuild proposal keeps the practice tables'
-schema; the new column changes that (section 11.6). Study attempts of the
-Learning redesign (R16) could carry the same position; they still do not
-feed FSRS (R17).
+### 11.6 Again chance (design arithmetic)
 
-Catalog lengths after the rebuild, from its section 4 (1,211 learnable
-lines), in the bands of section 3.2: 3 moves or fewer 1 (0.1%), 4–7 moves
-793 (65.5%), 8–12 moves 393 (32.5%), 13 or more 24 (2.0%). In the seed
-(section 8.1) the shares are 6.0%, 73.6%, 19.4% and 1.0%.
+Not a simulation or a measurement; the assumptions of section 8.2 (each move
+right independently with probability `r`), per line, ignoring shared
+positions. Today's limits are section 8.2's decided table; the proposal is
+Again at two wrong moves for every length.
 
-### 11.6 Open questions
+| Rule, `r = 0.9` | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Today | 27% | 5% | 8% | 11% | 15% | 4% | 5% | 7% | 9% | 11% | 3% | 4% |
+| Proposed | 3% | 5% | 8% | 11% | 15% | 19% | 23% | 26% | 30% | 34% | 38% | 42% |
+
+Lines of 4 to 7 moves are unchanged; 3-move lines get easier and lines of 8
+or more get stricter. Catalog averages, today / proposed, lengths 3 to 14:
+
+| `r` | 0.95 | 0.9 | 0.8 | 0.7 |
+|---|---|---|---|---|
+| Seed catalog (2,718 lines, section 8.1) | 3.0% / 3.5% | 9.5% / 11.8% | 29.4% / 33.3% | 51.4% / 54.2% |
+| After the rebuild (1,210 lines, rebuild section 4) | 2.4% / 4.8% | 9.3% / 15.6% | 31.4% / 42.0% | 55.9% / 64.9% |
+
+The rebuild shifts lines from 4 to 7 moves toward 8 to 12 moves (4–7 moves:
+793 of 1,211, 65.5%; 8–12 moves: 393, 32.5%; in the seed 73.6% and 19.4%),
+so the stricter long-line rule weighs more there. In a session, split at the
+mistake replays a missed shared move in the next line, which this
+arithmetic does not model.
+
+### 11.7 Open questions
 
 - One answer per position needs one own move per position in a
   repertoire. The catalog rebuild leaves conflicting answers to the
   Learning and Repeating redesign (its section 7); a repertoire with the
   Korchnoi line and the Tartakower line would break G1.
-- G5 counts one answer's time in every line through its position, so the
-  lines' times are not independent.
-- Whether the player may end a session early (G6) before the first
-  mistake, and whether that is Again for lines not yet started.
-- The new column against "the practice tables keep their schema"; the
-  alternative is to compute each attempt's position from the line's stored
-  moves when grading.
+- Whether one takeback for every length is right: long lines become
+  stricter than today (section 11.6), while the user's intent is that only
+  misclicks are forgiven.
+- G5 counts one answer's time in every line that keeps it, so the lines'
+  times are not independent.
+- Whether a missed position should still be corrected (G7) when the player
+  later answered it right in a replay (sessions A and C).
+- Whether the player may end a session early (G6), and whether that is
+  Again for lines not yet started.
 - Whether R23's restudy session is one per line or one for the lines of a
   shared branch that failed together.
 - Team confirmation of the redesign and the rebuild, which this depends on.
 
-### 11.7 Checks before adoption
+### 11.8 Checks before adoption
 
-Not run. Add sessions A to C and a transposition case to section 3.7's test
-vectors and run them in the app and the simulator; the simulator must
-generate sessions of several lines with shared positions. Section 9's
-checks then compare predicted pass chance with later outcomes by line
-length. A person plays sessions A to C in the browser before the change is
-reported as working, and the record, the page and the code change in the
-same deliverable.
+Not run. Add sessions A to C, a misclick that stays Easy, a transposition
+case and a replay after a missed shared move to section 3.7's test vectors
+and run them in the app and the simulator; the simulator must generate
+sessions of several lines with shared positions. Section 9's checks then
+compare predicted pass chance with later outcomes by line length. A person
+plays sessions A to C in the browser before the change is reported as
+working, and the record, the page and the code change in the same
+deliverable.
 
 ## Page presentation and numeric sources
 
@@ -881,4 +909,4 @@ root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
 | Earlier rule 500 / 1,800 ms; baseline 220 / 300 / 380 ms, 150–500 ms | Section 7.1 |
 | Earlier-rule synthetic evidence (123,891; 76,287; 61.6%, 24.3%, 9.3%, 3.3%, 1.5%, 38.4%; 0.67–0.91; grade shares; 800 / 2,100 ms; 302 ms; 6.5%) | Section 8.5 |
-| Proposal tab: lines 993 and 990 (11 and 8 own moves, 6 shared positions), 19 and 13 questions, sessions A–C, catalog shares after the rebuild (1, 793, 393, 24 of 1,211; 0.1%, 65.5%, 32.5%, 2.0%) | Section 11 |
+| Proposal tab: lines 993 and 990 (11 and 8 own moves, 6 shared positions), 19, 16, 13 and 11 questions, sessions A–C, Again chances today and proposed with catalog averages (seed 9.5% / 11.8%, rebuild 9.3% / 15.6% at `r = 0.9`), rebuild shares (793 and 393 of 1,211; 65.5%, 32.5%) | Section 11 |

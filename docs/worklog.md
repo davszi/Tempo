@@ -2,6 +2,24 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Revise one answer per position after the user's review
+
+On `feature/frontend-learning`, at the user's request after reviewing the
+proposal tab: a missed shared move no longer counts in every line through
+it; the session splits at the mistake, and the next line restarts at the
+position before that move and is played from there (G3). The first wrong
+move in a line is a free takeback against misclicks; any second wrong move
+in the line ends it as Again; otherwise the time band alone gives the
+grade, and the length-based limits are not used (G2, G4). The proposed
+`practice_events.position` column is dropped: the grader computes each
+attempt's position by replaying the line's stored moves, so no database
+change is needed (section 11.5). Grades first, then corrections, stays
+(G7). Sessions A to C were reworked, the Again-chance arithmetic for the
+new rule added (section 11.6), and the page's proposal chapters and
+figures changed to match; see
+[session grading record, section 11](topics/session-grading/session-grading.md#11-proposed-one-answer-per-position-under-discussion-not-decided).
+Nothing is decided or built. Checked with the docs build, strict lint, the page generators (fsrs-memory differs in the last digits of floats on this machine, also without this change), the 52 backend tests and the project browser check at 1600 and 390 px; not deployed (Pages publishes from main).
+
 ## 2026-12-07 Replace the grading proposal tab with one answer per position
 
 On `feature/frontend-learning`, at the user's request: the tab "What we
