@@ -114,10 +114,12 @@ is a learning aid, not a second repertoire item.
 
 **Rejected:** keying `player_lines` on (player, line, side).
 
-**Under discussion since 2026-12-03:** the Learning and Repeating redesign
-proposes a separate schedule per side, which would replace this decision. The
-[open choice](../../open/progress-per-side.md) owns it; this decision stays in
-force until it is answered.
+**Confirmed on 2026-12-07** by the owner, after the Learning and Repeating
+redesign proposed a separate schedule per side: "option B use family side
+only". Lines are learned from the family's side only; the redesign drops its
+side choice (R24, R25 step 2) and the catalog rebuild trims and merges from
+the family's side. Weakness: a player cannot build a repertoire from the
+other side, such as White against the Sicilian or the Caro-Kann.
 
 ### 5. Lines with the same name are told apart by their moves
 

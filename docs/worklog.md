@@ -2,6 +2,23 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 Record the owner's answers on the catalog rebuild
+
+The owner answered the open details of the catalog rebuild. Progress per
+side: option B, "use family side only", so catalog decision 4 stays, the
+redesign drops R24 and step 2 of R25, and W2 no longer stores a side in
+`player_lines`. The rebuild's requirements are accepted except CR12, which
+must also check general online games, not only masters games; the source
+of those counts, how they combine and the thresholds are open, and every
+CR12 count is masters-only until rerun. Stored lines longer than 10 own
+moves keep their length; headings are recomputed after CR12 to CR14; the
+source of lines is the app's current catalog. The proposal's sections 3, 5
+to 8, catalog decision 4, the redesign plan, `OPEN.md` and the database
+page's requirement badges and decision board state the answers. The
+answered open choice `docs/open/progress-per-side.md` is deleted with the
+owner's approval; Git keeps it at the parent of this entry's commit.
+Nothing is rerun or implemented.
+
 ## 2026-12-03 Rerun the master-games steps with the case split
 
 The owner asked to rerun the master-games steps with the 28 lines that the

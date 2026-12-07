@@ -155,15 +155,17 @@ other side.
 
 ### 2.4 Side
 
-- R24. The player chooses a side when starting an opening; the side that
-  chooses the opening (the family side) is preselected. The other side is a
-  separate repertoire with separate learned lines and schedules, and counts as
-  a separate opening for R11.
-- R25. Delivered in two steps. Step 1: everything above with the family side
-  only, but with the side as an input everywhere (stored with each learned
-  line and study attempt, passed to the batch builder, "your move" and
-  "opponent's move" in the graph). Step 2: the side choice and separate
-  repertoires in the interface.
+- R24. Dropped on 2026-12-07 (owner: "option B use family side only"). An
+  opening is always learned from its family's side; there is no side choice
+  and no second repertoire for the other side. The proposal was: the player
+  chooses a side when starting an opening, the family side preselected, and
+  the other side is a separate repertoire with separate learned lines and
+  schedules.
+- R25. The batch builder and the graph ("your move", "opponent's move") take
+  the family side. `player_lines` keeps one schedule per (player, line), as
+  decision 4 of the [Catalog & Data record](../topics/catalog-data/catalog-data.md#4-progress-stays-per-line)
+  says, and does not store a side. Step 2 of the earlier proposal (the side
+  choice and separate repertoires in the interface) is dropped with R24.
 
 ## 3. Workstreams
 
@@ -175,8 +177,8 @@ agreed design goes back to the person; it is not built on the way.
 | ID | Owner | Deliverable | Owns | Needs | Done when |
 |---|---|---|---|---|---|
 | W1 | Data team | A table of game counts for every position of the catalog tree, matched by move sequence over all ratings, and the share of each move at its position | The new count table and its build script; the catalog record's section on it | Catalog in `backend/tempo_demo.sqlite`; a Lichess game source, with its identity recorded | Counts exist for every catalog position; source, date range, speeds counted and minimum-count rule are recorded in the [Catalog & Data record](../topics/catalog-data/catalog-data.md) |
-| W2 | Backend | Batch builder (R2–R9), study-session state and gates (R11–R17), Repeating changes (R18–R23), side in storage (R24–R25 step 1), HTTP endpoints | `backend/practice_controller.py`, `backend/store.py`, `backend/web.py`, `backend/ml_controller.py`, scheduling parts of `backend/ml_engine.py`; `backend/tests/` | W1 (shares); W4 (grading of part-way lines) | Unit tests cover R2–R5, R8 on a fixed share table, R11, R14 with pauses, R20–R23; `player_lines` and study attempts carry the side; the HTTP contract is recorded in the App & Practice record |
-| W3 | Frontend | Graph view and batch adjustment (R10), study-session screens (R12–R15), Repeating without hints and with corrections (R21–R22), opening suggestion (R19); step 2 side choice (R24) | `frontend/src/components/` pages for Learning, lessons, review and repertoire; `frontend/src/lib/` | W2 endpoints | Browser checks at wide and phone widths of the graph, a full study cycle and a review with corrections; `npm test` and `npm run build` pass |
+| W2 | Backend | Batch builder (R2–R9), study-session state and gates (R11–R17), Repeating changes (R18–R23), the family side as input (R25), HTTP endpoints | `backend/practice_controller.py`, `backend/store.py`, `backend/web.py`, `backend/ml_controller.py`, scheduling parts of `backend/ml_engine.py`; `backend/tests/` | W1 (shares); W4 (grading of part-way lines) | Unit tests cover R2–R5, R8 on a fixed share table, R11, R14 with pauses, R20–R23; `player_lines` keeps its key (R25); the HTTP contract is recorded in the App & Practice record |
+| W3 | Frontend | Graph view and batch adjustment (R10), study-session screens (R12–R15), Repeating without hints and with corrections (R21–R22), opening suggestion (R19) | `frontend/src/components/` pages for Learning, lessons, review and repertoire; `frontend/src/lib/` | W2 endpoints | Browser checks at wide and phone widths of the graph, a full study cycle and a review with corrections; `npm test` and `npm run build` pass |
 | W4 | Grading | Grading for lines that start part-way (R20) and the mistake limit that ends a review | Grading functions in `backend/ml_engine.py` and `ml/tempo_ml/simulator/grading.py`; the [Session Grading record](../topics/session-grading/session-grading.md) | R20 | The rule is decided by the team, written in the Session Grading record, and implemented in the app and the simulator with test vectors |
 | W5 | Simulator | Daily review load for different caps (R5) and the study schedule (R14), on synthetic players | An experiment under `ml/experiments/` | R5, R12–R14, R17 | An experiment record states the review load per cap with its scope; the team chooses `BATCH_CAP` |
 | W6 | ML | Whether study results should set a line's starting stability and difficulty instead of its first review (option 3, against R17) | An investigation under `ml/experiments/` | R16 data, from simulated players first | A verdict recorded with its scope; R17 changes only if the team accepts it |
@@ -205,10 +207,9 @@ All are starting values to tune after testing, not measured choices.
 - Filling a batch: when the next candidate does not fit the cap, the batch
   stops (suggested) or skips to a smaller candidate further down.
 - W1: whether bullet games are left out of the counts (suggested, not decided).
-- Side in storage (R24, R25, W2): a separate schedule per side conflicts with
-  the accepted decision 4 of the Catalog & Data record, one schedule per
-  (player, line). The [open choice](progress-per-side.md) owns the conflict
-  and its options; W2's storage design waits on it.
+- Side in storage (R24, R25, W2): answered on 2026-12-07. The owner chose
+  "option B use family side only", so R24 and R25 step 2 are dropped (see
+  [2.4](#24-side)) and decision 4 of the Catalog & Data record stays.
 - The research the design leans on (retrieval practice, fading guidance,
   successive relearning) is cited on the Learning proposal page; nothing in
   this plan has been measured on players.
@@ -217,6 +218,6 @@ All are starting values to tune after testing, not measured choices.
 
 The redesign is complete when W1–W5 and W7 have landed, the app runs the full
 cycle (batch, three study sessions, Repeating with corrections and restudy)
-for the family side, step 2 adds the side choice, and the records describe the
+from the family side, and the records describe the
 implemented behaviour. W6 may finish later. Then this plan is deleted, with
 approval, and its lasting content stays in the records.

@@ -88,16 +88,16 @@ Per family, from `findings.json`:
 
 Written as requirements on 2026-12-03 at the owner's request. Each
 requirement CR1 to CR16 says what the import tool must do and gives a check
-with a line from the seed catalog; its reason follows it. They are the
-agent's proposal unless a requirement names the owner's decision
-([section 7](#7-decisions)); none is accepted as a whole. `rebuild.py`,
+with a line from the seed catalog; its reason follows it. On 2026-12-07 the
+owner accepted every requirement except CR12, which must also check online
+games ([section 7](#7-decisions)); CR11 and CR12 below still describe the
+masters-only rule the analysis measured. `rebuild.py`,
 `classify.py`, `extend.py` and `transpositions.py` implement them for the
 analysis; the checks quote their outputs.
 
 Terms. The **player** plays the family's side, its **own moves**; the
-**opponent** plays the other side (the open choice
-[progress per side](progress-per-side.md) may change this for lines learned
-from the other side). A **route** is a line's moves from the start up to a
+**opponent** plays the other side. Lines are only learned from the family's
+side (owner's decision of 2026-12-07, [section 7](#7-decisions)). A **route** is a line's moves from the start up to a
 position. A **position** is the piece placement and the side to move.
 
 The build runs in this order: check the input (CR1), then per family trim
@@ -165,8 +165,8 @@ White's own choice; case 3b, French Defense 3.Nc3 Nf6 4.exd5 exd5 5.Bg5 and
 3.exd5 exd5 4.Nc3 Nf6 5.Bg5, where White's third move decides whether Black
 plays …Nf6 or …exd5 first. *Why:* in cases 1, 2 and 3a the player never
 meets a position they have not practised; in 3b the opponent can lead them
-onto one. The owner agreed on 2026-12-03 that cases 1 and 2 are harmless;
-3a and 3b are the agent's split. Measured on the 228 stored lines with a
+onto one. The owner agreed on 2026-12-03 that cases 1 and 2 are harmless
+and accepted the split into 3a and 3b on 2026-12-07. Measured on the 228 stored lines with a
 transposed end, before trimming: 52 in case 1, 46 in case 2, 43 in 3a and 87
 in 3b; of the 79 learnable, 15, 17, 17 and 30
 ([transpositions](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#transpositions-by-whose-moves-differ-2026-12-03)).
@@ -194,7 +194,7 @@ the line.
 **CR8. A merged line keeps its route and name.** Every merged line's full
 stored moves, name and ECO code are written to `opening_line_routes` with
 the `line_id` of the row it merged into (owner's decision of 2026-12-03 to
-keep alternative move sequences; the table is the agent's proposal).
+keep alternative move sequences; the table accepted on 2026-12-07).
 *Check:* after the build, `opening_line_routes` holds `e2e4 c7c6 d2d4 d7d5
 e4e5 c8f5 g2g4`, Caro-Kann Advance Variation, Bayonet Attack, pointing at
 the Advance heading. *Why:* search finds the old name, the app can show the
@@ -230,10 +230,12 @@ itself and gets no new heading. *Check:* the seven Caro-Kann Advance lines
 after 3.e5 Bf5, which have no parent and no common node today, hang under a
 new heading "Advance" at 3…Bf5; the Caro-Kann lines after 4.Nxe4 Nf6 hang
 under "after 4…Nf6". *Why:* without a node at the branch point the tree
-cannot show that the lines share their first moves. **Limit:** generated
-names need a person's review. Headings are computed from the lines left
-after CR4 to CR8; the analysis does not recompute them after CR12 to CR14
-drop or extend lines ([section 8](#8-open-questions)).
+cannot show that the lines share their first moves. Headings are computed
+again after CR12 to CR14 drop or extend lines, so a heading left with fewer
+than two lines below it is removed (owner's decision of 2026-12-07).
+**Limit:** generated names need a person's review. The analysis computed
+headings only from the lines left after CR4 to CR8, so the 412 new headings
+of [section 4](#4-results) are not the count after recomputing; not rerun.
 
 ### 3.5 Keep, extend or drop by master games
 
@@ -247,6 +249,14 @@ token (owner's decision of 2026-12-01). **Limit:** strong players avoid the
 traps club players meet online, so masters counts undercount them. Online
 counts from the explorer's online-games database need a personal token;
 `masters.py` records that it answered 401 without one.
+
+**Changed by the owner on 2026-12-07:** CR12 must also check games from the
+general (online) Lichess database, because masters games are a poor sample
+for openings played mostly by club players. How the two counts combine, the
+thresholds on the online count, and its source (the explorer with a
+personal token, or the all-ratings counts that workstream W1 of the
+[Learning and Repeating plan](learning-repeating-redesign.md) is to build)
+are open ([section 8](#8-open-questions)); nothing is measured yet.
 
 **CR12. Keep, extend or drop, checked in this order.** Each line takes the
 first outcome whose condition it meets:
@@ -286,7 +296,7 @@ Attack grows by 4.Ne5 Nc6 5.d4 e6 6.Bb5 Bd7 7.Nxd7 Qxd7 8.c3 Bd6 to 8 and
 stops at a rare position; the Two Knights Attack, Mindeno Variation,
 Retreat Line (line 1117) grows from 4 to 10 own moves and stops at the cap.
 The cap applies only to extension: stored lines longer than 10 own moves
-keep their length ([section 8](#8-open-questions)).
+keep their length (owner's decision of 2026-12-07, [section 7](#7-decisions)).
 
 **Tested alternatives,** from `extend.json`, on the 136 lines marked for
 extension:
@@ -326,7 +336,7 @@ as CR5 and CR6.
 | `EXTEND_CAP_OWN_MOVES` | 10 own moves | CR13 |
 
 The values of CR13 are the owner's choice of 2026-12-01; the others are the
-agent's proposal. The tool also reads three data files: the source lines,
+agent's proposal, and those of CR12 change once online counts are added. The tool also reads three data files: the source lines,
 the masters counts (about 0.4 MB) and the lists of protected traps and joke
 words.
 
@@ -408,8 +418,8 @@ keep, extend and drop outcomes of CR12 to CR14 for those lines are in
 
 ## 5. Proposed schema additions
 
-The owner agreed on 2026-12-01 that these should be done. The exact columns
-are the agent's proposal.
+The owner agreed on 2026-12-01 that these should be done and accepted the
+columns with CR16 on 2026-12-07.
 
 | Addition | What it stores |
 |---|---|
@@ -417,8 +427,8 @@ are the agent's proposal.
 | `opening_lines.position` | The position after the line's last move, in standard FEN without the move counters. Used for position parents, duplicate checks and explorer lookups. |
 | `opening_lines.master_games` | Master games that reach that position, from the counts the import used. |
 
-**Proposed on 2026-12-03 to replace `opening_line_names`** (agent's
-proposal, after the owner's decision to keep alternative move sequences,
+**Replaces `opening_line_names`** (proposed on 2026-12-03 after the owner's
+decision to keep alternative move sequences, accepted on 2026-12-07,
 [section 7](#7-decisions)): every merged line keeps its full move list.
 
 | Addition | What it stores |
@@ -454,11 +464,11 @@ The [capability map](../CAPABILITY_MAP.md#capabilities) lists it as
 - **Code:** `backend/catalog_build.py`, about 400 lines; the rule lists and
   thresholds of section 3 in one place, about 80 lines; tests, about 200
   lines.
-- **Input:** source lines with family, name, ECO code and moves. By default
-  the seed catalog's current lines; the Lichess openings dataset is the open
-  alternative ([section 8](#8-open-questions)).
+- **Input:** source lines with family, name, ECO code and moves: the
+  current catalog's lines (owner's decision of 2026-12-07).
 - **Counts:** the masters counts committed as a data file, about 0.4 MB, so a
-  rebuild needs no network; an option refreshes them.
+  rebuild needs no network; an option refreshes them. The online counts
+  CR12 now needs are committed the same way once their source is chosen.
 - **Steps:** check every move is legal; apply CR1 to CR16; write the
   families, lines, names, positions, counts and parents into a SQLite file.
 - **Dependency:** the `chess` package (python-chess) for legality, move names
@@ -502,29 +512,44 @@ Each with its date, who decided, the words and the known weakness.
   no player learns as lines; a stored route is only shown or played by the
   opponent, never scheduled.
 
-Not yet accepted in words: requirements CR1 to CR10, CR14 and CR16, the
-split by case in CR6 and the `opening_line_routes` table of CR8, the
-thresholds of CR12 and the joke list.
+Decided on 2026-12-07 by the owner, answering the agent's list of open
+details:
+
+- **Lines are learned from the family's side only.** Of the three options
+  of the open choice on progress per side, the owner chose B: "option B use
+  family side only". Catalog decision 4 stays, one schedule per (player,
+  line); CR4 to CR6 trim and merge from the family's side, and the practice
+  tables keep their schema. Weakness: a player cannot build a repertoire
+  from the other side, such as White against the Sicilian or the Caro-Kann.
+- **The requirements are accepted, except CR12.** The owner: "I agree with
+  everything, other than CR12". Accepted: CR1 to CR11 and CR13 to CR16,
+  the split of CR6 by case (1, 2 and 3a merged, 3b kept as two lines) and
+  the `opening_line_routes` table. CR12 changes: "masters games might not
+  be the best sample for some openings that are maybe played more by pub
+  players", so it must also check general games (CR11). This replaces "master's
+  data is currently enough" of 2026-12-01. Weakness: online counts need a
+  personal Lichess token or the W1 count table, neither of which exists
+  yet.
+- **Stored lines longer than 10 own moves keep their length.** The owner:
+  "I agree". Weakness: 68 learnable lines stay longer than any extended
+  line.
+- **Headings are recomputed after CR12 to CR14.** The owner: "yes they
+  should be recomputed". Weakness: the heading count is not rerun.
+- **The source of lines is the current catalog.** The owner: "we keep the
+  current opening database that we have in our app". Weakness: the
+  catalog's own gaps and naming stay; the Lichess openings dataset is not
+  used.
 
 ## 8. Open questions
 
-- Stored lines longer than 10 own moves: the agent recommends keeping them,
-  since most are forcing main lines whose point comes after move 10. Cutting
-  all 68 to 10 own moves would remove 286 plies and make 11 of them
-  duplicates (`extend.json`, `cut_to_cap_what_if`). Not decided.
-- Whether headings are recomputed after CR12 to CR14 drop or extend
-  lines, so that a heading left with one line below it disappears.
-- Review of the new headings' generated names, the joke list and the
-  thresholds 100 and 10.
-- The source of lines: the seed catalog, or the Lichess openings dataset
-  (public domain, a download of about 1 MB) with a position for every name.
-- Online-game counts with a personal token, if masters counts later prove
-  insufficient.
+- CR12 with online games: the source of the counts (the explorer's online
+  database with a personal token, or W1's all-ratings count table), how the
+  online and masters counts combine, the thresholds and the joke list.
+  Every CR12 count in [section 4](#4-results) is masters-only and must be
+  rerun.
+- Review of the new headings' generated names.
 - Team confirmation of the changes to decisions 6 to 8.
-- The split of CR6 by case (1, 2 and 3a merged; 3b kept as two lines),
-  the `opening_line_routes` table, and how the app chooses among stored
-  routes in Repeating so that each is played.
-- Whether CR4 to CR6 change stored moves from the family's side, and
-  whether the practice tables keep their schema: the Learning and Repeating
-  redesign proposes a separate repertoire per side. The
-  [open choice](progress-per-side.md) owns the conflict and its options.
+- How the app chooses among a line's stored routes when it plays the
+  opponent in Repeating (CR8, case 1): always the line's own moves, in
+  turn so that each route is played, or by chance. The owner asked on
+  2026-12-07 what this point means; not decided.
