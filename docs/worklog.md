@@ -2,6 +2,36 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Record the grading rule for Repeating without hints
+
+The owner settled the Repeating grading proposal of 2026-12-07 in chat and
+asked to build it ahead of the team's confirmation of the Learning and
+Repeating redesign ("go ahead, start with step 1"), without retraining
+("don't run training experiment"). The Session Grading record gains
+[section 11](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+an accepted future specification: no hints, one unaided retry per move,
+Again on a second miss or an "I don't remember" button, an immediate end
+over the limit, corrections after the review, limits 1 (up to 8 moves) and
+2 (9 or more), part-way lines, same-line replays as practice, a pass chance
+with retry chance `r₂ = 0.5`, and 15 test vectors. Its status paragraph
+points there. `TARGET_PASS` is left open: under the new pass chance a 0.9
+target would shorten intervals about 4 to 18 times (design arithmetic in
+section 11.7). The redesign plan's R20–R22 and W4, its status line and
+`OPEN.md` point to the section. The App & Practice record's unresolved
+Repeating behaviour notes that hints are answered and line selection stays
+open, and the What comes next page says the same. No code changed; the
+session grading page still explains the implemented rule and is rewritten
+when the revision lands.
+
+Measured: learnable lines by player moves in `backend/tempo_demo.sqlite`
+(read-only query, section 11.3). Checked: the test vectors with a scratch
+script of the section's procedure (not kept); docs build with `--check` and
+`--check-reader`, and `lint --strict`, all passing. Not checked:
+`docs/topics/direction/build_page.py` fails on `HEAD` as well, because
+`evidence/pass_chance_at_due.py` asserts the line counts of the catalog
+before the rebuild; its one changed sentence was edited in both
+`index.md.tmpl` and `index.md`, and the generator's `--check` was not run.
+
 ## 2026-12-09 Bring the database page up to the rebuilt catalog
 
 The owner asked to change the database pages to match the current

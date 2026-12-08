@@ -242,7 +242,7 @@ The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-o
 
 <div class="dr-kns">
 <div class="is-known"><span>Known</span><p>Both departures are in the source. No record supersedes the settled rules. The backlog's request for direct review access conflicts with them too (<a href="docs.open.product-backlog.md.html#5-repertoire-access">product backlog 5</a>).</p></div>
-<div class="is-unknown"><span>Not known</span><p>The owner's choice. The grading rule does not depend on it: mistaken moves are not timed, so copying a hint does not change the time per move (<a href="session-grading-record.html#41-hints-after-mistakes">session grading 4.1</a>).</p></div>
+<div class="is-unknown"><span>Not known</span><p>The owner's choice on line selection. Hints were answered on 2026-12-09: Repeating will have none, with one unaided retry per move, and the change is not built yet (<a href="session-grading-record.html#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented">session grading 11</a>). The current grading rule does not depend on it: mistaken moves are not timed, so copying a hint does not change the time per move (<a href="session-grading-record.html#41-hints-after-mistakes">session grading 4.1</a>).</p></div>
 <div class="is-settle"><span>What would settle it</span><p>The owner's decision; then the source change it implies and new acceptance checks for reviews.</p></div>
 </div>
 

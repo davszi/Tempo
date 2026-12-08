@@ -36,6 +36,12 @@ Before `fd3fe89` the app's weights were graded with the earlier rule.
 Section 5 tracks the implementation work; section 6 lists what is still
 open.
 
+**Accepted revision (2026-12-09), not implemented.** Section 11 holds the
+rule for Repeating without hints that the owner accepted: one unaided retry
+per move, Again on a second miss or on "I don't remember", an immediate end
+over the limit, corrections only after the review, and the limits 1 (up to
+8 moves) and 2 (9 or more). Sections 3 to 5 stay in force until it lands.
+
 The time boundaries in section 3.4 are **starting values chosen from
 published orders of magnitude, not calibrated against human data**
 (section 8.4). Section 9 says how to check them once the app records
@@ -698,6 +704,239 @@ Page sync check on 2026-11-25 at `54c6d0c`: targeted reads of
 `backend/fitted_global.csv`. They updated sections 1, 4, 5.4 and 7. Section
 4's statement that wrong attempts equal mistakes in the browser is read from
 the code; no browser session was run.
+
+## 11. Accepted revision: Repeating without hints (2026-12-09, not implemented)
+
+### 11.1 Status and decision
+
+**Accepted future specification, not implemented.** Sections 3 to 5
+describe the rule and the screen that the app, the simulator, training and
+evaluation run today. This section is the rule that replaces them for
+Repeating once it is built. Until then, sections 3 to 5 stay in force.
+
+Bogdan (owner) agreed the proposal with an agent on 2026-12-07 and settled
+its open points in a chat on 2026-12-09:
+
+- Mistake limits: "Use proposed limits" (section 11.3), chosen over
+  keeping section 3.2's table.
+- Retries in the pass chance: a fixed retry chance `r₂ = 0.5`, uncalibrated
+  (section 11.7).
+- An "I don't remember" button that ends the review as Again (section 11.2).
+- A replay of the same line in the same session is practice only, never an
+  FSRS review (section 11.6).
+- After a review that ended early, the corrections show the missed moves
+  and then the untested rest of the line (section 11.2).
+- The scheduler's pass target (`TARGET_PASS`) under the retry model stays
+  open, to be chosen before the scheduler changes: "Record it, choose later"
+  (section 11.7).
+- Build it now, ahead of the team's confirmation of the
+  [Learning and Repeating redesign](../../open/learning-repeating-redesign.md),
+  whose workstream W4 this is: "go ahead, start with step 1". The redesign
+  as a whole still waits for that confirmation.
+- No retraining: "don't run training experiment". Regenerating synthetic
+  data and refitting the weights is not part of this work (section 11.9).
+
+The agent's defaults for leaving a review (section 11.6) and for part-way
+lines (section 11.5) were put to the owner on 2026-12-09 and not objected
+to.
+
+### 11.2 Review behaviour
+
+1. **No hints.** During a Repeating review the player never sees an arrow or
+   the expected move. This replaces section 4.1's hints and section 4.2's
+   relearn prompt
+   ([redesign plan, R21](../../open/learning-repeating-redesign.md#23-repeating)).
+2. **One retry per move.** A wrong move is taken back and the player tries
+   the same move again, unaided. Illegal moves are ignored, as today, and
+   are not attempts.
+3. **Second miss ends the review.** A second wrong attempt on the same move
+   ends the review at once as Again.
+4. **"I don't remember".** The screen offers this button on each player
+   move. Pressing it ends the review at once as Again, whether or not the
+   move already had a wrong attempt.
+5. **Over the limit ends the review.** When the review's mistakes exceed
+   `L(M)` (section 11.3), it ends at once as Again; the rest of the line is
+   not played.
+6. **Mistakes are shown only after the review.** During the review the
+   player sees only that a move was wrong. After it ends, by any path, the
+   corrections show each missed move with the right move. When it ended
+   early, they then show the untested rest of the line
+   ([redesign plan, R22](../../open/learning-repeating-redesign.md#23-repeating)).
+7. **The backend decides.** The backend enforces the retry limit, ends and
+   grades the review, refuses further moves in an ended review, and tells
+   the browser why it ended: `double_miss`, `over_limit`, `gave_up` or
+   `finished`. The browser does not hold its own copy of the rule.
+
+Because every surviving mistaken move has exactly one wrong attempt
+followed by a right one, `k` (section 2) equals the number of takebacks in
+a review that is not Again.
+
+### 11.3 Mistake limits by line length
+
+| Line length `M` | Mistake limit `L(M)` | Good limit `G(M)` | Learnable lines |
+|---|---|---|---|
+| 8 or fewer | 1 | 0 | 980 (78.8%) |
+| 9 or more | 2 | 1 | 263 (21.2%) |
+
+`G(M) = max(0, L(M) − 1)` as in section 2. The function is
+`L(M) = 1 if M ≤ 8 else 2`; every learnable line in the rebuilt catalog has
+at least 5 player moves, so no line is shorter than the first band.
+
+Learnable lines by player moves, measured on 2026-12-09 by a read-only
+query of `backend/tempo_demo.sqlite` as committed in `2dc24ce`: every
+`opening_lines` row with `learnable = 1`, joined to
+`opening_families.family_side`, counting `(plies + 1) // 2` player moves
+for White families and `plies // 2` for Black, where `plies` is the number
+of moves in `moves_uci`. 1,243 lines:
+
+| `M` | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
+
+Against section 3.2, only 159 lines change limit: the 139 lines of 8 moves
+(2 → 1) and the 20 lines of 13 or more (3 → 2). Both changes make the rule
+stricter. A review plays one stored order of the line (its own moves or a
+route); `M` is the player move count of the order played.
+
+### 11.4 Decision procedure
+
+The time measurement and bands are those of sections 3.3 and 3.4,
+unchanged. Moves that ended the review and mistaken moves are never timed.
+
+```text
+L = mistake_limit(M)            # section 11.3; M passed in, never counted from the attempts
+G = max(0, L - 1)
+
+if a move had a second wrong attempt:   return AGAIN   # double_miss
+if the player pressed "I don't remember": return AGAIN  # gave_up
+if k > L:                               return AGAIN   # over_limit
+band = time_band(T̄)                     # sections 3.3 and 3.4
+if k == L and k > 0:                    return HARD
+if k == 0:
+    if band == FAST:                    return EASY
+    if band in (NORMAL, SLOW):          return GOOD
+    return HARD                         # VERY_SLOW
+# here 0 < k <= G
+if band in (FAST, NORMAL):              return GOOD
+return HARD                             # SLOW or VERY_SLOW
+```
+
+`M` must be an input: a review that ends early has played fewer moves than
+`M`, and a part-way line (section 11.5) plays fewer still.
+
+### 11.5 Part-way lines in a review session
+
+When a review session plays several lines that share a prefix, the next
+line may skip the shared moves
+([redesign plan, R20](../../open/learning-repeating-redesign.md#23-repeating)):
+
+- **Limit from the whole line.** `L` and `G` use the full line's `M`, not
+  the number of newly played moves.
+- **Clean prefix only.** Shared moves count as recalled only if the earlier
+  line played every one of them without a mistake. Otherwise the next line
+  starts at the first shared move that was not played cleanly; if the
+  earlier line ended before the shared prefix was complete, it starts at the
+  first shared move the earlier line did not play cleanly or did not reach.
+- **Fresh count.** `k` counts mistakes on the newly played moves only, and
+  the line has its full limit `L(M)`.
+- **Time from new moves.** `T̄` uses only the newly played moves, and the
+  first newly played move is not timed, as a line's first move is not.
+
+### 11.6 Replays and leaving a review
+
+- **Same-line replay.** Playing the same line again in the same session,
+  for example after an Again and its corrections, is saved in the history
+  as practice and never passed to FSRS: the player has just seen the
+  answer, so a pass would overstate the memory.
+- **Leaving.** A review the player leaves while a wrong attempt waits for
+  its retry is Again. A review left with no such pending miss is discarded
+  and not graded.
+
+### 11.7 Pass chance and scheduling
+
+A review is not Again when `k ≤ L(M)` and every missed move's retry is
+right. With per-move recall `R` and a retry success chance `r₂`, the pass
+chance becomes
+
+`p_pass(R, M) = Σ_{k=0..L(M)} C(M,k) · ((1−R) · r₂)^k · R^(M−k)`
+
+replacing the formula of section 5.2 and `backend/ml_engine.py` `p_pass`.
+`r₂ = 0.5` is a starting value, not a measurement. The simulator models a
+retry with the same chance. `per_move_target` keeps its bisection on the
+new `p_pass`.
+
+**Open: `TARGET_PASS`.** Under this formula a pass chance of 0.9 needs
+per-move recall of 0.96 to 0.99, so the scheduler's current target would
+make reviews far more frequent. Design arithmetic, not a simulation: with
+the shipped `backend/fitted_global.csv` decay `w20 = 0.119761`, the interval
+until recall falls to `R*` is
+`t / S = (R*^(−1/w20) − 1) / (0.9^(−1/w20) − 1)` in units of the line's
+stability `S`:
+
+| `M` | Today (section 3.2, target 0.9) | New limits, no retries | `r₂ = 0.5`, target 0.9 | `r₂ = 0.5`, target 0.8 | `r₂ = 0.5`, target 0.7 |
+|---|---|---|---|---|---|
+| 5 | 1.21 S | 1.21 S | 0.29 S | 0.73 S | 1.42 S |
+| 8 | 1.96 S | 0.58 S | 0.17 S | 0.39 S | 0.68 S |
+| 10 | 1.27 S | 1.27 S | 0.14 S | 0.32 S | 0.58 S |
+| 13 | 1.83 S | 0.82 S | 0.10 S | 0.24 S | 0.41 S |
+
+The owner chose on 2026-12-09 to decide `TARGET_PASS` before the scheduler
+changes. Retrained weights would change `S` and `R`, not this formula.
+
+### 11.8 Test vectors
+
+As section 3.7: times per player move in order; `x` is a move whose first
+attempt was wrong and whose retry was right; `xx` a second wrong attempt;
+`?` the "I don't remember" button. A review that ends early lists the moves
+played.
+
+| # | `M` | Moves played (<span class="keep-case">ms</span>) | `k` | `L` | `T̄` (<span class="keep-case">ms</span>) | Band | Grade | Ended |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 5 | 5000, 1000, 1200, 1100, 1300 | 0 | 1 | 1150 | Fast | Easy | finished |
+| 2 | 6 | 900, 2000, 2500, 3000, 2600, 2400 | 0 | 1 | 2500 | Normal | Good | finished |
+| 3 | 8 | 900, 9000 ×7 | 0 | 1 | 9000 | Very slow | Hard | finished |
+| 4 | 8 | 900, 30000, 1000 ×6 | 0 | 1 | 3714 | Slow | Good | finished |
+| 5 | 6 | 900, 1000, x, 1200, 1100, 1300 | 1 | 1 | 1150 | Fast | Hard | finished |
+| 6 | 8 | 900, x, 1000 ×6 | 1 | 1 | 1000 | Fast | Hard | finished |
+| 7 | 8 | 900, x, 1000, x | 2 | 1 | — | — | Again | over_limit at move 4 |
+| 8 | 10 | 900, x, 1000 ×8 | 1 | 2 | 1000 | Fast | Good | finished |
+| 9 | 10 | 900, x, 4000 ×8 | 1 | 2 | 4000 | Slow | Hard | finished |
+| 10 | 10 | 900, x, x, 1000 ×7 | 2 | 2 | 1000 | Fast | Hard | finished |
+| 11 | 10 | 900, x, x, 1000, x | 3 | 2 | — | — | Again | over_limit at move 5 |
+| 12 | 13 | 900, x, x, 2000 ×10 | 2 | 2 | 2000 | Normal | Hard | finished |
+| 13 | 9 | 900, 1000, xx | — | 2 | — | — | Again | double_miss at move 3 |
+| 14 | 7 | 900, 1000, ? | — | 1 | — | — | Again | gave_up at move 3 |
+| 15 | 10, part-way | 3000, x, 1000 ×4 (6 new moves after 4 clean shared moves) | 1 | 2 | 1000 | Fast | Good | finished |
+
+Vectors 6 and 12 are Hard here and Good under section 3, where an 8-move
+line has limit 2 and a 13-move line limit 3 (compare vector 11 of section
+3.7). Vector 15's first
+newly played move (3000) is not timed. These grades were checked by an
+agent's scratch script implementing this section's procedure on
+2026-12-09; the script was not kept and no app code ran.
+
+### 11.9 Implementation targets and what is not done
+
+| Step | Files | Status |
+|---|---|---|
+| Grading and pass chance | `backend/ml_engine.py` (`mistake_limit`, `p_pass`, `grade_details`, `grade_session`), `backend/tests/` | Not started |
+| Simulator and evaluation | `ml/tempo_ml/simulator/grading.py`, `simulator/clients.py` (retries with `r₂`), `ml/tempo_ml/pass_chance.py`, `ml/tests/` | Not started |
+| Review flow | `backend/practice_controller.py` (retry limit, early end and its reason, "I don't remember", replay as practice, leaving, part-way lines) | Not started; part-way lines need the redesign's review sessions |
+| Repeating screen | `frontend/src/components/LessonPage.tsx` (remove `REVIEW_HINT_LIMIT`, button, corrections), `frontend/src/lib/grading.ts` (explanations for each end reason) | Not started |
+| Scheduler target | `TARGET_PASS` in `backend/ml_engine.py` | Open (section 11.7) |
+| Retraining | Regenerated synthetic data and refitted weights | Not part of this work, by the owner's choice |
+
+Until weights are retrained under this rule, the app's per-move recall
+comes from weights fitted on data graded with section 3. When the
+implementation lands, sections 3 to 5 become the historical rule and this
+section's content moves into them; the
+[page](index.md) is then rewritten to match.
+
+Known weaknesses: `r₂` is not measured; an 8-move line has a lower pass
+chance at the same recall than both a 7-move and a 9-move line, because
+it is the longest length with limit 1; leaving a review
+with mistakes but no pending miss discards it, so a player can avoid a Hard
+grade by leaving.
 
 ## Page presentation and numeric sources
 

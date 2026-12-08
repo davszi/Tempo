@@ -2,6 +2,9 @@
 
 **Status: waiting for team confirmation. Do not start any workstream below.**
 
+Exception: on 2026-12-09 the owner started W4, the grading work, ahead of
+the confirmation (see its row in section 3).
+
 This plan holds the implementation work for a redesign of Learning and
 Repeating. The design was agreed in a chat discussion on 2026-11-30 between
 Bogdan and an agent. Bogdan chose its status in his words: "Proposal pending
@@ -165,12 +168,19 @@ other side.
   may review any opening at any time, stop or switch. Reviews of lines not yet
   due follow the usual FSRS rules.
 - R20. **Line order in a review session.** As R15. Shared moves played
-  correctly in the line before count as recalled for the next line.
+  correctly in the line before count as recalled for the next line. Grading
+  of such part-way lines (limit from the whole line, clean prefix only, time
+  from the new moves) was accepted by the owner on 2026-12-09:
+  [Session Grading record, section 11.5](../topics/session-grading/session-grading.md#115-part-way-lines-in-a-review-session).
 - R21. **No hints.** A wrong move is taken back and the player tries again; no
   arrow and no revealed move during the review. This replaces the app's
-  current four review hints.
+  current four review hints. Accepted by the owner on 2026-12-09 with one
+  unaided retry per move, Again on a second miss or on an "I don't remember"
+  button, and an immediate end over the mistake limit
+  ([Session Grading record, section 11.2](../topics/session-grading/session-grading.md#112-review-behaviour)).
 - R22. **Corrections after the review.** After a review ends, the moves the
-  player missed are shown with the right move.
+  player missed are shown with the right move; after a review that ended
+  early, the untested rest of the line follows (owner, 2026-12-09).
 - R23. **Forgotten line.** A failed review (Again) brings the line back as
   FSRS schedules. `FAILS_TO_RESTUDY` failed reviews in a row (starting value 2)
   send the line to one study session like session 1 of a batch (show, fading
@@ -225,7 +235,7 @@ agreed design goes back to the person; it is not built on the way.
 | W1 | Data team | For the popularity option of R8 only: a table of game counts for every position of the catalog tree, matched by move sequence over all ratings, and the share of each move at its position | The new count table and its build script; the catalog record's section on it | Catalog in `backend/tempo_demo.sqlite`; a Lichess game source, with its identity recorded | Counts exist for every catalog position; source, date range, speeds counted and minimum-count rule are recorded in the [Catalog & Data record](../topics/catalog-data/catalog-data.md) |
 | W2 | Backend | Batch builder (R2–R9), study-session state and suggestion warnings (R11–R17), pass chance per line (R26), Repeating changes (R18–R23), the family side as input (R25), HTTP endpoints | `backend/practice_controller.py`, `backend/store.py`, `backend/web.py`, `backend/ml_controller.py`, scheduling parts of `backend/ml_engine.py`; `backend/tests/` | W1 (shares); W4 (grading of part-way lines) | Unit tests cover R2–R5, R8 in both orders (the option on a fixed share table), R11 warnings, R14 with pauses, R20–R23; `player_lines` keeps its key (R25); the HTTP contract is recorded in the App & Practice record |
 | W3 | Frontend | Graph view and batch adjustment (R10), study-session screens with stepping back in the show step (R12–R15), pass chance per line in the repertoire (R26), Repeating without hints and with corrections (R21–R22), opening suggestion (R19) | `frontend/src/components/` pages for Learning, lessons, review and repertoire; `frontend/src/lib/` | W2 endpoints | Browser checks at wide and phone widths of the graph, a full study cycle and a review with corrections; `npm test` and `npm run build` pass |
-| W4 | Grading | Grading for lines that start part-way (R20) and the mistake limit that ends a review | Grading functions in `backend/ml_engine.py` and `ml/tempo_ml/simulator/grading.py`; the [Session Grading record](../topics/session-grading/session-grading.md) | R20 | The rule is decided by the team, written in the Session Grading record, and implemented in the app and the simulator with test vectors |
+| W4 | Grading | Grading for lines that start part-way (R20) and the mistake limit that ends a review | Grading functions in `backend/ml_engine.py` and `ml/tempo_ml/simulator/grading.py`; the [Session Grading record](../topics/session-grading/session-grading.md) | R20 | The rule is decided by the team, written in the Session Grading record, and implemented in the app and the simulator with test vectors. **Started ahead of the team's confirmation** by the owner on 2026-12-09 ("go ahead, start with step 1"): the rule is accepted in [section 11](../topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented), not implemented; `TARGET_PASS` is open and retraining is excluded |
 | W5 | Simulator | Daily review load for different caps (R5) and the study schedule (R14), on synthetic players | An experiment under `ml/experiments/` | R5, R12–R14, R17 | An experiment record states the review load per cap with its scope; the team chooses `BATCH_CAP` |
 | W6 | ML | Whether study results should set a line's starting stability and difficulty instead of its first review (option 3, against R17) | An investigation under `ml/experiments/` | R16 data, from simulated players first | A verdict recorded with its scope; R17 changes only if the team accepts it |
 | W7 | Documentation | Records and pages in step with what lands | Records named in section 1; the two proposal pages, until they become topic pages | Each landing | Every landing updates its record, the page that explains it and the worklog, as the kit's [record-first rule](../../.docs-kit/rules/documentation.md#record-first-page-on-request) requires |

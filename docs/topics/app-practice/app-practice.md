@@ -325,6 +325,8 @@ Options:
 
 Recommendation: restore the settled contract unless the user explicitly chooses revised behavior. No source change is made by this documentation pass. The implementation decision and any changed review acceptance checks wait on that answer; no inspected record explicitly supersedes the settled contract. The product to-do requesting direct Repeating access is also in conflict and must be resolved with it.
 
+**Hints answered on 2026-12-09, not implemented.** The owner accepted Repeating without hints: one unaided retry per move, Again on a second miss or on an "I don't remember" button, and the missed moves shown only after the review ([Session Grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)). The browser still shows the four hints until that lands. Line selection is not decided by it and stays open.
+
 ## Structure
 
 ### Source-to-topic coverage
