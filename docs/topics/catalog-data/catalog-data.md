@@ -171,6 +171,17 @@ keeps, gives new headings new IDs above the source's, and stores each merged
 line's moves in `opening_line_routes` with the line it merged into, so a
 later import maps them back instead of adding them.
 
+A kept line keeps its ID even when trimming or extension changed its moves,
+and a heading row at a branch point takes the ID and name of a stored
+heading that ended on the moves leading to it, with the moves up to the
+branch point (`build_tree` in `backend/catalog_build.py`). Line 982,
+Alekhine Defense, ended on 4.c4 before the rebuild and now stands at 4…Nb6,
+where its lines branch. In the rebuilt catalog 1,600 of the 1,962 rows keep
+an ID from the catalog before it: all 1,243 learnable lines, 653 of them
+with unchanged moves, and 357 headings; the other 362 headings are new.
+Source inspection and a read-only query on 2026-12-08, recorded under
+[catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08).
+
 ### 7. Lines form a tree through `parent_line_id`
 
 `opening_lines` gains a nullable `parent_line_id`: the longest other line of
@@ -503,23 +514,22 @@ db.close()
   parent-link rule and startup migration, which the worklog records as settled.
   The [opening library open questions](provenance.md#open-questions)
   include confirmation of side labels.
-- A proposed rebuild of the catalog, not implemented, would change decisions
-  6 to 8 and the catalog's content: trimmed, merged and extended lines, parents
-  by position, new headings, alternative names and master game counts. The
-  [catalog rebuild proposal](../../open/catalog-rebuild.md) owns it, with the
-  owner's decisions of 2026-12-01 and 2026-12-02.
+- The catalog rebuild was implemented on 2026-12-08 and changed decisions 6
+  to 8; the [catalog rebuild proposal](../../open/catalog-rebuild.md) keeps
+  its rules, results and the owner's decisions and lists nothing open.
 
 ## Catalog and data overview sources
 
 `opening-catalog.html`, titled "The database and the catalog rebuild" since
 2026-12-02 at the owner's request, explains the whole database to a reader
-new to the project, then the [catalog rebuild proposal](../../open/catalog-rebuild.md).
-Its first group of chapters covers what the app does today: chess terms and
+new to the project, then the [catalog rebuild](../../open/catalog-rebuild.md).
+Since 2026-12-08 its first group of chapters describes the database the app
+reads, `backend/tempo_demo.sqlite` with the rebuilt catalog: chess terms and
 session sides, where the lines come from, the line tree and learnability, the
-four tables and the account tables, and how updates keep a line's identity.
-Its second group presents the proposal, labelled as not implemented: the
-analysis findings, the proposed rules, the results, the Caro-Kann and Scotch
-trees, the schema additions and import tool, and the owner's decisions. This
+five tables and the account tables, and how a line keeps its identity. Its
+second group explains how the import tool rebuilt the catalog on 2026-12-08:
+the analysis findings, the rules CR1 to CR16, the results, the Caro-Kann and
+Scotch trees, the schema changes and the tool, and the owner's decisions. This
 record owns catalog rationale, field mappings, storage operations and
 migration; the proposal record owns the proposal. `provenance.md` retains the
 historical classifier and side evidence inside the same topic. That is retired
@@ -529,10 +539,14 @@ in Reference rather than separate main pages.
 The page's data drawings and its two generated number tables are written by
 `docs/topics/catalog-data/catalog_figures.py` into marked regions of
 `index.md` (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
-the today chapters its input is the seed catalog identified below: it checks
-the seed's SHA-256, asserts the numbers listed under
-[catalog shape and figures](#catalog-shape-and-figures-2026-11-25) and fails
-when one differs. For the proposal chapters it reads the outputs of the
+the first group of chapters its input is the app's database,
+`backend/tempo_demo.sqlite`: it checks its SHA-256, asserts the numbers
+listed under [catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08)
+and fails when one differs. The figure of practice rows, and the "before"
+side of the rebuild chapters, read the catalog before the rebuild,
+`backend/catalog_data/source_catalog.sqlite`, checked the same way against
+[catalog shape and figures](#catalog-shape-and-figures-2026-11-25). For the
+rebuild chapters it reads the outputs of the
 [rebuild analysis](evidence/rebuild-analysis/rebuild-analysis.md)
 (`findings.json`, `rebuild.json`, `classify.json`, `extend.json`,
 `trees.json`, `final.csv`), asserts that they agree with each other and with
@@ -540,14 +554,17 @@ the seed, and fails when a number it reads does not appear in the page's
 prose. Its `--check` option compares the page with fresh drawings without
 writing. Three figures are source-authored HTML in `index.md` and are their own
 generators: the `add_line` steps, which follow
-[storage operations](#storage-operations-and-constraints), and the proposed
-import tool and the decision board, which follow the proposal record. The
+[storage operations](#storage-operations-and-constraints), and the import
+tool and the decision board, which follow the rebuild record. Since
+2026-12-08 the generator converts moves to the usual notation with the
+`chess` package of `backend/requirements.txt`, so it runs in the
+application environment. The
 schema drawing uses the field mapping retained here; its arrows mean
 foreign-key references, with the composite `player_lines` key shown
 explicitly.
 
-A read-only SQLite query on 2026-11-15 supplied the illustrated tree example.
-The input SHA-256 is
+A read-only SQLite query on 2026-11-15 supplied an earlier tree example, from
+the catalog before the rebuild. The input SHA-256 is
 `5eb848f110d5f3634344b854038a4482a16c7d2ecc7da782b01c2b326188eaa0`,
 the same seed identified above; app source pin is `dab04ac`. The documentation
 interpreter executed this query without opening the backend or migrating data:
@@ -579,7 +596,120 @@ come from database-schema. Example line IDs and the four-child claim come
 from the exact query above. These are seed facts, not counts guaranteed for
 every user's modified database. No experimental result is changed.
 
+## Catalog shape after the rebuild (2026-12-08)
+
+A read-only query on 2026-12-08 supplied the numbers and rows that the
+first group of chapters of the page shows. Input: `backend/tempo_demo.sqlite`,
+SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`,
+the catalog the import tool built ([implementation](#implementation)); the
+worktree was at `69964f8`. The connection used `mode=ro`; no backend code
+ran. These are counts over catalog data, not measurements, and they hold for
+the committed file, not for a database a player has practised in. Reproduce
+with `python docs/topics/catalog-data/catalog_figures.py --check` from the
+repository root with the application interpreter; `load_now()` in that file
+holds the queries. This reading reruns nothing and changes no earlier
+conclusion.
+
+The file holds the five tables of [the schema](#schema) and no account
+tables. `opening_families` has 72 rows, `opening_lines` 1,962 and
+`opening_line_routes` 450, pointing at 258 rows, 144 of the routes at
+headings. `player_lines` and `practice_events` are empty (CR15). The
+foreign-key check returns no rows.
+
+| Quantity | Value |
+|---|---|
+| Lines; families | 1,962; 72 |
+| Families and lines by side | White 34 families, 903 lines (571 learnable); Black 38 families, 1,059 lines (672 learnable) |
+| Learnable lines; headings | 1,243; 719 |
+| Learnable lines with lines below them | 16 |
+| Lines with a parent; roots | 1,792; 170 |
+| Links from a line to its root | 0 to 15 |
+| Learnable length | 9 to 35 plies, median 12; 5 to 18 own moves, median 6 |
+| Heading length | 1 to 24 plies, median 8; 19 headings of 1 or 2 plies, such as English Opening: after 1.c4 |
+| Lines per family | median 10.5; 15 families have one line; the five largest hold 775 lines (39.5%) |
+| Positions and counts | every row has a `position`; `master_games` is empty on 702 rows and `online_games` on 707, all of them headings; every learnable line has both |
+| IDs | 1,600 rows keep an ID of the catalog before the rebuild: all 1,243 learnable lines, 653 of them with unchanged moves, and 357 headings; 362 headings are new, IDs 3866 to 4227 |
+| Names shared by more than one line | 160 names, 493 lines |
+
+Own moves count the family side's moves, as the app does
+([App & Practice](../app-practice/app-practice.md)). The ten families the
+rebuild dropped are Amar Opening, Barnes Opening, Dresden Opening, Hungarian
+Opening, Kádas Opening, Mexican Defense, Nimzo-Larsen Attack, Sodium Attack,
+Van't Kruijs Opening and Ware Opening.
+
+Lines per family, largest first: Sicilian Defense 234; Queen's Gambit 186;
+Ruy Lopez 130; French Defense 118; Italian Game 107; English Opening 95;
+King's Indian Defense 80; Nimzo-Indian Defense 77; Caro-Kann Defense 61;
+Queen's Indian Defense 60; King's Gambit 56; Semi-Slav Defense 46; Grünfeld
+Defense 38; Queen's Pawn Game 38; Scotch Game 38; Four Knights Game 37; Réti
+Opening 34; Slav Defense 34; Alekhine Defense 30; Scandinavian Defense 27;
+Blackmar-Diemer Gambit 26; Benoni Defense 25; Tarrasch Defense 25; Dutch
+Defense 23; Philidor Defense 23; Pterodactyl Defense 22; Catalan Opening 21;
+Modern Defense 21; Neo-Grünfeld Defense 20; Petrov's Defense 19; Vienna Game
+19; King's Indian Attack 16; Bishop's Opening 14; Bogo-Indian Defense 14;
+Latvian Gambit 12; King's Pawn Game 11; Nimzowitsch Defense 10; Center Game
+9; Pirc Defense 8; Ponziani Opening 8; Van Geet Opening 8; Zukertort Opening
+8; Benko Gambit 7; Indian Defense 7; Vienna Gambit 7; London System 5;
+Polish Opening 5; Richter-Veresov Attack 5; Rubinstein Opening 4; Torre
+Attack 4; Old Indian Defense 3; Bird Opening 2; Blumenfeld Countergambit 2;
+English Defense 2; St. George Defense 2; Three Knights Opening 2; Trompowsky
+Attack 2; and one line each for Amsterdam Attack, Colle System, Danish
+Gambit, Elephant Gambit, Englund Gambit, Formation, Grob Opening, King's
+Pawn Opening, Lion Defense, Marienbad System, Mikenas Defense, Owen Defense,
+Pseudo Queen's Indian Defense, Robatsch Defense and Zaire Defense.
+
+### The drawn tree after the rebuild: line 982
+
+Line 982, Alekhine Defense, is a heading of the Black family Alekhine
+Defense (30 lines, 20 learnable) at 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.c4 Nb6
+(8 plies), under the new heading 3868 "after 3…d6". Its subtree holds 15
+rows: 5 headings and 10 learnable lines. Move notation is converted from the
+stored UCI moves with the `chess` package, 1.11.2.
+
+| Line | Name after "Alekhine Defense: " | Parent | Plies | Kind | Moves added to the parent | Master games | Online games |
+|---|---|---|---:|---|---|---:|---:|
+| 982 | (Alekhine Defense) | 3868 | 8 | heading | 4.c4 Nb6 | | |
+| 984 | Exchange Variation | 982 | 12 | heading | 5.exd6 cxd6 6.Nc3 g6 | | |
+| 986 | Exchange Variation, Voronezh Variation | 984 | 16 | learnable | 7.Be3 Bg7 8.Rc1 O-O | 979 | 125,010 |
+| 985 | Exchange Variation, Karpov Variation | 984 | 20 | learnable | 7.h3 Bg7 8.Nf3 O-O 9.Be2 Nc6 10.O-O Bf5 | 334 | 25,808 |
+| 987 | Four Pawns Attack | 982 | 9 | heading | 5.f4 | | |
+| 994 | Four Pawns Attack, Trifunovic Variation | 987 | 10 | learnable | 5…Bf5 | 213 | 236,267 |
+| 3869 | after 6.fxe5 | 987 | 11 | heading (new) | 5…dxe5 6.fxe5 | | |
+| 3870 | Four Pawns Attack | 3869 | 12 | heading (new) | 6…Nc6 | | |
+| 993 | Four Pawns Attack, Tartakower Variation | 3870 | 22 | learnable | 7.Be3 Bf5 8.Nc3 e6 9.Nf3 Qd7 10.Be2 O-O-O 11.O-O Be7 | 4 | 1,911 |
+| 990 | Four Pawns Attack, Ilyin-Zhenevsky Variation | 3870 | 16 | learnable | 7.Nf3 Bg4 8.e6 fxe6 | 3 | 1,713 |
+| 991 | Four Pawns Attack, Korchnoi Variation | 3869 | 20 | learnable | 6…Bf5 7.Nc3 e6 8.Nf3 Be7 9.Be2 O-O 10.O-O f6 | 7 | 936 |
+| 988 | Four Pawns Attack, Cambridge Gambit | 987 | 10 | learnable | 5…g5 | 17 | 48,155 |
+| 989 | Four Pawns Attack, Fianchetto Variation | 987 | 10 | learnable | 5…g6 | 184 | 318,278 |
+| 996 | Modern Variation, Alekhine Gambit | 982 | 10 | learnable | 5.Nf3 Bg4 | 108 | 442,429 |
+| 1008 | Modern Variation, Vitolins Attack | 982 | 10 | learnable | 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.c4 Nb6 | 108 | 442,429 |
+
+Line 1008 reaches the position of line 996 by another move order, in which
+White's fourth move parts the routes (case 3b of CR6), so both stay
+learnable; the tree hangs it under 982 by position and it keeps its own
+moves. Before the rebuild, the Ilyin-Zhenevsky, Korchnoi and Main Line
+lines hung directly under Four Pawns Attack; now the new headings 3869 and
+3870 stand where they branch. Line 995, Hunt Variation (`… c2c4 d5b6 c4c5`),
+ended on White's 5.c5; trimmed, it ends where 982 stands, so it merged into
+982 and its moves, name and ECO code B03 are a row of `opening_line_routes`
+pointing at 982. The family's other routes are the Two Pawns Attack, Tate
+Variation and the Steiner Variation (to 959), the Balogh Variation (to 3868)
+and the Modern Variation, Panov Variation (to 1008).
+
+### Session sides on line 996
+
+Line 996, Alekhine Defense: Modern Variation, Alekhine Gambit, is 1.e4 Nf6
+2.e5 Nd5 3.d4 d6 4.c4 Nb6 5.Nf3 Bg4 (10 plies). By the side rules of
+[session sides on line 995](#session-sides-on-line-995), the player makes
+Black's 5 moves in a Black session, White's 5 in a White session and all 10
+in a Both session; the app plays the rest. It ends on Black's move, as every
+learnable line of a Black family does after CR4.
+
 ## Catalog shape and figures (2026-11-25)
+
+These numbers describe the catalog before the rebuild, which
+`backend/catalog_data/source_catalog.sqlite` keeps byte for byte (the same
+SHA-256 as below).
 
 A read-only query on 2026-11-25 supplied the numbers and rows that the page's
 drawings show. Input: `backend/tempo_demo.sqlite`, SHA-256

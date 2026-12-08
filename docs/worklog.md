@@ -2,6 +2,33 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Bring the database page up to the rebuilt catalog
+
+The owner asked to change the database pages to match the current
+database. `opening-catalog.html` still described the catalog before the
+rebuild as today's and the rebuild as not built. Its first group of
+chapters now describes `backend/tempo_demo.sqlite`: 72 families, 1,962
+lines (1,243 learnable, 719 headings), 450 routes and empty practice
+tables; five tables, parents by position, the stored `learnable` flag and
+identity by family and moves. Line 996 replaces the merged line 995 as the
+session-side example, the Alekhine tree under line 982 is drawn from the
+rebuilt catalog, and a new identity figure shows 982 keeping its ID while
+the Hunt Variation became its route. The practice-rows figure keeps the
+rows from before the rebuild, labelled so. The rebuild chapters now speak
+of the rebuild as done.
+
+The Catalog & Data record gains [catalog shape after the rebuild](topics/catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08)
+(a read-only query, no rerun) and, in decision 6, how the tool reuses
+heading IDs; its open questions and page-source sections are updated.
+`catalog_figures.py` reads both databases, checks both SHA-256 values and
+the recorded numbers, and converts moves with the `chess` package, so it
+now runs with the application interpreter.
+
+Checked: `python docs/topics/catalog-data/catalog_figures.py --check`;
+docs build with `--check` and `--check-reader`, and `lint --strict`, all
+passing; the redrawn figures viewed in a browser at 1600 px. The docs
+`check` command with the backend tests was not run; no backend code changed.
+
 ## 2026-12-08 The owner accepts the route-turn readings
 
 The owner answered "Accept all three" on the agent's three readings of the
