@@ -12,12 +12,15 @@ closest branch point by position and add headings where lines branch (CR9,
 CR10). A family left with no learnable line is not written.
 
 The tool reads the source catalog read-only and writes a new SQLite file with
-opening_families, opening_lines and opening_line_routes (CR16). It does not
-touch the app's database or its practice tables.
+opening_families, opening_lines and opening_line_routes (CR16), in the layout
+of store.CATALOG_SCHEMA. It does not touch the app's database.
 
 Run from the repository root:
 
-    python -m backend.catalog_build --source backend/tempo_demo.sqlite --out new_catalog.sqlite
+    python -m backend.catalog_build --out new_catalog.sqlite
+
+The source is backend/catalog_data/source_catalog.sqlite, the catalog before the
+rebuild; the app's own database holds the rebuilt catalog.
 
 Counts come from backend/catalog_data/masters.json and online.json, keyed by
 comma-joined UCI moves. A position missing from them stops the build unless
@@ -42,8 +45,12 @@ from pathlib import Path
 import chess
 
 from . import catalog_rules as R
+from .store import CATALOG_SCHEMA
 
 DATA = Path(__file__).with_name("catalog_data")
+# The catalog as it was before the rebuild (SHA-256 5eb848f1...), the source of every rebuild:
+# rebuilding an already rebuilt catalog would apply the rules twice.
+SOURCE = DATA / "source_catalog.sqlite"
 # The explorer writes castling as king-takes-rook; the catalog writes the king's two-square move.
 EXPLORER_CASTLING = {"e1h1": "e1g1", "e1a1": "e1c1", "e8h8": "e8g8", "e8a8": "e8c8"}
 
@@ -460,42 +467,10 @@ def build(source, masters, online):
     return out_fams, out_lines, out_routes, summary
 
 
-SCHEMA = """
-CREATE TABLE opening_families (
-    family_id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL UNIQUE,
-    family_side TEXT NOT NULL CHECK (family_side IN ('white', 'black'))
-);
-CREATE TABLE opening_lines (
-    line_id INTEGER PRIMARY KEY,
-    family_id INTEGER NOT NULL REFERENCES opening_families,
-    parent_line_id INTEGER REFERENCES opening_lines,
-    name TEXT NOT NULL,
-    eco TEXT NOT NULL,
-    moves_uci TEXT NOT NULL,
-    position TEXT NOT NULL,
-    master_games INTEGER,
-    online_games INTEGER,
-    learnable INTEGER NOT NULL CHECK (learnable IN (0, 1)),
-    UNIQUE (family_id, moves_uci)
-);
-CREATE INDEX opening_lines_family ON opening_lines (family_id);
-CREATE INDEX opening_lines_parent ON opening_lines (parent_line_id);
-CREATE TABLE opening_line_routes (
-    family_id INTEGER NOT NULL REFERENCES opening_families,
-    moves_uci TEXT NOT NULL,
-    line_id INTEGER NOT NULL REFERENCES opening_lines,
-    name TEXT NOT NULL,
-    eco TEXT NOT NULL,
-    PRIMARY KEY (family_id, moves_uci)
-);
-"""
-
-
 def write(path, families, lines, routes):
     """CR16: one SQLite file with the three catalog tables."""
     db = sqlite3.connect(path)
-    db.executescript(SCHEMA)
+    db.executescript(CATALOG_SCHEMA)
     db.executemany("INSERT INTO opening_families VALUES (?, ?, ?)",
                    [(f["id"], f["name"], f["side"]) for f in families])
     db.executemany("INSERT INTO opening_lines VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -510,7 +485,7 @@ def write(path, families, lines, routes):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--source", required=True, help="catalog to read the source lines from (read-only)")
+    ap.add_argument("--source", default=SOURCE, help="catalog to read the source lines from (read-only)")
     ap.add_argument("--out", required=True, help="new SQLite file to write; must not exist")
     ap.add_argument("--masters", default=DATA / "masters.json", help="master-games counts file")
     ap.add_argument("--online", default=DATA / "online.json", help="online-games counts file")

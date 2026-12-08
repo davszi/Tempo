@@ -1,7 +1,7 @@
 +++
 title = "The database and the catalog rebuild"
 slug = "opening-catalog"
-description = "How Tempo stores its openings and each player's practice, and a proposal, not implemented, to rebuild the opening catalog with fewer, fuller lines."
+description = "How Tempo stores its openings and each player's practice, and how the opening catalog was rebuilt with fewer, fuller lines."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "catalog-data/opening-catalog.css"]
@@ -11,20 +11,20 @@ page_css = ["build-sheet.css", "catalog-data/opening-catalog.css"]
 
 <section class="card" id="about">
 
-## One file holds the shared openings and every player's practice; rebuilding the openings is only proposed
+## One file holds the shared openings and every player's practice; since 2026-12-08 its catalog is the rebuilt one
 
-<p class="bs-lead">The first half of this page explains the database as the app uses it today; the second half explains a proposal, under discussion and not implemented, to rebuild its catalog of openings.</p>
+<p class="bs-lead">The first half of this page explains the database as it was before the rebuild of 2026-12-08; the second half explains the rebuild, whose import tool now builds the catalog the app reads.</p>
 
 <figure class="oc-figure" id="database-map">
 <!-- figure-svg: overview -->
 <div class="oc-draw"><svg class="oc-svg oc-wide" viewBox="0 0 1000 348" role="img" aria-label="The database file: two shared catalog tables, two tables of each player&#x27;s practice that refer to lines by line_id, the web app&#x27;s account tables, and the proposed additions"><title>The database file: two shared catalog tables, two tables of each player&#x27;s practice that refer to lines by line_id, the web app&#x27;s account tables, and the proposed additions</title><text x="10" y="22" font-size="14" class="m b k" fill="#39d2c0">SHARED CATALOG</text><rect x="10" y="36" width="270" height="62" fill="#121a24" stroke="#39d2c0" rx="10"/><text x="24" y="61" font-size="17" class="m h">opening_families</text><text x="24" y="84" font-size="14.5" fill="#a9b4c2">82 rows, one per family</text><rect x="10" y="112" width="270" height="62" fill="#121a24" stroke="#39d2c0" rx="10"/><text x="24" y="137" font-size="17" class="m h">opening_lines</text><text x="24" y="160" font-size="14.5" fill="#a9b4c2">2,719 rows, one per line</text><text x="365" y="22" font-size="14" class="m b k" fill="#bc8cff">ONE PLAYER&#x27;S PRACTICE</text><rect x="365" y="36" width="270" height="62" fill="#121a24" stroke="#bc8cff" rx="10"/><text x="379" y="61" font-size="17" class="m h">player_lines</text><text x="379" y="84" font-size="14.5" fill="#a9b4c2">2 rows in the seed</text><rect x="365" y="112" width="270" height="62" fill="#121a24" stroke="#bc8cff" rx="10"/><text x="379" y="137" font-size="17" class="m h">practice_events</text><text x="379" y="160" font-size="14.5" fill="#a9b4c2">34 rows in the seed</text><text x="720" y="22" font-size="14" class="m b k" fill="#a9b4c2">ACCOUNTS, WEB APP ONLY</text><rect x="720" y="36" width="270" height="62" fill="#121a24" stroke="#a9b4c2" rx="10"/><text x="734" y="61" font-size="17" class="m h">users</text><text x="734" y="84" font-size="14.5" fill="#a9b4c2">one row per account</text><rect x="720" y="112" width="270" height="62" fill="#121a24" stroke="#a9b4c2" rx="10"/><text x="734" y="137" font-size="17" class="m h">auth_sessions</text><text x="734" y="160" font-size="14.5" fill="#a9b4c2">sign-in sessions</text><rect x="720" y="188" width="270" height="62" fill="#121a24" stroke="#a9b4c2" rx="10"/><text x="734" y="213" font-size="17" class="m h">password_resets</text><text x="734" y="236" font-size="14.5" fill="#a9b4c2">password reset links</text><line x1="361" y1="67" x2="292.6" y2="129.9" stroke="#bc8cff" stroke-width="2"/><path d="M286 136L295.7 133.2L289.6 126.6z" fill="#bc8cff"/><line x1="361" y1="143" x2="295" y2="143" stroke="#bc8cff" stroke-width="2"/><path d="M286 143L295 147.5L295 138.5z" fill="#bc8cff"/><text x="322" y="104" font-size="13" class="m o" fill="#bc8cff" text-anchor="middle">line_id</text><path d="M716 67 H639" fill="none" stroke="#a9b4c2" stroke-width="1.6" stroke-dasharray="5 4"/><text x="677" y="56" font-size="13" class="m o" fill="#a9b4c2" text-anchor="middle">player_id</text><rect x="10" y="274" width="980" height="64" fill="none" stroke="#ffa657" rx="10" stroke-dasharray="6 4"/><text x="26" y="300" font-size="14" class="m b k" fill="#ffa657">PROPOSED, NOT BUILT</text><text x="26" y="323" font-size="15.5">table opening_line_routes; columns position and master_games on opening_lines; a rebuilt catalog</text></svg><svg class="oc-svg oc-narrow" viewBox="0 0 360 644" role="img" aria-label="The database file: two shared catalog tables, two tables of each player&#x27;s practice that refer to lines by line_id, the web app&#x27;s account tables, and the proposed additions"><title>The database file: two shared catalog tables, two tables of each player&#x27;s practice that refer to lines by line_id, the web app&#x27;s account tables, and the proposed additions</title><text x="8" y="18" font-size="11.5" class="m b k" fill="#39d2c0">SHARED CATALOG</text><rect x="8" y="32" width="344" height="54" fill="#121a24" stroke="#39d2c0" rx="10"/><text x="22" y="57" font-size="14.5" class="m h">opening_families</text><text x="22" y="74" font-size="12" fill="#a9b4c2">82 rows, one per family</text><rect x="8" y="94" width="344" height="54" fill="#121a24" stroke="#39d2c0" rx="10"/><text x="22" y="119" font-size="14.5" class="m h">opening_lines</text><text x="22" y="136" font-size="12" fill="#a9b4c2">2,719 rows, one per line</text><text x="8" y="178" font-size="11.5" class="m b k" fill="#bc8cff">ONE PLAYER&#x27;S PRACTICE</text><rect x="8" y="192" width="344" height="54" fill="#121a24" stroke="#bc8cff" rx="10"/><text x="22" y="217" font-size="14.5" class="m h">player_lines</text><text x="22" y="234" font-size="12" fill="#a9b4c2">2 rows in the seed</text><rect x="8" y="254" width="344" height="54" fill="#121a24" stroke="#bc8cff" rx="10"/><text x="22" y="279" font-size="14.5" class="m h">practice_events</text><text x="22" y="296" font-size="12" fill="#a9b4c2">34 rows in the seed</text><text x="8" y="338" font-size="11.5" class="m b k" fill="#a9b4c2">ACCOUNTS, WEB APP ONLY</text><rect x="8" y="352" width="344" height="54" fill="#121a24" stroke="#a9b4c2" rx="10"/><text x="22" y="377" font-size="14.5" class="m h">users</text><text x="22" y="394" font-size="12" fill="#a9b4c2">one row per account</text><rect x="8" y="414" width="344" height="54" fill="#121a24" stroke="#a9b4c2" rx="10"/><text x="22" y="439" font-size="14.5" class="m h">auth_sessions</text><text x="22" y="456" font-size="12" fill="#a9b4c2">sign-in sessions</text><rect x="8" y="476" width="344" height="54" fill="#121a24" stroke="#a9b4c2" rx="10"/><text x="22" y="501" font-size="14.5" class="m h">password_resets</text><text x="22" y="518" font-size="12" fill="#a9b4c2">password reset links</text><rect x="8" y="552" width="344" height="84" fill="none" stroke="#ffa657" rx="10" stroke-dasharray="6 4"/><text x="20" y="574" font-size="12" class="m b" fill="#ffa657">PROPOSED, NOT BUILT</text><text x="20" y="596" font-size="13">table opening_line_routes;</text><text x="20" y="616" font-size="13">position, master_games columns</text></svg></div>
 <!-- /figure-svg: overview -->
-<figcaption><strong>Figure 1.</strong> The tables in Tempo's SQLite database and what each holds. Row counts are those of the committed demo database. The dashed band is the proposal of the second half, which the code does not have. Source: <a href="catalog-data-record.html#schema">schema</a> and <a href="catalog-data-record.html#account-tables-in-the-same-database">account tables</a> in the catalog record, <a href="catalog-rebuild-proposal.html#5-proposed-schema-additions">proposed schema additions</a>; drawn by <a href="../topics/catalog-data/catalog_figures.py">catalog_figures.py</a>.</figcaption>
+<figcaption><strong>Figure 1.</strong> The tables in Tempo's SQLite database and what each holds. Row counts are those of the catalog before the rebuild, `source_catalog.sqlite`. The dashed band is the rebuild of the second half, which the app has used since 2026-12-08. Source: <a href="catalog-data-record.html#schema">schema</a> and <a href="catalog-data-record.html#account-tables-in-the-same-database">account tables</a> in the catalog record, <a href="catalog-rebuild-proposal.html#5-proposed-schema-additions">proposed schema additions</a>; drawn by <a href="../topics/catalog-data/catalog_figures.py">catalog_figures.py</a>.</figcaption>
 </figure>
 
 Tempo teaches chess openings and then decides which one a player should practise next. To do that it needs two kinds of data. The **catalog** is the list of openings that can be learned; it is the same for every player. The **practice data** records, for one player, which lines they have learned, every move they tried and when each line is due for review. <a href="#database-map">Figure 1</a> shows both, side by side, in one SQLite file. The app's account tables live in the same file when the web app runs.
 
-Everything up to the chapter on [catalog updates](#identity) describes what the code does today, at the state the [catalog record](catalog-data-record.html) documents. From the chapter on [what the analysis found](#findings) on, the page explains the [catalog rebuild proposal](catalog-rebuild-proposal.html), whose [scope](catalog-rebuild-proposal.html#1-scope) changes catalog decisions 6 to 8: it would trim, merge, regroup and extend the catalog's lines, add two columns and one table, and build the catalog with a reusable import tool. None of that is implemented. The owner has decided some of its parts and asked for the tool "but don't implement it yet"; the [last chapter](#decisions) lists what is decided and what is open. The proposal states what the rebuilt catalog must do as sixteen requirements, CR1 to CR16. Each of them is stated in full in the chapter it belongs to, with a line from today's catalog as its example, so this page alone explains how the rebuilt catalog would shape its lines. Chapters and figures of the proposal say "proposed" where they describe it.
+Everything up to the chapter on [catalog updates](#identity) describes the catalog before the rebuild, kept as `backend/catalog_data/source_catalog.sqlite`, and the rules the code followed for it; the [catalog record](catalog-data-record.html) documents what changed on 2026-12-08. From the chapter on [what the analysis found](#findings) on, the page explains the [catalog rebuild proposal](catalog-rebuild-proposal.html), whose [scope](catalog-rebuild-proposal.html#1-scope) changes catalog decisions 6 to 8: it would trim, merge, regroup and extend the catalog's lines, add two columns and one table, and build the catalog with a reusable import tool. None of that is implemented. The owner has decided some of its parts and asked for the tool "but don't implement it yet"; the [last chapter](#decisions) lists what is decided and what is open. The proposal states what the rebuilt catalog must do as sixteen requirements, CR1 to CR16. Each of them is stated in full in the chapter it belongs to, with a line from today's catalog as its example, so this page alone explains how the rebuilt catalog would shape its lines. Chapters and figures of the proposal say "proposed" where they describe it.
 
 </section>
 
@@ -231,7 +231,7 @@ Two more counts describe the tree. 394 headings have exactly one child. In 544 p
 
 <section class="card" id="requirements">
 
-## Proposed: an import tool would build the catalog, and sixteen requirements say how
+## An import tool builds the catalog, and sixteen requirements say how
 
 <p class="bs-lead">Under the proposal a reusable import tool builds the catalog: it checks every line's moves, then, family by family, shapes the lines and their tree, decides which lines stay and writes the database; requirements CR1 to CR16 say what each step must do.</p>
 
@@ -273,7 +273,7 @@ The extension values are the owner's choice of 2026-12-01; the two shares were a
 
 <section class="card" id="trim-merge">
 
-## Proposed: trim the opponent's last move, then merge lines that add nothing
+## Trim the opponent's last move, then merge lines that add nothing
 
 <p class="bs-lead">Under CR4 to CR8, a line that ends on the opponent's move loses that move, and a line that a longer line of its family covers is merged into it, keeping its moves and its name, unless the opponent could force the player onto moves they have not practised.</p>
 
@@ -313,7 +313,7 @@ Across the catalog, trim and merge remove 505 of the 1,889 learnable lines and l
 
 <section class="card" id="position-parents">
 
-## Proposed: parents by position, and headings where lines branch
+## Parents by position, and headings where lines branch
 
 <p class="bs-lead">Under CR9 and CR10, a line's parent is found by the position it passes through rather than by its exact moves, and a new heading row is added wherever lines split and no stored line ends.</p>
 
@@ -337,7 +337,7 @@ Across the catalog, the new tree has 412 new headings and 110 positions reached 
 
 <section class="card" id="master-games">
 
-## Proposed: a line stays when master or online games play it enough for its length
+## A line stays when master or online games play it enough for its length
 
 <p class="bs-lead">Each line left after trim and merge gets the master games and the online games that reach its end; CR12 keeps, extends or drops it by comparing those counts with a typical line of the same length, and CR13 says how far a short line grows.</p>
 
@@ -396,7 +396,7 @@ Two alternatives were tested on the 136 lines marked for extension. A fixed targ
 
 <section class="card" id="results">
 
-## The rebuild would leave 1,245 learnable lines of today's 1,889
+## The rebuild leaves 1,245 learnable lines of the 1,889 before it
 
 <p class="bs-lead">Run on the seed catalog with every accepted rule, the rebuild turns 1,889 learnable lines in 82 families into 1,245 in 72, none shorter than 5 own moves, with a median of 6.</p>
 
@@ -521,9 +521,9 @@ After trim and merge 27 lines remain; CR12 drops 2 that neither database plays e
 
 <section class="card" id="schema-tool">
 
-## A reusable import tool builds the catalog with four new columns and one table; the app does not use it yet
+## A reusable import tool builds the catalog with four new columns and one table, and the app reads it
 
-<p class="bs-lead">The rebuilt catalog adds a position, master and online game counts and a learnable flag to each line, keeps moves unique within a family only, and stores the routes and names of merged lines; the import tool, built on 2026-12-08, writes it as a new file that the app does not read yet.</p>
+<p class="bs-lead">The rebuilt catalog adds a position, master and online game counts and a learnable flag to each line, keeps moves unique within a family only, and stores the routes and names of merged lines; the import tool, built on 2026-12-08, writes it as a new file, which the app has read since 2026-12-08.</p>
 
 <figure class="oc-figure" id="schema-additions">
 <!-- figure-svg: schema-additions -->
@@ -550,7 +550,7 @@ After trim and merge 27 lines remain; CR12 drops 2 that neither database plays e
 <figcaption><strong>Figure 24.</strong> The import tool, <code>backend/catalog_build.py</code>, built on 2026-12-08. Source: <a href="catalog-rebuild-proposal.html#6-the-import-tool">proposal, section 6</a>; diagram authored in this page.</figcaption>
 </figure>
 
-<a href="#import-tool">Figure 24</a> shows the tool. It runs with `python -m backend.catalog_build --source backend/tempo_demo.sqlite --out new_catalog.sqlite`, reads the current catalog without changing it and never overwrites a file. Its settings and joke list sit in one place, `backend/catalog_rules.py`, and the master and online counts are committed as data files, so a rebuild needs no network; `--fetch` adds a missing position, the online ones with a personal token. It uses the `chess` package for legality, move names and positions. On the seed catalog it gives 1,243 learnable lines in 72 families, median 6 own moves, none under 5, against the analysis's 1,245: it applies the move-order split of CR6 in its first merge, where the analysis restored the case-3b lines afterwards, so a few lines merge differently. Fourteen tests check the requirements' examples. The app still reads today's catalog; switching it to the new file is a separate step that also changes how the app finds learnable lines and clears the practice tables (CR15).
+<a href="#import-tool">Figure 24</a> shows the tool. It runs with `python -m backend.catalog_build --source backend/tempo_demo.sqlite --out new_catalog.sqlite`, reads the current catalog without changing it and never overwrites a file. Its settings and joke list sit in one place, `backend/catalog_rules.py`, and the master and online counts are committed as data files, so a rebuild needs no network; `--fetch` adds a missing position, the online ones with a personal token. It uses the `chess` package for legality, move names and positions. On the seed catalog it gives 1,243 learnable lines in 72 families, median 6 own moves, none under 5, against the analysis's 1,245: it applies the move-order split of CR6 in its first merge, where the analysis restored the case-3b lines afterwards, so a few lines merge differently. Fourteen tests check the requirements' examples. Since 2026-12-08 the app reads the catalog the tool builds: `backend/tempo_demo.sqlite` holds it, the database before the switch is kept as `backend/catalog_data/source_catalog.sqlite`, the practice tables were cleared (CR15), and the app takes learnability from the `learnable` column. An older database the app opens is upgraded to the new columns without losing its data, but keeps its old lines. Repeating does not yet play a line's stored routes in turn.
 
 </section>
 
@@ -570,7 +570,7 @@ After trim and merge 27 lines remain; CR12 drops 2 that neither database plays e
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Schema additions; repertoires not kept</b><span>2026-12-01: "i agree this should be done"; "don't care about a player's existing repertoire". Anyone with progress in a replaced database loses it.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>A reusable import tool, not built yet</b><span>2026-12-01: "good idea"; 2026-12-02: "Reusable import tool, but don't implement it yet".</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Mixed CR12, online extension</b><span>2026-12-08: "Accept as tested". A line is kept when it reaches 5% of the typical count for lines of its length in master or online games without bullet; joke names need 10%; there is no "kept for review". Short lines extend along online moves where master games run out, and are dropped when they cannot reach 5 own moves. With the full run the catalog has 1,245 learnable lines in 72 families, median 6 own moves.</span></div>
-<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>The import tool</b><span>2026-12-08: "build the import tool now". Built as a tool that writes a new catalog file, with the <code>chess</code> package and a <code>learnable</code> column, as the owner chose. The app does not read it yet.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>The import tool</b><span>2026-12-08: "build the import tool now". Built as a tool that writes a new catalog file, with the <code>chess</code> package and a <code>learnable</code> column, as the owner chose. Since 2026-12-08 the app reads the rebuilt catalog; the practice data was cleared and the database before the switch is kept.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>What the full run found</b><span>2026-12-08: the 18 case-3b lines stay learnable inside the tree; moves are unique per family, for the four pairs of lines in different families with the same moves; the ten families left with no line are dropped. A <code>learnable</code> column marks the 18 lines.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Family side only</b><span>2026-12-07: "option B use family side only". Progress stays one schedule per player and line; a player cannot build a repertoire from the other side.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Requirements accepted, except CR12</b><span>2026-12-07: "I agree with everything, other than CR12", including the split of CR6 by case and the table of routes.</span></div>

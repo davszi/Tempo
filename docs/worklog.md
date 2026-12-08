@@ -2,6 +2,37 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-08 Switch the app to the rebuilt catalog
+
+The owner asked to switch the app to the new catalog, "backing up first",
+and chose to leave Repeating's route turns for the next step. The database
+before the switch (SHA-256 `5eb848f1...`) was copied outside the repository
+and is kept in it as `backend/catalog_data/source_catalog.sqlite`, the
+import tool's default source; the analysis and the database page's figures
+read it. `backend/tempo_demo.sqlite` now holds the tool's catalog: 72
+families, 1,962 lines, 1,243 learnable, 450 routes, empty practice tables
+(CR15); SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`.
+`backend/store.py` gains the rebuilt schema (`position`, both game counts,
+`learnable`, moves unique per family, `opening_line_routes`), takes
+learnability from the `learnable` column, upgrades an older catalog in place
+without losing data, and `add_line` links only the line it adds. The tool
+writes with the store's schema, `hosting.py` copies the new columns and the
+routes into a new hosted database, and the heading refusal now says the line
+is a heading. The Catalog & Data record (status, decisions 6 to 9, schema,
+implementation, storage), the proposal, `OPEN.md`, the project context, the
+ML notes, the App & Practice error table, the analysis record's commands and
+the database page state it.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (75 tests, 9
+new for the switch); the analysis scripts rerun from the kept catalog write
+their tracked outputs unchanged; a new hosted database gets the same 72
+families, 1,962 lines and 450 routes; in a browser on a copy of the new
+database, the API returns 1,962 lines with 1,243 learnable, the Caro-Kann
+shows 39 lines to learn with no console error, a learnable line inside the
+tree starts a lesson and a heading is refused; `npm run build`;
+`catalog_figures.py --check`; `docsite.py build`, `build --check-reader` and
+`lint --strict` (with `PYTHONUTF8=1`).
+
 ## 2026-12-08 Build the catalog import tool
 
 The owner asked to build the import tool and chose, of the agent's

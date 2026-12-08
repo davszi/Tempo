@@ -35,16 +35,23 @@ by the masters explorer and do carry them, as in `6.Bb5+`.
 
 ## Reproduce
 
+Since 2026-12-08 `backend/tempo_demo.sqlite` holds the rebuilt catalog. The
+seed catalog every run below read is kept, byte for byte (SHA-256
+`5eb848f1...`), as `backend/catalog_data/source_catalog.sqlite`; give that
+path wherever a run section names `backend/tempo_demo.sqlite`.
+Rerun from it on 2026-12-08, `findings.py` and `rebuild.py` gave the same
+outputs except the `source` field, which names the path given.
+
 From the repository root, with Python 3.14.0 and no packages beyond the
 standard library:
 
 ```
-python docs/topics/catalog-data/evidence/rebuild-analysis/findings.py backend/tempo_demo.sqlite
-python docs/topics/catalog-data/evidence/rebuild-analysis/rebuild.py backend/tempo_demo.sqlite
+python docs/topics/catalog-data/evidence/rebuild-analysis/findings.py backend/catalog_data/source_catalog.sqlite
+python docs/topics/catalog-data/evidence/rebuild-analysis/rebuild.py backend/catalog_data/source_catalog.sqlite
 python docs/topics/catalog-data/evidence/rebuild-analysis/classify.py
 python docs/topics/catalog-data/evidence/rebuild-analysis/extend.py
-python docs/topics/catalog-data/evidence/rebuild-analysis/transpositions.py backend/tempo_demo.sqlite
-python docs/topics/catalog-data/evidence/rebuild-analysis/split_cards.py backend/tempo_demo.sqlite
+python docs/topics/catalog-data/evidence/rebuild-analysis/transpositions.py backend/catalog_data/source_catalog.sqlite
+python docs/topics/catalog-data/evidence/rebuild-analysis/split_cards.py backend/catalog_data/source_catalog.sqlite
 python docs/topics/catalog-data/evidence/rebuild-analysis/classify.py cards_split.json _split
 python docs/topics/catalog-data/evidence/rebuild-analysis/extend.py cards_split.json _split
 ```

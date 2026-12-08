@@ -259,7 +259,7 @@ delegate to Python's static-file handler; its errors need not be JSON.
 |---|---|
 | Missing required field, wrong callable argument type, malformed JSON/UUID or rejected size/content type | 400, caught `KeyError`, `TypeError` or `ValueError`; messages come from the exception |
 | Unknown line | 404, `Unknown opening line` |
-| Learning a non-leaf heading | 400, `This line is extended by longer lines; learn one of those instead` |
+| Learning a heading (a line the catalog marks `learnable` 0) | 400, `This line is a heading; learn one of the lines below it instead` |
 | Direct review outside this player's repertoire | 404, `This line is not in your repertoire` |
 | Session absent, replaced, completed or ID belongs to another player | 404, `Unknown or closed practice session` |
 | Side unavailable for line, or choosing side twice | 400, `This line cannot be played from the selected side` / `The review is not waiting for a side` |

@@ -1,8 +1,12 @@
 # Proposal: rebuild the opening catalog with fewer, fuller lines
 
-Status: proposal under discussion. Nothing here is implemented. The owner
-asked on 2026-12-02 for a reusable import tool "but don't implement it yet"
-and for a page that explains the database. The owner's decisions so far are
+Status: implemented on 2026-12-08, except that Repeating does not yet play a
+line's stored routes in turn. The import tool (section 6) builds the
+catalog, and since 2026-12-08 the app reads it from `backend/tempo_demo.sqlite`;
+the catalog before the rebuild is kept as
+`backend/catalog_data/source_catalog.sqlite`. The owner asked on 2026-12-02
+for a reusable import tool "but don't implement it yet" and for a page that
+explains the database. The owner's decisions so far are
 listed in [section 7](#7-decisions); everything else is the agent's proposal
 until the owner accepts it in words.
 
@@ -584,7 +588,11 @@ when its moves are unchanged.
 ## 6. The import tool
 
 Built on 2026-12-08 at the owner's request ("build the import tool now"),
-as a tool that writes a new catalog file; the app does not use it yet. The
+as a tool that writes a new catalog file. The same day the owner asked to
+switch the app to it, "backing up first": `backend/tempo_demo.sqlite` now holds
+the tool's catalog (SHA-256
+`5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`), with
+empty practice tables (CR15). The
 [capability map](../CAPABILITY_MAP.md#capabilities) lists it as `exists`.
 
 - **Code:** [`backend/catalog_build.py`](../../backend/catalog_build.py),
@@ -594,7 +602,10 @@ as a tool that writes a new catalog file; the app does not use it yet. The
   [`backend/tests/test_catalog_build.py`](../../backend/tests/test_catalog_build.py),
   143 lines against 200, 14 tests on the requirements' examples.
 - **Run**, from the repository root:
-  `python -m backend.catalog_build --source backend/tempo_demo.sqlite --out new_catalog.sqlite`.
+  `python -m backend.catalog_build --out new_catalog.sqlite`; the source
+  defaults to `backend/catalog_data/source_catalog.sqlite`, the catalog
+  before the rebuild, because rebuilding the rebuilt catalog would apply the
+  rules twice.
   It reads the source read-only, refuses to overwrite an existing file and
   prints a summary; `--summary` also writes it to a file.
 - **Input:** the current catalog's lines (owner's decision of 2026-12-07).
@@ -775,6 +786,16 @@ details:
   `backend/tempo_demo.sqlite` with today's schema; switching it is a
   separate step.
 
+- **The app is switched to the rebuilt catalog, backing up first.**
+  2026-12-08, the owner: "switch the app to the new catalog, backing up
+  first", then chose to switch first and build the route turns of
+  Repeating as the next step. The database before the switch is backed up
+  outside the repository and kept in it as
+  `backend/catalog_data/source_catalog.sqlite`; an older database the
+  backend opens is upgraded to the new columns without losing data.
+  Weakness: the demo database's practice data is cleared, and an older
+  database keeps its old lines until it is replaced.
+
 ## 8. Open questions
 
 - Section 4 and the drawn trees are from the masters-only CR12. The mixed
@@ -788,8 +809,6 @@ details:
   are unique per family; and the ten families left with no learnable line
   are dropped, which leaves 72 families. No design choice is open; section 4
   holds the result.
-- Switching the app to a catalog the tool writes: `backend/store.py` reads
-  the unique `moves_uci`, learnability from children and no routes; it
-  needs `UNIQUE (family_id, moves_uci)`, the `learnable` column and the
-  routes for Repeating (section 5), and CR15 clears the practice tables.
-  Not started.
+- Repeating plays a line's case-1 routes in turn, counted from completed
+  reviews (decided, section 7): not built. The app stores the routes in
+  `opening_line_routes` but does not read them.

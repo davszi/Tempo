@@ -12,10 +12,22 @@ evidence within this topic, not a separate current subsystem.
 practice lifecycle. [Architecture](../system-architecture/system-architecture.md)
 owns runtime coordination; [Synthetic Players](../synthetic-clients/record.md)
 owns simulated consumers. Catalog content is shared; per-player repertoire
-and practice events remain separate. No current reproducible upstream-import
-command is implemented in this checkout.
+and practice events remain separate. Since 2026-12-08 the catalog the app
+reads is built by the import tool `backend/catalog_build.py` from the catalog
+before the rebuild, kept as `backend/catalog_data/source_catalog.sqlite`; the
+[catalog rebuild proposal](../../open/catalog-rebuild.md) holds its rules
+CR1 to CR16.
 
 ## Status
+
+**The rebuilt catalog since 2026-12-08.** At the owner's request the app now
+reads the catalog the import tool builds: 72 families, 1,962 lines, 1,243 of
+them learnable and 719 headings, and 450 routes of merged lines. The rebuild
+cleared the demo database's 2 learned lines and 34 practice events (CR15);
+the database before the switch is kept outside the repository by the owner
+and, byte for byte, as `backend/catalog_data/source_catalog.sqlite`.
+Decisions 6 to 9 below record what changed. Repeating does not yet play a
+line's stored routes in turn; that is the next step.
 
 Implemented in the backend and frontend Learning flow; see
 [implementation](#implementation). The catalog review was recorded on
@@ -149,6 +161,15 @@ names are not unique, so the key would be the move sequence again.
 The repository has no catalog import script yet; this rule applies to the
 first one.
 
+**Changed on 2026-12-08.** A line's identity is its family and its moves:
+`UNIQUE (family_id, moves_uci)` replaces the unique `moves_uci`, because
+trimming inside each family gives four pairs of lines in different families
+the same moves (owner's decision). The rebuild wrote the catalog afresh once
+(CR15); the import tool keeps the source line's `line_id` for every line it
+keeps, gives new headings new IDs above the source's, and stores each merged
+line's moves in `opening_line_routes` with the line it merged into, so a
+later import maps them back instead of adding them.
+
 ### 7. Lines form a tree through `parent_line_id`
 
 `opening_lines` gains a nullable `parent_line_id`: the longest other line of
@@ -171,6 +192,13 @@ example Pterodactyl Defense lines under Modern Defense.
 **Rejected for now:** a full move tree that stores each position once (7,843
 distinct move prefixes against 32,511 stored moves). It would change the
 scheduler and practice logic and is only worth it for per-move learning.
+
+**Changed on 2026-12-08.** The import tool sets `parent_line_id` by position
+(CR9): a line hangs under the closest branch point on its route, so lines
+that reach one position by different move orders share a parent, and a
+heading row stands where lines branch (CR10). The backend no longer
+recomputes every parent from move prefixes; `Store.add_line` links only the
+line it adds, by prefix, as described under [the schema](#opening_lines-10-fields).
 
 ### 8. Only subvariations can be learned
 
@@ -204,6 +232,16 @@ exceptions and can drift from the tree.
 **Trade-off accepted:** a player can no longer learn a short heading line,
 such as the Najdorf with 6.Bg5, on its own before its subvariations.
 
+**Changed on 2026-12-08: learnability is stored.** The rebuilt catalog keeps
+18 case-3b lines learnable although lines hang below them (owner's decision),
+so "no line below it" no longer decides it. `opening_lines.learnable` holds
+1 for a line a player can learn and 0 for a heading; the import tool sets it
+and `LEARNABLE` in `backend/store.py` is now `o.learnable = 1`. The
+`is_playable` flag rejected above is in effect adopted, for the reason it was
+rejected: an exception the tree cannot express. In the rebuilt catalog 1,243
+lines can be learned, 16 of them with lines below them, and 719 are
+headings.
+
 ### 9. Older databases are upgraded when the backend starts
 
 `Store` rebuilds the two opening tables when it opens a database in an older
@@ -226,6 +264,16 @@ keeps their data.
 **Rejected:** a one-off script that rewrites only the committed database and a
 `Store` that refuses older layouts.
 
+**Added on 2026-12-08.** A catalog in the layout before the rebuild, without
+the `learnable` column, is moved to the rebuilt layout when the backend opens
+it: every row and line ID is kept, the new `position`, `master_games` and
+`online_games` stay empty, `learnable` is set by the rule before the rebuild,
+and moves become unique per family. Practice history and progress are kept.
+The new table is built under another name and renamed into place, so the
+practice tables' references stay on `opening_lines`. This upgrade does not
+rebuild the catalog's content: only the committed demo database holds the
+rebuilt catalog.
+
 ## Schema
 
 ## opening_families (3 fields)
@@ -236,9 +284,9 @@ keeps their data.
 | `name` | Unique family name, such as Sicilian Defense. Accepted and Declined lines belong to their gambit's family, such as Queen's Gambit. |
 | `family_side` | Side the family belongs to: `white` or `black`. Required. |
 
-## opening_lines (6 fields)
+## opening_lines (10 fields)
 
-One row per opening line. Each line contains moves for both colors.
+One row per opening line or heading. Each line contains moves for both colors.
 
 | Field | What it stores |
 |---|---|
@@ -247,11 +295,28 @@ One row per opening line. Each line contains moves for both colors.
 | `parent_line_id` | Reference to `opening_lines.line_id`: the longest other line of the same family whose moves start this line. Empty when there is none. |
 | `name` | Full name of the opening line. Several lines can share a name. |
 | `eco` | Lichess opening classification code. Multiple lines can share a code. |
-| `moves_uci` | Unique ordered move sequence for White and Black in UCI notation. The line's permanent identity. |
+| `moves_uci` | Ordered move sequence for White and Black in UCI notation, unique within its family. With the family, the line's permanent identity. |
+| `position` | The position after the last move, in FEN without the move counters. Set by the import tool; empty in an upgraded older catalog. |
+| `master_games` | Games in the Lichess masters database that reach that position, from the counts the import used. Empty for most headings and in an upgraded older catalog. |
+| `online_games` | The same in the Lichess online database, without bullet. |
+| `learnable` | 1 for a line a player can learn, 0 for a heading. |
 
-A line can be learned only when no other line names it as `parent_line_id`. This is derived, not stored; `LEARNABLE` in `backend/store.py` holds the condition. Learning a line that other lines extend is refused, and only learnable lines can join a repertoire. A line already in a player's repertoire stays reviewable if the catalog later gains a longer line.
+A line can be learned only when the catalog marks it `learnable`; `LEARNABLE` in `backend/store.py` holds the condition. Learning a heading is refused, and only learnable lines can join a repertoire. A line already in a player's repertoire stays reviewable if it later becomes a heading.
 
-`Store.add_line` takes moves in UCI; convert PGN first. It inserts a line or, when the moves already exist, updates that line's family, name and ECO code and keeps its `line_id`. A new family needs a side. After every change it recomputes `parent_line_id` for the catalog. The family side is separate from the side selected for a practice session.
+`Store.add_line` takes moves in UCI; convert PGN first. It inserts a line or, when its family already has the moves, updates that line's name and ECO code and keeps its `line_id`. A new family needs a side. The new line hangs under the longest line of its family it extends and takes over the longer lines that extended that line; other parents stay as the import tool set them. The new line is learnable when nothing hangs under it, and its parent becomes a heading. The family side is separate from the side selected for a practice session.
+
+## opening_line_routes (5 fields)
+
+One row per line the rebuild merged into another (CR8). The primary key is `(family_id, moves_uci)`.
+
+| Field | What it stores |
+|---|---|
+| `family_id` | The merged line's family. |
+| `moves_uci` | The merged line's own moves, as stored before the rebuild. |
+| `line_id` | The line or heading it merged into. |
+| `name`, `eco` | The merged line's name and ECO code, for search and display. |
+
+The app does not read this table yet; Repeating is to play a line's case-1 routes in turn, counted from completed reviews (proposal, section 7).
 
 Startup migration is specified under [decision 9](#9-older-databases-are-upgraded-when-the-backend-starts).
 
@@ -308,6 +373,15 @@ operations preserve existing line IDs.
 | `opening_lines.name` | `TEXT` | required (NOT NULL) |
 | `opening_lines.eco` | `TEXT` | required (NOT NULL) |
 | `opening_lines.moves_uci` | `TEXT` | required (NOT NULL) |
+| `opening_lines.position` | `TEXT` | nullable |
+| `opening_lines.master_games` | `INTEGER` | nullable |
+| `opening_lines.online_games` | `INTEGER` | nullable |
+| `opening_lines.learnable` | `INTEGER` | required (NOT NULL), default 1, 0 or 1 |
+| `opening_line_routes.family_id` | `INTEGER` | required (NOT NULL) |
+| `opening_line_routes.moves_uci` | `TEXT` | required (NOT NULL) |
+| `opening_line_routes.line_id` | `INTEGER` | required (NOT NULL) |
+| `opening_line_routes.name` | `TEXT` | required (NOT NULL) |
+| `opening_line_routes.eco` | `TEXT` | required (NOT NULL) |
 | `practice_events.event_id` | `INTEGER` | generated integer primary key |
 | `practice_events.player_id` | `TEXT` | required (NOT NULL) |
 | `practice_events.line_id` | `INTEGER` | required (NOT NULL) |
@@ -335,10 +409,11 @@ constraints are described under Storage operations and constraints.
 
 | Path | What it does |
 |---|---|
-| `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` is decision 9; `add_line` upserts on `moves_uci` (decision 6) |
+| `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7 for the oldest layouts and `link_new_line` for an added line; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` and `Store._add_rebuild_columns` are decision 9; `add_line` upserts on the family and its moves (decision 6) |
+| `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings and its inputs: the catalog before the rebuild (`source_catalog.sqlite`) and the master and online counts |
 | `backend/practice_controller.py`, `backend/ml_controller.py` | Refuse heading lines in Learning and in a new repertoire entry |
 | `backend/demo.py` | Picks the first learnable line for the terminal demo |
-| `backend/tempo_demo.sqlite` | Upgraded by decision 9: 82 families (43 white, 39 black), 2,719 lines, practice data unchanged |
+| `backend/tempo_demo.sqlite` | Since 2026-12-08 the rebuilt catalog: 72 families, 1,962 lines (1,243 learnable), 450 routes, no practice data; SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`. Until then: upgraded by decision 9, 82 families (43 white, 39 black), 2,719 lines |
 | `frontend/src/lib/learning.ts` | `distinguishingMoves` labels same-name lines from the move where they first differ, for example "7…Be6 8.f3" (decision 5) |
 | `frontend/src/lib/catalog.ts`, `frontend/src/components/LearnPage.tsx`, `frontend/src/components/FamilyPage.tsx`, `frontend/src/lib/practiceApi.ts` | Group the API catalog into families and show learnable lines with distinguishing moves; related lessons use shared opening plies |
 
@@ -346,7 +421,8 @@ The former `ml/ml_1000bots/openings/` workflow read separate CSV files and kept
 `side_in_games` there. That folder was removed on 2026-11-14 and is retrievable
 at `825e9d8`; it is not a current implementation path. The package generator's
 `ml/tempo_ml/catalog.py` reads every database line and uses `family_side`; it
-does not apply the app's leaf-only Learning restriction. Historical
+does not apply the app's Learning restriction, so since 2026-12-08 it reads
+the rebuilt catalog's headings as well as its learnable lines. Historical
 game-evidence sources belong to the [opening library record](provenance.md).
 `backend/synthetic_clients.py` reads the new tables unchanged; with
 `--one-line-per-family` it now draws from 82 families instead of 91.
@@ -645,14 +721,16 @@ These are implementation facts, not new runtime or migration test results.
   or rolls back on an exception, and always closes. No WAL, backup policy,
   retention policy or application-level busy retry is configured here.
 - Construction creates missing tables. Recognized legacy layouts trigger the
-  transactional rebuild described in decision 9. This is a specific layout
+  transactional rebuild described in decision 9, and a catalog without the
+  `learnable` column gets the upgrade added to decision 9 on 2026-12-08. This is a specific layout
   detector, not a general schema-version migration framework. Migration turns
   foreign-key enforcement off on that connection, then checks all references
   before committing. `run_statements` avoids `executescript`'s implicit commit.
 - `Store.add_line` normalizes whitespace and rejects empty moves. It accepts
   UCI text without validating chess legality. It folds family suffixes, creates
-  a missing family using `family_side`, upserts on the unique move sequence,
-  and recomputes all parent links inside the write transaction. For an existing
+  a missing family using `family_side`, upserts on the family and its moves,
+  and links only the added line (since 2026-12-08; before, it recomputed all
+  parent links). For an existing
   family, a supplied side does not update the stored family side. This API
   offers no deletion, family relabel or PGN-import operation.
 - `family_side` first uses the Queen's Gambit, Benko Gambit and Four Knights
@@ -668,7 +746,8 @@ These are implementation facts, not new runtime or migration test results.
   completion history in insertion/event-ID order. Recall and stability are
   derived later by the runtime, not stored as extra columns. `add_event`
   serializes supplied timestamps to UTC ISO text with microseconds.
-- Family names and ordered move strings are unique. Catalog name and ECO are
+- Family names are unique, and ordered move strings are unique within a
+  family (since 2026-12-08; before, across the catalog). Catalog name and ECO are
   required, with no uniqueness constraint on either. The four store tables
   include no players or accounts table: `player_id` is required text, and
   `(player_id, line_id)` is the progress primary key. The HTTP layer's UUID

@@ -147,7 +147,7 @@ class PracticeController:
             if line is None:
                 raise LookupError("Unknown opening line")
             if mode == "learning" and not is_learnable(db, line_id):
-                raise ValueError("This line is extended by longer lines; learn one of those instead")
+                raise ValueError("This line is a heading; learn one of the lines below it instead")
 
         session_id = uuid4().hex
         session = Session(player_id, line_id, mode, line["name"], tuple(line["moves_uci"].split()))

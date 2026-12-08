@@ -3,7 +3,7 @@
 
 Two inputs:
 
-- Today's catalog: `backend/tempo_demo.sqlite`, read read-only (SQLite URI
+- The catalog before the rebuild: `backend/catalog_data/source_catalog.sqlite`, read read-only (SQLite URI
   `mode=ro`); its SHA-256 is checked against the identity recorded in
   `catalog-data.md` and the numbers the record states are asserted.
 - The rebuild proposal: the outputs of the rebuild analysis in
@@ -55,7 +55,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / ".docs-kit" / "tooling"))
 from figure_themes import DARK as C  # noqa: E402
 
-DB = ROOT / "backend" / "tempo_demo.sqlite"
+# The catalog before the rebuild of 2026-12-08; the app's own database holds the rebuilt one.
+DB = ROOT / "backend" / "catalog_data" / "source_catalog.sqlite"
 PAGE = Path(__file__).with_name("index.md")
 EVIDENCE = Path(__file__).with_name("evidence") / "rebuild-analysis"
 DRAWN = ("Caro-Kann Defense", "Scotch Game")

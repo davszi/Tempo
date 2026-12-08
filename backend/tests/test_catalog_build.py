@@ -1,7 +1,8 @@
 """The catalog import tool against the requirements CR1 to CR16 (docs/open/catalog-rebuild.md).
 
-The full build reads backend/tempo_demo.sqlite read-only and the committed
-counts in backend/catalog_data/, makes no network request and writes only
+The full build reads the catalog before the rebuild,
+backend/catalog_data/source_catalog.sqlite, read-only and the committed counts
+in backend/catalog_data/, makes no network request and writes only
 into a temporary folder.
 """
 import contextlib
@@ -15,7 +16,7 @@ from pathlib import Path
 from backend import catalog_build as cb
 from backend import catalog_rules as R
 
-SEED = Path(__file__).resolve().parents[1] / "tempo_demo.sqlite"
+SEED = cb.SOURCE
 
 
 def build_to(path):

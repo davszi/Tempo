@@ -28,11 +28,25 @@ CREATE TABLE IF NOT EXISTS opening_lines (
     parent_line_id INTEGER REFERENCES opening_lines,
     name TEXT NOT NULL,
     eco TEXT NOT NULL,
-    moves_uci TEXT NOT NULL UNIQUE
+    moves_uci TEXT NOT NULL,
+    position TEXT,
+    master_games INTEGER,
+    online_games INTEGER,
+    learnable INTEGER NOT NULL DEFAULT 1 CHECK (learnable IN (0, 1)),
+    UNIQUE (family_id, moves_uci)
 );
 
 CREATE INDEX IF NOT EXISTS opening_lines_family ON opening_lines (family_id);
 CREATE INDEX IF NOT EXISTS opening_lines_parent ON opening_lines (parent_line_id);
+
+CREATE TABLE IF NOT EXISTS opening_line_routes (
+    family_id INTEGER NOT NULL REFERENCES opening_families,
+    moves_uci TEXT NOT NULL,
+    line_id INTEGER NOT NULL REFERENCES opening_lines,
+    name TEXT NOT NULL,
+    eco TEXT NOT NULL,
+    PRIMARY KEY (family_id, moves_uci)
+);
 """
 
 PRACTICE_SCHEMA = """
@@ -67,8 +81,9 @@ CREATE INDEX IF NOT EXISTS practice_events_player ON practice_events (player_id,
 CREATE INDEX IF NOT EXISTS player_lines_due ON player_lines (player_id, next_review_at);
 """
 
-# A line can be learned when no other line extends it.
-LEARNABLE = "NOT EXISTS (SELECT 1 FROM opening_lines AS c WHERE c.parent_line_id = o.line_id)"
+# A line can be learned when the catalog marks it learnable: the import tool (catalog_build.py) sets the flag,
+# and an older catalog gets it from "no other line extends it" when it is upgraded.
+LEARNABLE = "o.learnable = 1"
 
 
 def timestamp(value):
@@ -120,6 +135,31 @@ def link_parents(db):
     db.executemany("UPDATE opening_lines SET parent_line_id = ? WHERE line_id = ?", updates)
 
 
+def link_new_line(db, family_id, line_id, moves):
+    """Hang one line under the longest line of its family it extends; adopt the longer lines it starts."""
+    rows = db.execute("SELECT line_id, moves_uci, parent_line_id FROM opening_lines WHERE family_id = ?",
+                      (family_id,)).fetchall()
+    by_moves = {row["moves_uci"]: row for row in rows}
+    parent = next((by_moves[prefix]["line_id"] for prefix in
+                   (" ".join(moves[:size]) for size in range(len(moves) - 1, 0, -1)) if prefix in by_moves), None)
+    db.execute("UPDATE opening_lines SET parent_line_id = ? WHERE line_id = ?", (parent, line_id))
+    for row in rows:
+        longer = row["moves_uci"].split()
+        if len(longer) > len(moves) and longer[:len(moves)] == moves and row["parent_line_id"] == parent:
+            db.execute("UPDATE opening_lines SET parent_line_id = ? WHERE line_id = ?", (line_id, row["line_id"]))
+    for changed in (line_id, parent):
+        if changed is not None:
+            db.execute("""UPDATE opening_lines SET learnable = NOT EXISTS
+                          (SELECT 1 FROM opening_lines AS c WHERE c.parent_line_id = ?) WHERE line_id = ?""",
+                       (changed, changed))
+
+
+def mark_learnable_by_children(db):
+    """The rule before the rebuild: a line is learnable when no other line hangs under it."""
+    db.execute("""UPDATE opening_lines SET learnable = NOT EXISTS
+                  (SELECT 1 FROM opening_lines AS c WHERE c.parent_line_id = opening_lines.line_id)""")
+
+
 def is_learnable(db, line_id):
     row = db.execute(
         f"SELECT {LEARNABLE} AS learnable FROM opening_lines AS o WHERE o.line_id = ?", (line_id,)
@@ -141,6 +181,8 @@ class Store:
             if columns and ("parent_line_id" not in columns
                             or columns & {"opening_family", "side_in_games"}):
                 self._rebuild_catalog(db, columns)
+            elif columns and "learnable" not in columns:
+                self._add_rebuild_columns(db)
             run_statements(db, CATALOG_SCHEMA + PRACTICE_SCHEMA)
 
     @staticmethod
@@ -194,6 +236,27 @@ class Store:
             ],
         )
         link_parents(db)
+        mark_learnable_by_children(db)
+        if db.execute("PRAGMA foreign_key_check").fetchone():
+            raise ValueError("Opening catalog migration would leave invalid references")
+
+    @staticmethod
+    def _add_rebuild_columns(db):
+        """Move a catalog from before the rebuild to the rebuilt layout, keeping every row and line ID.
+
+        Its lines keep their parents; the new counts and positions stay empty and learnable
+        comes from the rule before the rebuild. Moves become unique per family.
+        """
+        # Build the new table under another name and rename it last: renaming the old table instead
+        # would make SQLite point the practice tables' references at the renamed, dropped table.
+        start = CATALOG_SCHEMA.index("CREATE TABLE IF NOT EXISTS opening_lines (")
+        table = CATALOG_SCHEMA[start:CATALOG_SCHEMA.index(");", start) + 1]
+        db.execute(table.replace("IF NOT EXISTS opening_lines (", "opening_lines_rebuilt ("))
+        db.execute("""INSERT INTO opening_lines_rebuilt (line_id, family_id, parent_line_id, name, eco, moves_uci)
+                      SELECT line_id, family_id, parent_line_id, name, eco, moves_uci FROM opening_lines""")
+        db.execute("DROP TABLE opening_lines")
+        db.execute("ALTER TABLE opening_lines_rebuilt RENAME TO opening_lines")
+        mark_learnable_by_children(db)
         if db.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("Opening catalog migration would leave invalid references")
 
@@ -211,7 +274,13 @@ class Store:
             db.close()
 
     def add_line(self, opening_family, name, eco, moves_uci, *, side=None):
-        """Insert a line, or update the line with the same moves, and return its ID."""
+        """Insert a line, or update the family's line with the same moves, and return its ID.
+
+        The new line hangs under the longest line of its family that it extends, and takes over
+        the longer lines that extend it; other parents, which the import tool sets by position,
+        stay. A line with nothing below it is learnable, and a learnable line that gains a line
+        below it this way becomes a heading.
+        """
         moves = " ".join(moves_uci.split())
         if not moves:
             raise ValueError("An opening line must contain at least one move")
@@ -229,14 +298,14 @@ class Store:
                 family_id = row["family_id"]
             db.execute(
                 """INSERT INTO opening_lines (family_id, name, eco, moves_uci) VALUES (?, ?, ?, ?)
-                   ON CONFLICT(moves_uci) DO UPDATE SET
-                       family_id = excluded.family_id, name = excluded.name, eco = excluded.eco""",
+                   ON CONFLICT(family_id, moves_uci) DO UPDATE SET name = excluded.name, eco = excluded.eco""",
                 (family_id, name, eco, moves),
             )
-            link_parents(db)
-            return db.execute(
-                "SELECT line_id FROM opening_lines WHERE moves_uci = ?", (moves,)
+            line_id = db.execute(
+                "SELECT line_id FROM opening_lines WHERE family_id = ? AND moves_uci = ?", (family_id, moves)
             ).fetchone()["line_id"]
+            link_new_line(db, family_id, line_id, moves.split())
+            return line_id
 
     def list_lines(self):
         with self.transaction() as db:

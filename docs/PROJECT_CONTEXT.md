@@ -57,9 +57,14 @@ implementation facts, not additional accepted product decisions:
   been built on Render; no later record says it was, and the 2026-11-26
   site refactor did not check a deployment.
 - The current browser uses the opening family's side. The backend and terminal
-  demo also support White, Black and Both. The catalog has 2,719 lines in 82
-  families after cleaning and family regrouping; the dated evidence and
-  learnability rule are in [opening catalog structure](topics/catalog-data/catalog-data.md).
+  demo also support White, Black and Both. Since 2026-12-08 the app reads the
+  rebuilt catalog that `backend/catalog_build.py` writes from the catalog
+  before the rebuild (`backend/catalog_data/source_catalog.sqlite`, 2,719
+  lines in 82 families): 1,962 lines in 72 families, 1,243 of them
+  learnable, with learnability stored in a `learnable` column and the
+  practice tables cleared; Repeating does not yet play stored routes. The
+  rules and the switch are in [opening catalog structure](topics/catalog-data/catalog-data.md)
+  and the [catalog rebuild](open/catalog-rebuild.md).
 - A newly learned line's first Repeating review is due at 04:00 on the
   player's next local day, and Learning sets no FSRS memory; until then the
   line can only be practised without hints, off the schedule
@@ -300,10 +305,10 @@ Run the backend tests (session grading, accounts, first review timing and the ca
 python -m unittest discover -s backend/tests -t .
 ```
 
-Build a catalog from the current one under the rebuild rules (a new file; the app does not read it yet, see the [catalog rebuild proposal](open/catalog-rebuild.md#6-the-import-tool)):
+Rebuild the catalog from the catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, into a new file ([import tool](open/catalog-rebuild.md#6-the-import-tool)); `backend/tempo_demo.sqlite` holds the catalog it built on 2026-12-08:
 
 ```powershell
-python -m backend.catalog_build --source backend/tempo_demo.sqlite --out new_catalog.sqlite
+python -m backend.catalog_build --out new_catalog.sqlite
 ```
 
 ### Frontend development

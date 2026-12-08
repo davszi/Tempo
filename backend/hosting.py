@@ -23,9 +23,15 @@ def hosted_app():
                     "INSERT INTO opening_families (family_id, name, family_side) VALUES (?, ?, ?)",
                     catalog.execute("SELECT family_id, name, family_side FROM opening_families"),
                 )
+                columns = ("line_id, family_id, parent_line_id, name, eco, moves_uci, position, master_games, "
+                           "online_games, learnable")
                 db.executemany(
-                    "INSERT INTO opening_lines (line_id, family_id, parent_line_id, name, eco, moves_uci) VALUES (?, ?, ?, ?, ?, ?)",
-                    catalog.execute("SELECT line_id, family_id, parent_line_id, name, eco, moves_uci FROM opening_lines"),
+                    f"INSERT INTO opening_lines ({columns}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    catalog.execute(f"SELECT {columns} FROM opening_lines"),
+                )
+                db.executemany(
+                    "INSERT INTO opening_line_routes (family_id, moves_uci, line_id, name, eco) VALUES (?, ?, ?, ?, ?)",
+                    catalog.execute("SELECT family_id, moves_uci, line_id, name, eco FROM opening_line_routes"),
                 )
 
     weights = BACKEND / "fitted_global.csv"
