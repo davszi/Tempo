@@ -2,6 +2,27 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-08 Build the catalog import tool
+
+The owner asked to build the import tool and chose, of the agent's
+options, to install the `chess` package, to mark learnable lines with a
+`learnable` column and to have the tool write a new catalog file without
+switching the app. `backend/catalog_build.py` (539 lines against the
+estimated 400), `backend/catalog_rules.py` (49 against 80) and 14 tests in
+`backend/tests/test_catalog_build.py` (143 against 200) implement CR1 to
+CR16; the counts files are copied into `backend/catalog_data/`. On the seed
+catalog the tool gives 72 families and 1,243 learnable lines, median 6 own
+moves, none under 5, against the analysis's 1,245, because it applies the
+case split in its first merge; `tool_summary.json` and the analysis record
+hold the comparison. `chess` joins `backend/requirements.txt`. The
+proposal's section 6, its schema and decisions, the capability map, the
+project context and the database page's tool chapter state it. The app
+still reads `backend/tempo_demo.sqlite` unchanged.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (66 tests);
+`catalog_figures.py --check`; `docsite.py build`, `build --check-reader` and
+`lint --strict` (with `PYTHONUTF8=1`).
+
 ## 2026-12-08 Remove the trap protection and extend the four traps
 
 The owner asked to lengthen the four protected traps to at least 5 own

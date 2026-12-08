@@ -278,7 +278,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `.build/docs/`: ignored generated output, never source.
 
 - `frontend/`: React browser application. See [frontend ownership and scope](topics/app-practice/app-practice.md).
-- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), requirements, demo data, and tests in `backend/tests/`.
+- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), the catalog import tool (`catalog_build.py`, settings in `catalog_rules.py`, counts in `catalog_data/`), requirements, demo data, and tests in `backend/tests/`.
 - `Dockerfile`: container image for Render hosting (frontend build, Gunicorn, `backend.hosting:hosted_app()`).
 
 ## Build and review
@@ -294,10 +294,16 @@ python -m backend.web
 
 The server (Flask since `5be8698`; reinstall the requirements on an older environment) listens on `127.0.0.1:8000` and uses the SQLite catalog and FSRS weights in `backend/`. It also serves `frontend/dist` once `npm run build` has produced it, so the built app runs at `http://127.0.0.1:8000` without the Vite server. Google sign-in stays off until the server gets `--google-client-id` or `TEMPO_GOOGLE_CLIENT_ID`. Password reset emails stay off unless `TEMPO_RESET_FROM`, `TEMPO_GMAIL_CLIENT_ID`, `TEMPO_GMAIL_CLIENT_SECRET`, `TEMPO_GMAIL_REFRESH_TOKEN` and an HTTPS `TEMPO_PUBLIC_URL` (or Render's `RENDER_EXTERNAL_URL`) are set. The server and the terminal demo write practice history into the database they use; pass a copy with `--database` to keep the tracked `backend/tempo_demo.sqlite` unchanged. Run `.\backend\run-demo.cmd` from the repository root for the terminal demo.
 
-Run the backend tests (session grading, accounts and first review timing; none starts the Flask server) from the repository root:
+Run the backend tests (session grading, accounts, first review timing and the catalog import tool; none starts the Flask server) from the repository root:
 
 ```powershell
 python -m unittest discover -s backend/tests -t .
+```
+
+Build a catalog from the current one under the rebuild rules (a new file; the app does not read it yet, see the [catalog rebuild proposal](open/catalog-rebuild.md#6-the-import-tool)):
+
+```powershell
+python -m backend.catalog_build --source backend/tempo_demo.sqlite --out new_catalog.sqlite
 ```
 
 ### Frontend development

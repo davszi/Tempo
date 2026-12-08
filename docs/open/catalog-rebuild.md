@@ -543,6 +543,7 @@ columns with CR16 on 2026-12-07.
 | `opening_line_names (line_id, name, eco)`, primary key `(line_id, name)` | Every name a line answers to: its own and those of the lines merged into it. Search and display can use them. |
 | `opening_lines.position` | The position after the line's last move, in standard FEN without the move counters. Used for position parents, duplicate checks and explorer lookups. |
 | `opening_lines.master_games` | Master games that reach that position, from the counts the import used. |
+| `opening_lines.learnable` | 1 for a line a player can learn, 0 for a heading; a case-3b line inside the tree is learnable although lines hang below it (owner's choice of 2026-12-08) |
 | `opening_lines.online_games` | Online games without bullet that reach that position, from the counts the import used (accepted by the owner on 2026-12-08) |
 
 **Replaces `opening_line_names`** (proposed on 2026-12-03 after the owner's
@@ -580,24 +581,50 @@ repertoires are not carried over (owner, 2026-12-01), so the seed's 2
 After it, decision 6 applies again: later imports keep a line's `line_id`
 when its moves are unchanged.
 
-## 6. Proposed import tool
+## 6. The import tool
 
-The owner chose a reusable tool on 2026-12-02 and asked not to build it yet.
-The [capability map](../CAPABILITY_MAP.md#capabilities) lists it as
-`missing`.
+Built on 2026-12-08 at the owner's request ("build the import tool now"),
+as a tool that writes a new catalog file; the app does not use it yet. The
+[capability map](../CAPABILITY_MAP.md#capabilities) lists it as `exists`.
 
-- **Code:** `backend/catalog_build.py`, about 400 lines; the rule lists and
-  thresholds of section 3 in one place, about 80 lines; tests, about 200
-  lines.
-- **Input:** source lines with family, name, ECO code and moves: the
-  current catalog's lines (owner's decision of 2026-12-07).
-- **Counts:** the masters counts committed as a data file, about 0.4 MB, so a
-  rebuild needs no network; an option refreshes them. The online counts
-  CR12 now needs are committed the same way, without bullet.
-- **Steps:** check every move is legal; apply CR1 to CR16; write the
-  families, lines, names, positions, counts and parents into a SQLite file.
-- **Dependency:** the `chess` package (python-chess) for legality, move names
-  and positions, replacing the analysis's own board replay.
+- **Code:** [`backend/catalog_build.py`](../../backend/catalog_build.py),
+  539 lines against the estimated 400; the settings and the joke list in
+  [`backend/catalog_rules.py`](../../backend/catalog_rules.py), 49 lines
+  against 80; tests in
+  [`backend/tests/test_catalog_build.py`](../../backend/tests/test_catalog_build.py),
+  143 lines against 200, 14 tests on the requirements' examples.
+- **Run**, from the repository root:
+  `python -m backend.catalog_build --source backend/tempo_demo.sqlite --out new_catalog.sqlite`.
+  It reads the source read-only, refuses to overwrite an existing file and
+  prints a summary; `--summary` also writes it to a file.
+- **Input:** the current catalog's lines (owner's decision of 2026-12-07).
+- **Counts:** `backend/catalog_data/masters.json` and
+  `backend/catalog_data/online.json` (online games without bullet), about
+  0.4 MB and 0.3 MB, copied from the rebuild analysis's caches; a missing
+  position stops the build unless `--fetch` is given, and online counts
+  then need a personal Lichess token.
+- **Steps:** CR1 to CR16 in the order of section 3, the case split of CR6
+  applied in the first merge, a second merge (CR5 to CR7) on the lines
+  after extension, then parents and headings by position.
+- **Output:** `opening_families`, `opening_lines` and `opening_line_routes`
+  (section 5); headings, new ones included, have `learnable` 0 and their
+  counts are empty when the counts files have no entry for their position
+  (702 of the 719 headings).
+- **Dependency:** the `chess` package, 1.11.2 here, added to
+  `backend/requirements.txt` with the owner's approval of 2026-12-08.
+
+**Against the analysis** (`tool_summary.json` in the
+[rebuild analysis](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md),
+the same counts files): 72 families, the same ten dropped; 1,406 lines after
+trim and merge instead of 1,408; 1,243 learnable lines instead of 1,245,
+median 6 own moves, none under 5; the same drops (28 joke names, 22 short,
+96 not played enough, 7 unable to reach 5 own moves) and merges after
+extension (7 and 3); 362 new headings instead of 364; 16 learnable lines with
+lines below them, the case-3b lines inside the tree. The small differences
+come from applying the case split in the first merge, where the analysis
+merged every case and restored the case-3b lines afterwards. 450 merged
+lines are stored as routes; 43 merged lines are not, because the line they
+merged into was dropped later or their moves are a row of their own.
 
 ## 7. Decisions
 
@@ -713,7 +740,7 @@ details:
   parents by position (CR9) would make inner nodes that decision 8 does not
   let a player learn. Decision 8 gains this exception. Weakness: the tree
   no longer tells learnable lines from headings by leaves alone; the
-  catalog must mark these lines.
+  catalog must mark these lines, which the `learnable` column does (section 5).
 
 - **Moves are unique per family.** 2026-12-08, the owner chose "Unique per
   family" for the four pairs of rows in different families whose moves are
@@ -740,6 +767,14 @@ details:
   past the trap's point along the most-played moves, three of them along
   online moves, so they teach how club games continue, not a refutation.
 
+- **The import tool is built as a tool that writes a new file.** 2026-12-08,
+  the owner: "build the import tool now", then chose, of the agent's
+  options, to install the `chess` package and add it to the requirements,
+  a `learnable` column on `opening_lines` and a tool that writes a new
+  catalog file without switching the app. Weakness: the app still reads
+  `backend/tempo_demo.sqlite` with today's schema; switching it is a
+  separate step.
+
 ## 8. Open questions
 
 - Section 4 and the drawn trees are from the masters-only CR12. The mixed
@@ -752,4 +787,9 @@ details:
   (section 7): the 18 case-3b lines stay learnable, 1,245 in all; moves
   are unique per family; and the ten families left with no learnable line
   are dropped, which leaves 72 families. No design choice is open; section 4
-  holds the result. Left to do: the database page and its drawn trees.
+  holds the result.
+- Switching the app to a catalog the tool writes: `backend/store.py` reads
+  the unique `moves_uci`, learnability from children and no routes; it
+  needs `UNIQUE (family_id, moves_uci)`, the `learnable` column and the
+  routes for Repeating (section 5), and CR15 clears the practice tables.
+  Not started.

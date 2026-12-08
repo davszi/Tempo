@@ -23,6 +23,7 @@ proposed in the same record and not built.
 | `mixed_rule.py` → `mixed_rule.csv`, `mixed_rule.json` | A proposed CR12 that mixes masters and online counts relative to line length, against today's outcomes (added 2026-12-07) |
 | `extend_online.py` → `extend_online.csv`, `extend_online.json`; with argument `0.05` → `extend_online_floor0.05.*`; with `0.05 drop` → `extend_online_floor0.05_drop.*` | CR13 with a fallback to online moves where master games run out, on the lines `mixed_rule.py` extends (added 2026-12-07) |
 | `build_final.py` → `cards_final.json`, `rebuild_final.json`, `trees_final.json`, `final_summary.json` | The accepted rules end to end on the case-split lines, then parents and headings recomputed by `rebuild.py` on the lines kept (added 2026-12-08) |
+| `tool_summary.json` | The summary the import tool `backend/catalog_build.py` printed for the seed catalog, to compare with `final_summary_notraps.json` (added 2026-12-08) |
 | `split_cards.py` → `cards_split.json`; then `classify.py` and `extend.py` with the suffix `_split` → `decisions_split.csv`, `classify_split.json`, `natural_split.csv`, `final_split.csv`, `extend_split.json` | The lines left after trim and merge with the case split of CR6, and the master-games steps on them (added 2026-12-03) |
 
 A position key is the piece placement and the side to move. Castling rights
@@ -677,3 +678,32 @@ because the positions are cached; its SHA-256 is now
 
 Total after attempt 8: 8 attempts, 7 usable results, 727 lines of new
 supporting code and no tests, about 3 minutes of the person's time.
+
+## The import tool against this analysis (2026-12-08)
+
+The import tool `backend/catalog_build.py`, built on 2026-12-08, implements
+the accepted rules on its own code, with the `chess` package for moves and
+positions. It ran on the seed catalog with counts files copied from
+`masters.json` and `online_nobullet.json`, after fetching the counts of one
+line the analysis never looked up:
+
+```
+python -m backend.catalog_build --source backend/tempo_demo.sqlite --out <new file> --summary docs/topics/catalog-data/evidence/rebuild-analysis/tool_summary.json
+```
+
+Against `final_summary_notraps.json`: 72 families with the same ten
+dropped; 1,406 lines after trim and merge against 1,408; 1,243 learnable
+against 1,245, median 6 own moves, none under 5; the same drops and merges
+after extension; 362 new headings against 364; 16 learnable lines with
+lines below them. The tool applies the case split of CR6 in its first
+merge, while this analysis merged every case and restored the case-3b lines
+afterwards, so a few lines merge differently. This is a comparison of two
+implementations on the same inputs, not a new measurement.
+
+**Run.** 2026-12-08, Windows 11, Python 3.13.5, `chess` 1.11.2. SHA-256:
+`tool_summary.json`
+`74ccdf5ca00e392f7a2f30529b63dd535b6b04bf88c3cb96f8d54f3215c55104`,
+`backend/catalog_data/masters.json`
+`3b767c7aa2753e1e372af6424957db1fe64dddf1e6f7411a67261d3c95f7d787`,
+`backend/catalog_data/online.json`
+`960e83deb0f8ab31f72d926db8d479146e75f0322c12b60e44faa2a49ceba6d4`.

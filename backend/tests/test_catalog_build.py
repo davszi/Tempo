@@ -1,0 +1,143 @@
+"""The catalog import tool against the requirements CR1 to CR16 (docs/open/catalog-rebuild.md).
+
+The full build reads backend/tempo_demo.sqlite read-only and the committed
+counts in backend/catalog_data/, makes no network request and writes only
+into a temporary folder.
+"""
+import contextlib
+import io
+import os
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from backend import catalog_build as cb
+from backend import catalog_rules as R
+
+SEED = Path(__file__).resolve().parents[1] / "tempo_demo.sqlite"
+
+
+def build_to(path):
+    masters = cb.Counts(cb.DATA / "masters.json", R.MASTERS_URL)
+    online = cb.Counts(cb.DATA / "online.json", R.ONLINE_URL, token=True)
+    families, lines, routes, summary = cb.build(SEED, masters, online)
+    cb.write(path, families, lines, routes)
+    return summary
+
+
+class Rules(unittest.TestCase):
+    def test_illegal_move_is_refused(self):  # CR1
+        with self.assertRaisesRegex(cb.CatalogError, "e2e5"):
+            cb.replay(["e2e5"], "a line")
+
+    def test_positions_ignore_move_order(self):  # CR9 compares positions
+        a = cb.replay("e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4".split())[0][-1]
+        b = cb.replay("e2e4 c7c6 d2d4 d7d5 b1d2 d5e4 d2e4".split())[0][-1]
+        self.assertEqual(a, b)
+
+    def test_move_order_cases(self):  # CR6, seen from Black (plies 1, 3, ...)
+        self.assertEqual(cb.case("d2d4 g7g6 e2e4 f8g7 b1c3 c7c5".split(), "d2d4 g7g6 b1c3 f8g7 e2e4 c7c5".split(), 1),
+                         "1")
+        self.assertEqual(cb.case("e2e4 g7g6 d2d4 f8g7".split(), "e2e4 g7g6 d2d4 d7d6".split(), 1), "2")
+        self.assertEqual(cb.case("e2e4 g7g6 d2d4 f8g7".split(), "e2e4 d7d6 g1f3 g7g6".split(), 1), "3a")
+        self.assertEqual(cb.case("e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4d5 e6d5".split(),
+                                 "e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 b1c3 g8f6".split(), 1), "3b")
+
+    def test_missing_count_stops_the_build(self):  # CR11: counts come from the committed file
+        empty = cb.Counts(Path(tempfile.gettempdir()) / "no-such-counts.json", R.MASTERS_URL)
+        with self.assertRaisesRegex(cb.CatalogError, "--fetch"):
+            empty.get(["e2e4"])
+
+    def test_existing_output_is_not_overwritten(self):  # CR16 writes a new file
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "catalog.sqlite"
+            out.write_bytes(b"keep")
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                cb.main(["--source", str(SEED), "--out", str(out)])
+            self.assertEqual(out.read_bytes(), b"keep")
+
+
+class FullBuild(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = tempfile.TemporaryDirectory()
+        cls.path = os.path.join(cls.dir.name, "catalog.sqlite")
+        cls.summary = build_to(cls.path)
+        cls.db = sqlite3.connect(cls.path)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.db.close()
+        cls.dir.cleanup()
+
+    def q(self, sql, *args):
+        return self.db.execute(sql, args).fetchall()
+
+    def line(self, name):
+        return self.q("SELECT moves_uci, learnable, parent_line_id FROM opening_lines WHERE name = ?", name)
+
+    def test_whole_catalog(self):
+        s = self.summary
+        self.assertEqual(s["learnable_before"], 1889)
+        self.assertEqual(s["families"], 72)
+        self.assertEqual(len(s["families_dropped"]), 10)
+        self.assertEqual(s["under_floor"], 0)  # no learnable line under 5 own moves
+        self.assertEqual(s["median_own_moves"], 6)
+        # agrees with the rebuild analysis (1,245) within the lines it merged differently
+        self.assertLessEqual(abs(s["learnable"] - 1245), 5)
+
+    def test_tables_hold_together(self):
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines l LEFT JOIN opening_lines p "
+                                "ON p.line_id = l.parent_line_id WHERE l.parent_line_id IS NOT NULL "
+                                "AND (p.line_id IS NULL OR p.family_id != l.family_id)"), [(0,)])
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines h WHERE learnable = 0 AND NOT EXISTS "
+                                "(SELECT 1 FROM opening_lines c WHERE c.parent_line_id = h.line_id)"), [(0,)])
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_line_routes r LEFT JOIN opening_lines l "
+                                "USING (line_id) WHERE l.line_id IS NULL"), [(0,)])
+        self.assertEqual(self.q("SELECT SUM(learnable) FROM opening_lines"), [(self.summary["learnable"],)])
+
+    def test_trim_and_merge_into_a_heading(self):  # CR4, CR5, CR7, CR8, CR10
+        rows = self.q("SELECT l.name, l.learnable FROM opening_line_routes r JOIN opening_lines l USING (line_id) "
+                      "WHERE r.moves_uci = ?", "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g2g4")
+        self.assertEqual(rows, [("Caro-Kann Defense: Advance", 0)])
+
+    def test_move_order_merges_and_keeps(self):  # CR6
+        rows = self.q("SELECT l.name FROM opening_line_routes r JOIN opening_lines l USING (line_id) "
+                      "WHERE r.name = 'Pterodactyl Defense: Eastern, Benoni'")
+        self.assertEqual(rows, [("Pterodactyl Defense: Eastern",)])  # case 1 merges
+        self.assertEqual(self.line("French Defense: Exchange Variation, Svenonius Variation")[0][1], 1)  # 3b stays
+
+    def test_played_enough_online_or_not_at_all(self):  # CR12
+        self.assertEqual(self.line("Caro-Kann Defense: Martian Gambit")[0][1], 1)  # 0 master, 25,998 online
+        self.assertEqual(self.line("Scotch Game: Sea-Cadet Mate"), [])  # no game in either database
+
+    def test_short_lines_grow(self):  # CR13, the four former traps included
+        moves = self.line("Italian Game: Jerome Gambit")[0][0]
+        self.assertEqual(moves, "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c4f7 e8f7 f3e5 c6e5 d1h5 e5g6 h5c5")
+        self.assertEqual(self.line("French Defense: Exchange Variation, Svenonius Variation")[0][0],
+                         "e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4d5 e6d5 c1g5 f8e7")
+
+    def test_case_3b_lines_stay_learnable_inside_the_tree(self):  # owner's decision of 2026-12-08
+        self.assertGreater(self.summary["learnable_with_children"], 0)
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines h WHERE learnable = 1 AND EXISTS "
+                                "(SELECT 1 FROM opening_lines c WHERE c.parent_line_id = h.line_id)"),
+                         [(self.summary["learnable_with_children"],)])
+
+    def test_same_moves_in_two_families(self):  # CR16, unique per family
+        same = "c2c4 c7c5 g1f3 g8f6 b1c3 b8c6 g2g3 d7d5 d2d4"
+        fams = self.q("SELECT f.name FROM opening_lines JOIN opening_families f USING (family_id) "
+                      "WHERE moves_uci = ? ORDER BY f.name", same)
+        self.assertEqual(fams, [("English Opening",), ("Queen's Gambit",)])
+
+    def test_same_input_same_catalog(self):  # CR3
+        with tempfile.TemporaryDirectory() as d:
+            other = os.path.join(d, "again.sqlite")
+            build_to(other)
+            again = sqlite3.connect(other)
+            self.assertEqual(list(again.iterdump()), list(self.db.iterdump()))
+            again.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

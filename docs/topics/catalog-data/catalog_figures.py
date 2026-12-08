@@ -1657,7 +1657,7 @@ def schema_additions(_d, _p):
     cols = [("line_id", "key", C.sub), ("family_id", "", C.sub), ("parent_line_id", "computed by position", C.warm),
             ("name, eco", "", C.sub), ("moves_uci", "unique per family", C.warm),
             ("+ position", "after the last move, as FEN", C.warm), ("+ master_games", "master games that reach it", C.warm),
-            ("+ online_games", "online games, no bullet", C.warm)]
+            ("+ online_games", "online games, no bullet", C.warm), ("+ learnable", "1 for a line, 0 for a heading", C.warm)]
 
     def lines_box(x, y, w, fs, pitch):
         out = [rect(x, y, w, 46 + pitch * len(cols), C.panel, C.accent, 12),
@@ -1701,7 +1701,7 @@ def schema_additions(_d, _p):
     nb.append(text(8, y + 20, "opening_families, player_lines,", 12.5, C.sub, mono=True))
     nb.append(text(8, y + 38, "practice_events", 12.5, C.sub, mono=True))
     narrow = (NW, y + 48, "".join(nb))
-    return pair("Proposed schema changes: columns position, master_games and online_games on opening_lines, moves_uci "
+    return pair("Schema changes: columns position, master_games, online_games and learnable on opening_lines, moves_uci "
                 "unique within a family, parent_line_id computed by position, and a new table opening_line_routes keyed by "
                 "family and the merged line's moves; the other tables are unchanged", wide, narrow)
 
