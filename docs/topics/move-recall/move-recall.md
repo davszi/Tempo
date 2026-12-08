@@ -249,10 +249,11 @@ What the app does now (`backend/ml_engine.py`):
 - `M` is the number of moves the player plays in that review, from the line
   and the side chosen for it: White counts odd plies, Black even plies, Both
   every ply, as in the
-  [session grading rule](../session-grading/session-grading.md). Whether a
-  line's progress should be kept per side is open
-  ([progress per side](../../open/progress-per-side.md)); taking `M` from
-  the review played needs no answer to it.
+  [session grading rule](../session-grading/session-grading.md). Progress
+  stays per line, learned from the family's side
+  ([decision 4](../catalog-data/catalog-data.md#4-progress-stays-per-line),
+  confirmed on 2026-12-07); taking `M` from the review played does not
+  depend on it.
 - Due dates already stored are not recomputed. A line moves to its own
   target at its next review.
 - `POST /api/repertoire` gives each line its `moves` (`M` for the side of

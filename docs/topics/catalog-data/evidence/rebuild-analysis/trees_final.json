@@ -1,0 +1,1583 @@
+{
+ "Caro-Kann Defense": {
+  "side": "black",
+  "before": {
+   "label": "Caro-Kann Defense",
+   "moves": "1.e4 c6",
+   "is_root": true,
+   "roots": 23,
+   "children": [
+    {
+     "label": "Scorpion-Horus Gambit",
+     "moves": "2.Nc3 d5 3.d3 dxe4 4.Nxe4 Nf6 5.Qe2 Nxe4",
+     "full_name": "Caro-Kann Defense: Scorpion-Horus Gambit",
+     "full_moves": "1.e4 c6 2.Nc3 d5 3.d3 dxe4 4.Nxe4 Nf6 5.Qe2 Nxe4",
+     "line_id": 1109,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Two Knights Attack, Mindeno Variation, Exchange Line",
+     "moves": "2.Nc3 d5 3.Nf3 Bg4 4.h3 Bxf3 5.Qxf3 e6",
+     "full_name": "Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line",
+     "full_moves": "1.e4 c6 2.Nc3 d5 3.Nf3 Bg4 4.h3 Bxf3 5.Qxf3 e6",
+     "line_id": 1116,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Two Knights Attack, Mindeno Variation, Retreat Line",
+     "moves": "2.Nc3 d5 3.Nf3 Bg4 4.h3 Bh5 5.exd5 cxd5 6.Bb5 Nc6 7.g4 Bg6 8.Ne5 Rc8 9.d4 e6 10.h4 f6",
+     "full_name": "Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Retreat Line",
+     "full_moves": "1.e4 c6 2.Nc3 d5 3.Nf3 Bg4 4.h3 Bh5 5.exd5 cxd5 6.Bb5 Nc6 7.g4 Bg6 8.Ne5 Rc8 9.d4 e6 10.h4 f6",
+     "line_id": 1117,
+     "st": "keep",
+     "own": 10,
+     "children": []
+    },
+    {
+     "label": "Hector Gambit",
+     "moves": "2.Nc3 d5 3.Nf3 dxe4 4.Nxe4 Nf6 5.Qe2 Nxe4",
+     "full_name": "Caro-Kann Defense: Hector Gambit",
+     "full_moves": "1.e4 c6 2.Nc3 d5 3.Nf3 dxe4 4.Nxe4 Nf6 5.Qe2 Nxe4",
+     "line_id": 1103,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Accelerated Panov Attack, Van Weersel Attack",
+     "moves": "2.c4 d5 3.cxd5 cxd5 4.exd5 Nf6 5.Nc3 Nxd5 6.Nf3 Nc6 7.Bb5 e6 8.O-O Be7 9.d4 O-O",
+     "full_name": "Caro-Kann Defense: Accelerated Panov Attack, Van Weersel Attack",
+     "full_moves": "1.e4 c6 2.c4 d5 3.cxd5 cxd5 4.exd5 Nf6 5.Nc3 Nxd5 6.Nf3 Nc6 7.Bb5 e6 8.O-O Be7 9.d4 O-O",
+     "line_id": 1094,
+     "st": "keep",
+     "own": 9,
+     "children": []
+    },
+    {
+     "label": "Accelerated Panov Attack, Pseudo-Scandinavian",
+     "moves": "2.c4 d5 3.exd5 cxd5 4.cxd5 Qxd5 5.Nc3 Qd8 6.d4 e6 7.Nf3 Nf6 8.Bd3 Be7 9.O-O O-O 10.Re1 Nc6",
+     "full_name": "Caro-Kann Defense: Accelerated Panov Attack, Pseudo-Scandinavian",
+     "full_moves": "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.cxd5 Qxd5 5.Nc3 Qd8 6.d4 e6 7.Nf3 Nf6 8.Bd3 Be7 9.O-O O-O 10.Re1 Nc6",
+     "line_id": 1093,
+     "st": "keep",
+     "own": 10,
+     "children": []
+    },
+    {
+     "label": "Breyer Variation, Stein Attack",
+     "moves": "2.d3 d5 3.Nd2 g6 4.Ngf3 Bg7 5.g3 e5 6.Bg2 Ne7 7.O-O O-O",
+     "full_name": "Caro-Kann Defense: Breyer Variation, Stein Attack",
+     "full_moves": "1.e4 c6 2.d3 d5 3.Nd2 g6 4.Ngf3 Bg7 5.g3 e5 6.Bg2 Ne7 7.O-O O-O",
+     "line_id": 1097,
+     "st": "keep",
+     "own": 7,
+     "children": []
+    },
+    {
+     "label": "Karpov Variation, Modern Variation, Kasparov Attack",
+     "moves": "2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Nf3 Ngf6",
+     "full_name": "Caro-Kann Defense: Karpov Variation, Modern Variation, Kasparov Attack",
+     "full_moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Nf3 Ngf6",
+     "line_id": 1183,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Tartakower Variation",
+     "moves": "2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Nxf6 exf6",
+     "full_name": "Caro-Kann Defense: Tartakower Variation",
+     "full_moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Nxf6 exf6",
+     "children": [
+      {
+       "label": "Tartakower Variation, Perlis Line",
+       "moves": "6.c3 Bd6 7.Bd3 O-O 8.Qc2 h6",
+       "full_name": "Caro-Kann Defense: Tartakower Variation, Perlis Line",
+       "full_moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Nxf6 exf6 6.c3 Bd6 7.Bd3 O-O 8.Qc2 h6",
+       "line_id": 1175,
+       "st": "keep",
+       "own": 8,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "Bronstein-Larsen Variation",
+     "moves": "2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Nxf6 gxf6",
+     "full_name": "Caro-Kann Defense: Bronstein-Larsen Variation",
+     "full_moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Nxf6 gxf6",
+     "line_id": 1177,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Alien Gambit",
+     "moves": "2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5 h6",
+     "full_name": "Caro-Kann Defense: Alien Gambit",
+     "full_moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5 h6",
+     "line_id": 1167,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Main Line",
+     "moves": "2.d4 d5 3.Nd2 dxe4 4.Nxe4",
+     "full_name": "Caro-Kann Defense: Main Line",
+     "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4",
+     "children": [
+      {
+       "label": "Karpov Variation",
+       "moves": "4…Nd7",
+       "full_name": "Caro-Kann Defense: Karpov Variation",
+       "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Nd7",
+       "children": [
+        {
+         "label": "Karpov Variation, Modern Variation",
+         "moves": "5.Ng5",
+         "full_name": "Caro-Kann Defense: Karpov Variation, Modern Variation",
+         "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Nd7 5.Ng5",
+         "children": [
+          {
+           "label": "Karpov Variation, Modern Variation, Ivanchuk Defense",
+           "moves": "5…Ndf6",
+           "full_name": "Caro-Kann Defense: Karpov Variation, Modern Variation, Ivanchuk Defense",
+           "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Nd7 5.Ng5 Ndf6",
+           "line_id": 1182,
+           "st": "keep",
+           "own": 5,
+           "children": []
+          },
+          {
+           "label": "Karpov Variation, Modern Main Line",
+           "moves": "5…Ngf6 6.Bd3 e6 7.N1f3 Bd6 8.Qe2 h6 9.Ne4 Nxe4",
+           "full_name": "Caro-Kann Defense: Karpov Variation, Modern Main Line",
+           "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Nd7 5.Ng5 Ngf6 6.Bd3 e6 7.N1f3 Bd6 8.Qe2 h6 9.Ne4 Nxe4",
+           "line_id": 1180,
+           "st": "keep",
+           "own": 9,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Karpov Variation, Tiviakov-Fischer Attack",
+         "moves": "5.Bc4 Ngf6 6.Nxf6 Nxf6",
+         "full_name": "Caro-Kann Defense: Karpov Variation, Tiviakov-Fischer Attack",
+         "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Nd7 5.Bc4 Ngf6 6.Nxf6 Nxf6",
+         "line_id": 1186,
+         "st": "keep",
+         "own": 6,
+         "children": []
+        },
+        {
+         "label": "Karpov Variation, Smyslov Variation, Main Line",
+         "moves": "5.Bc4 Ngf6 6.Ng5 e6 7.Qe2 Nb6",
+         "full_name": "Caro-Kann Defense: Karpov Variation, Smyslov Variation, Main Line",
+         "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Nd7 5.Bc4 Ngf6 6.Ng5 e6 7.Qe2 Nb6",
+         "line_id": 1185,
+         "st": "keep",
+         "own": 7,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Classical Variation",
+       "moves": "4…Bf5",
+       "full_name": "Caro-Kann Defense: Classical Variation",
+       "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5",
+       "children": [
+        {
+         "label": "Classical Variation, Main Line",
+         "moves": "5.Ng3 Bg6 6.h4",
+         "full_name": "Caro-Kann Defense: Classical Variation, Main Line",
+         "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4",
+         "children": [
+          {
+           "label": "Classical Variation",
+           "moves": "6…h6 7.Nf3 Nd7",
+           "full_name": "Caro-Kann Defense: Classical Variation",
+           "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7",
+           "children": [
+            {
+             "label": "Classical Variation, Spassky Variation",
+             "moves": "8.h5",
+             "full_name": "Caro-Kann Defense: Classical Variation, Spassky Variation",
+             "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5",
+             "children": [
+              {
+               "label": "Classical Variation, Lobron System",
+               "moves": "8…Bh7 9.Bd3 Bxd3 10.Qxd3 e6 11.Bd2 Ngf6 12.O-O-O Be7",
+               "full_name": "Caro-Kann Defense: Classical Variation, Lobron System",
+               "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6 11.Bd2 Ngf6 12.O-O-O Be7",
+               "line_id": 1193,
+               "st": "keep",
+               "own": 12,
+               "children": []
+              },
+              {
+               "label": "Classical Variation, Seirawan Variation",
+               "moves": "8…Bh7 9.Bd3 Bxd3 10.Qxd3 Ngf6 11.Bd2 e6 12.O-O-O Bd6",
+               "full_name": "Caro-Kann Defense: Classical Variation, Seirawan Variation",
+               "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 Ngf6 11.Bd2 e6 12.O-O-O Bd6",
+               "line_id": 1194,
+               "st": "keep",
+               "own": 12,
+               "children": []
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Martian Gambit",
+         "moves": "5.Ng5 Bg6 6.N1f3 h6",
+         "full_name": "Caro-Kann Defense: Martian Gambit",
+         "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng5 Bg6 6.N1f3 h6",
+         "line_id": 1191,
+         "st": "keep",
+         "own": 6,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Finnish Variation",
+       "moves": "4…h6 5.Nf3 Bf5",
+       "full_name": "Caro-Kann Defense: Finnish Variation",
+       "full_moves": "1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 h6 5.Nf3 Bf5",
+       "line_id": 1178,
+       "st": "keep",
+       "own": 5,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "Panov Attack",
+     "moves": "2.d4 d5 3.exd5 cxd5 4.c4",
+     "full_name": "Caro-Kann Defense: Panov Attack",
+     "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4",
+     "children": [
+      {
+       "label": "Panov Attack",
+       "moves": "4…Nc6 5.Nc3 Nf6 6.Nf3 e6 7.cxd5 exd5 8.Bb5 Bg4",
+       "full_name": "Caro-Kann Defense: Panov Attack",
+       "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nc6 5.Nc3 Nf6 6.Nf3 e6 7.cxd5 exd5 8.Bb5 Bg4",
+       "line_id": 1158,
+       "st": "keep",
+       "own": 8,
+       "children": []
+      },
+      {
+       "label": "Panov Attack",
+       "moves": "4…Nc6 5.Nc3 Nf6 6.Nf3 e6 7.cxd5 exd5 8.Bb5 Bd6 9.Bg5 O-O",
+       "full_name": "Caro-Kann Defense: Panov Attack",
+       "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nc6 5.Nc3 Nf6 6.Nf3 e6 7.cxd5 exd5 8.Bb5 Bd6 9.Bg5 O-O",
+       "line_id": 1159,
+       "st": "keep",
+       "own": 9,
+       "children": []
+      },
+      {
+       "label": "Panov Attack",
+       "moves": "4…Nf6 5.Nc3",
+       "full_name": "Caro-Kann Defense: Panov Attack",
+       "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3",
+       "children": [
+        {
+         "label": "Panov Attack, Modern Defense",
+         "moves": "5…Nc6",
+         "full_name": "Caro-Kann Defense: Panov Attack, Modern Defense",
+         "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 Nc6",
+         "children": [
+          {
+           "label": "Panov-Botvinnik, Herzog Defense",
+           "moves": "6.Bg5 dxc4 7.d5 Na5",
+           "full_name": "Caro-Kann Defense: Panov-Botvinnik, Herzog Defense",
+           "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 Nc6 6.Bg5 dxc4 7.d5 Na5",
+           "line_id": 1156,
+           "st": "keep",
+           "own": 7,
+           "children": []
+          },
+          {
+           "label": "Panov Attack, Modern Defense, Czerniak Line",
+           "moves": "6.Bg5 Qa5",
+           "full_name": "Caro-Kann Defense: Panov Attack, Modern Defense, Czerniak Line",
+           "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 Nc6 6.Bg5 Qa5",
+           "line_id": 1153,
+           "st": "keep",
+           "own": 6,
+           "children": []
+          },
+          {
+           "label": "Panov Attack, Modern Defense, Reifir-Spielmann Line",
+           "moves": "6.Bg5 Qb6",
+           "full_name": "Caro-Kann Defense: Panov Attack, Modern Defense, Reifir-Spielmann Line",
+           "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 Nc6 6.Bg5 Qb6",
+           "line_id": 1155,
+           "st": "keep",
+           "own": 6,
+           "children": []
+          },
+          {
+           "label": "Panov Attack, Modern Defense, Carlsbad Line",
+           "moves": "6.Bg5 e6",
+           "full_name": "Caro-Kann Defense: Panov Attack, Modern Defense, Carlsbad Line",
+           "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 Nc6 6.Bg5 e6",
+           "line_id": 1152,
+           "st": "keep",
+           "own": 6,
+           "children": []
+          },
+          {
+           "label": "Panov Attack, Modern Defense, Mieses Line",
+           "moves": "6.Nf3 Bg4",
+           "full_name": "Caro-Kann Defense: Panov Attack, Modern Defense, Mieses Line",
+           "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 Nc6 6.Nf3 Bg4",
+           "line_id": 1154,
+           "st": "keep",
+           "own": 6,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Panov Attack",
+         "moves": "5…e6",
+         "full_name": "Caro-Kann Defense: Panov Attack",
+         "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6",
+         "children": [
+          {
+           "label": "Panov Attack, Main Line",
+           "moves": "6.Nf3 Bb4",
+           "full_name": "Caro-Kann Defense: Panov Attack, Main Line",
+           "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Bb4",
+           "line_id": 1163,
+           "st": "keep",
+           "own": 6,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Panov Attack, Fianchetto Defense",
+         "moves": "5…g6",
+         "full_name": "Caro-Kann Defense: Panov Attack, Fianchetto Defense",
+         "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 g6",
+         "children": [
+          {
+           "label": "Panov Attack, Fianchetto Defense, Fianchetto Gambit",
+           "moves": "6.cxd5 Bg7",
+           "full_name": "Caro-Kann Defense: Panov Attack, Fianchetto Defense, Fianchetto Gambit",
+           "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 g6 6.cxd5 Bg7",
+           "line_id": 1162,
+           "st": "keep",
+           "own": 6,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Exchange Variation, Rubinstein Variation",
+     "moves": "2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6",
+     "full_name": "Caro-Kann Defense: Exchange Variation, Rubinstein Variation",
+     "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6",
+     "line_id": 1147,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Exchange Variation",
+     "moves": "2.d4 d5 3.exd5 cxd5 4.Nf3 Nc6 5.c3 Nf6",
+     "full_name": "Caro-Kann Defense: Exchange Variation",
+     "full_moves": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Nf3 Nc6 5.c3 Nf6",
+     "line_id": 1145,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Advance Variation, Van der Wiel Attack",
+     "moves": "2.d4 d5 3.e5 Bf5 4.Nc3",
+     "full_name": "Caro-Kann Defense: Advance Variation, Van der Wiel Attack",
+     "full_moves": "1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nc3",
+     "children": [
+      {
+       "label": "Advance Variation, Van der Wiel Attack, Dreyev Defense",
+       "moves": "4…Qb6 5.Nf3 e6 6.Be2 Nd7",
+       "full_name": "Caro-Kann Defense: Advance Variation, Van der Wiel Attack, Dreyev Defense",
+       "full_moves": "1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nc3 Qb6 5.Nf3 e6 6.Be2 Nd7",
+       "line_id": 1129,
+       "st": "keep",
+       "own": 6,
+       "children": []
+      },
+      {
+       "label": "Advance Variation, Van der Wiel Attack",
+       "moves": "4…e6 5.g4 Bg6 6.Nge2 c5",
+       "full_name": "Caro-Kann Defense: Advance Variation, Van der Wiel Attack",
+       "full_moves": "1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nc3 e6 5.g4 Bg6 6.Nge2 c5",
+       "line_id": 1128,
+       "st": "keep",
+       "own": 6,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "Advance, Short Variation",
+     "moves": "2.d4 d5 3.e5 Bf5 4.c3 e6 5.Be3 Nd7",
+     "full_name": "Caro-Kann Defense: Advance, Short Variation",
+     "full_moves": "1.e4 c6 2.d4 d5 3.e5 Bf5 4.c3 e6 5.Be3 Nd7",
+     "line_id": 1130,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Mieses Attack, Landau Gambit",
+     "moves": "2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Nf3 e6",
+     "full_name": "Caro-Kann Defense: Mieses Attack, Landau Gambit",
+     "full_moves": "1.e4 c6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Nf3 e6",
+     "line_id": 1138,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Maróczy Variation, Maróczy Gambit",
+     "moves": "2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.Nf3 exd4",
+     "full_name": "Caro-Kann Defense: Maróczy Variation, Maróczy Gambit",
+     "full_moves": "1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.Nf3 exd4",
+     "line_id": 1135,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Ulysses Gambit",
+     "moves": "2.d4 d5 3.Nf3 dxe4 4.Ng5 Nf6 5.Nc3 Bf5 6.Bc4 e6 7.O-O h6 8.Nh3 Bxh3 9.gxh3 Bd6",
+     "full_name": "Caro-Kann Defense: Ulysses Gambit",
+     "full_moves": "1.e4 c6 2.d4 d5 3.Nf3 dxe4 4.Ng5 Nf6 5.Nc3 Bf5 6.Bc4 e6 7.O-O h6 8.Nh3 Bxh3 9.gxh3 Bd6",
+     "line_id": 1141,
+     "st": "keep",
+     "own": 9,
+     "children": []
+    },
+    {
+     "label": "Hillbilly Attack, Schaeffer Gambit",
+     "moves": "2.Bc4 d5 3.Bb3 dxe4 4.Qh5 g6 5.Qh4 Nf6 6.Nc3 Bf5 7.f3 exf3 8.Nxf3 Bg7 9.d4 O-O",
+     "full_name": "Caro-Kann Defense: Hillbilly Attack, Schaeffer Gambit",
+     "full_moves": "1.e4 c6 2.Bc4 d5 3.Bb3 dxe4 4.Qh5 g6 5.Qh4 Nf6 6.Nc3 Bf5 7.f3 exf3 8.Nxf3 Bg7 9.d4 O-O",
+     "line_id": 1105,
+     "st": "keep",
+     "own": 9,
+     "children": []
+    },
+    {
+     "label": "Endgame Variation",
+     "moves": "2.Nf3 d5 3.d3 dxe4 4.dxe4 Qxd1 5.Kxd1 Nf6 6.Nbd2 g6",
+     "full_name": "Caro-Kann Defense: Endgame Variation",
+     "full_moves": "1.e4 c6 2.Nf3 d5 3.d3 dxe4 4.dxe4 Qxd1 5.Kxd1 Nf6 6.Nbd2 g6",
+     "line_id": 1100,
+     "st": "keep",
+     "own": 6,
+     "children": []
+    },
+    {
+     "label": "Apocalypse Attack",
+     "moves": "2.Nf3 d5 3.exd5 cxd5 4.Ne5 Nc6 5.d4 e6 6.Bb5 Bd7 7.Nxd7 Qxd7 8.c3 Bd6",
+     "full_name": "Caro-Kann Defense: Apocalypse Attack",
+     "full_moves": "1.e4 c6 2.Nf3 d5 3.exd5 cxd5 4.Ne5 Nc6 5.d4 e6 6.Bb5 Bd7 7.Nxd7 Qxd7 8.c3 Bd6",
+     "line_id": 1095,
+     "st": "keep",
+     "own": 8,
+     "children": []
+    }
+   ]
+  },
+  "after": {
+   "label": "Caro-Kann Defense",
+   "moves": "1.e4 c6",
+   "is_root": true,
+   "children": [
+    {
+     "label": "after 2…d5",
+     "moves": "2.d4 d5",
+     "new": true,
+     "children": [
+      {
+       "label": "Main Line",
+       "moves": "3.Nd2 dxe4 4.Nxe4",
+       "also_via": [
+        "3.Nc3 dxe4 4.Nxe4"
+       ],
+       "children": [
+        {
+         "label": "Karpov Variation",
+         "moves": "4…Nd7",
+         "children": [
+          {
+           "label": "Modern Variation",
+           "moves": "5.Ng5",
+           "children": [
+            {
+             "label": "Ivanchuk Defense",
+             "moves": "5…Ndf6",
+             "line_id": 1182,
+             "own": 5,
+             "children": []
+            },
+            {
+             "label": "Karpov Variation, Modern Main Line",
+             "moves": "5…Ngf6 6.Bd3 e6 7.N1f3 Bd6 8.Qe2 h6 9.Ne4 Nxe4",
+             "line_id": 1180,
+             "own": 9,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "after 5…Ngf6",
+           "moves": "5.Bc4 Ngf6",
+           "new": true,
+           "children": [
+            {
+             "label": "Karpov Variation, Tiviakov-Fischer Attack",
+             "moves": "6.Nxf6 Nxf6",
+             "line_id": 1186,
+             "own": 6,
+             "children": []
+            },
+            {
+             "label": "Karpov Variation, Smyslov Variation, Main Line",
+             "moves": "6.Ng5 e6 7.Qe2 Nb6",
+             "line_id": 1185,
+             "own": 7,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "Modern Variation, Kasparov Attack",
+           "moves": "5.Nf3 Ngf6",
+           "line_id": 1183,
+           "own": 5,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "after 4…Nf6",
+         "moves": "4…Nf6",
+         "new": true,
+         "children": [
+          {
+           "label": "after 5.Nxf6",
+           "moves": "5.Nxf6",
+           "new": true,
+           "children": [
+            {
+             "label": "Tartakower Variation, Perlis Line",
+             "moves": "5…exf6 6.c3 Bd6 7.Bd3 O-O 8.Qc2 h6",
+             "line_id": 1175,
+             "own": 8,
+             "children": []
+            },
+            {
+             "label": "Bronstein-Larsen Variation",
+             "moves": "5…gxf6",
+             "line_id": 1177,
+             "own": 5,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "Alien Gambit",
+           "moves": "5.Ng5 h6",
+           "line_id": 1167,
+           "own": 5,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Classical Variation",
+         "moves": "4…Bf5",
+         "children": [
+          {
+           "label": "Spassky Variation",
+           "moves": "5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6 11.Bd2 Ngf6 12.O-O-O",
+           "also_via": [
+            "10…Ngf6 11.Bd2 e6"
+           ],
+           "children": [
+            {
+             "label": "Classical Variation, Lobron System",
+             "moves": "12…Be7",
+             "line_id": 1193,
+             "own": 12,
+             "children": []
+            },
+            {
+             "label": "Classical Variation, Seirawan Variation",
+             "moves": "12…Bd6",
+             "line_id": 1194,
+             "own": 12,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "Martian Gambit",
+           "moves": "5.Ng5 Bg6 6.N1f3 h6",
+           "line_id": 1191,
+           "own": 6,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Finnish Variation",
+         "moves": "4…h6 5.Nf3 Bf5",
+         "line_id": 1178,
+         "own": 5,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "after 3…cxd5",
+       "moves": "3.exd5 cxd5",
+       "new": true,
+       "children": [
+        {
+         "label": "Panov Attack",
+         "moves": "4.c4 Nf6 5.Nc3",
+         "children": [
+          {
+           "label": "Modern Defense",
+           "moves": "5…Nc6",
+           "also_via": [
+            "4…Nc6 5.Nc3 Nf6"
+           ],
+           "children": [
+            {
+             "label": "after 6.Bg5",
+             "moves": "6.Bg5",
+             "new": true,
+             "children": [
+              {
+               "label": "Panov-Botvinnik, Herzog Defense",
+               "moves": "6…dxc4 7.d5 Na5",
+               "line_id": 1156,
+               "own": 7,
+               "children": []
+              },
+              {
+               "label": "Panov Attack, Modern Defense, Czerniak Line",
+               "moves": "6…Qa5",
+               "line_id": 1153,
+               "own": 6,
+               "children": []
+              },
+              {
+               "label": "Panov Attack, Modern Defense, Reifir-Spielmann Line",
+               "moves": "6…Qb6",
+               "line_id": 1155,
+               "own": 6,
+               "children": []
+              },
+              {
+               "label": "Panov Attack, Modern Defense, Carlsbad Line",
+               "moves": "6…e6",
+               "line_id": 1152,
+               "own": 6,
+               "children": []
+              }
+             ]
+            },
+            {
+             "label": "Panov Attack",
+             "moves": "6.Nf3",
+             "new": true,
+             "children": [
+              {
+               "label": "after 8.Bb5",
+               "moves": "6…e6 7.cxd5 exd5 8.Bb5",
+               "new": true,
+               "children": [
+                {
+                 "label": "Panov Attack",
+                 "moves": "8…Bg4",
+                 "line_id": 1158,
+                 "own": 8,
+                 "children": []
+                },
+                {
+                 "label": "Panov Attack",
+                 "moves": "8…Bd6 9.Bg5 O-O",
+                 "line_id": 1159,
+                 "own": 9,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "label": "Modern Defense, Mieses Line",
+               "moves": "6…Bg4",
+               "line_id": 1154,
+               "own": 6,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Main Line",
+           "moves": "5…e6 6.Nf3 Bb4",
+           "line_id": 1163,
+           "own": 6,
+           "children": []
+          },
+          {
+           "label": "Fianchetto Defense, Fianchetto Gambit",
+           "moves": "5…g6 6.cxd5 Bg7",
+           "line_id": 1162,
+           "own": 6,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Exchange Variation, Rubinstein Variation",
+         "moves": "4.Bd3 Nc6 5.c3 Nf6",
+         "line_id": 1147,
+         "own": 5,
+         "children": []
+        },
+        {
+         "label": "Exchange Variation",
+         "moves": "4.Nf3 Nc6 5.c3 Nf6",
+         "line_id": 1145,
+         "own": 5,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Advance",
+       "moves": "3.e5 Bf5",
+       "new": true,
+       "children": [
+        {
+         "label": "Advance Variation, Van der Wiel Attack",
+         "moves": "4.Nc3",
+         "children": [
+          {
+           "label": "Dreyev Defense",
+           "moves": "4…Qb6 5.Nf3 e6 6.Be2 Nd7",
+           "line_id": 1129,
+           "own": 6,
+           "children": []
+          },
+          {
+           "label": "Advance Variation, Van der Wiel Attack",
+           "moves": "4…e6 5.g4 Bg6 6.Nge2 c5",
+           "line_id": 1128,
+           "own": 6,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Short Variation",
+         "moves": "4.c3 e6 5.Be3 Nd7",
+         "line_id": 1130,
+         "own": 5,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Mieses Attack, Landau Gambit",
+       "moves": "3.Bd3 Nf6 4.e5 Nfd7 5.Nf3 e6",
+       "line_id": 1138,
+       "own": 5,
+       "children": []
+      },
+      {
+       "label": "Maróczy Variation, Maróczy Gambit",
+       "moves": "3.f3 dxe4 4.fxe4 e5 5.Nf3 exd4",
+       "line_id": 1135,
+       "own": 5,
+       "children": []
+      },
+      {
+       "label": "Ulysses Gambit",
+       "moves": "3.Nf3 dxe4 4.Ng5 Nf6 5.Nc3 Bf5 6.Bc4 e6 7.O-O h6 8.Nh3 Bxh3 9.gxh3 Bd6",
+       "line_id": 1141,
+       "own": 9,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "after 2…d5",
+     "moves": "2.Nc3 d5",
+     "new": true,
+     "children": [
+      {
+       "label": "after 3.Nf3",
+       "moves": "3.Nf3",
+       "new": true,
+       "children": [
+        {
+         "label": "Two Knights Attack Mindeno Variation",
+         "moves": "3…Bg4 4.h3",
+         "new": true,
+         "children": [
+          {
+           "label": "Two Knights Attack, Mindeno Variation, Exchange Line",
+           "moves": "4…Bxf3 5.Qxf3 e6",
+           "line_id": 1116,
+           "own": 5,
+           "children": []
+          },
+          {
+           "label": "Two Knights Attack, Mindeno Variation, Retreat Line",
+           "moves": "4…Bh5 5.exd5 cxd5 6.Bb5 Nc6 7.g4 Bg6 8.Ne5 Rc8 9.d4 e6 10.h4 f6",
+           "line_id": 1117,
+           "own": 10,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Hector Gambit",
+         "moves": "3…dxe4 4.Nxe4 Nf6 5.Qe2 Nxe4",
+         "line_id": 1103,
+         "own": 5,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Scorpion-Horus Gambit",
+       "moves": "3.d3 dxe4 4.Nxe4 Nf6 5.Qe2 Nxe4",
+       "line_id": 1109,
+       "own": 5,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "Accelerated Panov Attack",
+     "moves": "2.c4 d5 3.cxd5 cxd5 4.exd5",
+     "new": true,
+     "also_via": [
+      "3.exd5 cxd5 4.cxd5"
+     ],
+     "children": [
+      {
+       "label": "Van Weersel Attack",
+       "moves": "4…Nf6 5.Nc3 Nxd5 6.Nf3 Nc6 7.Bb5 e6 8.O-O Be7 9.d4 O-O",
+       "line_id": 1094,
+       "own": 9,
+       "children": []
+      },
+      {
+       "label": "Pseudo-Scandinavian",
+       "moves": "4…Qxd5 5.Nc3 Qd8 6.d4 e6 7.Nf3 Nf6 8.Bd3 Be7 9.O-O O-O 10.Re1 Nc6",
+       "line_id": 1093,
+       "own": 10,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "after 2…d5",
+     "moves": "2.Nf3 d5",
+     "new": true,
+     "children": [
+      {
+       "label": "Endgame Variation",
+       "moves": "3.d3 dxe4 4.dxe4 Qxd1 5.Kxd1 Nf6 6.Nbd2 g6",
+       "line_id": 1100,
+       "own": 6,
+       "children": []
+      },
+      {
+       "label": "Apocalypse Attack",
+       "moves": "3.exd5 cxd5 4.Ne5 Nc6 5.d4 e6 6.Bb5 Bd7 7.Nxd7 Qxd7 8.c3 Bd6",
+       "line_id": 1095,
+       "own": 8,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "Breyer Variation, Stein Attack",
+     "moves": "2.d3 d5 3.Nd2 g6 4.Ngf3 Bg7 5.g3 e5 6.Bg2 Ne7 7.O-O O-O",
+     "line_id": 1097,
+     "own": 7,
+     "children": []
+    },
+    {
+     "label": "Hillbilly Attack, Schaeffer Gambit",
+     "moves": "2.Bc4 d5 3.Bb3 dxe4 4.Qh5 g6 5.Qh4 Nf6 6.Nc3 Bf5 7.f3 exf3 8.Nxf3 Bg7 9.d4 O-O",
+     "line_id": 1105,
+     "own": 9,
+     "children": []
+    }
+   ]
+  }
+ },
+ "Scotch Game": {
+  "side": "white",
+  "before": {
+   "label": "Scotch Game",
+   "moves": "1.e4 e5 2.Nf3 Nc6",
+   "is_root": true,
+   "roots": 6,
+   "children": [
+    {
+     "label": "Napoleon Gambit",
+     "moves": "3.d4 Nxd4 4.Nxd4 exd4 5.Bc4",
+     "full_name": "Scotch Game: Napoleon Gambit",
+     "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 Nxd4 4.Nxd4 exd4 5.Bc4",
+     "line_id": 2338,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Göring Gambit",
+     "moves": "3.d4 exd4 4.c3",
+     "full_name": "Scotch Game: Göring Gambit",
+     "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3",
+     "children": [
+      {
+       "label": "Göring Gambit, Double Pawn Sacrifice",
+       "moves": "4…dxc3 5.Bc4",
+       "full_name": "Scotch Game: Göring Gambit, Double Pawn Sacrifice",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3 dxc3 5.Bc4",
+       "children": [
+        {
+         "label": "Göring Gambit, Bardeleben Variation",
+         "moves": "5…Nf6 6.Nxc3",
+         "full_name": "Scotch Game: Göring Gambit, Bardeleben Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3 dxc3 5.Bc4 Nf6 6.Nxc3",
+         "line_id": 2331,
+         "st": "keep",
+         "own": 6,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Relfsson Gambit",
+     "moves": "3.d4 exd4 4.Bb5 a6 5.Ba4",
+     "full_name": "Scotch Game: Relfsson Gambit",
+     "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bb5 a6 5.Ba4",
+     "line_id": 2339,
+     "st": "keep",
+     "own": 5,
+     "children": []
+    },
+    {
+     "label": "Scotch Gambit",
+     "moves": "3.d4 exd4 4.Bc4",
+     "full_name": "Scotch Game: Scotch Gambit",
+     "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4",
+     "children": [
+      {
+       "label": "Scotch Gambit, London Defense",
+       "moves": "4…Bb4",
+       "full_name": "Scotch Game: Scotch Gambit, London Defense",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bb4",
+       "children": [
+        {
+         "label": "Cochrane Variation",
+         "moves": "5.c3 dxc3 6.bxc3 Ba5 7.e5",
+         "full_name": "Scotch Game: Cochrane Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bb4 5.c3 dxc3 6.bxc3 Ba5 7.e5",
+         "line_id": 2328,
+         "st": "keep",
+         "own": 7,
+         "children": []
+        },
+        {
+         "label": "Hanneken Variation",
+         "moves": "5.c3 dxc3 6.O-O cxb2 7.Bxb2 Nf6 8.Ng5 O-O 9.e5",
+         "full_name": "Scotch Game: Hanneken Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bb4 5.c3 dxc3 6.O-O cxb2 7.Bxb2 Nf6 8.Ng5 O-O 9.e5",
+         "line_id": 2334,
+         "st": "keep",
+         "own": 9,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Haxo Gambit",
+       "moves": "4…Bc5",
+       "full_name": "Scotch Game: Haxo Gambit",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5",
+       "children": [
+        {
+         "label": "Scotch Gambit, Cochrane-Anderssen Variation",
+         "moves": "5.O-O d6 6.c3",
+         "full_name": "Scotch Game: Scotch Gambit, Cochrane-Anderssen Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.O-O d6 6.c3",
+         "line_id": 2342,
+         "st": "keep",
+         "own": 6,
+         "children": []
+        },
+        {
+         "label": "Scotch Gambit, Sarratt Variation",
+         "moves": "5.Ng5",
+         "full_name": "Scotch Game: Scotch Gambit, Sarratt Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.Ng5",
+         "children": [
+          {
+           "label": "Vitzthum Attack",
+           "moves": "5…Nh6 6.Qh5",
+           "full_name": "Scotch Game: Vitzthum Attack",
+           "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.Ng5 Nh6 6.Qh5",
+           "line_id": 2349,
+           "st": "keep",
+           "own": 6,
+           "children": []
+          },
+          {
+           "label": "Cochrane-Shumov Defense",
+           "moves": "5…Nh6 6.Nxf7 Nxf7 7.Bxf7 Kxf7 8.Qh5 g6 9.Qxc5",
+           "full_name": "Scotch Game: Cochrane-Shumov Defense",
+           "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.Ng5 Nh6 6.Nxf7 Nxf7 7.Bxf7 Kxf7 8.Qh5 g6 9.Qxc5",
+           "line_id": 2329,
+           "st": "keep",
+           "own": 9,
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Scotch Gambit, Advance Variation",
+       "moves": "4…Nf6 5.e5",
+       "full_name": "Scotch Game: Scotch Gambit, Advance Variation",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Nf6 5.e5",
+       "line_id": 2341,
+       "st": "keep",
+       "own": 5,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "Scotch Game",
+     "moves": "3.d4 exd4 4.Nxd4",
+     "full_name": "Scotch Game",
+     "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4",
+     "children": [
+      {
+       "label": "Ghulam-Kassim Variation",
+       "moves": "4…Nxd4 5.Qxd4 d6 6.Bd3",
+       "full_name": "Scotch Game: Ghulam-Kassim Variation",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4 d6 6.Bd3",
+       "line_id": 2360,
+       "st": "keep",
+       "own": 6,
+       "children": []
+      },
+      {
+       "label": "Steinitz Variation",
+       "moves": "4…Qh4",
+       "full_name": "Scotch Game: Steinitz Variation",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4",
+       "children": [
+        {
+         "label": "Modern Defense",
+         "moves": "5.Nc3",
+         "full_name": "Scotch Game: Modern Defense",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nc3",
+         "line_id": 2367,
+         "st": "keep",
+         "own": 5,
+         "children": []
+        },
+        {
+         "label": "Braune Variation",
+         "moves": "5.Be3",
+         "full_name": "Scotch Game: Braune Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Be3",
+         "line_id": 2354,
+         "st": "keep",
+         "own": 5,
+         "children": []
+        },
+        {
+         "label": "Horwitz Attack",
+         "moves": "5.Nb5",
+         "full_name": "Scotch Game: Horwitz Attack",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nb5",
+         "children": [
+          {
+           "label": "Scotch Game",
+           "moves": "5…Bb4 6.Bd2",
+           "full_name": "Scotch Game",
+           "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nb5 Bb4 6.Bd2",
+           "children": [
+            {
+             "label": "Rosenthal Variation",
+             "moves": "6…Qxe4 7.Be2 Kd8 8.O-O Bxd2 9.Nxd2",
+             "full_name": "Scotch Game: Rosenthal Variation",
+             "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nb5 Bb4 6.Bd2 Qxe4 7.Be2 Kd8 8.O-O Bxd2 9.Nxd2",
+             "line_id": 2373,
+             "st": "keep",
+             "own": 9,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Fraser Variation",
+         "moves": "5.Nf3",
+         "full_name": "Scotch Game: Fraser Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nf3",
+         "line_id": 2359,
+         "st": "keep",
+         "own": 5,
+         "children": []
+        },
+        {
+         "label": "Paulsen Variation",
+         "moves": "5.Nf5",
+         "full_name": "Scotch Game: Paulsen Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nf5",
+         "line_id": 2369,
+         "st": "keep",
+         "own": 5,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Classical Variation",
+       "moves": "4…Bc5",
+       "full_name": "Scotch Game: Classical Variation",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5",
+       "children": [
+        {
+         "label": "Classical Variation, Blackburne Attack",
+         "moves": "5.Be3 Qf6 6.c3 Nge7 7.Qd2",
+         "full_name": "Scotch Game: Classical Variation, Blackburne Attack",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Qd2",
+         "children": [
+          {
+           "label": "Gottschall Variation",
+           "moves": "7…d5 8.Nb5 Bxe3 9.Qxe3 O-O 10.Nxc7 Rb8 11.Nxd5 Nxd5 12.exd5",
+           "full_name": "Scotch Game: Gottschall Variation",
+           "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Qd2 d5 8.Nb5 Bxe3 9.Qxe3 O-O 10.Nxc7 Rb8 11.Nxd5 Nxd5 12.exd5",
+           "line_id": 2361,
+           "st": "keep",
+           "own": 12,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Meitner Variation",
+         "moves": "5.Be3 Qf6 6.c3 Nge7 7.Nc2",
+         "full_name": "Scotch Game: Meitner Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Nc2",
+         "line_id": 2365,
+         "st": "keep",
+         "own": 7,
+         "children": []
+        },
+        {
+         "label": "Paulsen, Gunsberg Defense",
+         "moves": "5.Be3 Qf6 6.c3 Nge7 7.Bb5",
+         "full_name": "Scotch Game: Paulsen, Gunsberg Defense",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Bb5",
+         "line_id": 2370,
+         "st": "keep",
+         "own": 7,
+         "children": []
+        },
+        {
+         "label": "Blumenfeld Attack",
+         "moves": "5.Be3 Qf6 6.Nb5",
+         "full_name": "Scotch Game: Blumenfeld Attack",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.Nb5",
+         "line_id": 2353,
+         "st": "keep",
+         "own": 6,
+         "children": []
+        },
+        {
+         "label": "Romanishin Variation",
+         "moves": "5.Nb3",
+         "full_name": "Scotch Game: Romanishin Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Nb3",
+         "line_id": 2372,
+         "st": "keep",
+         "own": 5,
+         "children": []
+        },
+        {
+         "label": "Classical Variation, Intermezzo Variation",
+         "moves": "5.Nxc6",
+         "full_name": "Scotch Game: Classical Variation, Intermezzo Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Nxc6",
+         "line_id": 2357,
+         "st": "keep",
+         "own": 5,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Schmidt Variation",
+       "moves": "4…Nf6",
+       "full_name": "Scotch Game: Schmidt Variation",
+       "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6",
+       "children": [
+        {
+         "label": "Tartakower Variation",
+         "moves": "5.Nxc6 bxc6 6.Nd2",
+         "full_name": "Scotch Game: Tartakower Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.Nd2",
+         "line_id": 2377,
+         "st": "keep",
+         "own": 6,
+         "children": []
+        },
+        {
+         "label": "Mieses Variation",
+         "moves": "5.Nxc6 bxc6 6.e5",
+         "full_name": "Scotch Game: Mieses Variation",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5",
+         "line_id": 2366,
+         "st": "keep",
+         "own": 6,
+         "children": []
+        },
+        {
+         "label": "Alekhine Gambit",
+         "moves": "5.e5",
+         "full_name": "Scotch Game: Alekhine Gambit",
+         "full_moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.e5",
+         "line_id": 2352,
+         "st": "keep",
+         "own": 5,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Benima Defense",
+     "moves": "3.Bc4 Be7 4.d4 d6 5.dxe5 dxe5 6.Qxd8 Bxd8 7.Nc3",
+     "full_name": "Scotch Game: Benima Defense",
+     "full_moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Be7 4.d4 d6 5.dxe5 dxe5 6.Qxd8 Bxd8 7.Nc3",
+     "line_id": 2327,
+     "st": "keep",
+     "own": 7,
+     "children": []
+    }
+   ]
+  },
+  "after": {
+   "label": "Scotch Game",
+   "moves": "1.e4 e5 2.Nf3 Nc6",
+   "is_root": true,
+   "children": [
+    {
+     "label": "after 3.d4",
+     "moves": "3.d4",
+     "new": true,
+     "children": [
+      {
+       "label": "after 3…exd4",
+       "moves": "3…exd4",
+       "new": true,
+       "children": [
+        {
+         "label": "Scotch Game",
+         "moves": "4.Nxd4",
+         "children": [
+          {
+           "label": "Classical Variation",
+           "moves": "4…Bc5",
+           "children": [
+            {
+             "label": "after 5…Qf6",
+             "moves": "5.Be3 Qf6",
+             "new": true,
+             "children": [
+              {
+               "label": "after 6…Nge7",
+               "moves": "6.c3 Nge7",
+               "new": true,
+               "children": [
+                {
+                 "label": "Gottschall Variation",
+                 "moves": "7.Qd2 d5 8.Nb5 Bxe3 9.Qxe3 O-O 10.Nxc7 Rb8 11.Nxd5 Nxd5 12.exd5",
+                 "line_id": 2361,
+                 "own": 12,
+                 "children": []
+                },
+                {
+                 "label": "Meitner Variation",
+                 "moves": "7.Nc2",
+                 "line_id": 2365,
+                 "own": 7,
+                 "children": []
+                },
+                {
+                 "label": "Paulsen, Gunsberg Defense",
+                 "moves": "7.Bb5",
+                 "line_id": 2370,
+                 "own": 7,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "label": "Blumenfeld Attack",
+               "moves": "6.Nb5",
+               "line_id": 2353,
+               "own": 6,
+               "children": []
+              }
+             ]
+            },
+            {
+             "label": "Romanishin Variation",
+             "moves": "5.Nb3",
+             "line_id": 2372,
+             "own": 5,
+             "children": []
+            },
+            {
+             "label": "Intermezzo Variation",
+             "moves": "5.Nxc6",
+             "line_id": 2357,
+             "own": 5,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "Steinitz Variation",
+           "moves": "4…Qh4",
+           "children": [
+            {
+             "label": "Modern Defense",
+             "moves": "5.Nc3",
+             "line_id": 2367,
+             "own": 5,
+             "children": []
+            },
+            {
+             "label": "Braune Variation",
+             "moves": "5.Be3",
+             "line_id": 2354,
+             "own": 5,
+             "children": []
+            },
+            {
+             "label": "Rosenthal Variation",
+             "moves": "5.Nb5 Bb4 6.Bd2 Qxe4 7.Be2 Kd8 8.O-O Bxd2 9.Nxd2",
+             "line_id": 2373,
+             "own": 9,
+             "children": []
+            },
+            {
+             "label": "Fraser Variation",
+             "moves": "5.Nf3",
+             "line_id": 2359,
+             "own": 5,
+             "children": []
+            },
+            {
+             "label": "Paulsen Variation",
+             "moves": "5.Nf5",
+             "line_id": 2369,
+             "own": 5,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "Schmidt Variation",
+           "moves": "4…Nf6",
+           "children": [
+            {
+             "label": "after 5…bxc6",
+             "moves": "5.Nxc6 bxc6",
+             "new": true,
+             "children": [
+              {
+               "label": "Tartakower Variation",
+               "moves": "6.Nd2",
+               "line_id": 2377,
+               "own": 6,
+               "children": []
+              },
+              {
+               "label": "Mieses Variation",
+               "moves": "6.e5",
+               "line_id": 2366,
+               "own": 6,
+               "children": []
+              }
+             ]
+            },
+            {
+             "label": "Alekhine Gambit",
+             "moves": "5.e5",
+             "line_id": 2352,
+             "own": 5,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "Ghulam-Kassim Variation",
+           "moves": "4…Nxd4 5.Qxd4 d6 6.Bd3",
+           "line_id": 2360,
+           "own": 6,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Scotch Gambit",
+         "moves": "4.Bc4",
+         "children": [
+          {
+           "label": "Haxo Gambit",
+           "moves": "4…Bc5",
+           "children": [
+            {
+             "label": "Scotch Gambit, Sarratt Variation",
+             "moves": "5.Ng5 Nh6",
+             "children": [
+              {
+               "label": "Vitzthum Attack",
+               "moves": "6.Qh5",
+               "line_id": 2349,
+               "own": 6,
+               "children": []
+              },
+              {
+               "label": "Cochrane-Shumov Defense",
+               "moves": "6.Nxf7 Nxf7 7.Bxf7 Kxf7 8.Qh5 g6 9.Qxc5",
+               "line_id": 2329,
+               "own": 9,
+               "children": []
+              }
+             ]
+            },
+            {
+             "label": "Scotch Gambit, Cochrane-Anderssen Variation",
+             "moves": "5.O-O d6 6.c3",
+             "line_id": 2342,
+             "own": 6,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "London Defense",
+           "moves": "4…Bb4 5.c3 dxc3",
+           "children": [
+            {
+             "label": "Cochrane Variation",
+             "moves": "6.bxc3 Ba5 7.e5",
+             "line_id": 2328,
+             "own": 7,
+             "children": []
+            },
+            {
+             "label": "Hanneken Variation",
+             "moves": "6.O-O cxb2 7.Bxb2 Nf6 8.Ng5 O-O 9.e5",
+             "line_id": 2334,
+             "own": 9,
+             "children": []
+            }
+           ]
+          },
+          {
+           "label": "Advance Variation",
+           "moves": "4…Nf6 5.e5",
+           "line_id": 2341,
+           "own": 5,
+           "children": []
+          }
+         ]
+        },
+        {
+         "label": "Göring Gambit, Bardeleben Variation",
+         "moves": "4.c3 dxc3 5.Bc4 Nf6 6.Nxc3",
+         "line_id": 2331,
+         "own": 6,
+         "children": []
+        },
+        {
+         "label": "Relfsson Gambit",
+         "moves": "4.Bb5 a6 5.Ba4",
+         "line_id": 2339,
+         "own": 5,
+         "children": []
+        }
+       ]
+      },
+      {
+       "label": "Napoleon Gambit",
+       "moves": "3…Nxd4 4.Nxd4 exd4 5.Bc4",
+       "line_id": 2338,
+       "own": 5,
+       "children": []
+      }
+     ]
+    },
+    {
+     "label": "Benima Defense",
+     "moves": "3.Bc4 Be7 4.d4 d6 5.dxe5 dxe5 6.Qxd8 Bxd8 7.Nc3",
+     "line_id": 2327,
+     "own": 7,
+     "children": []
+    }
+   ]
+  }
+ }
+}

@@ -90,8 +90,11 @@ Written as requirements on 2026-12-03 at the owner's request. Each
 requirement CR1 to CR16 says what the import tool must do and gives a check
 with a line from the seed catalog; its reason follows it. On 2026-12-07 the
 owner accepted every requirement except CR12, which must also check online
-games ([section 7](#7-decisions)); CR11 and CR12 below still describe the
-masters-only rule the analysis measured. `rebuild.py`,
+games; on 2026-12-08 the owner accepted the mixed CR12 below
+([section 7](#7-decisions)). The rebuild scripts listed here measured the
+masters-only rule of [section 4.1](#41-the-earlier-masters-only-result-2026-12-02);
+`mixed_rule.py`, `extend_online.py` and `build_final.py` measured the
+accepted rules, whose result is [section 4](#4-results). `rebuild.py`,
 `classify.py`, `extend.py` and `transpositions.py` implement them for the
 analysis; the checks quote their outputs.
 
@@ -179,7 +182,7 @@ With the split those 28 stay; four of them merge into others of the 28, so
 1,384. The master-games steps then keep 21 of the 24, extend 2 and drop 1,
 which gives 1,234 learnable lines instead of 1,211
 ([with the case split](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#master-games-steps-with-the-case-split-2026-12-03)).
-The counts of [section 4](#4-results) are without the split.
+The counts of [section 4.1](#41-the-earlier-masters-only-result-2026-12-02) are without the split; those of [section 4](#4-results) are with it.
 
 **CR7. The longer line survives.** Longer lines are decided first, so a line
 merges only into a line that stays; of two equally long lines the one with
@@ -199,7 +202,9 @@ keep alternative move sequences; the table accepted on 2026-12-07).
 e4e5 c8f5 g2g4`, Caro-Kann Advance Variation, Bayonet Attack, pointing at
 the Advance heading. *Why:* search finds the old name, the app can show the
 other route or play it as the opponent in case 1, and a later import finds
-the moves (CR15).
+the moves (CR15). In Repeating the app plays a line's own moves and its
+case-1 routes in turn, so each order is played over time (owner's decision
+of 2026-12-07).
 
 ### 3.3 Parents by position
 
@@ -233,9 +238,12 @@ under "after 4…Nf6". *Why:* without a node at the branch point the tree
 cannot show that the lines share their first moves. Headings are computed
 again after CR12 to CR14 drop or extend lines, so a heading left with fewer
 than two lines below it is removed (owner's decision of 2026-12-07).
-**Limit:** generated names need a person's review. The analysis computed
+**Limit:** the owner accepted the generated names as they are on
+2026-12-08, so no person reviews them before the build. The analysis computed
 headings only from the lines left after CR4 to CR8, so the 412 new headings
-of [section 4](#4-results) are not the count after recomputing; not rerun.
+of [section 4.1](#41-the-earlier-masters-only-result-2026-12-02) are not the
+count after recomputing; the full run of [section 4](#4-results) recomputes
+them: 364.
 
 ### 3.5 Keep, extend or drop by master games
 
@@ -250,30 +258,59 @@ traps club players meet online, so masters counts undercount them. Online
 counts from the explorer's online-games database need a personal token;
 `masters.py` records that it answered 401 without one.
 
-**Changed by the owner on 2026-12-07:** CR12 must also check games from the
-general (online) Lichess database, because masters games are a poor sample
-for openings played mostly by club players. How the two counts combine, the
-thresholds on the online count, and its source (the explorer with a
-personal token, or the all-ratings counts that workstream W1 of the
-[Learning and Repeating plan](learning-repeating-redesign.md) is to build)
-are open ([section 8](#8-open-questions)); nothing is measured yet.
+**Online games too (owner's decisions of 2026-12-07 and 2026-12-08).** Each
+line also carries its `online_games`: the games in the Lichess explorer's
+online database, without bullet and ultra-bullet, over every rating group,
+that reach its end position, read from a committed counts file. The
+explorer's online database needs a personal token; the tool needs it only
+to refresh the file. *Check:* the trimmed Caro-Kann Apocalypse Attack has
+34,310,724 online games without bullet (`online_nobullet.json`). *Why:* masters games are a poor sample for openings
+played mostly by club players.
 
-**CR12. Keep, extend or drop, checked in this order.** Each line takes the
-first outcome whose condition it meets:
+**CR12. Keep, extend or drop, by masters and online games relative to
+line length** (accepted by the owner on 2026-12-08, replacing the
+masters-only rule). The **typical count** for a number of own moves is the
+median count of all lines left after trim and merge with that many own
+moves (12 or more pooled), taken separately for master and online games. A
+line **passes** a database when its count is at least `PLAYED_SHARE` of
+that database's typical count for its own moves; it is **played enough**
+when it passes either database. A joke-named line must reach
+`JOKE_SHARE` instead. Each line takes the first outcome whose condition it
+meets:
 
-| Order | Condition | Outcome | Check from the seed |
-|---|---|---|---|
-| 1 | One of the four protected online traps | keep | Italian Game, Jerome Gambit (line 2450), 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Bxf7, 4 own moves, 0 master games |
-| 2 | Name contains a word of the joke list, and fewer than `JOKE_MIN_GAMES` | drop | Caro-Kann Martian Gambit (line 1191), 0 master games |
-| 3 | Fewer than `SHORT_OWN_MOVES` own moves, and `SHORT_KEEP_GAMES` or more | extend (CR13) | Caro-Kann Hector Gambit (line 1103), 1.e4 c6 2.Nc3 d5 3.Nf3 dxe4, 3 own moves, 2,823 master games |
-| 4 | Fewer than `SHORT_OWN_MOVES` own moves | drop | Caro-Kann Finnish Variation (line 1178), 1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 h6, 4 own moves, 88 master games |
-| 5 | Fewer than `RARE_GAMES` | keep, listed for review | Alekhine Defense, Four Pawns Attack, Tartakower Variation (line 993), 11 own moves, 4 master games |
-| 6 | Otherwise | keep | |
+| Order | Condition | Outcome |
+|---|---|---|
+| 1 | Name contains a word of the joke list, and not played enough at `JOKE_SHARE` | drop |
+| 2 | Fewer than `SHORT_OWN_MOVES` own moves, and played enough | extend (CR13) |
+| 3 | Fewer than `SHORT_OWN_MOVES` own moves | drop |
+| 4 | Played enough | keep |
+| 5 | Otherwise | drop |
 
-The four protected traps are Englund Gambit, Stockholm Variation; Italian
+There is no "kept for review". *Check*
+([mixed rule](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#attempt-3-the-whole-catalog-without-bullet-2026-12-07)):
+at 4 own moves the typical counts of the full run are 77 master and
+106,796 online games, so a line passes with 3.85 master or 5,340 online
+games; the Caro-Kann
+Martian Gambit (0 master, 25,998 online games), dropped as a joke under the
+masters-only rule, is kept; the Scotch Sea-Cadet Mate (0 master, 0 online)
+is dropped. *Why:* longer lines are played less because players leave
+theory along the way, so a fixed count would drop deep lines for their
+length alone; a line played either by masters or by club players is worth
+learning.
+
+The masters-only rule it replaces, measured in [section 4.1](#41-the-earlier-masters-only-result-2026-12-02):
+protected trap keep; joke under 100 master games drop; under 5 own moves
+extend with 100 or more master games, else drop; under 10 master games keep
+and list for review; otherwise keep.
+
+No line is protected any more (owner's decision of 2026-12-08). Until
+then the four online traps Englund Gambit, Stockholm Variation; Italian
 Game, Jerome Gambit; Latvian Gambit Accepted, Foltys Variation; and Ruy
-Lopez, Halloween Attack (owner's decision of 2026-12-01). The joke list is
-in `classify.py`. *Why:* a short line teaches too little to be worth its
+Lopez, Halloween Attack were kept at their 3 or 4 own moves (owner's
+decision of 2026-12-01). With online games counted they are played enough,
+so CR13 extends them: the Stockholm Variation to 5 own moves, the Jerome
+Gambit to 7, the Foltys Variation and the Halloween Attack to 5. The joke
+list is in `classify.py`. *Why:* a short line teaches too little to be worth its
 own session, unless master games show it leads somewhere; a deep line is
 rare by nature, so rarity alone does not drop it.
 
@@ -298,6 +335,13 @@ Retreat Line (line 1117) grows from 4 to 10 own moves and stops at the cap.
 The cap applies only to extension: stored lines longer than 10 own moves
 keep their length (owner's decision of 2026-12-07, [section 7](#7-decisions)).
 
+**Changed by the owner on 2026-12-07:** where the masters position has too
+few games to continue, the extension follows the online moves (without
+bullet) instead. How the online bar is set is the agent's proposal: the
+masters bar times the ratio of the typical online to the typical masters
+count for lines of the same own moves. Its effect is in the
+[analysis](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md).
+
 **Tested alternatives,** from `extend.json`, on the 136 lines marked for
 extension:
 
@@ -321,46 +365,119 @@ Weersel Attack (line 1094), which plays 3.cxd5 cxd5 4.exd5; Black's moves
 are the same, so it merges (case 1) and its route is kept. *Why:* the same
 as CR5 and CR6.
 
+**Online fallback** (owner's decision of 2026-12-07; its bars accepted on
+2026-12-08). Where the masters position has fewer games than a step
+needs, the step follows the most-played online move instead. Below
+`EXTEND_FLOOR_OWN_MOVES` the online position needs `PLAYED_SHARE` of the
+typical online count for the line's own moves, the bar of CR12; beyond it,
+`EXTEND_PAST_FLOOR_GAMES` times the ratio of the typical online to the
+typical master count for those own moves. A line that cannot reach
+`EXTEND_FLOOR_OWN_MOVES` own moves in either database is dropped (owner,
+2026-12-08). *Check:* the Caro-Kann Ulysses Gambit (3 own moves, 7 master
+games) grows along online moves to 9 own moves; the English Opening,
+Porcupine Variation (13 master, 1,700 online games) cannot grow and is
+dropped.
+
 ### 3.7 Settings and data
 
 | Setting | Starting value | Used by |
 |---|---|---|
-| `JOKE_MIN_GAMES` | 100 master games | CR12 |
+| `PLAYED_SHARE` | 5% of the typical count | CR12, CR13 |
+| `JOKE_SHARE` | 10% of the typical count | CR12 |
 | `SHORT_OWN_MOVES` | 5 own moves | CR12 |
-| `SHORT_KEEP_GAMES` | 100 master games | CR12 |
-| `RARE_GAMES` | 10 master games | CR12 |
 | `EXTEND_FLOOR_OWN_MOVES` | 5 own moves | CR13 |
 | `EXTEND_MIN_GAMES` | 10 master games | CR13 |
 | `EXTEND_PAST_FLOOR_GAMES` | 50 master games | CR13 |
 | `EXTEND_TOP_SHARE` | half of the games at the position | CR13 |
 | `EXTEND_CAP_OWN_MOVES` | 10 own moves | CR13 |
 
-The values of CR13 are the owner's choice of 2026-12-01; the others are the
-agent's proposal, and those of CR12 change once online counts are added. The tool also reads three data files: the source lines,
-the masters counts (about 0.4 MB) and the lists of protected traps and joke
-words.
+The values of CR13 are the owner's choice of 2026-12-01; `PLAYED_SHARE`
+and `JOKE_SHARE` were accepted on 2026-12-08, `SHORT_OWN_MOVES` on
+2026-12-08. `JOKE_MIN_GAMES` (100), `SHORT_KEEP_GAMES` (100) and
+`RARE_GAMES` (10) belonged to the masters-only CR12 and are retired. The
+counts files are the masters counts and the online counts without bullet
+(about 0.4 MB each). Besides them the tool reads the source lines and the
+joke-word list.
 
 ### 3.8 Identity and output
 
 **CR15. Identity after the rebuild.** The rebuild writes the catalog afresh
 and clears `player_lines` and `practice_events` (owner's decision of
-2026-12-01). Every later import keeps a line's `line_id` when its moves are
-unchanged, and maps moves found in `opening_line_routes` to the line they
-merged into instead of adding them again. *Check:* importing the seed's
+2026-12-01). Every later import keeps a line's `line_id` when its family
+and moves are unchanged, and maps a family's moves found in
+`opening_line_routes` to the line they merged into instead of adding them
+again. *Check:* importing the seed's
 Bayonet Attack moves a second time adds no line. *Why:*
 [decision 6](../topics/catalog-data/catalog-data.md#6-moves_uci-is-a-lines-permanent-identity)
 keeps a player's history attached to a line.
 
-**CR16. What the tool writes.** One SQLite file with `opening_families`,
+**CR16. What the tool writes.** One SQLite file with `opening_families`
+(a family left with no learnable line after CR12 to CR14 is not written;
+owner's decision of 2026-12-08),
 `opening_lines` (with `parent_line_id` by CR9, `position` after the last
-move in FEN without the move counters, and `master_games`) and
-`opening_line_routes`; `moves_uci` stays unique. *Check:* the schema of
-[section 5](#5-proposed-schema-additions).
+move in FEN without the move counters, `master_games` and `online_games`) and
+`opening_line_routes`; `(family_id, moves_uci)` is unique, so two
+families may hold the same moves (owner's decision of 2026-12-08). *Check:*
+English Opening, Symmetrical Variation (464) and Queen's Gambit Declined,
+Semi-Tarrasch Defense (3260) both keep their identical moves after
+trimming. *Why:* trimming inside each family (CR2) can give two families
+the same moves; each family is the opening its player chose. The schema
+of [section 5](#5-proposed-schema-additions).
 
 ## 4. Results
 
-From `rebuild.json`, `classify.json` and `extend.json`. Learnable lines are
-those neither dropped nor merged.
+From the full run of 2026-12-08 with the accepted rules
+(`final_summary_notraps.json`, [the full rebuild](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#the-full-rebuild-with-the-accepted-rules-2026-12-08)
+and [without the trap protection](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#without-the-trap-protection-2026-12-08)):
+the case split of CR6, the mixed CR12 at `PLAYED_SHARE` 5% and
+`JOKE_SHARE` 10% with no protected line, CR13 with the online fallback,
+lines that cannot reach 5 own moves dropped, CR14, then parents and
+headings recomputed (CR9, CR10) with the 18 case-3b lines kept learnable.
+Learnable lines are those neither dropped nor merged.
+
+| | Whole catalog | Caro-Kann Defense | Scotch Game |
+|---|---:|---:|---:|
+| Learnable lines now | 1,889 | 57 | 33 |
+| Merged by trim and merge (CR4 to CR8, with the case split of CR6) | 481 | 16 | 6 |
+| Lines after trim and merge | 1,408 | 41 | 27 |
+| Played enough, kept (CR12) | 1,015 | 24 | 23 |
+| Short and played enough, extended (CR12, CR13) | 247 | 16 | 2 |
+| Dropped: joke names (CR12) | 28 | 1 | 0 |
+| Dropped: short and not played enough (CR12) | 22 | 0 | 0 |
+| Dropped: not played enough (CR12) | 96 | 0 | 2 |
+| Of the extended, using online moves | 67 | 4 | 0 |
+| Dropped: cannot reach 5 own moves (CR13) | 7 | 0 | 0 |
+| Merged after extension (CR14) | 7 | 1 | 0 |
+| Merged when the tree is rebuilt (CR5, CR6) | 3 | 0 | 0 |
+| Of those learnable, case-3b lines kept inside the tree | 18 | 0 | 0 |
+| **Learnable lines after** | **1,245** | **39** | **25** |
+| Median own moves of learnable lines after | 6 | 6 | 6 |
+| Lines with no parent now | 945 | 36 | 8 |
+| Positions reached by two move orders in the new tree | 108 | 4 | 0 |
+| New headings | 364 | 14 | 5 |
+
+Other counts:
+
+- 82 families before, 72 after; the 10 dropped have no learnable line
+  left: Amar Opening, Barnes Opening, Dresden Opening, Hungarian Opening,
+  Kádas Opening, Mexican Defense, Nimzo-Larsen Attack, Sodium Attack, Van't
+  Kruijs Opening, Ware Opening.
+- No learnable line has fewer than 5 own moves.
+- Learnable lines by own moves: 5: 357, 6: 276, 7: 210, 8: 139, 9: 108, 10: 92, 11: 27, 12: 16, 13: 14, 14: 5, 18: 1.
+
+The per-line results are `mixed_rule_split_notraps.csv` (CR12),
+`extend_online_floor0.05_drop_split_notraps.csv` (CR13, CR14) and
+`cards_final_notraps.json` (the learnable lines after the tree is rebuilt);
+`trees_final_notraps.json` holds the rebuilt Caro-Kann and Scotch trees.
+The same run with the four traps protected, which the owner replaced, is
+`final_summary.json`: 1,245 learnable lines, 4 of them under 5 own moves.
+
+### 4.1 The earlier masters-only result (2026-12-02)
+
+The first analysis, before the case split and the mixed CR12, from
+`rebuild.json`, `classify.json` and `extend.json`. It is kept as the
+evidence the owner's decisions of 2026-12-01 to 2026-12-07 were made on; the
+database page's figures still show it.
 
 These results merge every move-order case. With the case split of CR6, 24
 more lines stay after trim and merge (1,408) and 1,234 lines are learnable
@@ -426,6 +543,7 @@ columns with CR16 on 2026-12-07.
 | `opening_line_names (line_id, name, eco)`, primary key `(line_id, name)` | Every name a line answers to: its own and those of the lines merged into it. Search and display can use them. |
 | `opening_lines.position` | The position after the line's last move, in standard FEN without the move counters. Used for position parents, duplicate checks and explorer lookups. |
 | `opening_lines.master_games` | Master games that reach that position, from the counts the import used. |
+| `opening_lines.online_games` | Online games without bullet that reach that position, from the counts the import used (accepted by the owner on 2026-12-08) |
 
 **Replaces `opening_line_names`** (proposed on 2026-12-03 after the owner's
 decision to keep alternative move sequences, accepted on 2026-12-07,
@@ -433,21 +551,28 @@ decision to keep alternative move sequences, accepted on 2026-12-07,
 
 | Addition | What it stores |
 |---|---|
-| `opening_line_routes (moves_uci, line_id, name, eco)`, primary key `moves_uci` | Each merged line's own moves, name and ECO code, and the line it was merged into |
+| `opening_line_routes (family_id, moves_uci, line_id, name, eco)`, primary key `(family_id, moves_uci)` | Each merged line's own moves, name and ECO code, and the line it was merged into |
 
 - **Identity.** A later import that meets a merged line's moves finds them
   here and maps them to the surviving `line_id`, so decision 6 keeps working
   for merged lines instead of adding them back as new lines.
 - **Display and search.** The app can show "also reached by …" and find the
   old name.
-- **Practice.** In case 1 the app, which plays the opponent, may choose among
-  the stored routes in Repeating, without a second review schedule. In cases
+- **Practice.** In case 1 the app, which plays the opponent, plays the
+  line's own moves and its stored routes in turn in Repeating, without a
+  second review schedule (owner, 2026-12-07). The turn comes from the
+  number of the player's completed Repeating reviews of the line in
+  `practice_events`: the review after `k` of them plays route `k` modulo
+  the number of routes, so no column is added (owner, 2026-12-08). In cases
   2 and 3a the other order is the player's own choice and is shown, not
   tested.
 
 Heading rows, including new ones, are ordinary `opening_lines` rows with
 children; decision 8 already makes them unlearnable. `parent_line_id` is kept
-and computed by position (CR9). `moves_uci` stays unique.
+and computed by position (CR9). `moves_uci` is unique within a family:
+`UNIQUE (family_id, moves_uci)` replaces the unique `moves_uci` (owner,
+2026-12-08); `opening_line_routes` is keyed the same way (agent's
+proposal, following that decision).
 
 Line identity: the rebuild writes the catalog afresh. Players' existing
 repertoires are not carried over (owner, 2026-12-01), so the seed's 2
@@ -468,7 +593,7 @@ The [capability map](../CAPABILITY_MAP.md#capabilities) lists it as
   current catalog's lines (owner's decision of 2026-12-07).
 - **Counts:** the masters counts committed as a data file, about 0.4 MB, so a
   rebuild needs no network; an option refreshes them. The online counts
-  CR12 now needs are committed the same way once their source is chosen.
+  CR12 now needs are committed the same way, without bullet.
 - **Steps:** check every move is legal; apply CR1 to CR16; write the
   families, lines, names, positions, counts and parents into a SQLite file.
 - **Dependency:** the `chess` package (python-chess) for legality, move names
@@ -486,6 +611,7 @@ Each with its date, who decided, the words and the known weakness.
   itself is the agent's and is open (section 8).
 - **Four online traps protected.** 2026-12-01, the owner: "yes, protect
   those". Weakness: chosen by judgement, not data; they stay short.
+  Replaced on 2026-12-08, see below.
 - **Hybrid extension.** 2026-12-01, the owner chose "Hybrid rule" after the
   natural-stop test. Weakness: past the floor it follows one most-played
   path, and masters' main moves may differ from club play.
@@ -540,16 +666,90 @@ details:
   catalog's own gaps and naming stay; the Lichess openings dataset is not
   used.
 
+- **Stored routes are played in turn.** The owner, asked how the app picks
+  among a line's case-1 routes when it plays the opponent in Repeating:
+  "Take turns, so each stored order gets played over time. I think this is
+  the best solution". Weakness: one review tests one order, so an order
+  comes back only every few reviews.
+- **Short lines extend along online moves where master games run out.**
+  Asked how to extend the 46 short lines the mixed CR12 would keep but
+  whose positions have too few master games for CR13, the owner chose
+  "Extend along online moves" over dropping them. Weakness: online main
+  moves can be club favourites that strong players avoid, so such a line
+  may teach a dubious continuation.
+- **The mixed CR12 is accepted as tested.** 2026-12-08, the owner, asked
+  to accept 5% for every line, 10% for joke names and the same bar below
+  the extension floor: "Accept as tested". It replaces the masters-only
+  CR12 and its "kept for review" outcome. Weakness: the typical counts are
+  medians of this catalog's own lines, so the bar moves when the catalog
+  changes, and online counts change as games are played.
+- **A short line that cannot reach 5 own moves is dropped.** 2026-12-08,
+  the owner, on the 7 lines that pass the mixed CR12 on a few master games
+  but cannot be extended in either database: "Drop them". Only the four
+  protected traps stayed under 5 own moves, until their protection was
+  removed the same day. Weakness: a line can be played
+  enough to keep and still be dropped because its next positions split
+  between many replies.
+
+- **The agent's remaining recommendations are accepted.** 2026-12-08, the
+  owner: "i accept your recommandation on every point 4 which I didn't
+  quite understand", on the agent's list of five open points; point 4,
+  how the turn among stored routes is kept, stays open. Accepted: the
+  joke-word list in `classify.py` as it is; the generated heading names as
+  they are, without a person's review; the changes to catalog decisions 6
+  to 8, by the owner, with no separate team confirmation asked; the
+  `online_games` column; and `SHORT_OWN_MOVES` at 5 own moves. Weakness:
+  the joke list and the heading names were written by the agent and read
+  by no person, so a wrong word or an odd name reaches the catalog.
+
+- **The turn among stored routes comes from the count of reviews.**
+  2026-12-08, the owner chose "Count reviews" over storing a counter in
+  `player_lines`. Weakness: if a line's practice history is cleared, its
+  turns start again from the first route.
+
+- **Case-3b lines stay learnable inside the tree.** 2026-12-08, the
+  owner: "Keep them learnable", on the 18 case-3b lines whose end lies on
+  another learnable line's route (16) or on the same position (2), which
+  parents by position (CR9) would make inner nodes that decision 8 does not
+  let a player learn. Decision 8 gains this exception. Weakness: the tree
+  no longer tells learnable lines from headings by leaves alone; the
+  catalog must mark these lines.
+
+- **Moves are unique per family.** 2026-12-08, the owner chose "Unique per
+  family" for the four pairs of rows in different families whose moves are
+  identical after trimming. `UNIQUE (family_id, moves_uci)` replaces the
+  unique `moves_uci`, and a line's identity (decision 6, CR15) is its
+  family and moves. Weakness: one position can be two learnable lines with
+  two review schedules for a player who learns both families.
+
+- **Families with no learnable line are dropped.** 2026-12-08, the owner:
+  "Drop them", on the ten families the full run leaves with no learnable
+  line: Amar Opening, Barnes Opening, Dresden Opening, Hungarian Opening,
+  Kádas Opening, Mexican Defense, Nimzo-Larsen Attack, Sodium Attack,
+  Van't Kruijs Opening and Ware Opening. 72 families remain. Weakness: a
+  player cannot start those openings at all, and a player whose first move
+  is one of them gets no line for it.
+
+- **No line is protected; the four traps are extended.** 2026-12-08, the
+  owner, after asking whether any line is under 5 own moves: "can you
+  lengthen them to be at least 5 moves, perhaps by eliminating the
+  protection as we now have online games loaded". The four traps go
+  through CR12 like any line; online games play them enough, and CR13
+  extends each to 5 own moves or more, so no learnable line is under 5.
+  This replaces the protection of 2026-12-01. Weakness: the lines now go
+  past the trap's point along the most-played moves, three of them along
+  online moves, so they teach how club games continue, not a refutation.
+
 ## 8. Open questions
 
-- CR12 with online games: the source of the counts (the explorer's online
-  database with a personal token, or W1's all-ratings count table), how the
-  online and masters counts combine, the thresholds and the joke list.
-  Every CR12 count in [section 4](#4-results) is masters-only and must be
-  rerun.
-- Review of the new headings' generated names.
-- Team confirmation of the changes to decisions 6 to 8.
-- How the app chooses among a line's stored routes when it plays the
-  opponent in Repeating (CR8, case 1): always the line's own moves, in
-  turn so that each route is played, or by chance. The owner asked on
-  2026-12-07 what this point means; not decided.
+- Section 4 and the drawn trees are from the masters-only CR12. The mixed
+  rule's whole-catalog effect (1,226 learnable lines, median 6 own moves)
+  is in the [analysis](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#attempt-5-dropping-lines-that-cannot-reach-5-own-moves-2026-12-08),
+  without recomputed headings.
+- The full run with the accepted rules (2026-12-08,
+  [analysis](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#the-full-rebuild-with-the-accepted-rules-2026-12-08))
+  found three conflicts the rules do not settle. The first is answered
+  (section 7): the 18 case-3b lines stay learnable, 1,245 in all; moves
+  are unique per family; and the ten families left with no learnable line
+  are dropped, which leaves 72 families. No design choice is open; section 4
+  holds the result. Left to do: the database page and its drawn trees.

@@ -23,25 +23,33 @@ _cache = json.load(open(CACHE, encoding='utf-8')) if os.path.exists(CACHE) else 
 fetched = 0
 
 
+def fetch(url, headers=None):
+    """One explorer answer as {"n": games, "moves": [[uci, san, games], ...]}.
+
+    Retries six times; waits 65 s after HTTP 429 (rate limit). online.py uses
+    it too, with its own URL and token header."""
+    for _ in range(6):
+        try:
+            request = urllib.request.Request(url, headers={'User-Agent': 'tempo-catalog-analysis', **(headers or {})})
+            r = json.load(urllib.request.urlopen(request, timeout=30))
+            return dict(n=r['white'] + r['draws'] + r['black'],
+                        moves=[(m['uci'], m['san'], m['white'] + m['draws'] + m['black']) for m in r['moves']])
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                raise RuntimeError('explorer answered 401: no valid token') from e
+            print('HTTP', e.code, 'waiting', flush=True)
+            time.sleep(65 if e.code == 429 else 5)
+        except OSError as e:
+            print('network error, retrying:', type(e).__name__, flush=True)
+            time.sleep(10)
+    raise RuntimeError(f'explorer did not answer for {url}')
+
+
 def get(moves):
     global fetched
     key = ','.join(moves)
     if key not in _cache:
-        for _ in range(6):
-            try:
-                request = urllib.request.Request(URL + key, headers={'User-Agent': 'tempo-catalog-analysis'})
-                r = json.load(urllib.request.urlopen(request, timeout=30))
-                _cache[key] = dict(n=r['white'] + r['draws'] + r['black'],
-                                   moves=[(m['uci'], m['san'], m['white'] + m['draws'] + m['black']) for m in r['moves']])
-                break
-            except urllib.error.HTTPError as e:
-                print('HTTP', e.code, 'waiting', flush=True)
-                time.sleep(65 if e.code == 429 else 5)
-            except OSError as e:
-                print('network error, retrying:', type(e).__name__, flush=True)
-                time.sleep(10)
-        else:
-            raise RuntimeError(f'masters explorer did not answer for {key}')
+        _cache[key] = fetch(URL + key)
         fetched += 1
         if fetched % 50 == 0:
             save()

@@ -2,6 +2,103 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-08 Remove the trap protection and extend the four traps
+
+The owner asked to lengthen the four protected traps to at least 5 own
+moves by removing their protection, now that online games are counted.
+`mixed_rule.py`, `extend_online.py` and `build_final.py` gained a
+`notraps` variant; without it they write their earlier outputs. The four
+traps pass CR12 on online games and are extended: the Jerome Gambit from 4
+to 7 own moves, the Stockholm, Foltys and Halloween lines to 5. No
+learnable line is under 5 own moves; 1,245 learnable lines in 72 families
+and the headings do not change. The proposal's CR12, sections 3.7, 4 and 7,
+the analysis record, the database page's CR12 figure, text, results and
+decision board state it. Rerunning the earlier full run rewrote its outputs
+unchanged except the fetch counters in one JSON file, which the record
+notes.
+
+Checked: `catalog_figures.py --check`; `docsite.py build`, `build
+--check-reader` and `lint --strict` (with `PYTHONUTF8=1`).
+
+## 2026-12-08 Show the accepted rebuild rules and their result on the database page
+
+The owner asked to update the database page from the full run. The proposal's
+section 4 now gives the full run's counts from the new `final_summary.json`
+(`build_final.py`), with the masters-only result kept as section 4.1. On the
+page, Figure 14 draws the accepted CR12 with its counts, a new Figure 15
+draws the typical count by own moves in master and online games and the 5%
+bar, the results chapter, its waterfall, table and own-moves chart, the
+Caro-Kann and Scotch chapters with their rebuilt trees and the schema chapter
+show the full run; the masters-only CR12 sits in a "Not chosen" fold, and
+later figures are renumbered. Writing the page found an error in the
+analysis record, which gave the counts at a joke share of 50% as those at
+10%; the record now says so. After merging origin/main, `move-recall.md`
+linked the deleted open choice on progress per side and now links decision 4,
+and `worklog_links_checked_from` moves to 2026-12-08 because an entry of
+2026-12-07 from origin/main links that deleted file.
+
+Checked: `catalog_figures.py --check`; `docsite.py build`, `build --check`,
+`build --check-reader` and `lint --strict` (with `PYTHONUTF8=1`); in a
+browser at 1600 px and 390 px, the changed drawings neither overflow nor
+cut off a label, and their labels are 11.9 px or larger at 1600 px.
+
+## 2026-12-08 Keep the case-3b lines learnable
+
+The owner decided to keep the 18 case-3b lines learnable although position
+parents make most of them inner nodes. `build_final.py` adds them back after
+the tree step: 1,245 learnable lines, median 6 own moves; headings
+unchanged. Its `rebuild_final.json` is now the same on every run. The
+owner then chose to make moves unique per family, `UNIQUE (family_id,
+moves_uci)`, for the four cross-family pairs; the proposal's CR15, CR16,
+section 5 and section 7 state it. Last, the owner chose to drop the ten
+families with no line left, leaving 72; CR16 and section 7 state it, and
+no design choice of the rebuild is open.
+
+## 2026-12-08 Run the full rebuild with the accepted rules
+
+`mixed_rule.py _split`, `extend_online.py 0.05 drop _split` and the new
+`build_final.py` run the accepted rules on the case-split lines and then
+recompute parents and headings with `rebuild.py` (new suffix and `split`
+options; default outputs unchanged). 1,248 lines are learnable before the
+tree step and 1,227 after it, with 364 new headings. The run found three
+conflicts the rules do not settle: 18 case-3b lines that position parents
+make unlearnable, four cross-family pairs with identical moves against
+CR16, and ten families with no line left. The analysis record holds the
+run and hashes; the proposal's section 8 lists the conflicts.
+
+## 2026-12-08 Accept the remaining rebuild recommendations
+
+The owner accepted the agent's recommendations on the open rebuild points:
+the joke-word list and the generated heading names as they are, the
+changes to catalog decisions 6 to 8 without a separate team confirmation,
+the `online_games` column and `SHORT_OWN_MOVES` at 5. How the turn among
+stored routes is kept stays open. The proposal's sections 3, 5, 7 and 8 and
+the database page's decision board state it. The owner then chose "Count
+reviews": the turn among stored routes comes from the player's completed
+Repeating reviews of the line, with no new column. No design choice of the
+rebuild is open; the full rebuild run is next.
+
+## 2026-12-08 Accept the mixed CR12
+
+The owner accepted the mixed CR12 as tested: a line is played enough when
+it reaches 5% of the typical count for its own moves in master games or in
+online games without bullet, joke names need 10%, and the same bar applies
+to online extension below 5 own moves. The proposal's CR11 to CR13, the
+settings (the masters-only `JOKE_MIN_GAMES`, `SHORT_KEEP_GAMES` and
+`RARE_GAMES` retired), sections 5, 7 and 8, and the database page's CR12
+chapter and decision board state it; the agent added an `online_games`
+column to CR16 and section 5 as a proposal. The page's figures and results
+are still from the masters-only rule.
+
+## 2026-12-08 Drop short lines that cannot be extended
+
+The owner decided to drop the 7 lines that pass the mixed CR12 on a few
+master games but cannot reach 5 own moves in either database.
+`extend_online.py 0.05 drop` gives 1,226 learnable lines, median 6 own
+moves, with only the 4 protected traps under 5 own moves. The proposal's
+section 7 and the analysis record hold the decision and the run; the
+earlier variants' CSVs are unchanged.
+
 ## 2026-12-08 Rename the first Learning page and shorten chapter titles
 
 At the owner's request the first page of the Learning group is now titled
@@ -15,6 +112,54 @@ opening card gains a "Show lines" button, which opens the view of the
 opening's lines (the repertoire's third chapter, renamed "Show lines").
 Links, the [plan](open/learning-repeating-redesign.md) and the
 [handoff](open/learning-repeating-handoff.md) use the new name.
+
+## 2026-12-07 Extend short lines along online moves
+
+The owner chose to extend along online moves where master games run out.
+`extend_online.py` adds that fallback to CR13 on the lines the mixed CR12
+extends. With the online bar scaled from the masters bar, 24 extended
+lines stay under 5 own moves; with the CR12 pass bar below the floor
+(variant 2), 7 do, besides the 4 protected traps. Both give 1,233
+learnable lines, median 6 own moves. The proposal's CR13 and section 7
+record the decision; the analysis record holds both variants.
+
+## 2026-12-07 Try a CR12 rule mixing masters and online counts
+
+The owner asked for a drop rule that mixes masters and online counts and
+allows for longer lines being played less. A per-move share from each
+family's first position was tried and rejected because it forgives depth
+too much. Online counts without bullet were then fetched for all 1,384
+lines and 82 family roots (`online_nobullet.py`), and `mixed_rule.py`
+applies a threshold relative to the median count of lines of the same
+length, passing a line on either database. At 5%, 992 lines are kept,
+235 extended and 157 dropped; of the 221 kept for review today, 128 are
+kept and 93 dropped. 46 of the 99 short lines it would extend instead of
+drop have too few master games for CR13 to extend them. The analysis
+record holds the attempts, numbers and hashes; nothing is accepted.
+
+## 2026-12-07 Count online games for the lines kept for review
+
+The owner asked to measure whether online counts settle the 221 lines CR12
+keeps as rare among masters. The new `online.py` fetched, with the owner's
+personal Lichess token, the online games reaching each line's end position
+(every speed and rating group): 176 have 100 or more, 137 have 1,000 or
+more and 45 fewer than 100; the median falls from 7,270 at 5 or 6 own
+moves to 446 at 9 or more. `masters.py` now shares its `fetch()`; the
+committed `classify.py` and `extend.py` outputs are unchanged. The analysis
+record holds the method, results, limits and hashes; the proposal's
+section 8 cites the result. No CR12 outcome is recomputed.
+
+## 2026-12-07 Play stored routes in turn
+
+The owner chose that in Repeating the app plays a line's own moves and its
+case-1 routes in turn, so each stored order is played over time. The
+proposal's CR8, sections 5, 7 and 8 and the database page's decision board
+state it; the agent's proposal to take the turn from the count of completed
+reviews is recorded as not accepted. Asked whether the lines CR12 keeps for
+review were settled, the agent found no rule for them and added the
+question to section 8. The Learning handoff records that the Repertoire
+page still shows the dropped side choice and that the owner wants it fixed
+when the work is ready to implement. Nothing is rerun or implemented.
 
 ## 2026-12-07 Make Learning's limits suggestions and its batch order depth first
 
@@ -125,6 +270,23 @@ console errors); docs generators `--check`, `docsite.py build`,
 changed chapters at 1600 px and 390 px (no text under 11 px, no overflow).
 Commit hash assigned by its landing commit.
 
+## 2026-12-07 Record the owner's answers on the catalog rebuild
+
+The owner answered the open details of the catalog rebuild. Progress per
+side: option B, "use family side only", so catalog decision 4 stays, the
+redesign drops R24 and step 2 of R25, and W2 no longer stores a side in
+`player_lines`. The rebuild's requirements are accepted except CR12, which
+must also check general online games, not only masters games; the source
+of those counts, how they combine and the thresholds are open, and every
+CR12 count is masters-only until rerun. Stored lines longer than 10 own
+moves keep their length; headings are recomputed after CR12 to CR14; the
+source of lines is the app's current catalog. The proposal's sections 3, 5
+to 8, catalog decision 4, the redesign plan, `OPEN.md` and the database
+page's requirement badges and decision board state the answers. The
+answered open choice `docs/open/progress-per-side.md` is deleted with the
+owner's approval; Git keeps it at the parent of this entry's commit.
+Nothing is rerun or implemented.
+
 ## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
 
 The owner asked to split "Explanation and setup" and to make nine pages
@@ -174,23 +336,6 @@ target R*(M) is unchanged. `move-recall.md` sections 3.3 and 4,
 app's weights; the app applies 0.9 to R directly) state this.
 
 Checked: the script reproduces every value it adds to the record.
-
-## 2026-12-07 Record the owner's answers on the catalog rebuild
-
-The owner answered the open details of the catalog rebuild. Progress per
-side: option B, "use family side only", so catalog decision 4 stays, the
-redesign drops R24 and step 2 of R25, and W2 no longer stores a side in
-`player_lines`. The rebuild's requirements are accepted except CR12, which
-must also check general online games, not only masters games; the source
-of those counts, how they combine and the thresholds are open, and every
-CR12 count is masters-only until rerun. Stored lines longer than 10 own
-moves keep their length; headings are recomputed after CR12 to CR14; the
-source of lines is the app's current catalog. The proposal's sections 3, 5
-to 8, catalog decision 4, the redesign plan, `OPEN.md` and the database
-page's requirement badges and decision board state the answers. The
-answered open choice `docs/open/progress-per-side.md` is deleted with the
-owner's approval; Git keeps it at the parent of this entry's commit.
-Nothing is rerun or implemented.
 
 ## 2026-12-03 Rerun the master-games steps with the case split
 
@@ -2017,6 +2162,7 @@ the torch loss against an independent numpy loss (relative 1e-10) with
 gradients against finite differences for all four arms, and recovery of the
 true decay by both per-move arms on FSRS-drawn data. Documentation build,
 freshness check and strict lint pass. Commit hash assigned by its landing
+
 ## 2026-11-17 Mark the session grading rule as implemented in its record and page
 
 The [session grading record](topics/session-grading/session-grading.md) and its page still said the rule was not implemented, although `52e9535` had implemented it in the app and the simulator. Commit `d99bb49` updated both: the status now says the rule runs in the app and the simulator while every recorded dataset and trained weight, including `backend/fitted_global.csv`, was graded with the earlier rule; sections 5.1 and 5.3 are marked done, 5.2 partly done (the docstring, not the `p_pass` truth column) and 5.4 not started; the earlier rule (section 7.1) is labelled historical; open items 6.1 and 6.2 note the code's interim behaviour without treating it as a decision. The project context's route to the record no longer says "not implemented yet".

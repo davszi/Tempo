@@ -9,7 +9,10 @@ Usage, from the repository root:
 Writes, next to this script: cards.json (every line left after trim and merge,
 with its moves, for the masters lookups), rebuild.json (counts per family and
 for the catalog) and trees.json (the Caro-Kann and Scotch trees before and
-after, as data for the page's drawings).
+after, as data for the page's drawings). An optional second argument is a
+suffix for the three output names; a third argument `split` merges a
+line only when its end is reached by the same moves or in case 1, 2 or 3a of
+CR6, never in case 3b alone (both added 2026-12-08 for build_final.py).
 """
 import json
 import os
@@ -19,10 +22,12 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from board import replay, movetext, short_name as short  # noqa: E402
+from board import replay, movetext, short_name as short, case  # noqa: E402
 
 DRAW = ["Caro-Kann Defense", "Scotch Game"]
 MIN = 5
+OUT = sys.argv[2] if len(sys.argv) > 2 else ''
+SPLIT = len(sys.argv) > 3 and sys.argv[3] == 'split'
 
 db = sqlite3.connect(f'file:{sys.argv[1]}?mode=ro', uri=True)
 fams = {f: (n, s) for f, n, s in db.execute('SELECT family_id, name, family_side FROM opening_families')}
@@ -55,11 +60,15 @@ def process(fid):
     inside = defaultdict(list)
     for l in sorted(leaves, key=lambda l: (-l['t'], l['mv'])):
         end = l['keys'][l['t']]
-        if inside.get(end):
-            covered[l['id']] = inside[end][0]
+        cands = inside.get(end, [])
+        if SPLIT:
+            mine = l['mv'][:l['t']]
+            cands = [(o, i) for o, i in cands if o['mv'][:i] == mine or case(mine, o['mv'][:i], off) != '3b']
+        if cands:
+            covered[l['id']] = cands[0][0]
             continue
-        for k in l['keys'][1:l['t']]:
-            inside[k].append(l)
+        for i, k in enumerate(l['keys'][1:l['t']], 1):
+            inside[k].append((l, i))
     active = [l for l in leaves if l['id'] not in covered]
     cnt = Counter(); preds = defaultdict(set); info = {}; ply = {'S': 0}
     for l in active:
@@ -265,10 +274,10 @@ MEANING = dict(before='learnable lines now', roots_before='lines without a paren
                trimmed='kept lines that lose their last move', after='lines after trim and merge',
                short='of those, under 5 own moves', after_min='of those, at least 5 own moves',
                transp='positions reached by two move orders', new_heads='new headings')
-json.dump(dict(cards=EXPORT, roots=ROOTS), open(os.path.join(HERE, 'cards.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(dict(cards=EXPORT, roots=ROOTS), open(os.path.join(HERE, f'cards{OUT}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 json.dump(dict(source=sys.argv[1], min_own_moves=MIN, meaning=MEANING, catalog=dict(tot), families=per_family),
-          open(os.path.join(HERE, 'rebuild.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-json.dump(trees, open(os.path.join(HERE, 'trees.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          open(os.path.join(HERE, f'rebuild{OUT}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(trees, open(os.path.join(HERE, f'trees{OUT}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('catalog', dict(tot))
 for n in DRAW:
     print(n, per_family[n])

@@ -1,0 +1,56 @@
+{
+ "column": "joke_0.1",
+ "floor_share": 0.05,
+ "drop_short": false,
+ "dropped_short": 0,
+ "extended": 240,
+ "merged_after_extension": 6,
+ "extended_using_online": 63,
+ "stops": {
+  "cap": 28,
+  "no main move": 92,
+  "rare position": 120
+ },
+ "extended_own_moves": {
+  "4": 7,
+  "5": 114,
+  "6": 37,
+  "7": 19,
+  "8": 18,
+  "9": 17,
+  "10": 28
+ },
+ "learnable": 1233,
+ "learnable_under_5": 11,
+ "median_own_moves": 6,
+ "learnable_by_own_moves": {
+  "3": 1,
+  "4": 10,
+  "5": 349,
+  "6": 274,
+  "7": 205,
+  "8": 137,
+  "9": 107,
+  "10": 89,
+  "11": 26,
+  "12": 15,
+  "13": 14,
+  "14": 5,
+  "18": 1
+ },
+ "families": {
+  "Caro-Kann Defense": {
+   "keep": 24,
+   "extend": 15,
+   "merge": 1,
+   "drop": 1
+  },
+  "Scotch Game": {
+   "keep": 23,
+   "drop": 2,
+   "extend": 2
+  }
+ },
+ "fetched_now": 0,
+ "masters_fetched_now": 0
+}

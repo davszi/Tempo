@@ -100,9 +100,12 @@ sideways on a phone.
 ### Learning
 
 - **Repertoire:**
-  - You choose an opening and your side when you start it; the family's usual
-    side is preselected.
-  - The other side of the same opening is a separate repertoire entry.
+  - Changed on 2026-12-07: an opening is learned from its family's side
+    only (owner: "option B use family side only"); R24 is dropped. The
+    earlier design let you choose your side, with the other side a separate
+    repertoire entry. The Repertoire page (`learning-repertoire/index.md`)
+    still shows that side choice and its mockup; the owner asked to fix the
+    page once everything is discussed and the work is ready to implement.
 - **Opening graph:** each opening is drawn as a graph of named lines. Labels
   say "move N: White chooses" or "move N: you choose one".
   - Where it is your move, you keep exactly one move.
