@@ -6,6 +6,7 @@ from threading import Lock
 from time import monotonic
 from uuid import uuid4
 
+from .catalog_build import case, replay
 from .ml_controller import MLController
 from .ml_engine import TARGET_PASS, MLEngine, mistake_limit, p_pass, player_moves, player_zone
 from .store import Store, add_event, is_learnable, repertoire_rows, timestamp
@@ -25,6 +26,51 @@ def utc_now():
     return datetime.now(timezone.utc)
 
 
+def review_orders(db, line_id):
+    """The move orders Repeating plays a line in, in turn: its own moves, then its case-1 routes.
+
+    A stored route (opening_line_routes) belongs to the line when it was merged into the line or into a
+    heading on the line's path. It is played when, trimmed to end on an own move as CR4 trims, it reaches the
+    line's position after the same number of plies with the family side's moves the same and in the same
+    order, only the opponent's differ (case 1 of CR6). The route's moves then replace the line's up to that
+    position. Routes of cases 2 and 3a are the player's own choice and are not played. Returns
+    [(moves, route name or None)], the line's own moves first and then each distinct order once, from the
+    routes taken by their moves.
+    """
+    line = db.execute(
+        """SELECT o.moves_uci, o.family_id, f.family_side FROM opening_lines AS o
+           JOIN opening_families AS f USING (family_id) WHERE o.line_id = ?""",
+        (line_id,),
+    ).fetchone()
+    own = tuple(line["moves_uci"].split())
+    orders = [(own, None)]
+    path = [line_id]
+    while (parent := db.execute("SELECT parent_line_id FROM opening_lines WHERE line_id = ?",
+                                (path[-1],)).fetchone()["parent_line_id"]) is not None:
+        path.append(parent)
+    routes = db.execute(
+        f"""SELECT moves_uci, name FROM opening_line_routes
+            WHERE family_id = ? AND line_id IN ({", ".join("?" * len(path))}) ORDER BY moves_uci""",
+        (line["family_id"], *path),
+    ).fetchall()
+    if not routes:
+        return orders
+    off = 0 if line["family_side"] == "white" else 1
+    keys = replay(own)[0]
+    for route in routes:
+        moves = tuple(route["moves_uci"].split())
+        t = len(moves)
+        while t and (t - 1) % 2 != off:
+            t -= 1
+        if not t or t > len(own) or moves[:t] == own[:t] or case(own[:t], moves[:t], off) != "1":
+            continue
+        order = moves[:t] + own[t:]
+        # Two routes that differ only after the point they join the line give one order, played once per turn.
+        if replay(moves[:t])[0][t] == keys[t] and all(order != seen for seen, _ in orders):
+            orders.append((order, route["name"]))
+    return orders
+
+
 @dataclass
 class Session:
     player_id: str
@@ -36,6 +82,9 @@ class Session:
     move_index: int = 0
     move_started: float = 0.0
     zone: tzinfo = field(default=timezone.utc)   # Learning: the player's time zone for the first review
+    family_side: str | None = None
+    order: tuple[tuple[str, ...], str | None] | None = None   # Repeating: the move order this review plays
+    route: str | None = None   # the stored route's name when the review plays one
 
 
 class PracticeController:
@@ -142,15 +191,29 @@ class PracticeController:
     def _open_line(self, player_id, line_id, mode, side=None):
         with self.store.transaction() as db:
             line = db.execute(
-                "SELECT name, moves_uci FROM opening_lines WHERE line_id = ?", (line_id,)
+                """SELECT o.name, o.moves_uci, f.family_side FROM opening_lines AS o
+                   JOIN opening_families AS f USING (family_id) WHERE o.line_id = ?""",
+                (line_id,),
             ).fetchone()
             if line is None:
                 raise LookupError("Unknown opening line")
             if mode == "learning" and not is_learnable(db, line_id):
                 raise ValueError("This line is a heading; learn one of the lines below it instead")
+            order = None
+            if mode == "repeating":
+                # The review after k completed reviews of the line plays order k modulo the number of orders
+                # (catalog rebuild, section 5, owner's decision of 2026-12-08).
+                orders = review_orders(db, line_id)
+                done = db.execute(
+                    """SELECT COUNT(*) FROM practice_events WHERE player_id = ? AND line_id = ?
+                         AND event_type = 'session_completed' AND mode = 'repeating'""",
+                    (player_id, line_id),
+                ).fetchone()[0]
+                order = orders[done % len(orders)]
 
         session_id = uuid4().hex
-        session = Session(player_id, line_id, mode, line["name"], tuple(line["moves_uci"].split()))
+        session = Session(player_id, line_id, mode, line["name"], tuple(line["moves_uci"].split()),
+                          family_side=line["family_side"], order=order)
         if side is not None:
             self._choose_side(session, side)
         elif mode == "learning":
@@ -182,6 +245,9 @@ class PracticeController:
         if side not in self._available_sides(session):
             raise ValueError("This line cannot be played from the selected side")
         session.side = side
+        if session.order is not None and side == session.family_side:
+            # A route keeps the family side's moves, so it is played only from that side.
+            session.moves, session.route = session.order
         session.move_index = int(side == "black")
         session.move_started = self.timer()
 
@@ -202,6 +268,7 @@ class PracticeController:
             "total_plies": len(session.moves),
             "played_moves": list(session.moves[:index]),
             "hint": session.moves[index] if session.mode == "learning" and not complete else None,
+            "route": session.route,
         }
 
     def submit_move(self, player_id, session_id, move_index, move_uci, response_time_ms=None):

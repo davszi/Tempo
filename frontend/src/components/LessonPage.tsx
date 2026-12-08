@@ -225,6 +225,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     panel = <div className="card"><p className="eyebrow">REVIEW SAVED</p>
       <h2>{after?.reviews.length === 1 ? "First test complete" : "Review complete"}</h2>
       <p className="muted">{title}</p>
+      {session.route && <p className="muted small">Played in another move order: {session.route}</p>}
       <>
         <span className={`grade ${gradeClass[grade]}`}>{grade}</span>
         <p className="muted" style={{ margin: "12px 0 0", fontSize: 14 }}>{session.grading

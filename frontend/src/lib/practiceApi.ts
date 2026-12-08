@@ -38,6 +38,8 @@ export type Session = {
   total_plies: number;
   played_moves: string[];
   hint: string | null;
+  /** Repeating only: the name of the stored route whose move order this review plays; null for the line's own order. */
+  route?: string | null;
   correct?: boolean;
   fsrs_rating?: Grade | null;
   /** Repeating only: the move that was expected after a wrong one. */

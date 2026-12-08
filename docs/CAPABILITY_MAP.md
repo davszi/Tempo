@@ -29,7 +29,7 @@ a new harness or move existing domain source.
 | Fit FSRS-6 with py-fsrs's `Optimizer` on the fit clients and score it like the package trainer | [`train.py`](../ml/tempo_ml/fsrs/train.py) (`--trainer pyfsrs`) | exists | `ml/tempo_ml/evaluate/score.py` |
 | Score saved weight sets on test and hold-out clients against baselines (defaults, constant, perfect predictor, gap closed) | [`score.py`](../ml/tempo_ml/evaluate/score.py) | exists | no Python imports |
 | Compare two weight sets per client with a paired bootstrap | [`compare.py`](../ml/tempo_ml/evaluate/compare.py) | exists | no Python imports |
-| Rebuild the opening catalog tables from a list of source lines under fixed, reviewable rules. Seen 2026-12-01 in the catalog redundancy analysis; on 2026-12-02 the owner chose a reusable tool "but don't implement it yet" ([proposal, section 6](open/catalog-rebuild.md#6-the-import-tool)) | [`catalog_build.py`](../backend/catalog_build.py), settings in [`catalog_rules.py`](../backend/catalog_rules.py); built 2026-12-08 at the owner's request | exists | `backend/tests/test_catalog_build.py`, `backend/tests/test_catalog_switch.py` |
+| Rebuild the opening catalog tables from a list of source lines under fixed, reviewable rules. Seen 2026-12-01 in the catalog redundancy analysis; on 2026-12-02 the owner chose a reusable tool "but don't implement it yet" ([proposal, section 6](open/catalog-rebuild.md#6-the-import-tool)) | [`catalog_build.py`](../backend/catalog_build.py), settings in [`catalog_rules.py`](../backend/catalog_rules.py); built 2026-12-08 at the owner's request | exists | `backend/practice_controller.py`, `backend/tests/test_catalog_build.py`, `backend/tests/test_catalog_switch.py` |
 
 ## Seen but not built
 

@@ -62,7 +62,8 @@ implementation facts, not additional accepted product decisions:
   before the rebuild (`backend/catalog_data/source_catalog.sqlite`, 2,719
   lines in 82 families): 1,962 lines in 72 families, 1,243 of them
   learnable, with learnability stored in a `learnable` column and the
-  practice tables cleared; Repeating does not yet play stored routes. The
+  practice tables cleared. Since 2026-12-08 Repeating also plays a line's
+  stored case-1 routes in turn, counted from completed reviews. The
   rules and the switch are in [opening catalog structure](topics/catalog-data/catalog-data.md)
   and the [catalog rebuild](open/catalog-rebuild.md).
 - A newly learned line's first Repeating review is due at 04:00 on the

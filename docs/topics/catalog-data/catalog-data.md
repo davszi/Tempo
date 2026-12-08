@@ -26,8 +26,9 @@ them learnable and 719 headings, and 450 routes of merged lines. The rebuild
 cleared the demo database's 2 learned lines and 34 practice events (CR15);
 the database before the switch is kept outside the repository by the owner
 and, byte for byte, as `backend/catalog_data/source_catalog.sqlite`.
-Decisions 6 to 9 below record what changed. Repeating does not yet play a
-line's stored routes in turn; that is the next step.
+Decisions 6 to 9 below record what changed. Since 2026-12-08 Repeating
+plays a line's own moves and its stored case-1 routes in turn
+([proposal, section 5](../../open/catalog-rebuild.md#5-proposed-schema-additions)).
 
 Implemented in the backend and frontend Learning flow; see
 [implementation](#implementation). The catalog review was recorded on
@@ -316,7 +317,7 @@ One row per line the rebuild merged into another (CR8). The primary key is `(fam
 | `line_id` | The line or heading it merged into. |
 | `name`, `eco` | The merged line's name and ECO code, for search and display. |
 
-The app does not read this table yet; Repeating is to play a line's case-1 routes in turn, counted from completed reviews (proposal, section 7).
+Repeating reads this table: `review_orders` in `backend/practice_controller.py` plays a line's own moves and its case-1 routes in turn, counted from completed reviews (proposal, sections 5 and 7). Nothing else reads it yet.
 
 Startup migration is specified under [decision 9](#9-older-databases-are-upgraded-when-the-backend-starts).
 

@@ -2,6 +2,36 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-08 The owner accepts the route-turn readings
+
+The owner answered "Accept all three" on the agent's three readings of the
+route-turn decision. The proposal records them as accepted (sections 5, 7
+and 8) and `OPEN.md` no longer routes an open choice. No code changed.
+
+## 2026-12-08 Play stored routes in turn in Repeating
+
+The owner asked: "make Repeating play the stored routes". `review_orders`
+in `backend/practice_controller.py` lists a line's own moves and its case-1
+routes from `opening_line_routes`; a Repeating review plays order `k` modulo
+their number, where `k` counts the player's completed Repeating reviews of
+the line (owner's decisions of 2026-12-07 and 2026-12-08). Routes are
+played only from the family's side. The session response gains `route`, and
+the review-complete card names it. On the rebuilt catalog 33 learnable lines
+get 36 more orders. Three readings of the decision are the agent's and wait
+for the owner: routes stored on headings on a line's path count, case 1 is
+checked at the position where the route joins the line, and duplicate
+orders and other-side reviews play once or the line's own moves
+([proposal, section 5](open/catalog-rebuild.md#5-proposed-schema-additions)).
+The proposal, Catalog & Data record and page, App & Practice contract,
+`OPEN.md` and the project context state it.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (80 tests, 5
+new in `test_route_turns.py`); `npm run typecheck` and `npm test` (19
+pass); in a browser on a copy of the demo database, a seeded Pterodactyl
+Variation Accepted review opened with 1.e4 g6 2.d4 Bg7 3.Nf3, Geller's
+order, finished Good and the card named Geller's System, with no failed
+request during the review.
+
 ## 2026-12-08 Switch the app to the rebuilt catalog
 
 The owner asked to switch the app to the new catalog, "backing up first",

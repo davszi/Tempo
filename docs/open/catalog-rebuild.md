@@ -1,7 +1,7 @@
 # Proposal: rebuild the opening catalog with fewer, fuller lines
 
-Status: implemented on 2026-12-08, except that Repeating does not yet play a
-line's stored routes in turn. The import tool (section 6) builds the
+Status: implemented on 2026-12-08, including Repeating's turns among a
+line's stored routes (section 5). The import tool (section 6) builds the
 catalog, and since 2026-12-08 the app reads it from `backend/tempo_demo.sqlite`;
 the catalog before the rebuild is kept as
 `backend/catalog_data/source_catalog.sqlite`. The owner asked on 2026-12-02
@@ -571,6 +571,35 @@ decision to keep alternative move sequences, accepted on 2026-12-07,
   the number of routes, so no column is added (owner, 2026-12-08). In cases
   2 and 3a the other order is the player's own choice and is shown, not
   tested.
+- **Route turns, built on 2026-12-08** at the owner's request ("make
+  Repeating play the stored routes"). `review_orders` in
+  `backend/practice_controller.py` lists a line's orders: its own moves
+  first, then each case-1 route by its moves. When a review starts, the
+  count of the player's `session_completed` Repeating events for the line,
+  a review closed early as Again included, picks order `k` modulo their
+  number; the route's moves replace the line's up to the position where it
+  joins, and the line's own moves follow. The session response names the
+  route (`route`), and the review-complete card shows it. On the rebuilt
+  catalog 33 of the 1,243 learnable lines get more than one order: 30 two
+  and 3 three. Tests: `backend/tests/test_route_turns.py`. Three readings,
+  proposed by the agent, were accepted by the owner on 2026-12-08
+  ([section 7](#7-decisions)):
+  - **Which routes belong to a line.** A route stored on the line or on a
+    heading on its path, since a route merged into a heading (CR7) reaches
+    every line below it and a heading is never reviewed. Routes stored on
+    other lines that happen to reach a position on this line are not
+    played; counting them too would give 140 lines more orders.
+  - **Which routes are case 1.** Trimmed to end on an own move as CR4
+    trims, the route must reach the line's position after the same number
+    of plies with the family side's moves the same and in the same order.
+    Of the pairs of a learnable line and a route stored on it or its
+    headings, 45 qualify, which give 36 distinct orders; the others
+    are cases 2, 3a or 3b, or do not end on the line (CR14's routes keep
+    their moves before extension).
+  - **Duplicates and sides.** Routes that differ only after they join the
+    line give one order, played once per turn. A review from the side that
+    is not the family's plays the line's own moves, because a route keeps
+    only the family side's moves the same.
 
 Heading rows, including new ones, are ordinary `opening_lines` rows with
 children; decision 8 already makes them unlearnable. `parent_line_id` is kept
@@ -796,6 +825,14 @@ details:
   Weakness: the demo database's practice data is cleared, and an older
   database keeps its old lines until it is replaced.
 
+- **The three readings of the route turns are accepted.** 2026-12-08, the
+  owner, on the agent's readings in section 5 (routes stored on the line
+  or a heading on its path; case 1 checked where the route joins the line;
+  one turn per distinct order and the line's own moves from the other
+  side): "Accept all three". Weakness: routes stored on other lines that
+  reach a position on this line are not played, so their order is tested
+  only through the line they are stored on.
+
 ## 8. Open questions
 
 - Section 4 and the drawn trees are from the masters-only CR12. The mixed
@@ -810,5 +847,6 @@ details:
   are dropped, which leaves 72 families. No design choice is open; section 4
   holds the result.
 - Repeating plays a line's case-1 routes in turn, counted from completed
-  reviews (decided, section 7): not built. The app stores the routes in
-  `opening_line_routes` but does not read them.
+  reviews (decided, section 7): built on 2026-12-08, and the owner
+  accepted the agent's three readings of it the same day (section 7).
+  Nothing is open.
