@@ -40,7 +40,10 @@ open.
 rule for Repeating without hints that the owner accepted: one unaided retry
 per move, Again on a second miss or on "I don't remember", an immediate end
 over the limit, corrections only after the review, and the limits 1 (up to
-8 moves) and 2 (9 or more). Sections 3 to 5 stay in force until it lands.
+8 moves) and 2 (9 or more). Since 2026-12-09 the backend grades with its
+limits and end reasons and schedules with its pass chance (section 11.9);
+the review flow, the Repeating screen and the simulator still follow
+sections 3 to 5.
 
 The time boundaries in section 3.4 are **starting values chosen from
 published orders of magnitude, not calibrated against human data**
@@ -709,10 +712,12 @@ the code; no browser session was run.
 
 ### 11.1 Status and decision
 
-**Accepted future specification, not implemented.** Sections 3 to 5
-describe the rule and the screen that the app, the simulator, training and
-evaluation run today. This section is the rule that replaces them for
-Repeating once it is built. Until then, sections 3 to 5 stay in force.
+**Accepted specification, partly implemented.** The heading keeps its
+original date and words so that links to it hold. Since 2026-12-09 the
+backend's grading and pass chance follow this section (section 11.9). The
+review flow, the Repeating screen, the simulator, training and evaluation
+still follow sections 3 to 5, which stay in force for them until this
+section lands there.
 
 Bogdan (owner) agreed the proposal with an agent on 2026-12-07 and settled
 its open points in a chat on 2026-12-09:
@@ -726,9 +731,9 @@ its open points in a chat on 2026-12-09:
   FSRS review (section 11.6).
 - After a review that ended early, the corrections show the missed moves
   and then the untested rest of the line (section 11.2).
-- The scheduler's pass target (`TARGET_PASS`) under the retry model stays
-  open, to be chosen before the scheduler changes: "Record it, choose later"
-  (section 11.7).
+- The scheduler's pass target (`TARGET_PASS`) under the retry model: first
+  left open ("Record it, choose later"), then kept at 0.9 when the
+  scheduler changed: "0.9 (unchanged)" (section 11.7).
 - Build it now, ahead of the team's confirmation of the
   [Learning and Repeating redesign](../../open/learning-repeating-redesign.md),
   whose workstream W4 this is: "go ahead, start with step 1". The redesign
@@ -865,9 +870,10 @@ replacing the formula of section 5.2 and `backend/ml_engine.py` `p_pass`.
 retry with the same chance. `per_move_target` keeps its bisection on the
 new `p_pass`.
 
-**Open: `TARGET_PASS`.** Under this formula a pass chance of 0.9 needs
-per-move recall of 0.96 to 0.99, so the scheduler's current target would
-make reviews far more frequent. Design arithmetic, not a simulation: with
+**`TARGET_PASS` stays 0.9** (owner, 2026-12-09: "0.9 (unchanged)", chosen
+with the table below). Under this formula a pass chance of 0.9 needs
+per-move recall of 0.96 to 0.99, so reviews become far more frequent.
+The owner was shown the 0.7 and 0.8 rows and chose 0.9. Design arithmetic, not a simulation: with
 the shipped `backend/fitted_global.csv` decay `w20 = 0.119761`, the interval
 until recall falls to `R*` is
 `t / S = (R*^(−1/w20) − 1) / (0.9^(−1/w20) − 1)` in units of the line's
@@ -880,8 +886,11 @@ stability `S`:
 | 10 | 1.27 S | 1.27 S | 0.14 S | 0.32 S | 0.58 S |
 | 13 | 1.83 S | 0.82 S | 0.10 S | 0.24 S | 0.41 S |
 
-The owner chose on 2026-12-09 to decide `TARGET_PASS` before the scheduler
-changes. Retrained weights would change `S` and `R`, not this formula.
+Retrained weights would change `S` and `R`, not this formula. A two-move
+line keeps per-move target 0.9 exactly, since
+`p_pass(R, 2) = R² + 2R(1 − R) · 0.5 = R`; `R*(M)` for the lengths tested
+in `backend/tests/test_line_scheduling.py` runs from 0.8 (1 move) to
+0.9883 (18 moves).
 
 ### 11.8 Test vectors
 
@@ -919,15 +928,21 @@ agent's scratch script implementing this section's procedure on
 
 | Step | Files | Status |
 |---|---|---|
-| Grading and pass chance | `backend/ml_engine.py` (`mistake_limit`, `p_pass`, `grade_details`, `grade_session`), `backend/tests/` | Not started |
+| Grading and pass chance | `backend/ml_engine.py` (`mistake_limit`, `RETRY_CHANCE`, `p_pass`, `grade_details(attempts, moves, gave_up=False)` with `ended`, `grade_session`), `backend/tests/` | Done on 2026-12-09; `POST /api/repertoire` also sends `retry_chance`, and the browser's `passChance` (`frontend/src/lib/memory.ts`) uses it |
 | Simulator and evaluation | `ml/tempo_ml/simulator/grading.py`, `simulator/clients.py` (retries with `r₂`), `ml/tempo_ml/pass_chance.py`, `ml/tests/` | Not started |
 | Review flow | `backend/practice_controller.py` (retry limit, early end and its reason, "I don't remember", replay as practice, leaving, part-way lines) | Not started; part-way lines need the redesign's review sessions |
 | Repeating screen | `frontend/src/components/LessonPage.tsx` (remove `REVIEW_HINT_LIMIT`, button, corrections), `frontend/src/lib/grading.ts` (explanations for each end reason) | Not started |
-| Scheduler target | `TARGET_PASS` in `backend/ml_engine.py` | Open (section 11.7) |
+| Scheduler target | `TARGET_PASS` in `backend/ml_engine.py` | Kept at 0.9 (section 11.7) |
 | Retraining | Regenerated synthetic data and refitted weights | Not part of this work, by the owner's choice |
 
 Until weights are retrained under this rule, the app's per-move recall
-comes from weights fitted on data graded with section 3. When the
+comes from weights fitted on data graded with section 3. Until the review
+flow lands, the browser still shows hints, so no review it sends can have a
+double miss, and the backend does not yet end a review early; a review over
+the limit is played to the end and graded Again. Until the simulator
+step lands, `ml/tempo_ml/pass_chance.py` and the simulator still use
+section 3's limits and no retries, so the app's `p_pass` and the
+evaluation's differ. When the
 implementation lands, sections 3 to 5 become the historical rule and this
 section's content moves into them; the
 [page](index.md) is then rewritten to match.

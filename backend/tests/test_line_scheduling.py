@@ -2,6 +2,7 @@
 
 The shipped weights mean recall of one player move. A line of M player moves is due when that
 recall falls to R*(M), the recall at which the line's pass chance is 0.9, not when it falls to 0.9.
+The pass chance uses the mistake limits and the retry chance of the session grading record, section 11.
 """
 import json
 import shutil
@@ -13,17 +14,18 @@ from uuid import uuid4
 
 from fsrs import Card, Rating, Scheduler
 
-from backend.ml_engine import TARGET_PASS, MLEngine, mistake_limit, p_pass, per_move_target, player_moves
+from backend.ml_engine import RETRY_CHANCE, TARGET_PASS, MLEngine, mistake_limit, p_pass, per_move_target, player_moves
 from backend.practice_controller import create_backend
 from backend.store import LEARNABLE
 
 DEMO = Path(__file__).resolve().parents[1] / "tempo_demo.sqlite"
 LENGTHS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18)
-# The section 3.3 table of the move recall record.
-PASS_AT_09 = (0.900, 0.810, 0.729, 0.948, 0.919, 0.886, 0.850, 0.962, 0.947, 0.930, 0.910, 0.889,
-              0.966, 0.956, 0.902)
-TARGETS = (0.9000, 0.9487, 0.9655, 0.8574, 0.8878, 0.9074, 0.9212, 0.8531, 0.8705, 0.8842, 0.8952,
-           0.9043, 0.8584, 0.8691, 0.8994)
+# Design arithmetic of the session grading record, section 11.7: limit 1 up to 8 moves, 2 from 9,
+# and a missed move survives only with a right retry (RETRY_CHANCE = 0.5).
+PASS_AT_09 = (0.950, 0.900, 0.851, 0.802, 0.755, 0.709, 0.664, 0.622, 0.624, 0.591, 0.559, 0.528,
+              0.499, 0.471, 0.371)
+TARGETS = (0.8000, 0.9000, 0.9332, 0.9499, 0.9599, 0.9665, 0.9713, 0.9749, 0.9768, 0.9791, 0.9810,
+           0.9825, 0.9839, 0.9850, 0.9883)
 REVIEWED = datetime(2026, 11, 17, 9, 0, tzinfo=timezone.utc)
 
 
@@ -79,9 +81,10 @@ class ScheduleAtTheLinesTarget(unittest.TestCase):
         stabilities = {self.review(moves)[1] for moves in LENGTHS}
         self.assertEqual(len(stabilities), 1)
 
-    def test_a_one_move_line_keeps_the_09_target(self):
+    def test_a_two_move_line_keeps_the_09_target(self):
+        # With one mistake allowed and a retry chance of 0.5, p_pass(R, 2) = R^2 + 2R(1 - R) * 0.5 = R.
         _, due, _ = self.engine.schedule_review(
-            json.dumps(Card(due=REVIEWED).to_dict()), (), REVIEWED, moves=1, grade="Good"
+            json.dumps(Card(due=REVIEWED).to_dict()), (), REVIEWED, moves=2, grade="Good"
         )
         card, _ = self.engine.scheduler.review_card(Card(due=REVIEWED), Rating.Good, review_datetime=REVIEWED)
         self.assertEqual(due, card.due)
@@ -136,7 +139,8 @@ class ReviewsUseTheSidePlayed(unittest.TestCase):
         self.assertEqual(days, expected_days(engine, line["stability_days"], per_move_target(moves)))
         self.assertEqual((line["moves"], line["mistake_limit"]), (moves, mistake_limit(moves)))
         self.assertAlmostEqual(line["pass_chance"], p_pass(line["recall"], moves))
-        self.assertEqual(self.backend.repertoire(self.player)["target_recall"], TARGET_PASS)
+        repertoire = self.backend.repertoire(self.player)
+        self.assertEqual((repertoire["target_recall"], repertoire["retry_chance"]), (TARGET_PASS, RETRY_CHANCE))
 
     def test_white_counts_seven_moves(self):
         self.check("white", 7)

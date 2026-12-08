@@ -266,6 +266,16 @@ What the app does now (`backend/ml_engine.py`):
   recomputes it each minute from the live recall, so every line is due when
   its shown chance reaches 90%. The per-move recall stays in the API.
 
+Changed on 2026-12-09: the app's `p_pass` now follows the
+[session grading record, section 11.7](../session-grading/session-grading.md#117-pass-chance-and-scheduling):
+limits 1 (up to 8 moves) and 2 (9 or more), and each missed move counts
+only with a right retry, chance `RETRY_CHANCE = 0.5`. The target stays a
+0.9 pass chance, so `R*(M)` rises to 0.96–0.99 for catalog lengths and
+lines are due far sooner. `ml/tempo_ml/pass_chance.py` and the section 3.3
+table still describe the earlier formula until the simulator follows; the
+app no longer matches them. `POST /api/repertoire` sends `retry_chance`,
+which the browser's `passChance` uses.
+
 ## 7. Open items
 
 ### 7.1 Loss weighting for the accuracy target

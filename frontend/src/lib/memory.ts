@@ -28,12 +28,13 @@ export function recallNow(line: { stability_days: number | null; last_reviewed_a
 
 /**
  * Chance a review passes: at most `limit` mistakes among `moves` moves, each recalled with chance
- * `recall` independently (the binomial tail of the move-recall record, section 3.3).
+ * `recall` independently, and every missed move retried right with chance `retry` (session grading
+ * record, section 11.7; the backend's `p_pass`).
  */
-export function passChance(recall: number, moves: number, limit: number) {
+export function passChance(recall: number, moves: number, limit: number, retry: number) {
   let total = 0, ways = 1;
   for (let k = 0; k <= Math.min(limit, moves); k++) {
-    total += ways * (1 - recall) ** k * recall ** (moves - k);
+    total += ways * ((1 - recall) * retry) ** k * recall ** (moves - k);
     ways = ways * (moves - k) / (k + 1);
   }
   return total;

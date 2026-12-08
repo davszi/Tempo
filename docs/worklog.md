@@ -2,6 +2,34 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Grade and schedule in the backend by the revised rule
+
+Step 2 of the [accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+started on the owner's "Start step 2". `backend/ml_engine.py`:
+`mistake_limit` is 1 up to 8 moves and 2 from 9; `RETRY_CHANCE = 0.5`;
+`p_pass` counts a missed move only with a right retry;
+`grade_details(attempts, moves, gave_up=False)` takes the line's `M`
+instead of counting played moves, grades a second wrong attempt on one
+move or giving up as Again, and returns `ended` (`finished`,
+`double_miss`, `gave_up` or `over_limit`). Asked which pass target to use,
+the owner answered "0.9 (unchanged)", shown that this makes intervals about
+4 to 18 times shorter. `POST /api/repertoire` sends `retry_chance`, and
+the browser's `passChance` uses it, so the shown pass chance matches the
+scheduler. The review flow, the Repeating screen (hints stay), the
+simulator and `ml/tempo_ml/pass_chance.py` are unchanged; the app's
+`p_pass` and the evaluation's now differ. The Session Grading,
+move-recall and App & Practice records, the project context, `OPEN.md` and
+the redesign plan state it. The pages that explain the grading rule and
+the app's pass chance still show the earlier limits and are rewritten when
+the revision is complete.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (86 tests;
+the section 11.8 vectors and new tests for the line's `M`, the double miss
+and giving up); `npm run typecheck` and `npm test` (19 pass); the terminal
+demo on a copy of the demo database graded Easy, Good, Hard and Again as
+asked; docs build with `--check` and `--check-reader`, and `lint
+--strict`. No browser session was run.
+
 ## 2026-12-09 Record the grading rule for Repeating without hints
 
 The owner settled the Repeating grading proposal of 2026-12-07 in chat and

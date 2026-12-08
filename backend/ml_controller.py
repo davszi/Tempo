@@ -62,5 +62,5 @@ class MLController:
                WHERE player_id = ? AND line_id = ?""",
             (timestamp(now), timestamp(due), state, player_id, line_id),
         )
-        grading = None if forced_grade else self.engine.grade_details(attempts)
+        grading = None if forced_grade else self.engine.grade_details(attempts, moves)
         return grade, grading

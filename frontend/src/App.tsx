@@ -198,7 +198,7 @@ export default function App() {
     ...repertoire,
     lines: repertoire.lines.map((line) => {
       const recall = recallNow(line, now, repertoire.decay);
-      return { ...line, recall, pass_chance: recall == null ? null : passChance(recall, line.moves, line.mistake_limit) };
+      return { ...line, recall, pass_chance: recall == null ? null : passChance(recall, line.moves, line.mistake_limit, repertoire.retry_chance) };
     }),
   }, [repertoire, now]);
   const data: AppData = {

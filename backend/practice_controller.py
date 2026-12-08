@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .catalog_build import case, replay
 from .ml_controller import MLController
-from .ml_engine import TARGET_PASS, MLEngine, mistake_limit, p_pass, player_moves, player_zone
+from .ml_engine import RETRY_CHANCE, TARGET_PASS, MLEngine, mistake_limit, p_pass, player_moves, player_zone
 from .store import Store, add_event, is_learnable, repertoire_rows, timestamp
 
 
@@ -138,7 +138,8 @@ class PracticeController:
                           "mistake_limit": mistake_limit(moves),
                           "pass_chance": None if recall is None else p_pass(recall, moves)})
         # target_recall is the pass chance every line is due at; the browser shows pass_chance against it.
-        return {"now": timestamp(now), "target_recall": TARGET_PASS, "decay": engine.decay, "lines": lines}
+        return {"now": timestamp(now), "target_recall": TARGET_PASS, "retry_chance": RETRY_CHANCE,
+                "decay": engine.decay, "lines": lines}
 
     def start_review_line(self, player_id, line_id):
         """Review one chosen repertoire line now, from its opening family's side."""
