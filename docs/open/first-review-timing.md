@@ -46,10 +46,10 @@ per-move A1c-pass fit of seed 20261111 from the
 `results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`). With them, a
 first review graded Again or Hard is next due after 1 day, Good after 2 days
 and Easy after 10 days. The line-level weights before `fd3fe89`
-(`w2 = 2.2400`, `w3 = 8.2956`) gave 2 and 8 days. The scheduler still uses
-line-level recall, which the
-[move recall record](../topics/move-recall/move-recall.md) says should not be
-combined with per-move weights; that question is separate from this proposal.
+(`w2 = 2.2400`, `w3 = 8.2956`) gave 2 and 8 days. These days use a per-move
+target of 0.9. Since 2026-12-07 the scheduler uses each line's `R*(M)`
+([move recall record, 6.1](../topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)),
+so they hold for one-move lines and are not restated per length.
 
 ## The problem from the player's side
 

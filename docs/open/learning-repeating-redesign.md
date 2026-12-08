@@ -12,7 +12,7 @@ and the current behaviour in the
 [App & Practice record](../topics/app-practice/app-practice.md) stay in force.
 
 The design is explained for people on proposal pages: the Learning group,
-which starts at [Why Learning works the way it does](../topics/learning-why/index.md)
+which starts at [How does Learning mode work?](../topics/learning-why/index.md)
 (`learning-why.html`) and includes [Batching](../topics/learning-redesign/index.md)
 (`learning-redesign.html`), and
 [Repeating: proposed redesign](../topics/repeating-redesign/index.md)
@@ -63,52 +63,76 @@ other side.
   opponent's turn, a batch may cover any number of opponent moves.
 - R4. **Rule 3, no gaps.** A line can be added only when all moves before its
   new part are learned or in the same batch.
-- R5. **Rule 4, the cap.** A batch adds at most `BATCH_CAP` new own moves.
-  Opponent moves and own moves already learned do not count. Starting value
-  15 (tunable; agreed with Bogdan on 2026-12-01 as one value instead of the
-  range 12–15).
+- R5. **Recommended size.** A suggested batch adds about `BATCH_CAP` new own
+  moves. Opponent moves and own moves already learned do not count. Starting
+  value 15 (tunable; agreed with Bogdan on 2026-12-01 as one value instead of
+  the range 12–15). The player may go over it: the counter turns to a warning
+  colour and the app warns once that a bigger batch brings more reviews, but
+  never blocks (agreed with Bogdan on 2026-12-07: "keep it a warning").
 - R6. **Reach.** reach(p) is the product of share(m) over the opponent moves m
   on the way from the opening's start to position p. share(m) is the fraction
   of games at m's position in which m is played (data from W1).
 - R7. **Candidate.** An opponent move not yet covered, at a position the player
   has learned or has in the batch. Its cost is the number of new own moves
   needed to the end of its catalog line, following the player's chosen own
-  moves and the most popular own move where none is chosen.
-- R8. **Batch order.** The opening is built out from its main line, the most played part. Stage 1: the suggested batch 1 is the main line, the most popular
-  opponent move at every opponent turn and the most popular own move at every
-  own turn, to the end of its catalog line; a main line longer than the cap is
-  split over batches. Stage 2: candidates inside the main branch (the subtree
-  of the main line's first opponent move), highest reach first, until every
-  remaining candidate there has reach below `MAIN_BRANCH_THRESHOLD`
-  (starting value 5%, tunable). Stage 3: all candidates by reach. Every batch,
-  batch 1 included, is filled from the top of the current ranking up to the
-  cap.
-- R9. **Adjusting.** The app prepares the next batch of each opening and side.
+  moves and, where none is chosen, the own move of the catalog line the
+  candidate belongs to (the most popular own move under the R8 option).
+- R8. **Batch order.** Agreed with Bogdan on 2026-12-07: "start with the main
+  line and basic depth first search, to keep it simple for now, leave the
+  popularity version as an option for the user".
+  - **Default, depth first.** The suggested batch 1 is the opening's main line
+    (`MAIN_LINE`, open in section 5), to the end of its catalog line; a main
+    line longer than `BATCH_CAP` is split over batches. Then candidates are
+    taken in the order of a pre-order depth-first walk of the opening's tree
+    from the main line: after a branch is finished, the walk goes back to the
+    nearest opponent turn with an uncovered move. Children of one position are
+    walked with the main line's move first, then in catalog order. Needs no
+    game counts.
+  - **Option, by popularity.** A player setting, off by default. Stage 1 as
+    above. Stage 2: candidates inside the main branch (the subtree of the main
+    line's first opponent move), highest reach (R6) first, until every
+    remaining candidate there has reach below `MAIN_BRANCH_THRESHOLD`
+    (starting value 5%, tunable). Stage 3: all candidates by reach. Needs W1.
+  - In both orders every batch, batch 1 included, is filled in order up to
+    about `BATCH_CAP` new own moves; when the next candidate would go over, the
+    suggestion stops there (section 5).
+- R9. **Adjusting.** The app prepares the next batch of an opening and side
+  only when the player asks for it ("Learn a new batch" on the opening's
+  page); only then is it shown on the opening's graph. The Repertoire screen
+  suggests no new batch (agreed with Bogdan on 2026-12-07).
   The player may swap an own move, add or drop opponent moves and stop, always
-  within R2–R5. This holds for every batch, batch 1 included: starting with
+  within R2–R4; going over the size of R5 brings a warning only. This holds for every batch, batch 1 included: starting with
   the main line is the app's suggestion, not a requirement (agreed with
   Bogdan on 2026-12-01: "starting with the main line should be a
   suggestion"). The app never prompts the player to learn.
-- R10. **Graph view.** Learning shows each opening as a graph of named
-  catalog lines, as the catalog's family tree draws them: one dot per line,
-  the shared start on the left and the lines branching to the right. Under
-  each line a short label names the move on which it branches off and who
-  chooses there ("on move 5 · White's choice", "on move 5 · your choice").
-  The graph marks greyed own alternatives (R2), locked lines (R4), learned
-  lines and the prepared next batch, and the player adjusts the batch on it.
-  Agreed with Bogdan on 2026-12-01, replacing an earlier move-by-move graph:
-  he found a graph of every move too full and hard to read.
-- R11. **Gates.** Per opening and side, a new batch starts only after the
-  current batch has finished studying (R14). At most `MAX_OPENINGS_IN_STUDY`
-  openings (starting value 3, tunable) have a batch in study; openings whose
-  learned lines are all in Repeating do not count. While an opening and side
-  has an overdue line, no new batch of it starts; other openings are not
-  affected.
+- R10. **Graph view.** Inside an opening, Learning and the repertoire show
+  the opening from the player's side as a tree in the style of the Your
+  repertoire mockup (Figure 3 of `learning-repertoire.html`): the shared start
+  on the left, branches to the right, learned lines coloured with their pass
+  chance and the rest grey. The prepared batch appears on it only after
+  "Learn a new batch", and the player adjusts the batch there. The fuller
+  drawing on `learning-opening-tree.html`, with who chooses at each split, is
+  an explanation, not the screen (agreed with Bogdan on 2026-12-07; a
+  block-shaped branch map proposed the same day was not taken).
+- R11. **Suggestions, not gates.** Agreed with Bogdan on 2026-12-07: these
+  "should be all suggestions to the user, we shouldn't prohibit anything like
+  that in the app". Each one shows a warning with the cost and two choices
+  (follow the suggestion, or go ahead anyway); none blocks.
+  - Per opening and side, start the next batch after the current batch has
+    finished studying (R14).
+  - Keep at most `MAX_OPENINGS_IN_STUDY` openings (starting value 3, tunable)
+    with a batch in study; openings whose learned lines are all in Repeating
+    do not count.
+  - While an opening and side has an overdue line, do those reviews before
+    its next batch; other openings are not affected.
 
 ### 2.2 Study sessions (Learning)
 
 - R12. **Session 1:** show (arrows on each new move, starting where the line
-  leaves what is known, with the branch point named), then fading help (no
+  leaves what is known, with the branch point named; in this step the player
+  can step back and forward through the moves already shown, to look at them
+  again, and return to where they stopped without replaying anything; looking
+  back is not graded; agreed with Bogdan on 2026-12-07), then fading help (no
   arrow; it appears after a wrong move or on request), then recall without
   help (the app plays the opponent and brings up every line; a missed line
   returns later in the session). Done when every line of the batch has been
@@ -167,6 +191,28 @@ other side.
   says, and does not store a side. Step 2 of the earlier proposal (the side
   choice and separate repertoires in the interface) is dropped with R24.
 
+### 2.5 Repertoire
+
+- R26. **Lines and pass chance.** The Repertoire screen shows, per opening
+  and side, what the player has learned, what needs reviewing and what needs
+  relearning; it suggests nothing new. Inside an opening every learned line is
+  listed with its predicted pass chance today: the probability, from the
+  per-move recall model of R18, that the player plays the whole line
+  correctly now. Lines in study or not started show none. Each opening card
+  on the Repertoire screen has a "Show lines" button that opens this view. The lines are shown
+  on the opening's tree (a list on narrow screens), each with its pass
+  chance; tapping a line opens a small menu with two actions, "Relearn" (R27)
+  and "Review" (a normal review of that line). The repertoire never shows a
+  line's moves, so it cannot give the answers away. The Repertoire
+  screen offers reviews per opening ("Review opening"), which reviews every
+  due line of it (agreed with Bogdan on 2026-12-07).
+- R27. **Relearn.** Every learned line has a "Relearn" action in its menu: one short
+  session like session 1 of a batch (show, fading help, recall without help,
+  R12). A relearn the player starts is not recorded: it is not a review, does
+  not feed FSRS and does not change the line's due date (agreed with Bogdan
+  on 2026-12-07: "telemetry won't be used"). A line failed twice in a row
+  (R23) is listed under "To relearn" and gets the same session.
+
 ## 3. Workstreams
 
 Each workstream names its owner team, deliverable, scope, inputs, files it owns
@@ -176,9 +222,9 @@ agreed design goes back to the person; it is not built on the way.
 
 | ID | Owner | Deliverable | Owns | Needs | Done when |
 |---|---|---|---|---|---|
-| W1 | Data team | A table of game counts for every position of the catalog tree, matched by move sequence over all ratings, and the share of each move at its position | The new count table and its build script; the catalog record's section on it | Catalog in `backend/tempo_demo.sqlite`; a Lichess game source, with its identity recorded | Counts exist for every catalog position; source, date range, speeds counted and minimum-count rule are recorded in the [Catalog & Data record](../topics/catalog-data/catalog-data.md) |
-| W2 | Backend | Batch builder (R2–R9), study-session state and gates (R11–R17), Repeating changes (R18–R23), the family side as input (R25), HTTP endpoints | `backend/practice_controller.py`, `backend/store.py`, `backend/web.py`, `backend/ml_controller.py`, scheduling parts of `backend/ml_engine.py`; `backend/tests/` | W1 (shares); W4 (grading of part-way lines) | Unit tests cover R2–R5, R8 on a fixed share table, R11, R14 with pauses, R20–R23; `player_lines` keeps its key (R25); the HTTP contract is recorded in the App & Practice record |
-| W3 | Frontend | Graph view and batch adjustment (R10), study-session screens (R12–R15), Repeating without hints and with corrections (R21–R22), opening suggestion (R19) | `frontend/src/components/` pages for Learning, lessons, review and repertoire; `frontend/src/lib/` | W2 endpoints | Browser checks at wide and phone widths of the graph, a full study cycle and a review with corrections; `npm test` and `npm run build` pass |
+| W1 | Data team | For the popularity option of R8 only: a table of game counts for every position of the catalog tree, matched by move sequence over all ratings, and the share of each move at its position | The new count table and its build script; the catalog record's section on it | Catalog in `backend/tempo_demo.sqlite`; a Lichess game source, with its identity recorded | Counts exist for every catalog position; source, date range, speeds counted and minimum-count rule are recorded in the [Catalog & Data record](../topics/catalog-data/catalog-data.md) |
+| W2 | Backend | Batch builder (R2–R9), study-session state and suggestion warnings (R11–R17), pass chance per line (R26), Repeating changes (R18–R23), the family side as input (R25), HTTP endpoints | `backend/practice_controller.py`, `backend/store.py`, `backend/web.py`, `backend/ml_controller.py`, scheduling parts of `backend/ml_engine.py`; `backend/tests/` | W1 (shares); W4 (grading of part-way lines) | Unit tests cover R2–R5, R8 in both orders (the option on a fixed share table), R11 warnings, R14 with pauses, R20–R23; `player_lines` keeps its key (R25); the HTTP contract is recorded in the App & Practice record |
+| W3 | Frontend | Graph view and batch adjustment (R10), study-session screens with stepping back in the show step (R12–R15), pass chance per line in the repertoire (R26), Repeating without hints and with corrections (R21–R22), opening suggestion (R19) | `frontend/src/components/` pages for Learning, lessons, review and repertoire; `frontend/src/lib/` | W2 endpoints | Browser checks at wide and phone widths of the graph, a full study cycle and a review with corrections; `npm test` and `npm run build` pass |
 | W4 | Grading | Grading for lines that start part-way (R20) and the mistake limit that ends a review | Grading functions in `backend/ml_engine.py` and `ml/tempo_ml/simulator/grading.py`; the [Session Grading record](../topics/session-grading/session-grading.md) | R20 | The rule is decided by the team, written in the Session Grading record, and implemented in the app and the simulator with test vectors |
 | W5 | Simulator | Daily review load for different caps (R5) and the study schedule (R14), on synthetic players | An experiment under `ml/experiments/` | R5, R12–R14, R17 | An experiment record states the review load per cap with its scope; the team chooses `BATCH_CAP` |
 | W6 | ML | Whether study results should set a line's starting stability and difficulty instead of its first review (option 3, against R17) | An investigation under `ml/experiments/` | R16 data, from simulated players first | A verdict recorded with its scope; R17 changes only if the team accepts it |
@@ -193,9 +239,9 @@ rest. Coordinate edits to it under the
 
 | Setting | Starting value | Where it is used |
 |---|---|---|
-| `BATCH_CAP` | 15 new own moves | R5, R8 |
-| `MAIN_BRANCH_THRESHOLD` | 5% reach | R8 |
-| `MAX_OPENINGS_IN_STUDY` | 3 | R11 |
+| `BATCH_CAP` | 15 new own moves, recommended | R5, R8 |
+| `MAIN_BRANCH_THRESHOLD` | 5% reach, popularity option only | R8 |
+| `MAX_OPENINGS_IN_STUDY` | 3, suggested | R11 |
 | `STUDY_SESSIONS` | 3 | R14 |
 | `STUDY_WINDOW_DAYS` | 4 | R14 |
 | `FAILS_TO_RESTUDY` | 2 in a row | R23 |
@@ -204,8 +250,14 @@ All are starting values to tune after testing, not measured choices.
 
 ## 5. Not agreed yet
 
-- Filling a batch: when the next candidate does not fit the cap, the batch
-  stops (suggested) or skips to a smaller candidate further down.
+- `MAIN_LINE`: which line is each opening's main line. The catalog names a
+  main line in 29 of its 82 families; the others need one marked, for example
+  from the master-game counts of the catalog rebuild analysis.
+- Filling a batch: when the next candidate would take the batch over
+  `BATCH_CAP`, the suggestion stops (suggested) or skips to a smaller
+  candidate further down.
+- R10 for openings with hundreds of lines: how the tree stays readable (for
+  example by collapsing branches and zooming into one); not designed yet.
 - W1: whether bullet games are left out of the counts (suggested, not decided).
 - Side in storage (R24, R25, W2): answered on 2026-12-07. The owner chose
   "option B use family side only", so R24 and R25 step 2 are dropped (see

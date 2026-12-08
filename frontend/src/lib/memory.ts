@@ -1,6 +1,6 @@
 /* What the player sees about a learned line's memory. "Days until you forget" (OPEN.md product to-do 1)
-   is defined as the days until the scheduled review: next_review_at - now, the moment the predicted
-   recall falls to the scheduler's target (90% by default). */
+   is defined as the days until the scheduled review: next_review_at - now, the moment the line's
+   predicted pass chance falls to the scheduler's target of 90%. */
 export const DAY = 86_400_000;
 
 export const dayStart = (time: number) => { const day = new Date(time); day.setHours(0, 0, 0, 0); return day.getTime(); };
@@ -26,6 +26,19 @@ export function recallNow(line: { stability_days: number | null; last_reviewed_a
   return (1 + factor * elapsed / line.stability_days) ** -decay;
 }
 
+/**
+ * Chance a review passes: at most `limit` mistakes among `moves` moves, each recalled with chance
+ * `recall` independently (the binomial tail of the move-recall record, section 3.3).
+ */
+export function passChance(recall: number, moves: number, limit: number) {
+  let total = 0, ways = 1;
+  for (let k = 0; k <= Math.min(limit, moves); k++) {
+    total += ways * (1 - recall) ** k * recall ** (moves - k);
+    ways = ways * (moves - k) / (k + 1);
+  }
+  return total;
+}
+
 /** When a not-yet-due first review opens, in local time: "tomorrow from 04:00". */
 export function firstReviewWhen(due: number, now: number) {
   const days = dayDiff(due, now);
@@ -40,15 +53,15 @@ export function dueInfo(line: Memory, now: number, target: number): DueInfo {
     const text = days === 0 ? "First test later today" : days === 1 ? "First test tomorrow" : `First test in ${plural(days, "day")}`;
     return { text, long: `Learned, not tested yet. The first test is scheduled for ${firstReviewWhen(due, now)}. You can review early for a grade.`, tone: "plain" };
   }
-  if (days < 0) return { text: `Overdue ${plural(-days, "day")}`, long: `Overdue by ${plural(-days, "day")}: recall is already below ${percent}%.`, tone: "bad" };
-  if (due <= now) return { text: "Due now", long: `Due today: recall has reached ${percent}%.`, tone: "warn" };
-  if (days === 0) return { text: "Due later today", long: `Recall drops to ${percent}% later today.`, tone: "warn" };
-  return { text: `${plural(days, "day")} left`, long: `≈ ${plural(days, "day")} until recall drops below ${percent}%.`, tone: "plain" };
+  if (days < 0) return { text: `Overdue ${plural(-days, "day")}`, long: `Overdue by ${plural(-days, "day")}: the chance to pass is already below ${percent}%.`, tone: "bad" };
+  if (due <= now) return { text: "Due now", long: `Due today: the chance to pass has reached ${percent}%.`, tone: "warn" };
+  if (days === 0) return { text: "Due later today", long: `The chance to pass drops to ${percent}% later today.`, tone: "warn" };
+  return { text: `${plural(days, "day")} left`, long: `≈ ${plural(days, "day")} until the chance to pass drops below ${percent}%.`, tone: "plain" };
 }
 
-/** Colour band for a recall value: at or above target, within 10 points of it, or lower. */
-export function recallLevel(recall: number, target: number) {
-  return recall >= target ? "ok" : recall >= target - 0.1 ? "mid" : "low";
+/** Colour band for a pass chance: at or above target, within 10 points of it, or lower. */
+export function passLevel(chance: number, target: number) {
+  return chance >= target ? "ok" : chance >= target - 0.1 ? "mid" : "low";
 }
 
 export type TimelineDay = { index: number; day: number; lines: number[]; late: number };

@@ -2,6 +2,179 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-08 Rename the first Learning page and shorten chapter titles
+
+At the owner's request the first page of the Learning group is now titled
+"How does Learning mode work?" (its address stays `learning-why.html`),
+[An opening is a tree](topics/learning-opening-tree/index.md) comes before
+[Your repertoire](topics/learning-repertoire/index.md) in the navigation, and
+the chapter titles of the tree page and the card chapter of the repertoire
+page are shorter (the tree page's third chapter is "Example: Alekhine
+Defense"), and the card chapter's opening sentence says what a card shows. Every
+opening card gains a "Show lines" button, which opens the view of the
+opening's lines (the repertoire's third chapter, renamed "Show lines").
+Links, the [plan](open/learning-repeating-redesign.md) and the
+[handoff](open/learning-repeating-handoff.md) use the new name.
+
+## 2026-12-07 Make Learning's limits suggestions and its batch order depth first
+
+The owner changed four parts of the Learning proposal on 2026-12-07; the
+design is still a proposal pending team confirmation.
+
+- Batch order: the default is now the main line, then a depth-first walk of
+  the opening's tree, which needs no game counts. The popularity order with
+  its 5% threshold stays as a player option. [Batching](topics/learning-redesign/index.md)
+  gains a figure of the walk on the Caro-Kann (`caro-dfs`, computed by the
+  figure script) next to the popularity figure.
+- Limits: the 15 new moves per batch, one batch at a time per opening, three
+  openings in study and doing overdue reviews first are now recommendations
+  with a warning, never blocks. [When you can start more](topics/learning-more/index.md)
+  is rewritten around the warnings; the repertoire mockups and the Why page
+  wording follow.
+- Repertoire ([Your repertoire](topics/learning-repertoire/index.md)): the
+  screen suggests nothing new and shows what is learned, to review and to
+  relearn; reviews start per opening; inside an opening every learned line
+  shows its predicted pass chance and a Relearn button (one unrecorded
+  session like session 1); a new batch is shown only after "Learn a new
+  batch"; the state diagram shows a line failed twice going back to study.
+  Lines are tapped on the tree itself, which opens a menu with Relearn and
+  Review; the moves are never shown in the repertoire.
+  At the owner's request the chapter on starting an opening and your side
+  moved to [Studying a batch](topics/learning-study/index.md), and the chapter
+  on the states of an opening was removed for now; where it goes (possibly
+  Repeating) is to be discussed.
+- [An opening is a tree](topics/learning-opening-tree/index.md): its third
+  chapter is renamed and redrawn as an explanatory tree of the Alekhine in the
+  style of the repertoire's tree, with a label at every split saying who
+  chooses on which move; the last chapter gains the same splits from both
+  sides. A block-shaped branch map tried first was not taken; the plan's R10
+  says the app shows the repertoire-style tree and that large openings are
+  still open.
+  The word table on its first slide was removed and the card legend now
+  points with grey arrows. Plan: R9, R26 and the new R27.
+- Study: in the show step of session 1 the player can step back through the
+  moves to look at them again, without replaying
+  ([Studying a batch](topics/learning-study/index.md)).
+- The [plan](open/learning-repeating-redesign.md) records these as R5, R7, R8,
+  R11, R12 and the new R26, and lists which line is each opening's main line
+  as open; the [handoff](open/learning-repeating-handoff.md) follows.
+- How to show an opening with hundreds of lines (R10) is being designed with
+  the owner: on the catalog, keeping one own move per position shrinks the
+  Sicilian as Black from 293 lines to 37.
+
+## 2026-12-07 Show each line's pass chance instead of per-move recall
+
+After the scheduler change the app still showed per-move recall against
+each line's own target, so a 3-move line could read "97%, Due now"
+(its target is 96.6%). The owner asked to show the pass chance, as the
+move recall record decided. `/api/repertoire` now gives each line its
+`moves` `M`, `mistake_limit` `L(M)` and `pass_chance` `p_pass(R, M)` in
+place of the per-line `target_recall`; the browser recomputes the pass
+chance each minute from the live recall (`passChance` in
+`frontend/src/lib/memory.ts`). Rings, bars, "chance to pass now", the due
+texts, the weakest line and "Chance to pass before" show it against 0.9,
+so every line is due when its shown chance reaches 90%. The per-move
+recall stays in the API.
+
+Records (move recall section 6.1, app-practice, FSRS memory, direction,
+project context, open routes) and pages (direction, home, the move-recall
+study, per-move recall, app-practice, FSRS memory) now say the display is
+done; which weights ship stays open.
+
+Checked: backend unittest (end to end: `moves`, `mistake_limit` and
+`pass_chance` for White, Black and Both); frontend `npm test` 19 (pass
+chance against the section 3.3 table), `npm run typecheck`, `npm run
+build`; the built app at 1440 px and 390 px (a 3-move line due at 90%, no
+horizontal overflow, no console errors). Commit hash assigned by its
+landing commit.
+
+## 2026-12-07 Schedule each line at its per-move target R*(M)
+
+The app loaded per-move weights but made every line due when per-move
+recall fell to 0.9, a pass chance of 0.729 for 3-move lines and 0.956 for
+14-move lines. The owner proposed matching the move recall record in the
+team chat on 2026-12-03 and, with no concern raised, asked for the
+scheduler fix alone. `MLEngine.schedule_review` now takes the review's
+player moves `M` (from the line and the side chosen for that review) and
+schedules with a copy of the scheduler whose `desired_retention` is
+`R*(M)`, so each line is due at a pass chance of 0.9; `p_pass` and
+`per_move_target` follow `ml/tempo_ml/pass_chance.py`. `/api/repertoire`
+adds each line's `target_recall` and each review's side; the browser keeps
+showing per-move recall, now against the line's own target. Stored due
+dates are not recomputed. The demo seed takes the shortest line whose
+history still fits its calendar offset, because 3-move lines now get
+shorter intervals. `backend/synthetic_reviews.csv` was not regenerated.
+
+Left to their owners: showing the pass chance instead of recall
+(frontend), progress per side ([open choice](open/progress-per-side.md)),
+and which weights ship (move recall record, section 7.4).
+
+Records and pages that described the line-level scheduler as current now
+date it: the move recall, direction, FSRS memory, FSRS training and system
+architecture records, project context, open routes and first-review timing;
+the pages home, direction, the move-recall study, per-move recall, FSRS
+memory, FSRS training, session grading and system architecture. The
+direction page now sets `math = true`, so its formulas render.
+
+Checked: backend unittest 52 tests (11 new in `test_line_scheduling.py`,
+against the section 3.3 table and end to end for White, Black and Both);
+frontend `npm test` 18, `npm run build`; the seeded demo adds 16 of 16
+lines; the built app at 1440 px and 390 px (no horizontal overflow, no
+console errors); docs generators `--check`, `docsite.py build`,
+`build --check-reader` and `lint --strict` (0 warnings, 486 formulas);
+changed chapters at 1600 px and 390 px (no text under 11 px, no overflow).
+Commit hash assigned by its landing commit.
+
+## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
+
+The owner asked to split "Explanation and setup" and to make nine pages
+easier to read. The sidebar now has The app, Memory and scheduling, and
+Simulator and training; "From one move to a line" is renamed "Per-move
+recall and line pass chance" and "What the simulator records" "Simulated
+review dataset". The nine pages (FSRS memory, per-move recall, grading
+today's rule, synthetic players, review dataset, fitting, and the three
+studies) get short sidebar chapter labels, opening examples, folds for
+secondary tables, defined terms and shorter claim-first sentences; every
+number, formula, link and anchor is kept, and study pages keep their
+research question as a heading. Krunal's proposal tab, the Learning,
+Lessons, Supporting and Direction groups are unchanged.
+
+Two audits checked every edit against the kit's writing rules and the
+records; all failures were fixed. They also corrected wording the records
+contradict: the A1 script, not py-fsrs, stamps sessions at midnight; "no
+difference was shown" between per-move targets; metrics and loss share the
+eligibility rule, not the rows; the first Good review sets S = 2; hidden
+truth also trains the diagnostic arm (anatomy figure text changed); the
+76.9%/58.2% pass rates are test reviews. The "21 weights per player" face
+label rises from 13 to 14 so it renders above 11 px.
+
+Open for record owners: fsrs-training.md says the FSRS optimizers do not
+replay learning steps, but py-fsrs 6.3.2 does; "four places" against three
+in fsrs-memory.md; "about half" of the true time in the 2026-11-13 study
+is 74-81% by its medians; 3 of the 24 move-recall fits ran on CPU, not the
+A100; PROJECT_CONTEXT says Repeating shows no arrows, which changed in
+42a6810.
+
+Checked: page generators `--check`; `docsite.py build`, `build
+--check-reader` and `lint --strict` (0 warnings, 473 formulas); browser
+checks at 1600 px (no text under 11 px) and 390 px (no overflow).
+
+## 2026-12-04 Record clustering in both directions and the days with the app's decay
+
+The owner asked to check the per-move recall record against the app. The new
+evidence script `clustering_and_app_decay.py` (design arithmetic, no
+simulation) shows two things. Under one beta-binomial model of clustered
+mistakes the binomial pass chance is too high for lines that allow a mistake
+and too low for lines of up to 3 moves (at R = 0.9, 14 moves: 0.956 against
+0.910; 3 moves: 0.729 against 0.741); the record had said only "too high".
+With the decay of the weights the app loads (w20 = 0.119761) and S = 10, a
+line is due after 2.4 to 19.6 days depending on its length; the per-move
+target R*(M) is unchanged. `move-recall.md` sections 3.3 and 4,
+`approaches.md` and `fsrs-memory.md` (R is the recall of one move with the
+app's weights; the app applies 0.9 to R directly) state this.
+
+Checked: the script reproduces every value it adds to the record.
+
 ## 2026-12-07 Record the owner's answers on the catalog rebuild
 
 The owner answered the open details of the catalog rebuild. Progress per
@@ -217,6 +390,58 @@ names are the lessons page and record and the project context page.
 Checks on 2026-12-02: `docsite.py build --project .` and
 `docsite.py lint --project . --strict` pass, 0 warnings and 448 formulas
 compiling.
+
+## 2026-12-02 Your repertoire: mockups of the proposed screens
+
+A teammate's professor asked for app screens on
+[Your repertoire](topics/learning-repertoire/index.md) that follow the Learning
+proposal, made visual and easy for a newcomer. The page was a draft for review;
+it now has five chapters, each with a mockup or diagram. The design is still a
+proposal and the screens are labelled as mockups with sample content.
+
+- Chapters: the Repertoire screen (a "today" row and one card per opening and
+  side), the parts of one card, one opening as a tree coloured by batch with
+  one line's memory, starting an opening in three steps (opening, side, first
+  batch), and the states of an opening.
+- **For the team to confirm:** the states chapter shows three states, In
+  study, In Repeating and Reviews overdue. The earlier draft had a fourth,
+  "Next batch ready"; the cards now show the prepared batch as a dashed block
+  of the batch bar instead, since every opening in Repeating has one.
+- The words table gained "batch" and "review"; the side choice and the catalog
+  paragraph moved into the chapter on starting an opening; the `#side` anchor
+  is kept for the pages that link to it.
+- `learning_figures.py` gained the `rep-*` figures; boards on them are drawn
+  from the player's side. The existing figure functions are unchanged. The tree
+  and the states diagram switch to lists below 720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the five chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+
+## 2026-12-02 Why Learning: a loop chapter and a day-by-day student example
+
+A teammate asked for a chapter between the second and third with a simple
+diagram of Learning, and for the student-and-exam comparison as a concrete,
+visual example instead of a table. The handoff had marked
+[Why Learning works the way it does](topics/learning-why/index.md) final, so
+these changes wait for the owner's review. The design is unchanged and still a
+proposal.
+
+- New chapter "Learning grows your opening one batch at a time" (Figure 3):
+  the loop every batch goes round, pick, study on three days, Repeating, next
+  batch, around an opening whose batches are in Repeating, in study, prepared
+  and later.
+- The student chapter (now Figure 4) follows Sara, with a biology exam at the
+  end of term, and you, with the Caro-Kann, on the days of Figure 1; the
+  six-row table and its styles are removed. The journey is now Figure 5.
+- The batch definition says that only your own moves count towards the 15.
+- `learning_figures.py` gained `learning_loop` and `student_timeline`; the
+  existing figure functions are unchanged. Both figures switch to a list below
+  720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the two chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+- Left for the owner: Figure 1's alternative text says 40 days while its
+  caption and axis say 50 and 45; `memory_chart` was not changed.
 
 ## 2026-12-02 Expand the Learning proposal into a group of pages
 

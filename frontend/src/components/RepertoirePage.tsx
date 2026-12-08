@@ -7,12 +7,12 @@ import { positionAt } from "../lib/learning";
 import type { OpeningLine, RepertoireLine } from "../lib/practiceApi";
 import type { LessonProgress } from "../lib/progress";
 import { ChessBoard } from "./ChessBoard";
-import { DueChip, LineTitle, Meter, MoveChips, SideDot, fmtDate, plural, recallText, sideName } from "./common";
+import { DueChip, LineTitle, Meter, MoveChips, SideDot, fmtDate, passText, plural, sideName } from "./common";
 import { OpeningPreview } from "./LearnPage";
 
 const TABS = [
   ["all", "All families", "", "Every opening family you've started, most urgent first."],
-  ["due", "Review now", "var(--again)", "Families with at least one line whose recall has dropped to your target."],
+  ["due", "Review now", "var(--again)", "Families with at least one line whose chance to pass has dropped to 90%."],
   ["fresh", "Fresh", "var(--good)", "Families whose learned lines are all remembered well for now."],
   ["learning", "Still learning", "var(--hard)", "Families with a lesson you started but haven't finished."],
 ] as const;
@@ -32,8 +32,8 @@ function familyState(family: Family, lines: RepertoireLine[], lessons: Lesson[],
   const learned = lines.filter((line) => line.opening_family === family.name).sort((a, b) => dueAt(a) - dueAt(b));
   const started = lessons.filter((lesson) => lesson.line.opening_family === family.name);
   const due = learned.filter((line) => isDue(line, now));
-  const tested = learned.filter((line) => line.recall != null);
-  const weakest = tested.length ? tested.reduce((low, line) => (line.recall! < low.recall! ? line : low)) : undefined;
+  const tested = learned.filter((line) => line.pass_chance != null);
+  const weakest = tested.length ? tested.reduce((low, line) => (line.pass_chance! < low.pass_chance! ? line : low)) : undefined;
   return { family, learned, started, due, weakest };
 }
 
@@ -93,7 +93,7 @@ function RepertoireFamilies() {
             <span className="side-tag"><SideDot side={family.side} />{sideName(family.side)}</span></div>
           <div className="fam-progress"><span className="bar"><i style={{ width: `${Math.round(learned.length / family.lines.length * 100)}%` }} /></span>
             <span>{learned.length}/{family.lines.length}</span></div>
-          {weakest && <div className="fam-recall"><Meter line={weakest} /><small>Weakest {Math.round(weakest.recall! * 100)}% recall now</small></div>}
+          {weakest && <div className="fam-recall"><Meter line={weakest} /><small>Weakest {Math.round(weakest.pass_chance! * 100)}% chance to pass now</small></div>}
           <div className="rc-foot">
             {due.length > 0 && <span className="chip bad">{due.length} due</span>}
             {inProgress.length > 0 && <span className="chip warn">{inProgress.length} in progress</span>}
@@ -168,7 +168,7 @@ function LineRow({ item, on, onPick }: { item: Item; on: boolean; onPick: () => 
   const line = (item.rep ?? item.lesson?.line ?? item.fresh)!;
   return <button role="listitem" className={`var ${on ? "on" : ""}`} onClick={onPick}>
     <span className="grow"><b><LineTitle line={line} /></b><small>{line.eco} · {plural(playerMoveCount(line), "move")}</small></span>
-    {item.rep ? <span className="var-memory"><Meter line={item.rep} /><small>{recallText(item.rep)}</small><DueChip line={item.rep} /></span>
+    {item.rep ? <span className="var-memory"><Meter line={item.rep} /><small>{passText(item.rep)}</small><DueChip line={item.rep} /></span>
       : item.lesson ? <span className="chip warn">{progressMoves(item.lesson.saved).done}/{progressMoves(item.lesson.saved).total}</span> : null}
     <ChevronRight size={16} /></button>;
 }
@@ -212,7 +212,7 @@ function Detail({ item, family }: { item: Item; family: Family }) {
   const longest = Math.max(1, ...gaps);
   return <aside className="card detail" aria-label="Selected line">
     <p className="eyebrow">{line.opening_family} · {line.eco}</p><h2><LineTitle line={line} /></h2>
-    <div className="big-status"><b>{info.long}</b><Meter line={line} /><small>{recallText(line)} · playing {sideName(line.family_side)}</small></div>
+    <div className="big-status"><b>{info.long}</b><Meter line={line} /><small>{passText(line)} · playing {sideName(line.family_side)}</small></div>
     <div className="detail-actions"><button className="btn primary" onClick={() => void startReview(line.line_id)}><RotateCcw size={16} /> {due ? "Review now" : "Review early"}</button>
       <button className="btn ghost" onClick={() => void startLearning(line.line_id, { restart: true })}><BookOpen size={16} /> Learn again</button></div>
     <div className="detail-board"><div className="board-frame"><ChessBoard fen={position.fen()} flipped={line.family_side === "black"} /></div></div>

@@ -1,7 +1,7 @@
 +++
 title = "Batching"
 slug = "learning-redesign"
-description = "A proposal pending team confirmation: what a batch is, how batches are suggested starting from the main line, the rules every batch follows, and why batches are chosen by popularity."
+description = "A proposal pending team confirmation: what a batch is, how batches are suggested from the main line outwards, the optional order by popularity, the rules every batch follows and the recommended size."
 toc = []
 components = ["toc", "nav", "filelinks", "batch-explorer"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
@@ -14,16 +14,16 @@ page_only = "proposal under discussion"
 
 ## What is a batch?
 
-<p class="bs-lead">A batch is a group of lines from one opening that you learn together, up to 15 new moves. The app suggests each batch, and you can change it.</p>
+<p class="bs-lead">A batch is a group of lines from one opening that you learn together, about 15 new moves. The app suggests each batch, and you can change it.</p>
 
-<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>A proposed design, pending team confirmation; none of it is built yet.</strong> <a href="learning-why.html">Why Learning works the way it does</a> introduces this group; <a href="learning-opening-tree.html">An opening is a tree</a> explains the graph used below.</p></div>
+<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>A proposed design, pending team confirmation; none of it is built yet.</strong> <a href="learning-why.html">How does Learning mode work?</a> introduces this group; <a href="learning-opening-tree.html">An opening is a tree</a> explains the graph used below.</p></div>
 
 
 In Learning you study an opening a part at a time. Each part is a **batch**: a few lines of the same opening, studied together over a few days. After that, Repeating reviews each line on its own.
 
 ### Building the opening, starting with the main line
 
-The first batch the app suggests is the opening's **main line**, the moves played most often, with the **variations** that stray from it most often. That is a line you can use in a real game. Later batches grow the opening outward from the main line, because it is the part of the opening you will meet most; [How we suggest batches](#order), the next chapter, gives the order.
+The first batch the app suggests is the opening's **main line**, with the **variations** that branch off closest to its end. That is a line you can use in a real game. Later batches grow the opening outward from the main line, one branch after another; [How we suggest batches](#order), the next chapter, gives the order.
 
 <a href="#fig-graph">Figure 1</a> shows what the app would suggest when you start the Alekhine Defense:
 
@@ -40,57 +40,65 @@ At every split a label says on which move it happens and who chooses: **blue, Wh
 
 **The graph in Learning.** Each opening is shown this way. It marks the lines you have learned, highlights the batch prepared next, and is where you adjust that batch.
 
-**Size.** A batch holds at most **15 new moves**. Only your own moves count, since your opponent's moves are not something you have to remember to play, and a move shared by several lines counts once. <a href="#fig-count">Figure 2</a> counts the suggested first batch.
+**Size.** We recommend about **15 new moves** per batch. Only your own moves count, since your opponent's moves are not something you have to remember to play, and a move shared by several lines counts once. <a href="#fig-count">Figure 2</a> counts the suggested first batch.
 
 <figure id="fig-count">
 <!-- fig:batch-count --><div class="lx-count"><div class="lx-count-row"><span class="lx-count-name">Main Line, Tartakower</span><div class="lx-moves"><span class="lx-mvc is-opp">1.e4</span><span class="lx-mvc is-you">1...Nf6</span><span class="lx-mvc is-opp">2.e5</span><span class="lx-mvc is-you">2...Nd5</span><span class="lx-mvc is-opp">3.d4</span><span class="lx-mvc is-you">3...d6</span><span class="lx-mvc is-opp">4.c4</span><span class="lx-mvc is-you">4...Nb6</span><span class="lx-mvc is-opp">5.f4</span><span class="lx-mvc is-you">5...dxe5</span><span class="lx-mvc is-opp">6.fxe5</span><span class="lx-mvc is-you">6...Nc6</span><span class="lx-mvc is-opp">7.Be3</span><span class="lx-mvc is-you">7...Bf5</span><span class="lx-mvc is-opp">8.Nc3</span><span class="lx-mvc is-you">8...e6</span><span class="lx-mvc is-opp">9.Nf3</span><span class="lx-mvc is-you">9...Qd7</span><span class="lx-mvc is-opp">10.Be2</span><span class="lx-mvc is-you">10...O-O-O</span><span class="lx-mvc is-opp">11.O-O</span><span class="lx-mvc is-you">11...Be7</span></div><b class="lx-count-n">11</b></div><div class="lx-count-row"><span class="lx-count-name">Ilyin-Zhenevsky</span><div class="lx-moves"><span class="lx-mvc is-opp is-shared">1.e4</span><span class="lx-mvc is-you is-shared">1...Nf6</span><span class="lx-mvc is-opp is-shared">2.e5</span><span class="lx-mvc is-you is-shared">2...Nd5</span><span class="lx-mvc is-opp is-shared">3.d4</span><span class="lx-mvc is-you is-shared">3...d6</span><span class="lx-mvc is-opp is-shared">4.c4</span><span class="lx-mvc is-you is-shared">4...Nb6</span><span class="lx-mvc is-opp is-shared">5.f4</span><span class="lx-mvc is-you is-shared">5...dxe5</span><span class="lx-mvc is-opp is-shared">6.fxe5</span><span class="lx-mvc is-you is-shared">6...Nc6</span><span class="lx-mvc is-opp">7.Nf3</span><span class="lx-mvc is-you">7...Bg4</span><span class="lx-mvc is-opp">8.e6</span><span class="lx-mvc is-you">8...fxe6</span><span class="lx-mvc is-opp">9.c5</span></div><b class="lx-count-n">+2</b></div><div class="lx-count-total"><div class="lx-adj-meter"><i style="width:87%"></i></div><b>13 of 15 new moves</b></div></div><div class="lx-legend" aria-hidden="true"><span><i class="lx-key is-you-c"></i>your move: counts</span><span><i class="lx-key is-opp-c"></i>opponent's move: does not count</span><span><i class="lx-key is-shared-c"></i>already counted in the line above</span></div><!-- /fig -->
 <figcaption><strong>Figure 2.</strong> Counting the new moves of the suggested first batch. Both lines are the same up to <code>6...Nc6</code>, so Ilyin-Zhenevsky adds only two new moves of yours. Lines: catalog lines 993 and 990. Source: this proposal's figure script.</figcaption>
 </figure>
 
-In practice 15 new moves is the main line with two or three variations. It is a **starting value** that can be tuned: memory research gives no exact number for chess, and every new move brings reviews in the following days, so the simulator team should check how many reviews a day a batch of this size creates before players use it.
+In practice 15 new moves is the main line with two or three variations. It is a **recommendation, not a limit**: you can make a batch bigger, and the app only warns you that a bigger batch brings more reviews in the following days. The number itself is a starting value: memory research gives no exact number for chess, so the simulator team should check how many reviews a day a batch of this size creates before players use it.
 
 </section>
 
 <section class="card" id="order">
 
-## How we suggest batches
+## How we suggest batches: the main line first, then branch by branch
 
-<p class="bs-lead">Start with the main line; then always add the variation that comes up in the most of your games, staying in the main line's branch until everything left there is rarer than 5% of your games, and only then moving to the rest of the opening.</p>
+<p class="bs-lead">The app starts with the main line, then goes back along it and takes the nearest branch, follows that branch to its end, and so on: a depth-first walk through the opening. Ordering batches by popularity is an option you can switch on instead.</p>
 
-1. **The suggested batch 1 starts with the main line:** at every move take the move played most often. It is a suggestion: you can change batch 1 like any other batch.
-2. **Then always the most common variation next.** For every variation you are not ready for yet, the app knows the share of your games that reach it; [How popularity is measured](learning-popularity.html) shows how that share is worked out. The batch takes the most common one first, then the next, until it is full.
-3. **The 5% threshold: the main branch first.** The main branch is everything after the main line's first opponent move, such as `2.d4` in the Caro-Kann. Batches stay inside it **as long as it still holds a variation reached in at least 5% of your games**. When every variation left there is rarer than 5%, the next batches move on to the rest of the opening, and the rare leftovers wait their turn with everything else.
+The default order needs nothing but the opening's lines:
 
-<a href="#fig-example">Figure 3</a> shows the method on the Caro-Kann played as Black, with a cap of 4 new moves per batch instead of 15 to keep it small.
+1. **Batch 1 is the main line.** It is a suggestion: you can change batch 1 like any other batch.
+2. **Then the nearest branch.** From the end of the main line, the app goes back to the last move where your opponent has another choice, and takes that variation. When it has finished a branch, it goes back one more step and takes the next one. Where several variations leave from the same move, they come in the catalog's order.
+3. **A batch is full at about 15 new moves.** The next batch carries on the walk from where the last one stopped.
+
+<a href="#fig-dfs">Figure 3</a> shows the walk on the Caro-Kann played as Black, with batches of 4 new moves instead of 15 to keep it small.
+
+<figure id="fig-dfs">
+<!-- fig:caro-dfs --><div class="lx-graph-wrap"><svg class="lx-graph lx-ex" viewBox="0 0 1260 800" role="img" aria-label="Caro-Kann lines coloured by the batch that adds them in the default order, with each line's place in the walk"><path class="lx-e is-b1" d="M200 400C310 400 290 300 400 300"/><path class="lx-e is-b1" d="M400 300C532 300 508 150 640 150"/><path class="lx-e is-b1" d="M640 150C783 150 757 70 900 70"/><path class="lx-e is-b2" d="M640 150C783 150 757 150 900 150"/><path class="lx-e is-b2" d="M640 150C783 150 757 230 900 230"/><path class="lx-e is-b2" d="M400 300C532 300 508 320 640 320"/><path class="lx-e is-b3" d="M400 300C532 300 508 390 640 390"/><path class="lx-e is-b3" d="M400 300C532 300 508 460 640 460"/><path class="lx-e is-b3" d="M400 300C532 300 508 530 640 530"/><path class="lx-e is-b4" d="M200 400C310 400 290 620 400 620"/><path class="lx-e is-b4" d="M200 400C310 400 290 690 400 690"/><path class="lx-e is-b4" d="M200 400C310 400 290 760 400 760"/><circle class="lx-d is-b1 is-head" cx="200" cy="400" r="10"/><text class="lx-t-name" x="178" y="394" text-anchor="end">Caro-Kann</text><text class="lx-t-moves" x="178" y="420" text-anchor="end">1.e4 c6</text><circle class="lx-d is-b1 is-head" cx="400" cy="300" r="10"/><text class="lx-t-moves is-strong" x="384" y="266" text-anchor="end">2.d4 d5</text><text class="lx-t-sub" x="384" y="286" text-anchor="end">main branch</text><circle class="lx-d is-b1 is-head" cx="640" cy="150" r="10"/><text class="lx-t-moves is-strong" x="624" y="116" text-anchor="end">3.e5 Bf5</text><text class="lx-t-sub" x="624" y="136" text-anchor="end">Advance</text><circle class="lx-d is-b1" cx="900" cy="70" r="10"/><text class="lx-t-moves is-strong" x="922" y="77">4.Nf3 e6 <tspan class="lx-t-pl">main line</tspan></text><text class="lx-pct is-b1" x="1200" y="78" text-anchor="end">#1</text><circle class="lx-bn is-b1" cx="1230" cy="70" r="15"/><text class="lx-bn-t" x="1230" y="76" text-anchor="middle">1</text><circle class="lx-d is-b2" cx="900" cy="150" r="10"/><text class="lx-t-moves is-strong" x="922" y="157">4.Nc3 e6</text><text class="lx-pct is-b2" x="1200" y="158" text-anchor="end">#2</text><circle class="lx-bn is-b2" cx="1230" cy="150" r="15"/><text class="lx-bn-t" x="1230" y="156" text-anchor="middle">2</text><circle class="lx-d is-b2" cx="900" cy="230" r="10"/><text class="lx-t-moves is-strong" x="922" y="237">4.h4 h5</text><text class="lx-pct is-b2" x="1200" y="238" text-anchor="end">#3</text><circle class="lx-bn is-b2" cx="1230" cy="230" r="15"/><text class="lx-bn-t" x="1230" y="236" text-anchor="middle">2</text><circle class="lx-d is-b2" cx="640" cy="320" r="10"/><text class="lx-t-moves is-strong" x="662" y="327">3.Nc3 dxe4 4.Nxe4 Bf5 <tspan class="lx-t-pl">Classical</tspan></text><text class="lx-pct is-b2" x="1200" y="328" text-anchor="end">#4</text><circle class="lx-bn is-b2" cx="1230" cy="320" r="15"/><text class="lx-bn-t" x="1230" y="326" text-anchor="middle">2</text><circle class="lx-d is-b3" cx="640" cy="390" r="10"/><text class="lx-t-moves is-strong" x="662" y="397">3.exd5 cxd5 <tspan class="lx-t-pl">Exchange</tspan></text><text class="lx-pct is-b3" x="1200" y="398" text-anchor="end">#5</text><circle class="lx-bn is-b3" cx="1230" cy="390" r="15"/><text class="lx-bn-t" x="1230" y="396" text-anchor="middle">3</text><circle class="lx-d is-b3" cx="640" cy="460" r="10"/><text class="lx-t-moves is-strong" x="662" y="467">3.Nd2 dxe4 4.Nxe4 Bf5</text><text class="lx-pct is-b3" x="1200" y="468" text-anchor="end">#6</text><circle class="lx-bn is-b3" cx="1230" cy="460" r="15"/><text class="lx-bn-t" x="1230" y="466" text-anchor="middle">3</text><circle class="lx-d is-b3" cx="640" cy="530" r="10"/><text class="lx-t-moves is-strong" x="662" y="537">3.f3 dxe4 <tspan class="lx-t-pl">Fantasy</tspan></text><text class="lx-pct is-b3" x="1200" y="538" text-anchor="end">#7</text><circle class="lx-bn is-b3" cx="1230" cy="530" r="15"/><text class="lx-bn-t" x="1230" y="536" text-anchor="middle">3</text><circle class="lx-d is-b4" cx="400" cy="620" r="10"/><text class="lx-t-moves is-strong" x="422" y="627">2.Nc3 d5 <tspan class="lx-t-pl">Two Knights</tspan></text><text class="lx-pct is-b4" x="1200" y="628" text-anchor="end">#8</text><circle class="lx-bn is-b4" cx="1230" cy="620" r="15"/><text class="lx-bn-t" x="1230" y="626" text-anchor="middle">4</text><circle class="lx-d is-b4" cx="400" cy="690" r="10"/><text class="lx-t-moves is-strong" x="422" y="697">2.c4 d5</text><text class="lx-pct is-b4" x="1200" y="698" text-anchor="end">#9</text><circle class="lx-bn is-b4" cx="1230" cy="690" r="15"/><text class="lx-bn-t" x="1230" y="696" text-anchor="middle">4</text><circle class="lx-d is-b4" cx="400" cy="760" r="10"/><text class="lx-t-moves is-strong" x="422" y="767">2.Nf3 d5</text><text class="lx-pct is-b4" x="1200" y="768" text-anchor="end">#10</text><circle class="lx-bn is-b4" cx="1230" cy="760" r="15"/><text class="lx-bn-t" x="1230" y="766" text-anchor="middle">4</text></svg></div><div class="lx-legend" aria-hidden="true"><span><i class="lx-key is-b1"></i>batch 1</span><span><i class="lx-key is-b2"></i>batch 2</span><span><i class="lx-key is-b3"></i>batch 3</span><span><i class="lx-key is-b4"></i>batch 4</span><span>#n = the line's place in the walk</span></div><!-- /fig -->
+<figcaption><strong>Figure 3.</strong> The default order on the Caro-Kann. Batch 1 is the main line, <code>c6</code>, <code>d5</code>, <code>Bf5</code> and <code>e6</code>. Batch 2 goes back to White's move 4 and takes the other two answers there, <code>4.Nc3</code> and <code>4.h4</code>, then the Classical on move 3. Batch 3 finishes the move-3 choices; batch 4 goes back to move 2. The number at the end of each line is its place in the walk. Moves and names are real Caro-Kann lines; which line counts as the main line is the catalog's choice. Source: this proposal's figure script.</figcaption>
+</figure>
+
+Each batch stays close to what you already know: every new line leaves from a move you have just learned, so there is never a gap, and each review of it also repeats part of the main line. The walk needs no outside data, which is why it is the default for now.
+
+### The option: order batches by popularity
+
+In the settings you can let the app order batches by **how often each variation comes up in real games** instead. Batch 1 is still the main line; then the app always takes the variation reached in the most games, staying in the main line's branch until everything left there is rarer than 5% of games. [How popularity is measured](learning-popularity.html) explains this order and the game counts it needs. <a href="#fig-example">Figure 4</a> shows it on the same Caro-Kann.
 
 <figure id="fig-example">
 <!-- fig:caro-batches --><div class="lx-graph-wrap"><svg class="lx-graph lx-ex" viewBox="0 0 1260 800" role="img" aria-label="Caro-Kann lines coloured by the batch that adds them, with the share of games reaching each line"><rect class="lx-zone" x="374" y="40" width="870" height="530" rx="14"/><text class="lx-zone-t" x="1246" y="562" text-anchor="end">main branch after 2.d4</text><path class="lx-e is-b1" d="M200 400C310 400 290 300 400 300"/><path class="lx-e is-b1" d="M400 300C532 300 508 150 640 150"/><path class="lx-e is-b1" d="M640 150C783 150 757 70 900 70"/><path class="lx-e is-b2" d="M640 150C783 150 757 150 900 150"/><path class="lx-e is-b4" d="M640 150C783 150 757 230 900 230"/><path class="lx-e is-b2" d="M400 300C532 300 508 320 640 320"/><path class="lx-e is-b2" d="M400 300C532 300 508 390 640 390"/><path class="lx-e is-b3" d="M400 300C532 300 508 460 640 460"/><path class="lx-e is-b4" d="M400 300C532 300 508 530 640 530"/><path class="lx-e is-b3" d="M200 400C310 400 290 620 400 620"/><path class="lx-e is-b3" d="M200 400C310 400 290 690 400 690"/><path class="lx-e is-b4" d="M200 400C310 400 290 760 400 760"/><circle class="lx-d is-b1 is-head" cx="200" cy="400" r="10"/><text class="lx-t-name" x="178" y="394" text-anchor="end">Caro-Kann</text><text class="lx-t-moves" x="178" y="420" text-anchor="end">1.e4 c6</text><circle class="lx-d is-b1 is-head" cx="400" cy="300" r="10"/><text class="lx-t-moves is-strong" x="384" y="266" text-anchor="end">2.d4 d5</text><text class="lx-t-sub" x="384" y="286" text-anchor="end">main branch</text><circle class="lx-d is-b1 is-head" cx="640" cy="150" r="10"/><text class="lx-t-moves is-strong" x="624" y="116" text-anchor="end">3.e5 Bf5</text><text class="lx-t-sub" x="624" y="136" text-anchor="end">Advance</text><circle class="lx-d is-b1" cx="900" cy="70" r="10"/><text class="lx-t-moves is-strong" x="922" y="77">4.Nf3 e6 <tspan class="lx-t-pl">main line</tspan></text><text class="lx-pct is-b1" x="1200" y="78" text-anchor="end">14%</text><circle class="lx-bn is-b1" cx="1230" cy="70" r="15"/><text class="lx-bn-t" x="1230" y="76" text-anchor="middle">1</text><circle class="lx-d is-b2" cx="900" cy="150" r="10"/><text class="lx-t-moves is-strong" x="922" y="157">4.Nc3 e6</text><text class="lx-pct is-b2" x="1200" y="158" text-anchor="end">8%</text><circle class="lx-bn is-b2" cx="1230" cy="150" r="15"/><text class="lx-bn-t" x="1230" y="156" text-anchor="middle">2</text><circle class="lx-d is-b4" cx="900" cy="230" r="10"/><text class="lx-t-moves is-strong" x="922" y="237">4.h4 h5</text><text class="lx-pct is-b4 is-low" x="1200" y="238" text-anchor="end">3%</text><circle class="lx-bn is-b4" cx="1230" cy="230" r="15"/><text class="lx-bn-t" x="1230" y="236" text-anchor="middle">4</text><circle class="lx-d is-b2" cx="640" cy="320" r="10"/><text class="lx-t-moves is-strong" x="662" y="327">3.Nc3 dxe4 4.Nxe4 Bf5 <tspan class="lx-t-pl">Classical</tspan></text><text class="lx-pct is-b2" x="1200" y="328" text-anchor="end">24%</text><circle class="lx-bn is-b2" cx="1230" cy="320" r="15"/><text class="lx-bn-t" x="1230" y="326" text-anchor="middle">2</text><circle class="lx-d is-b2" cx="640" cy="390" r="10"/><text class="lx-t-moves is-strong" x="662" y="397">3.exd5 cxd5 <tspan class="lx-t-pl">Exchange</tspan></text><text class="lx-pct is-b2" x="1200" y="398" text-anchor="end">16%</text><circle class="lx-bn is-b2" cx="1230" cy="390" r="15"/><text class="lx-bn-t" x="1230" y="396" text-anchor="middle">2</text><circle class="lx-d is-b3" cx="640" cy="460" r="10"/><text class="lx-t-moves is-strong" x="662" y="467">3.Nd2 dxe4 4.Nxe4 Bf5</text><text class="lx-pct is-b3" x="1200" y="468" text-anchor="end">6%</text><circle class="lx-bn is-b3" cx="1230" cy="460" r="15"/><text class="lx-bn-t" x="1230" y="466" text-anchor="middle">3</text><circle class="lx-d is-b4" cx="640" cy="530" r="10"/><text class="lx-t-moves is-strong" x="662" y="537">3.f3 dxe4 <tspan class="lx-t-pl">Fantasy</tspan></text><text class="lx-pct is-b4 is-low" x="1200" y="538" text-anchor="end">3%</text><circle class="lx-bn is-b4" cx="1230" cy="530" r="15"/><text class="lx-bn-t" x="1230" y="536" text-anchor="middle">4</text><circle class="lx-d is-b3" cx="400" cy="620" r="10"/><text class="lx-t-moves is-strong" x="422" y="627">2.Nc3 d5 <tspan class="lx-t-pl">Two Knights</tspan></text><text class="lx-pct is-b3" x="1200" y="628" text-anchor="end">10%</text><circle class="lx-bn is-b3" cx="1230" cy="620" r="15"/><text class="lx-bn-t" x="1230" y="626" text-anchor="middle">3</text><circle class="lx-d is-b3" cx="400" cy="690" r="10"/><text class="lx-t-moves is-strong" x="422" y="697">2.c4 d5</text><text class="lx-pct is-b3" x="1200" y="698" text-anchor="end">5%</text><circle class="lx-bn is-b3" cx="1230" cy="690" r="15"/><text class="lx-bn-t" x="1230" y="696" text-anchor="middle">3</text><circle class="lx-d is-b4" cx="400" cy="760" r="10"/><text class="lx-t-moves is-strong" x="422" y="767">2.Nf3 d5</text><text class="lx-pct is-b4 is-low" x="1200" y="768" text-anchor="end">3%</text><circle class="lx-bn is-b4" cx="1230" cy="760" r="15"/><text class="lx-bn-t" x="1230" y="766" text-anchor="middle">4</text></svg></div><div class="lx-legend" aria-hidden="true"><span><i class="lx-key is-b1"></i>batch 1</span><span><i class="lx-key is-b2"></i>batch 2</span><span><i class="lx-key is-b3"></i>batch 3</span><span><i class="lx-key is-b4"></i>batch 4</span><span>% = share of your games that reach the line; <em>italic</em>: under 5%</span></div><!-- /fig -->
-<figcaption><strong>Figure 3.</strong> Batch 1 is the main line, <code>c6</code>, <code>d5</code>, <code>Bf5</code> and <code>e6</code>. Batch 2 stays in the main branch: Classical 24%, Exchange 16% and <code>4.Nc3</code> 8%. Batch 3 takes <code>3.Nd2</code> 6%, the last main-branch variation above 5%; what is left there, <code>3.f3</code> and <code>4.h4</code>, is under 5%, so the batch moves on to <code>2.Nc3</code> 10% and <code>2.c4</code> 5%. Batch 4 takes the rest. <strong>The percentages are invented to show the method;</strong> the app will use the data team's game counts. Moves and names are real Caro-Kann lines.</figcaption>
+<figcaption><strong>Figure 4.</strong> The popularity option on the Caro-Kann. Batch 1 is the main line, <code>c6</code>, <code>d5</code>, <code>Bf5</code> and <code>e6</code>. Batch 2 stays in the main branch: Classical 24%, Exchange 16% and <code>4.Nc3</code> 8%. Batch 3 takes <code>3.Nd2</code> 6%, the last main-branch variation above 5%; what is left there, <code>3.f3</code> and <code>4.h4</code>, is under 5%, so the batch moves on to <code>2.Nc3</code> 10% and <code>2.c4</code> 5%. Batch 4 takes the rest. <strong>The percentages are invented to show the method;</strong> the option would use the data team's game counts. Moves and names are real Caro-Kann lines.</figcaption>
 </figure>
 
-The order mixes depths: <code>3.exd5</code> on move 3 comes before <code>2.Nc3</code> on move 2, because more of your games reach it. Every such variation hangs off moves you already know, so nothing has a gap in front of it, and each review of it also repeats the main line it starts from. In the app the main line and the shares come from the data team's game counts for every position of the catalog; [what is still open](#open) lists it.
-
-| Order | What happens | Why it is not proposed |
-|---|---|---|
-| Finish the main line's whole branch first | Deep moves of the main line come before common early variations | A deep main-line move can be reached in a few percent of games while an early variation is reached in many; the branch can hold dozens of lines (235 of the catalog's 293 Sicilian lines start with `2.Nf3`) |
-| Cover every move number before the next | Many short starts, no line deep enough to reach a playable middlegame | Spends the cap on moves that are common at their move number but rarely reached overall |
+Comparing <a href="#fig-dfs">Figure 3</a> and <a href="#fig-example">Figure 4</a>: the default finishes the Advance Variation's rare answer `4.h4` in batch 2, while the popularity option leaves it for the end and brings the common Classical and Exchange forward.
 
 </section>
 
 <section class="card" id="rules">
 
-## Rules any batch must follow
+## Rules any batch must follow, and one recommendation
 
-<p class="bs-lead">You may change any prepared batch, the first one included, but only within four rules: one move at each of your turns, any number of the opponent's moves, no gaps, and the cap.</p>
+<p class="bs-lead">You may change any prepared batch, the first one included, within three rules: one move at each of your turns, any number of the opponent's moves, and no gaps. Its size is only a recommendation.</p>
 
 <div class="bs-checks lx-rules">
 <div class="bs-check"><span class="bs-badge bs-ok">Rule 1</span><h3>One move at each of your turns</h3><p>After <code>5.f4</code> you keep <code>5...dxe5</code>, <code>5...g6</code>, <code>5...g5</code> or <code>5...Bf5</code>. Keeping one greys out the others and every line below them. Two answers in one position would conflict in a review.</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">Rule 2</span><h3>Any number of the opponent's moves</h3><p>After <code>4...Nb6</code> you may cover <code>5.exd6</code>, <code>5.f4</code>, <code>5.c5</code> and <code>5.Nf3</code>. Each leads to a different position with its own single answer, so rule 1 still holds.</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">Rule 3</span><h3>No gaps</h3><p>A line can be added only when the moves leading to it are learned or in the same batch. Tartakower stays locked until the Main Line's moves are covered.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Rule 4</span><h3>The cap</h3><p>When the batch reaches 15 new moves, the remaining branches grey out for the next batch.</p></div>
+<div class="bs-check"><span class="bs-badge bs-wait">Recommended</span><h3>About 15 new moves</h3><p>Above 15 new moves the counter turns orange and the app warns that the batch will bring more reviews. You can still go ahead.</p></div>
 </div>
 
-Rules 1 and 2 work together: every position you can reach in the batch has exactly one correct move, which is also what lets Repeating grade you. Rules 1 and 3 always hold, because breaking them makes a batch impossible to learn or to review. The cap of rule 4 is a setting.
+Rules 1 and 2 work together: every position you can reach in the batch has exactly one correct move, which is also what lets Repeating grade you. The three rules always hold, because breaking them makes a batch impossible to learn or to review. The size is different: it only affects how many reviews you get, so the app recommends it and leaves the choice to you.
 
 </section>
 
@@ -110,7 +118,7 @@ Rules 1 and 2 work together: every position you can reach in the batch has exact
 <li><span class="lx-tick">✓</span><span>Four Pawns Attack, Main Line, Tartakower</span><small>main line</small></li>
 <li><span class="lx-tick">✓</span><span>Four Pawns Attack, Ilyin-Zhenevsky</span><small>White's choice on move 7</small></li>
 <li class="is-swap"><span class="lx-tick">⇄</span><span>Your move 5: <code>5...dxe5</code></span><small>swap for <code>5...g6</code>, <code>5...g5</code> or <code>5...Bf5</code></small></li>
-<li class="is-locked"><span class="lx-tick">+</span><span>Exchange: Voronezh, Karpov</span><small>does not fit: next batch</small></li>
+<li class="is-locked"><span class="lx-tick">+</span><span>Exchange: Voronezh, Karpov</span><small>add: 19 of 15 new moves, more reviews</small></li>
 </ul>
 <div class="lx-adj-meter"><i style="width:87%"></i></div>
 <p class="lx-adj-count">13 of 15 new moves</p>
@@ -118,56 +126,56 @@ Rules 1 and 2 work together: every position you can reach in the batch has exact
 </div>
 </div>
 </div>
-<figcaption><strong>Figure 4.</strong> Mockup of the panel shown beside the opening's graph (as in Figure 1) when a new batch is prepared. The suggested lines are ticked; your own move can be swapped; an option that does not fit the 15 new moves waits for the next batch. Source: this proposal; the move counts are sample content.</figcaption>
+<figcaption><strong>Figure 5.</strong> Mockup of the panel shown beside the opening's graph (as in Figure 1) when a new batch is prepared. The suggested lines are ticked; your own move can be swapped; adding a branch that takes the batch over 15 new moves is allowed, with a warning. Source: this proposal; the move counts are sample content.</figcaption>
 </figure>
 
-As <a href="#fig-adjust">Figure 4</a> shows, the suggestion is a starting point. Every change you make is checked against the [rules](#rules): swapping your own move greys out the lines below the old one, and a line that would break the cap or leave a gap cannot be added.
+As <a href="#fig-adjust">Figure 5</a> shows, the suggestion is a starting point. Every change you make is checked against the [rules](#rules): swapping your own move greys out the lines below the old one, and a line that would leave a gap cannot be added. Going over 15 new moves only brings a warning.
 
 </section>
 
 <section class="card" id="why-popularity">
 
-## Why we are choosing batches by popularity
+## Why the app suggests batches, and why the default needs no data
 
-<p class="bs-lead">The app prepares each batch from how often real games reach each position, and you adjust it within the rules, instead of leaving the choice to you: user choice tends to pick your own alternatives and too many lines.</p>
+<p class="bs-lead">The app prepares each batch so that you do not have to plan an opening alone. The default walk works with the catalog's lines only; the popularity option prepares you better for real games once game counts exist.</p>
 
 Three ways of choosing a batch were compared; the grid below scores each against what a batch must do.
 
 <figure id="fig-choice">
 <div class="lx-grid-wrap" role="region" aria-label="Comparison of ways to choose a batch" tabindex="0">
 <table class="lx-grid">
-<thead><tr><th>What a batch must do</th><th class="is-chosen">Popularity, adjusted within the rules (proposed)</th><th>User choice</th><th>Popularity at your rating</th></tr></thead>
+<thead><tr><th>What a batch must do</th><th class="is-chosen">Main line, then branch by branch (default)</th><th>By popularity (option)</th><th>Choosing every line yourself</th></tr></thead>
 <tbody>
-<tr><td>Prepare for what you will actually face</td><td class="is-yes">Yes: the most-reached positions first</td><td class="is-no">Only if you already know your opponents</td><td class="is-yes">Yes, closest to your games</td></tr>
-<tr><td>Avoid two answers in one position</td><td class="is-yes">Rule 1 is built in</td><td class="is-no">Players tend to pick famous names, often their own alternatives</td><td class="is-yes">Yes</td></tr>
-<tr><td>Keep the review load in check</td><td class="is-yes">The cap applies</td><td class="is-no">Players tend to pick too much at once</td><td class="is-yes">The cap applies</td></tr>
-<tr><td>Work for a beginner with no history</td><td class="is-yes">Yes</td><td class="is-part">Only with outside help</td><td class="is-yes">Yes</td></tr>
-<tr><td>Work with data the project can get</td><td class="is-yes">Game counts per position</td><td class="is-yes">Needs no data</td><td class="is-part">Counts split by rating band</td></tr>
+<tr><td>Prepare for what you will actually face</td><td class="is-part">The main line first, then the branches next to it, common or rare</td><td class="is-yes">Yes: the most-reached positions first</td><td class="is-no">Only if you already know your opponents</td></tr>
+<tr><td>Keep each batch close to what you know</td><td class="is-yes">Yes: every branch leaves from moves just learned</td><td class="is-part">Mostly: it may jump to another part of the opening</td><td class="is-part">Depends on you</td></tr>
+<tr><td>Work for a beginner with no history</td><td class="is-yes">Yes</td><td class="is-yes">Yes</td><td class="is-part">Only with outside help</td></tr>
+<tr><td>Work with data the project has now</td><td class="is-yes">Yes: the catalog's lines are enough</td><td class="is-part">Needs game counts per position</td><td class="is-yes">Needs no data</td></tr>
 </tbody>
 </table>
 </div>
-<figcaption><strong>Figure 5.</strong> Each column is one way of choosing a batch and each row one requirement. User choice fails three of them. Popularity at your rating is the proposed later improvement, once counts by rating band exist. Source: this proposal.</figcaption>
+<figcaption><strong>Figure 6.</strong> Each column is one way of choosing a batch and each row one requirement. All three keep the three rules, and all three can be changed by you. Source: this proposal.</figcaption>
 </figure>
 
-**Verdict:** the app prepares each batch from general popularity, over all ratings. You keep control: you can swap your own move at any turn, add or drop opponent branches, and stop at any time, but always within the [four rules](#rules). Ranking by rating band is a later improvement.
+**Verdict:** the app suggests batches with the default walk, because it works today and keeps each batch close to what you know. The popularity order is an option in the settings, once the data team's game counts exist; ordering by your rating band could come after that. Whatever the order, you can swap your own move at any turn, add or drop opponent branches, and stop at any time, within the [three rules](#rules).
 
 </section>
 
 <section class="card" id="open">
 
-## Batching's numbers are starting values, and three things are still open
+## Batching's numbers are starting values, and four things are still open
 
-<p class="bs-lead">The batch size of 15 new moves and the 5% threshold are tunable starting values; the game counts behind popularity, the daily reviews a batch creates and one detail of filling a batch are still open.</p>
+<p class="bs-lead">The recommended 15 new moves and the popularity option's 5% threshold are tunable starting values; which line is each opening's main line, the game counts for the option, the daily reviews a batch creates and one detail of filling a batch are still open.</p>
 
 <div class="bs-specs">
-<div><span class="bs-label">New moves per batch</span><b>15</b></div>
-<div><span class="bs-label">Main-branch threshold</span><b>5%<small> of games</small></b></div>
+<div><span class="bs-label">Recommended new moves per batch</span><b>15</b></div>
+<div><span class="bs-label">Main-branch threshold, popularity option</span><b>5%<small> of games</small></b></div>
 </div>
 
 <div class="bs-board lx-open">
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Game counts that decide popularity</b><span>For the data team: how many games reach every position of the catalog, matched by move sequence over all ratings. <a href="learning-popularity.html">How popularity is measured</a> explains what they are used for.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The main line of each opening</b><span>The default walk starts from it. The catalog names a main line in 29 of its 82 opening families; the others need one marked, for example from the master-game counts gathered for <a href="opening-catalog.html">the catalog rebuild</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Game counts for the popularity option</b><span>For the data team: how many games reach every position of the catalog, matched by move sequence over all ratings. <a href="learning-popularity.html">How popularity is measured</a> explains what they are used for.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Daily reviews created by a batch</b><span>Every move you learn comes back as reviews in the following days and weeks. The simulator team checks how many reviews per day a batch of 15 new moves creates, compared with smaller or larger batches.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Filling a batch to the cap</b><span>When the next candidate does not fit, the batch stops rather than skipping to a smaller one further down. Suggested, not yet agreed.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Filling a batch</b><span>When the next line in the order would take the batch over 15 new moves, the suggestion stops there rather than skipping to a smaller line further on. Suggested, not yet agreed.</span></div>
 </div>
 
 </section>

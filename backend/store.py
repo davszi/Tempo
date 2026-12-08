@@ -282,12 +282,14 @@ def repertoire_rows(db, player_id):
     ).fetchall()
     reviews = {}
     for row in db.execute(
-        """SELECT line_id, occurred_at, fsrs_rating FROM practice_events
+        """SELECT line_id, occurred_at, fsrs_rating, side FROM practice_events
            WHERE player_id = ? AND event_type = 'session_completed' AND mode = 'repeating'
            ORDER BY event_id""",
         (player_id,),
     ):
-        reviews.setdefault(row["line_id"], []).append({"at": row["occurred_at"], "grade": row["fsrs_rating"]})
+        reviews.setdefault(row["line_id"], []).append(
+            {"at": row["occurred_at"], "grade": row["fsrs_rating"], "side": row["side"]}
+        )
     return [{**dict(row), "reviews": reviews.get(row["line_id"], [])} for row in lines]
 
 

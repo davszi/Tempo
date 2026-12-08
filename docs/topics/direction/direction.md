@@ -29,9 +29,9 @@ This record and the page add none.
 | App | React app over a Python API: catalog, Learning, Repeating, repertoire, a 30-day review schedule, accounts. Hosting image not yet built on Render | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
 | Catalog | 2,719 lines in 82 families after cleaning and regrouping; 1,889 are learnable leaves, the rest headings | [Opening catalog record](../catalog-data/catalog-data.md) |
 | Grading rule | Decided 2026-11-16; implemented in the app and the simulator in `52e9535` | [Session grading record, section 1](../session-grading/session-grading.md#1-scope-and-status) |
-| Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation; the app's per-length scheduling is not implemented | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
+| Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation, and in the app's scheduler and display since 2026-12-07 | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
 | First review on the next day | Implemented in the app on 2026-11-17 (due at 04:00 on the player's next local day); simulator and training deferred by the owner | [First review timing](../../open/first-review-timing.md) |
-| Shipped weights | Since `fd3fe89` `backend/fitted_global.csv` holds the per-move A1c-pass fit of seed 20261111; the scheduler still works at line level. An unresolved difference, not an accepted choice | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
+| Shipped weights | Since `fd3fe89` `backend/fitted_global.csv` holds the per-move A1c-pass fit of seed 20261111; since 2026-12-07 the scheduler makes each line due at a pass chance of 0.9. Which weights ship stays a team decision | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
 | Evidence | Every fitted result is on simulated players; nothing is measured on people | [Move-recall experiment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md), [synthetic players record, section 1](../synthetic-clients/record.md#1-scope--ownership) |
 
 Source check, 2026-11-25: the 21 values in `backend/fitted_global.csv` equal
@@ -45,7 +45,7 @@ Where each decided item has landed (the page's first figure):
 | Decided item | Simulator and training | App | Checked on people |
 |---|---|---|---|
 | Grading rule | Yes | Yes | No |
-| Per-move recall and pass chance | Yes | Weights only; scheduler and display no | No |
+| Per-move recall and pass chance | Yes | Weights, scheduler and display | No |
 | First review on the next day | No (deferred) | Yes | No |
 | Grading time constants | Used as starting values | Used as starting values | No; not calibrated |
 
@@ -59,14 +59,13 @@ The page groups the directions by what blocks them. Each row links its owner.
 line due when its pass chance `p_pass(R, M)` falls to 0.9, that is at a fixed
 per-move target `R*(M)` per line length; the app's displayed recall becomes
 the pass chance. Invariant: per-move weights and the `R*(M)` scheduler ship
-together. Today the app loads per-move weights into a line-level scheduler.
-Which weights ship is a team decision, taken together with the scheduler
-change; the experiment's input is "either per-move arm, not a line-level arm".
+together. Since 2026-12-07 the app schedules each line at `R*(M)` with the
+per-move weights it loads and shows the pass chance.
+Which weights ship is a team decision; the experiment's input is "either per-move arm, not a line-level arm".
 Known: on simulated players per-move recall predicted the pass outcome better
 than line-level recall (per-move arms closed 80–81% of the gap from the FSRS-6
 defaults to a perfect predictor, line-level arms 33–34%). Not known: how the
-pairing behaves on people. Settles it: the team's weights decision and the
-app's per-length scheduler. Owner:
+pairing behaves on people. Settles it: the team's weights decision. Owner:
 [move recall record, sections 6 and 7.4](../move-recall/move-recall.md#6-implementation-targets);
 [experiment Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next).
 Section 5 gives the arithmetic of the current pairing.
@@ -208,7 +207,7 @@ page links `OPEN.md` for them.
 
 | Direction | Waits on |
 |---|---|
-| Per-move scheduler with the shipped weights | Team decision on which weights ship, then app work |
+| Per-move scheduler with the shipped weights | Team decision on which weights ship (the scheduler and the displayed pass chance landed on 2026-12-07) |
 | First-review timing in the simulator | The owner's go-ahead (deferred), then regeneration and retraining |
 | Hints and selected-line review | The owner's decision between three options |
 | Side labels | Team confirmation |
@@ -219,8 +218,9 @@ page links `OPEN.md` for them.
 
 ## 5. Pass chance when today's scheduler makes a line due
 
-Design arithmetic, not a measurement. Today's scheduler makes a line due when
-FSRS recall falls to 0.9. With per-move weights that recall means one move,
+Design arithmetic, not a measurement. Until 2026-12-07 the scheduler made a
+line due when FSRS recall fell to 0.9 (it now uses `R*(M)`,
+[move recall record, section 6.1](../move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)). With per-move weights that recall means one move,
 so under the decided model the pass chance at that moment is `p_pass(0.9, M)`.
 The decided scheduler makes every length due at a pass chance of 0.9. The
 arithmetic assumes independent moves (the decided binomial model) and ignores
@@ -244,7 +244,7 @@ repository root. It asserts the two values of the
 [move recall invariant](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
 (0.729 at 3 moves, 0.956 at 14 moves) and the totals 2,719 and 1,889.
 
-| Moves M | Mistake limit L(M) | Pass chance when due today | Learnable leaves | All lines |
+| Moves M | Mistake limit L(M) | Pass chance when due before 2026-12-07 | Learnable leaves | All lines |
 |---|---|---|---|---|
 | 3 | 0 | 0.729 | 110 | 164 |
 | 4 | 1 | 0.948 | 368 | 601 |

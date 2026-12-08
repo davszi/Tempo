@@ -49,12 +49,12 @@ toc = []
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="ax" d="M6 2v42h86"/><path class="tg" d="M6 14h86"/><path class="c0" d="M6 4C12 16 22 32 92 40"/><path class="c1" d="M6 4C34 8 64 22 92 30"/><circle class="pd" cx="12" cy="14" r="2.5"/><circle class="pt" cx="46" cy="14" r="2.5"/><path class="dr" d="M12 14v30M46 14v30"/></svg>
 <h3>Update the line's memory</h3>
 <p>FSRS turns the grade into the line's new stability and difficulty. Its recall means one move; a line's pass chance follows from its length.</p>
-<p class="hm-go"><a href="fsrs-memory.html">How FSRS models memory</a> · <a href="move-recall.html">One move to a line</a></p></div>
+<p class="hm-go"><a href="fsrs-memory.html">How FSRS models memory</a> · <a href="move-recall.html">Per-move recall</a></p></div>
 <div class="hm-node n5"><p class="hm-k"><b>5</b>Next due line</p>
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="tg" d="M70 2v44"/><path class="bar" d="M6 8h80M6 20h76"/><path class="bar due" d="M6 32h58"/><path class="bar" d="M6 44h50"/></svg>
 <h3>Pick the next due line</h3>
 <p>A line is due when its pass chance falls to 0.9; starting a review picks the earliest due line.</p>
-<p class="hm-go"><a href="move-recall.html">One move to a line</a> · <a href="system-architecture.html">How the app is built</a></p></div>
+<p class="hm-go"><a href="move-recall.html">Per-move recall</a> · <a href="system-architecture.html">How the app is built</a></p></div>
 <p class="hm-back">Back to step 2 for the next due line.</p>
 <div class="hm-up" aria-hidden="true"><span>21 weights, read at start</span></div>
 <div class="hm-off">
@@ -68,7 +68,7 @@ toc = []
 <svg class="hm-pic" viewBox="0 0 96 32" aria-hidden="true"><path class="ln" d="M6 4h52M6 12h52M6 20h52M6 28h52"/><path class="hd" d="M70 4h20M70 12h20M70 20h20M70 28h20"/></svg>
 <h3>One row per review</h3>
 <p>Each review writes a row any app could record; the hidden truth is kept apart, for scoring only.</p>
-<p class="hm-go"><a href="review-dataset.html">What the simulator records</a></p></div>
+<p class="hm-go"><a href="review-dataset.html">Simulated review dataset</a></p></div>
 <div class="hm-node o3"><p class="hm-k"><b>C</b>Fit</p>
 <svg class="hm-pic" viewBox="0 0 96 32" aria-hidden="true"><path class="ax" d="M6 2v28h86"/><path class="c1" d="M8 4C20 22 34 26 90 26"/><circle class="pt" cx="86" cy="26" r="2.5"/></svg>
 <h3>Fit the FSRS weights</h3>
@@ -86,10 +86,10 @@ toc = []
 </figure>
 
 <div class="hm-state" aria-labelledby="state-title">
-<p class="hm-state-h" id="state-title">Where it stands <span>summary of <a href="direction.html">What comes next</a>, written 2026-11-25; that page and its records own the status</span></p>
+<p class="hm-state-h" id="state-title">Where it stands <span>summary of <a href="direction.html">What comes next</a>, written 2026-11-25, scheduling updated 2026-12-07; that page and its records own the status</span></p>
 <div class="hm-state-row">
 <div class="hm-st is-dec"><p class="hm-st-k">Decided</p><p>How a review is graded (step 3). FSRS recall means one move, and a line is due when its pass chance falls to 0.9 (steps 4 and 5).</p></div>
-<div class="hm-st is-imp"><p class="hm-st-k">Implemented</p><p>The grading rule, in the app and the simulator. Per-move recall, in the simulator and training; the app loads per-move weights but still makes a line due when one move's recall falls to 0.9. The app's Repeating also lets a player choose the line and shows hints; which version stays is open.</p></div>
+<div class="hm-st is-imp"><p class="hm-st-k">Implemented</p><p>The grading rule, in the app and the simulator. Per-move recall, in the simulator and training; the app loads per-move weights and, since 2026-12-07, makes a line due when its pass chance falls to 0.9 and shows that chance. The app's Repeating also lets a player choose the line and shows hints; which version stays is open.</p></div>
 <div class="hm-st is-ppl"><p class="hm-st-k">Checked on people</p><p>Nothing yet. The grading time bands are starting values, and every fitted result comes from simulated players.</p></div>
 </div>
 </div>
@@ -97,19 +97,31 @@ toc = []
 
 <section class="hm-sec" id="pages" aria-labelledby="pages-title">
 <h2 id="pages-title">Read the site in this order</h2>
-<p class="hm-sec-lead">Nine pages explain the app and its memory model in the order the loop needs them; three studies test the model on simulated players; one supporting page and the open work close the site.</p>
+<p class="hm-sec-lead">Nine pages explain the app, the memory model, and the simulator with its fitting; three studies test the model on simulated players; one supporting page and the open work close the site.</p>
 
-<section class="map-group hm-group" data-group="Explanation and setup" aria-labelledby="g-expl">
-<h3 class="hm-group-h" id="g-expl">Explanation and setup <span>9 pages</span></h3>
+<section class="map-group hm-group" data-group="The app" aria-labelledby="g-app">
+<h3 class="hm-group-h" id="g-app">The app <span>3 pages</span></h3>
 <div class="hm-cards c3">
 <a class="hm-card" href="learning-why.html"><span class="hm-n">1</span><strong>Learning and Repeating</strong><span class="hm-t">Learning shows you the move; Repeating asks you to recall it.</span><span class="hm-step">loop steps 1–2</span></a>
-<a class="hm-card" href="opening-catalog.html"><span class="hm-n">2</span><strong>The database and the catalog</strong><span class="hm-t">2,719 named Lichess lines in 82 families, read by both the app and the simulator, and a proposal to rebuild them.</span><span class="hm-step">loop step 1</span></a>
-<a class="hm-card" href="fsrs-memory.html"><span class="hm-n">3</span><strong>How FSRS models memory</strong><span class="hm-t">Recall falls along one curve, and stability is the day it reaches 90%.</span><span class="hm-step">loop step 4</span></a>
-<a class="hm-card" href="move-recall.html"><span class="hm-n">4</span><strong>From one move to a line</strong><span class="hm-t">A line's pass chance follows from the recall of one move and the line's length.</span><span class="hm-step">loop steps 4–5</span></a>
-<a class="hm-card" href="session-grading.html"><span class="hm-n">5</span><strong>Grading a review</strong><span class="hm-t">Mistakes decide first; only below the limit does time pick the grade.</span><span class="hm-step">loop step 3</span></a>
-<a class="hm-card" href="synthetic-clients.html"><span class="hm-n">6</span><strong>Synthetic players</strong><span class="hm-t">A simulated player is fixed traits plus a hidden memory; the trainer sees only its session rows.</span><span class="hm-step">offline A</span></a>
-<a class="hm-card" href="review-dataset.html"><span class="hm-n">7</span><strong>What the simulator records</strong><span class="hm-t">Each review writes a row any app could record, and a hidden row only the simulator knows.</span><span class="hm-step">offline B</span></a>
-<a class="hm-card" href="system-architecture.html"><span class="hm-n">8</span><strong>How the app is built</strong><span class="hm-t">A React app talks to one Flask process, which checks moves, calls Py-FSRS and alone writes the SQLite file.</span><span class="hm-step">loop steps 2–5 · offline D</span></a>
+<a class="hm-card" href="system-architecture.html"><span class="hm-n">2</span><strong>How the app is built</strong><span class="hm-t">A React app talks to one Flask process, which checks moves, calls Py-FSRS and alone writes the SQLite file.</span><span class="hm-step">loop steps 2–5 · offline D</span></a>
+<a class="hm-card" href="opening-catalog.html"><span class="hm-n">3</span><strong>The database and the catalog</strong><span class="hm-t">2,719 named Lichess lines in 82 families, read by both the app and the simulator, and a proposal to rebuild them.</span><span class="hm-step">loop step 1</span></a>
+</div>
+</section>
+
+<section class="map-group hm-group" data-group="Memory and scheduling" aria-labelledby="g-mem">
+<h3 class="hm-group-h" id="g-mem">Memory and scheduling <span>3 pages</span></h3>
+<div class="hm-cards c3">
+<a class="hm-card" href="fsrs-memory.html"><span class="hm-n">4</span><strong>How FSRS models memory</strong><span class="hm-t">Recall falls along one curve, and stability is the day it reaches 90%.</span><span class="hm-step">loop step 4</span></a>
+<a class="hm-card" href="move-recall.html"><span class="hm-n">5</span><strong>Per-move recall and line pass chance</strong><span class="hm-t">A line's pass chance follows from the recall of one move and the line's length.</span><span class="hm-step">loop steps 4–5</span></a>
+<a class="hm-card" href="session-grading.html"><span class="hm-n">6</span><strong>Grading a review</strong><span class="hm-t">Mistakes decide first; only below the limit does time pick the grade.</span><span class="hm-step">loop step 3</span></a>
+</div>
+</section>
+
+<section class="map-group hm-group" data-group="Simulator and training" aria-labelledby="g-sim">
+<h3 class="hm-group-h" id="g-sim">Simulator and training <span>3 pages</span></h3>
+<div class="hm-cards c3">
+<a class="hm-card" href="synthetic-clients.html"><span class="hm-n">7</span><strong>Synthetic players</strong><span class="hm-t">A simulated player is fixed traits plus a hidden memory; the trainer sees only its session rows.</span><span class="hm-step">offline A</span></a>
+<a class="hm-card" href="review-dataset.html"><span class="hm-n">8</span><strong>Simulated review dataset</strong><span class="hm-t">Each review writes a row any app could record, and a hidden row only the simulator knows.</span><span class="hm-step">offline B</span></a>
 <a class="hm-card" href="fsrs-training.html"><span class="hm-n">9</span><strong>Fitting FSRS weights</strong><span class="hm-t">Weights are fitted offline; the app only reads them from one file and schedules.</span><span class="hm-step">offline C</span></a>
 </div>
 </section>

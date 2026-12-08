@@ -72,11 +72,12 @@ implementation facts, not additional accepted product decisions:
   since `54446db` they train on [per-move recall](topics/move-recall/move-recall.md),
   which beat line-level recall on synthetic data. Since `fd3fe89` the web and
   terminal demos load the per-move A1c-pass fit (seed 20261111) from that
-  experiment as `backend/fitted_global.csv`, but the scheduler still works at
-  line level rather than by the per-move pass chance. The move recall record
-  says those weights and that scheduler should ship together, and leaves which
-  weights ship to a team decision, so this pairing is an unresolved
-  difference, not an accepted choice. The dated
+  experiment as `backend/fitted_global.csv`. Since 2026-12-07 the scheduler
+  makes each line due when its pass chance falls to 0.9, at the per-move
+  recall `R*(M)` for the moves `M` the player plays in that review
+  ([move recall record, section 6.1](topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
+  The browser shows that pass chance; which weights ship stays a team
+  decision. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early
@@ -264,7 +265,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/topics/catalog-data/index.md`: Catalog & data, combining catalog rules, schema and historical provenance for readers.
 - `docs/topics/synthetic-clients/index.md`, `docs/topics/review-dataset/index.md`, `docs/topics/fsrs-training/index.md`: producer model (FSRS hidden memory; the multiplicative model is historical), telemetry/grading contract and parameter fitting/evaluation, respectively.
 - `docs/topics/session-grading/session-grading.md`: the decided session grading rule (mistake limits by line length, time bands), its rationale, implementation targets and validation plan; implemented in the app, the simulator, training and evaluation.
-- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, not in the app's scheduler.
+- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, and since 2026-12-07 in the app's scheduler and display.
 - `docs/topics/fsrs-training/fsrs-training.md`: fitting, evaluation, accepted metric criteria and scoped historical results.
 - `docs/topics/catalog-data/provenance.md`: historical opening-library classifier, inputs and side evidence within Catalog & Data.
 - `docs/development/ml.md`, `ml/pyproject.toml`: install and run commands for the `tempo_ml` package.

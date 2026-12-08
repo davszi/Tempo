@@ -84,8 +84,10 @@ rule). The target is `a = 5/6 = 0.83`. A review with no mistake has target
 **Weaknesses.**
 
 - If real mistakes cluster, the fitted mean recall is right, but the pass
-  chance derived from it with the binomial `p_pass` is too high, so the
-  scheduler's 0.9 pass target is missed. The error sits in `R*(M)`, not in
+  chance derived from it with the binomial `p_pass` is wrong: too high for
+  lines that allow a mistake, too low for lines of up to 3 moves
+  ([move recall record, section 4](move-recall.md#4-simulator-assumption)),
+  so the scheduler's 0.9 pass target is missed. The error sits in `R*(M)`, not in
   the weights ([move recall record, section 7.3](move-recall.md#73-checking-the-binomial-assumption-on-real-reviews)).
 - Fits the moves, not the quantity the app schedules on.
 
@@ -130,7 +132,7 @@ a review without mistakes. The loss compares 1 with
 | Information per review | Number of mistakes | Pass or fail |
 | Binomial assumption used in | Scheduling only | Training and scheduling |
 | Depends on `L(M)` | No | Yes |
-| If real mistakes cluster | `R` stays the mean move recall; the scheduled pass chance is too high | The predicted pass chance stays calibrated; `R` loses its per-move meaning |
+| If real mistakes cluster | `R` stays the mean move recall; the scheduled pass chance is wrong, too high for lines that allow a mistake | The predicted pass chance stays calibrated; `R` loses its per-move meaning |
 | py-fsrs Optimizer | Cannot | Cannot |
 
 ## 6. Expectations and how they are tested

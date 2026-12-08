@@ -48,7 +48,7 @@ SOURCES = "ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS
 
 GRADES = ("Again", "Hard", "Good", "Easy")
 GRADE_COLOR = {1: ALERT, 2: WARM, 3: ACCENT, 4: VIOLET}
-TARGET = 0.9  # py-fsrs Scheduler default desired_retention, which MLEngine keeps
+TARGET = 0.9  # py-fsrs Scheduler default desired_retention; the worked examples use it (MLEngine uses R*(M) per review since 2026-12-07)
 
 
 # ---------------------------------------------------------------- numbers
@@ -351,10 +351,9 @@ def fig_curve(d, W):
     p.append(T(ax.x0 + ax.w, ax.Y(0.9) - 10, "90% target", 15, INK, "end", 600))
     return chart("fig-curve", 1, width, height, "Forgetting curves for three stabilities",
                  "Predicted recall falls from 100% after a review. Curves for stability 2, 10 and 30 days each cross 90% at a number of days equal to their stability.",
-                 p, "Predicted recall after a review for three stabilities, with the weights the app loads "
-                    "(<code>backend/fitted_global.csv</code>, w20 = 0.119761). Each curve crosses the dashed 90% line "
-                    f"exactly S days after the review. Computed with <code>forgetting_curve</code> in "
-                    f"<code>ml/tempo_ml/fsrs/model.py</code> by <code>fsrs_memory_figures.py</code>.")
+                 p, "Predicted recall after a review for lines with stability 2, 10 and 30 days. Each curve crosses "
+                    "the dashed 90% line exactly S days after the review. Weights the app loads (w20 = 0.119761), "
+                    "with which R is the recall of one move.")
 
 
 def fig_shape(d, W, W0):
@@ -376,9 +375,9 @@ def fig_shape(d, W, W0):
     p.append(T(x + 16, ax.Y(rd) + 44, f"w20 = 0.1542: {pct(rd)} at 10S", 15, SUB, "start", 400, MONO))
     return chart("fig-shape", 2, width, height, "Curve shape set by the decay weight",
                  "Recall against time measured in units of stability, for the default decay weight and the weights the app loads. Both pass 90% at one stability; at ten stabilities the default curve is at 69% and the app's at 72%.",
-                 p, "The same curve with time measured in stabilities. Every stability gives this one shape, so a "
-                    "single weight, w20, sets how fast recall falls after the 90% point. Dashed grey: FSRS-6 default "
-                    "w20 = 0.1542; teal: the app's w20 = 0.119761, a slightly flatter tail.")
+                 p, "The curves of Figure 1 with time counted in stabilities: they become one curve, whose shape is set "
+                    "by the decay w20 alone. Grey dashed: FSRS-6 default, w20 = 0.1542. Teal: the app's weights, "
+                    "w20 = 0.119761, which forget a little more slowly after the 90% point.")
 
 
 def face_curve(d, W):
@@ -461,13 +460,13 @@ def fig_first(d):
     p = first_panels(d, 30, 60, 900, 290, 15, 16, which=("default", "app"))
     p.append(box(30, 395, 22, 12, SUB, 0.55, rx=2))
     p.append(T(60, 406, "FSRS-6 defaults", 15, SUB))
-    p.append(box(220, 395, 22, 12, ACCENT, rx=2))
-    p.append(T(250, 406, "weights the app loads (bar colour by grade)", 15, INK))
+    p.append(box(220, 395, 22, 12, INK, rx=2))
+    p.append(T(250, 406, "weights the app loads (bars coloured by grade)", 15, INK))
     return chart("fig-first", 3, 960, 420, "Starting stability and difficulty by first grade",
                  "Bars show the starting stability for Again, Hard, Good and Easy; dots show the starting difficulty. A better first grade gives a longer stability and a lower difficulty.",
-                 p, "Starting stability (w0 to w3) and starting difficulty (from w4 and w5) for each grade of the "
-                    "first review. Upper bar or hollow dot in each row: FSRS-6 defaults; lower bar or filled dot: the "
-                    "weights the app loads. Easy's difficulty is clamped up to the minimum of 1.")
+                 p, "What the first grade sets. Left: starting stability, the weights w0 to w3. Right: starting "
+                    "difficulty, from w4 and w5. In each row the upper bar or hollow dot is the FSRS-6 default and the "
+                    "lower one the app's weights. Easy's difficulty would fall below 1 and is raised to 1.")
 
 
 def face_first(d):
@@ -528,7 +527,7 @@ def growth_plot(ax, W, d, size, width, marks=(0.9,), label=True, big=None):
             x, y = ax.X(r), ax.Y(v)
             if r == 0.9:   # curves are close here: labels stacked in the empty corner, in curve order
                 yl = ax.Y({2: 13, 3: 17.5, 4: 22}[k])
-                out.append(T(x - 8, yl + big * .35, f"×{f2(v)}", big, GRADE_COLOR[k], "end", 600, MONO))
+                out.append(T(x - 8, yl + big * .35, f"{GRADES[k - 1]} ×{f2(v)}", big, GRADE_COLOR[k], "end", 600, MONO))
             else:          # curves apart: label just below and right of the marker
                 out.append(T(x + 10, y + big + 4, f"×{f2(v)}", big, GRADE_COLOR[k], "start", 600, MONO))
             out.append(dot(x, y, 6, GRADE_COLOR[k], INK, 2))
@@ -549,14 +548,13 @@ def fig_growth(d, W):
     for r in (0.9, 0.5):
         v = d["growth"]["new_S"][str(r)]["Again"]
         p.append(dot(ax2.X(r), ax2.Y(v), 6, ALERT, INK, 2))
-        p.append(T(ax2.X(r) + (10 if r > 0.6 else -10), ax2.Y(v) - 12, f"{f2(v)} d", 15, INK,
+        p.append(T(ax2.X(r) + (10 if r > 0.6 else -10), ax2.Y(v) + (24 if r > 0.6 else -12), f"{f2(v)} d", 15, INK,
                    "start" if r > 0.6 else "end", 600, MONO))
     return chart("fig-growth", 4, 960, 420, "Stability growth after a review",
                  "Left: new stability divided by old stability against the recall at the review, for Hard, Good and Easy. At 90% the factors are 2.25, 3.33 and 5.41; at 70% they are 5.19, 8.83 and 15.81. Right: after Again the new stability is 1.51 days at 90% recall and 6.70 days at 50%.",
-                 p, "Stability after one review of a line with stability 10 days and difficulty 5, weights the app "
-                    "loads. Left: the growth factor for a passed review, against the predicted recall when the "
-                    "review happens; markers at 90% (on time) and 70% (late). Right: the new stability after Again, "
-                    "in days, from the same 10 days.")
+                 p, "One line with stability 10 days and difficulty 5, app weights. Left: how many times longer its "
+                    "stability becomes after Hard, Good or Easy, by the recall at the moment of the review; marked at "
+                    "90% (on time) and 70% (late). Right: its new stability after Again, in days.")
 
 
 def face_growth(d, W):
@@ -604,7 +602,7 @@ def diff_panels(d, x0, y0, w, h, size, width, big, gap=80):
         out.append(T(axT.X(6) + 12, axT.Y(row[-1]) + big * .35 + (8 if k == 2 else (-6 if k == 1 else 0)),
                      GRADES[k - 1], big, GRADE_COLOR[k], "start", 600))
     one = d["difficulty"]["trajectory_from_5"]["Again"][1]
-    out.append(T(axT.X(1) + 10, axT.Y(one) + big + 6, f2(one), big, INK, "start", 600, MONO))
+    out.append(T(axT.X(1) - 10, axT.Y(one) + big * .35, f2(one), big, GRADE_COLOR[1], "end", 600, MONO))
     bx0 = x0 + lw + gap
     axB = Axes(bx0 + 50, y0, w - lw - gap - 60, h, (0.5, 10.5), (0, 5.6))
     out += axB.frame(range(1, 11), [0, 1, 2, 3, 4, 5], fy=lambda v: f"×{v}", size=size, xlabel="difficulty D",
@@ -623,9 +621,9 @@ def fig_difficulty(d):
     p = diff_panels(d, 40, 50, 880, 290, 15, 3, 15)
     return chart("fig-difficulty", 5, 960, 420, "Difficulty under repeated grades and its effect on growth",
                  "Left: difficulty starting at 5 under six reviews of the same grade; Again climbs toward 10, Hard climbs more slowly, Good stays near 5 and Easy falls to 1. Right: the Good growth factor at 90% recall falls from 4.89 at difficulty 1 to 1.39 at difficulty 10.",
-                 p, "Left: difficulty after each of six reviews with the same grade, from D = 5, weights the app "
-                    "loads. Right: the growth factor of an on-time Good review (90% recall, S = 10 days) for each "
-                    "difficulty; it falls in equal steps because the formula multiplies by 11 − D.")
+                 p, "Left: a line starting at difficulty 5, given the same grade six times, app weights. Right: how "
+                    "many times longer an on-time Good review (90% recall, S = 10 days) makes stability, at each "
+                    "difficulty. The bars fall in equal steps because the growth contains the factor 11 − D.")
 
 
 def face_difficulty(d):
@@ -681,9 +679,9 @@ def fig_date(d, W):
     p.append(T(ax.x0 + ax.w, ax.Y(0.9) - 10, "90% target", 15, INK, "end", 600))
     return chart("fig-date", 6, 960, 410, "From the forgetting curve to a due date",
                  "A line with stability 10.47 days crosses 90% recall at 10.47 days; the scheduler rounds that to 10 whole days. With fuzzing the due day is drawn from days 8 to 12, where recall is 91.6% and 89.1%.",
-                 p, "The review date of the example line after its second review (stability 10.47 days, weights the "
-                    "app loads). The curve crosses the 90% target at t = S; py-fsrs rounds to 10 whole days; with "
-                    "fuzzing on, as in the app, the due day is drawn from the shaded days 8 to 12.")
+                 p, "The example line after its second review: stability 10.47 days, app weights, so R is the recall "
+                    "of one move. Recall reaches the 90% target at day 10.47. The scheduler rounds this to day 10, "
+                    "then, as in the app, picks the due day at random from the shaded days 8 to 12.")
 
 
 def face_date(d, W):
@@ -768,9 +766,9 @@ def fig_sequence(d, W):
     p += seq_plot(ax, axD, d, W, 15, 3, 15)
     return chart("fig-sequence", 7, 960, 470, "One line through six reviews",
                  "Predicted recall of one line over 80 days with reviews on days 0, 2, 12, 55, 58 and 65. Stability after each review: 2.01, 10.47, 43.22, 2.58, 6.66 and 15.12 days. The Again on day 55 raises difficulty from 2.64 to 8.05.",
-                 p, "One line reviewed on each due date with grades Good, Good, Good, Again, Good, Good, computed "
-                    "with the weights the app loads and fuzzing off. Teal: predicted recall; labels: stability after "
-                    "each review; orange strip: difficulty. Arithmetic from the formulas, not a recorded player.")
+                 p, "One line reviewed on each due date with the grades Good, Good, Good, Again, Good, Good, app "
+                    "weights, no random shift. Teal: predicted recall; labels: stability after each review; orange: "
+                    "difficulty. Computed from the formulas; no player was recorded.")
 
 
 def face_sequence(d, W):
@@ -833,10 +831,9 @@ def fig_elapsed(d, W):
     p += elapsed_plot(ax, d, W, 15, 3.2, 15)
     return chart("fig-elapsed", 8, 960, 410, "Fractional and whole elapsed days",
                  "After a Good first review (stability 2.01 days) the app shows recall falling smoothly, 93.9% after 0.99 days, while py-fsrs counts zero whole days and treats recall as 100% until a full day has passed.",
-                 p, "The first four days after a Good first review (stability 2.01 days, weights the app loads). "
-                    "Teal: the recall the app shows, from fractional days. Dashed orange: the recall py-fsrs uses "
-                    "when it updates the card, from whole days. Shaded: less than one whole day, where a review "
-                    "takes the same-day update.")
+                 p, "The first four days after a Good first review (stability 2.01 days, app weights). Teal: the "
+                    "recall the app shows, from the exact time. Orange dashed: the recall the scheduler uses for its "
+                    "update, from whole days. Shaded: the first 24 hours, where a review uses the same-day formula.")
 
 
 def face_elapsed(d, W):
@@ -868,8 +865,9 @@ def weight_plot(x0, y0, w, h, d, size, big, group_size=None, label_every=1):
     for v, lab in ((0, "lower bound"), (1, "upper bound")):
         out.append(ln(x0, ax.Y(v), x0 + w, ax.Y(v), LINE, 1.2))
     out.append(T(x0 - 12, ax.Y(1) + size * .35, "upper", size, DIM, "end"))
-    out.append(T(x0 - 12, ax.Y(0) + size * .35, "lower", size, DIM, "end"))
-    out.append(T(x0 - 12, ax.Y(0.5) + size * .35, "bound", size, DIM, "end"))
+    out.append(T(x0 - 12, ax.Y(1) + size * 1.45, "bound", size, DIM, "end"))
+    out.append(T(x0 - 12, ax.Y(0) - size * .75, "lower", size, DIM, "end"))
+    out.append(T(x0 - 12, ax.Y(0) + size * .35, "bound", size, DIM, "end"))
     xs = {}
     x = x0
     for gi, (name, idx) in enumerate(ROLES):
@@ -905,10 +903,9 @@ def fig_weights(d):
     p.append(T(284, 457, "weights the app loads (fitted on synthetic players)", 15, INK))
     return chart("fig-weights", 9, 960, 480, "The 21 weights inside their bounds",
                  "Each of the 21 weights drawn between its lower and upper bound, default as a hollow dot and the app's weight as a filled dot, grouped by the part of the model it sets. The lapse weights w11 and w14 moved furthest.",
-                 p, "Each weight's place between the lower and upper bound that FSRS-6 allows (bounds from "
-                    "<code>LOWER_BOUNDS</code> and <code>UPPER_BOUNDS</code> in <code>ml/tempo_ml/fsrs/model.py</code>). "
-                    "Hollow: FSRS-6 default; filled: the weights the app loads; arrows mark moves larger than 2% "
-                    "of the allowed range. Exact values are in the table below.")
+                 p, "Each weight drawn between the lowest and highest value FSRS-6 allows for it. Hollow: FSRS-6 "
+                    "default; filled: the app's weights; an arrow marks a move of more than 2% of the allowed range. "
+                    "Exact values are in the table below.")
 
 
 def face_weights(d):

@@ -16,7 +16,9 @@ handoff only covers the documentation pages.
   does") is finished and agreed with the owner. Do not change its text,
   slides, order or figures. Its figures come from `learning_figures.py`
   (`memory-chart`, `mainline-tree`, `journey`). Do not change those functions
-  either, unless the owner asks.
+  either, unless the owner asks. The owner had it changed on 2026-12-07 for
+  the decisions below (default batch order, limits as suggestions); treat
+  that version as final too.
 - Do not refer to, or compare with, the **current** Learning and Repeating
   modes on any page. The pages describe the proposed design on its own terms.
 
@@ -41,9 +43,9 @@ handoff only covers the documentation pages.
 
 | Order | Page | Source | State |
 |---|---|---|---|
-| 1 | Why Learning works the way it does | `docs/topics/learning-why/index.md` | **Final: do not modify** |
-| 2 | Your repertoire | `docs/topics/learning-repertoire/index.md` | Draft for review |
-| 3 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | Draft for review |
+| 1 | How does Learning mode work? | `docs/topics/learning-why/index.md` | **Final: do not modify** |
+| 2 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | Draft for review |
+| 3 | Your repertoire | `docs/topics/learning-repertoire/index.md` | Draft for review |
 | 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | Draft for review |
 | 5 | How popularity is measured | `docs/topics/learning-popularity/index.md` | Draft for review |
 | 6 | Studying a batch | `docs/topics/learning-study/index.md` | Draft for review |
@@ -106,23 +108,29 @@ sideways on a phone.
   - Where it is your move, you keep exactly one move.
   - Where it is the opponent's move, you may prepare any number of replies.
 - **Batches:**
-  - A batch holds at most **15 new moves**. Only your own moves count, and a
-    move shared by several lines counts once.
+  - A batch holds about **15 new moves**, a recommendation: above it the app
+    warns, but never blocks. Only your own moves count, and a move shared by
+    several lines counts once.
   - The first suggested batch is the **main line**. This is a suggestion; you
     can change it.
-- **Batch order:**
-  - Batches are suggested best-first by reach: the product of the opponent's
-    move shares along the line. Your own moves count as 100%.
-  - Suggestions stay in the main branch until the remaining candidates there
-    are under **5%**, then cover the whole opening.
-  - When the next candidate does not fit, the batch stops. This rule was
-    suggested, not agreed.
+- **Batch order** (changed by the owner on 2026-12-07):
+  - **Default:** the main line first, then a plain depth-first walk of the
+    opening's tree: after a branch is finished, go back to the nearest
+    opponent turn with an uncovered move. Needs no game counts.
+  - **Option (a player setting):** the earlier popularity order. Best-first by
+    reach, the product of the opponent's move shares along the line (your own
+    moves count as 100%), staying in the main branch until the remaining
+    candidates there are under **5%**, then the whole opening.
+  - Which line is each opening's main line is open: the catalog names one in
+    29 of 82 families.
+  - When the next candidate would go over 15 new moves, the suggestion stops.
+    This rule was suggested, not agreed.
 - **Batch rules:**
   1. One own move per position.
   2. Any number of opponent moves.
   3. No gaps.
-  4. The cap of 15 new moves.
-- **Popularity:**
+  4. (Recommendation, not a rule) about 15 new moves; a warning above it.
+- **Popularity (for the option only):**
   - One measure over all ratings, from game counts by move sequence; the data
     team provides the counts. Rating bands may come later.
   - Leaving out bullet games was suggested, not agreed.
@@ -143,13 +151,25 @@ sideways on a phone.
     from the last point it shares with the line before.
   - All study moves are saved, but they do not feed FSRS (option 1). Using
     them later is a question for the ML team.
-- **Starting more:**
+  - In the show step of session 1 the player can step back and forward
+    through the moves already shown, only to look at them again; nothing is
+    replayed or graded (owner, 2026-12-07).
+- **Starting more:** suggestions only, never prohibitions (owner,
+  2026-12-07). Each shows one warning with two choices.
   - The app never prompts you to start something new; the next batch is
     simply prepared.
-  - One batch at a time per opening.
-  - At most **3 openings in study** at once; openings that are only in
-    Repeating do not count.
-  - Overdue reviews block only the next batch of their own opening.
+  - Suggested: one batch at a time per opening.
+  - Suggested: at most **3 openings in study** at once; openings that are
+    only in Repeating do not count.
+  - Suggested: do overdue reviews before the next batch of that opening.
+- **Repertoire** (owner, 2026-12-07): it shows what you learned, what needs
+  reviewing and what needs relearning, and suggests nothing new. Reviews start
+  per opening ("Review opening"). Inside an opening every learned line is
+  shown on the tree with only its predicted pass chance; tapping it opens a
+  small menu with "Relearn" and "Review" (that line alone). The moves are
+  never shown in the repertoire. Relearn is one short session like
+  session 1, not recorded (no review, no FSRS, no change of due date). A new
+  batch is prepared and shown on the graph only after "Learn a new batch".
 
 ### Repeating
 
@@ -170,9 +190,9 @@ sideways on a phone.
 
 | Setting | Value |
 |---|---|
-| `BATCH_CAP` | 15 |
-| `MAIN_BRANCH_THRESHOLD` | 5% |
-| `MAX_OPENINGS_IN_STUDY` | 3 |
+| `BATCH_CAP` | 15, recommended |
+| `MAIN_BRANCH_THRESHOLD` | 5%, popularity option only |
+| `MAX_OPENINGS_IN_STUDY` | 3, suggested |
 | `STUDY_SESSIONS` | 3 |
 | `STUDY_WINDOW_DAYS` | 4 |
 | `FAILS_TO_RESTUDY` | 2 |
