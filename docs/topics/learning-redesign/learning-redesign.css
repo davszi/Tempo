@@ -850,3 +850,6 @@
 .lx-bm-side .lx-ct-pt { font-size: 17px; }
 .lx-bm-side .lx-ct-ps { font-size: 15px; }
 .lx-ct-ps { font-size: 14px; }
+.lx-rp-cfoot { flex-wrap: wrap; }
+.lx-btn.is-lines { border-color: var(--accent); color: var(--accent); }
+.lx-rp-anat-list .lx-btn.is-lines { padding: 2px 10px; font-size: 13px; }

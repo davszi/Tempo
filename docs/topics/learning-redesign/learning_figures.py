@@ -727,7 +727,7 @@ def rep_card(name, side, moves, chip, kind, text, segs, barlabel, button, primar
             f'<div class="lx-rp-row"><span class="lx-chip is-{kind}">{chip}</span>{pin(3)}</div>'
             f'<p class="lx-rp-cline">{text}</p>'
             f'<div class="lx-rp-row">{rep_bar(segs, barlabel)}{pin(4)}</div>'
-            f'<div class="lx-rp-row lx-rp-cfoot">{btn}{pin(5)}</div></div></div>')
+            f'<div class="lx-rp-row lx-rp-cfoot">{btn}<span class="lx-btn is-lines">Show lines</span>{pin(5)}</div></div></div>')
 
 
 REP_CARO_CARD = ("Caro-Kann Defense", "Black", REP_CARO, "In Repeating", "rep", "8 lines learned · 1 to relearn · review due today",
@@ -761,7 +761,8 @@ def rep_card_parts():
             '<span class="lx-chip is-rep">In Repeating</span> <span class="lx-chip is-wait">Reviews overdue</span></li>'
             '<li><b>How much you know.</b> One block per batch: <span class="lx-rp-key is-r"></span> learned, kept by Repeating; '
             '<span class="lx-rp-key is-s"></span> being studied; <span class="lx-rp-key is-l"></span> not learned yet.</li>'
-            '<li><b>The one thing to do.</b> Review the opening, go on with a study session, or relearn a line; a card has one button.</li></ol></div>')
+            '<li><b>What you can do.</b> One main button: review the opening or go on with a study session. Next to it, '
+            '<span class="lx-btn is-lines">Show lines</span> opens the opening\'s lines, shown in the next figure.</li></ol></div>')
 
 
 REP_TREE = ('<svg class="lx-rp-tree" viewBox="0 0 760 300" role="img" aria-label="The Caro-Kann as a tree of what you have learned: '

@@ -43,9 +43,9 @@ handoff only covers the documentation pages.
 
 | Order | Page | Source | State |
 |---|---|---|---|
-| 1 | Why Learning works the way it does | `docs/topics/learning-why/index.md` | **Final: do not modify** |
-| 2 | Your repertoire | `docs/topics/learning-repertoire/index.md` | Draft for review |
-| 3 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | Draft for review |
+| 1 | How does Learning mode work? | `docs/topics/learning-why/index.md` | **Final: do not modify** |
+| 2 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | Draft for review |
+| 3 | Your repertoire | `docs/topics/learning-repertoire/index.md` | Draft for review |
 | 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | Draft for review |
 | 5 | How popularity is measured | `docs/topics/learning-popularity/index.md` | Draft for review |
 | 6 | Studying a batch | `docs/topics/learning-study/index.md` | Draft for review |

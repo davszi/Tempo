@@ -12,7 +12,7 @@ and the current behaviour in the
 [App & Practice record](../topics/app-practice/app-practice.md) stay in force.
 
 The design is explained for people on proposal pages: the Learning group,
-which starts at [Why Learning works the way it does](../topics/learning-why/index.md)
+which starts at [How does Learning mode work?](../topics/learning-why/index.md)
 (`learning-why.html`) and includes [Batching](../topics/learning-redesign/index.md)
 (`learning-redesign.html`), and
 [Repeating: proposed redesign](../topics/repeating-redesign/index.md)
@@ -196,7 +196,8 @@ other side.
   relearning; it suggests nothing new. Inside an opening every learned line is
   listed with its predicted pass chance today: the probability, from the
   per-move recall model of R18, that the player plays the whole line
-  correctly now. Lines in study or not started show none. The lines are shown
+  correctly now. Lines in study or not started show none. Each opening card
+  on the Repertoire screen has a "Show lines" button that opens this view. The lines are shown
   on the opening's tree (a list on narrow screens), each with its pass
   chance; tapping a line opens a small menu with two actions, "Relearn" (R27)
   and "Review" (a normal review of that line). The repertoire never shows a

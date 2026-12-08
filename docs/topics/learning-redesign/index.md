@@ -16,7 +16,7 @@ page_only = "proposal under discussion"
 
 <p class="bs-lead">A batch is a group of lines from one opening that you learn together, about 15 new moves. The app suggests each batch, and you can change it.</p>
 
-<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>A proposed design, pending team confirmation; none of it is built yet.</strong> <a href="learning-why.html">Why Learning works the way it does</a> introduces this group; <a href="learning-opening-tree.html">An opening is a tree</a> explains the graph used below.</p></div>
+<div class="lx-banner"><span class="lx-banner-tag">Proposal</span><p><strong>A proposed design, pending team confirmation; none of it is built yet.</strong> <a href="learning-why.html">How does Learning mode work?</a> introduces this group; <a href="learning-opening-tree.html">An opening is a tree</a> explains the graph used below.</p></div>
 
 
 In Learning you study an opening a part at a time. Each part is a **batch**: a few lines of the same opening, studied together over a few days. After that, Repeating reviews each line on its own.

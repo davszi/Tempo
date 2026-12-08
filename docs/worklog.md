@@ -2,6 +2,20 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-08 Rename the first Learning page and shorten chapter titles
+
+At the owner's request the first page of the Learning group is now titled
+"How does Learning mode work?" (its address stays `learning-why.html`),
+[An opening is a tree](topics/learning-opening-tree/index.md) comes before
+[Your repertoire](topics/learning-repertoire/index.md) in the navigation, and
+the chapter titles of the tree page and the card chapter of the repertoire
+page are shorter (the tree page's third chapter is "Example: Alekhine
+Defense"), and the card chapter's opening sentence says what a card shows. Every
+opening card gains a "Show lines" button, which opens the view of the
+opening's lines (the repertoire's third chapter, renamed "Show lines").
+Links, the [plan](open/learning-repeating-redesign.md) and the
+[handoff](open/learning-repeating-handoff.md) use the new name.
+
 ## 2026-12-07 Make Learning's limits suggestions and its batch order depth first
 
 The owner changed four parts of the Learning proposal on 2026-12-07; the

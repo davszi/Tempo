@@ -12,7 +12,7 @@ page_only = "proposal under discussion"
 
 <section class="card" id="lines">
 
-## An opening is many lines that share the same first moves and then branch apart
+## One opening, many lines
 
 <p class="bs-lead">All lines of an opening start the same way; at some move they go different ways, and each different way is a branch of the opening's tree.</p>
 
@@ -35,7 +35,7 @@ Take the **Alekhine Defense**, played as Black. Every line of it in the catalog 
 
 <section class="card" id="who-chooses">
 
-## At every branch, either you choose or your opponent does, and that makes all the difference
+## Who chooses at each branch
 
 <p class="bs-lead">Where your opponent chooses, you have to be ready for every option they might play; where you choose, you only need one move, because you decide.</p>
 
@@ -53,7 +53,7 @@ Take the **Alekhine Defense**, played as Black. Every line of it in the catalog 
 
 <section class="card" id="graph">
 
-## Drawn out in full, an opening branches at every choice, and each split belongs to one player
+## Example: Alekhine Defense
 
 <p class="bs-lead">This drawing explains how an opening branches; it is not the app's screen. It shows every line of the Alekhine Defense, where each split happens, and who chooses there.</p>
 
@@ -75,7 +75,7 @@ So the opening grows wide where your opponent chooses and stays narrow where you
 
 <section class="card" id="side-flips">
 
-## Played from the other side, the same tree has the choices the other way round
+## The same tree from the other side
 
 <p class="bs-lead">If you learn the Alekhine Defense as White, the splits where White chooses become yours and the splits where Black chooses become your opponent's.</p>
 

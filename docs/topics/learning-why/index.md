@@ -1,5 +1,5 @@
 +++
-title = "Why Learning works the way it does"
+title = "How does Learning mode work?"
 slug = "learning-why"
 description = "A proposal pending team confirmation: why Learning in TEMPO is studying an opening in batches over several days, explained by comparing it with a student preparing for an exam."
 toc = []
@@ -8,7 +8,7 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 page_only = "proposal under discussion"
 +++
 
-# Why Learning works the way it does
+# How does Learning mode work?
 
 <section class="card" id="idea">
 
