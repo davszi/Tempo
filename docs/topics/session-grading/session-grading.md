@@ -517,6 +517,9 @@ No synthetic data has been regenerated and no weights refitted under the
 revision, by the owner's choice on 2026-12-09 (section 7.11). Until that
 is done, the app's per-move recall comes from weights fitted on data graded
 with the 2026-11-16 rule.
+Later on 2026-12-09 the owner agreed in the team chat that the ML owner
+refits them; the [refit experiment](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
+holds its plan and, after the run, its results.
 
 ## 7. Decisions and rationale
 

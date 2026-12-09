@@ -2,6 +2,29 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Plan the refit of the per-move weights under the revised rule
+
+After the owner of the grading revision agreed in the team chat that the ML
+owner refits the weights, set up
+[the refit experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
+by the convention for new experiments: its record (question, decision,
+arms, measures, planned figures, budget, stopping, known limits),
+`config.json` and `config-holdout.json` (the settings of
+`ml/configs/fsrs-memory.json` and its hold-out file, a deliberate
+exception to the single config file), `run.sh`, which refuses an
+uncommitted tree or a commit not on `origin/main`, calls only `tempo_ml`
+modules and writes `dataset_MANIFEST.txt`, and
+`tables.py` for pass rate by length and intervals. One population, the
+shipped A1c-pass weights against a refit with `--arm pass`, local CPU,
+at most 3 hours. A probe on uncommitted code (30 players, one fit in 34 s)
+sized the run and checked `tables.py`; it is not a result. Section 6.10 of
+the session grading record links the experiment.
+
+Checked: the record's links and anchors by script; `bash -n run.sh`; the
+manifest step on the probe data; an independent read-only review, whose
+findings were fixed; `docsite.py check`. Not run yet. Commit hash
+assigned by its landing commit.
+
 ## 2026-12-09 Read only learnable lines into the simulator
 
 Since the switch to the rebuilt catalog on 2026-12-08,
