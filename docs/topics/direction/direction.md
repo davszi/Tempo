@@ -27,8 +27,8 @@ This record and the page add none.
 | Part | State | Source |
 |---|---|---|
 | App | React app over a Python API: catalog, Learning, Repeating, repertoire, a 30-day review schedule, accounts. Hosting image not yet built on Render | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
-| Catalog | 2,719 lines in 82 families after cleaning and regrouping; 1,889 are learnable leaves, the rest headings | [Opening catalog record](../catalog-data/catalog-data.md) |
-| Grading rule | Decided 2026-11-16; implemented in the app and the simulator in `52e9535` | [Session grading record, section 1](../session-grading/session-grading.md#1-scope-and-status) |
+| Catalog | 1,962 lines in 72 families since the rebuild of 2026-12-07; 1,243 are learnable lines, the rest headings (before the rebuild: 2,719 lines in 82 families, 1,889 learnable) | [Opening catalog record](../catalog-data/catalog-data.md) |
+| Grading rule | Decided 2026-11-16; implemented in the app and the simulator in `52e9535`; revised on 2026-12-09 to Repeating without hints (one unaided retry per move, mistake limits 1 and 2), implemented in the app, backend and simulator the same day | [Session grading record, section 1](../session-grading/session-grading.md#1-scope-and-status) |
 | Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation, and in the app's scheduler and display since 2026-12-07 | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
 | First review on the next day | Implemented in the app on 2026-11-17 (due at 04:00 on the player's next local day); simulator and training deferred by the owner | [First review timing](../../open/first-review-timing.md) |
 | Shipped weights | Since `fd3fe89` `backend/fitted_global.csv` holds the per-move A1c-pass fit of seed 20261111; since 2026-12-07 the scheduler makes each line due at a pass chance of 0.9. Which weights ship stays a team decision | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
@@ -87,16 +87,18 @@ training follow. Owner: [first review timing](../../open/first-review-timing.md#
 
 ### 3.2 Decisions the owner or team has to take
 
-**Hints and selected-line review in Repeating.** Settled behaviour: in
+**Selected-line review in Repeating.** Settled behaviour: in
 Repeating the app chooses the line, with no hints and no arrows
 ([project context, sections 4 and 9](../../PROJECT_CONTEXT.md#9-the-earlier-prototype)).
-The app lets a player start a review of a chosen line, and since `42a6810`
-shows the expected move as an arrow after each Repeating mistake, up to four
-hints; a fifth mistake ends the review as Again and offers relearning
-([project context snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences);
-`REVIEW_HINT_LIMIT = 4` in `frontend/src/components/LessonPage.tsx`). The
+The app lets a player start a review of a chosen line. From `42a6810` until
+2026-12-09 it also showed the expected move as an arrow after each Repeating
+mistake, up to four hints, and a fifth mistake ended the review as Again
+(`REVIEW_HINT_LIMIT = 4`, since removed). On 2026-12-09 the owner answered
+the hints: none, one unaided retry per move, and the app follows it
+([session grading 4.1](../session-grading/session-grading.md#41-review-behaviour)).
+Line selection stays open. The
 owner record lists three options: restore the settled contract; revise the
-contract to permit chosen-line reviews and a hint, documenting the effect on
+contract to permit chosen-line reviews (its first version also allowed a hint), documenting the effect on
 graded review telemetry; or keep strict planner-selected Repeating and design
 a separate optional guided practice flow, deciding whether its telemetry
 updates the schedule. Its recommendation: restore the settled contract unless
@@ -209,7 +211,7 @@ page links `OPEN.md` for them.
 |---|---|
 | Per-move scheduler with the shipped weights | Team decision on which weights ship (the scheduler and the displayed pass chance landed on 2026-12-07) |
 | First-review timing in the simulator | The owner's go-ahead (deferred), then regeneration and retraining |
-| Hints and selected-line review | The owner's decision between three options |
+| Selected-line review | The owner's decision between three options (hints answered on 2026-12-09) |
 | Side labels | Team confirmation |
 | Time constants, binomial check, synthetic realism | Review data from people, with `M`, `k` and times exported |
 | Move against whole-line recall | A control experiment and a recorded closure |
@@ -217,6 +219,13 @@ page links `OPEN.md` for them.
 | Neural personal weights | Acceptance of the direction, its prerequisites and a budget |
 
 ## 5. Pass chance when today's scheduler makes a line due
+
+Historical: this section describes the scheduler before 2026-12-07, with the
+mistake limits of 2026-11-16 and the catalog before its rebuild on
+2026-12-07. It is not recomputed; under the rule of 2026-12-09 every length
+would be due at a pass chance below 0.9
+([move recall record, section 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)).
+The page reads the table below; `build_page.py` no longer reruns the script.
 
 Design arithmetic, not a measurement. Until 2026-12-07 the scheduler made a
 line due when FSRS recall fell to 0.9 (it now uses `R*(M)`,
@@ -274,7 +283,7 @@ site refactor merged every page (`8000715`):
 - Fixed in their owning records: the FSRS training record and session
   grading section 1 now say that `backend/fitted_global.csv` holds the
   per-move A1c-pass fit since `fd3fe89`; App & Practice and
-  [session grading 4.1](../session-grading/session-grading.md#41-hints-after-mistakes)
+  [session grading 4.1](../session-grading/session-grading.md#7101-hints-after-mistakes)
   now describe up to four hints and an end at the fifth mistake.
 - Still open: [recall-target mismatch](../../open/recall-target-mismatch.md)
   is routed as open while the move recall record says the per-move decision
@@ -286,11 +295,11 @@ site refactor merged every page (`8000715`):
 |---|---|
 | 0.9 target; `R*(M)`; 0.729 and 0.956 | [Move recall 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance) |
 | Pass chance by length, 0.966; learnable lines by length; 722 of 1,889 (38.2%); 1,010 of 2,719 (37.1%) | Section 5 of this record |
-| 2,719 lines, 82 families, 1,889 learnable leaves | [Opening catalog record](../catalog-data/catalog-data.md) |
-| 82 families | [Opening catalog record](../catalog-data/catalog-data.md) |
+| 2,719 lines, 82 families, 1,889 learnable leaves (before 2026-12-07) | Section 5 of this record |
 | 80–81% and 33–34% of the gap | [Move recall 8](../move-recall/move-recall.md#8-results-2026-11-16) |
 | 04:00; 1, 2 and 10 days; three minutes | [First review timing](../../open/first-review-timing.md); [synthetic players 8](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification) |
-| Four hints, fifth mistake | [Project context snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
+| Four hints, fifth mistake (until 2026-12-09); one retry | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior); [session grading 4.1](../session-grading/session-grading.md#41-review-behaviour) |
+| 1,962 lines, 72 families, 1,243 learnable lines | [Opening catalog record](../catalog-data/catalog-data.md) |
 | 9 hand-labelled families | [Provenance open questions](../catalog-data/provenance.md#open-questions) |
 | 21 parameters, 32 units, 100 epochs, five seeds, 0.560232, 0.5532 | [Neural FSRS weights](../../open/neural-fsrs-weights.md) |
 | Three options for Repeating | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior) |

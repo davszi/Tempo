@@ -2,7 +2,7 @@
 
 The shipped weights mean recall of one player move. A line of M player moves is due when that
 recall falls to R*(M), the recall at which the line's pass chance is 0.9, not when it falls to 0.9.
-The pass chance uses the mistake limits and the retry chance of the session grading record, section 11.
+The pass chance uses the mistake limits and the retry chance of the session grading record, sections 3.2 and 3.8.
 """
 import json
 import shutil
@@ -20,7 +20,7 @@ from backend.store import LEARNABLE
 
 DEMO = Path(__file__).resolve().parents[1] / "tempo_demo.sqlite"
 LENGTHS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18)
-# Design arithmetic of the session grading record, section 11.7: limit 1 up to 8 moves, 2 from 9,
+# Design arithmetic of the session grading record, section 3.8: limit 1 up to 8 moves, 2 from 9,
 # and a missed move survives only with a right retry (RETRY_CHANCE = 0.5).
 PASS_AT_09 = (0.950, 0.900, 0.851, 0.802, 0.755, 0.709, 0.664, 0.622, 0.624, 0.591, 0.559, 0.528,
               0.499, 0.471, 0.371)

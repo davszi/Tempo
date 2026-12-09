@@ -1,7 +1,11 @@
 """Pass chance of a line when today's scheduler makes it due with per-move weights.
 
 Design arithmetic for the direction record (docs/topics/direction/direction.md,
-section 5), not a measurement. Run from the repository root with the app
+section 5), not a measurement. Historical: its output in section 5 is from the run of
+2026-11-26 at 54c6d0c. It runs only at that commit or one like it; the
+catalog was rebuilt on 2026-12-07 (2dc24ce) and the mistake limits and pass
+chance were revised on 2026-12-09, so on the current tree its first assertion
+fails. Run from the repository root with the app
 Python:
 
     python -I docs/topics/direction/evidence/pass_chance_at_due.py

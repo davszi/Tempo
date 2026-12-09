@@ -29,7 +29,7 @@ export function recallNow(line: { stability_days: number | null; last_reviewed_a
 /**
  * Chance a review passes: at most `limit` mistakes among `moves` moves, each recalled with chance
  * `recall` independently, and every missed move retried right with chance `retry` (session grading
- * record, section 11.7; the backend's `p_pass`).
+ * record, section 3.8; the backend's `p_pass`).
  */
 export function passChance(recall: number, moves: number, limit: number, retry: number) {
   let total = 0, ways = 1;

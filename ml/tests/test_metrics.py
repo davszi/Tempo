@@ -17,7 +17,7 @@ from tempo_ml.pass_chance import mistake_limit, p_pass, per_move_target
 def enumerate_pass(r, m, retry=0.5):
     """Reference for short lines: enumerate all 3^M per-move outcomes (right; missed, retry right; missed,
     retry wrong) and add the passing ones: no wrong retry and at most L(M) misses (session grading record,
-    section 11.7)."""
+    section 3.8)."""
     limit = 1 if m <= 8 else 2
     chance = {"right": r, "retried": (1 - r) * retry, "lost": (1 - r) * (1 - retry)}
     total = 0.0
@@ -66,7 +66,7 @@ def test_p_pass_torch_matches_numpy():
 
 
 def test_per_move_target_table_from_record():
-    # session grading record, section 11.7, and backend/tests/test_line_scheduling.py (four decimals)
+    # session grading record, section 3.8, and backend/tests/test_line_scheduling.py (four decimals)
     expected = {1: 0.8000, 2: 0.9000, 3: 0.9332, 4: 0.9499, 6: 0.9665, 8: 0.9749, 10: 0.9791,
                 13: 0.9839, 14: 0.9850, 18: 0.9883}
     for m, r in expected.items():
@@ -91,7 +91,7 @@ def test_true_days_solves_pass_chance(m):
 
 def test_record_example_six_moves():
     # move-recall approaches: C = 0.5, S = 10, 6 moves was due after about 9.1 days under the earlier
-    # limits without retries; with the session grading record's section 11.7 pass chance it is 3.0 days
+    # limits without retries; with the session grading record's section 3.8 pass chance it is 3.0 days
     assert float(true_days(10.0, 6, 0.5)) == pytest.approx(3.00, abs=0.01)
     assert per_move_targets([6, 6]).shape == (2,)
 

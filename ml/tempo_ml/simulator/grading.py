@@ -19,16 +19,16 @@ GOOD = 3
 EASY = 4
 
 # Session grading rule: docs/topics/session-grading/session-grading.md, section 3, with the mistake
-# limits, retries and early ends of section 11 (accepted on 2026-12-09).
+# limits, retries and early ends of sections 3 and 4 (accepted on 2026-12-09).
 CAP_MS = 20000.0          # section 3.3: each timed move is capped at this time
 T_EASY_MS = 1500.0        # section 3.4: fast below this mean
 T_SLOW_MS = 3500.0        # section 3.4: slow above this mean
 T_VERY_SLOW_MS = 8000.0   # section 3.4: very slow above this mean
-RETRY_CHANCE = 0.5        # section 11.7: chance a missed move's own retry is right; not measured
+RETRY_CHANCE = 0.5        # section 3.8: chance a missed move's own retry is right; not measured
 
 
 def mistake_limit(num_moves: int) -> int:
-    """Most first-attempt mistakes a review of this many player moves may have and stay non-Again (section 11.3)."""
+    """Most first-attempt mistakes a review of this many player moves may have and stay non-Again (section 3.2)."""
     return 1 if num_moves <= 8 else 2
 
 

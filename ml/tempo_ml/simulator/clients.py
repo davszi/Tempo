@@ -270,7 +270,7 @@ class SyntheticClient:
         A wrong move is taken back and retried once (``play_move``); every
         attempt's latency counts toward ``total_time_ms``. The review ends at
         once on a second miss or when its mistakes exceed L(M), and is then
-        Again (session grading record, section 11.2); the rest of the line is
+        Again (session grading record, section 4.1); the rest of the line is
         not played. The review is a lapse when its grade is Again. Status is
         ``relearning`` after a lapse, else ``review``.
         """

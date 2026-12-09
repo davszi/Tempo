@@ -171,13 +171,13 @@ other side.
   correctly in the line before count as recalled for the next line. Grading
   of such part-way lines (limit from the whole line, clean prefix only, time
   from the new moves) was accepted by the owner on 2026-12-09:
-  [Session Grading record, section 11.5](../topics/session-grading/session-grading.md#115-part-way-lines-in-a-review-session).
+  [Session Grading record, section 11.5](../topics/session-grading/session-grading.md#43-part-way-lines-in-a-review-session).
 - R21. **No hints.** A wrong move is taken back and the player tries again; no
   arrow and no revealed move during the review. This replaces the app's
   current four review hints. Accepted by the owner on 2026-12-09 with one
   unaided retry per move, Again on a second miss or on an "I don't remember"
   button, and an immediate end over the mistake limit
-  ([Session Grading record, section 11.2](../topics/session-grading/session-grading.md#112-review-behaviour)).
+  ([Session Grading record, section 11.2](../topics/session-grading/session-grading.md#41-review-behaviour)).
 - R22. **Corrections after the review.** After a review ends, the moves the
   player missed are shown with the right move; after a review that ended
   early, the untested rest of the line follows (owner, 2026-12-09).

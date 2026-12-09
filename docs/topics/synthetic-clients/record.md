@@ -254,7 +254,7 @@ simulator run. "Same" means the code computes what sections 2–5 specify.
 | Traits and bounds | Section 3.1: baseline 150–500 ms, $\alpha$ 0.1–0.5, $\sigma > 0$, $\beta \ge 0$, $C > 0$ | `clients.py` lines 33–34 and 57–69 (`ClientTraits`) | Same |
 | Forgetting curve | Section 3.2 | `memory/state.py` lines 17–24 (`retrievability`) | Same |
 | Move recall | Section 3.3: correct with probability $R$ | `recall.py` line 87; one $R$ for every move of the line (`clients.py` lines 287–289) | Same; per-line $R$ is the package's reading |
-| Retry after a wrong move | Section 3.3: retracted and retried | Since 2026-12-09 `recall.py` `play_move`: one retry, right with `RETRY_CHANCE` = 0.5; a wrong retry ends the review as Again, as does a mistake over the limit ([session grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)). Until then: at most five attempts, each right with $R$ | Differs: one retry with a fixed chance instead of retries until right |
+| Retry after a wrong move | Section 3.3: retracted and retried | Since 2026-12-09 `recall.py` `play_move`: one retry, right with `RETRY_CHANCE` = 0.5; a wrong retry ends the review as Again, as does a mistake over the limit ([session grading record, section 4.1](../session-grading/session-grading.md#41-review-behaviour)). Until then: at most five attempts, each right with $R$ | Differs: one retry with a fixed chance instead of retries until right |
 | Move time | Section 3.4 | `recall.py` lines 53–77 (`sample_move_time_ms`) | Same; every attempt draws its own time with the same $R$ and reps |
 | Context multipliers | Section 5, deferred | Not implemented | Deferred in both |
 | Familiarity | Section 3.5: +1, or minus 2 with floor 0 | `memory/state.py` lines 14 and 27–31 (`next_reps`) | Same rule; the lapse is a review graded Again since 2026-11-16 |
@@ -270,7 +270,9 @@ simulator run. "Same" means the code computes what sections 2–5 specify.
 A constructed example for the page, computed with the package's functions
 (`sample_move_time_ms` arithmetic, `calculate_session_grade`,
 `FSRSMemory.update`, `next_reps`); not a simulator run. The draws are chosen,
-not sampled: each first-attempt recall draw $u$ is correct when $u < R$, and
+not sampled: each first-attempt recall draw $u$ is correct when $u < R$, the
+retry since 2026-12-09 when $u <$ `RETRY_CHANCE` = 0.5 (until then when
+$u < R$; 0.31 is right under both, so the example holds under both), and
 each time is the stated quantile $q$ of the balanced profile's time
 distribution (section 3.4).
 
@@ -589,7 +591,7 @@ configured settings, not simulation output or human measurements.
 | Time formula; balanced medians 752 / 1,119 / 1,650 ms and means 790 / 1,187 / 1,762 ms in the three states; baseline 300 ms; 1000 ms per s | Sections 3.4 and 4 |
 | Grade bounds 1.5 s and 3.5 s; mistake limit 1 for 6 moves | Session grading record, section 3; `simulator/grading.py` lines 22–36 |
 | Familiarity +1, minus 2 with floor 0 | Section 3.5 |
-| Worked session: draws 0.42, 0.77, 0.95, 0.31, 0.18, 0.63, 0.55; times 903, 817, 1,145, 1,004, 968, 761, 903 ms; mean 919 ms if clean; total 6,500 ms; accuracy 0.833; $S$ 4 → 10.2 days, $D$ 5 → 6.67, familiarity 2 → 3; five-attempt cap | Section 6, worked session and implementation bullets |
+| Worked session: draws 0.42, 0.77, 0.95, 0.31, 0.18, 0.63, 0.55; times 903, 817, 1,145, 1,004, 968, 761, 903 ms; mean 919 ms if clean; total 6,500 ms; accuracy 0.833; $S$ 4 → 10.2 days, $D$ 5 → 6.67, familiarity 2 → 3; five-attempt cap (until 2026-12-09), one retry at chance 0.5 since | Section 6, worked session and implementation bullets |
 | FSRS first-exposure $S$ 0.21 / 1.29 / 2.31 / 8.30 days and $D$ 6.41 / 5.11 / 2.12 / 1.00; review from $S$ = 4: 1.0 / 10.2 / 14.3 / 23.2 days, $D$ 8.34 / 6.67 / 4.99 / 3.31; weight noise 0.15; 21 weights; $w_{20}$ range 0.1–0.8; one-day floor | Section 7 and its worked example |
 | Multiplicative ×2.83 at $R$ 0.9, ×5.08 at $R$ 0.5, ×3.13 late, lapse ×0.3; FSRS factors ×3.57, ×2.54, ×5.81, ×1.86, ×5.63, ×2.75 and 0.25 (the 1.0-day floor over 4 days); $R$ 0.825 at 8 days | Section 7, worked example (the 0.25 is arithmetic from its table) |
 | Pass rates 58.2% (multiplicative) and 38.4% (FSRS memory); 91 and 82 families | Section 7, from `ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md` and `ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md` |

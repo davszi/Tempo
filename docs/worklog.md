@@ -2,11 +2,59 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Rewrite the pages for Repeating without hints
+
+The records and pages that explained the hints or the limits of 2026-11-16
+as current now describe the rule of 2026-12-09: no hints, one unaided retry
+per move, mistake limits 1 up to 8 moves and 2 from 9, and a pass chance
+that counts a missed move only with a right retry (chance 0.5).
+
+- Session grading: `page.tmpl` rewritten as one tab of nine chapters
+  (rule, review, mistake limits, time, grades, Good with mistakes, pass
+  chance, first rule, next); `page_figures.py` draws Figures 1–9 and the
+  slide faces; the proposal tab and its CSS were removed with the owner's
+  approval; the record's page ledger follows.
+- Move recall: record section 3.3 holds a current table (learnable lines,
+  `R*(M)` 0.9599 to 0.9883) beside the historical one, and sections 1, 2,
+  3.2, 4, 5, 6.1 and 9 are labelled; `approaches.md` notes the revised
+  `p_pass` (6-move example 0.709); `draw_figures.py` reads the current table
+  and redraws its four figures; the page's chapters on why, meaning and
+  target follow.
+- Learning and Repeating: the chapter on the open difference now covers line
+  choice only, with Figure 3 showing a wrong move now and before 2026-12-09.
+  App & Practice record links section 4.1.
+- Direction: page and record name line choice as the one open Repeating
+  decision and the rebuilt catalog's counts; section 5 is labelled
+  historical, and `build_page.py` reads its table instead of rerunning
+  `evidence/pass_chance_at_due.py`, which fails on the current tree since the
+  catalog rebuild of 2026-12-07.
+- Repeating proposal, synthetic players (page and record), home page,
+  project context and the reading index follow the rule.
+
+`synthetic-clients/figures.py` failed on import since the simulator change
+of 2026-12-09 (`DEFAULT_MAX_ATTEMPTS_PER_MOVE` was gone and
+`calculate_session_grade` takes the line length); it now checks the worked
+session against the retry chance and redraws Figure 4.
+
+Checks on 2026-12-09: docsite build, `--check`, `--check-reader` and
+`lint --strict` clean; `--check` of the session-grading, move-recall,
+app-practice, direction, synthetic-clients, catalog, system-architecture,
+weight-space and study generators pass; the backend unittest (98 tests) and
+`npm test` pass. Not fixed here: `learning-redesign/learning_figures.py`
+fails on a line ID the catalog rebuild removed, and
+`fsrs-memory/fsrs_memory_figures.py --check` reports its data stale only
+because the installed py-fsrs is 6.3.3, not the recorded 6.3.2.
+
+With the owner's approval the same day, the finished handoff of the Session
+Grading record (section 11.10) was deleted; section 11 keeps its heading and
+the map of former section numbers, and Git history keeps the handoff at
+`6dd53f8`.
+
 ## 2026-12-09 Review without hints in the app
 
 Steps 4 and 5 of the
 [accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
-built from the [handoff](topics/session-grading/session-grading.md#1110-handoff-for-the-review-flow-and-the-repeating-screen).
+built from the [handoff](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented).
 The owner first chose its three open points in chat, each time the
 recommended option: corrections on every response that ends a review, a
 practice replay only from the result screen, and `review/abandon` kept for
@@ -48,7 +96,7 @@ fix keeps the mounted flag in a ref.
 The owner asked whether an agent in a new chat would have the context for
 steps 4 and 5, then asked to write the handoff into the record. The
 Session Grading record gains
-[section 11.10](topics/session-grading/session-grading.md#1110-handoff-for-the-review-flow-and-the-repeating-screen):
+[section 11.10](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented):
 the deliverable and completion condition, why both steps land together,
 what exists already, three choices left for the owner (the corrections
 contract, what counts as a replay in the same session, the leaving

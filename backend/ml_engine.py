@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 # Session grading rule, from docs/topics/session-grading/session-grading.md (section 3; mistake
-# limits, retries and early ends from section 11, accepted on 2026-12-09).
+# limits, retries and early ends from sections 3 and 4, accepted on 2026-12-09).
 CAP_MS = 20000
 T_EASY_MS = 1500
 T_SLOW_MS = 3500

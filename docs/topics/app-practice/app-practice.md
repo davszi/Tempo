@@ -16,7 +16,7 @@ awaits team feedback before adoption.
 
 The React application in `frontend/` uses the Python HTTP API in `backend/web.py`. It loads the SQLite opening catalog and browser player's repertoire, starts Learning and Repeating sessions, submits moves, and shows the saved schedule and review history. This describes source at `788e06039dd2869b23261dd80ea8fc49367ab33c`, inspected on 2026-11-15; it does not settle product choices left open in [project context](../../PROJECT_CONTEXT.md).
 
-The browser currently lets the player choose a review line, which conflicts with the settled Repeating contract; [unresolved Repeating behavior](#unresolved-repeating-behavior) records the difference and the decision needed. Since 2026-12-09 a review shows no hints: a wrong move gets one unaided retry, and the missed moves are shown after the review ([Session Grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)).
+The browser currently lets the player choose a review line, which conflicts with the settled Repeating contract; [unresolved Repeating behavior](#unresolved-repeating-behavior) records the difference and the decision needed. Since 2026-12-09 a review shows no hints: a wrong move gets one unaided retry, and the missed moves are shown after the review ([Session Grading record, section 11]([Session Grading record, section 4.1](../session-grading/session-grading.md#41-review-behaviour)).
 
 ## Scope and ownership
 
@@ -35,7 +35,8 @@ Zeel owns the React frontend. This merged record owns the app journey, browser s
    holds the rule, its reasons and the deferred simulator follow-up.
 3. Normal Start review asks for the next due line; its saved attempts and final
    grade feed the same shared SQLite history and schedule. Direct-line review
-   and revealed moves remain implemented deviations, as recorded below.
+   remains an implemented deviation, as recorded below; revealed moves were
+   removed on 2026-12-09.
 4. Repertoire/schedule screens fetch the resulting saved dates and recall
    snapshots. [System Architecture](../system-architecture/system-architecture.md#review-scheduling)
    owns selection, timing, grading and FSRS; its
@@ -63,7 +64,7 @@ rule; the API and saved lesson progress still store half-move indices
 - **Dashboard:** due-review actions, unfinished lessons, and a selectable 30-day schedule with overdue lines grouped into today. It displays saved due dates; it does not simulate future reviews or refitting.
 - **Learning:** search by family, variation or ECO code; filter White, Black or all families; open a family to select a learnable variation. Family previews use a shortest catalog line. Only leaf lines can start Learning; [opening catalog structure](../catalog-data/catalog-data.md) owns that rule and distinguishing labels for same-name lines.
 - **Lesson:** the browser automatically uses the family's side. Learning shows an arrow and move notation, accepts click, keyboard and drag interactions, offers promotion pieces, and shows the opponent's reply together with a correct move. Wrong moves leave the position unchanged. Completion marks the line learned and refreshes repertoire data. Related variations are ranked by shared opening plies, then length; the next suggestion is the first unlearned line in that order.
-- **Repeating:** the main Start review action asks the planner for a due line. The browser selects its family's side automatically. Per-line Review and Practise actions also start a chosen repertoire line, including a first review before it is due. Since 2026-12-09 the review shows no hint ([Session Grading record, section 11.2](../session-grading/session-grading.md#112-review-behaviour)): a wrong move shakes the board, is taken back and leaves one more unaided try ("Not this move. One more try."); illegal moves are ignored. A second wrong attempt on the same move, the I don't remember button beside the board, or a mistake over the line's limit ends the review at once as Again. The result card then shows the grade, its reason, each missed move with the right move and, after an early end, the untested rest of the line. Its Play it again as practice action replays the same review as practice ([replays](#review-replays-and-leaving)); after an Again it also offers Learn this line again. The Repeating page's introduction states this rule.
+- **Repeating:** the main Start review action asks the planner for a due line. The browser selects its family's side automatically. Per-line Review and Practise actions also start a chosen repertoire line, including a first review before it is due. Since 2026-12-09 the review shows no hint ([Session Grading record, section 11.2](../session-grading/session-grading.md#41-review-behaviour)): a wrong move shakes the board, is taken back and leaves one more unaided try ("Not this move. One more try."); illegal moves are ignored. A second wrong attempt on the same move, the I don't remember button beside the board, or a mistake over the line's limit ends the review at once as Again. The result card then shows the grade, its reason, each missed move with the right move and, after an early end, the untested rest of the line. Its Play it again as practice action replays the same review as practice ([replays](#review-replays-and-leaving)); after an Again it also offers Learn this line again. The Repeating page's introduction states this rule.
 - **Repertoire:** since 2026-11-17, a grid of the opening families the player has started (a learned line or an unfinished local lesson), in the Learning page's card style: the family's preview board, lines learned out of the family's learnable lines, the weakest current chance to pass, and due, in-progress or next-test chips. Tabs filter families (all, with a due line, all learned lines fresh, with a lesson in progress); search covers family, line names and ECO; side chips filter White or Black. Families with due lines come first, then the soonest next review. Opening a family (`#/repertoire/<encoded family name>`) shows a page laid out like the Learning family page: its line list puts learned lines first (most urgent first, each with its pass-chance bar, "% chance to pass now" and due chip), then lessons in progress, then the family's other lines. The selected item's panel shows, for a learned line, the memory status, Review now or Practise early, Learn again, board, moves, learned/last/next review dates, memory strength and review history; for a lesson, its progress with Continue and Start over; for any other line, Start learning.
 - **Settings:** nine themes and six recoloured Lichess piece sets, with credits. Desktop navigation has a Settings control; mobile navigation includes Settings directly. The current shell has no mobile drawer.
 
@@ -208,7 +209,7 @@ two, capped at the line end, including the opponent's reply.
   before sending UCI with a suffix. Cancel clears that choice. Castling uses
   the king's from/to squares; reconstruction through `chess.js` moves the rook.
 - Input is blocked while a request or promotion choice is pending, while the
-  relearn prompt after the fifth review mistake is shown, and after completion.
+  review's end screen is shown, and after completion.
 
 Since `42a6810` the browser lists the legal moves of the shown position with
 `chess.js` and ignores an illegal attempt without sending it
@@ -305,7 +306,7 @@ the browser behind committed server state; recovery was not exercised here.
 
 ## Memory displays and limits
 
-The repertoire endpoint computes current recall and stability from the saved Py-FSRS card. Both are null before the first review. Recall uses the FSRS-6 forgetting curve with elapsed time in fractional days (`MLEngine.memory`), because Py-FSRS's `get_card_retrievability` counts whole days and showed 100% for the first 24 hours after every review; at whole days the two agree. The endpoint also returns the curve's `decay`, and the browser recomputes each line's recall from its stability and `last_reviewed_at` (`recallNow` in `frontend/src/lib/memory.ts`) whenever its one-minute clock ticks, then turns it into the line's pass chance with the line's `moves` and `mistake_limit` and the top-level `retry_chance` (`passChance`; since 2026-12-09 the formula of the [session grading record, section 11.7](../session-grading/session-grading.md#117-pass-chance-and-scheduling), before it the binomial tail of the [move recall record, section 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)). Since 2026-12-07 rings, bars, "% chance to pass now", the due texts and "Chance to pass before" show that pass chance, not per-move recall, so a line is due when its shown chance reaches 90%. The browser uses scheduled `next_review_at` for due labels and calendar-day countdowns, presents UTC timestamps in the browser's local time zone, and refreshes repertoire data when memory screens open or sessions complete.
+The repertoire endpoint computes current recall and stability from the saved Py-FSRS card. Both are null before the first review. Recall uses the FSRS-6 forgetting curve with elapsed time in fractional days (`MLEngine.memory`), because Py-FSRS's `get_card_retrievability` counts whole days and showed 100% for the first 24 hours after every review; at whole days the two agree. The endpoint also returns the curve's `decay`, and the browser recomputes each line's recall from its stability and `last_reviewed_at` (`recallNow` in `frontend/src/lib/memory.ts`) whenever its one-minute clock ticks, then turns it into the line's pass chance with the line's `moves` and `mistake_limit` and the top-level `retry_chance` (`passChance`; since 2026-12-09 the formula of the [session grading record, section 11.7](../session-grading/session-grading.md#38-pass-chance-and-scheduling), before it the binomial tail of the [move recall record, section 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)). Since 2026-12-07 rings, bars, "% chance to pass now", the due texts and "Chance to pass before" show that pass chance, not per-move recall, so a line is due when its shown chance reaches 90%. The browser uses scheduled `next_review_at` for due labels and calendar-day countdowns, presents UTC timestamps in the browser's local time zone, and refreshes repertoire data when memory screens open or sessions complete.
 
 The UI calls the due-date countdown “days until forgetting.” Its implemented meaning is time until the scheduled review, not time until memory is lost. Do not claim that every due timestamp is the exact instant recall crosses the target: FSRS learning/relearning steps and scheduler settings also affect due dates. The local app passes no custom learning steps or fuzzing settings to Py-FSRS. Exact installed dependency defaults were not inspected in this audit.
 
@@ -339,17 +340,17 @@ Source first checked at `788e060` and rechecked at `54c6d0c` on 2026-11-25 shows
 Options:
 
 - Restore the settled contract: planner selection only for Repeating and retry feedback without revealing the move. Keep line choice and arrows in Learning.
-- Explicitly revise the product contract to permit chosen-line reviews and up to four review hints, documenting the effect on graded review telemetry.
+- Explicitly revise the product contract to permit chosen-line reviews (the first version of this option also permitted up to four review hints, answered on 2026-12-09), documenting the effect on graded review telemetry.
 - Keep strict planner-selected Repeating and design a separate optional guided practice flow, deciding whether its telemetry updates the same schedule.
 
 Recommendation: restore the settled contract unless the user explicitly chooses revised behavior. No source change is made by this documentation pass. The implementation decision and any changed review acceptance checks wait on that answer; no inspected record explicitly supersedes the settled contract. The product to-do requesting direct Repeating access is also in conflict and must be resolved with it.
 
-**Hints answered on 2026-12-09 and implemented the same day.** The owner accepted Repeating without hints: one unaided retry per move, Again on a second miss or on an "I don't remember" button, and the missed moves shown only after the review ([Session Grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)). The review flow and the Repeating screen follow it since 2026-12-09; the hints bullet above describes the code before that. Line selection is not decided by it and stays open.
+**Hints answered on 2026-12-09 and implemented the same day.** The owner accepted Repeating without hints: one unaided retry per move, Again on a second miss or on an "I don't remember" button, and the missed moves shown only after the review ([Session Grading record, section 4.1](../session-grading/session-grading.md#41-review-behaviour) and [section 7.11](../session-grading/session-grading.md#711-the-2026-12-09-revision-repeating-without-hints)). The review flow and the Repeating screen follow it since 2026-12-09; the hints bullet above describes the code before that. Line selection is not decided by it and stays open.
 
 ### Review replays and leaving
 
 On 2026-12-09 the owner chose, in chat, the three points the Session Grading
-record's handoff left open (section 11.10). Each was offered with an
+record's handoff left open (section 11.10, deleted on 2026-12-09). Each was offered with an
 alternative and the agent's recommendation; the owner chose the
 recommendation each time:
 
@@ -367,7 +368,7 @@ recommendation each time:
 - **Leaving.** "Keep abandon + add give-up": `POST /api/review/abandon`
   keeps its name and serves leaving (Again with a pending miss, discarded
   otherwise), and `POST /api/review/give-up` serves the I don't remember
-  button. Known weakness, from section 11.9: leaving after a corrected miss
+  button. Known weakness, from section 6.8: leaving after a corrected miss
   discards the review, so a player can avoid a Hard grade by leaving.
 
 ## Structure

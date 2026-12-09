@@ -32,7 +32,7 @@ MAX_LIMIT = 2  # largest mistake limit (9 or more moves)
 
 def mistake_limit(num_moves):
     """L(M) for a scalar or an array of line lengths; the rule itself is
-    ``simulator.grading.mistake_limit`` (session-grading record, section 11.3)."""
+    ``simulator.grading.mistake_limit`` (session-grading record, section 3.2)."""
     m = np.asarray(num_moves)
     out = np.vectorize(_scalar_limit, otypes=[int])(m) if m.ndim else _scalar_limit(int(m))
     return int(out) if np.ndim(out) == 0 else out

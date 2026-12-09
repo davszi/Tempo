@@ -4,7 +4,7 @@ Owner: docs/topics/synthetic-clients/record.md, sections 3.3 and 3.4.
 
 Recall is per move: in Repeating Mode each repertoire move's first attempt is
 correct with probability R. A wrong move is taken back and retried once, right
-with probability ``RETRY_CHANCE`` (session grading record, section 11.7); a
+with probability ``RETRY_CHANCE`` (session grading record, section 3.8); a
 second miss ends the review as Again. A review passes with at most L(M)
 first-attempt mistakes, each retried right, so its chance is ``p_pass(R, M)``
 (``tempo_ml.pass_chance``).
@@ -30,7 +30,7 @@ from .grading import RETRY_CHANCE
 if TYPE_CHECKING:
     from .clients import ClientTraits
 
-ATTEMPTS_PER_MOVE = 2  # the first attempt and one retry (session grading record, section 11.2)
+ATTEMPTS_PER_MOVE = 2  # the first attempt and one retry (session grading record, section 4.1)
 
 
 @dataclass(frozen=True)

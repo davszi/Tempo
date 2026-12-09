@@ -1,9 +1,10 @@
 """Writes the session grading page (index.md) from page.tmpl and draws its inline SVG figures.
 
 Every number drawn comes from the session grading record, session-grading.md
-(sections 3.2-3.7, 4, 7.1, 8.1-8.3, 8.5 and 9). The page's {{NAME}} markers are
-replaced by the drawings below; the hand-drawn Figures 2, 4 and 5 stay in
-page.tmpl as they are.
+(sections 3.2-3.8, 4, 7.1, 7.10, 8.5, 8.6 and 9) or, for the due intervals
+under the 2026-11-16 rule, from the move-recall record, section 3.3. The
+page's {{NAME}} markers are replaced by the drawings below; the hand-drawn
+Figure 5 (the grade map) stays in page.tmpl as it is.
 
     python docs/topics/session-grading/page_figures.py           # write index.md
     python docs/topics/session-grading/page_figures.py --check   # fail when index.md differs
@@ -84,6 +85,13 @@ def cross(x, y, r, color):
 
 
 def move_dot(x, y, r, kind):
+    if kind == "u":
+        return L(x - r * 0.45, y, x + r * 0.45, y, DIM, 2)
+    if kind == "X":
+        return (C(x, y, r, fill=ALERT, op=0.45, stroke=ALERT, sw=2.5) + C(x, y, r + 4, stroke=ALERT, sw=1.5)
+                + cross(x, y, r, INK))
+    if kind == "?":
+        return C(x, y, r, fill=VIO, op=0.18, stroke=VIO, sw=2) + T(x, y + r * 0.55, "?", r * 1.5, VIO, "middle", 700)
     if kind == "f":
         return C(x, y, r, stroke=DIM, sw=2, dash="4 3")
     if kind == "x":
@@ -100,7 +108,7 @@ def pill(x, y, w, h, grade, size, dim=False):
 REVIEWS = [
     dict(moves="fx" + "t" * 8, note="1 mistake · 8 timed moves at 1000 ms", g1=("k = 1, limit 2", "below the limit"), g2=("mean 1000 ms", "Fast"), grade="Good"),
     dict(moves="fx" + "t" * 8, note="1 mistake · 8 timed moves at 4000 ms", g1=("k = 1, limit 2", "below the limit"), g2=("mean 4000 ms", "Slow"), grade="Hard"),
-    dict(moves="fxxx" + "t" * 6, note="3 mistakes · 6 timed moves at 1000 ms", g1=("k = 3, limit 2", "over the limit"), g2=None, grade="Again"),
+    dict(moves="fxxtx" + "u" * 5, note="3rd mistake at move 5 · the review ends there", g1=("k = 3, limit 2", "over the limit"), g2=None, grade="Again"),
 ]
 
 
@@ -139,10 +147,11 @@ def fig_rule_wide(fid=None):
     b.append(move_dot(30, ly - 6, 9, "t") + T(46, ly, "timed move", 18, SUB))
     b.append(move_dot(196, ly - 6, 9, "x") + T(212, ly, "mistake, not timed", 18, SUB))
     b.append(move_dot(420, ly - 6, 9, "f") + T(436, ly, "first move, not timed", 18, SUB))
-    b.append(T(1042, ly, "limit for 8–12 moves: 2", 18, DIM, "end"))
+    b.append(move_dot(640, ly - 6, 9, "u") + T(656, ly, "not played", 18, SUB))
+    b.append(T(1042, ly, "limit from 9 moves: 2", 18, DIM, "end"))
     label = ("Three reviews of one 10-move line, whose mistake limit is 2. One mistake and a mean of 1000 ms: "
              "below the limit, Fast, Good. One mistake and a mean of 4000 ms: below the limit, Slow, Hard. "
-             "Three mistakes: over the limit, Again, and the time is not used.")
+             "A third mistake at move 5: over the limit, the review ends there as Again, and the time is not used.")
     if fid:
         return svg(W, H, "".join(b), label, fid=fid, title="Three reviews of one 10-move line pass the mistake check, then the time check", desc=label, minw=716)
     return svg(W, H, "".join(b), label, "sg-w")
@@ -167,68 +176,82 @@ def fig_rule_narrow():
         else:
             b.append(T(0, y + 54, "2 · time not used", 14.5, DIM))
     label = ("Three reviews of one 10-move line with limit 2: one mistake and mean 1000 ms is Good; one mistake and "
-             "mean 4000 ms is Hard; three mistakes is Again without looking at time.")
+             "mean 4000 ms is Hard; a third mistake ends the review at move 5 as Again without looking at time.")
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-# ---------------------------------------------------------------- Face 2: Again chance, any mistake vs decided
-ANY9 = [27, 34, 41, 47, 52, 57, 61, 65, 69, 72, 75, 77]
-DEC9 = [27, 5, 8, 11, 15, 4, 5, 7, 9, 11, 3, 4]
-BANDS = [(3, 3, "0"), (4, 7, "1"), (8, 12, "2"), (13, 14, "3")]
+# ---------------------------------------------------------------- Figure 3 / face 3: Again chance at per-move recall 0.9
+# Record section 8.6, part 2 (learnable line lengths of section 3.2).
+AG_LEN = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18]
+AG_NOW = [25, 29, 34, 38, 38, 41, 44, 47, 50, 53, 63]
+AG_SURE = [8, 11, 15, 19, 5, 7, 9, 11, 13, 16, 27]
+AG_1116 = [8, 11, 15, 4, 5, 7, 9, 11, 3, 4, 10]
+AG_BANDS = [(0, 3, "limit 1"), (4, 10, "limit 2")]
 
 
-def again_plot(W, H, x0, x1, y0, y1, fs, small, narrow=False):
+def again_plot(x0, x1, y0, y1, fs, narrow=False):
     b = []
-    n = 12
+    n = len(AG_LEN)
     step = (x1 - x0) / n
-    X = lambda m: x0 + step * (m - 3 + 0.5)
-    Y = lambda v: y1 - (y1 - y0) * v / 80
-    for i, (a, z, lim) in enumerate(BANDS):
-        xa, xz = x0 + step * (a - 3), x0 + step * (z - 2)
-        b.append(R(xa, y0 - (fs * 2.6), xz - xa, y1 - y0 + fs * 2.6, fill="#18202b" if i % 2 == 0 else "#131922"))
-        b.append(T((xa + xz) / 2, y0 - fs * 1.1, lim, fs * 1.25, ACC, "middle", 700))
-    b.append(T(x0 - 6, y0 - fs * 1.1, "limit", small, DIM, "end"))
-    for v in (0, 20, 40, 60, 80):
+    X = lambda i: x0 + step * (i + 0.5)
+    Y = lambda v: y1 - (y1 - y0) * v / 70
+    for k, (a, z, lim) in enumerate(AG_BANDS):
+        xa, xz = x0 + step * a, x0 + step * (z + 1)
+        b.append(R(xa, y0 - fs * 2.2, xz - xa, y1 - y0 + fs * 2.2, fill="#18202b" if k == 0 else "#131922"))
+        b.append(T((xa + xz) / 2, y0 - fs * 0.8, lim, fs, ACC, "middle", 700))
+    for v in (0, 20, 40, 60):
         b.append(L(x0, Y(v), x1, Y(v), LINE, 1))
-        b.append(T(x0 - 6, Y(v) + small * 0.35, f"{v}%", small, DIM, "end"))
-    for m in range(3, 15):
-        if narrow and m % 2 == 0 and m not in (4, 8, 14):
-            pass
-        b.append(T(X(m), y1 + small * 1.4, str(m), small, SUB, "middle"))
-    pts = lambda vals: " ".join(f"{X(m):.1f},{Y(v):.1f}" for m, v in zip(range(3, 15), vals))
-    b.append(f'<polyline points="{pts(ANY9)}" fill="none" stroke="{DIM}" stroke-width="{2.5 if not narrow else 2}" stroke-dasharray="7 6" stroke-linejoin="round"/>')
-    b.append(f'<polyline points="{pts(DEC9)}" fill="none" stroke="{ACC}" stroke-width="{4.5 if not narrow else 3}" stroke-linejoin="round"/>')
-    for m, v in zip(range(3, 15), DEC9):
-        b.append(C(X(m), Y(v), 5 if not narrow else 3.5, fill=ACC))
-    b.append(T(X(14), Y(77) + small * 1.4, "77%", small, SUB, "middle", 700))
-    b.append(T(X(7), Y(15) - small * 0.6, "15%", small, ACC, "middle", 700))
-    b.append(T(X(13), Y(3) - small * 0.7, "3%", small, ACC, "middle", 700))
-    b.append(T(X(3) + (6 if narrow else 0), Y(27) - small * 0.7, "27%", small, ACC, "middle", 700))
+        b.append(T(x0 - 6, Y(v) + fs * 0.35, f"{v}%", fs, DIM, "end"))
+    for i, m in enumerate(AG_LEN):
+        if narrow and m in (11, 13):
+            continue
+        b.append(T(X(i), y1 + fs * 1.4, str(m), fs, SUB, "middle"))
+    pts = lambda vals: " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
+    w = 1 if not narrow else 0.7
+    b.append(f'<polyline points="{pts(AG_1116)}" fill="none" stroke="{DIM}" stroke-width="{n_(2.5 * w)}" stroke-dasharray="7 6" stroke-linejoin="round"/>')
+    b.append(f'<polyline points="{pts(AG_SURE)}" fill="none" stroke="{VIO}" stroke-width="{n_(2.5 * w)}" stroke-dasharray="2 5" stroke-linejoin="round"/>')
+    b.append(f'<polyline points="{pts(AG_NOW)}" fill="none" stroke="{ACC}" stroke-width="{n_(4.5 * w)}" stroke-linejoin="round"/>')
+    for i, v in enumerate(AG_NOW):
+        b.append(C(X(i), Y(v), 5 * w, fill=ACC))
+    for i in (0, 3, 9):
+        b.append(T(X(i), Y(AG_NOW[i]) - fs * 0.7, f"{AG_NOW[i]}%", fs, ACC, "middle", 700))
+    b.append(T(X(3), Y(AG_SURE[3]) - fs * 0.6, f"{AG_SURE[3]}%", fs, VIO, "middle", 700))
+    b.append(T(X(4), Y(AG_SURE[4]) - fs * 0.6, f"{AG_SURE[4]}%", fs, VIO, "middle", 700))
     return b
 
 
-def face_again_wide():
-    W, H = 780, 420
-    b = again_plot(W, H, 70, 770, 86, 352, 19, 19)
-    b.append(T(420, 400, "player moves in the line", 19, DIM, "middle"))
-    b.append(L(72, 16, 112, 16, DIM, 2.5, "7 6") + T(120, 22, "any mistake gives Again (earlier rule)", 19, SUB))
-    b.append(L(470, 16, 510, 16, ACC, 4.5) + T(518, 22, "decided limits", 19, INK, weight=700))
-    label = ("Again chance by line length at per-move recall 0.9. Any mistake gives Again climbs from 27% to 77%; "
-             "the decided limits 0, 1, 2 and 3 keep it between 3% and 15% from 4 moves up.")
+def n_(v):
+    return n(v)
+
+
+def fig_again_wide(fid=None):
+    W, H = 1050, 440
+    b = again_plot(80, 1040, 96, 370, 19)
+    b.append(T(560, 424, "player moves in the line", 19, DIM, "middle"))
+    b.append(L(80, 16, 120, 16, ACC, 4.5) + T(128, 22, "current rule (retry right with chance 0.5)", 19, INK, weight=700))
+    b.append(L(560, 16, 600, 16, VIO, 2.5, "2 5") + T(608, 22, "same limits, retry always right", 19, SUB))
+    b.append(L(80, 46, 120, 46, DIM, 2.5, "7 6") + T(128, 52, "2026-11-16 rule (limits 0/1/2/3, retries until right)", 19, SUB))
+    label = ("Chance that a review is Again at per-move recall 0.9, by line length. Current rule: 25% on 5-move lines, rising to "
+             "38% on 8 and 53% on 14 moves. With the same limits and a retry that is always right: 8% to 19% up to 8 moves, "
+             "5% at 9, where the limit rises to 2. The 2026-11-16 rule stays at or below 15%. Design arithmetic from record "
+             "section 8.6, not a measurement.")
+    if fid:
+        return svg(W, H, "".join(b), label, fid=fid, title="Again chance by line length at per-move recall 0.9, three rules", desc=label, minw=716)
     return svg(W, H, "".join(b), label, "sg-w")
 
 
-def face_again_narrow():
-    W, H = 340, 300
-    b = again_plot(W, H, 40, 336, 64, 236, 14, 14, narrow=True)
-    b.append(T(188, 272, "player moves in the line", 14, DIM, "middle"))
-    b.append(L(0, 10, 26, 10, DIM, 2, "6 5") + T(32, 15, "any mistake gives Again", 14, SUB))
-    b.append(L(190, 10, 216, 10, ACC, 3) + T(222, 15, "decided limits", 14, INK, weight=700))
-    label = "Again chance by line length at recall 0.9: any mistake climbs to 77%; the decided limits stay between 3% and 15% from 4 moves up."
+def fig_again_narrow():
+    W, H = 340, 330
+    b = again_plot(36, 336, 92, 268, 14, narrow=True)
+    b.append(T(186, 318, "player moves in the line", 14, DIM, "middle"))
+    b.append(L(0, 10, 26, 10, ACC, 3) + T(32, 15, "current rule", 14, INK, weight=700))
+    b.append(L(0, 32, 26, 32, VIO, 2, "2 4") + T(32, 37, "same limits, retry always right", 14, SUB))
+    b.append(L(0, 54, 26, 54, DIM, 2, "6 5") + T(32, 59, "2026-11-16 rule", 14, SUB))
+    label = "Again chance at recall 0.9: current rule 25% to 63% by length; with a sure retry 5% to 27%; 2026-11-16 rule at most 15%."
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-# ---------------------------------------------------------------- Figure 3 / face 3: time bands with test vector 14
+# ---------------------------------------------------------------- Figure 4 / face 4: time bands with test vector 4
 LO, HI = 600, 40000
 BANDDEF = [("Fast", LO, 1500, BLUE), ("Normal", 1500, 3500, ACC), ("Slow", 3500, 8000, WARM), ("Very slow", 8000, 20000, ALERT)]
 
@@ -250,7 +273,7 @@ def fig_bands_wide(fid=None, face=False):
     for v, lab in ((1500, "1500 ms"), (3500, "3500 ms"), (8000, "8000 ms"), (20000, "20000 ms cap")):
         b.append(L(X(v), by - 6, X(v), by + bh + 8, INK, 1.5))
         b.append(T(X(v), by + bh + 30, lab, 18, INK, "middle", 700))
-    # test vector 14: 900 (first move), 30000 (capped to 20000), six moves of 1000
+    # test vector 4: 900 (first move), 30000 (capped to 20000), six moves of 1000
     dy = 120
     b.append(C(X(900), dy, 11, stroke=DIM, sw=2, dash="4 3"))
     b.append(T(X(900), dy - 46, "1st move", 18, DIM, "middle"))
@@ -281,11 +304,11 @@ def fig_bands_wide(fid=None, face=False):
     b.append(T(30, yax - 8, "mean time of the timed moves, logarithmic axis", 18, DIM))
     H2 = H if not face else 352
     label = ("The four time bands on a logarithmic axis: Fast below 1500 ms, Normal to 3500 ms, Slow to 8000 ms, "
-             "Very slow above, each move capped at 20000 ms. Test vector 14 on an 8-move line: the first move (900 ms) "
+             "Very slow above, each move capped at 20000 ms. Test vector 4 on an 8-move line: the first move (900 ms) "
              "is not timed, 30000 ms counts as 20000, six moves take 1000 ms; the mean of the 7 timed moves is "
              "3714 ms, Slow, and without mistakes the review is Good.")
     if fid:
-        return svg(W, H2, "".join(b), label, fid=fid, title="The four time bands, with test vector 14 placed on them", desc=label, minw=716)
+        return svg(W, H2, "".join(b), label, fid=fid, title="The four time bands, with test vector 4 placed on them", desc=label, minw=716)
     return svg(W, H2, "".join(b), label, "sg-w")
 
 
@@ -297,8 +320,8 @@ def fig_bands_narrow():
     for name, a, z, col in BANDDEF:
         b.append(R(X(a), by, X(z) - X(a), bh, fill=col, op=0.16, stroke=col, sw=1.2))
         if name == "Very slow":
-            b.append(T((X(a) + X(z)) / 2, by + 22, "Very", 15, INK, "middle", 700))
-            b.append(T((X(a) + X(z)) / 2, by + 38, "slow", 15, INK, "middle", 700))
+            b.append(T((X(a) + X(z)) / 2, by + 21, "Very", 15, INK, "middle", 700))
+            b.append(T((X(a) + X(z)) / 2, by + 41, "slow", 15, INK, "middle", 700))
         else:
             b.append(T((X(a) + X(z)) / 2, by + 31, name, 15, INK, "middle", 700))
     b.append(R(X(20000), by, X(HI) - X(20000), bh, stroke=DIM, sw=1, dash="3 3"))
@@ -319,19 +342,19 @@ def fig_bands_narrow():
     b.append(T(X(20000) - 4, dy + 22, "→ 20000", 14, WARM, "middle"))
     mx = X(3714)
     b.append(L(mx, 30, mx, by + bh, INK, 2.5))
-    b.append(T(4, 16, "Vector 14: mean of 7 timed moves", 14, SUB))
+    b.append(T(4, 16, "Vector 4: mean of 7 timed moves", 14, SUB))
     b.append(T(mx + 6, 44, "3714 ms: Slow", 14.5, INK, weight=700))
     b.append(T(mx + 6, 62, "no mistakes → Good", 14, WARM))
-    label = ("Time bands on a logarithmic axis with test vector 14: first move not timed, 30000 counts as 20000, "
+    label = ("Time bands on a logarithmic axis with test vector 4: first move not timed, 30000 counts as 20000, "
              "six moves of 1000 ms, mean 3714 ms, Slow, Good.")
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-# ---------------------------------------------------------------- Face 4: grade matrix
+# ---------------------------------------------------------------- Face 5: grade matrix
 ROWS = [("No mistakes", "k = 0", ["Easy", "Good", "Good", "Hard"]),
-        ("Below the limit", "0 < k ≤ G(M), 8+ moves", ["Good", "Good", "Hard", "Hard"]),
+        ("Below the limit", "0 < k ≤ G(M), 9+ moves", ["Good", "Good", "Hard", "Hard"]),
         ("At the limit", "k = L(M), k > 0", ["Hard"] * 4),
-        ("Over the limit", "k > L(M)", ["Again"] * 4)]
+        ("Ended early", "over the limit, 2nd miss, gave up", ["Again"] * 4)]
 COLS = [("Fast", "< 1500 ms"), ("Normal", "1500–3500"), ("Slow", "3500–8000"), ("Very slow", "> 8000 ms")]
 
 
@@ -354,8 +377,9 @@ def face_matrix_wide():
             b.append(R(x, y, cw, 72, fill=col, op=0.22 if key else 0.1, stroke=col, sw=3 if key else 1.2, rx=8))
             b.append(T(x + cw / 2, y + 44, g, 23 if key else 21, INK, "middle", 700))
     b.append(R(cx0 - 6, 66 + 2 * 84 - 6, 4 * cw + 3 * gap + 12, 84, stroke=WARM, sw=0, rx=12))
-    label = ("Grade by mistakes and time band. No mistakes: Easy, Good, Good, Hard. Below the limit, only on lines of 8 or more "
-             "moves: Good, Good, Hard, Hard. At the limit: Hard in every band. Over the limit: Again in every band.")
+    label = ("Grade by mistakes and time band. No mistakes: Easy, Good, Good, Hard. Below the limit, only on lines of 9 or more "
+             "moves: Good, Good, Hard, Hard. At the limit: Hard in every band. A review that ended early, over the limit, on a "
+             "second miss or on I don't remember: Again in every band.")
     return svg(W, H, "".join(b), label, "sg-w")
 
 
@@ -376,24 +400,26 @@ def face_matrix_narrow():
             key = (i == 0 and j == 0) or i == 2
             b.append(R(x, y + 24, cw, 44, fill=col, op=0.22 if key else 0.1, stroke=col, sw=2.5 if key else 1, rx=6))
             b.append(T(x + cw / 2, y + 51, g, 15, INK, "middle", 700))
-    label = "Grade by mistakes and time band: only no mistakes and Fast is Easy; at the limit Hard; over the limit Again."
+    label = "Grade by mistakes and time band: only no mistakes and Fast is Easy; at the limit Hard; a review that ended early is Again."
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-# ---------------------------------------------------------------- Face 5: Hard share at recall 0.9
-HS_LEN = [4, 7, 8, 10, 12, 14]
-HS_ANY = [29, 37, 53, 58, 61, 73]
-HS_DEC = [29, 37, 15, 19, 23, 11]
+# ---------------------------------------------------------------- Figure 6 / face 6: Hard share from mistakes
+# Record section 8.6, part 4.
+HS_LEN = [5, 8, 9, 10, 12, 14]
+HS = {0.95: ([10, 14, 16, 18, 20, 21], [10, 14, 2, 2, 2, 3]),
+      0.9: ([16, 19, 24, 24, 25, 24], [16, 19, 4, 5, 6, 6])}
 
 
-def hard_bars(x0, x1, y0, y1, fs, bw, gapin):
+def hard_bars(x0, x1, y0, y1, fs, bw, gapin, r=0.9):
     b = []
-    Y = lambda v: y1 - (y1 - y0) * v / 80
+    anyv, dec = HS[r]
+    Y = lambda v: y1 - (y1 - y0) * v / 30
     step = (x1 - x0) / len(HS_LEN)
-    for v in (0, 20, 40, 60, 80):
+    for v in (0, 10, 20, 30):
         b.append(L(x0, Y(v), x1, Y(v), LINE, 1))
         b.append(T(x0 - 6, Y(v) + fs * 0.35, f"{v}%", fs, DIM, "end"))
-    for i, (m, a, d) in enumerate(zip(HS_LEN, HS_ANY, HS_DEC)):
+    for i, (m, a, d) in enumerate(zip(HS_LEN, anyv, dec)):
         c = x0 + step * (i + 0.5)
         xa, xd = c - bw - gapin / 2, c + gapin / 2
         b.append(R(xa, Y(a), bw, y1 - Y(a), fill=DIM, op=0.55))
@@ -409,9 +435,9 @@ def face_hard_wide():
     b = hard_bars(66, 770, 70, 352, 19, 44, 6)
     b.append(T(418, 402, "player moves in the line", 19, DIM, "middle"))
     b.append(R(66, 8, 18, 14, fill=DIM, op=0.55) + T(92, 21, "any mistake gives at most Hard", 19, SUB))
-    b.append(R(420, 8, 18, 14, fill=ACC, op=0.9) + T(446, 21, "decided: Good up to L(M) − 1", 19, INK, weight=700))
-    label = ("Share of reviews that are Hard because of mistakes at per-move recall 0.9. Equal on 4 and 7 moves (29% and 37%); "
-             "from 8 moves the decided rule gives 11% to 23% where any mistake capped at Hard would give 53% to 73%.")
+    b.append(R(420, 8, 18, 14, fill=ACC, op=0.9) + T(446, 21, "current: Good up to L(M) − 1", 19, INK, weight=700))
+    label = ("Share of reviews that are Hard because of mistakes at per-move recall 0.9. Equal on 5 and 8 moves (16% and 19%); "
+             "from 9 moves the current rule gives 4% to 6% where any mistake capped at Hard would give 24% to 25%.")
     return svg(W, H, "".join(b), label, "sg-w")
 
 
@@ -420,108 +446,139 @@ def face_hard_narrow():
     b = hard_bars(36, 336, 56, 226, 14, 18, 3)
     b.append(T(186, 268, "player moves in the line", 14, DIM, "middle"))
     b.append(R(0, 4, 12, 10, fill=DIM, op=0.55) + T(18, 14, "any mistake: at most Hard", 14, SUB))
-    b.append(R(0, 24, 12, 10, fill=ACC, op=0.9) + T(18, 34, "decided: Good up to L(M) − 1", 14, INK, weight=700))
-    label = "Hard share from mistakes at recall 0.9: 73% against 11% on 14-move lines; equal on 4 and 7 moves."
+    b.append(R(0, 24, 12, 10, fill=ACC, op=0.9) + T(18, 34, "current: Good up to L(M) − 1", 14, INK, weight=700))
+    label = "Hard share from mistakes at recall 0.9: 24% against 6% on 14-move lines; equal on 5 and 8 moves."
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-# ---------------------------------------------------------------- Figure 6 / face 6: hints and limits
-BANDROWS = [("≤ 3 moves", 0, 0), ("4–7 moves", 1, 0), ("8–12 moves", 2, 1), ("13+ moves", 3, 2)]
-
-
-def cell_for(k, L_, G_):
-    if k > L_:
-        return "Again", "Again"
-    if k == L_ and k > 0:
-        return "Hard", "Hard"
-    if k == 0:
-        return "time0", "Easy–Hard"
-    return "timeG", "Good/Hard"
-
-
-def fig_app_wide(fid=None):
+def fig_hard_chapter(fid):
     W, H = 1050, 420
     b = []
-    lx, x0, cw = 0, 214, 136
-    b.append(T(lx, 36, "REPEATING SCREEN", 18, VIO, mono=True, weight=600))
-    b.append(T(lx, 136, "GRADE IF FINISHED", 18, DIM, mono=True))
-    for k in range(6):
-        cx = x0 + k * cw + cw / 2
-        b.append(T(cx, 120, f"{k}", 24, INK, "middle", 700))
-        if 1 <= k <= 4:
-            b.append(R(cx - 56, 14, 112, 52, fill=VIO, op=0.12, stroke=VIO, sw=1.5, rx=8))
-            b.append(f'<path d="M{cx-22} {50} L{cx+12} {26}" stroke="{VIO}" stroke-width="3" fill="none"/><path d="M{cx+18} {22} l-12 2 l6 9z" fill="{VIO}"/>')
-            b.append(T(cx, 86, f"hint {k}", 18, SUB, "middle"))
-        if k == 5:
-            b.append(R(cx - 64, 14, 128, 52, fill=ALERT, op=0.14, stroke=ALERT, sw=2, rx=8))
-            b.append(T(cx, 37, "review ends", 18, INK, "middle", 700))
-            b.append(T(cx, 58, "saved as Again", 18, ALERT, "middle"))
-    for i, (lab, L_, G_) in enumerate(BANDROWS):
-        y = 152 + i * 62
-        b.append(T(lx, y + 33, lab, 19, INK, weight=600))
-        b.append(T(lx + 196, y + 33, f"L = {L_}", 18, DIM, "end"))
-        for k in range(6):
-            x = x0 + k * cw + 4
-            if k == 5:
-                b.append(R(x, y, cw - 8, 52, stroke=DIM, sw=1.2, rx=6, dash="5 4"))
-                b.append(T(x + (cw - 8) / 2, y + 32, "not reached", 18, DIM, "middle"))
-                continue
-            kind, text = cell_for(k, L_, G_)
-            col = {"time0": BLUE, "timeG": ACC, "Hard": WARM, "Again": ALERT}[kind]
-            key = k == 4
-            b.append(R(x, y, cw - 8, 52, fill=col, op=0.2 if key else 0.1, stroke=col, sw=2.5 if key else 1.2, rx=6))
-            b.append(T(x + (cw - 8) / 2, y + 33, text, 19, INK, "middle", 700 if kind in ("Hard", "Again") else None))
-    kx = x0 + 4 * cw + 4
-    b.append(R(kx - 6, 144, cw + 4, 4 * 62 + 4, stroke=ALERT, sw=2.5, rx=10))
-    b.append(T(x0, 412, "Easy–Hard: no mistakes, the time band decides · Good/Hard: below the limit, the time band decides", 18, SUB))
-    label = ("Mistakes 0 to 5 in a Repeating review. The screen shows a hint after each of the first four mistakes and ends the review "
-             "at the fifth, saving it as Again. Under the rule, 4 mistakes are over the limit on every line length "
-             "(limits 0, 1, 2 and 3), so a finished review with 4 mistakes is Again too.")
+    for k, (r, x0, x1) in enumerate(((0.95, 66, 500), (0.9, 600, 1034))):
+        b.append(T(x0, 78, f"Per-move recall {r}", 19, INK, weight=700))
+        b += hard_bars(x0, x1, 104, 352, 17, 24, 4, r)
+        b.append(T((x0 + x1) / 2, 404, "player moves in the line", 17, DIM, "middle"))
+    b.append(R(66, 14, 18, 14, fill=DIM, op=0.55) + T(92, 27, "any mistake gives at most Hard (%)", 18, SUB))
+    b.append(R(600, 14, 18, 14, fill=ACC, op=0.9) + T(626, 27, "current: Good up to L(M) − 1 (%)", 18, INK, weight=700))
+    label = ("Two panels, per-move recall 0.95 and 0.9, retry right with chance 0.5. On 5- and 8-move lines both rules give the "
+             "same Hard share: 10% and 14% at 0.95, 16% and 19% at 0.9. From 9 moves, if any mistake capped the grade at Hard, "
+             "the share would be 16% to 21% at 0.95 and 24% to 25% at 0.9; with Good allowed below the limit it is 2% to 3% "
+             "and 4% to 6%. Design arithmetic from record section 8.6, not a measurement.")
+    return svg(W, H, "".join(b), label, fid=fid, title="Share of reviews that are Hard because of mistakes, under two Good rules", desc=label, minw=716)
+
+
+# ---------------------------------------------------------------- Figure 2 / face 2: how a review ends
+# Record section 3.7, vectors 8, 11, 13 and 14.
+ENDS = [
+    dict(v=8, m=10, moves="fx" + "t" * 8, why="played to the end", what="k = 1, limit 2 · Fast", grade="Good", col=ACC),
+    dict(v=11, m=10, moves="fxxtx" + "u" * 5, why="over the limit", what="3rd mistake at move 5", grade="Again", col=ALERT),
+    dict(v=13, m=9, moves="ftX" + "u" * 6, why="second miss", what="retry of move 3 wrong too", grade="Again", col=ALERT),
+    dict(v=14, m=7, moves="ft?" + "u" * 4, why="I don't remember", what="pressed at move 3", grade="Again", col=VIO),
+]
+
+
+def fig_review_wide(fid=None):
+    W, H = 1050, 470
+    b = []
+    b.append(T(20, 26, "FOUR REVIEWS FROM THE RECORD'S TEST VECTORS", 18, DIM, mono=True))
+    b.append(T(560, 26, "HOW IT ENDED", 18, WARM, mono=True, weight=600))
+    b.append(T(1000, 26, "GRADE", 18, DIM, "middle", mono=True))
+    for i, e in enumerate(ENDS):
+        y = 84 + i * 92
+        for j, k in enumerate(e["moves"]):
+            b.append(move_dot(36 + j * 46, y, 15, k))
+        b.append(T(20, y + 40, f"vector {e['v']} · {e['m']}-move line", 17, SUB))
+        b.append(arrow(486, y, 552, DIM))
+        b.append(R(556, y - 30, 372, 60, fill=e["col"], op=0.08, stroke=e["col"], sw=1.5, rx=8))
+        b.append(T(742, y - 4, e["why"], 21, INK, "middle", 700))
+        b.append(T(742, y + 20, e["what"], 17, SUB, "middle"))
+        b.append(arrow(930, y, 956, DIM))
+        b.append(pill(960, y - 24, 82, 48, e["grade"], 20))
+    y = 432
+    b.append(R(20, y - 30, 1022, 50, fill=ACC, op=0.06, stroke=ACC, sw=1.2, rx=8))
+    b.append(T(531, y, "After any ending: corrections show each missed move, then the moves not played", 19, INK, "middle", 600))
+    label = ("Four reviews from the record's test vectors. A 10-move line with one mistake is played to the end and graded Good. "
+             "A 10-move line with a third mistake at move 5 ends over the limit as Again. On a 9-move line a wrong retry at move 3 "
+             "is a second miss and ends the review as Again. On a 7-move line pressing I don't remember at move 3 ends it as Again. "
+             "After any ending the corrections show the missed moves and then the moves not played.")
     if fid:
-        return svg(W, H, "".join(b), label, fid=fid, title="Hints and the end of a review against the mistake limits", desc=label, minw=716)
+        return svg(W, H, "".join(b), label, fid=fid, title="The four ways a review ends", desc=label, minw=716)
     return svg(W, H, "".join(b), label, "sg-w")
 
 
-def fig_app_narrow():
-    W, H = 340, 400
+def fig_review_narrow():
+    W, H = 340, 452
     b = []
-    lx, cw = 76, 66
-    heads = ["≤ 3", "4–7", "8–12", "13+"]
-    b.append(T(0, 14, "mistakes", 14, DIM))
-    b.append(T(lx + 2 * cw, 14, "moves in the line", 14, DIM, "middle"))
-    for j, h in enumerate(heads):
-        b.append(T(lx + j * cw + cw / 2, 34, h, 14.5, INK, "middle", 700))
-    for k in range(6):
-        y = 46 + k * 56
-        b.append(T(0, y + 22, f"{k}", 16, INK, weight=700))
-        if 1 <= k <= 4:
-            b.append(T(16, y + 22, "hint", 14, VIO))
-        if k == 5:
-            b.append(T(16, y + 22, "ends", 14, ALERT))
-        for j, (lab, L_, G_) in enumerate(BANDROWS):
-            x = lx + j * cw + 2
-            if k == 5:
-                b.append(R(x, y, cw - 4, 46, stroke=DIM, sw=1, rx=5, dash="4 3"))
-                b.append(T(x + (cw - 4) / 2, y + 28, "Again", 14, ALERT, "middle"))
-                continue
-            kind, text = cell_for(k, L_, G_)
-            col = {"time0": BLUE, "timeG": ACC, "Hard": WARM, "Again": ALERT}[kind]
-            key = k == 4
-            b.append(R(x, y, cw - 4, 46, fill=col, op=0.2 if key else 0.1, stroke=col, sw=2 if key else 1, rx=5))
-            if kind == "time0":
-                b.append(T(x + (cw - 4) / 2, y + 20, "Easy to", 14, INK, "middle"))
-                b.append(T(x + (cw - 4) / 2, y + 37, "Hard", 14, INK, "middle"))
-            elif kind == "timeG":
-                b.append(T(x + (cw - 4) / 2, y + 20, "Good", 14, INK, "middle"))
-                b.append(T(x + (cw - 4) / 2, y + 37, "or Hard", 14, INK, "middle"))
-            else:
-                b.append(T(x + (cw - 4) / 2, y + 28, text, 14.5, INK, "middle", 700))
-    b.append(R(lx - 2, 46 + 4 * 56 - 4, 4 * cw + 2, 54, stroke=ALERT, sw=2, rx=7))
-    label = ("Mistakes 0 to 5 against line length: hints after mistakes 1 to 4, the review ends at 5; 4 mistakes are already Again on every line length.")
+    for i, e in enumerate(ENDS):
+        y = 24 + i * 100
+        for j, k in enumerate(e["moves"]):
+            b.append(move_dot(12 + j * 23.5, y, 9.5, k))
+        b.append(pill(254, y + 22, 84, 32, e["grade"], 16))
+        b.append(T(0, y + 36, e["why"], 15, INK, weight=700))
+        b.append(T(0, y + 56, e["what"], 14, SUB))
+    b.append(T(0, 430, "Then the corrections: missed moves,", 14, ACC))
+    b.append(T(0, 448, "then the moves not played.", 14, ACC))
+    label = ("Four reviews: played to the end with one mistake, Good; third mistake at move 5, over the limit, Again; "
+             "wrong retry, second miss, Again; I don't remember, Again. The corrections follow every ending.")
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-# ---------------------------------------------------------------- Figure 7 / face 7: the earlier rule
+# ---------------------------------------------------------------- Figure 7 / face 7: days until due
+# Days for stability S = 10 under the shipped decay: current rule from record section 8.6 (part 5),
+# 2026-11-16 rule from the move-recall record, section 3.3 ("Days (app decay, S = 10)").
+DUE_LEN = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18]
+DUE_1116 = [12.1, 8.9, 7.0, 19.6, 15.5, 12.7, 10.8, 9.3, 18.3, 15.8, 10.1]
+DUE_NOW = [2.89, 2.33, 1.95, 1.68, 1.54, 1.37, 1.23, 1.12, 1.03, 0.95, 0.73]
+
+
+def due_bars(x0, x1, y0, y1, fs, bw, gapin, narrow=False):
+    b = []
+    Y = lambda v: y1 - (y1 - y0) * v / 20
+    step = (x1 - x0) / len(DUE_LEN)
+    for v in (0, 5, 10, 15, 20):
+        b.append(L(x0, Y(v), x1, Y(v), LINE, 1))
+        b.append(T(x0 - 6, Y(v) + fs * 0.35, f"{v}", fs, DIM, "end"))
+    for i, (m, a, d) in enumerate(zip(DUE_LEN, DUE_1116, DUE_NOW)):
+        c = x0 + step * (i + 0.5)
+        xa, xd = c - bw - gapin / 2, c + gapin / 2
+        b.append(R(xa, Y(a), bw, y1 - Y(a), fill=DIM, op=0.55))
+        b.append(R(xd, Y(d), bw, y1 - Y(d), fill=ACC, op=0.9))
+        if not narrow or i in (0, 3, 9):
+            b.append(T(xa + bw / 2, Y(a) - fs * 0.4, f"{a:g}", fs * 0.85, SUB, "middle"))
+        if i in (0, 3, 10):
+            edge = narrow and i == len(DUE_LEN) - 1
+            b.append(T(xd + bw if edge else xd + bw / 2, Y(d) - fs * 0.4, f"{d:g}", fs * 0.85, ACC, "end" if edge else "middle", 700))
+        if not narrow or m not in (11, 13):
+            b.append(T(c, y1 + fs * 1.3, str(m), fs, SUB, "middle"))
+    return b
+
+
+def fig_due_wide(fid=None):
+    W, H = 1050, 420
+    b = due_bars(70, 1040, 70, 352, 18, 30, 4)
+    b.append(T(64, 52, "days", 18, DIM, "end"))
+    b.append(T(555, 404, "player moves in the line", 18, DIM, "middle"))
+    b.append(R(70, 10, 18, 14, fill=DIM, op=0.55) + T(96, 23, "2026-11-16 rule, no retries", 18, SUB))
+    b.append(R(420, 10, 18, 14, fill=ACC, op=0.9) + T(446, 23, "current rule, retry right with chance 0.5", 18, INK, weight=700))
+    label = ("Days until a line is due, for a line with stability 10 days under the shipped decay, with the pass target 0.9. "
+             "Under the 2026-11-16 rule 7.0 to 19.6 days; under the current rule 2.89 days on 5-move lines down to 0.73 days on "
+             "the 18-move line. Design arithmetic, not a measurement.")
+    if fid:
+        return svg(W, H, "".join(b), label, fid=fid, title="Days until a line is due, 2026-11-16 rule against the current rule", desc=label, minw=716)
+    return svg(W, H, "".join(b), label, "sg-w")
+
+
+def fig_due_narrow():
+    W, H = 340, 300
+    b = due_bars(30, 336, 60, 236, 14, 11, 2, narrow=True)
+    b.append(T(186, 282, "player moves in the line", 14, DIM, "middle"))
+    b.append(R(0, 4, 12, 10, fill=DIM, op=0.55) + T(18, 14, "2026-11-16 rule", 14, SUB))
+    b.append(R(0, 24, 12, 10, fill=ACC, op=0.9) + T(18, 34, "current rule (days, S = 10)", 14, INK, weight=700))
+    label = "Days until due at stability 10: 2026-11-16 rule 7.0 to 19.6; current rule 2.89 down to 0.73."
+    return svg(W, H, "".join(b), label, "sg-n")
+
+
+# ---------------------------------------------------------------- Figure 8 / face 8: the first rule
 MIS = [("0", 61.6, ACC), ("1", 24.3, ALERT), ("2", 9.3, ALERT), ("3", 3.3, ALERT), ("4+", 1.5, ALERT)]
 
 
@@ -559,41 +616,41 @@ def face_earlier_wide():
     bb, pos = mistakes_bar(0, 1050, 96, 64, 21)
     b += bb
     a0 = pos[1][0]
-    b.append(T((a0 + 1050) / 2, 62, "38.4%: every one Again under the earlier rule", 21, ALERT, "middle", 700))
+    b.append(T(1046, 62, "38.4%: every one Again under the first rule", 21, ALERT, "end", 700))
     # one mistake: earlier vs decided
     y0 = 250
     b.append(T(0, y0 - 24, "ONE MISTAKE, BY LINE LENGTH", 18, DIM, mono=True))
-    cols = [("3 moves or fewer", 210), ("4–7 moves", 420), ("8–12 moves", 630), ("13 moves or more", 840)]
+    cols = [("5–8 moves", 210), ("9 moves or more", 630)]
     for lab, x in cols:
-        b.append(T(x + 100, y0 + 2, lab, 19, SUB, "middle"))
-    b.append(T(0, y0 + 50, "Earlier rule", 21, INK, weight=700))
-    b.append(T(0, y0 + 116, "Decided rule", 21, INK, weight=700))
+        b.append(T(x + 205, y0 + 2, lab, 19, SUB, "middle"))
+    b.append(T(0, y0 + 50, "First rule", 21, INK, weight=700))
+    b.append(T(0, y0 + 116, "Current rule", 21, INK, weight=700))
     b.append(R(210, y0 + 18, 830, 50, fill=ALERT, op=0.14, stroke=ALERT, sw=2, rx=8))
     b.append(T(625, y0 + 50, "Again on every line", 21, INK, "middle", 700))
-    dec = [("Again", ALERT), ("Hard", WARM), ("Good or Hard by time", ACC), ("Good or Hard by time", ACC)]
+    dec = [("Hard", WARM), ("Good or Hard by time", ACC)]
     for (lab, x), (g, col) in zip(cols, dec):
-        b.append(R(x, y0 + 84, 200, 50, fill=col, op=0.14, stroke=col, sw=2, rx=8))
-        b.append(T(x + 100, y0 + 116, g, 19 if len(g) > 8 else 21, INK, "middle", 700))
-    label = ("Of 123,891 synthetic reviews, 61.6% had no mistake and 38.4% had one or more; the earlier rule made all of "
-             "those Again. One mistake: Again on every line under the earlier rule; under the decided rule Again on 3-move "
-             "lines, Hard on 4 to 7, Good or Hard by time from 8 moves.")
+        b.append(R(x, y0 + 84, 410, 50, fill=col, op=0.14, stroke=col, sw=2, rx=8))
+        b.append(T(x + 205, y0 + 116, g, 21, INK, "middle", 700))
+    label = ("Of 123,891 synthetic reviews, 61.6% had no mistake and 38.4% had one or more; the first rule made all of "
+             "those Again. One mistake: Again on every line under the first rule; under the current rule Hard on lines "
+             "of 5 to 8 moves and Good or Hard by time from 9 moves.")
     return svg(W, H, "".join(b), label, "sg-w")
 
 
 def face_earlier_narrow():
-    W, H = 340, 410
+    W, H = 340, 320
     b = []
     b.append(T(0, 14, "Synthetic reviews by mistakes", 14, DIM))
     bb, pos = mistakes_bar(0, 340, 70, 40, 14, narrow=True)
     b += bb
-    b.append(T(340, 40, "38.4%: all Again (earlier)", 14.5, ALERT, "end", 700))
+    b.append(T(340, 40, "38.4%: all Again (first rule)", 14.5, ALERT, "end", 700))
     b.append(T(0, 130, "2: 9.3% · 3: 3.3% · 4+: 1.5%", 14, SUB))
     b.append(T(340, 130, "1: 24.3%", 14, SUB, "end"))
     y0 = 170
     b.append(T(0, y0, "One mistake, by line length", 14, DIM))
-    b.append(T(150, y0 + 26, "Earlier", 14.5, INK, "middle", 700))
-    b.append(T(272, y0 + 26, "Decided", 14.5, INK, "middle", 700))
-    rows = [("≤ 3 moves", "Again", ALERT), ("4–7 moves", "Hard", WARM), ("8–12 moves", "Good/Hard", ACC), ("13+ moves", "Good/Hard", ACC)]
+    b.append(T(150, y0 + 26, "First rule", 14.5, INK, "middle", 700))
+    b.append(T(272, y0 + 26, "Current", 14.5, INK, "middle", 700))
+    rows = [("5–8 moves", "Hard", WARM), ("9+ moves", "Good/Hard", ACC)]
     for i, (lab, g, col) in enumerate(rows):
         y = y0 + 40 + i * 48
         b.append(T(0, y + 25, lab, 14.5, SUB))
@@ -601,29 +658,29 @@ def face_earlier_narrow():
         b.append(T(150, y + 24, "Again", 14.5, INK, "middle", 700))
         b.append(R(218, y, 120, 38, fill=col, op=0.14, stroke=col, sw=1.5, rx=6))
         b.append(T(278, y + 24, g, 14.5, INK, "middle", 700))
-    label = "Earlier rule: any mistake Again, 38.4% of synthetic reviews. Decided: one mistake is Again, Hard or Good/Hard by line length."
+    label = "First rule: any mistake Again, 38.4% of synthetic reviews. Current: one mistake is Hard on 5 to 8 moves, Good or Hard from 9."
     return svg(W, H, "".join(b), label, "sg-n")
 
 
 def fig_earlier_chapter(fid):
     W, H = 1050, 500
     b = []
-    b.append(T(0, 22, "A · SYNTHETIC REVIEWS BY MISTAKES, GRADED BY THE EARLIER RULE (123,891 REVIEWS)", 18, DIM, mono=True))
+    b.append(T(0, 22, "A · SYNTHETIC REVIEWS BY MISTAKES, GRADED BY THE FIRST RULE (123,891 REVIEWS)", 18, DIM, mono=True))
     bb, pos = mistakes_bar(0, 1050, 96, 60, 20)
     b += bb
     a0 = pos[1][0]
     b.append(T((a0 + 1050) / 2, 62, "38.4%: every one Again", 20, ALERT, "middle", 700))
     y = 292
-    b.append(T(0, y - 26, "B · TIME BOUNDARIES ON ONE LOGARITHMIC AXIS (MS)", 18, DIM, mono=True))
+    b.append(T(0, y - 44, "B · TIME BOUNDARIES ON ONE LOGARITHMIC AXIS (MS)", 18, DIM, mono=True))
     lo, hi = 200, 30000
     X = lambda v: 250 + (log10(v) - log10(lo)) / (log10(hi) - log10(lo)) * (1040 - 250)
-    b.append(T(0, y + 28, "Earlier rule", 20, INK, weight=700))
+    b.append(T(0, y + 28, "First rule", 20, INK, weight=700))
     b.append(T(0, y + 52, "time per move − baseline", 18, DIM))
     for name, a, z, col in (("Easy", lo, 500, BLUE), ("Good", 500, 1800, ACC), ("Hard", 1800, hi, WARM)):
         b.append(R(X(a), y, X(z) - X(a), 48, fill=col, op=0.14, stroke=col, sw=1.2))
         b.append(T((X(a) + X(z)) / 2, y + 31, name, 19, INK, "middle", 700))
     y2 = y + 92
-    b.append(T(0, y2 + 28, "Decided rule", 20, INK, weight=700))
+    b.append(T(0, y2 + 28, "Current rule", 20, INK, weight=700))
     b.append(T(0, y2 + 52, "mean of timed moves", 18, DIM))
     for name, a, z, col in (("Fast", lo, 1500, BLUE), ("Normal", 1500, 3500, ACC), ("Slow", 3500, 8000, WARM), ("Very slow", 8000, 20000, ALERT)):
         b.append(R(X(a), y2, X(z) - X(a), 48, fill=col, op=0.14, stroke=col, sw=1.2))
@@ -634,13 +691,13 @@ def fig_earlier_chapter(fid):
     for v in (1500, 3500, 8000, 20000):
         b.append(T(X(v), y2 + 72, f"{v}", 18, INK, "middle", 700))
     label = ("Panel A: of 123,891 synthetic Repeating reviews, 61.6% had no mistake, 24.3% one, 9.3% two, 3.3% three and 1.5% four "
-             "or more; the earlier rule made all 38.4% with a mistake Again. Panel B: the earlier rule graded the time per move "
-             "minus the baseline with boundaries at 500 and 1,800 ms; the decided rule grades the mean of the timed moves with "
+             "or more; the first rule made all 38.4% with a mistake Again. Panel B: the first rule graded the time per move "
+             "minus the baseline with boundaries at 500 and 1,800 ms; the current rule, as the 2026-11-16 rule did, grades the mean of the timed moves with "
              "boundaries at 1500, 3500 and 8000 ms and a cap at 20000 ms.")
-    return svg(W, H, "".join(b), label, fid=fid, title="What the earlier rule did with mistakes and with time", desc=label, minw=716)
+    return svg(W, H, "".join(b), label, fid=fid, title="What the first rule did with mistakes and with time", desc=label, minw=716)
 
 
-# ---------------------------------------------------------------- Figure 8 / face 8: validation checks on the time axis
+# ---------------------------------------------------------------- Figure 9 / face 9: validation checks on the time axis
 def fig_checks_wide(fid=None):
     W, H = 1050, 410
     X = time_axis(250, 1040)
@@ -653,7 +710,7 @@ def fig_checks_wide(fid=None):
     for v, lab in ((1500, "1500"), (3500, "3500"), (8000, "8000"), (20000, "20000 cap")):
         b.append(L(X(v), by - 8, X(v), by + 56, INK, 1.5))
         b.append(T(X(v), by - 16, lab, 18, INK, "middle", 700))
-    b.append(T(0, by + 28, "Time boundaries (ms)", 19, SUB))
+    b.append(T(4, by + 28, "Time boundaries (ms)", 19, SUB))
     # checks
     def card(x, y, w, n, head, body, col, h=86):
         out = [R(x, y, w, h, fill=col, op=0.08, stroke=col, sw=1.5, rx=8)]
@@ -713,202 +770,27 @@ def fig_checks_narrow():
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-def proposal_tile(x, y, w, h, label, color, detail=None, dashed=False):
-    box = R(x, y, w, h, fill=color, stroke=color, op=0.1, rx=7,
-            dash="5 4" if dashed else None)
-    middle = x + w / 2
-    if detail:
-        return (box + T(middle, y + h / 2 - 2, label, 20, INK, "middle", 700)
-                + T(middle, y + h / 2 + 20, detail, 16, SUB, "middle"))
-    return box + T(middle, y + h / 2 + 6, label, 19, INK, "middle", 600)
-
-
-def proposal_overview():
-    b = [T(12, 27, "THREE REVIEWS OF A NINE-MOVE LINE", 17, DIM, mono=True),
-         T(490, 27, "1 · MISTAKES", 17, WARM, mono=True),
-         T(755, 27, "2 · TIME", 17, ACC, mono=True),
-         T(993, 27, "GRADE", 17, DIM, "middle", mono=True)]
-    rows = [("ftttttttt", "All nine right on the first try", "0 missed", "Clean review", "1.0 s average", "Fast", "Easy"),
-            ("ftxtttttt", "Move 3 took a retry", "1 missed", "At the allowance", "Skip timing", "Accuracy decides", "Hard"),
-            ("ftxtx", "Test stops at move 5", "2 missed", "Over the allowance", "Skip timing", "Review ends", "Again")]
-    for i, (moves, note, count, limit, time, band, grade) in enumerate(rows):
-        y = 88 + 110 * i
-        for j in range(9):
-            x = 26 + 46 * j
-            b.append(move_dot(x, y, 15, moves[j]) if j < len(moves) else L(x-7, y, x+7, y, DIM))
-        b.extend([T(12, y+42, note, 17, SUB), arrow(426, y, 476),
-                  proposal_tile(480, y-32, 206, 64, count, ALERT if grade == "Again" else WARM, limit),
-                  arrow(690, y, 722), proposal_tile(726, y-32, 182, 64, time, ACC if i == 0 else DIM, band, i != 0),
-                  arrow(911, y, 943), pill(946, y-23, 96, 46, grade, 20)])
-    b.append(T(12, 383, "Dashed circle = first turn (untimed)     × = missed position     – = unplayed", 17, SUB))
-    return svg(1050, 400, "".join(b), "Nine moves allow one miss. A clean one-second average earns Easy, one miss earns Hard, and a second miss ends the review as Again.")
-
-
-def proposal_accuracy():
-    from math import comb
-    b = [L(65, 23, 102, 23, DIM, 3, "6 4"), T(111, 29, "Any miss ends the review", 17, SUB),
-         L(375, 23, 413, 23, ACC, 4), T(422, 29, "Proposed allowance", 17, INK, weight=700)]
-    lengths = range(1, 17)
-    x = lambda m: 65 + (m-1)*45
-    y = lambda p: 312-250*p
-    for a, z, limit in [(1,4,0),(5,9,1),(10,14,2),(15,16,3)]:
-        left, right = max(52,x(a)-22), min(758,x(z)+22)
-        b.extend([R(left, 59, right-left, 254, SUB, op=0.035 if limit%2 else 0.075),
-                  T((left+right)/2, 83, str(limit), 24, ACC, "middle", 700)])
-    for pct in range(0, 81, 20):
-        yy = y(pct/100)
-        b.extend([L(53,yy,758,yy,LINE,1), T(48,yy+5,f"{pct}%",15,SUB,"end")])
-    for baseline, color in [(True,DIM),(False,ACC)]:
-        prev = None
-        for m in lengths:
-            limit = 0 if baseline else min(3,m//5)
-            p = sum(comb(m,k)*0.1**k*0.9**(m-k) for k in range(limit+1,m+1))
-            point = (x(m),y(p))
-            if prev:
-                b.append(L(*prev,*point,color,2 if baseline else 4,"6 4" if baseline else None))
-            if not baseline:
-                b.append(C(*point,4.5,ACC))
-            prev = point
-    for m in [1,4,5,9,10,14,15,16]:
-        b.append(T(x(m),339,str(m),15,SUB,"middle"))
-    b.extend([T(410,369,"Player moves in the line",18,SUB,"middle"),
-              T(788,85,"0 → 3",38,ACC,weight=700),T(788,113,"allowed misses",18,SUB),
-              T(788,173,"34%",36,INK,weight=700),T(788,200,"Again on 4 moves",18,SUB),
-              T(788,259,"8%",36,ACC,weight=700),T(788,286,"Again on 5 moves",18,SUB),
-              T(55,399,"Model: each fresh move independently has a 10% chance of a miss. No shared credit.",16,DIM)])
-    return svg(1050,415,"".join(b),"Modeled probability of Again. With independent 10% misses, moving from four to five moves introduces one allowed miss and reduces Again from 34% to 8%.")
-
-
-def proposal_time(checks=False):
-    # Place marks on a logarithmic scale, shared by timing and validation.
-    x = lambda t: 45 + 960 * (log10(t)-log10(400))/(log10(40000)-log10(400))
-    a, edge, cap, end = [x(t) for t in (400,1500,20000,40000)]
-    y = 66 if checks else 215
-    b = []
-    for left,right,label,col in [(a,edge,"Fast",BLUE),(edge,cap,"Normal",ACC),(cap,end,"Capped",DIM)]:
-        b.extend([R(left,y,right-left,60,fill=col,stroke=col,op=.13,dash="4 3" if col==DIM else None),
-                  T((left+right)/2,y+38,label,21,INK,"middle",700)])
-    for value,label in [(edge,"1.5 s"),(cap,"20 s cap")]:
-        b.extend([L(value,y-8,value,y+68,INK),T(value,y-16 if checks else y+91,label,17,INK,"middle",700)])
-    if checks:
-        for left,top,w,title,detail,col,target in [
-            (24,205,280,"1 · Accuracy","Replay 4/5 and 9/10 moves",VIO,None),
-            (361,160,285,"2 · Speed boundary","Test 1,499 and 1,500 ms",ACC,edge),
-            (710,160,313,"3 · Long pauses","Replay 20 s and 30 s turns",WARM,cap),
-            (361,275,285,"4 · Next review","Compare errors after Easy / Good",ACC,None)]:
-            if target is not None:
-                b.extend([L(left+w/2,top,left+w/2,top-17,col),L(left+w/2,top-17,target,top-17,col),varrow(target,top-17,y+61,col)])
-            b.append(proposal_tile(left,top,w,74,title,col,detail))
-        b.append(T(25,390,"Planned checks · collect mouse and touch timings before calibrating the boundary.",17,SUB))
-    else:
-        for j in range(6):
-            b.append(C(46+22*j,49,8,ACC,ACC,1,0.2))
-        b.extend([T(30,82,"Six credited moves",16,SUB), move_dot(241,49,10,"f"),T(194,82,"First fresh turn",16,SUB),
-                  T(30,109,"These seven turns supply no time.",17,DIM),
-                  T(400,62,"Two eligible turns: 1 s and 30 s",21,INK,weight=700),
-                  T(400,92,"Cap the second at 20 s. Mean = (1 + 20) / 2 = 10.5 s.",18,SUB),
-                  T(x(10500)-12,164,"10.5 s → Good",19,ACC,"end",700),
-                  varrow(x(10500),138,y,INK),C(x(30000),144,10,stroke=WARM),
-                  L(cap,144,x(30000)-10,144,WARM),C(cap,144,8,WARM),
-                  T(cap,119,"30 s counts as 20 s",16,WARM,"middle"),
-                  T(45,356,"Clean review · under 1.5 s earns Easy. Exactly 1.5 s or an empty timing sample earns Good.",18,SUB)])
-    return svg(1050,410,"".join(b),"Planned boundary checks for accuracy, timing and next-review outcomes." if checks else "Six shared moves and the first fresh move are untimed. A one-second turn and a thirty-second turn yield a capped mean of 10.5 seconds and Good.")
-
-
-def proposal_matrix():
-    b = []
-    for j, (name, detail) in enumerate([("Fast","< 1.5 s"),("Normal","≥ 1.5 s"),("No timed moves","Fallback")]):
-        cx = 378+253*j
-        b.extend([T(cx,35,name,22,INK,"middle",700),T(cx,60,detail,17,SUB,"middle")])
-    for i, (label, sub, grades) in enumerate([
-            ("Clean finish","0 missed positions",("Easy","Good","Good")),
-            ("Within allowance","1 or more misses",("Hard",)*3),
-            ("Over allowance","Test ends immediately",("Again",)*3),
-            ("Player stops","Chooses “I don’t know”",("Again",)*3)]):
-        y=83+i*76
-        b.extend([T(15,y+26,label,21,INK,weight=700),T(15,y+50,sub,16,SUB)])
-        for j,g in enumerate(grades):
-            b.append(proposal_tile(254+253*j,y,245,64,g,GRADE[g]))
-    return svg(1050,392,"".join(b),"Clean reviews earn Easy when fast and Good otherwise. Passing with any misses earns Hard. Exceeding the allowance or stopping earns Again.")
-
-
-def proposal_shared():
-    b=[R(62,12,20,14,DIM),T(92,25,"Whole line graded",18,SUB),R(322,12,20,14,ACC),T(352,25,"Fresh moves played",18,INK,weight=700)]
-    for v in (0,3,6,9):
-        yy=303-v*22
-        b.extend([L(58,yy,704,yy,LINE,1),T(46,yy+5,str(v),17,SUB,"end")])
-    for j,(name,fresh) in enumerate([("No shared moves",9),("First 3 credited",6),("First 6 credited",3)]):
-        cx=160+217*j
-        for k,(value,col) in enumerate([(9,DIM),(fresh,ACC)]):
-            left=cx-47+50*k
-            b.extend([R(left,303-value*22,43,value*22,col),T(left+21,294-value*22,str(value),19,col,"middle",700)])
-        b.append(T(cx,335,name,16,SUB,"middle"))
-    b.extend([T(750,97,"6 credited",35,ACC,weight=700),T(750,125,"from the previous line",17,SUB),
-              T(750,195,"3 fresh",35,INK,weight=700),T(750,222,"played after the split",17,SUB),
-              T(750,286,"1 miss allowed",26,WARM,weight=700),T(750,313,"across the nine moves",17,SUB),
-              T(58,381,"Only a consecutive first-try prefix carries over. A miss at move 4 leaves six fresh moves.",17,SUB)])
-    return svg(1050,402,"".join(b),"Nine-move examples. Crediting zero, three or six consecutive moves leaves nine, six or three fresh moves. The nine-move allowance stays one.")
-
-
-def proposal_result():
-    b=[T(12,36,"REPEATING SCREEN",17,VIO,mono=True)]
-    for j,(txt,detail,col) in enumerate([("First miss","Count once",VIO),("Retry","Same position",VIO),("Over limit","Save Again",ALERT),("After saving","Show corrections",ACC)]):
-        b.append(proposal_tile(207+208*j,9,198,61,txt,col,detail))
-    b.append(T(13,105,"DISTINCT MISSES",16,DIM,mono=True))
-    for j in range(5):
-        b.append(T(290+166*j,106,str(j),22,INK,"middle",700))
-    for i,name in enumerate(["1–4 moves","5–9 moves","10–14 moves","15+ moves"]):
-        y=123+55*i
-        b.append(T(12,y+31,name,19,INK,weight=700))
-        for misses in range(5):
-            label=("Easy / Good" if not misses else "Hard" if misses<=i else "Save Again" if misses==i+1 else "Unreached")
-            color={"Easy / Good":BLUE,"Hard":WARM,"Save Again":ALERT,"Unreached":DIM}[label]
-            b.append(proposal_tile(211+166*misses,y,157,47,label,color,dashed=label=="Unreached"))
-    b.extend([T(12,373,"Early or due: save one grade and update the schedule. Two consecutive Agains send the line to Learning.",17,SUB)])
-    return svg(1050,394,"".join(b),"Stop on the first, second, third or fourth distinct miss for lengths 1–4, 5–9, 10–14 or 15+. Retries of a missed position do not add another miss.")
-
-
-def proposal_comparison():
-    cases=[("4 moves","1 miss","Hard","Again"),("9 moves","1 miss · fast","Good","Hard"),("9 moves","2 misses","Hard","Again"),("10 moves","2 misses","Hard","Hard")]
-    b=[T(15,31,"FOUR WORKED REVIEWS",17,DIM,mono=True)]
-    for left,width,label,col in [(15,753,"3 grades change",ALERT),(768,251,"1 stays Hard",ACC)]:
-        b.extend([R(left,75,width,59,col,op=.38),T(left+width/2,112,label,21,INK,"middle",700)])
-    b.extend([L(16,60,767,60,ALERT,2),L(16,60,16,69,ALERT,2),L(767,60,767,69,ALERT,2),
-              T(14,270,"Today",20,INK,weight=700),T(14,341,"Proposed",20,INK,weight=700)])
-    for j,(name,detail,old,new) in enumerate(cases):
-        x=173+215*j
-        b.extend([T(x+102,191,name,20,INK,"middle",700),T(x+102,216,detail,17,SUB,"middle"),
-                  proposal_tile(x,236,204,55,old,GRADE[old]),proposal_tile(x,307,204,55,new,GRADE[new])])
-    return svg(1050,383,"".join(b),"Four illustrative cases, not population rates. Hard becomes Again for one miss in four or two in nine. Fast with one miss in nine changes from Good to Hard. Two in ten stays Hard.")
-
-
-
-
 FIGS = {
-    "PROP_OVERVIEW": proposal_overview,
-    "PROP_ACCURACY": proposal_accuracy,
-    "PROP_TIMING": proposal_time,
-    "PROP_GRADES": proposal_matrix,
-    "PROP_SHARED": proposal_shared,
-    "PROP_RESULT": proposal_result,
-    "PROP_COMPARISON": proposal_comparison,
-    "PROP_VALIDATION": lambda: proposal_time(True),
-
     "FIG_RULE": lambda: fig_rule_wide("fig-rule-svg"),
     "FACE_RULE_W": fig_rule_wide,
     "FACE_RULE_N": fig_rule_narrow,
-    "FACE_AGAIN_W": face_again_wide,
-    "FACE_AGAIN_N": face_again_narrow,
+    "FIG_REVIEW": lambda: fig_review_wide("fig-review-svg"),
+    "FACE_REVIEW_W": fig_review_wide,
+    "FACE_REVIEW_N": fig_review_narrow,
+    "FIG_AGAIN": lambda: fig_again_wide("fig-again-svg"),
+    "FACE_AGAIN_W": fig_again_wide,
+    "FACE_AGAIN_N": fig_again_narrow,
     "FIG_BANDS": lambda: fig_bands_wide("fig-bands-svg"),
     "FACE_BANDS_W": lambda: fig_bands_wide(face=True),
     "FACE_BANDS_N": fig_bands_narrow,
     "FACE_MATRIX_W": face_matrix_wide,
     "FACE_MATRIX_N": face_matrix_narrow,
+    "FIG_HARD": lambda: fig_hard_chapter("fig-hard-svg"),
     "FACE_HARD_W": face_hard_wide,
     "FACE_HARD_N": face_hard_narrow,
-    "FIG_APP": lambda: fig_app_wide("fig-relearn-svg"),
-    "FACE_APP_W": fig_app_wide,
-    "FACE_APP_N": fig_app_narrow,
+    "FIG_DUE": lambda: fig_due_wide("fig-due-svg"),
+    "FACE_DUE_W": fig_due_wide,
+    "FACE_DUE_N": fig_due_narrow,
     "FIG_EARLIER": lambda: fig_earlier_chapter("fig-earlier-svg"),
     "FACE_EARLIER_W": face_earlier_wide,
     "FACE_EARLIER_N": face_earlier_narrow,

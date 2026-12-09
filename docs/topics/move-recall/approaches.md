@@ -107,6 +107,13 @@ loss = −[ y · log q + (1 − y) · log(1 − q) ]
 a review without mistakes. The loss compares 1 with
 `q = R^6 + 6 R^5 (1 − R)`.
 
+Since 2026-12-09 `p_pass` counts a missed move only when its one retry is
+right, with chance `r₂ = 0.5`, and uses the limits 1 (up to 8 moves) and 2
+(9 or more): each term carries `((1 − R) · r₂)^k` instead of `(1 − R)^k`
+([move recall record, section 2](move-recall.md#2-terms)). The pass label
+is unchanged, `grade > 1`. The 2026-11-16 experiment trained with the
+formula above; no arm has been retrained under the revision.
+
 **Strengths.**
 
 - Fits the quantity the app schedules on, with the team's definition of a
@@ -169,7 +176,11 @@ the pass label directly.
 
 **Pass chance, worked once.** A 6-move line has the limit `L(6) = 1`. At
 per-move recall `R = 0.9`: no mistake `0.9^6 = 0.531`, exactly one mistake
-`6 · 0.9^5 · 0.1 = 0.354`, so `p_pass(0.9, 6) = 0.886`.
+`6 · 0.9^5 · 0.1 = 0.354`, so `p_pass(0.9, 6) = 0.886`. That is the 2026-11-16 rule. Under the current rule
+a missed move also needs a right retry, so the one-mistake term halves to
+`6 · 0.9^5 · 0.1 · 0.5 = 0.177` and `p_pass(0.9, 6) = 0.709` (0.709 is the
+unrounded 0.531441 + 0.177147)
+([session grading, section 8.6](../session-grading/session-grading.md#86-the-current-rule-in-numbers-design-arithmetic)).
 
 ## 8. Compared with the 2026-11-13 arms A2 and B2
 

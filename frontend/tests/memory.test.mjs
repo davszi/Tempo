@@ -62,7 +62,7 @@ test("pass bands compare with the target", () => {
 });
 
 test("pass chance matches the backend's p_pass at per-move recall 0.9", () => {
-  // Session grading record, section 11.7: limit 1 up to 8 moves, 2 from 9, retry chance 0.5.
+  // Session grading record, section 3.8: limit 1 up to 8 moves, 2 from 9, retry chance 0.5.
   for (const [moves, limit, expected] of [[2, 1, 0.9], [5, 1, 0.755], [8, 1, 0.622], [9, 2, 0.624], [13, 2, 0.499], [18, 2, 0.371]]) {
     assert.ok(Math.abs(passChance(0.9, moves, limit, 0.5) - expected) < 5e-4, `${moves} moves`);
   }

@@ -33,9 +33,9 @@ math = true
 
 <p class="bs-lead">Tempo is a working app with a decided grading rule and a decided meaning of recall; since 2026-12-07 it also schedules with that meaning and shows each line's pass chance, but nothing has yet been measured on people.</p>
 
-The app teaches an opening line with arrows in Learning and tests it without help in Repeating ([Learning and Repeating](learning-and-repeating.html)). Its catalog holds 2,719 lines in 82 families, of which 1,889 are learnable lines and the rest headings that group them ([the opening catalog](opening-catalog.html)). Three recent decisions shape what comes next:
+The app teaches an opening line with arrows in Learning and tests it without help in Repeating ([Learning and Repeating](learning-and-repeating.html)). Its catalog holds 1,962 lines in 72 families, of which 1,243 are learnable lines and the rest headings that group them ([the opening catalog](opening-catalog.html)). Three recent decisions shape what comes next:
 
-- **How a review is graded.** A finished Repeating review becomes Again, Hard, Good or Easy from its number of mistakes and its time per move ([grading a review](session-grading.html)). The app and the simulator both apply this rule.
+- **How a review is graded.** A finished Repeating review becomes Again, Hard, Good or Easy from its number of mistakes and its time per move; since 2026-12-09 it shows no hints, a wrong move gets one retry without help, and a second miss ends the review as Again ([grading a review](session-grading.html)). The app and the simulator both apply this rule.
 - **What FSRS recall means.** FSRS predicts the chance of getting one move right; the chance of passing the whole line is computed from it ([from one move to a line](move-recall.html)). The simulator and the training use this. The app loads weights fitted this way and, since 2026-12-07, makes each line due when its pass chance falls to 0.9 and shows that pass chance.
 - **When the first review comes.** A newly learned line is first reviewed on the player's next day, when the review says something about long-term memory. The app does this; the simulator does not yet.
 
@@ -43,13 +43,13 @@ The app teaches an opening line with arrows in Learning and tests it without hel
 
 <figure id="fig-status">
 <div class="bs-board">
-<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Grading rule in the app and the simulator</b><span>Implemented in <code>52e9535</code>. Its time bands are starting values, not calibrated on people.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Grading rule in the app and the simulator</b><span>Implemented in <code>52e9535</code>, revised to Repeating without hints on 2026-12-09. Its time bands and retry chance are starting values, not calibrated on people.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Per-move recall in the simulator, training and evaluation</b><span>Retrained in the move-recall experiment, on simulated players only.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Done</span><b>First review on the next day, in the app</b><span>Due at 04:00 on the player's next local day; Learning sets no memory.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Per-move scheduling in the app</b><span>Since 2026-12-07 each line is due when its pass chance falls to 0.9; a line moves to this target at its next review.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Which weights ship</b><span>The app loads per-move weights, schedules and shows the pass chance; the team has not chosen the weights. <a href="#match">Make the app match</a>.</span></div>
 <div class="bs-row"><span class="bs-state bs-off">Parked</span><b>First review on the next day, in the simulator and training</b><span>Deferred by the owner. Reopens when the owner gives the go-ahead. <a href="#first-review">First-review timing</a>.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Hints and the player's choice of line in Repeating</b><span>Both depart from the settled behaviour; the owner decides. <a href="#decide">Decisions</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The player's choice of line in Repeating</b><span>Departs from the settled behaviour; the owner decides. Hints were removed on 2026-12-09. <a href="#decide">Decisions</a>.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Side labels of opening families</b><span>Answered for the backend, pending team confirmation. <a href="#sides">Side labels</a>.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Evidence from people</b><span>Time bands, the pass-chance model and the synthetic players are untested on people. <a href="#evidence">Evidence</a>.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Personal weights from a small network</b><span>A proposal, not accepted; no run and no budget. <a href="#proposals">Proposals</a>.</span></div>
@@ -76,7 +76,7 @@ The app teaches an opening line with arrows in Learning and tests it without hel
 </ul></div>
 <div class="dr-lanes">
 <div class="dr-lane"><b>Make the app match the decided model</b><ul><li>Which weights ship</li><li>First review on the next day in the simulator</li></ul><div class="dr-wait">The team's choice of weights; the owner's go-ahead</div></div>
-<div class="dr-lane"><b>Decisions for the owner and team</b><ul><li>Hints and chosen lines in Repeating</li><li>Side labels of opening families</li></ul><div class="dr-wait">The owner's choice among three options; team confirmation</div></div>
+<div class="dr-lane"><b>Decisions for the owner and team</b><ul><li>Chosen lines in Repeating</li><li>Side labels of opening families</li></ul><div class="dr-wait">The owner's choice among three options; team confirmation</div></div>
 <div class="dr-lane"><b>Evidence still missing</b><ul><li>Time bands, pass-chance model, player realism</li><li>Whether better predictions save reviews</li></ul><div class="dr-wait is-data">Review data from people; an agreed protocol</div></div>
 <div class="dr-lane"><b>Proposals</b><ul><li>Personal FSRS weights from a small network</li></ul><div class="dr-wait is-held">Acceptance, three prerequisites and a budget</div></div>
 </div>
@@ -98,7 +98,7 @@ Code is the last step of each direction, never the first. The per-move scheduler
 <tbody>
 <tr><td><a href="#scheduler">Per-move scheduler with the shipped weights</a></td><td>The team's choice of weights</td><td><a href="move-recall-record.html#6-implementation-targets">Move recall, sections 6 and 7.4</a></td></tr>
 <tr><td><a href="#first-review">First review on the next day, in the simulator</a></td><td>The owner's go-ahead, then new data and retraining</td><td><a href="{{FRT}}#open-questions">First review timing</a></td></tr>
-<tr><td><a href="#repeating">Hints and chosen lines in Repeating</a></td><td>The owner's choice among three options</td><td><a href="app-practice-record.html#unresolved-repeating-behavior">App &amp; Practice</a></td></tr>
+<tr><td><a href="#repeating">Chosen lines in Repeating</a></td><td>The owner's choice among three options</td><td><a href="app-practice-record.html#unresolved-repeating-behavior">App &amp; Practice</a></td></tr>
 <tr><td><a href="#sides">Side labels of opening families</a></td><td>Team confirmation</td><td><a href="catalog-provenance.html#open-questions">Opening library questions</a></td></tr>
 <tr><td><a href="#time-bands">Time bands, pass-chance model, player realism</a></td><td>Review data from people, with line length, mistakes and times exported</td><td><a href="session-grading-record.html#9-validation-plan">Session grading 9</a>, <a href="move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews">move recall 7.3</a>, <a href="synthetic-clients-record.html#8-simulator-app-and-accepted-specification">synthetic players 8</a></td></tr>
 <tr><td><a href="#mismatch">Move recall against whole-line recall</a></td><td>A control run and a recorded closure</td><td><a href="{{RTM}}#investigation-and-closure">Recall-target mismatch</a></td></tr>
@@ -138,15 +138,15 @@ Code is the last step of each direction, never the first. The per-move scheduler
 
 ### Per-move scheduler with the shipped weights {#scheduler}
 
-In the decided model FSRS predicts $R$, the chance of getting one move right. A line of $M$ moves passes when it has at most $L(M)$ mistakes, so its pass chance $p_\text{pass}(R, M)$ follows from $R$ and the length ([from one move to a line](move-recall.html)). A line is due when that pass chance falls to 0.9. Weights fitted this way and this scheduler are meant to ship together.
+In the decided model FSRS predicts $R$, the chance of getting one move right. A line of $M$ moves passes when it has at most $L(M)$ mistakes and each missed move is put right on its one retry, so its pass chance $p_\text{pass}(R, M)$ follows from $R$ and the length ([from one move to a line](move-recall.html)). A line is due when that pass chance falls to 0.9. Weights fitted this way and this scheduler are meant to ship together.
 
-Since commit `fd3fe89` the web and terminal demos load the per-move A1c-pass fit of the move-recall experiment as `backend/fitted_global.csv`; a check for this page found the file's 21 values equal to that run's output. Until 2026-12-07 the scheduler made a line due when $R$ itself fell to 0.9. [Figure 2](#fig-pass-at-due) shows what that meant: at the moment a line became due, its pass chance was $p_\text{pass}(0.9, M)$, which swings with the length. A 3-move line allows no mistake, so it waited until $0.9^3 = 0.729$. A 14-move line allows three mistakes and was due at 0.956, earlier than needed. Lengths 3, 6, 7 and 12 fell below 0.9 before they were due; they hold 722 of the 1,889 learnable lines (38.2%), the lines no other catalog line extends and the only ones a player can learn and review. The highest value was 0.966 at 13 moves.
+Since commit `fd3fe89` the web and terminal demos load the per-move A1c-pass fit of the move-recall experiment as `backend/fitted_global.csv`; a check for this page found the file's 21 values equal to that run's output. Until 2026-12-07 the scheduler made a line due when $R$ itself fell to 0.9. [Figure 2](#fig-pass-at-due) shows what that meant: at the moment a line became due, its pass chance was $p_\text{pass}(0.9, M)$, which swings with the length. A 3-move line allows no mistake, so it waited until $0.9^3 = 0.729$. A 14-move line allows three mistakes and was due at 0.956, earlier than needed. Lengths 3, 6, 7 and 12 fell below 0.9 before they were due; they hold 722 of the 1,889 learnable lines (38.2%), the lines no other catalog line extends and the only ones a player can learn and review. The highest value was 0.966 at 13 moves. These numbers use the mistake limits of 2026-11-16 and the catalog before its rebuild on 2026-12-07; they describe the scheduler as it was, and are not recomputed.
 
 Since 2026-12-07 each review passes its number of player moves $M$ to the scheduler: White counts the odd plies of the line, Black the even plies and Both every ply, for the side chosen in that review. The review is scheduled with a copy of the scheduler whose target is $R^*(M)$, the recall of one move at which a line of $M$ moves passes with a chance of 0.9, so every length becomes due at the dashed line of Figure 2. Stability and difficulty are unchanged; only the due date moves. Due dates already stored are not recomputed, so a line reaches its own target at its next review ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)).
 
 <figure class="dr-fig" id="fig-pass-at-due">
 {{plot_fig}}{{plot_tall}}
-<figcaption><strong>Figure 2.</strong> Pass chance of a line when the app's scheduler made it due until 2026-12-07, by line length, against the decided target of 0.9 (dashed), which the app has used since. Orange points fall below the target, so those lines were reviewed late; violet points were reviewed early. Grey bars count the learnable catalog lines of each length, read from the demo database. Design arithmetic from the <a href="direction-record.html#5-pass-chance-when-todays-scheduler-makes-a-line-due">direction record, section 5</a>, computed with the project's reference <code>pass_chance.py</code>; it assumes independent moves and ignores rounding to whole days. Drawn in this page's source.</figcaption>
+<figcaption><strong>Figure 2.</strong> Pass chance of a line when the app's scheduler made it due until 2026-12-07, by line length, against the decided target of 0.9 (dashed), which the app has used since. Orange points fall below the target, so those lines were reviewed late; violet points were reviewed early. Grey bars count the learnable catalog lines of each length, read from the demo database. Design arithmetic from the <a href="direction-record.html#5-pass-chance-when-todays-scheduler-makes-a-line-due">direction record, section 5</a>, computed on 2026-11-26 with the project's reference <code>pass_chance.py</code> under the mistake limits of 2026-11-16 and the catalog of that date; it assumes independent moves and ignores rounding to whole days. Drawn in this page's source.</figcaption>
 </figure>
 
 <div class="dr-kns">
@@ -182,7 +182,7 @@ The app and the simulator now start a line's memory in different ways, as [Figur
 
 <!-- slide -->
 <p class="slide-eyebrow">Decisions for the owner</p>
-<p class="slide-title">Repeating lets the player pick the line and see the move; the owner decides whether that stays</p>
+<p class="slide-title">Repeating lets the player pick the line; the owner decides whether that stays</p>
 <div class="slide-main dr-face-main">
 <div class="dr-opts" role="table" aria-label="Today's Repeating behaviour and the three options, compared factor by factor">
 <div class="dr-h dr-corner" role="columnheader"></div>
@@ -196,32 +196,32 @@ The app and the simulator now start a line's memory in different ways, as [Figur
 <div class="dr-c" data-opt="Revise">The planner or the player</div>
 <div class="dr-c" data-opt="Separate practice">The planner only, in Repeating</div>
 <div class="dr-f" role="rowheader">After a mistake</div>
-<div class="dr-c is-today" data-opt="Today">An arrow shows the move, up to four times; a fifth mistake ends the review as Again</div>
-<div class="dr-c is-rec" data-opt="Restore (recommended)">Try again; the move is not shown</div>
-<div class="dr-c" data-opt="Revise">A hint is allowed</div>
-<div class="dr-c" data-opt="Separate practice">Try again; the move is not shown</div>
-<div class="dr-f" role="rowheader">Chosen, helped play</div>
+<div class="dr-c is-today" data-opt="Today">One retry; the move is not shown (decided on 2026-12-09)</div>
+<div class="dr-c is-rec" data-opt="Restore (recommended)">One retry; the move is not shown</div>
+<div class="dr-c" data-opt="Revise">One retry; the move is not shown</div>
+<div class="dr-c" data-opt="Separate practice">One retry; the move is not shown</div>
+<div class="dr-f" role="rowheader">Play on a chosen line</div>
 <div class="dr-c is-today" data-opt="Today">Inside Repeating</div>
 <div class="dr-c is-rec" data-opt="Restore (recommended)">In Learning only</div>
 <div class="dr-c" data-opt="Revise">Inside Repeating</div>
 <div class="dr-c" data-opt="Separate practice">In a new optional practice flow</div>
 <div class="dr-f" role="rowheader">Effect on the schedule</div>
-<div class="dr-c is-today" data-opt="Today">Chosen and helped reviews are graded and scheduled like any other</div>
-<div class="dr-c is-rec" data-opt="Restore (recommended)">Only planner-chosen reviews without help</div>
-<div class="dr-c" data-opt="Revise">Chosen and helped reviews count; their effect on review data is documented</div>
+<div class="dr-c is-today" data-opt="Today">Chosen reviews are graded and scheduled like any other</div>
+<div class="dr-c is-rec" data-opt="Restore (recommended)">Only planner-chosen reviews</div>
+<div class="dr-c" data-opt="Revise">Chosen reviews count; their effect on review data is documented</div>
 <div class="dr-c" data-opt="Separate practice">To decide: whether practice changes the schedule</div>
 </div>
 </div>
-<p class="slide-scope">Options and recommendation from the App &amp; Practice record · no option is chosen yet · side labels and smaller choices follow in the chapter</p>
+<p class="slide-scope">Options and recommendation from the App &amp; Practice record · no option on line choice is chosen yet · hints answered on 2026-12-09 · side labels follow in the chapter</p>
 <!-- /slide -->
 
 ## Two product questions wait on the owner, and smaller choices on the team
 
-<p class="bs-lead">Repeating today departs from the settled behaviour in two ways and the owner has to choose whether to restore or revise it; the side labels of opening families wait on team confirmation.</p>
+<p class="bs-lead">Repeating today departs from the settled behaviour in one way, the player's choice of line, and the owner has to choose whether to restore or revise it; the side labels of opening families wait on team confirmation.</p>
 
-### Hints and the player's choice of line in Repeating {#repeating}
+### The player's choice of line in Repeating {#repeating}
 
-The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player tries again ([Learning and Repeating](learning-and-repeating.html)). The app departs from it twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And until 2026-12-09, after each mistake in Repeating the app showed the expected move as an arrow, up to four times; since then it shows none, as the owner decided. One guard exists since 2026-11-17: a line that has not had its first review cannot be reviewed early and goes to practice without hints instead.
+The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player gets one retry without help ([Learning and Repeating](learning-and-repeating.html)). The app departs from it once; until 2026-12-09 it departed twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And until 2026-12-09, after each mistake in Repeating the app showed the expected move as an arrow, up to four times; since then it shows none, as the owner decided. One guard exists since 2026-11-17: a line that has not had its first review cannot be reviewed early and goes to practice without hints instead.
 
 The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-options).
 
@@ -231,18 +231,18 @@ The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-o
 <thead><tr><th></th><th>Today</th><th>Restore the settled rules (recommended)</th><th>Revise the rules</th><th>Add separate guided practice</th></tr></thead>
 <tbody>
 <tr><th>Who picks the line</th><td>The planner, or the player from the opening, repertoire and schedule pages</td><td>The planner only</td><td>The planner or the player</td><td>The planner only, in Repeating</td></tr>
-<tr><th>After a mistake</th><td>An arrow shows the move, up to four times; a fifth mistake ends the review as Again</td><td>Try again; the move is not shown</td><td>A hint is allowed</td><td>Try again; the move is not shown</td></tr>
-<tr><th>Chosen, helped play</th><td>Inside Repeating</td><td>In Learning only</td><td>Inside Repeating</td><td>In a new optional practice flow</td></tr>
-<tr><th>Effect on the schedule</th><td>Chosen and helped reviews are graded and scheduled like any other</td><td>Only planner-chosen reviews without help</td><td>Chosen and helped reviews count; their effect on review data is documented</td><td>To decide: whether practice changes the schedule</td></tr>
+<tr><th>After a mistake</th><td>One retry; the move is not shown (decided on 2026-12-09)</td><td>One retry; the move is not shown</td><td>One retry; the move is not shown</td><td>One retry; the move is not shown</td></tr>
+<tr><th>Play on a chosen line</th><td>Inside Repeating</td><td>In Learning only</td><td>Inside Repeating</td><td>In a new optional practice flow</td></tr>
+<tr><th>Effect on the schedule</th><td>Chosen reviews are graded and scheduled like any other</td><td>Only planner-chosen reviews</td><td>Chosen reviews count; their effect on review data is documented</td><td>To decide: whether practice changes the schedule</td></tr>
 </tbody>
 </table>
 </div>
-<figcaption><strong>Table 2.</strong> Today's Repeating behaviour and the three options of the <a href="app-practice-record.html#unresolved-repeating-behavior">App &amp; Practice record</a>, compared factor by factor. The record recommends restoring the settled rules unless the owner explicitly chooses otherwise.</figcaption>
+<figcaption><strong>Table 2.</strong> Today's Repeating behaviour and the three options of the <a href="app-practice-record.html#unresolved-repeating-behavior">App &amp; Practice record</a>, compared factor by factor. The record recommends restoring the settled rules unless the owner explicitly chooses otherwise. Until 2026-12-09 the options also differed after a mistake: the app showed the move as an arrow up to four times, and the revise option allowed a hint.</figcaption>
 </figure>
 
 <div class="dr-kns">
-<div class="is-known"><span>Known</span><p>Both departures are in the source. No record supersedes the settled rules. The backlog's request for direct review access conflicts with them too (<a href="{{PB}}#5-repertoire-access">product backlog 5</a>).</p></div>
-<div class="is-unknown"><span>Not known</span><p>The owner's choice on line selection. Hints were answered on 2026-12-09: Repeating has none, with one unaided retry per move, built on 2026-12-09 (<a href="session-grading-record.html#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented">session grading 11</a>). The current grading rule does not depend on it: mistaken moves are not timed, so copying a hint does not change the time per move (<a href="session-grading-record.html#41-hints-after-mistakes">session grading 4.1</a>).</p></div>
+<div class="is-known"><span>Known</span><p>The departure is in the source. No record supersedes the settled rules. The backlog's request for direct review access conflicts with them too (<a href="{{PB}}#5-repertoire-access">product backlog 5</a>).</p></div>
+<div class="is-unknown"><span>Not known</span><p>The owner's choice on line selection. Hints were answered on 2026-12-09: Repeating has none, with one unaided retry per move, built the same day (<a href="session-grading-record.html#41-review-behaviour">session grading 4.1</a>).</p></div>
 <div class="is-settle"><span>What would settle it</span><p>The owner's decision; then the source change it implies and new acceptance checks for reviews.</p></div>
 </div>
 

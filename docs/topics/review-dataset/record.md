@@ -49,7 +49,7 @@ start and finish. One repertoire move contributes its failed attempts and
 its final attempt; accuracy still counts only the first attempt. Since
 2026-12-09 a simulated review ends at a second miss or over the mistake
 limit, and `accuracy` is then taken over the moves played
-([session grading record, section 11.9](../session-grading/session-grading.md#119-implementation-targets-and-what-is-not-done)).
+([session grading record, section 11.9](../session-grading/session-grading.md#5-implementation-targets)).
 `new` and `learning` rows have perfect guided accuracy and are graded by
 latency, but are excluded from training loss. Unassisted rows with
 `t_days < 1` also update model state without contributing to the loss.

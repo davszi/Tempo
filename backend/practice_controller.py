@@ -160,7 +160,7 @@ class PracticeController:
             return self._open_line(player_id, line_id, "repeating", row["family_side"])
 
     def abandon_review(self, player_id, session_id):
-        """Close a review the player leaves (grading record, section 11.6).
+        """Close a review the player leaves (grading record, section 4.2).
 
         A review left while a wrong attempt waits for its retry is graded Again; any other review, and any
         practice replay, is discarded without a grade.
@@ -330,7 +330,7 @@ class PracticeController:
                     )
                 if not correct:
                     # One unaided retry per move; a second miss, or a miss over the limit, ends the review
-                    # (grading record, section 11.2). The browser is not told the expected move until the end.
+                    # (grading record, section 4.1). The browser is not told the expected move until the end.
                     misses = session.misses.setdefault(move_index, [])
                     misses.append(move_uci)
                     limit = mistake_limit(player_moves(len(session.moves), session.side))

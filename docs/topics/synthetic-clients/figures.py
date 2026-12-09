@@ -34,12 +34,12 @@ sys.path.insert(0, str(ROOT / ".docs-kit" / "tooling"))
 
 from figure_themes import palette, variant_path  # noqa: E402
 from tempo_ml.simulator.clients import ARCHETYPES  # noqa: E402
-from tempo_ml.simulator.grading import (T_EASY_MS, T_SLOW_MS, calculate_session_grade,  # noqa: E402
-                                        mistake_limit)
+from tempo_ml.simulator.grading import (RETRY_CHANCE, T_EASY_MS, T_SLOW_MS,  # noqa: E402
+                                        calculate_session_grade, mistake_limit)
 from tempo_ml.simulator.memory.fsrs import FSRSMemory  # noqa: E402
 from tempo_ml.simulator.memory.state import next_reps, retrievability  # noqa: E402
 from tempo_ml.simulator.practice import INTERVAL_FACTOR, GenerationConfig  # noqa: E402
-from tempo_ml.simulator.recall import (DEFAULT_MAX_ATTEMPTS_PER_MOVE, cognitive_strain,  # noqa: E402
+from tempo_ml.simulator.recall import (ATTEMPTS_PER_MOVE, cognitive_strain,  # noqa: E402
                                        practice_multiplier)
 
 SCRIPT = "docs/topics/synthetic-clients/figures.py"
@@ -62,7 +62,7 @@ def check(value, expected, digits):
 
 PROFILES = [("blitzer", "Fast", "Impulsive"), ("balanced", "Balanced", "Average"), ("diligent", "Diligent", "Deliberate")]
 BAL = ARCHETYPES["balanced"]
-assert DEFAULT_MAX_ATTEMPTS_PER_MOVE == 5
+assert (ATTEMPTS_PER_MOVE, RETRY_CHANCE) == (2, 0.5)  # one retry since 2026-12-09 (session grading 4.1)
 assert (T_EASY_MS, T_SLOW_MS) == (1500.0, 3500.0)
 
 
@@ -116,15 +116,18 @@ check(SESSION_R, 0.9, 9)
 SESSION_N = 2
 SESSION_DRAWS = [  # (move, u, quantile) per attempt, record section 6
     (1, 0.42, 0.50), (2, 0.77, 0.35), (3, 0.95, 0.80), (3, 0.31, 0.65), (4, 0.18, 0.60), (5, 0.63, 0.25), (6, 0.55, 0.50)]
-SESSION = [(m, u, u < SESSION_R, time_quantile(BAL, q, SESSION_R, SESSION_N)) for m, u, q in SESSION_DRAWS]
+# A first attempt is right when u < R; the one retry, since 2026-12-09, when u < RETRY_CHANCE.
+THRESH = [RETRY_CHANCE if i and SESSION_DRAWS[i - 1][0] == m else SESSION_R for i, (m, _, _) in enumerate(SESSION_DRAWS)]
+SESSION = [(m, u, u < th, time_quantile(BAL, q, SESSION_R, SESSION_N)) for (m, u, q), th in zip(SESSION_DRAWS, THRESH)]
+assert [a[2] for a in SESSION] == [True, True, False, True, True, True, True]
 for (_, _, _, t), stated in zip(SESSION, [903, 817, 1145, 1004, 968, 761, 903]):
     check(t, stated, 0)
 FIRST = [a for i, a in enumerate(SESSION) if i == 0 or SESSION[i - 1][0] != a[0]]
-SESSION_GRADE = calculate_session_grade([a[2] for a in FIRST], [a[3] for a in FIRST])
+SESSION_GRADE = calculate_session_grade([a[2] for a in FIRST], [a[3] for a in FIRST], 6)
 assert SESSION_GRADE == 2 and mistake_limit(6) == 1
 CLEAN_MEAN = sum(a[3] for a in FIRST[1:]) / 5
 check(CLEAN_MEAN, 919, 0)
-assert calculate_session_grade([True] * 6, [a[3] for a in FIRST]) == 4
+assert calculate_session_grade([True] * 6, [a[3] for a in FIRST], 6) == 4
 check(sum(a[3] for a in SESSION), 6500, 0)
 DEFAULT_MEMORY = FSRSMemory.default(BAL.C)
 S_HARD, D_HARD = DEFAULT_MEMORY.update(4.0, 5.0, 4.0, SESSION_R, 2)
@@ -532,7 +535,8 @@ def latency(c, narrow, face=False):
 # ---- Figure 4: one review, move by move
 
 SESSION_ALT = ("One constructed review of a 6-move line at R 0.9 by the balanced profile: each move's recall draw and "
-               "time; move 3's first draw, 0.95, is above 0.9, so the move is taken back and retried. One mistake "
+               "time; move 3's first draw, 0.95, is above 0.9, so the move is taken back and retried, and the retry's "
+               "draw, 0.31, is below the retry chance 0.5, so it is right. One mistake "
                "reaches the limit for 6 moves, so the grade is Hard; total time 6,500 ms, accuracy 0.833; hidden "
                "stability grows from 4 to 10.2 days.")
 
@@ -542,18 +546,18 @@ def session(c, narrow, face=False):
     if narrow:
         k = Canvas(c, 340, 760, SESSION_ALT)
         k.text(10, 22, "Line of 6 moves · R 0.9 for each", 14, "ink", weight=600)
-        k.text(10, 42, "draw u: right when u < 0.9", 13.5, "sub")
+        k.text(10, 42, "draw u: right when u < 0.9; a retry when u < 0.5", 13.5, "sub")
         y = 62
         gx, gw = 48, 120
         tx, tw = 200, 130
         k.text(gx, y + 8, "recall draw", 13.5, "dim")
         k.text(tx, y + 8, "time", 13.5, "dim")
         y += 20
-        for move, u, ok, t in SESSION:
+        for (move, u, ok, t), th in zip(SESSION, THRESH):
             k.text(10, y + 26, str(move), 15, "ink", weight=600, mono=True)
             k.rect(gx, y + 12, gw, 18, fill="panel", rx=4)
-            k.rect(gx + 0.9 * gw, y + 12, 0.1 * gw, 18, fill="alert", stroke="none", rx=0, opacity=0.35)
-            k.line(gx + 0.9 * gw, y + 8, gx + 0.9 * gw, y + 34, "dim", 1.2)
+            k.rect(gx + th * gw, y + 12, (1 - th) * gw, 18, fill="alert", stroke="none", rx=0, opacity=0.35)
+            k.line(gx + th * gw, y + 8, gx + th * gw, y + 34, "dim", 1.2)
             k.circle(gx + u * gw, y + 21, 6, "accent" if ok else "alert")
             k.text(gx, y + 50, f"u {u:.2f} " + ("right" if ok else "wrong"), 13.5, "accent" if ok else "alert")
             k.rect(tx, y + 12, t / tmax * tw, 18, fill="accent" if ok else "alert", stroke="none", rx=3, opacity=0.75)
@@ -572,7 +576,7 @@ def session(c, narrow, face=False):
     k = Canvas(c, 1200, 560, SESSION_ALT)
     k.text(20, 34, "A line of 6 moves, reviewed after 4 days at S = 4 days: every move has R = 0.9", 19, "ink", weight=600)
     if not face:
-        k.text(20, 62, "draw u for each attempt: right when u < 0.9 · bar: time of the attempt", 17, "sub")
+        k.text(20, 62, "draw u for each attempt: right when u < 0.9, a retry when u < 0.5 · bar: time of the attempt", 17, "sub")
     colw = 1160 / 7
     gauge_y, time_y = 120, 252
     k.text(20, gauge_y - 18, "recall draw", 16, "dim", mono=True)
@@ -580,10 +584,11 @@ def session(c, narrow, face=False):
     for i, (move, u, ok, t) in enumerate(SESSION):
         x = 20 + i * colw
         gw = colw - 26
+        th = THRESH[i]
         col = "accent" if ok else "alert"
         k.rect(x, gauge_y, gw, 22, fill="panel", rx=5)
-        k.rect(x + 0.9 * gw, gauge_y, 0.1 * gw, 22, fill="alert", stroke="none", rx=0, opacity=0.35)
-        k.line(x + 0.9 * gw, gauge_y - 6, x + 0.9 * gw, gauge_y + 28, "dim", 1.2)
+        k.rect(x + th * gw, gauge_y, (1 - th) * gw, 22, fill="alert", stroke="none", rx=0, opacity=0.35)
+        k.line(x + th * gw, gauge_y - 6, x + th * gw, gauge_y + 28, "dim", 1.2)
         k.circle(x + u * gw, gauge_y + 11, 8, col)
         k.text(x, gauge_y + 54, f"u {u:.2f}", 18, col, weight=600, mono=True)
         k.text(x, gauge_y + 78, "right" if ok else "wrong: retracted", 17, col)

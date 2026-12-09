@@ -1,6 +1,6 @@
-"""Session grading rule from docs/topics/session-grading/session-grading.md, sections 3 and 11.
+"""Session grading rule from docs/topics/session-grading/session-grading.md, sections 3 and 4.
 
-The vectors are the ones in section 11.8 of that record. A move is a number (its first attempt was right and took
+The vectors are the ones in section 3.7 of that record. A move is a number (its first attempt was right and took
 that many milliseconds), "x" (its first attempt was wrong; a correct retry follows, which must not count), "xx" (a
 second wrong attempt, which ends the review) or "?" (the player pressed "I don't remember" before attempting it).
 """

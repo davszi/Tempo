@@ -55,7 +55,7 @@ svg.lr-lanes text { text-anchor: start; }
 .lr-lanes .el.is-alert { fill: #f47067; }
 
 /* Mistake ladder: settled rule against the current app. */
-.lr-ladder { display: grid; grid-template-columns: 150px repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.lr-ladder { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
 .lr-ladder > .lr-row-name { display: flex; flex-direction: column; justify-content: center; font: 600 15px/1.25 var(--sans); color: var(--bright); }
 .lr-ladder > .lr-row-name small { font: 600 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .lr-ladder > .lr-col-name { font: 600 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; }
@@ -72,7 +72,7 @@ svg.lr-lanes text { text-anchor: start; }
   .lr-boards { grid-template-columns: 1fr; }
   .lr-boards > div { grid-template-columns: 1fr; }
   .lr-boards > div > svg { max-width: 320px; }
-  .lr-ladder { grid-template-columns: 1fr 1fr; }
+  .lr-ladder { grid-template-columns: 1fr; }
   .lr-ladder > .lr-row-name { grid-column: 1 / -1; margin-top: 8px; }
   .lr-ladder > .lr-col-name { display: none; }
 }
@@ -109,7 +109,7 @@ svg.lr-lanes text { text-anchor: start; }
 .lr-fd-node.is-alert { border-color: var(--sf-alert) !important; background: color-mix(in srgb, var(--sf-alert) 10%, var(--sf-tile)) !important; }
 .lr-fd-op { font: 600 1.6cqi/1 "IBM Plex Mono", monospace !important; color: var(--sf-dim) !important; }
 .lr-fd-op.is-alert { color: var(--sf-alert) !important; }
-.lr-fd-steps { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: .6cqi !important; }
+.lr-fd-steps { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: .6cqi !important; }
 .lr-fd-step { display: flex !important; flex-direction: column !important; gap: .5cqi !important; min-height: 8cqi !important; justify-content: center !important; padding: 1cqi 1cqi !important; border: 1px solid var(--sf-line) !important; border-radius: 8px !important; background: var(--sf-tile) !important; min-width: 0 !important; }
 .lr-fd-step i { font: 600 1.1cqi/1.2 "IBM Plex Mono", monospace !important; font-style: normal !important; letter-spacing: .08em !important; color: var(--sf-dim) !important; text-transform: uppercase !important; }
 .lr-fd-step span { font: 600 1.55cqi/1.2 "IBM Plex Sans", sans-serif !important; color: var(--sf-ink) !important; }

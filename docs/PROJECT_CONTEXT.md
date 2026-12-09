@@ -83,9 +83,9 @@ implementation facts, not additional accepted product decisions:
   recall `R*(M)` for the moves `M` the player plays in that review
   ([move recall record, section 6.1](topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
   The browser shows that pass chance; which weights ship stays a team
-  decision. Since 2026-12-09 the backend grades with the limits of the
-  [accepted revision for Repeating without hints](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)
-  (1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
+  decision. Since 2026-12-09 the backend grades with the
+  [rule for Repeating without hints](topics/session-grading/session-grading.md#3-the-rule)
+  (mistake limits 1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
   with a right retry (chance 0.5), so lines come due much sooner. The
   simulator, training and evaluation in `ml/tempo_ml/` follow it as well,
   and so do the review flow and the Repeating screen; no data or weights

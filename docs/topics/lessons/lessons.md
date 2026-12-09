@@ -568,7 +568,7 @@ four lessons:
   review" merge, the session-grading record's link to the review dataset
   record's section 3.2 broke, because `27a0013` (merged in `5d47b12`) had
   renamed that section; at the direction merge, the direction record's
-  anchor into the session grading record (now `#41-hints-after-mistakes`)
+  anchor into the session grading record (`#41-hints-after-mistakes` until 2026-12-09, then `#7101-hints-after-mistakes`)
   and its link to the moved weight-space note broke (section 11.4).
 
 ## 11. Four lessons
@@ -640,7 +640,7 @@ blame is meant.
   when they were merged. At the "Grading a review" merge, a link to the
   review dataset record's section 3.2 broke because `27a0013` (merged in
   `5d47b12`) had renamed it; at the "What comes next" merge, an anchor
-  into the session grading record (now `#41-hints-after-mistakes`) and the
+  into the session grading record (`#41-hints-after-mistakes` until 2026-12-09, then `#7101-hints-after-mistakes`) and the
   path to the moved weight-space note broke. Both were fixed at the merge
   (worklog entries "Merge the rewritten \"Grading a review\" page" and "Add
   the \"What comes next\" direction page", 2026-11-26).

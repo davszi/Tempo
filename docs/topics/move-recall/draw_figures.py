@@ -4,12 +4,15 @@
 Usage (from the repository root):
     python3 -I docs/topics/move-recall/draw_figures.py [--check]
 
-Inputs: the formulas and the section 3.2 and 3.3 tables of
-docs/topics/move-recall/move-recall.md (per-move target R*(M), pass chance at
-per-move recall 0.9, catalog lines per length, the decay of each clean-line
-curve). The script recomputes every value it draws with the binomial pass
-chance and the FSRS forgetting curve, and asserts it against those tables, so
-a figure cannot show a number the record does not hold.
+Inputs: the formulas, the section 3.2 table and the section 3.3 current
+table of docs/topics/move-recall/move-recall.md (per-move target R*(M), pass
+chance at per-move recall 0.9, days until due, learnable lines per length,
+the decay of each clean-line curve). The pass chance is the one of the
+2026-12-09 grading rule: limits 1 (up to 8 moves) and 2, and a missed move
+counts only with a right retry, chance 0.5. The script recomputes every value
+it draws with that pass chance and the FSRS forgetting curve, and asserts it
+against those tables, so a figure cannot show a number the record does not
+hold.
 
 Writes one HTML fragment per figure and per slide face under
 docs/site/fragments/move-recall/. Each fragment holds a wide SVG (class
@@ -36,18 +39,21 @@ from svg_figures import (ACCENT, ALERT, BLUE, DIM, INK, LINE, MONO, PANEL, SANS,
 RECORD = os.path.join(HERE, "move-recall.md")
 OUT = os.path.join(REPO, "docs", "site", "fragments", "move-recall")
 SCRIPT = "docs/topics/move-recall/draw_figures.py"
-SOURCES = ["docs/topics/move-recall/move-recall.md (sections 3.2 and 3.3)"]
+SOURCES = ["docs/topics/move-recall/move-recall.md (section 3.2 and the section 3.3 current table)"]
 SURFACE = "#0b1118"
 
 # ---------------------------------------------------------------- arithmetic
 
 
+RETRY = 0.5  # r2, RETRY_CHANCE of the grading rule (session grading record, section 3.8)
+
+
 def limit(m):
-    return 0 if m <= 3 else 1 if m <= 7 else 2 if m <= 12 else 3
+    return 1 if m <= 8 else 2
 
 
 def p_pass(r, m):
-    return sum(comb(m, k) * (1 - r) ** k * r ** (m - k) for k in range(limit(m) + 1))
+    return sum(comb(m, k) * ((1 - r) * RETRY) ** k * r ** (m - k) for k in range(limit(m) + 1))
 
 
 def r_star(m, target=0.9):
@@ -59,6 +65,11 @@ def r_star(m, target=0.9):
 
 
 C, S = 0.5, 10.0  # the record's example player
+W20 = 0.119761  # decay of the app's backend/fitted_global.csv (record section 3.3)
+
+
+def days_until(r_target, c, s=S):
+    return s / (0.9 ** (-1 / c) - 1) * (r_target ** (-1 / c) - 1)
 
 
 def recall(t, c=C, s=S):
@@ -69,11 +80,11 @@ def recall(t, c=C, s=S):
 
 
 def record_table():
-    """The section 3.3 table of the record, as {row label: [cells]} keyed by M."""
+    """The section 3.3 current table of the record, as {row label: [cells]} keyed by M."""
     text = open(RECORD, encoding="utf-8").read()
     rows = {}
     for line in text.splitlines():
-        if line.startswith("| M | 1 | 2 | 3 |"):
+        if line.startswith("| M | 5 | 6 | 7 |"):
             header = [c.strip() for c in line.strip("|").split("|")]
             rows["M"] = header[1:]
         elif "M" in rows and line.startswith("| ") and len(line.split("|")) == len(rows["M"]) + 3:
@@ -86,23 +97,26 @@ def record_table():
 
 
 TABLE = record_table()
-CATALOG = [m for m, v in TABLE["Catalog lines"].items() if v not in ("–", "-")]
-COUNTS = {m: int(TABLE["Catalog lines"][m].replace(",", "")) for m in CATALOG}
+CATALOG = [m for m, v in TABLE["Learnable lines"].items() if v not in ("–", "-")]
+COUNTS = {m: int(TABLE["Learnable lines"][m].replace(",", "")) for m in CATALOG}
 RSTAR = {m: TABLE["`R*(M)`"][m] for m in TABLE["`R*(M)`"]}
 PASS09 = {m: TABLE["Pass chance at `R` = 0.9"][m] for m in TABLE["Pass chance at `R` = 0.9"]}
 for m in RSTAR:
     assert f"{r_star(m):.4f}" == RSTAR[m], (m, r_star(m), RSTAR[m])
     assert f"{p_pass(0.9, m):.3f}" == PASS09[m], (m, p_pass(0.9, m), PASS09[m])
     assert int(TABLE["`L(M)`"][m]) == limit(m)
-assert sum(COUNTS.values()) == 2719, sum(COUNTS.values())
+    assert f"{days_until(r_star(m), C):.1f}" == TABLE["Days (C = 0.5, S = 10)"][m], m
+    assert f"{days_until(r_star(m), W20):.2f}" == TABLE["Days (app decay, S = 10)"][m], m
+TOTAL = sum(COUNTS.values())
+assert TOTAL == 1243, TOTAL
 CURVE_LENGTHS = (3, 6, 10, 14)
 CLEAN_DECAY = {3: "1.5", 6: "3.0", 10: "5.0", 14: "7.0"}  # record section 3.2: R^M is FSRS with decay M*C
 record_text = open(RECORD, encoding="utf-8").read()
 assert "exact, C = 1.5 | exact, C = 3.0 | exact, C = 5.0 | exact, C = 7.0" in record_text
 for m, c in CLEAN_DECAY.items():
     assert f"{m * C:.1f}" == c
-WORKED = (f"{0.9 ** 6:.3f}", f"{6 * 0.9 ** 5 * 0.1:.3f}", f"{p_pass(0.9, 6):.3f}")
-assert WORKED == ("0.531", "0.354", "0.886")
+WORKED = (f"{0.9 ** 6:.3f}", f"{6 * 0.9 ** 5 * 0.1 * RETRY:.3f}", f"{p_pass(0.9, 6):.3f}")
+assert WORKED == ("0.531", "0.177", "0.709")
 
 # ---------------------------------------------------------------- SVG helpers
 
@@ -197,8 +211,8 @@ def spread(ys, gap, lo, hi):
 
 # ---------------------------------------------------------------- figure 1: pass chance against move recall
 
-SERIES = {3: (ACCENT, None), 6: (VIOLET, None), 10: (WARM, None), 14: (BLUE, "12 7")}
-ALLOWED = {0: "no mistake allowed", 1: "1 mistake allowed", 2: "2 mistakes allowed", 3: "3 mistakes allowed"}
+SERIES = {5: (ACCENT, None), 8: (VIOLET, None), 10: (WARM, None), 14: (BLUE, "12 7")}
+ALLOWED = {1: "1 mistake allowed", 2: "2 mistakes allowed"}
 
 
 def pass_curves(variant, face):
@@ -206,14 +220,14 @@ def pass_curves(variant, face):
     if wide:
         W, H = (1240, 560) if face else (1000, 470)
         k = 1.55 if face else 1.0
-        ax = Axis(64 * k, (600 if not face else 560 * k / 1.2), 22 * k, H - 58 * k, (0.75, 1.0), (0.3, 1.0))
+        ax = Axis(64 * k, (600 if not face else 560 * k / 1.2), 22 * k, H - 58 * k, (0.75, 1.0), (0.0, 1.0))
         if face:
-            ax = Axis(100, 720, 30, H - 86, (0.75, 1.0), (0.3, 1.0))
+            ax = Axis(100, 720, 30, H - 86, (0.75, 1.0), (0.0, 1.0))
         side_x0, side_x1, side_y0 = ax.x1 + 50 * k / (1.25 if face else 1), W - 22 * k / (1.4 if face else 1), 46 * k
         row_h = (H - side_y0 - 70 * k) / 4
     else:
         W, H, k = 300, 672, 1.0
-        ax = Axis(58, 276, 14, 268, (0.75, 1.0), (0.3, 1.0))
+        ax = Axis(58, 276, 14, 268, (0.75, 1.0), (0.0, 1.0))
         side_x0, side_x1, side_y0 = 10, 290, 366
         row_h = 66
     fs = 15 * k
@@ -222,17 +236,17 @@ def pass_curves(variant, face):
         b.append(ln(ax.x(gx), ax.y0, ax.x(gx), ax.y1, LINE, 1))
         if wide or gx in (0.8, 0.9, 1.0):
             b.append(txt(ax.x(gx), ax.y1 + fs * 1.35, f"{gx:.2f}", fs * .95, DIM, "middle", family=MONO))
-    for gy in (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+    for gy in (0.0, 0.2, 0.4, 0.6, 0.8, 0.9, 1.0):
         b.append(ln(ax.x0, ax.y(gy), ax.x1, ax.y(gy), LINE, 1))
         b.append(txt(ax.x0 - fs * .45, ax.y(gy) + fs * .33, f"{gy:.1f}", fs * .95, DIM, "end", family=MONO))
     b.append(txt((ax.x0 + ax.x1) / 2, ax.y1 + fs * 2.75, "per-move recall R (FSRS)", fs, SUB, "middle"))
     b.append(txt(ax.x0 - fs * 2.6, (ax.y0 + ax.y1) / 2, "pass chance of the line", fs, SUB, "middle",
                  extra=f' transform="rotate(-90 {ax.x0 - fs * 2.6:.1f} {(ax.y0 + ax.y1) / 2:.1f})"'))
-    # one move: pass chance equals recall
+    # reference: pass chance equal to the per-move recall
     b.append(path([(ax.x(0.75), ax.y(0.75)), (ax.x(1), ax.y(1))], SUB, 1.6 * k, "4 5"))
     xs = [0.75 + i * 0.005 for i in range(51)]
     for m, (color, dash) in SERIES.items():
-        pts = [(ax.x(r), ax.y(max(0.3, p_pass(r, m)))) for r in xs if p_pass(r, m) >= 0.3]
+        pts = [(ax.x(r), ax.y(p_pass(r, m))) for r in xs]
         b.append(path(pts, color, (3.4 if m == 6 else 2.8) * k, dash))
     # the reading at R = 0.9
     b.append(ln(ax.x(0.9), ax.y0 - 4, ax.x(0.9), ax.y1, INK, 1.6 * k, "2 4"))
@@ -241,7 +255,7 @@ def pass_curves(variant, face):
         b.append(dot(ax.x(0.9), ax.y(p_pass(0.9, m)), 5.5 * k, color, SURFACE, 2 * k))
     # side: one row per line length, top to bottom as the dots
     b.append(caps(side_x0, side_y0 - fs * .9, "pass chance at R = 0.9", fs * .85))
-    for i, m in enumerate((14, 10, 6, 3)):
+    for i, m in enumerate((5, 8, 10, 14)):
         color, dash = SERIES[m]
         y = side_y0 + i * row_h
         b.append(ln(side_x0, y + row_h * .5 - fs * .25, side_x0 + 34 * k, y + row_h * .5 - fs * .25, color, 3 * k,
@@ -254,19 +268,19 @@ def pass_curves(variant, face):
             b.append(ln(side_x0, y + row_h, side_x1, y + row_h, LINE, 1))
     foot = side_y0 + 4 * row_h + fs * 1.4
     b.append(ln(side_x0, foot - fs * .35, side_x0 + 34 * k, foot - fs * .35, SUB, 1.6 * k, "4 5"))
-    b.append(txt(side_x0 + 46 * k, foot, "1 move: pass chance = recall", fs * .92, SUB))
-    title = "Pass chance of a line against per-move recall, for lines of 3, 6, 10 and 14 moves"
-    desc = ("Curves of the binomial pass chance p_pass(R, M) for per-move recall R from 0.75 to 1. At R = 0.9 the "
-            f"pass chance is {PASS09[3]} for 3 moves (no mistake allowed), {PASS09[6]} for 6 moves (1 allowed), "
-            f"{PASS09[10]} for 10 moves (2 allowed) and {PASS09[14]} for 14 moves (3 allowed); for one move it "
-            "equals the recall.")
+    b.append(txt(side_x0 + 46 * k, foot, "pass chance = per-move recall", fs * .92, SUB))
+    title = "Pass chance of a line against per-move recall, for lines of 5, 8, 10 and 14 moves"
+    desc = ("Curves of the pass chance p_pass(R, M), with a missed move's retry right half the time, for per-move "
+            f"recall R from 0.75 to 1. At R = 0.9 the pass chance is {PASS09[5]} for 5 moves and {PASS09[8]} for "
+            f"8 moves (1 mistake allowed), {PASS09[10]} for 10 moves and {PASS09[14]} for 14 moves (2 allowed); "
+            "every curve lies below the dashed line where the pass chance would equal the recall.")
     cls = "is-wide" if wide else "is-narrow"
     return svg(W, H, cls, title, desc, b, face)
 
 
 # ---------------------------------------------------------------- figure 2: per-move target by catalog length
 
-BANDS = [(0, [3]), (1, [4, 5, 6, 7]), (2, [8, 9, 10, 11, 12]), (3, [13, 14, 18])]
+BANDS = [(1, [5, 6, 7, 8]), (2, [9, 10, 11, 12, 13, 14, 18])]
 
 
 def targets_wide(face):
@@ -275,7 +289,7 @@ def targets_wide(face):
     fs = 14.5 * k
     lab_w = 150 * k if not face else 200
     plot_h = 210 * k if not face else 205
-    ax = Axis(lab_w + 16, W - 14, 60 * k, 60 * k + plot_h, (0, len(CATALOG)), (0.84, 0.98))
+    ax = Axis(lab_w + 16, W - 14, 60 * k, 60 * k + plot_h, (0, len(CATALOG)), (0.88, 1.0))
     colw = (ax.x1 - ax.x0) / len(CATALOG)
     cx = {m: ax.x0 + (i + .5) * colw for i, m in enumerate(CATALOG)}
     b = []
@@ -285,7 +299,7 @@ def targets_wide(face):
         b.append(rect(x0 + 2, ax.y0 - 44 * k, x1 - x0 - 4, ax.y1 - ax.y0 + 50 * k, PANEL if n % 2 == 0 else SURFACE,
                       LINE, 6, sw=1))
         b.append(txt((x0 + x1) / 2, ax.y0 - 23 * k, str(lim), fs * 1.1, SUB, "middle", 600, MONO))
-    for gy in (0.85, 0.9, 0.95):
+    for gy in (0.9, 0.95, 1.0):
         if gy != 0.9:
             b.append(ln(ax.x0, ax.y(gy), ax.x1, ax.y(gy), LINE, 1, "2 5"))
         b.append(txt(ax.x0 - 8, ax.y(gy) + fs * .33, f"{gy:.2f}", fs * .95, DIM, "end", family=MONO))
@@ -298,15 +312,14 @@ def targets_wide(face):
         pts = [(cx[m], ax.y(float(RSTAR[m]))) for m in ms]
         if len(pts) > 1:
             b.append(path(pts, ACCENT, 1.6 * k, opacity="0.55"))
-    extremes = {3, 8}
+    extremes = {5, 18}
     for m in CATALOG:
         v = float(RSTAR[m])
         y = ax.y(v)
         b.append(ln(cx[m], ax.y(0.9), cx[m], y, ACCENT, 3 * k, extra=' stroke-opacity="0.45"'))
         b.append(dot(cx[m], y, 6.5 * k, ACCENT, SURFACE, 2))
         if not face or m in extremes:
-            above = v > 0.9
-            b.append(txt(cx[m], y + (-fs * .9 if above else fs * 1.55), RSTAR[m], fs * (.92 if not face else 1.15),
+            b.append(txt(cx[m], y - fs * .9, RSTAR[m], fs * (.92 if not face else 1.15),
                          INK if face else SUB, "middle", 600 if face else 400, MONO))
     y_m = ax.y1 + fs * 2.1
     y_pass = y_m + fs * 2.4
@@ -315,7 +328,7 @@ def targets_wide(face):
     b.append(txt(lab_w, y_m, "moves in the line", fs, SUB, "end"))
     b.append(txt(lab_w, y_pass, "pass chance if due", fs, SUB, "end"))
     b.append(txt(lab_w, y_pass + fs * 1.2, "at R = 0.9", fs, SUB, "end"))
-    b.append(txt(lab_w, y_bar1 + bar_h * .7, "catalog lines", fs, SUB, "end"))
+    b.append(txt(lab_w, y_bar1 + bar_h * .7, "learnable lines", fs, SUB, "end"))
     b.append(ln(ax.x0, y_m + fs * .7, ax.x1, y_m + fs * .7, LINE, 1))
     peak = max(COUNTS.values())
     for m in CATALOG:
@@ -330,11 +343,11 @@ def targets_wide(face):
             b.append(txt(cx[m], y_bar1 + bar_h + fs * 1.2, f"{COUNTS[m]:,}", fs * .85, DIM, "middle", family=MONO))
     y_f = y_bar1 + bar_h + fs * (2.9 if not face else 1.9)
     if face:
-        b.append(txt(ax.x1, y_bar1 + fs * .2, "2,719 lines in all", fs * .9, DIM, "end"))
+        b.append(txt(ax.x1, y_bar1 + fs * .2, f"{TOTAL:,} learnable lines in all", fs * .9, DIM, "end"))
     b.append(ln(ax.x0, y_f - fs * .35, ax.x0 + 34 * k, y_f - fs * .35, INK, 1.6 * k, "7 6"))
-    b.append(txt(ax.x0 + 44 * k, y_f, "0.9: the per-move recall at which the app makes every line due today",
+    b.append(txt(ax.x0 + 44 * k, y_f, "0.9: per-move recall equal to the pass-chance target",
                  fs * .95, INK))
-    b.append(txt(ax.x0, y_f + fs * 1.6, "orange: below 0.9, so a line due at R = 0.9 is reviewed later than the target",
+    b.append(txt(ax.x0, y_f + fs * 1.6, "orange: below 0.9, so a line left until per-move recall 0.9 would be reviewed late",
                  fs * .95, WARM))
     return W, y_f + fs * 2.4, b
 
@@ -343,7 +356,7 @@ def targets_narrow():
     W = 300
     fs = 14
     ax_x0, ax_x1 = 34, 112
-    dom = (0.84, 0.98)
+    dom = (0.88, 1.0)
 
     def X(v):
         return ax_x0 + (v - dom[0]) / (dom[1] - dom[0]) * (ax_x1 - ax_x0)
@@ -356,7 +369,7 @@ def targets_narrow():
     rows = []
     for lim, ms in BANDS:
         y += 8
-        b.append(caps(8, y + 13, {0: "no mistake allowed", 1: "1 mistake allowed", 2: "2 mistakes allowed", 3: "3 mistakes allowed"}[lim], fs * .92, SUB))
+        b.append(caps(8, y + 13, ALLOWED[lim], fs * .92, SUB))
         y += 22
         for m in ms:
             rows.append((m, y))
@@ -365,7 +378,7 @@ def targets_narrow():
     for _, ms in BANDS:
         seg = [yy for m, yy in rows if m in ms]
         top_s, bot_s = seg[0] + 2, seg[-1] + row - 2
-        for gv in (0.85, 0.95):
+        for gv in (0.95, 1.0):
             b.append(ln(X(gv), top_s, X(gv), bot_s, LINE, 1, "2 5"))
         b.append(ln(X(0.9), top_s, X(0.9), bot_s, INK, 1.4, "6 5"))
     for m, yy in rows:
@@ -379,26 +392,27 @@ def targets_narrow():
         b.append(txt(col_p, cy + fs * .36, PASS09[m], fs, WARM if late else SUB, "end", 600 if late else 400, MONO))
         b.append(txt(col_n, cy + fs * .36, f"{COUNTS[m]:,}", fs, DIM, "end", family=MONO))
     y = bot + 20
-    for gv in (0.85, 0.95):
+    for gv in (0.9, 1.0):
         b.append(txt(X(gv), y, f"{gv:.2f}", fs * .9, DIM, "middle", family=MONO))
     y += 24
     b.append(ln(8, y - 4, 30, y - 4, INK, 1.4, "6 5"))
-    b.append(txt(38, y, "0.9: the app's target today", fs, INK))
+    b.append(txt(38, y, "per-move recall 0.9", fs, INK))
     y += 24
     b.append(txt(8, y, "orange: pass chance below 0.9", fs, WARM))
-    b.append(txt(8, y + 20, "when due at per-move recall 0.9", fs, WARM))
+    b.append(txt(8, y + 20, "at per-move recall 0.9", fs, WARM))
     return W, y + 34, b
 
 
 def targets(variant, face):
     W, H, b = targets_wide(face) if variant == "wide" else targets_narrow()
-    title = "Per-move recall needed for a 0.9 pass chance, for every line length in the catalog"
-    desc = ("Per-move target R*(M) for the catalog's line lengths 3 to 14 and 18, grouped by mistake limit: "
+    title = "Per-move recall needed for a 0.9 pass chance, for every length of the learnable lines"
+    desc = ("Per-move target R*(M) for the learnable line lengths 5 to 14 and 18, grouped by mistake limit, with a "
+            "missed move's retry right half the time: "
             + ", ".join(f"{m} moves {RSTAR[m]}" for m in CATALOG)
-            + ". A dashed line marks 0.9, the per-move recall at which the app schedules every line today. "
+            + ". A dashed line marks per-move recall 0.9. "
             "Below, the pass chance a line has when its per-move recall is 0.9: "
             + ", ".join(f"{m} moves {PASS09[m]}" for m in CATALOG)
-            + ". Catalog lines per length: " + ", ".join(f"{m} moves {COUNTS[m]}" for m in CATALOG) + ".")
+            + ". Learnable lines per length: " + ", ".join(f"{m} moves {COUNTS[m]}" for m in CATALOG) + ".")
     return svg(W, H, "is-wide" if variant == "wide" else "is-narrow", title, desc, b, face)
 
 
@@ -535,8 +549,8 @@ def same_review(variant, face):
         review_strip(x0, top + 22 * k, size, gap, fs, b)
         yy = top + 22 * k + size + fs * 3.0
         b.append(txt(x0, yy, "6-move line, 1 mistake", fs * 1.15, INK, weight=600))
-        b.append(txt(x0, yy + fs * 1.45, "limit L(6) = 1, so a pass", fs, SUB))
-        b.append(txt(x0, yy + fs * 2.75, "under the decided grading rule", fs, SUB))
+        b.append(txt(x0, yy + fs * 1.45, "limit L(6) = 1 and a right retry:", fs, SUB))
+        b.append(txt(x0, yy + fs * 2.75, "a pass under the current rule", fs, SUB))
         split = x0 + 6 * size + 5 * gap + (40 if face else 36)
         b.append(ln(split, 30 * k, split, H - 26 * k, LINE, 1))
         x_name = split + 30 * k
@@ -555,13 +569,13 @@ def same_review(variant, face):
         b.append(caps(x0, 24, "one review", fs * .9))
         review_strip(x0, 38, size, gap, fs, b)
         b.append(txt(x0, 38 + size + 44, "6-move line, 1 mistake: a pass", fs * 1.1, INK, weight=600))
-        b.append(txt(x0, 38 + size + 64, "limit L(6) = 1 under the decided rule", fs * .92, SUB))
+        b.append(txt(x0, 38 + size + 64, "limit L(6) = 1, retry right", fs * .92, SUB))
         b.append(ln(x0, 38 + size + 82, W - 14, 38 + size + 82, LINE, 1))
         b.append(caps(x0, 38 + size + 106, "training target of this review", fs * .9))
         end = bars_narrow(x0, W - 14, 38 + size + 132, fs, b)
         H = end + 6
     title = "The training target that one review gives each of the four arms"
-    desc = ("A 6-move line reviewed with one mistake, which passes under the decided rule. Training targets: "
+    desc = ("A 6-move line reviewed with one mistake whose retry was right, which passes under the current rule. Training targets: "
             f"A2 0 (failed), B2 {WORKED[0]} (the hidden chance of no mistake at per-move recall 0.9, simulator only), "
             "A1c-pass 1 (passed) and A1c-acc 0.83 (5 of 6 moves right).")
     return svg(W, H, "is-wide" if variant == "wide" else "is-narrow", title, desc, b, face)

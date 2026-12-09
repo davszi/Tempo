@@ -47,7 +47,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     return position;
   }, [session.played_moves, shown, pendingFinalMove]);
   const yourTurn = !finished && !pendingFinalMove;
-  // Repeating: leave the review when the page goes away (grading record, section 11.6). The backend grades it
+  // Repeating: leave the review when the page goes away (grading record, section 4.2). The backend grades it
   // Again if a wrong attempt waits for its retry and discards it otherwise. The check waits a tick so that
   // React's development remount does not leave a review that is still on screen.
   const activeReview = useRef<string | null>(null);
@@ -160,7 +160,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     } else if (next.status === "complete") {
       setFeedback({ text: "Review ended. The right moves are shown beside the board.", tone: "bad" });
     } else {
-      // Repeating gives no hint: one more unaided try (grading record, section 11.2).
+      // Repeating gives no hint: one more unaided try (grading record, section 4.1).
       if (!retrying) setMistakes(count);
       setRetrying(true);
       setFeedback({ text: "Not this move. One more try.", tone: "bad" });
@@ -399,7 +399,7 @@ function VariationItem({ lineId, shared, suggested }: { lineId: number; shared?:
     <ChevronRight size={16} /></button>;
 }
 
-/** The corrections after a review (grading record, section 11.2): each missed move, then the untested rest. */
+/** The corrections after a review (grading record, section 4.1): each missed move, then the untested rest. */
 function CorrectionList({ corrections, side }: { corrections: Corrections; side: Side }) {
   const { moves, missed, ended_at } = corrections;
   const san = useMemo(() => positionAt(moves, moves.length).history(), [moves]);

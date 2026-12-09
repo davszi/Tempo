@@ -19,7 +19,7 @@ export type OpeningLine = {
 /** How a finished Repeating review was graded (docs/topics/session-grading, section 3). */
 export type Grading = {
   grade: Grade;
-  /** Why the review ended (session grading record, section 11.2). */
+  /** Why the review ended (session grading record, section 4.1). */
   ended: "finished" | "double_miss" | "gave_up" | "over_limit";
   moves: number;
   mistakes: number;
@@ -48,7 +48,7 @@ export type Session = {
   fsrs_rating?: Grade | null;
   /** Repeating only, once the review is complete: the grade and how it was reached. */
   grading?: Grading | null;
-  /** Repeating only, once the review is complete: what the player missed (session grading record, section 11.2). */
+  /** Repeating only, once the review is complete: what the player missed (session grading record, section 4.1). */
   corrections?: Corrections;
 };
 
@@ -90,7 +90,7 @@ export type RepertoireLine = {
 
 /** `decay` is the FSRS-6 forgetting-curve decay (w20), used to keep recall current between fetches.
  * `target_recall` is the pass chance every line is due at (move-recall record, section 3.3), and
- * `retry_chance` the chance a missed move's retry is right (session grading record, section 11.7). */
+ * `retry_chance` the chance a missed move's retry is right (session grading record, section 3.8). */
 export type Repertoire = { now: string; target_recall: number; retry_chance: number; decay: number; lines: RepertoireLine[] };
 
 /** The browser's IANA time zone as a request field, or nothing when the browser cannot tell (the server then uses UTC). */
