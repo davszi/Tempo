@@ -320,8 +320,11 @@ All figures and numbers on the page are computed by
 (and, where stated, `DEFAULT_PARAMETERS`). It writes the page's inline
 SVG and [`figure-data.json`](figure-data.json), asserts the values stated
 below, and checks the sequence of 9.4 against py-fsrs's `Scheduler` with
-fuzzing off (agreement within 1e-9). Reproduce from the repository root with
-an environment that has numpy, pandas and py-fsrs 6.3.2:
+fuzzing off (agreement within 1e-9). `figure-data.json` does not store the
+installed py-fsrs version, so a py-fsrs release that leaves the sequence
+unchanged does not make it stale; the script prints the version it checked
+with. Reproduce from the repository root with an environment that has numpy,
+pandas and py-fsrs 6.x:
 
 ```sh
 .build/app-env/bin/python docs/topics/fsrs-memory/fsrs_memory_figures.py          # write
@@ -412,7 +415,9 @@ Section 7 example; same-day values in 5.3.
   the installed py-fsrs 6.3.2.
 - Executed: `fsrs_memory_figures.py`, which evaluates the formulas and
   replays the 9.6 sequence through py-fsrs 6.3.2. No simulator, training or
-  app run.
+  app run. On 2026-12-09 the same replay agreed within 1e-9 with py-fsrs
+  6.3.3, the version then installed in the system Python; the line numbers
+  above were not reread for 6.3.3.
 - Not checked: the deployed app's installed py-fsrs version (the requirement
   allows any 6.x); fuzzed due dates of real cards; whether any of these
   curves describes real players.

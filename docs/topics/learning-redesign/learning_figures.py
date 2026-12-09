@@ -7,8 +7,12 @@ inline SVG or HTML between them.
 
 - Boards reuse the drawing functions and the piece images of
   `docs/topics/app-practice/board_figures.py`.
-- The Alekhine graphs use the catalog lines 982-996 of the Alekhine Defense
-  family in `backend/tempo_demo.sqlite`; this script checks their moves.
+- The Alekhine boards and graphs use lines 982-996 of the Alekhine Defense
+  family in the catalog before the 2026-12-08 rebuild,
+  `backend/catalog_data/source_catalog.sqlite`; this script checks their
+  moves there. The rebuilt catalog in `backend/tempo_demo.sqlite` has other
+  line IDs and drops or shortens some of these lines, so the pages name the
+  catalog before the rebuild as their source.
 - The Caro-Kann batch graph is an illustration: its percentages are invented
   and the page says so.
 - The memory chart is an illustration of shapes from memory research, not
@@ -92,7 +96,7 @@ ALEKHINE_TREE = [
     ("ily", "f3", 4, 480, "Ilyin-Zhenevsky", "leaf", None),
     ("tar", "f3", 4, 590, "Tartakower", "leaf", None),
 ]
-# Catalog line of each leaf, checked against the database.
+# Line of each leaf in the catalog before the rebuild, checked against it.
 ALEKHINE_LINES = {"hunt": 995, "vor": 986, "kar": 985, "tri": 994, "fia": 989, "cam": 988,
                   "kor": 991, "ily": 990, "tar": 993, "mod": 996}
 PILLS = {"b0": "move 5: White chooses", "ex": "move 7: White chooses", "fp": "move 5: you choose one",
@@ -112,8 +116,11 @@ GROUPS = {
 SUGGESTED_TEXT = "Suggested first batch: the Four Pawns Attack main line, Tartakower, with Ilyin-Zhenevsky."
 
 
+SOURCE_CATALOG = ROOT / "backend/catalog_data/source_catalog.sqlite"
+
+
 def check_catalog():
-    db = sqlite3.connect(f"file:{ROOT / 'backend/tempo_demo.sqlite'}?mode=ro", uri=True)
+    db = sqlite3.connect(f"file:{SOURCE_CATALOG}?mode=ro", uri=True)
     moves = {i: m.split() for i, m in db.execute("SELECT line_id, moves_uci FROM opening_lines WHERE line_id BETWEEN 982 AND 996")}
     root = moves[982] + ["d5b6"]
     for leaf, line in ALEKHINE_LINES.items():

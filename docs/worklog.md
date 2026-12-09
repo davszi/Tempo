@@ -2,6 +2,29 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Fix the Learning and FSRS memory figure checks
+
+The two generator checks left failing by the entry below pass again.
+
+- Learning proposal: `learning_figures.py` checks the Alekhine lines 982–996
+  in the catalog before the 2026-12-08 rebuild,
+  `backend/catalog_data/source_catalog.sqlite`, where every asserted move
+  still holds. The rebuilt catalog has no line 995 (the Hunt), and lines 985,
+  986, 990 and 996 end earlier, so following it would change the tree, the
+  Ilyin-Zhenevsky count and the boards. The figures are unchanged; the
+  captions on the Opening tree, Batching and Studying pages and the Learning
+  handoff name the catalog before the rebuild as their source. The Studying
+  page's Figures 4 and 6 now cite line 993, whose moves they show, instead of
+  line 982.
+- FSRS memory: `figure-data.json` no longer stores the installed py-fsrs
+  version, so its check does not go stale on a py-fsrs release; the script
+  prints the version instead. The record says so and that the replay agreed
+  within 1e-9 with py-fsrs 6.3.3 on 2026-12-09; its line numbers still refer
+  to 6.3.2.
+
+Checks on 2026-12-09: `--check` of both generators passes; docsite build,
+`--check`, `--check-reader` and `lint --strict` clean.
+
 ## 2026-12-09 Rewrite the pages for Repeating without hints
 
 The records and pages that explained the hints or the limits of 2026-11-16

@@ -195,7 +195,7 @@
   ]
  },
  "sequence": {
-  "check": "py-fsrs 6.3.2 Scheduler agrees within 1e-9",
+  "check": "py-fsrs Scheduler agrees within 1e-9",
   "grades": [
    3,
    3,

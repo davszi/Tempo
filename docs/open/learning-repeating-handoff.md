@@ -65,8 +65,9 @@ navigation.
     figures, and the same command with `--check` to compare only. The
     generator check in `site.toml` runs `--check`.
   - It reuses the boards from `docs/topics/app-practice/board_figures.py` and
-    checks catalog lines 982–996 (Alekhine Defense) in
-    `backend/tempo_demo.sqlite`.
+    checks lines 982–996 (Alekhine Defense) of the catalog before the
+    2026-12-08 rebuild, in
+    `backend/catalog_data/source_catalog.sqlite`.
   - Figures:
     - Boards: `board-start`, `board-white`, `board-you`, `board-show`,
       `board-fade`, `board-wrong`.
