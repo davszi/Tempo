@@ -21,18 +21,18 @@ math = true
 
 ## Lines differ in length, so one recall number per line cannot serve them all
 
-<p class="bs-lead">Tempo tracks the recall of one move and computes each line's pass chance from it, because the same memory of each move gives a short line and a long line very different chances of passing.</p>
+<p class="bs-lead">Tempo tracks the recall of one move and computes each line's pass chance from it, because the same memory of each move gives lines of different lengths very different chances of passing.</p>
 
-Consider a player who gets each move right 9 times in 10, independently of the other moves. A review passes if its mistakes stay within the line's mistake limit. Longer lines allow more mistakes. This player passes a 3-move line, which allows no mistake, with chance 0.729. The same player passes a 14-move line, which allows three mistakes, with chance 0.956. These values are design arithmetic from [the pass chance formula](#meaning), not measurements:
+Consider a player who gets each move right 9 times in 10, independently of the other moves. A review passes if it is not Again: its mistakes stay within the line's mistake limit, and every missed move is put right on its one unaided retry. Lines of 9 moves or more allow one mistake more. This player passes a 5-move line, which allows one mistake, with chance 0.755, and a 14-move line, which allows two, with chance 0.471. These values are design arithmetic from [the pass chance formula](#meaning), not measurements:
 
 <div class="bs-specs">
-<div><span class="bs-label">3 moves · no mistake allowed</span><b>0.729<small> pass chance</small></b></div>
-<div><span class="bs-label">6 moves · 1 mistake allowed</span><b>0.886<small> pass chance</small></b></div>
-<div><span class="bs-label">10 moves · 2 mistakes allowed</span><b>0.930<small> pass chance</small></b></div>
-<div><span class="bs-label">14 moves · 3 mistakes allowed</span><b>0.956<small> pass chance</small></b></div>
+<div><span class="bs-label">5 moves · 1 mistake allowed</span><b>0.755<small> pass chance</small></b></div>
+<div><span class="bs-label">8 moves · 1 mistake allowed</span><b>0.622<small> pass chance</small></b></div>
+<div><span class="bs-label">10 moves · 2 mistakes allowed</span><b>0.591<small> pass chance</small></b></div>
+<div><span class="bs-label">14 moves · 2 mistakes allowed</span><b>0.471<small> pass chance</small></b></div>
 </div>
 
-One recall number per line cannot tell when each of these lines falls to a 0.9 chance of passing. The decided design computes each line's pass chance from the recall of one move. The app does not schedule this way yet ([what the app does today](#target)).
+One recall number per line cannot tell when each of these lines falls to a 0.9 chance of passing. Tempo therefore computes each line's pass chance from the recall of one move, and the app schedules every line by it ([the per-move target](#target)).
 
 <!-- fold: detail What the model must do, and the alternatives that fail -->
 
@@ -52,7 +52,7 @@ Each requirement below comes from a decision in the [move recall record](move-re
 
 <!-- /fold -->
 
-**What makes it hard.** Under the decided grading rule, a review may contain mistakes and still pass. A line's pass chance is therefore not a forgetting curve of its own. The chapters below read FSRS recall as the recall of one move. They compute the pass chance from it and show what the pass-chance target asks of each line length.
+**What makes it hard.** Under the current grading rule, a review may contain mistakes and still pass. A line's pass chance is therefore not a forgetting curve of its own. The chapters below read FSRS recall as the recall of one move. They compute the pass chance from it and show what the pass-chance target asks of each line length.
 
 </section>
 
@@ -62,36 +62,36 @@ Each requirement below comes from a decision in the [move recall record](move-re
 <p class="slide-eyebrow">Per-move recall and line pass chance · the pass chance</p>
 <p class="slide-title">A line's pass chance follows from the recall of one move and the line's length</p>
 <div class="slide-main"><figure class="mr-face"><!-- include: fragments/move-recall/face-pass-curves.html --></figure></div>
-<p class="slide-scope">Binomial arithmetic: every move recalled independently with the same R, mistake limits of the decided grading rule · not a measurement</p>
+<p class="slide-scope">Binomial arithmetic: every move recalled independently with the same R, a missed move's retry right with chance 0.5, mistake limits of the current grading rule · not a measurement</p>
 <!-- /slide -->
 
 ## FSRS recall means one move, and the line's pass chance is computed from it
 
 <p class="bs-lead">FSRS gives the chance of getting one move right, and the chance of passing the whole line follows from that chance and from the number of mistakes the line's length allows.</p>
 
-**The ingredients.** A line asks the player for $M$ moves of their own colour. [FSRS](fsrs-memory.html) keeps a memory state for each line. Its forgetting curve gives the line's recall $R$ on any day. Since 2026-11-16, Tempo reads $R$ as the chance that the player gets **one** move of the line right on the first attempt. The [session grading rule](session-grading.html) passes a review with at most $L(M)$ mistakes: none for lines of up to 3 moves, 1 for 4 to 7, 2 for 8 to 12 and 3 for 13 or more.
+**The ingredients.** A line asks the player for $M$ moves of their own colour. [FSRS](fsrs-memory.html) keeps a memory state for each line. Its forgetting curve gives the line's recall $R$ on any day. Since 2026-11-16, Tempo reads $R$ as the chance that the player gets **one** move of the line right on the first attempt. The [session grading rule](session-grading.html#review) shows no hints in a review. A wrong move gets one unaided retry, and a review passes, that is, it is not Again, with at most $L(M)$ mistakes, each put right on its retry: 1 mistake for lines of up to 8 moves and 2 for lines of 9 or more. Until 2026-12-09 the limits were 0, 1, 2 and 3, and a retry could not fail.
 
-**The pass chance.** Assume that each move is right with chance $R$, independently of the other moves. The chance of at most $L(M)$ mistakes is then
+**The pass chance.** Assume that each move is right with chance $R$, independently of the other moves, and that a missed move's retry is right with chance $r_2 = 0.5$, a starting value of the grading rule. The chance of a pass is then
 
-$$p_\text{pass}(R, M) = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
+$$p_\text{pass}(R, M) = \sum_{k=0}^{L(M)} \binom{M}{k} \big((1-R)\,r_2\big)^k R^{M-k}$$
 
-A worked example: a 6-move line allows one mistake. At $R = 0.9$, a review with no mistake has chance $0.9^6 = 0.531$. A review with exactly one mistake has chance $6 \cdot 0.9^5 \cdot 0.1 = 0.354$. The pass chance of the line is therefore $0.886$.
+A worked example: a 6-move line allows one mistake. At $R = 0.9$, a review with no mistake has chance $0.9^6 = 0.531$. A review with exactly one mistake, put right on its retry, has chance $6 \cdot 0.9^5 \cdot 0.1 \cdot 0.5 = 0.177$. The pass chance of the line is therefore $0.709$ (the unrounded sum).
 
 <figure class="mr-fig" id="fig-meaning">
 <div class="figure-scroll">
 <!-- include: fragments/move-recall/fig-pass-curves.html -->
 </div>
-<figcaption><strong>Figure 1.</strong> The pass chance of a line plotted against the per-move recall <i>R</i>, for four line lengths, with the reading at <i>R</i> = 0.9 beside it. The dashed diagonal is a 1-move line, whose pass chance is its recall. Design arithmetic from the formula above; generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>, values in the <a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">record's target table</a>.</figcaption>
+<figcaption><strong>Figure 1.</strong> The pass chance of a line plotted against the per-move recall <i>R</i>, for four line lengths, with the reading at <i>R</i> = 0.9 beside it. The dashed diagonal marks where the pass chance would equal the recall. Design arithmetic from the formula above; generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>, values in the <a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">record's target table</a>.</figcaption>
 </figure>
 
-[Figure 1](#fig-meaning) draws the formula. Read it along the dotted line at $R = 0.9$. At that per-move recall, a 3-move line, which allows no mistake, has a pass chance of 0.729. A 14-move line, which allows three mistakes, has a pass chance of 0.956. The 6-move line of the worked example has 0.886, and the 10-move line has 0.930. The line length therefore cannot be left out. Through the mistake limit, the length decides how much one move's recall is worth for the whole line.
+[Figure 1](#fig-meaning) draws the formula. Read it along the dotted line at $R = 0.9$. At that per-move recall, a 5-move line has a pass chance of 0.755 and an 8-move line 0.622, both with one mistake allowed. With two allowed, a 10-move line has 0.591 and a 14-move line 0.471. Every curve lies below the diagonal: since a missed move fails half its retries, a line passes less often than one move is recalled. The line length therefore cannot be left out. Through the number of moves and the mistake limit, the length decides how much one move's recall is worth for the whole line.
 
-**The independence assumption.** The formula is exact in the simulator. The simulator draws every move of a review independently, with the line's recall ([record, section 4](move-recall-record.html#4-simulator-assumption)). Real players may make mistakes in clusters, for example after forgetting a branch point. If they do, the formula overstates the pass chance of lines that allow a mistake, at the same mean per-move recall. In that case it also understates the pass chance of lines of up to 3 moves, which allow none. In one model of clustering at $R = 0.9$, a 14-move line passes with 0.910 instead of 0.956. In the same model, a 3-move line passes with 0.741 instead of 0.729 ([record, section 4](move-recall-record.html#4-simulator-assumption)). Real reviews can test the independence assumption once the app records $M$ and the number of mistakes $k$.
+**The independence assumption.** The formula is exact in the simulator. The simulator draws every move of a review independently, with the line's recall ([record, section 4](move-recall-record.html#4-simulator-assumption)). Real players may make mistakes in clusters, for example after forgetting a branch point. If they do, the formula overstates the pass chance of lines that allow a mistake, at the same mean per-move recall. In one model of clustering under the limits of 2026-11-16, at $R = 0.9$, a 14-move line passed with 0.910 instead of 0.956. That model has not been recomputed for the current rule ([record, section 4](move-recall-record.html#4-simulator-assumption)). Real reviews can test the independence assumption once the app records $M$ and the number of mistakes $k$.
 
 <div class="bs-checks">
-<div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Decided on 2026-11-16</h3><p>Per-move recall, the pass chance above and a 0.9 pass-chance target.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Implemented in ML</span><h3>Simulator, training and scoring</h3><p>All three use per-move recall and the pass chance.</p></div>
-<div class="bs-check"><span class="bs-badge bs-wait">Open in the app</span><h3>The app's scheduler is still line level</h3><p>It loads per-move weights but makes every line due at one target; see <a href="#target">the next chapter</a>.</p></div>
+<div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Decided on 2026-11-16, revised on 2026-12-09</h3><p>Per-move recall and a 0.9 pass-chance target; since 2026-12-09 the pass chance counts the retry and the new limits.</p></div>
+<div class="bs-check"><span class="bs-badge bs-ok">Implemented in ML</span><h3>Simulator, training and scoring</h3><p>All three use per-move recall and the pass chance above. No weights have been refitted under the revision.</p></div>
+<div class="bs-check"><span class="bs-badge bs-ok">Implemented in the app</span><h3>The app schedules each line by its pass chance</h3><p>Since 2026-12-07, with the retry chance since 2026-12-09; see <a href="#target">the next chapter</a>.</p></div>
 </div>
 
 </section>
@@ -102,27 +102,27 @@ A worked example: a 6-move line allows one mistake. At $R = 0.9$, a review with 
 <p class="slide-eyebrow">Per-move recall and line pass chance · the scheduling target</p>
 <p class="slide-title">Each line length needs its own per-move recall to reach a 0.9 pass chance</p>
 <div class="slide-main"><figure class="mr-face"><!-- include: fragments/move-recall/face-targets.html --></figure></div>
-<p class="slide-scope">Design arithmetic under the independence assumption · catalog counts measured in the demo database · the app still makes every line due at per-move recall 0.9</p>
+<p class="slide-scope">Design arithmetic under the independence assumption, retry right with chance 0.5 · learnable-line counts measured in the app's catalog · the app schedules each line at its own target</p>
 <!-- /slide -->
 
 ## A 0.9 pass chance sets a different per-move target for each line length
 
-<p class="bs-lead">Each line length becomes due at its own per-move recall: 0.9655 for a 3-move line, but only 0.8574 for a 4-move line, which allows one mistake.</p>
+<p class="bs-lead">Each line length becomes due at its own per-move recall, from 0.9599 for a 5-move line to 0.9883 for the 18-move line.</p>
 
-**The target.** The team's target of 90% keeps its meaning: a 90% chance to pass the line under the decided grading rule. For each length, solving $p_\text{pass}(R^*, M) = 0.9$ gives the per-move recall at which a line of that length becomes due. This recall depends on neither the player nor the fitted weights. $R^*(M)$ is therefore a fixed table.
+**The target.** The team's target of 90% keeps its meaning: a 90% chance to pass the line under the current grading rule. The owner kept it at 0.9 when the pass chance gained the retry on 2026-12-09. For each length, solving $p_\text{pass}(R^*, M) = 0.9$ gives the per-move recall at which a line of that length becomes due. This recall depends on neither the player nor the fitted weights. $R^*(M)$ is therefore a fixed table.
 
 <figure class="mr-fig" id="fig-target">
 <div class="figure-scroll">
 <!-- include: fragments/move-recall/fig-targets.html -->
 </div>
-<figcaption><strong>Figure 2.</strong> The per-move target <i>R</i>*(<i>M</i>) for every line length in the catalog, grouped by mistake limit, against the 0.9 at which the app makes lines due today. Below: the pass chance a line has when its per-move recall is 0.9, and the number of catalog lines of each length. Targets and pass chances are design arithmetic (<a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">record, section 3.3</a>); line counts are measured in <code>backend/tempo_demo.sqlite</code> (<a href="session-grading-record.html#81-catalog-line-lengths-measured">session grading record, section 8.1</a>). Generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>.</figcaption>
+<figcaption><strong>Figure 2.</strong> The per-move target <i>R</i>*(<i>M</i>) for every length of the learnable lines, grouped by mistake limit, against per-move recall 0.9. Below: the pass chance a line has when its per-move recall is 0.9, and the number of learnable lines of each length. Targets and pass chances are design arithmetic (<a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">record, section 3.3</a>); line counts are measured in <code>backend/tempo_demo.sqlite</code> (<a href="session-grading-record.html#32-mistake-limits-by-line-length">session grading record, section 3.2</a>). Generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>.</figcaption>
 </figure>
 
-[Figure 2](#fig-target) shows the target for the catalog's 2,719 lines. They have 3 to 14 moves, apart from one line of 18. The pattern is a sawtooth. A 3-move line allows no mistake, so it needs a per-move recall of 0.9655. At 4 moves one mistake is allowed, and the target drops to 0.8574. Within the same mistake limit, the target climbs with every extra move, up to 0.9212 at 7 moves. It drops again at each length where one more mistake is allowed: to 0.8531 at 8 moves and to 0.8584 at 13. Most catalog lines have 4 to 7 moves, where the target lies between 0.8574 and 0.9212.
+[Figure 2](#fig-target) shows the target for the 1,243 learnable lines. They have 5 to 14 moves, apart from one line of 18. The target rises with every extra move, from 0.9599 at 5 moves to 0.9850 at 14, also where the limit rises from 8 to 9 moves. Because a missed move fails half its retries, every line must be recalled at 0.96 to 0.99 per move to pass 9 times in 10. Under the rule of 2026-11-16 the targets formed a sawtooth between 0.8531 and 0.9655, with 0.9 itself inside that range ([record, section 3.3](move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance), historical table).
 
-**In days.** For an example player with stability $S = 10$ days and decay $C = 0.5$, the target makes a 3-move line due after 3.1 days, a 6-move line after 9.1 days and an 8-move line after 15.9 days. The [record's table](move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance) lists every length. The decay $C = 0.5$ is an example, not the app's value. The weights the app loads have the decay $w_{20} = 0.119761$. With that decay and the same $S$, the three intervals are 2.4, 8.9 and 19.6 days. The decay changes how many days pass before a line is due, not the recall at which it is due. These intervals are arithmetic for one example player, not measured intervals.
+**In days.** For an example player with stability $S = 10$ days and decay $C = 0.5$, the target makes a 5-move line due after 3.6 days, an 8-move line after 2.2 days and a 14-move line after 1.3 days. The [record's table](move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance) lists every length. The decay $C = 0.5$ is an example, not the app's value. The weights the app loads have the decay $w_{20} = 0.119761$. With that decay and the same $S$, the three intervals are 2.89, 1.68 and 0.95 days; under the rule of 2026-11-16 they were 12.1, 19.6 and 15.8 days. The decay changes how many days pass before a line is due, not the recall at which it is due. These intervals are arithmetic for one example player, not measured intervals.
 
-**What the app does today.** Since commit `fd3fe89` the web and terminal demos load per-move weights. These weights are the A1c-pass fit from the move-recall experiment. That fit reads FSRS recall as per-move recall and trains on pass or fail ([training targets](#training)). Since 2026-12-07 the app schedules each line at its own target: a review of $M$ player moves makes the line due when its per-move recall falls to $R^*(M)$, so its pass chance is 0.9. Before that, every line was due at a per-move recall of 0.9. The middle row of [Figure 2](#fig-target) shows the pass chance that gave: 0.729 for a 3-move line, reviewed too late, and 0.956 for a 14-move line, reviewed too early. The app still shows per-move recall, not the pass chance, and the choice of weights to ship is still a team decision ([record, sections 6.1 and 7.4](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)).
+**What the app does today.** Since commit `fd3fe89` the web and terminal demos load per-move weights. These weights are the A1c-pass fit from the move-recall experiment. That fit reads FSRS recall as per-move recall and trains on pass or fail ([training targets](#training)). Since 2026-12-07 the app schedules each line at its own target: a review of $M$ player moves makes the line due when its per-move recall falls to $R^*(M)$, so its pass chance is 0.9. Since 2026-12-09 that pass chance uses the current limits and the retry chance, so lines come due several times sooner. Before 2026-12-07, every line was due at a per-move recall of 0.9. The middle row of [Figure 2](#fig-target) shows what that would give under the current rule: a pass chance between 0.371 and 0.755, every line reviewed too late. Since 2026-12-07 the app also shows each line's pass chance instead of per-move recall. The weights were fitted on data graded with the rule of 2026-11-16 and have not been refitted. The choice of weights to ship is still a team decision ([record, sections 6.1 and 7.4](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)).
 
 </section>
 
@@ -170,7 +170,7 @@ An arm is one training variant that an experiment compares. The 2026-11-13 exper
 
 **Why both earlier arms are limited.** [Figure 3](#fig-earlier) follows one player. The per-move recall falls along one FSRS curve with decay $C = 0.5$. The chance of a clean line, $R^M$, is again an FSRS curve, but its decay is $M$ times larger: 1.5, 3.0, 5.0 and 7.0 for 3, 6, 10 and 14 moves. FSRS fits one decay for all lines. Line-level weights must therefore absorb the line length, and one set of them cannot fit short and long lines at once.
 
-**Under the decided rule, line-level recall fits worse.** Once mistakes are allowed, the pass chance of a 6-, 10- or 14-move line is not an FSRS curve at all. The best single curve for each of these lengths misses it by up to 0.051, 0.086 and 0.112 respectively. One curve for all four lengths misses by up to 0.136. The new experiment's line-level baselines, A1 and A1c, also read FSRS recall as the chance of passing the whole line, so they share this limit. Reading FSRS recall per move and then applying $p_\text{pass}(R, M)$ recovers $S = 10$ and $C = 0.5$ with no error. These results are arithmetic under the independence assumption ([evidence script](move-recall-record.html#32-fsrs-recall-means-one-move)), not measurements.
+**Once mistakes are allowed, line-level recall fits worse.** Under the rule of 2026-11-16, the pass chance of a 6-, 10- or 14-move line is not an FSRS curve at all. The best single curve for each of these lengths misses it by up to 0.051, 0.086 and 0.112 respectively. One curve for all four lengths misses by up to 0.136. The new experiment's line-level baselines, A1 and A1c, also read FSRS recall as the chance of passing the whole line, so they share this limit. Reading FSRS recall per move and then applying $p_\text{pass}(R, M)$ recovers $S = 10$ and $C = 0.5$ with no error. These results are arithmetic under the independence assumption ([evidence script](move-recall-record.html#32-fsrs-recall-means-one-move)), not measurements. They were not recomputed for the rule of 2026-12-09, whose pass chance is a sum of the same kind and equally not an FSRS curve.
 
 </section>
 
@@ -191,10 +191,10 @@ An arm is one training variant that an experiment compares. The 2026-11-13 exper
 <div class="figure-scroll">
 <!-- include: fragments/move-recall/fig-same-review.html -->
 </div>
-<figcaption><strong>Figure 4.</strong> One review of a 6-move line with one mistake, which passes under the decided grading rule, and the training target that this review gives each arm. B2's hidden target assumes per-move recall 0.9. Values from the <a href="move-recall-approaches.html#8-compared-with-the-2026-11-13-arms-a2-and-b2">training approaches record, section 8</a>; generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>.</figcaption>
+<figcaption><strong>Figure 4.</strong> One review of a 6-move line with one mistake put right on its retry, which passes under the current grading rule, and the training target that this review gives each arm. B2's hidden target assumes per-move recall 0.9. Values from the <a href="move-recall-approaches.html#8-compared-with-the-2026-11-13-arms-a2-and-b2">training approaches record, section 8</a>; generator <a href="../topics/move-recall/draw_figures.py"><code>draw_figures.py</code></a>.</figcaption>
 </figure>
 
-[Figure 4](#fig-review) takes one review of a 6-move line with one mistake. The review passes, because a 6-move line allows one mistake. The earlier arm A2 records 0, a failure, although 5 of 6 moves were right. B2 learns the hidden chance of a clean review, $R^6$, which exists only in the simulator. At $R = 0.9$ that chance is 0.531, for example. The per-move arm A1c-pass records 1, the same label as a review without mistakes. A1c-acc records the accuracy $5/6 = 0.83$, the share of moves right on the first attempt.
+[Figure 4](#fig-review) takes one review of a 6-move line with one mistake. The review passes, because a 6-move line allows one mistake and the retry was right. The earlier arm A2 records 0, a failure, although 5 of 6 moves were right. B2 learns the hidden chance of a clean review, $R^6$, which exists only in the simulator. At $R = 0.9$ that chance is 0.531, for example. The per-move arm A1c-pass records 1, the same label as a review without mistakes. A1c-acc records the accuracy $5/6 = 0.83$, the share of moves right on the first attempt.
 
 **Why accuracy.** Accuracy is the observable counterpart of B2's hidden target. On average it equals the per-move recall $R$, even when mistakes cluster, because an average needs no independence. Accuracy is already exported for bots and real players. It does not depend on the mistake limits. If the limits change, the weights stay valid and only $R^*(M)$ is recomputed. Accuracy also carries more information about $R$ than the pass bit, which is the one-bit outcome pass or fail. The gain is largest on long lines that a player knows well. On those lines almost every review passes, so a pass says little. For a 3-move line at $R = 0.97$, the mistake count carries 1.03 times as much information as the pass bit. For a 14-move line at $R = 0.97$, the mistake count carries 48.16 times as much ([approaches record, section 3](move-recall-approaches.html#3-approach-1-accuracy-target)).
 

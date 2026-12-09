@@ -717,3 +717,139 @@
   .lx-rp-tree, .lx-rp-states { display: none; }
   .lx-rp-states-narrow { display: grid; }
 }
+
+/* ---------- 2026-12-07: pass chance in the opening tree, looking back in the show step ---------- */
+.lx-rp-pc { font-weight: 700; fill: var(--blue); }
+.lx-rp-pc.is-low { fill: var(--orange); }
+.lx-rp-pch { font: 600 13px var(--mono); fill: var(--muted); }
+.lx-back { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: center; }
+.lx-back-board .lr-board { max-width: 300px; }
+.lx-back-side { display: grid; gap: 10px; }
+.lx-back-side p { margin: 0; font-size: 15px; }
+.lx-back-state { font: 600 13px/1.3 var(--mono) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lx-back-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 700px) {
+  .lx-back { grid-template-columns: minmax(0, 1fr); }
+  .lx-back-board .lr-board { max-width: 280px; margin: 0 auto; }
+}
+
+/* ---------- 2026-12-07: repertoire without suggestions; grey pointers; lines with pass chance ---------- */
+.lx-rp-pin, .lx-rp-anat-list li::before { background: var(--bg2); color: var(--text); border: 1.5px solid #9aa4b1; box-sizing: border-box;
+  font: 700 13px/23px var(--mono); }
+.lx-rp-pin { box-shadow: none; }
+.lx-rp-anat-card { padding: 0 64px 0 58px; }
+.lx-rp-card.has-pins { position: relative; }
+.lx-rp-card.has-pins .lx-rp-ctop, .lx-rp-card.has-pins .lx-rp-row { position: relative; }
+.lx-rp-card.has-pins .lx-rp-pin { position: absolute; right: -64px; top: 50%; transform: translateY(-50%); }
+.lx-rp-card.has-pins .lx-rp-pin::before { content: ""; position: absolute; right: 100%; top: 50%; width: 30px; border-top: 1.5px solid #9aa4b1; }
+.lx-rp-card.has-pins .lx-rp-pin::after { content: ""; position: absolute; right: calc(100% + 26px); top: calc(50% - 5px);
+  border: 5px solid transparent; border-right: 7px solid #9aa4b1; border-left: 0; }
+.lx-rp-card.has-pins .lx-rp-thumb .lx-rp-pin.is-left { left: -58px; right: auto; top: 50%; }
+.lx-rp-card.has-pins .lx-rp-pin.is-left::before { left: 100%; right: auto; width: 26px; }
+.lx-rp-card.has-pins .lx-rp-pin.is-left::after { left: calc(100% + 22px); right: auto; border: 5px solid transparent; border-left: 7px solid #9aa4b1; border-right: 0; }
+.lx-rp-tile.is-w b { color: var(--orange); }
+.lx-rp-tt.is-l { fill: var(--muted); }
+.lx-rp-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lx-rp-li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 42px auto; gap: 10px; align-items: center; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+.lx-rp-li b { display: block; font-size: 14px; color: var(--bright); }
+.lx-rp-li small { font: 500 12px var(--mono); color: var(--muted); }
+.lx-rp-pcbar { height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--muted) 20%, transparent); }
+.lx-rp-pcbar i { display: block; height: 100%; background: var(--blue); }
+.lx-rp-pcn { font: 700 14px var(--mono); color: var(--blue); text-align: right; }
+.lx-rp-li .lx-btn { padding: 4px 10px; font-size: 12px; }
+.lx-rp-li.is-relearn { border-color: color-mix(in srgb, var(--orange) 60%, var(--border)); }
+.lx-rp-li.is-relearn .lx-rp-pcbar i { background: var(--orange); }
+.lx-rp-li.is-relearn .lx-rp-pcn { color: var(--orange); }
+.lx-rp-li.is-relearn .lx-btn { border-color: var(--orange); color: var(--orange); }
+.lx-rp-sa.is-fail { stroke: var(--orange); stroke-dasharray: 7 5; }
+.lx-rp-sl.is-fail { fill: var(--orange); }
+@media (max-width: 900px) {
+  .lx-rp-anat-card { padding: 0; }
+  .lx-rp-card.has-pins .lx-rp-pin, .lx-rp-card.has-pins .lx-rp-thumb .lx-rp-pin.is-left { position: static; transform: none; }
+  .lx-rp-card.has-pins .lx-rp-thumb .lx-rp-pin.is-left { position: absolute; left: -9px; top: -9px; }
+  .lx-rp-card.has-pins .lx-rp-pin::before, .lx-rp-card.has-pins .lx-rp-pin::after { display: none; }
+}
+@media (max-width: 560px) {
+  .lx-rp-li { grid-template-columns: minmax(0, 1fr) 42px; }
+  .lx-rp-li .lx-rp-pcbar { grid-column: 1 / -1; grid-row: 2; }
+  .lx-rp-li .lx-btn { grid-column: 1 / -1; justify-self: start; }
+}
+@media (min-width: 901px) { .lx-rp-anat { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); } }
+
+/* ---------- 2026-12-07: line boxes show only the pass chance and open on tap ---------- */
+.lx-rp-li { display: block; padding: 0; }
+.lx-rp-lhead { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; gap: 10px; align-items: center; padding: 10px 12px; }
+.lx-rp-lhead b { font-size: 15px; }
+.lx-rp-pcn { font: 700 16px var(--mono); }
+.lx-rp-chev { color: var(--muted); font-size: 13px; text-align: center; }
+.lx-rp-lmore { display: grid; gap: 6px; padding: 0 12px 12px; border-top: 1px solid var(--border); padding-top: 10px; margin: 0 12px; padding-left: 0; padding-right: 0; }
+.lx-rp-lmore .lx-rp-moves { margin: 0; }
+.lx-rp-lmore small { font-size: 13px; color: var(--orange); }
+.lx-rp-li.is-relearn .lx-rp-lmore .lx-btn.is-primary { border-color: var(--accent); color: var(--bg); }
+@media (max-width: 560px) { .lx-rp-li { display: block; } }
+.lx-rp-li.is-relearn .lx-rp-lmore .lx-btn:not(.is-primary) { border-color: var(--border); color: var(--bright); }
+@media (max-width: 720px) { .lx-rp-h.is-tree { display: none; } }
+.lx-rp-dd { fill: var(--muted); font-size: 12px; }
+.lx-rp-tn.is-on { text-decoration: underline; }
+.lx-rp-popbox { fill: var(--bg); stroke: var(--orange); stroke-width: 1.5; }
+.lx-rp-pt { font: 700 16px var(--sans); fill: var(--bright); }
+.lx-rp-pbig { font: 700 18px var(--mono); }
+.lx-rp-ps { font: 500 12px var(--sans); fill: var(--orange); }
+.lx-rp-pb { fill: none; stroke: var(--border); stroke-width: 1.5; }
+.lx-rp-pb.is-primary { fill: var(--accent); stroke: var(--accent); }
+.lx-rp-pbt { font: 600 14px var(--sans); fill: var(--bright); }
+.lx-rp-pbt.is-primary { fill: var(--bg); }
+.lx-rp-lines-narrow { display: none; }
+@media (max-width: 720px) { .lx-rp-lines-narrow { display: grid; } }
+
+/* ---------- Branch map: the proposed opening graph ---------- */
+.lx-bm-b rect { stroke-width: 1.5; }
+.lx-bm-b.is-s rect { fill: var(--bg2); stroke: var(--muted); }
+.lx-bm-b.is-w rect { fill: color-mix(in srgb, var(--blue) 16%, var(--bg2)); stroke: var(--blue); }
+.lx-bm-b.is-y rect { fill: color-mix(in srgb, var(--accent) 16%, var(--bg2)); stroke: var(--accent); }
+.lx-bm-n { font: 600 16px var(--sans); fill: var(--bright); }
+.lx-bm-m { font: 500 14px var(--mono); fill: var(--text); }
+.lx-bm-b.is-w .lx-bm-m { fill: var(--blue); }
+.lx-bm-b.is-y .lx-bm-m { fill: var(--accent); }
+.lx-key.is-bmw { border-radius: 3px; border-color: var(--blue); background: color-mix(in srgb, var(--blue) 25%, transparent); }
+.lx-key.is-bmy { border-radius: 3px; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.lx-key.is-bms { border-radius: 3px; border: 2px solid var(--muted); width: 12px; height: 22px; background: transparent; }
+.lx-bm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.lx-bm-side { min-width: 0; }
+.lx-bm-title { margin: 0 0 8px; font: 600 13px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lx-bm-side .lx-chart { min-width: 0; }
+@media (max-width: 900px) { .lx-bm-pair { grid-template-columns: minmax(0, 1fr); } }
+.lx-bm-side .lx-bm-n { font-size: 20px; }
+.lx-bm-side .lx-bm-m { font-size: 18px; }
+
+/* ---------- Choice tree (An opening is a tree), in the style of the repertoire tree ---------- */
+.lx-ct-e { fill: none; stroke-linecap: round; stroke-width: 7; }
+.lx-ct-e.is-trunk { stroke: var(--muted); stroke-width: 7; }
+.lx-ct-e.is-w { stroke: var(--blue); }
+.lx-ct-e.is-y { stroke: var(--accent); }
+.lx-ct-n { fill: var(--bg2); stroke-width: 4; }
+.lx-ct-n.is-s { stroke: var(--muted); }
+.lx-ct-n.is-w { stroke: var(--blue); }
+.lx-ct-n.is-y { stroke: var(--accent); }
+.lx-ct-leaf { fill: var(--bg); stroke: var(--bright); stroke-width: 3; }
+.lx-ct-name { font: 600 17px var(--sans); fill: var(--bright); }
+.lx-ct-lm { font: 500 15px var(--mono); fill: var(--muted); }
+.lx-ct-pill rect { fill: var(--bg2); stroke-width: 1.5; }
+.lx-ct-pill.is-w rect { stroke: var(--blue); }
+.lx-ct-pill.is-y rect { stroke: var(--accent); }
+.lx-ct-pt { font: 600 15px var(--sans); fill: var(--bright); }
+.lx-ct-ps { font: 600 13px var(--mono); }
+.lx-ct-pill.is-w .lx-ct-ps { fill: var(--blue); }
+.lx-ct-pill.is-y .lx-ct-ps { fill: var(--accent); }
+.lx-key.is-ctw, .lx-key.is-cty { width: 26px; height: 0; border-radius: 0; border-width: 5px 0 0; background: none; }
+.lx-key.is-ctw { border-color: var(--blue); border-top-style: solid; }
+.lx-key.is-cty { border-color: var(--accent); border-top-style: solid; }
+.lx-bm-side .lx-ct-name { font-size: 20px; }
+.lx-bm-side .lx-ct-lm { font-size: 17px; }
+.lx-bm-side .lx-ct-pt { font-size: 17px; }
+.lx-bm-side .lx-ct-ps { font-size: 15px; }
+.lx-ct-ps { font-size: 14px; }
+.lx-rp-cfoot { flex-wrap: wrap; }
+.lx-btn.is-lines { border-color: var(--accent); color: var(--accent); }
+.lx-rp-anat-list .lx-btn.is-lines { padding: 2px 10px; font-size: 13px; }

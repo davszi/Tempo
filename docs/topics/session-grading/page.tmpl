@@ -1,24 +1,23 @@
 +++
 toc = [
   ["The rule", "#rule"],
+  ["How a review ends", "#review"],
   ["Mistake limits", "#mistake-limits"],
   ["Time bands", "#time"],
   ["The grade map", "#grades"],
   ["Good with mistakes", "#good-with-mistakes"],
-  ["The Repeating screen", "#app"],
-  ["The earlier rule", "#earlier-rule"],
+  ["Pass chance", "#pass-chance"],
+  ["The earlier rules", "#earlier-rule"],
   ["What remains open", "#next"],
 ]
 title = "Grading a review"
 slug = "session-grading"
-description = "How Tempo grades a full review today, and a proposal: a review session of several lines asks each position once, replays a missed shared move in the next line, and ends a line at its second wrong move."
-brand_sub = "mistake limits · time bands · FSRS grade"
+description = "How Tempo grades a Repeating review without hints: one retry per move, mistake limits by line length, time bands, and the pass chance that decides when a line is due."
+brand_sub = "mistake limits · one retry · time bands · FSRS grade"
 components = ["toc", "nav", "code", "filelinks"]
 page_css = ["build-sheet.css", "session-grading/session-grading.css"]
 math = true
 +++
-
-<!-- tab: How grading works today -->
 
 # Grading a review
 
@@ -28,41 +27,86 @@ math = true
 <p class="slide-eyebrow">Grading a review · the rule</p>
 <p class="slide-title">Mistakes decide first; only below the limit does time pick the grade</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_RULE_W}}{{FACE_RULE_N}}</figure></div>
-<p class="slide-scope">Test vectors 8 and 9 of the record and one review with 3 mistakes · rule decided on 2026-11-16, run by the app and the simulator · time values not yet calibrated on people</p>
+<p class="slide-scope">Test vectors 8, 9 and 11 of the record · rule of 2026-12-09, run by the app and the simulator · time values and the retry chance not yet calibrated on people</p>
 <!-- /slide -->
 
 ## The rule grades a review by its mistakes first and its time second
 
-<p class="bs-lead">A finished Repeating review is Again when it has more mistakes than its line length allows; otherwise its mistakes and the mean time of the moves the player knew together pick Easy, Good or Hard.</p>
+<p class="bs-lead">A Repeating review is Again when it ends early: on a second miss of one move, on "I don't remember", or when its mistakes go over the line's limit; otherwise its mistakes and the mean time of the moves the player knew pick Easy, Good or Hard.</p>
 
 <figure id="fig-rule">
 <div>
 {{FIG_RULE}}
 </div>
-<figcaption><strong>Figure 1.</strong> Three reviews of the same 10-move line, whose mistake limit is 2. The first two are test vectors 8 and 9 of the <a href="session-grading-record.html#37-test-vectors">record</a>; the third applies the <a href="session-grading-record.html#35-decision-procedure">decision procedure</a> to 3 mistakes. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+<figcaption><strong>Figure 1.</strong> Three reviews of the same 10-move line, whose mistake limit is 2: test vectors 8, 9 and 11 of the <a href="session-grading-record.html#37-test-vectors">record</a>, graded by the <a href="session-grading-record.html#35-decision-procedure">decision procedure</a>. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-[Figure 1](#fig-rule) shows the order of the two checks. The first review has 1 mistake. That is below the line's limit of 2, so the time decides the grade. Its 8 timed moves average 1000 ms, which is in the Fast band. Fast with a mistake gives Good. The second review has the same mistake, but its moves average 4000 ms, which is Slow, so it is Hard. The third review has 3 mistakes, which is over the limit. It is therefore Again, and the rule never checks its time.
+[Figure 1](#fig-rule) shows the order of the two checks. The first review has 1 mistake, below the line's limit of 2, so the time decides the grade. Its 8 timed moves average 1000 ms, in the Fast band, and Fast with a mistake below the limit gives Good. The second review has the same mistake, but its moves average 4000 ms, which is Slow, so it is Hard. The third review makes its third mistake at move 5. That is over the limit, so the review ends there as Again, and the rule never looks at its time.
 
-The rule uses two signals and no third: recall, counted as mistakes, and fluency, measured as time. Its input is one finished review, that is, one Repeating Mode session on one line, played to the end. Its output is one grade. The rule optimizes nothing and has no per-player settings. On this page, $M$ is the number of moves the player plays in the line and $k$ is the number of mistakes. $L(M)$ is the mistake limit, $G(M)$ the Good limit, and $\bar{T}$ the mean time of the timed moves.
+The rule uses two signals and no third: recall, counted as mistakes, and fluency, measured as time. Its input is one Repeating review, that is, one Repeating Mode session on one line, and its output is one grade and the reason the review ended. The rule optimizes nothing and has no per-player settings. On this page, $M$ is the number of moves the player plays in the line and $k$ is the number of mistakes. $L(M)$ is the mistake limit, $G(M)$ the Good limit, and $\bar{T}$ the mean time of the timed moves.
 
 <!-- fold: detail Terms used on this page -->
 
-- **$M$** is the number of moves the player plays in the line. Opponent moves do not count.
-- **A mistake** is a player move whose first attempt was wrong. Further wrong attempts on the same move add no mistakes. **$k$** is the number of mistakes.
+- **$M$** is the number of moves the player plays in the line. Opponent moves do not count. The app passes it to the rule; a review that ended early has played fewer moves.
+- **A mistake** is a player move whose first attempt was wrong and whose one retry was right. **$k$** is the number of mistakes.
+- **A second miss** is a wrong retry: a second wrong attempt on the same move. It ends the review as Again.
 - **The mistake limit $L(M)$** is the most mistakes a review may have without being Again.
 - **The Good limit $G(M) = \max(0,\ L(M) - 1)$** is the most mistakes a review may have and still be Good.
 - **$\bar{T}$** is the mean time of the timed moves, defined in [the time chapter](#time).
+- **The retry chance $r_2$** is the chance that a missed move's retry is right, used by [the pass chance](#pass-chance).
 
 <!-- /fold -->
 
 <div class="bs-checks">
-<div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Rule decided on 2026-11-16</h3><p>Mistake limits by line length, four time bands, Easy only without mistakes.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Implemented</span><h3>The app and the simulator run it</h3><p>Since commit <code>52e9535</code>. The synthetic data and weights were regenerated under it; older data and weights used <a href="#earlier-rule">the earlier rule</a>.</p></div>
-<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>The time values are starting values</h3><p>Chosen from published orders of magnitude, not from human data. <a href="#next">The last chapter</a> says how they will be checked.</p></div>
+<div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Revised on 2026-12-09</h3><p>No hints, one retry per move, mistake limits of 1 and 2 by line length. The time bands and Easy only without mistakes carry over from the rule of 2026-11-16.</p></div>
+<div class="bs-check"><span class="bs-badge bs-ok">Implemented</span><h3>The app, the simulator and training run it</h3><p>Grading and scheduling since <code>a82fe44</code>, the simulator and evaluation since <code>069681b</code>, the review flow and the Repeating screen since <code>6dd53f8</code>. No data was regenerated and no weights were refitted under it.</p></div>
+<div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>Time values and retry chance are starting values</h3><p>The time values come from published orders of magnitude, and the retry chance was chosen, not measured. <a href="#next">The last chapter</a> says how they will be checked.</p></div>
 </div>
 
-The [session grading record](session-grading-record.html#3-the-decided-rule) is the canonical text of the rule. Its [decisions section](session-grading-record.html#7-decisions-and-rationale) gives each choice with its reason and the alternatives not taken.
+The [session grading record](session-grading-record.html#3-the-rule) is the canonical text of the rule. Its [decisions section](session-grading-record.html#7-decisions-and-rationale) gives each choice with its reason, and the [owner's decisions of 2026-12-09](session-grading-record.html#711-the-2026-12-09-revision-repeating-without-hints) record the revision.
+
+</section>
+
+<section class="card" id="review">
+
+<!-- slide -->
+<p class="slide-eyebrow">Grading a review · how a review ends</p>
+<p class="slide-title">A review without hints ends early as Again on a second miss, on "I don't remember" or over the limit</p>
+<div class="slide-main"><figure class="sg-face">{{FACE_REVIEW_W}}{{FACE_REVIEW_N}}</figure></div>
+<p class="slide-scope">Test vectors 8, 11, 13 and 14 of the record · the backend ends and grades the review · part-way lines are accepted but not built</p>
+<!-- /slide -->
+
+## A review shows no hints, allows one retry per move, and ends early as Again
+
+<p class="bs-lead">The player never sees the expected move during a review: a wrong move gets one unaided retry, and a second miss, the "I don't remember" button or a mistake over the limit ends the review at once as Again, with the corrections shown afterwards.</p>
+
+<figure id="fig-review">
+<div>
+{{FIG_REVIEW}}
+</div>
+<figcaption><strong>Figure 2.</strong> The four ways a review ends, drawn from test vectors 8, 11, 13 and 14 of the <a href="session-grading-record.html#37-test-vectors">record</a>; the behaviour is <a href="session-grading-record.html#41-review-behaviour">record section 4.1</a>. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+</figure>
+
+[Figure 2](#fig-review) shows the four endings. Only the first review is played to the end and graded by its mistakes and time. The other three end at the move where they failed, and the rest of the line is not played:
+
+1. **No hints.** During the review the player never sees an arrow or the expected move. Illegal moves are ignored and are not attempts.
+2. **One retry per move.** A wrong move is taken back, and the player tries the same move again, unaided.
+3. **A second miss ends the review.** A wrong retry ends the review at once as Again (vector 13).
+4. **"I don't remember."** The screen offers this button on each player move. Pressing it ends the review at once as Again, whether or not the move already had a wrong attempt (vector 14).
+5. **Over the limit ends the review.** When the mistakes exceed $L(M)$, the review ends at once as Again (vector 11).
+6. **Corrections come after the review.** During the review the player sees only that a move was wrong. After it ends, by any path, the corrections show each missed move with the right move, and after an early end they then show the rest of the line that was not tested.
+
+Because every mistake that survives has exactly one wrong attempt followed by a right one, $k$ equals the number of takebacks in a review that is not Again. The backend enforces the retry limit, ends and grades the review, refuses further moves in an ended review and tells the browser why it ended. The browser holds no copy of the rule.
+
+**Why no hints.** A review passed with revealed moves would tell the scheduler that the memory is stronger than it is. For the same reason, playing the same line again right after its corrections is saved as practice and never passed to FSRS ([record section 7.11](session-grading-record.html#711-the-2026-12-09-revision-repeating-without-hints)).
+
+<div class="bs-grid g3">
+<div class="bs-part bs-violet"><span class="bs-label">Replay of the same line</span><p>"Play it again as practice" on the result card saves the replay in the history but not in FSRS. Any other review is graded, also a second review of the line the same day.</p></div>
+<div class="bs-part bs-orange"><span class="bs-label">Leaving a review</span><p>A review left while a wrong attempt waits for its retry is Again. A review left with no such pending miss is discarded and not graded.</p></div>
+<div class="bs-part bs-teal"><span class="bs-label">Part-way lines: accepted, not built</span><p>When a review session plays several lines that share moves, the next line may skip the shared moves it played cleanly. Its limit still comes from the whole line. This waits for review sessions of several lines.</p></div>
+</div>
+
+[Record section 4.2](session-grading-record.html#42-replays-and-leaving-a-review) holds the replay and leaving rules, and [section 4.3](session-grading-record.html#43-part-way-lines-in-a-review-session) the rules for part-way lines. The [App & Practice record](app-practice-record.html#review-replays-and-leaving) holds the endpoints and the owner's choices about them.
 
 </section>
 
@@ -70,174 +114,72 @@ The [session grading record](session-grading-record.html#3-the-decided-rule) is 
 
 <!-- slide -->
 <p class="slide-eyebrow">Grading a review · mistake limits</p>
-<p class="slide-title">Limits that grow with line length stop chance slips from failing long lines</p>
+<p class="slide-title">With one unaided retry, a review fails far more often than when retries were sure</p>
 <div class="slide-main"><div class="slide-split is-wide-side"><figure class="sg-face">{{FACE_AGAIN_W}}{{FACE_AGAIN_N}}</figure>
 <div class="slide-stats">
-<div class="slide-stat"><b>9.5%</b><span>Again over the catalog with the decided limits, at per-move recall 0.9</span></div>
-<div class="slide-stat is-warm"><b>29.4%</b><span>at recall 0.8: Again still rises steeply when the line is forgotten</span></div>
-<div class="slide-stat is-plain"><b>45.4%</b><span>at recall 0.9 if any mistake gave Again</span></div>
+<div class="slide-stat is-warm"><b>32.1%</b><span>Again over the learnable lines at per-move recall 0.9, with the retry right half the time</span></div>
+<div class="slide-stat is-plain"><b>9.2%</b><span>under the limits of 2026-11-16, retries until right</span></div>
+<div class="slide-stat"><b>10%</b><span>Again on every length when the line is due: the scheduler does not let recall fall to 0.9</span></div>
 </div></div></div>
-<p class="slide-scope">Design arithmetic, not a measurement: each move right independently with chance 0.9 (0.8 for the second number) · catalog of 2,719 lines · 3-move lines stay at 27%</p>
+<p class="slide-scope">Design arithmetic, not a measurement: each move right independently with chance 0.9, retry right with chance 0.5 · 1,243 learnable lines</p>
 <!-- /slide -->
 
-## Longer lines may have more mistakes before the review counts as forgotten
+## Lines of 8 moves or fewer allow one mistake, longer lines two
 
-<p class="bs-lead">Longer lines allow more mistakes, so a player who knows each move 9 times in 10 fails 3% to 15% of reviews on lines of 4 to 14 moves, against up to 77% if any mistake failed the review.</p>
-
-The limit is 0 mistakes on lines of 3 moves or fewer, 1 on 4–7, 2 on 8–12 and 3 on 13 or more. One mistake more than the limit gives Again. The percentages above are design arithmetic that assumes each move is right independently. [Figure 2](#fig-again-chance) shows them.
+<p class="bs-lead">The limit is 1 mistake on lines of 8 player moves or fewer and 2 on lines of 9 or more; one mistake more ends the review as Again.</p>
 
 <div class="scroll" role="region" aria-label="Mistake limits by line length; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:620px">
 
-| Line length $M$ | Mistake limit $L(M)$ | Good limit $G(M)$ | Lines in the catalog |
+| Line length $M$ | Mistake limit $L(M)$ | Good limit $G(M)$ | Learnable lines |
 |---|---|---|---|
-| 3 or fewer | 0 | 0 | 164 (6.0%) |
-| 4–7 | 1 | 0 | 2,000 (73.6%) |
-| 8–12 | 2 | 1 | 528 (19.4%) |
-| 13 or more | 3 | 2 | 27 (1.0%) |
+| 8 or fewer | 1 | 0 | 980 (78.8%) |
+| 9 or more | 2 | 1 | 263 (21.2%) |
 
 </div>
 </div>
 
-The catalog counts are measured on the 2,719 lines of the app's catalog ([record section 8.1](session-grading-record.html#81-catalog-line-lengths-measured)). The largest limit is 3, so a review with 4 mistakes is Again on every line.
+The counts are measured on the 1,243 learnable lines of the rebuilt catalog the app reads; every one has at least 5 player moves ([record section 3.2](session-grading-record.html#32-mistake-limits-by-line-length)). Against the limits of 2026-11-16, only 159 lines changed limit: the 139 lines of 8 moves went from 2 to 1, and the 20 lines of 13 or more moves from 3 to 2. Both changes make the rule stricter.
+
+<!-- fold: detail Learnable lines by player moves -->
+
+<div class="scroll" role="region" aria-label="Learnable lines by player moves; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div style="min-width:620px">
+
+| $M$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
+
+</div>
+</div>
+
+A review plays one stored order of the line, its own moves or a route, and $M$ is the player move count of the order played.
+
+<!-- /fold -->
 
 <figure id="fig-again-chance">
 <div>
-<svg viewBox="0 0 780 420" role="img" aria-labelledby="again-title again-desc" style="display:block;width:100%;max-width:1100px;height:auto">
-<title id="again-title">Again chance by line length at per-move recall 0.9, for the four compared mistake rules</title>
-<desc id="again-desc">With any mistake giving Again, the Again chance climbs from 27% on 3-move lines to 77% on 14-move lines. The decided limits keep it between 3% and 15% for lines of 4 to 14 moves: it rises within each length band and drops where the limit rises, from 15% at 7 moves to 4% at 8. 3-move lines stay at 27% under every rule. Design arithmetic assuming independent per-move recall, not a measurement.</desc>
-<rect x="82" y="60" width="56" height="300" fill="#18202b"/>
-<text x="110" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#e6edf3">3 moves</text>
-<text x="110" y="97" text-anchor="middle" font-size="13" fill="#39d2c0">limit 0</text>
-<rect x="138" y="60" width="224" height="300" fill="#131922"/>
-<text x="250" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#e6edf3">4–7 moves</text>
-<text x="250" y="97" text-anchor="middle" font-size="13" fill="#39d2c0">limit 1</text>
-<rect x="362" y="60" width="280" height="300" fill="#18202b"/>
-<text x="502" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#e6edf3">8–12 moves</text>
-<text x="502" y="97" text-anchor="middle" font-size="13" fill="#39d2c0">limit 2</text>
-<rect x="642" y="60" width="112" height="300" fill="#131922"/>
-<text x="698" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#e6edf3">13+ moves</text>
-<text x="698" y="97" text-anchor="middle" font-size="13" fill="#39d2c0">limit 3</text>
-<line x1="82" x2="754" y1="360" y2="360" stroke="#252c36" stroke-width="1"/>
-<text x="74" y="364" text-anchor="end" font-size="12" fill="#8b949e">0%</text>
-<line x1="82" x2="754" y1="300" y2="300" stroke="#252c36" stroke-width="1"/>
-<text x="74" y="304" text-anchor="end" font-size="12" fill="#8b949e">20%</text>
-<line x1="82" x2="754" y1="240" y2="240" stroke="#252c36" stroke-width="1"/>
-<text x="74" y="244" text-anchor="end" font-size="12" fill="#8b949e">40%</text>
-<line x1="82" x2="754" y1="180" y2="180" stroke="#252c36" stroke-width="1"/>
-<text x="74" y="184" text-anchor="end" font-size="12" fill="#8b949e">60%</text>
-<line x1="82" x2="754" y1="120" y2="120" stroke="#252c36" stroke-width="1"/>
-<text x="74" y="124" text-anchor="end" font-size="12" fill="#8b949e">80%</text>
-<text x="20" y="240" text-anchor="middle" font-size="12" fill="#8b949e" transform="rotate(-90 20 240)">Again chance</text>
-<text x="110" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">3</text>
-<text x="166" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">4</text>
-<text x="222" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">5</text>
-<text x="278" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">6</text>
-<text x="334" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">7</text>
-<text x="390" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">8</text>
-<text x="446" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">9</text>
-<text x="502" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">10</text>
-<text x="558" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">11</text>
-<text x="614" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">12</text>
-<text x="670" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">13</text>
-<text x="726" y="380" text-anchor="middle" font-size="12" fill="#c9d1d9">14</text>
-<text x="418" y="406" text-anchor="middle" font-size="12" fill="#8b949e">Player moves in the line (M)</text>
-<polyline points="110,279 166,258 222,237 278,219 334,204 390,189 446,177 502,165 558,153 614,144 670,135 726,129" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
-<polyline points="110,279 166,345 222,336 278,327 334,315 390,303 446,291 502,339 558,333 614,327 670,321 726,312" fill="none" stroke="#bc8cff" stroke-width="2" stroke-dasharray="2 4" stroke-linejoin="round"/>
-<polyline points="110,279 166,345 222,336 278,327 334,351 390,348 446,345 502,357 558,354 614,351 670,351 726,357" fill="none" stroke="#ffa657" stroke-width="2" stroke-dasharray="10 4 2 4" stroke-linejoin="round"/>
-<polyline points="110,279 166,345 222,336 278,327 334,315 390,348 446,345 502,339 558,333 614,327 670,351 726,348" fill="none" stroke="#39d2c0" stroke-width="3.5" stroke-linejoin="round"/>
-<text x="726" y="119" text-anchor="middle" font-size="12" fill="#8b949e">77%</text>
-<circle cx="110" cy="279" r="4" fill="#39d2c0"/>
-<text x="110" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">27%</text>
-<circle cx="166" cy="345" r="4" fill="#39d2c0"/>
-<text x="166" y="335" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">5%</text>
-<circle cx="222" cy="336" r="4" fill="#39d2c0"/>
-<text x="222" y="326" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">8%</text>
-<circle cx="278" cy="327" r="4" fill="#39d2c0"/>
-<text x="278" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">11%</text>
-<circle cx="334" cy="315" r="4" fill="#39d2c0"/>
-<text x="334" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">15%</text>
-<circle cx="390" cy="348" r="4" fill="#39d2c0"/>
-<text x="390" y="338" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">4%</text>
-<circle cx="446" cy="345" r="4" fill="#39d2c0"/>
-<text x="446" y="335" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">5%</text>
-<circle cx="502" cy="339" r="4" fill="#39d2c0"/>
-<text x="502" y="329" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">7%</text>
-<circle cx="558" cy="333" r="4" fill="#39d2c0"/>
-<text x="558" y="323" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">9%</text>
-<circle cx="614" cy="327" r="4" fill="#39d2c0"/>
-<text x="614" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">11%</text>
-<circle cx="670" cy="351" r="4" fill="#39d2c0"/>
-<text x="670" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">3%</text>
-<circle cx="726" cy="348" r="4" fill="#39d2c0"/>
-<text x="726" y="338" text-anchor="middle" font-size="12" font-weight="700" fill="#39d2c0">4%</text>
-<line x1="82" x2="110" y1="24" y2="24" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="118" y="28" font-size="13" fill="#c9d1d9">Any mistake</text>
-<line x1="232" x2="260" y1="24" y2="24" stroke="#bc8cff" stroke-width="2" stroke-dasharray="2 4"/>
-<text x="268" y="28" font-size="13" fill="#c9d1d9">0/1/2 by 3 &#124; 4–9 &#124; 10+</text>
-<line x1="447" x2="475" y1="24" y2="24" stroke="#ffa657" stroke-width="2" stroke-dasharray="10 4 2 4"/>
-<text x="483" y="28" font-size="13" fill="#c9d1d9">Accuracy below 70%</text>
-<line x1="637" x2="665" y1="24" y2="24" stroke="#39d2c0" stroke-width="3.5"/>
-<text x="673" y="28" font-size="13" fill="#c9d1d9">Decided 0/1/2/3</text>
-</svg>
+{{FIG_AGAIN}}
 </div>
-<figcaption><strong>Figure 2.</strong> Chance that a review is Again, by line length, when each move is right independently with chance 0.9, for the four rules compared. Design arithmetic from <a href="session-grading-record.html#82-again-chance-by-rule-design-arithmetic">record section 8.2</a>, not a simulation or a measurement. Shaded columns are the decided length bands. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 3.</strong> Chance that a review is Again, by line length, when each move is right independently with chance 0.9: the current rule, the same limits with a retry that is always right, and the rule of 2026-11-16. Design arithmetic from <a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">record section 8.6</a>, not a simulation or a measurement. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-[Figure 2](#fig-again-chance) compares the four rules that were considered, for a player who knows each move 9 times out of 10:
+[Figure 3](#fig-again-chance) compares three rules for a player who knows each move 9 times out of 10. Under the current rule the Again chance rises with length, from 25% on 5-move lines to 38% on 8 and 53% on 14 moves, and averages 32.1% over the learnable lines. The cause is the retry, not the limits. With the same limits and a retry that is always right, Again stays between 8% and 19% up to 8 moves and falls to 5% at 9 moves, where the limit rises to 2. Under the rule of 2026-11-16 the same lines average 9.2%.
 
-- **Any mistake gives Again**, the earlier rule, punishes length. Under it, such a player fails a 14-move line 77% of the time and fails 45.4% of reviews over the whole catalog.
-- **The decided limits** keep Again between 3% and 15% on lines of 4 to 14 moves. Over the catalog, the Again chance averages 9.5%. This is close to the 10% failure rate that a desired retention of 0.9 expects.
-- **Accuracy below 70%** gives the fewest Again grades on long lines, because it is lenient there. On 14-move lines it allows 4 mistakes. At that count, the Repeating screen of that time forced a relearn. This rule was rejected.
+Most of the Again comes from a second miss on one move: at recall 0.9 it ends 22.5% of reviews on 5-move lines and 50.9% on 14-move lines, 29.5% over the learnable lines. A mistake over the limit adds 0.7% to 4.7%, 2.6% over the learnable lines.
 
-The decided limits still separate remembering from forgetting. When per-move recall falls, the catalog-average Again chance rises steeply:
+The rule still separates remembering from forgetting. When per-move recall falls, the average Again chance over the learnable lines rises steeply:
 
 <div class="bs-specs">
-<div><span class="bs-label">Recall 0.95</span><b>3.0%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.9</span><b>9.5%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.8</span><b>29.4%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.7</span><b>51.4%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.95</span><b>16.8%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.9</span><b>32.1%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.8</span><b>57.5%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.7</span><b>75.7%<small> Again</small></b></div>
 </div>
 
-**Why a table of limits instead of an accuracy share.** A fixed share is harsh on short lines, because a 3-move line can only reach 100%, 67%, 33% or 0%. On long lines, a fixed share makes the Again chance change abruptly at the share's boundary. A fixed count is harsh on long lines instead. For the catalog's lines of 3 to 14 moves, an 80% share already amounts to whole-mistake limits. A table therefore says the same thing and is easier to explain ([record section 7.3](session-grading-record.html#73-mistake-limits-by-length-not-one-accuracy-share)).
+These are chances at a fixed recall. In the app recall does not fall to 0.9: the scheduler makes a line due when its chance to pass falls to 0.9, so at the time a line is due, Again is 10% on every length by construction ([the pass chance chapter](#pass-chance)).
 
-Any table of whole mistakes has two weak spots, both visible in [Figure 2](#fig-again-chance). First, the Again chance drops sharply where the limit rises: from 15% at 7 moves to 4% at 8. Second, 3-move lines stay strict at 27% because they allow no mistake. The arithmetic assumes that moves are recalled independently. Real mistakes probably cluster after a forgotten branch point.
-
-<!-- fold: dead-end The compared rules in numbers -->
-
-The mistake limit that each rule gives, by the number of player moves in the line:
-
-<div class="scroll" role="region" aria-label="Mistake limits of the compared rules; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:760px">
-
-| Rule | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Any mistake | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 0/1/2 (3 \| 4–9 \| 10+) | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 |
-| **Decided** 0/1/2/3 (3 \| 4–7 \| 8–12 \| 13+) | 0 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 3 | 3 |
-| Accuracy below 70% | 0 | 1 | 1 | 1 | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 4 |
-
-</div>
-</div>
-
-Again chance when each move is right with chance 0.8:
-
-<div class="scroll" role="region" aria-label="Again chance of the compared rules at recall 0.8; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:860px">
-
-| Rule | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | Catalog average |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Any mistake | 49% | 59% | 67% | 74% | 79% | 83% | 87% | 89% | 91% | 93% | 95% | 96% | 70.9% |
-| 0/1/2 | 49% | 18% | 26% | 34% | 42% | 50% | 56% | 32% | 38% | 44% | 50% | 55% | 33.6% |
-| **Decided** | 49% | 18% | 26% | 34% | 42% | 20% | 26% | 32% | 38% | 44% | 25% | 30% | 29.4% |
-| Accuracy below 70% | 49% | 18% | 26% | 34% | 15% | 20% | 26% | 12% | 16% | 21% | 25% | 13% | 24.6% |
-
-</div>
-</div>
-
-At recall 0.9 the catalog averages are 45.4% for any mistake, 11.8% for 0/1/2, 9.5% for the decided limits and 7.6% for accuracy below 70%. The catalog average weights each length by its number of lines. It covers 2,718 of the 2,719 lines: all lines except the single 18-move line. [Record section 8.2](session-grading-record.html#82-again-chance-by-rule-design-arithmetic) gives the exact values for each length.
-
-<!-- /fold -->
+**Why limits by length.** A fixed share of the line is harsh on short lines and makes the Again chance change abruptly at its boundary on long ones; a fixed count is harsh on long lines. Limits by line length were decided on 2026-11-16, and the revision kept them and changed their values ([record section 7.3](session-grading-record.html#73-mistake-limits-by-length-not-one-accuracy-share)). The arithmetic assumes that moves are recalled independently. Real mistakes probably cluster after a forgotten branch point.
 
 </section>
 
@@ -247,7 +189,7 @@ At recall 0.9 the catalog averages are 45.4% for any mistake, 11.8% for 0/1/2, 9
 <p class="slide-eyebrow">Grading a review · time</p>
 <p class="slide-title">Only the moves the player knew are timed; their capped mean picks one of four bands</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_BANDS_W}}{{FACE_BANDS_N}}</figure></div>
-<p class="slide-scope">Test vector 14 of the record: an 8-move line without mistakes · band values are starting values from published orders of magnitude, not calibrated on people</p>
+<p class="slide-scope">Test vector 4 of the record: an 8-move line without mistakes · band values are starting values from published orders of magnitude, not calibrated on people</p>
 <!-- /slide -->
 
 ## The time counts only the moves the player knew and sorts the review into one of four bands
@@ -259,19 +201,19 @@ At recall 0.9 the catalog averages are 45.4% for any mistake, 11.8% for 0/1/2, 9
 <div>
 {{FIG_BANDS}}
 </div>
-<figcaption><strong>Figure 3.</strong> The four time bands on a logarithmic axis, from <a href="session-grading-record.html#34-time-bands">record section 3.4</a>, with test vector 14 of <a href="session-grading-record.html#37-test-vectors">section 3.7</a> placed on the axis: 900, 30000 and six moves of 1000 ms. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+<figcaption><strong>Figure 4.</strong> The four time bands on a logarithmic axis, from <a href="session-grading-record.html#34-time-bands">record section 3.4</a>, with test vector 4 of <a href="session-grading-record.html#37-test-vectors">section 3.7</a> placed on the axis: 900, 30000 and six moves of 1000 ms. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-[Figure 3](#fig-bands) follows one review from move times to a band. The rule measures the time in four steps ([record section 3.3](session-grading-record.html#33-measuring-the-time)):
+[Figure 4](#fig-bands) follows one review from move times to a band. The rule measures the time in four steps ([record section 3.3](session-grading-record.html#33-measuring-the-time)):
 
 1. **Measure in the browser.** A move's timer starts when the browser shows the position with the player to move, after it has drawn the opponent's reply. The timer stops when the player drops the piece or makes the second click.
 2. **Keep only the moves the player knew.** The rule drops every move with a mistake. It also drops the line's first player move, because that move's time includes taking in the board.
 3. **Cap each time** at 20000 ms, so one interruption cannot decide the band.
 4. **Average.** With $n$ timed moves of times $t_1, \dots, t_n$ in milliseconds, $\bar{T} = \frac{1}{n}\sum_{i=1}^{n} \min(t_i,\ 20000)$. If no move is timed, the band is Normal.
 
-In the figure, the rule drops the first move's 900 ms and counts the pause of 30000 ms as 20000. Together with the six moves of 1000 ms, this gives 7 timed moves: $(20000 + 6 \times 1000) / 7 \approx 3714$ ms, which is Slow. A Slow review without mistakes is still Good. Retries and the time spent copying a hint never enter $\bar{T}$. Nothing is subtracted from any time.
+In the figure, the rule drops the first move's 900 ms and counts the pause of 30000 ms as 20000. Together with the six moves of 1000 ms, this gives 7 timed moves: $(20000 + 6 \times 1000) / 7 \approx 3714$ ms, which is Slow. A Slow review without mistakes is still Good. Retries never enter $\bar{T}$, and the move at which a review ended early is never timed. Nothing is subtracted from any time.
 
-On the logarithmic axis, the boundaries are about evenly spaced: each is about 2.3–2.5 times the one before. This spacing matches how response times spread, by factors rather than by fixed amounts. Each boundary has a meaning. Published work supports its order of magnitude, but not its exact value.
+On the logarithmic axis, the boundaries are about evenly spaced: each is about 2.3–2.5 times the one before. This spacing matches how response times spread, by factors rather than by fixed amounts. Each boundary has a meaning. Published work supports its order of magnitude, but not its exact value. The revision of 2026-12-09 did not change them.
 
 <!-- fold: detail What each time boundary means, and its published support -->
 
@@ -295,7 +237,7 @@ FSRS itself does not use response time. An Anki add-on uses a similar shape, wit
 ### Why the time is measured this way
 
 <div class="bs-grid g3">
-<div class="bs-part bs-violet"><span class="bs-label">Only first-try correct moves</span><p>Keeps time and mistakes independent. Timing retries or a copied hint would count a mistake twice.</p></div>
+<div class="bs-part bs-violet"><span class="bs-label">Only first-try correct moves</span><p>Keeps time and mistakes independent. Timing a retry would count its mistake twice.</p></div>
 <div class="bs-part bs-violet"><span class="bs-label">Browser, not server</span><p>Server intervals add network round trips and drawing time to every move. This offset depends on the device and the connection.</p></div>
 <div class="bs-part bs-violet"><span class="bs-label">Each move capped</span><p>A notification or a tab switch must not decide the grade. Learning systems that use response times cap them too.</p></div>
 <div class="bs-part bs-orange"><span class="bs-label">Same values for every player</span><p>A known opening move should be playable within these times on any device. The app also cannot know a player's own baseline. Not taken: comparing with each player's pace, as SlimStampen does. Accepted cost: slower hands or devices reach Easy less often.</p></div>
@@ -313,18 +255,18 @@ The [record](session-grading-record.html#77-time-only-first-try-correct-moves-ca
 <p class="slide-eyebrow">Grading a review · the grade map</p>
 <p class="slide-title">Easy needs a clean, fast review; at the limit a review is Hard whatever the time</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_MATRIX_W}}{{FACE_MATRIX_N}}</figure></div>
-<p class="slide-scope">The decision procedure of the record, section 3.5 · the row below the limit exists only on lines of 8 or more moves</p>
+<p class="slide-scope">The decision procedure of the record, section 3.5 · the row below the limit exists only on lines of 9 or more moves</p>
 <!-- /slide -->
 
-## Only a fast review without mistakes is Easy; a review at the limit is Hard, and one over it is Again
+## Only a fast review without mistakes is Easy; a review at the limit is Hard, and one that ended early is Again
 
-<p class="bs-lead">Easy needs a fast review with no mistakes, while mistakes at the line's limit make a review Hard however fast it was, and one more mistake makes it Again.</p>
+<p class="bs-lead">Easy needs a fast review with no mistakes, mistakes at the line's limit make a review Hard however fast it was, and a review that ended early is Again.</p>
 
 <figure id="fig-grade-matrix">
 <div>
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="grade-title grade-desc" style="display:block;width:100%;max-width:1100px;height:auto">
-<title id="grade-title">Grade by mistakes against the line's limits and by time band</title>
-<desc id="grade-desc">Rows compare the mistake count with the line's limits; columns are the time bands Fast, Normal, Slow and Very slow. No mistakes: Easy, Good, Good, Hard. Mistakes below the limit, possible only on lines of 8 or more moves: Good, Good, Hard, Hard. At the limit: Hard in every band. Over the limit: Again in every band.</desc>
+<title id="grade-title">Grade by mistakes against the line's limits and by time band, and for a review that ended early</title>
+<desc id="grade-desc">Rows compare the mistake count with the line's limits; columns are the time bands Fast, Normal, Slow and Very slow. No mistakes: Easy, Good, Good, Hard. Mistakes below the limit, possible only on lines of 9 or more moves: Good, Good, Hard, Hard. At the limit: Hard in every band. A review that ended early, over the limit, on a second miss or on I don't remember: Again in every band.</desc>
 <text x="333" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#e6edf3">Fast</text>
 <text x="333" y="44" text-anchor="middle" font-size="12" fill="#8b949e">below 1500 ms</text>
 <text x="459" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#e6edf3">Normal</text>
@@ -344,7 +286,7 @@ The [record](session-grading-record.html#77-time-only-first-try-correct-moves-ca
 <rect x="651" y="62" width="120" height="52" rx="6" fill="#ffa657" fill-opacity="0.16" stroke="#ffa657" stroke-width="1.5"/>
 <text x="711" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">2 Hard</text>
 <text x="4" y="143" font-size="15" font-weight="700" fill="#e6edf3">Mistakes below the limit</text>
-<text x="4" y="162" font-size="12" fill="#8b949e">0 &lt; k ≤ G(M); lines of 8+ moves</text>
+<text x="4" y="162" font-size="12" fill="#8b949e">0 &lt; k ≤ G(M); lines of 9+ moves</text>
 <rect x="273" y="120" width="120" height="52" rx="6" fill="#39d2c0" fill-opacity="0.16" stroke="#39d2c0" stroke-width="1.5"/>
 <text x="333" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">3 Good</text>
 <rect x="399" y="120" width="120" height="52" rx="6" fill="#39d2c0" fill-opacity="0.16" stroke="#39d2c0" stroke-width="1.5"/>
@@ -363,8 +305,8 @@ The [record](session-grading-record.html#77-time-only-first-try-correct-moves-ca
 <text x="585" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">2 Hard</text>
 <rect x="651" y="178" width="120" height="52" rx="6" fill="#ffa657" fill-opacity="0.16" stroke="#ffa657" stroke-width="1.5"/>
 <text x="711" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">2 Hard</text>
-<text x="4" y="259" font-size="15" font-weight="700" fill="#e6edf3">Over the limit</text>
-<text x="4" y="278" font-size="12" fill="#8b949e">k &gt; L(M)</text>
+<text x="4" y="259" font-size="15" font-weight="700" fill="#e6edf3">Ended early</text>
+<text x="4" y="278" font-size="12" fill="#8b949e">over the limit, 2nd miss, gave up</text>
 <rect x="273" y="236" width="120" height="52" rx="6" fill="#ff7b72" fill-opacity="0.16" stroke="#ff7b72" stroke-width="1.5"/>
 <text x="333" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">1 Again</text>
 <rect x="399" y="236" width="120" height="52" rx="6" fill="#ff7b72" fill-opacity="0.16" stroke="#ff7b72" stroke-width="1.5"/>
@@ -375,60 +317,58 @@ The [record](session-grading-record.html#77-time-only-first-try-correct-moves-ca
 <text x="711" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">1 Again</text>
 </svg>
 </div>
-<figcaption><strong>Figure 4.</strong> Grade for each combination of mistakes and time band, from the <a href="session-grading-record.html#35-decision-procedure">decision procedure</a>. The number before each grade is its FSRS value. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 5.</strong> Grade for each combination of mistakes and time band, from the <a href="session-grading-record.html#35-decision-procedure">decision procedure</a>; the last row is a review that ended early. The number before each grade is its FSRS value. Generator: this page's HTML.</figcaption>
 </figure>
 
-Read [Figure 4](#fig-grade-matrix) row by row:
+Read [Figure 5](#fig-grade-matrix) row by row:
 
 - **No mistakes.** Fast is Easy. Normal and Slow are Good. Only Very slow lowers the review to Hard.
-- **Mistakes below the limit.** Never Easy, because Easy requires no mistakes; this was decided directly. Fast and Normal are Good. Slow already lowers the review to Hard. This row exists only on lines of 8 or more moves, because lines below 8 moves have a Good limit of 0.
+- **Mistakes below the limit.** Never Easy, because Easy requires no mistakes. Fast and Normal are Good, and Slow already lowers the review to Hard. This row exists only on lines of 9 or more moves, with exactly 1 mistake, because shorter lines have a Good limit of 0.
 - **At the limit.** Hard in every band, so a fast review does not hide the mistakes.
-- **Over the limit.** Again in every band.
+- **Ended early.** Over the limit, on a second miss or on "I don't remember": Again in every band, and the time is not used.
 
 <!-- fold: code The decision procedure -->
 
 The record states the rule as this procedure ([section 3.5](session-grading-record.html#35-decision-procedure)):
 
 ```text
-L = mistake_limit(M)            # section 3.2
+L = mistake_limit(M)            # section 3.2; M passed in, never counted from the attempts
 G = max(0, L - 1)
-band = time_band(T̄)             # sections 3.3 and 3.4
 
-if k > L:                        return AGAIN
-if k == L and k > 0:             return HARD
+if a move had a second wrong attempt:   return AGAIN   # double_miss
+if the player pressed "I don't remember": return AGAIN  # gave_up
+if k > L:                               return AGAIN   # over_limit
+band = time_band(T̄)                     # sections 3.3 and 3.4
+if k == L and k > 0:                    return HARD
 if k == 0:
-    if band == FAST:             return EASY
-    if band in (NORMAL, SLOW):   return GOOD
-    return HARD                  # VERY_SLOW
+    if band == FAST:                    return EASY
+    if band in (NORMAL, SLOW):          return GOOD
+    return HARD                         # VERY_SLOW
 # here 0 < k <= G
-if band in (FAST, NORMAL):       return GOOD
-return HARD                      # SLOW or VERY_SLOW
+if band in (FAST, NORMAL):              return GOOD
+return HARD                             # SLOW or VERY_SLOW
 ```
+
+The end reason is `double_miss`, `gave_up` or `over_limit` for the three Again lines, in that order of precedence, and `finished` otherwise.
 
 <!-- /fold -->
 
 <!-- fold: detail Every grade by line length -->
 
-The full table spells out [Figure 4](#fig-grade-matrix) for each length band. The accuracy column is there only to help reading; the rule does not use it. The column gives the accuracy range over the catalog's line lengths in each band. For the band of 13 or more moves, those are the 13- and 14-move lines.
+The full table spells out [Figure 5](#fig-grade-matrix) for each length band, for a review that a second miss or "I don't remember" did not end; either of those is Again on every line. A review that goes over the limit ends at that mistake, so it never has more than $L(M) + 1$ mistakes ([record section 3.6](session-grading-record.html#36-full-grade-table)).
 
 <div class="scroll" role="region" aria-label="Full grade table by line length; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:760px">
+<div style="min-width:700px">
 
-| Line length | Mistakes $k$ | Accuracy | Fast | Normal | Slow | Very slow |
-|---|---|---|---|---|---|---|
-| 3 or fewer | 0 | 100% | Easy | Good | Good | Hard |
-| | 1 or more | ≤ 67% | Again | Again | Again | Again |
-| 4–7 | 0 | 100% | Easy | Good | Good | Hard |
-| | 1 | 75–86% | Hard | Hard | Hard | Hard |
-| | 2 or more | ≤ 71% | Again | Again | Again | Again |
-| 8–12 | 0 | 100% | Easy | Good | Good | Hard |
-| | 1 | 88–92% | Good | Good | Hard | Hard |
-| | 2 | 75–83% | Hard | Hard | Hard | Hard |
-| | 3 or more | ≤ 75% | Again | Again | Again | Again |
-| 13 or more | 0 | 100% | Easy | Good | Good | Hard |
-| | 1–2 | 85–93% | Good | Good | Hard | Hard |
-| | 3 | 77–79% | Hard | Hard | Hard | Hard |
-| | 4 or more | ≤ 71% | Again | Again | Again | Again |
+| Line length | Mistakes $k$ | Fast | Normal | Slow | Very slow |
+|---|---|---|---|---|---|
+| 8 or fewer | 0 | Easy | Good | Good | Hard |
+| | 1 | Hard | Hard | Hard | Hard |
+| | 2 (ends the review) | Again | Again | Again | Again |
+| 9 or more | 0 | Easy | Good | Good | Hard |
+| | 1 | Good | Good | Hard | Hard |
+| | 2 | Hard | Hard | Hard | Hard |
+| | 3 (ends the review) | Again | Again | Again | Again |
 
 </div>
 </div>
@@ -437,27 +377,28 @@ The full table spells out [Figure 4](#fig-grade-matrix) for each length band. Th
 
 ### Worked examples
 
-These reviews are the record's [test vectors](session-grading-record.html#37-test-vectors). The backend and simulator tests check them. The table lists the move times per player move, in order. `x` marks a move with a mistake, and its time is ignored. `1000 ×8` means eight moves of 1000 ms. The first move is never timed.
+These reviews are the record's [test vectors](session-grading-record.html#37-test-vectors); the backend tests check all fifteen. The table lists the moves played, in order, with their times. `x` marks a move whose first attempt was wrong and whose retry was right; its time is ignored. `xx` is a second wrong attempt and `?` the "I don't remember" button. `1000 ×8` means eight moves of 1000 ms. The first move is never timed.
 
 <div class="scroll" role="region" aria-label="Worked grading examples; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:900px">
+<div style="min-width:960px">
 
-| Vector | $M$ | Move times (<span class="keep-case">ms</span>) | $k$ | $\bar{T}$ (<span class="keep-case">ms</span>) | Band | Grade | What it shows |
-|---|---|---|---|---|---|---|---|
-| 1 | 3 | 5000, 900, 1100 | 0 | 1000 | Fast | **Easy** | The slow first move does not count. |
-| 3 | 3 | 900, 20000, 1000 | 0 | 10500 | Very slow | **Hard** | On a 3-move line one long pause makes the review Very slow. |
-| 4 | 4 | 900, 20000, 1000, 1000 | 0 | 7333 | Slow | **Good** | From 4 moves up the same pause cannot. |
-| 6 | 6 | 900, 1000, x, 1200, 1100, 1300 | 1 | 1150 | Fast | **Hard** | One mistake on a 4–7 move line is at the limit; speed does not help. |
-| 7 | 6 | 900, x, x, 1000, 1000, 1000 | 2 | 1000 | Fast | **Again** | Two mistakes on a 4–7 move line are over the limit. |
-| 8 | 10 | 900, x, 1000 ×8 | 1 | 1000 | Fast | **Good** | One mistake on a 10-move line is below the limit. |
-| 9 | 10 | 900, x, 4000 ×8 | 1 | 4000 | Slow | **Hard** | The same review, slow: with a mistake, Slow lowers it. |
-| 13 | 8 | 900, 9000 ×7 | 0 | 9000 | Very slow | **Hard** | No mistakes but Very slow. |
-| 14 | 8 | 900, 30000, 1000 ×6 | 0 | 3714 | Slow | **Good** | The cap: 30000 counts as 20000. |
+| Vector | $M$ | Moves played (<span class="keep-case">ms</span>) | $k$ | $L$ | $\bar{T}$ (<span class="keep-case">ms</span>) | Band | Grade | What it shows |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 5 | 5000, 1000, 1200, 1100, 1300 | 0 | 1 | 1150 | Fast | **Easy** | The slow first move does not count. |
+| 3 | 8 | 900, 9000 ×7 | 0 | 1 | 9000 | Very slow | **Hard** | No mistakes, but Very slow. |
+| 4 | 8 | 900, 30000, 1000 ×6 | 0 | 1 | 3714 | Slow | **Good** | The cap: 30000 counts as 20000. |
+| 6 | 8 | 900, x, 1000 ×6 | 1 | 1 | 1000 | Fast | **Hard** | One mistake on an 8-move line is at the limit; speed does not help. |
+| 7 | 8 | 900, x, 1000, x | 2 | 1 | — | — | **Again** | A second mistake goes over the limit and ends the review at move 4. |
+| 8 | 10 | 900, x, 1000 ×8 | 1 | 2 | 1000 | Fast | **Good** | One mistake on a 10-move line is below the limit. |
+| 9 | 10 | 900, x, 4000 ×8 | 1 | 2 | 4000 | Slow | **Hard** | The same review, slow: with a mistake, Slow lowers it. |
+| 10 | 10 | 900, x, x, 1000 ×7 | 2 | 2 | 1000 | Fast | **Hard** | Two mistakes on a 10-move line are at the limit. |
+| 13 | 9 | 900, 1000, xx | — | 2 | — | — | **Again** | A wrong retry ends the review at move 3. |
+| 14 | 7 | 900, 1000, ? | — | 1 | — | — | **Again** | "I don't remember" ends the review at move 3. |
 
 </div>
 </div>
 
-Vectors 3 and 4 show a trade-off accepted on 2026-11-16. A 3-move line has only two timed moves, so one capped pause and one quick move give a mean of 10500 ms. That mean was judged to show real struggle on a short line. Lowering the cap to 15000 ms would remove this case, but it would weaken the time signal on every line ([record section 6.4](session-grading-record.html#64-one-pause-on-3-move-lines)).
+Vector 6 is Hard here and was Good under the rule of 2026-11-16, when an 8-move line had a limit of 2. [Record section 3.7](session-grading-record.html#37-test-vectors) lists all fifteen vectors, including a part-way line.
 
 </section>
 
@@ -465,179 +406,137 @@ Vectors 3 and 4 show a trade-off accepted on 2026-11-16. A 3-move line has only 
 
 <!-- slide -->
 <p class="slide-eyebrow">Grading a review · Good with mistakes</p>
-<p class="slide-title">Letting Good allow mistakes below the limit keeps long lines from collecting Hard grades</p>
+<p class="slide-title">Letting Good allow mistakes below the limit keeps lines of 9 or more moves from collecting Hard grades</p>
 <div class="slide-main"><div class="slide-split is-wide-side"><figure class="sg-face">{{FACE_HARD_W}}{{FACE_HARD_N}}</figure>
 <div class="slide-stats">
-<div class="slide-stat is-plain"><b>73%</b><span>of 14-move reviews would be Hard from mistakes alone if any mistake capped the grade</span></div>
-<div class="slide-stat"><b>11%</b><span>under the decided rule, which allows Good up to one mistake below the limit</span></div>
-<div class="slide-stat is-plain"><b>79.6%</b><span>of catalog lines have 3 to 7 moves, where both rules are the same</span></div>
+<div class="slide-stat is-plain"><b>24%</b><span>of 14-move reviews would be Hard from mistakes alone if any mistake capped the grade</span></div>
+<div class="slide-stat"><b>6%</b><span>under the current rule, which allows Good with one mistake on these lines</span></div>
+<div class="slide-stat is-plain"><b>78.8%</b><span>of learnable lines have 8 moves or fewer, where both rules are the same</span></div>
 </div></div></div>
-<p class="slide-scope">Design arithmetic at per-move recall 0.9, moves independent · counts only Hard caused by mistakes; slow reviews add Hard under both rules</p>
+<p class="slide-scope">Design arithmetic at per-move recall 0.9, moves independent, retry right with chance 0.5 · counts only Hard caused by mistakes; slow reviews add Hard under both rules</p>
 <!-- /slide -->
 
 ## Good allows mistakes below the limit, so long lines do not collect Hard grades by chance
 
-<p class="bs-lead">A review with mistakes below the line's limit can still be Good, so chance slips do not make a well-known long line Hard most of the time.</p>
+<p class="bs-lead">On lines of 9 or more moves, a review with one mistake can still be Good, so chance slips do not make a well-known long line Hard most of the time.</p>
 
 <figure id="fig-hard-share">
 <div>
-<svg viewBox="0 0 780 340" role="img" aria-labelledby="hard-title hard-desc" style="display:block;width:100%;max-width:1100px;height:auto">
-<title id="hard-title">Share of reviews that are Hard because of mistakes, by line length, under two Good rules</title>
-<desc id="hard-desc">Two panels, per-move recall 0.95 and 0.9. On 4- and 7-move lines both rules give the same Hard share: 17% and 26% at 0.95, 29% and 37% at 0.9. From 8 moves up, if any mistake capped the grade at Hard, the Hard share keeps rising, to 51% at 0.95 and 73% at 0.9 on 14-move lines; with Good allowed below the limit it stays between 3% and 23%. Design arithmetic, not a measurement.</desc>
-<text x="70" y="66" font-size="14" font-weight="700" fill="#e6edf3">Per-move recall r = 0.95</text>
-<line x1="70" x2="370" y1="280" y2="280" stroke="#252c36"/>
-<text x="62" y="284" text-anchor="end" font-size="12" fill="#8b949e">0%</text>
-<line x1="70" x2="370" y1="228" y2="228" stroke="#252c36"/>
-<text x="62" y="232" text-anchor="end" font-size="12" fill="#8b949e">20%</text>
-<line x1="70" x2="370" y1="176" y2="176" stroke="#252c36"/>
-<text x="62" y="180" text-anchor="end" font-size="12" fill="#8b949e">40%</text>
-<line x1="70" x2="370" y1="124" y2="124" stroke="#252c36"/>
-<text x="62" y="128" text-anchor="end" font-size="12" fill="#8b949e">60%</text>
-<line x1="70" x2="370" y1="72" y2="72" stroke="#252c36"/>
-<text x="62" y="76" text-anchor="end" font-size="12" fill="#8b949e">80%</text>
-<rect x="74.0" y="235.8" width="20" height="44.2" fill="#8b949e" fill-opacity="0.55"/>
-<text x="84.0" y="230.8" text-anchor="middle" font-size="12" fill="#c9d1d9">17</text>
-<rect x="96.0" y="235.8" width="20" height="44.2" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="106.0" y="230.8" text-anchor="middle" font-size="12" fill="#39d2c0">17</text>
-<text x="95.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">4</text>
-<rect x="124.0" y="212.4" width="20" height="67.6" fill="#8b949e" fill-opacity="0.55"/>
-<text x="134.0" y="207.4" text-anchor="middle" font-size="12" fill="#c9d1d9">26</text>
-<rect x="146.0" y="212.4" width="20" height="67.6" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="156.0" y="207.4" text-anchor="middle" font-size="12" fill="#39d2c0">26</text>
-<text x="145.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">7</text>
-<rect x="174.0" y="194.2" width="20" height="85.8" fill="#8b949e" fill-opacity="0.55"/>
-<text x="184.0" y="189.2" text-anchor="middle" font-size="12" fill="#c9d1d9">33</text>
-<rect x="196.0" y="267.0" width="20" height="13.0" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="206.0" y="262.0" text-anchor="middle" font-size="12" fill="#39d2c0">5</text>
-<text x="195.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">8</text>
-<rect x="224.0" y="178.6" width="20" height="101.4" fill="#8b949e" fill-opacity="0.55"/>
-<text x="234.0" y="173.6" text-anchor="middle" font-size="12" fill="#c9d1d9">39</text>
-<rect x="246.0" y="261.8" width="20" height="18.2" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="256.0" y="256.8" text-anchor="middle" font-size="12" fill="#39d2c0">7</text>
-<text x="245.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">10</text>
-<rect x="274.0" y="165.6" width="20" height="114.4" fill="#8b949e" fill-opacity="0.55"/>
-<text x="284.0" y="160.6" text-anchor="middle" font-size="12" fill="#c9d1d9">44</text>
-<rect x="296.0" y="254.0" width="20" height="26.0" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="306.0" y="249.0" text-anchor="middle" font-size="12" fill="#39d2c0">10</text>
-<text x="295.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">12</text>
-<rect x="324.0" y="147.4" width="20" height="132.6" fill="#8b949e" fill-opacity="0.55"/>
-<text x="334.0" y="142.4" text-anchor="middle" font-size="12" fill="#c9d1d9">51</text>
-<rect x="346.0" y="272.2" width="20" height="7.8" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="356.0" y="267.2" text-anchor="middle" font-size="12" fill="#39d2c0">3</text>
-<text x="345.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">14</text>
-<text x="220" y="322" text-anchor="middle" font-size="12" fill="#8b949e">Player moves in the line</text>
-<text x="450" y="66" font-size="14" font-weight="700" fill="#e6edf3">Per-move recall r = 0.9</text>
-<line x1="450" x2="750" y1="280" y2="280" stroke="#252c36"/>
-<text x="442" y="284" text-anchor="end" font-size="12" fill="#8b949e">0%</text>
-<line x1="450" x2="750" y1="228" y2="228" stroke="#252c36"/>
-<text x="442" y="232" text-anchor="end" font-size="12" fill="#8b949e">20%</text>
-<line x1="450" x2="750" y1="176" y2="176" stroke="#252c36"/>
-<text x="442" y="180" text-anchor="end" font-size="12" fill="#8b949e">40%</text>
-<line x1="450" x2="750" y1="124" y2="124" stroke="#252c36"/>
-<text x="442" y="128" text-anchor="end" font-size="12" fill="#8b949e">60%</text>
-<line x1="450" x2="750" y1="72" y2="72" stroke="#252c36"/>
-<text x="442" y="76" text-anchor="end" font-size="12" fill="#8b949e">80%</text>
-<rect x="454.0" y="204.6" width="20" height="75.4" fill="#8b949e" fill-opacity="0.55"/>
-<text x="464.0" y="199.6" text-anchor="middle" font-size="12" fill="#c9d1d9">29</text>
-<rect x="476.0" y="204.6" width="20" height="75.4" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="486.0" y="199.6" text-anchor="middle" font-size="12" fill="#39d2c0">29</text>
-<text x="475.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">4</text>
-<rect x="504.0" y="183.8" width="20" height="96.2" fill="#8b949e" fill-opacity="0.55"/>
-<text x="514.0" y="178.8" text-anchor="middle" font-size="12" fill="#c9d1d9">37</text>
-<rect x="526.0" y="183.8" width="20" height="96.2" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="536.0" y="178.8" text-anchor="middle" font-size="12" fill="#39d2c0">37</text>
-<text x="525.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">7</text>
-<rect x="554.0" y="142.2" width="20" height="137.8" fill="#8b949e" fill-opacity="0.55"/>
-<text x="564.0" y="137.2" text-anchor="middle" font-size="12" fill="#c9d1d9">53</text>
-<rect x="576.0" y="241.0" width="20" height="39.0" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="586.0" y="236.0" text-anchor="middle" font-size="12" fill="#39d2c0">15</text>
-<text x="575.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">8</text>
-<rect x="604.0" y="129.2" width="20" height="150.8" fill="#8b949e" fill-opacity="0.55"/>
-<text x="614.0" y="124.2" text-anchor="middle" font-size="12" fill="#c9d1d9">58</text>
-<rect x="626.0" y="230.6" width="20" height="49.4" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="636.0" y="225.6" text-anchor="middle" font-size="12" fill="#39d2c0">19</text>
-<text x="625.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">10</text>
-<rect x="654.0" y="121.4" width="20" height="158.6" fill="#8b949e" fill-opacity="0.55"/>
-<text x="664.0" y="116.4" text-anchor="middle" font-size="12" fill="#c9d1d9">61</text>
-<rect x="676.0" y="220.2" width="20" height="59.8" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="686.0" y="215.2" text-anchor="middle" font-size="12" fill="#39d2c0">23</text>
-<text x="675.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">12</text>
-<rect x="704.0" y="90.2" width="20" height="189.8" fill="#8b949e" fill-opacity="0.55"/>
-<text x="714.0" y="85.2" text-anchor="middle" font-size="12" fill="#c9d1d9">73</text>
-<rect x="726.0" y="251.4" width="20" height="28.6" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="736.0" y="246.4" text-anchor="middle" font-size="12" fill="#39d2c0">11</text>
-<text x="725.0" y="298" text-anchor="middle" font-size="12" fill="#c9d1d9">14</text>
-<text x="600" y="322" text-anchor="middle" font-size="12" fill="#8b949e">Player moves in the line</text>
-<rect x="70" y="14" width="16" height="12" fill="#8b949e" fill-opacity="0.55"/>
-<text x="94" y="25" font-size="13" fill="#c9d1d9">Any mistake gives at most Hard (%)</text>
-<rect x="420" y="14" width="16" height="12" fill="#39d2c0" fill-opacity="0.9"/>
-<text x="444" y="25" font-size="13" fill="#c9d1d9">Decided: Good up to L(M) − 1 (%)</text>
-</svg>
+{{FIG_HARD}}
 </div>
-<figcaption><strong>Figure 5.</strong> Share of reviews that are Hard because of mistakes, under the decided mistake limits, for two ways of setting the Good limit. Design arithmetic from <a href="session-grading-record.html#83-hard-share-by-good-rule-design-arithmetic">record section 8.3</a>, with each move right independently with chance r; not a measurement. Generator: this page's HTML.</figcaption>
+<figcaption><strong>Figure 6.</strong> Share of reviews that are Hard because of mistakes, under the current mistake limits, for two ways of setting the Good limit. Design arithmetic from <a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">record section 8.6</a>, with each move right independently with chance $R$ and a retry right with chance 0.5; not a measurement. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-Hard is still a pass. In FSRS, however, each Hard raises the card's difficulty and makes its interval grow less. A card is the item FSRS schedules, here one player's line. [Figure 5](#fig-hard-share) shows what would happen if any mistake capped the grade at Hard. At recall 0.9, a 14-move line would then be Hard 73% of the time from mistakes alone. Under the decided rule, the share is 11%. If any mistake capped the grade, long lines would gather difficulty only because they are long.
+Hard is still a pass. In FSRS, however, each Hard raises the card's difficulty and makes its interval grow less. A card is the item FSRS schedules, here one player's line. [Figure 6](#fig-hard-share) shows what would happen if any mistake capped the grade at Hard. At recall 0.9, lines of 9 or more moves would then be Hard 24% to 25% of the time from mistakes alone. Under the current rule, the share is 4% to 6%. If any mistake capped the grade, long lines would gather difficulty only because they are long.
 
-The decided rule allows Good with up to $L(M) - 1$ mistakes. Hard then marks a review that is at the limit or slow. On lines of 4 to 7 moves, the two rules are the same, because the Good limit there is 0. 3-move lines allow no mistake at all. Lines of 3 to 7 moves are 79.6% of the catalog. For most lines, the decided rule therefore still means "any mistake gives at most Hard". The figure counts only Hard grades caused by mistakes. Slow reviews add more Hard grades, equally under both rules ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
+The current rule allows Good with up to $L(M) - 1$ mistakes. Hard then marks a review that is at the limit or slow. On lines of 5–8 moves, the two rules are the same, because the Good limit there is 0: 16% of 5-move reviews and 19% of 8-move reviews are Hard from mistakes under both. Those lines are 78.8% of the learnable lines, so over all of them the share falls only from 19.0% to 14.9% at recall 0.9, and from 12.9% to 9.6% at 0.95. The figure counts only Hard grades caused by mistakes. Slow reviews add more Hard grades, equally under both rules ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
 
 </section>
 
-<section class="card" id="app">
+<section class="card" id="pass-chance">
 
 <!-- slide -->
-<p class="slide-eyebrow">Grading a review · the Repeating screen</p>
-<p class="slide-title">The screen ends a review at the fifth mistake; four mistakes are already Again on every line</p>
-<div class="slide-main"><figure class="sg-face">{{FACE_APP_W}}{{FACE_APP_N}}</figure></div>
-<p class="slide-scope">Inferred from the browser code since commit 42a6810, not observed in a session · the hints themselves are a product choice still open in the App &amp; Practice record</p>
+<p class="slide-eyebrow">Grading a review · pass chance</p>
+<p class="slide-title">Counting the retry makes lines come due several times sooner than under the 2026-11-16 rule</p>
+<div class="slide-main"><figure class="sg-face">{{FACE_DUE_W}}{{FACE_DUE_N}}</figure></div>
+<p class="slide-scope">Design arithmetic for a line of stability 10 days under the shipped decay, pass target 0.9 · retry chance 0.5 is a starting value, not a measurement · weights not refitted</p>
 <!-- /slide -->
 
-## The app's hints and its relearn prompt fit the rule
+## A line is due when its chance to pass falls to 0.9, and a missed move passes only with a right retry
 
-<p class="bs-lead">In the browser, the Repeating screen and the rule agree, because the screen ends a review only at the fifth mistake and the rule already grades four mistakes as Again on every line.</p>
+<p class="bs-lead">The scheduler makes a line due when its chance to pass a review falls to 0.9; since a missed move now counts only when its one retry is right, each move must be recalled with a chance of 0.96 to 0.99, and lines come due far sooner.</p>
 
-<figure id="fig-relearn">
-<div>
-{{FIG_APP}}
+A review passes, that is, it is not Again, when it has at most $L(M)$ mistakes and every missed move's retry is right. With per-move recall $R$ and retry chance $r_2$, the chance to pass is
+
+$$p_{\text{pass}}(R, M) = \sum_{k=0}^{L(M)} \binom{M}{k}\,\big((1-R)\,r_2\big)^k\,R^{M-k}$$
+
+The backend's `p_pass` and the simulator use this formula with $r_2 = 0.5$ (`RETRY_CHANCE`), a starting value chosen by the owner, not a measurement. Before 2026-12-09 the formula had no $r_2$ and used the limits of 2026-11-16 ([record section 3.8](session-grading-record.html#38-pass-chance-and-scheduling)).
+
+**The target stays 0.9.** The owner kept `TARGET_PASS` at 0.9 on 2026-12-09, after seeing what 0.8 and 0.7 would give. The scheduler solves $p_{\text{pass}}(R^*, M) = 0.9$ for the per-move recall $R^*(M)$ at which a line is due:
+
+<div class="scroll" role="region" aria-label="Per-move target, pass chance and days until due by line length; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div style="min-width:860px">
+
+| $M$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $L(M)$ | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| $R^*(M)$ | 0.9599 | 0.9665 | 0.9713 | 0.9749 | 0.9768 | 0.9791 | 0.9810 | 0.9825 | 0.9839 | 0.9850 | 0.9883 |
+| Pass chance at $R$ = 0.9 | 0.755 | 0.709 | 0.664 | 0.622 | 0.624 | 0.591 | 0.559 | 0.528 | 0.499 | 0.471 | 0.371 |
+| Days (app decay, $S$ = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
+
 </div>
-<figcaption><strong>Figure 6.</strong> What the Repeating screen does after each mistake (top) and the grade a finished review gets for each mistake count and line length (rows), from <a href="session-grading-record.html#4-interaction-with-the-apps-repeating-screen">record section 4</a>. The outlined column is 4 mistakes. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+</div>
+
+<figure id="fig-due">
+<div>
+{{FIG_DUE}}
+</div>
+<figcaption><strong>Figure 7.</strong> Days until a line of stability 10 days is due under the decay of the shipped weights, <code>w20 = 0.119761</code>, at pass target 0.9: the rule of 2026-11-16 (<a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">move recall record, section 3.3</a>) against the current rule (<a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">session grading record, section 8.6</a>). Design arithmetic, not a simulation. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-Since commit `42a6810`, each of the first four mistakes shows the expected move as an arrow. The board then accepts only that move until the player plays it. A fifth mistake ends the review. The only action left is Learn this line again, which saves the review as Again and starts Learning. By choosing to relearn, the player reports that they do not remember the line, so Again is the correct grade.
+[Figure 7](#fig-due) shows the cost of an honest review. Under the rule of 2026-11-16 a line of stability 10 days came due after 7.0 to 19.6 days, depending on its length. Under the current rule it comes due after 2.89 days on a 5-move line and 0.73 days on the 18-move line. In units of the line's stability $S$, the interval is 0.29 S at 5 moves, 0.17 S at 8, 0.14 S at 10 and 0.10 S at 13. With target 0.8 these would be 0.73 S, 0.39 S, 0.32 S and 0.24 S; the owner chose 0.9. Retrained weights would change $S$ and $R$, not this formula, and no weights have been refitted under the revision.
 
-[Figure 6](#fig-relearn) shows why the screen and the rule never disagree. After a mistake, the board accepts only the hinted move, so in the browser each move can have at most one wrong attempt. The screen's count of wrong attempts is therefore the rule's mistake count $k$. A review finished in the browser has at most 4 mistakes, and 4 mistakes are over every limit, because the largest limit is 3. The screen ends only reviews that the rule would already grade Again. This agreement is inferred from the code, not observed in a browser session. [Record section 4.1](session-grading-record.html#41-hints-after-mistakes) cites the lines in `LessonPage.tsx` and `ml_engine.py`. The backend itself does not enforce one wrong attempt per move, so the two counts are equal for the browser only.
+The table also shows a known weakness. An 8-move line, the longest with a limit of 1, has a lower chance to pass at the same recall than both its neighbours: 0.622 at 8 moves against 0.664 at 7 and 0.624 at 9 ([record section 6.8](session-grading-record.html#68-known-weaknesses-of-the-revision)).
 
-The hints do not affect the time either. A move with a mistake is not timed, so copying the hinted move never enters $\bar{T}$. Whether the hints stay is a separate product decision, owned by the [App & Practice record](app-practice-record.html). The rule does not depend on that decision. When the rule was decided, the screen offered relearning after 2 wrong attempts and forced it after 4. The rule needed no change when the hints replaced those prompts.
+<!-- fold: math How the days follow from the target -->
 
-The rule grades unassisted Repeating reviews only. Grading of guided Learning sessions is not covered and is [still open](#next).
+With the decay $w_{20}$ of the shipped weights, the time until recall falls from its value just after a review to $R^*$ is, in units of the line's stability $S$,
+
+$$\frac{t}{S} = \frac{(R^*)^{-1/w_{20}} - 1}{0.9^{-1/w_{20}} - 1}$$
+
+[Record section 3.8](session-grading-record.html#38-pass-chance-and-scheduling) gives this formula and the intervals for target 0.9, 0.8 and 0.7; [section 8.6](session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic) gives $R^*(M)$ and the days for every learnable length, from the script named there.
+
+<!-- /fold -->
 
 </section>
 
 <section class="card" id="earlier-rule">
 
 <!-- slide -->
-<p class="slide-eyebrow">Grading a review · the earlier rule</p>
-<p class="slide-title">The earlier rule made any mistake Again; the decided rule judges one mistake by line length</p>
+<p class="slide-eyebrow">Grading a review · the earlier rules</p>
+<p class="slide-title">The first rule made any mistake Again; the current rule judges one mistake by line length</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_EARLIER_W}}{{FACE_EARLIER_N}}</figure></div>
-<p class="slide-scope">Synthetic: 123,891 Repeating reviews of the 2026-11-13 run, graded by the earlier rule · human mistakes are unmeasured · the time grading differed too</p>
+<p class="slide-scope">Synthetic: 123,891 Repeating reviews of the 2026-11-13 run, graded by the first rule · human mistakes are unmeasured · the time grading differed too</p>
 <!-- /slide -->
 
-## The earlier rule failed any review with a mistake and subtracted physical move time
+## Two rules came before: one with hints and limits up to 3, and a first one that failed any mistake
 
-<p class="bs-lead">Before 2026-11-16 any mistake failed a review, which made 38.4% of the reviews in the 2026-11-13 synthetic run Again; all data and weights from before the move-recall experiment were graded that way.</p>
+<p class="bs-lead">From 2026-11-16 to 2026-12-09 the app showed up to four hints and allowed up to 3 mistakes; before 2026-11-16 any mistake failed a review, which made 38.4% of the reviews of one synthetic run Again.</p>
+
+### The rule of 2026-11-16: hints and limits 0, 1, 2 and 3
+
+This rule was decided on 2026-11-16, implemented in commit `52e9535` and run by the app and the simulator until 2026-12-09. Its time bands are the ones on this page, and its decision procedure was the current one without the three ways to end a review early. Its limits were 0 mistakes on lines of 3 moves or fewer, 1 on 4–7, 2 on 8–12 and 3 on 13 or more, over the 2,719 lines of the catalog before its rebuild. The synthetic data and weights of the [move-recall experiment](move-recall.html), and with them the weights the app loads, were graded with it ([record section 7.10](session-grading-record.html#710-the-2026-11-16-rule-and-screen-superseded-on-2026-12-09)).
+
+Its Repeating screen was different. Since commit `42a6810`, each of the first four mistakes showed the expected move as an arrow, and the board accepted only that move. A fifth mistake ended the review with the single action Learn this line again, which saved it as Again. Wrong attempts were retried until right, so a retry could not fail, and the pass chance counted no retry. The revision removed the hints because a review passed with revealed moves tells the scheduler the memory is stronger than it is ([record section 7.10.1](session-grading-record.html#7101-hints-after-mistakes)).
+
+<div class="scroll" role="region" aria-label="The rule of 2026-11-16 and the current rule compared; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div style="min-width:760px">
+
+| Question | Rule of 2026-11-16 (replaced) | Current rule (2026-12-09) |
+|---|---|---|
+| What happens after a wrong move? | The expected move is shown as an arrow, up to four times. | One unaided retry; the corrections come after the review. |
+| What ends a review early? | A fifth mistake, with relearning. | A second miss, "I don't remember", or a mistake over the limit. |
+| Mistake limits | 0, 1, 2 or 3 by line length. | 1 up to 8 moves, 2 from 9. |
+| Pass chance | At most $L(M)$ mistakes. | At most $L(M)$ mistakes, each retry right with chance 0.5. |
+| Time bands and grade map | As on this page. | Unchanged. |
+
+</div>
+</div>
+
+### The first rule: any mistake was Again
 
 <figure id="fig-earlier">
 <div>
 {{FIG_EARLIER}}
 </div>
-<figcaption><strong>Figure 7.</strong> Panel A: mistakes per review in the synthetic reviews of the 2026-11-13 run, all graded by the earlier rule (<a href="session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule">record section 8.5</a>). Panel B: the earlier and the decided time boundaries on one logarithmic axis; the two rules time different things (<a href="session-grading-record.html#71-earlier-rule-superseded">record section 7.1</a>). Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+<figcaption><strong>Figure 8.</strong> Panel A: mistakes per review in the synthetic reviews of the 2026-11-13 run, all graded by the first rule (<a href="session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule">record section 8.5</a>). Panel B: the first rule's time boundaries and the current ones on one logarithmic axis; the two rules time different things (<a href="session-grading-record.html#71-earlier-rule-superseded">record section 7.1</a>). Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-**The earlier rule.** Any first-attempt error gave Again. Otherwise, the rule took the time per move and subtracted the player's physical move time: `total_time_ms / M − baseline_ms`. The result gave Easy below 500 ms, Good from 500 to 1,800 ms and Hard above 1,800 ms. `total_time_ms` counts every attempt, retries included, and the line's first move. The simulator subtracted each synthetic player's `baseline_ms`. The baseline's profile means were 220, 300 and 380 ms, and its allowed values ran from 150 to 500 ms. The app subtracted nothing and measured time on the server. The earlier boundaries were therefore set for hesitation without the physical move.
+**The first rule.** Any first-attempt error gave Again. Otherwise, the rule took the time per move and subtracted the player's physical move time: `total_time_ms / M − baseline_ms`. The result gave Easy below 500 ms, Good from 500 to 1,800 ms and Hard above 1,800 ms. `total_time_ms` counts every attempt, retries included, and the line's first move. The simulator subtracted each synthetic player's `baseline_ms`. The baseline's profile means were 220, 300 and 380 ms, and its allowed values ran from 150 to 500 ms. The app subtracted nothing and measured time on the server. The first rule's boundaries were therefore set for hesitation without the physical move.
 
-**What the earlier rule did to mistakes.** [Figure 7](#fig-earlier) panel A counts mistakes in the 123,891 Repeating reviews of the synthetic run of 2026-11-13: 61.6% had none, 24.3% one, 9.3% two, 3.3% three and 1.5% four or more. Under the earlier rule, all 38.4% with a mistake were Again. The cost of one slip also depends on the line. One mistake leaves a median accuracy of 0.67 on lines of 2–3 moves, 0.80 on 4–5, 0.83 on 6–7, 0.88 on 8–9 and 0.91 on 10 or more. The decided rule therefore judges one mistake by line length. One mistake gives Again on lines of 3 moves or fewer and Hard on 4–7 moves. On 8–12 moves and on 13 moves or more, it gives Good or Hard by time. [Figure 2](#fig-again-chance) shows what making any mistake Again does to long lines.
+**What the first rule did to mistakes.** [Figure 8](#fig-earlier) panel A counts mistakes in the 123,891 Repeating reviews of the synthetic run of 2026-11-13: 61.6% had none, 24.3% one, 9.3% two, 3.3% three and 1.5% four or more. Under the first rule, all 38.4% with a mistake were Again. The cost of one slip also depends on the line. One mistake leaves a median accuracy of 0.67 on lines of 2–3 moves, 0.80 on 4–5, 0.83 on 6–7, 0.88 on 8–9 and 0.91 on 10 or more. The current rule therefore judges one mistake by line length: on lines of 5–8 moves it gives Hard, and from 9 moves Good or Hard by time.
 
-**What the earlier rule did to time.** Panel B puts both sets of boundaries on one axis. Without the baseline subtraction, the earlier boundaries would have made Easy rare. Easy would have covered 5.8% of the 76,287 clean synthetic reviews, those without mistakes, instead of 31.5%.
+**What the first rule did to time.** Panel B puts both sets of boundaries on one axis. Without the baseline subtraction, the first rule's boundaries would have made Easy rare. Easy would have covered 5.8% of the 76,287 clean synthetic reviews, those without mistakes, instead of 31.5%.
 
 <!-- fold: detail Clean synthetic reviews regraded under the earlier rule and two variants -->
 
@@ -655,27 +554,11 @@ Regraded from the recorded times, the clean reviews split as follows:
 </div>
 </div>
 
-If the earlier boundaries had been kept unchanged without the baseline subtraction, Easy would have been rare. A candidate rule raised both boundaries by 300 ms, about the synthetic players' median baseline of 302 ms. This candidate changed 6.5% of clean grades. The four decided bands replaced it. These shares only compare the candidate with the earlier rule. Finding where human recall changes needs browser times from real players.
+If the first rule's boundaries had been kept unchanged without the baseline subtraction, Easy would have been rare. A candidate rule raised both boundaries by 300 ms, about the synthetic players' median baseline of 302 ms. This candidate changed 6.5% of clean grades. The four bands of 2026-11-16, still in use, replaced it. These shares only compare the candidate with the first rule. Finding where human recall changes needs browser times from real players.
 
 <!-- /fold -->
 
-<div class="scroll" role="region" aria-label="Earlier and decided grading rule compared; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
-<div style="min-width:760px">
-
-| Question | Earlier rule (replaced) | Decided rule (2026-11-16) |
-|---|---|---|
-| What does one mistake do? | Again, on every line. | Again only on lines of 3 moves or fewer. Hard on 4–7 moves. From 8 moves it can still be Good. |
-| How many mistakes give Again? | Any. | More than the line's limit: 0, 1, 2 or 3 by line length. |
-| Which time is graded? | All time divided by the moves, minus `baseline_ms`. | The mean of the first-try correct moves without the line's first move, each capped at 20000 ms. Nothing is subtracted. |
-| Where is time measured? | On the server in the app, where the baseline is zero. | In the browser. |
-| Time boundaries | Easy below 500 ms, Good from 500 to 1,800 ms, Hard above 1,800 ms. | Fast below 1500 ms, Normal up to 3500 ms, Slow up to 8000 ms, Very slow above. |
-| Can a review without mistakes be Hard? | Yes, above 1,800 ms. | Only when Very slow, above 8000 ms. |
-| Can a review with mistakes be Easy? | No. | No. |
-
-</div>
-</div>
-
-**What the earlier rule graded.** Every synthetic dataset and trained weight recorded before the [move-recall experiment](move-recall.html) used this rule. So did the app's weights until commit `fd3fe89`. The experiments from that time stay as results of the earlier rule. The session export cannot regrade them, because its seven columns carry `accuracy` and `total_time_ms` but neither $M$, $k$ nor per-move times ([review dataset record, section 3.1](review-dataset-record.html#31-grading-inputs-in-the-export)). [Record section 7.1](session-grading-record.html#71-earlier-rule-superseded) states the earlier rule, and [section 8.5](session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule) gives its evidence. The [review dataset record](review-dataset-record.html#35-evidence-for-choosing-the-boundaries) owns the measurement and its per-profile shares.
+**What the first rule graded.** Every synthetic dataset and trained weight recorded before the [move-recall experiment](move-recall.html) used it. So did the app's weights until commit `fd3fe89`. The experiments from that time stay as results of the first rule. The session export cannot regrade them, because its seven columns carry `accuracy` and `total_time_ms` but neither $M$, $k$ nor per-move times ([review dataset record, section 3.1](review-dataset-record.html#31-grading-inputs-in-the-export)). [Record section 7.1](session-grading-record.html#71-earlier-rule-superseded) states the first rule, and [section 8.5](session-grading-record.html#85-synthetic-evidence-under-the-earlier-rule) gives its evidence. The [review dataset record](review-dataset-record.html#35-evidence-for-choosing-the-boundaries) owns the measurement and its per-profile shares.
 
 </section>
 
@@ -685,321 +568,42 @@ If the earlier boundaries had been kept unchanged without the baseline subtracti
 <p class="slide-eyebrow">Grading a review · what remains open</p>
 <p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_CHECKS_W}}{{FACE_CHECKS_N}}</figure></div>
-<p class="slide-scope">Validation plan, not run · also open: grading of guided Learning, grading inputs in the export, which weights ship</p>
+<p class="slide-scope">Validation plan, not run · also open: the retry chance, part-way lines, retraining under the revision, grading of guided Learning, grading inputs in the export, which weights ship</p>
 <!-- /slide -->
 
-## The rule is in use, but its time values and three related choices remain open
+## The rule is in use, but its time values, its retry chance and its training data are still open
 
-<p class="bs-lead">The app, the simulator and training use the rule, but two things are still open: whether its time values fit real players, and three choices around it.</p>
-
-<div class="bs-checks">
-<div class="bs-check"><span class="bs-badge bs-ok">Done</span><h3>Simulator</h3><p>A grading function from per-move data replaced the old one. A lapse now means "graded Again" instead of "any mistake". The test vectors replaced the old threshold tests.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Done</span><h3>Training and evaluation</h3><p>A pass is still a grade above Again, but it now means "mistakes within the limit". The hidden truth, the true chance known only inside the simulator, is the chance of passing under the limit.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Done</span><h3>App</h3><p>The browser times each move and sends the time with it. The backend grades with the rule, without a baseline. The result screen explains each grade from its mistakes and pace.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Done</span><h3>Data</h3><p>The move-recall experiment regenerated the synthetic data and retrained the weights. Existing experiments stay as results of the earlier rule.</p></div>
-</div>
-
-For the new pass, the hidden truth is the chance of at most $L(M)$ mistakes when each move is recalled with chance $R$, instead of the chance $R^M$ of a clean line:
-
-$$p_{\text{pass}} = \sum_{k=0}^{L(M)} \binom{M}{k} (1-R)^k R^{M-k}$$
-
-[Record section 5](session-grading-record.html#5-implementation-targets) names the files, functions and constants of each change.
+<p class="bs-lead">The app, the simulator and evaluation use the rule, but whether its time values and its retry chance fit real players is unmeasured, and no weights have been trained on data graded by it.</p>
 
 <div class="bs-board">
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Which weights ship</b><span>Since commit <code>fd3fe89</code>, the app loads per-move weights from the move-recall experiment. These weights were trained on data graded by this rule. Since 2026-12-07 the app's scheduler makes each line due when its chance of passing under this rule falls to 0.9 (<a href="move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07">move recall record, section 6.1</a>). Which weights ship is still a team decision (<a href="move-recall-record.html#74-which-weights-ship">section 7.4</a>).</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Guided Learning sessions</b><span>It is not decided whether they use the time bands, a fixed grade or no grade. The app grades no Learning session. The simulator grades Learning sessions by the time bands, with no mistakes.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Grading inputs in the export</b><span>The session CSV has neither \(M\), \(k\) nor \(\bar{T}\), so a dataset cannot be regraded from it. Adding them is recommended, not decided.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Retry chance</b><span>$r_2 = 0.5$ is a starting value. It sets how soon every line is due. Once the app has real reviews, it can be measured (<a href="session-grading-record.html#66-calibration-of-the-retry-chance">record section 6.6</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Time values</b><span>1500, 3500, 8000 and 20000 ms await the checks below.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Retraining under the revision</b><span>No synthetic data has been regenerated and no weights refitted under it, by the owner's choice. Until then the app's per-move recall comes from weights fitted on data graded with the rule of 2026-11-16 (<a href="session-grading-record.html#610-retraining-under-the-revision">record section 6.10</a>). Which weights ship is a team decision (<a href="move-recall-record.html#74-which-weights-ship">move recall record, section 7.4</a>).</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Part-way lines</b><span>Accepted, not built: they wait for review sessions of several lines in the Learning and Repeating redesign (<a href="session-grading-record.html#69-part-way-lines">record section 6.9</a>).</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Accuracy of a review that ended early</b><span>The simulator counts the accuracy of the moves played; how the accuracy training arm weights such a review is not decided (<a href="session-grading-record.html#67-accuracy-of-a-review-that-ended-early">record section 6.7</a>).</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Guided Learning sessions</b><span>It is not decided whether they use the time bands, a fixed grade or no grade. The app grades no Learning session.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Grading inputs in the export</b><span>The session CSV has neither \(M\), \(k\) nor \(\bar{T}\), so a dataset cannot be regraded from it. Adding them is recommended, not decided.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Known weaknesses of the revision</b><span>The 8-move dip in the pass chance; leaving a review with mistakes but no pending miss discards it, so a player can avoid a Hard grade by leaving; the backend keeps only each player's last ended review, so a restart loses the practice replay (<a href="session-grading-record.html#68-known-weaknesses-of-the-revision">record section 6.8</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Memory after a passed review with mistakes</b><span>A Hard or Good review with mistakes counts as a success and gets its grade's memory update. The practice count drops only after Again (<a href="session-grading-record.html#61-memory-update-for-a-passed-review-with-mistakes">record section 6.1</a>).</span></div>
-<div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>One pause on 3-move lines</b><span>Accepted as real struggle on a short line; see vector 3 under <a href="#grades">worked examples</a>.</span></div>
 </div>
 
-### How the time values will be checked
+### How the time values and the retry chance will be checked
 
 <figure id="fig-checks">
 <div>
 {{FIG_CHECKS}}
 </div>
-<figcaption><strong>Figure 8.</strong> The four checks of the <a href="session-grading-record.html#9-validation-plan">validation plan</a>, placed at the boundary each one tests. None has been run. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+<figcaption><strong>Figure 9.</strong> The four checks of the <a href="session-grading-record.html#9-validation-plan">validation plan</a>, placed at the boundary each one tests. Check 5, the retry chance, has no place on the time axis. None has been run. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-[Figure 8](#fig-checks) shows that each check targets a different value:
+[Figure 9](#fig-checks) shows that each check targets a different value:
 
-- **Check 1, simulation.** Check that FSRS's predicted pass chance matches the observed pass rate for short (3–5), medium (6–9) and long (10+) lines. Also check that long lines do not build up more difficulty than short ones. This check tests the mistake limits, not a time value.
+- **Check 1, simulation.** Regenerate synthetic data under the current rule and check that FSRS's predicted pass chance matches the observed pass rate for short, medium and long lines. Also check that long lines do not build up more difficulty than short ones. This check tests the mistake limits, not a time value.
 - **Check 2, the physical floor.** Once the app stores browser times, estimate the fastest possible move time from the fastest first-try correct moves, for example their 5th percentile. Then check that 1500 ms leaves room for recognition above that floor.
 - **Check 3, the next review.** Check that reviews above 3500 ms and above 8000 ms are followed by more mistakes at the line's next review. Move a boundary to where that failure rate clearly rises.
 - **Check 4, the device.** Compare how often mouse and touch players land in each band. If touch players rarely reach Fast, the 1500 ms boundary measures the device, not the memory.
+- **Check 5, the retry chance.** Once the app stores real reviews, measure the share of missed moves whose retry is right, by line length and by the chance to pass before the review, and compare it with 0.5. It has no place on the time axis.
 
-The plan names no check for the 20000 ms cap. The simulator cannot set the time values, because its times come from modelled players, not real ones ([record section 9](session-grading-record.html#9-validation-plan)). The record was written from the code at commit `d69e01d` and rechecked against the code at `54c6d0c`. The only run behind the record's numbers is the arithmetic script of Figures 2 and 5. No simulation, training, app session or human measurement stands behind those numbers ([record section 10](session-grading-record.html#10-source-coverage-and-verification-limits)). [How the app is built](system-architecture.html#practice) explains the grading path the app runs.
-
-</section>
-
-<!-- tab: What we propose to change -->
-
-<section class="card" id="proposal-overview">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">A review session plays your due lines together, asks each position once, and forgives one misclick per line</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable overview diagram">{{PROP_OVERVIEW}}</div></figure></div>
-<p class="slide-scope">Proposal under discussion · nothing decided or built · it joins the Repeating redesign and the catalog rebuild, also proposals</p>
-<!-- /slide -->
-
-## A review session plays your due lines together, asks each position once, and forgives one misclick per line
-
-<p class="bs-lead"><strong>Proposal under discussion.</strong> When Repeating reviews the due lines of an opening together, as its redesign proposes, a position you answered right is not asked again, a missed one is played again in the next line, a wrong move is taken back without showing you the answer, your first wrong move in a line is free, the second makes that line Again, and the answer is shown only at the fifth wrong move, which ends the line as today, or in the corrections at the end.</p>
-
-<div class="sg-banner"><span class="sg-banner-tag">Proposal</span><p><strong>Nothing on this tab is decided or built.</strong> The app grades as the first tab describes, one line per review. This tab holds one proposed grading rule, called <em>one answer per position</em>, for the team to accept, change or reject; its rules G1 to G7 are in the <a href="session-grading-record.html#11-proposed-one-answer-per-position-under-discussion-not-decided">record, section 11</a>. It needs two other proposals that are not accepted either: <a href="repeating-redesign.html">Repeating: proposed redesign</a> and <a href="opening-catalog.html">the catalog rebuild</a>.</p></div>
-
-<figure class="sg-proposal-visual" id="prop-overview">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable overview diagram">{{PROP_OVERVIEW}}</div>
-<figcaption><strong>Figure P1.</strong> One review today and one session in the proposal, step by step, and the two proposals it joins. Source: <a href="session-grading-record.html#111-what-it-builds-on">record, sections 11.1</a> and <a href="session-grading-record.html#112-the-rule">11.2</a>.</figcaption>
-</figure>
-
-[Figure P1](#prop-overview) reads left to right. Today a review is one line from move 1; a move that two lines share is asked again in each line, and each line is graded from its own mistakes against a limit that grows with its length, and its time. The proposed Repeating session plays the due lines of one opening in the order its tree branches, and the proposed catalog compares lines by position and ends every line on your own move. One answer per position is the grading rule that fits both: it decides what counts in a line that starts part-way, which the Repeating plan leaves open (workstream W4).
-
-<div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>You review the Tartakower and the Ilyin-Zhenevsky lines of the Alekhine Defense on two separate reviews. Both start at move 1, so the six Black moves they share are asked twice. Each review has its own mistakes, its own time and its own grade; an 11-move line may have 2 mistakes and still pass.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Both lines are due, so one session plays them: the shared positions, then the Tartakower branch, then the Ilyin-Zhenevsky branch from where White's moves differ. A wrong move is taken back once for free, to protect you from a misclick, and you are not shown the right move: you find it yourself, and the right moves come only in the corrections at the end. A second wrong move in the same line makes it Again, and you play on; at a fifth wrong move the answer is shown, the line ends and Learn this line again is offered, as today. Otherwise only your time sets the grade.</p></div>
-</div>
-
-<div class="sg-open"><b>Open questions</b><ul><li>Team confirmation of the Repeating redesign and the catalog rebuild, which this rule depends on.</li><li>One answer per position needs one own move per position in your repertoire; the chapter on the path to a decision lists this with the other open points.</li></ul></div>
-
-</section>
-
-<section class="card" id="proposal-order">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">Two due lines that share six moves take 13 questions in one session instead of 19 in two reviews</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable question order diagram">{{PROP_ORDER}}</div></figure></div>
-<p class="slide-scope">Catalog lines 993 and 990, played as Black, with no miss · question counts, not times</p>
-<!-- /slide -->
-
-## Two due lines that share six moves take 13 questions in one session instead of 19 in two reviews
-
-<p class="bs-lead">The session walks the opening's tree: the shared positions once, then each branch from the point where it leaves the line before (G1).</p>
-
-<figure class="sg-proposal-visual" id="prop-order">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable question order diagram">{{PROP_ORDER}}</div>
-<figcaption><strong>Figure P2.</strong> The order of the questions for the Tartakower (catalog line 993, 11 own moves) and Ilyin-Zhenevsky (line 990, 8 own moves) lines, when nothing is missed. Source: <a href="session-grading-record.html#113-worked-lines">record, section 11.3</a>.</figcaption>
-</figure>
-
-<div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>Two reviews, 11 and 8 questions: 19 in all. Questions 12 to 17 repeat 1…Nf6 to 6…Nc6, which you answered in the first review.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>One session, 13 questions. After 6…Nc6 the opponent chooses: 7.Be3 leads to the Tartakower line, 7.Nf3 to the Ilyin-Zhenevsky line. When the Tartakower line is done, the board returns to the position after 6…Nc6, White plays 7.Nf3, and only 7…Bg4 and 8…fxe6 are new. A position reached by another move order is the same question. The next chapter shows what changes when a shared move is missed.</p></div>
-</div>
-
-<ol class="sg-steps"><li>The planner picks the due lines; the app groups them by opening.</li><li>The first line starts at move 1.</li><li>Each next line starts at the last position it shares with a line already played.</li><li>A position answered right in the session is not asked again.</li></ol>
-
-<div class="sg-open"><b>Open questions</b><ul><li>In the seed catalog the Ilyin-Zhenevsky line ends on White's 9.c5; the rebuild's trim removes it, and its own moves stay 8.</li></ul></div>
-
-</section>
-
-<section class="card" id="proposal-answers">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">A missed shared move splits the session: the next line starts again before it and you play it from there</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable split diagram">{{PROP_ANSWERS}}</div></figure></div>
-<p class="slide-scope">Worked session A · a miss counts only in the line where it was played</p>
-<!-- /slide -->
-
-## A missed shared move splits the session: the next line starts again before it and you play it from there
-
-<p class="bs-lead">A line keeps the shared moves you played right before the first miss; from the missed move on, it restarts and you play the rest yourself, and those answers count for it (G3).</p>
-
-<figure class="sg-proposal-visual" id="prop-answers">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable split diagram">{{PROP_ANSWERS}}</div>
-<figcaption><strong>Figure P3.</strong> Session A: 4…Nb6, on the trunk both lines share, is missed while playing the Tartakower line. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
-</figure>
-
-<div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>The Tartakower review counts the miss at 4…Nb6. The Ilyin-Zhenevsky review comes later, from move 1, and asks all eight moves again: 19 questions.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>The wrong 4…Nb6 is taken back and you retry without an arrow. When the Ilyin-Zhenevsky line comes, it keeps 1…Nf6 to 3…d6, restarts at the position before 4…Nb6, and you play 4…Nb6 to 8…fxe6: 5 questions, 16 in all. The miss counts only in the Tartakower line; the Ilyin-Zhenevsky line is graded from your new answer.</p></div>
-</div>
-
-<ol class="sg-steps"><li>A shared move answered right counts for every next line that reaches it.</li><li>A shared move missed counts only in its own line.</li><li>The next line through it restarts at the position before that move.</li><li>You play the move and the rest of the line; those answers count for it.</li></ol>
-
-<div class="sg-open"><b>Open questions</b><ul><li>A missed move answered right later in a replay is still shown in the corrections at the end (sessions A and C); whether to skip it there.</li></ul></div>
-
-</section>
-
-<section class="card" id="proposal-grade">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">Your first wrong move in a line is a free takeback, and the line is graded by your time alone</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable line grade diagram">{{PROP_GRADE}}</div></figure></div>
-<p class="slide-scope">Worked session A, every right answer 1000 ms · Again chances are design arithmetic, not measurements</p>
-<!-- /slide -->
-
-## Your first wrong move in a line is a free takeback, and the line is graded by your time alone
-
-<p class="bs-lead">Takebacks are there to protect you from a misclick, so the first wrong move in a line costs nothing; you are not shown the right move, you find it yourself. With at most one, the time band gives the grade as today's no-mistake row does (G2, G4, G5).</p>
-
-<figure class="sg-proposal-visual" id="prop-grade">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable line grade diagram">{{PROP_GRADE}}</div>
-<figcaption><strong>Figure P4.</strong> Left: the proposed grade and both grades of session A. Right: the chance of Again by line length if each move is right 9 times in 10, today and proposed. Source: <a href="session-grading-record.html#114-worked-sessions">record, sections 11.4</a> and <a href="session-grading-record.html#116-again-chance-design-arithmetic">11.6</a>.</figcaption>
-</figure>
-
-<div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>Mistakes are allowed by length: none up to 3 moves, 1 for 4–7, 2 for 8–12, 3 for 13 or more. In session A the Tartakower review has one mistake, below its limit, and is Fast: Good, not Easy, because Easy needs no mistakes.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Every line allows one takeback, whatever its length. In session A the Tartakower line has one takeback and 9 timed answers at 1000 <span class="keep-case">ms</span>: Fast, Easy. The Ilyin-Zhenevsky line has no wrong move and 6 timed answers, four of them given in the line before: Easy. Lines of 4 to 7 moves keep today's Again chance; longer lines become stricter, 3-move lines easier.</p></div>
-</div>
-
-<ol class="sg-steps"><li>Count the wrong moves in the line: the first is a free takeback, and you retry without being shown the right move.</li><li>A second wrong move: Again (next chapter).</li><li>Time: right first answers that count for the line, capped; the first answer after the board is set up is not timed.</li><li>The time band gives the grade: Fast Easy, Normal or Slow Good, Very slow Hard.</li></ol>
-
-<div class="sg-open"><b>Open questions</b><ul><li>One takeback for every length makes long lines stricter than today: at 9 right moves in 10, 30% Again at 11 moves instead of 9%, and catalog averages after the rebuild 15.6% instead of 9.3%.</li><li>One answer's time can count in two lines, so the lines' times are not independent.</li><li>The time bands are uncalibrated today and stay so.</li></ul></div>
-
-</section>
-
-<section class="card" id="proposal-stop">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">A second wrong move makes the line Again; the answer is shown only at the fifth, which ends the line as today</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable wrong move diagram">{{PROP_STOP}}</div></figure></div>
-<p class="slide-scope">Worked sessions C and D · the grade and the end of the line are separate</p>
-<!-- /slide -->
-
-## A second wrong move makes the line Again; the answer is shown only at the fifth, which ends the line as today
-
-<p class="bs-lead">Each wrong move is taken back without the answer and you retry. The second wrong move in a line fixes its grade at Again, and you keep playing from memory; at the fifth the right move is shown, the line ends and Learn this line again is offered, the cut-off the Repeating screen uses today (G2, G4, G6).</p>
-
-<figure class="sg-proposal-visual" id="prop-stop">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable wrong move diagram">{{PROP_STOP}}</div>
-<figcaption><strong>Figure P5.</strong> Top: what each wrong move in one line does. Below: session C, 2…Nd5 and 4…Nb6 missed while playing the Tartakower line, and session D, 7…Bg4 wrong five times in the Ilyin-Zhenevsky line. Source: <a href="session-grading-record.html#112-the-rule">record, sections 11.2</a> and <a href="session-grading-record.html#114-worked-sessions">11.4</a>.</figcaption>
-</figure>
-
-<div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>Each of the first four mistakes shows an arrow with the right move, and the review runs on to its last move or ends at the fifth mistake, which offers Learn this line again (<a href="#app">the Repeating screen</a>). Retries at one position count once. In session C the Tartakower review has 2 mistakes, at its limit for 11 moves: Hard.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>No arrow: a wrong move is taken back and you find the move yourself; a wrong retry counts as another wrong move. In session C 2…Nd5 is the takeback and 4…Nb6 makes the Tartakower line Again; you still play 5…dxe5 to 11…Be7, which changes nothing in the grade. In session D the fifth wrong 7…Bg4 shows the answer, ends the Ilyin-Zhenevsky line, leaves 8…fxe6 unasked and offers Learn this line again.</p></div>
-</div>
-
-<ol class="sg-steps"><li>Wrong move: taken back, no answer shown, you retry the same position.</li><li>First wrong move in a line: free. Second: the grade is Again and stays Again.</li><li>Third and fourth: still no answer; you keep playing.</li><li>Fifth: the right move is shown, the line ends, Learn this line again is offered.</li></ol>
-
-<div class="sg-open"><b>Open questions</b><ul><li>Should a line that is already Again be played on to its end or the fifth wrong move, as proposed, or stop at once? Playing on keeps practice without hints but costs time and changes no grade.</li><li>May you end the session early, and is that Again for lines not yet started?</li></ul></div>
-
-</section>
-
-<section class="card" id="proposal-after">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">Grades are saved line by line before any correction, and each line counts its own failures</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable after-session diagram">{{PROP_AFTER}}</div></figure></div>
-<p class="slide-scope">Worked session C and an example next session · FAILS_TO_RESTUDY = 2 is the Repeating plan's starting value</p>
-<!-- /slide -->
-
-## Grades are saved line by line before any correction, and each line counts its own failures
-
-<p class="bs-lead">Each line saves its grade and updates its own memory state, then each missed position is shown once; two Again grades in a row send a line back to one study session (G7).</p>
-
-<figure class="sg-proposal-visual" id="prop-after">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable after-session diagram">{{PROP_AFTER}}</div>
-<figcaption><strong>Figure P6.</strong> The end of session C, and what an example next session does to each line. Source: <a href="session-grading-record.html#112-the-rule">record, section 11.2, G7</a>.</figcaption>
-</figure>
-
-<div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>The result screen shows the grade of one review. After the fifth mistake, Learn this line again saves the review as Again and starts Learning (<a href="#app">the Repeating screen</a>).</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>Session C saves Again for the Tartakower line and Easy for the Ilyin-Zhenevsky line, and updates each line's FSRS state, as each review does today. Only then are you shown the right moves: the two missed positions once each, not once per line. During the session only a fifth wrong move in a line shows the answer. If both lines are Again in the next session, the Tartakower line, Again twice in a row, goes back to one study session like the first day of a batch in the Learning proposal: shown, played with help that fades, then from memory. The Ilyin-Zhenevsky line has one Again and stays in Repeating.</p></div>
-</div>
-
-<ol class="sg-steps"><li>Save each line's grade.</li><li>Update each line's FSRS state and due date.</li><li>Show each missed position once.</li><li>Two Again in a row for a line: one study session for it.</li></ol>
-
-<div class="sg-open"><b>Open questions</b><ul><li>One study session per line, or one for lines of a shared branch that failed together?</li><li>Study sessions save every move and do not feed FSRS, as the Learning proposal says.</li></ul></div>
-
-</section>
-
-<section class="card" id="proposal-data">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">No database change: the grader works out each answer's position from the line's stored moves</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable data diagram">{{PROP_DATA}}</div></figure></div>
-<p class="slide-scope">Same tables, same columns · one session id for several lines · positions computed when grading, never stored</p>
-<!-- /slide -->
-
-## No database change: the grader works out each answer's position from the line's stored moves
-
-<p class="bs-lead">Each attempt is stored as today, with the line being played and its move index; when grading, replaying that line's stored moves to the index gives the position, and each line's route is matched to the session's answers by position.</p>
-
-<figure class="sg-proposal-visual" id="prop-data">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable data diagram">{{PROP_DATA}}</div>
-<figcaption><strong>Figure P7.</strong> <code>practice_events</code> rows for the two lines with no miss, today and proposed, and the position the grader computes for one row. Source: <a href="session-grading-record.html#115-data">record, section 11.5</a>.</figcaption>
-</figure>
-
-<div class="sg-ab">
-<div><span class="sg-ab-tag">A · What happens today</span><p>Each review is one session of one line: one row per attempt with the line, the move's index, right or wrong and the time, then one completed row with the grade. The two lines take two sessions and 19 attempt rows; the six shared moves are stored twice.</p></div>
-<div class="is-new"><span class="sg-ab-tag">B · What is proposed</span><p>One session id for both lines and 13 attempt rows in the same columns. A row of line 990 at move 6 replays that line's <code>moves_uci</code> to move 6: the position after 7.Nf3. Each line still writes one completed row with its grade and one <code>player_lines</code> update. Nothing new is stored, so the catalog rebuild's promise that the practice tables keep their schema holds.</p></div>
-</div>
-
-<ol class="sg-steps"><li>Store each attempt as today, with one session id.</li><li>When grading, replay each row's line to its move index.</li><li>Match each line's route to the session's answers by position.</li><li>Write one completed row and one memory update per line.</li></ol>
-
-<div class="sg-open"><b>Open questions</b><ul><li>Positions are computed again at every grading; if that is ever slow, storing them is a later, separate decision.</li></ul></div>
-
-</section>
-
-<section class="card" id="proposal-compare">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">In four worked sessions a misclick gets easier, two wrong moves get stricter, and the answer waits for the fifth</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARE}}</div></figure></div>
-<p class="slide-scope">Four worked examples, not population rates · every right answer 1000 ms</p>
-<!-- /slide -->
-
-## In four worked sessions a misclick gets easier, two wrong moves get stricter, and the answer waits for the fifth
-
-<p class="bs-lead">The same two lines, reviewed today and under the proposal, show where the takeback rule changes a grade, how many questions each session asks, and when the answer is shown.</p>
-
-<figure class="sg-proposal-visual" id="prop-compare">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable comparison diagram">{{PROP_COMPARE}}</div>
-<figcaption><strong>Figure P8.</strong> Sessions A to D, Tartakower and Ilyin-Zhenevsky lines, today and proposed. Source: <a href="session-grading-record.html#114-worked-sessions">record, section 11.4</a>.</figcaption>
-</figure>
-
-| Session | Today, 19 questions | Proposed |
-|---|---|---|
-| A · 4…Nb6 missed | Tartakower Good; Ilyin-Zhenevsky asked again, right: Easy | Easy and Easy in 16 questions: the takeback is free, and the other line replays from 4…Nb6 |
-| B · 7…Bg4 and 8…fxe6 missed | Tartakower Easy; Ilyin-Zhenevsky 2 mistakes, at its limit: Hard | Easy and Again in 13 questions: the second wrong move ends the line |
-| C · 2…Nd5 and 4…Nb6 missed | Tartakower 2 mistakes, at its limit: Hard; Ilyin-Zhenevsky a second review: Easy | Again from question 4, played on to 11…Be7; Easy after a replay from 2…Nd5: 18 questions |
-| D · 7…Bg4 wrong five times | Tartakower Easy; Ilyin-Zhenevsky an arrow after the first try, retries count once: Good | Easy and Again: the fifth wrong move shows 7…Bg4, ends the line and offers Learn this line again; 12 questions |
-
-| | Today | Proposed |
-|---|---|---|
-| What is reviewed | one line, from move 1 | the due lines of an opening, in tree order |
-| A shared move | asked in every line | answered right: asked once; missed: replayed in the next line |
-| After a wrong move | an arrow shows the right move, for the first four mistakes | taken back, no answer shown, you retry; the first in a line costs nothing |
-| When the answer is shown | at each of the first four mistakes | at the fifth wrong move in a line, or in the corrections at the end |
-| Mistakes allowed | 0 to 3, by length | one free takeback; the second wrong move is Again |
-| Time bands, grade table | sections of the first tab | today's no-mistake row: Fast Easy, Normal or Slow Good, Very slow Hard |
-| When a line ends | its last move, or the fifth mistake, with Learn this line again | its last position, or the fifth wrong move, with Learn this line again |
-| After the grade | Learn this line again, after Again | corrections once per position; two Again in a row, one study session |
-| Stored answers | one session per line | one session, same tables and columns; positions computed |
-
-</section>
-
-<section class="card" id="proposal-path">
-
-<!-- slide -->
-<p class="slide-eyebrow">GRADING A REVIEW · PROPOSAL</p>
-<p class="slide-title">This proposal is at the discussion step; nothing is built before the team says yes</p>
-<div class="slide-main"><figure class="sg-face sg-prop-face"><div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable path diagram">{{PROP_PATH}}</div></figure></div>
-<p class="slide-scope">The documentation kit's path of work · no check of this proposal has run</p>
-<!-- /slide -->
-
-## This proposal is at the discussion step; nothing is built before the team says yes
-
-<p class="bs-lead">A proposal stays a proposal until it is accepted in words; after that, the code, the record and this page change together, and the worked sessions become test vectors that a person also plays in the browser.</p>
-
-<figure class="sg-proposal-visual" id="prop-path">
-<div class="sg-prop-pan" tabindex="0" role="region" aria-label="Scrollable path diagram">{{PROP_PATH}}</div>
-<figcaption><strong>Figure P9.</strong> The path of this proposal, and what its acceptance depends on. Source: <a href="session-grading-record.html#117-open-questions">record, sections 11.7</a> and <a href="session-grading-record.html#118-checks-before-adoption">11.8</a>.</figcaption>
-</figure>
-
-None of these checks has run. Before a team decision, sessions A to D, a misclick that stays Easy, a transposition case and a replay after a missed shared move join the test vectors of the first tab and run in the app and the simulator; the simulator has to generate sessions of several lines with shared positions. The validation plan of the first tab then compares predicted pass chance with later outcomes by line length. A person plays sessions A to D in the browser before the change is reported as working.
-
-<div class="sg-open"><b>Open questions</b><ul><li>One answer per position needs one own move per position. The Korchnoi Variation leaves these lines at Black's own sixth move, 6…Bf5 instead of 6…Nc6, so a repertoire with it and the Tartakower line would ask one position for two answers; the catalog rebuild leaves such conflicts to the Learning and Repeating redesign.</li><li>One takeback for every length, against today's limits that grow with length.</li><li>Corrections for a missed move answered right later in a replay.</li><li>Playing on after Again, or stopping at once.</li><li>Ending a session early.</li><li>One restudy session per line or per failed branch.</li><li>Team confirmation of the Repeating redesign and the catalog rebuild.</li></ul></div>
+The plan names no check for the 20000 ms cap. The simulator cannot set the time values or the retry chance, because its times and retries come from modelled players, not real ones ([record section 9](session-grading-record.html#9-validation-plan)). The revision was checked on 2026-12-09 against the code at `6dd53f8`: the backend grading and scheduling tests passed, including the record's test vectors, and the arithmetic script behind Figures 3, 6 and 7 ran. No browser session, simulation, training or human measurement stands behind the numbers on this page ([record section 10](session-grading-record.html#10-source-coverage-and-verification-limits)). [How the app is built](system-architecture.html#practice) explains the grading path the app runs.
 
 </section>

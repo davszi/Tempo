@@ -7,7 +7,8 @@ from math import isfinite
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
-# Session grading rule, from docs/topics/session-grading/session-grading.md (section 3).
+# Session grading rule, from docs/topics/session-grading/session-grading.md (section 3; mistake
+# limits, retries and early ends from sections 3 and 4, accepted on 2026-12-09).
 CAP_MS = 20000
 T_EASY_MS = 1500
 T_SLOW_MS = 3500
@@ -45,19 +46,17 @@ def first_review_due(learned_at, zone=timezone.utc):
 
 def mistake_limit(moves):
     """Most first-attempt mistakes a review of a line with this many player moves may have and stay non-Again."""
-    if moves <= 3:
-        return 0
-    if moves <= 7:
-        return 1
-    if moves <= 12:
-        return 2
-    return 3
+    return 1 if moves <= 8 else 2
 
 
 # Scheduling target, from docs/topics/move-recall/move-recall.md (section 3.3): the shipped
 # weights mean recall of one player move, and a line is due when its pass chance, not that
 # per-move recall, falls to this value.
 TARGET_PASS = 0.9
+
+# Chance that the player's own retry of a missed move is right (session grading record, section
+# 11.7): a starting value, not measured. A second miss on the same move ends the review as Again.
+RETRY_CHANCE = 0.5
 
 
 def player_moves(plies, side):
@@ -71,12 +70,13 @@ def player_moves(plies, side):
     raise ValueError("side must be white, black or both")
 
 
-def p_pass(recall, moves):
-    """Chance of a non-Again review: at most mistake_limit(moves) misses among `moves` independent moves."""
+def p_pass(recall, moves, retry=RETRY_CHANCE):
+    """Chance of a non-Again review: at most mistake_limit(moves) misses among `moves` independent
+    moves, each of them followed by a right retry (chance `retry`)."""
     from math import comb
 
     return sum(
-        comb(moves, k) * (1 - recall) ** k * recall ** (moves - k)
+        comb(moves, k) * ((1 - recall) * retry) ** k * recall ** (moves - k)
         for k in range(mistake_limit(moves) + 1)
     )
 
@@ -160,31 +160,49 @@ class MLEngine:
         ))["line_id"]
 
     @staticmethod
-    def grade_details(attempts):
-        """Grade one review and explain it. `attempts` are the move attempts in the order they were made.
+    def grade_details(attempts, moves, *, gave_up=False):
+        """Grade one review and explain it (session grading record, sections 3 and 11).
 
-        Only each move's first attempt counts. A timed move is a correct first attempt that is not the
-        line's first player move; its time is capped at CAP_MS.
+        `attempts` are the move attempts in the order they were made; `moves` is the line's player move
+        count M, passed in because a review that ends early plays fewer moves. `gave_up` is True when
+        the player pressed "I don't remember". A mistake is a move whose first attempt was wrong; a
+        second wrong attempt on the same move ends the review as Again. A timed move is a correct
+        first attempt that is not the review's first player move; its time is capped at CAP_MS.
+
+        `ended` says why the review ended: double_miss, gave_up, over_limit or finished.
         """
-        if not attempts:
+        if not attempts and not gave_up:
             raise ValueError("A review must contain at least one move")
         by_move = {}
         for attempt in attempts:
             by_move.setdefault(attempt["move_index"], []).append(attempt)
-        moves = sorted(by_move)
-        first = {index: by_move[index][0] for index in moves}
-        player_moves = len(moves)
-        mistakes = sum(1 for index in moves if not first[index]["is_correct"])
+        played = sorted(by_move)
+        if moves < max(1, len(played)):
+            raise ValueError("A review cannot play more moves than its line has")
+        first = {index: by_move[index][0] for index in played}
+        mistakes = sum(1 for index in played if not first[index]["is_correct"])
+        double_miss = any(
+            sum(1 for attempt in by_move[index] if not attempt["is_correct"]) >= 2 for index in played
+        )
         timed = [
             min(first[index]["response_time_ms"], CAP_MS)
-            for index in moves[1:]
+            for index in played[1:]
             if first[index]["is_correct"]
         ]
         mean_ms = sum(timed) / len(timed) if timed else None
         band = time_band(mean_ms)
-        limit = mistake_limit(player_moves)
+        limit = mistake_limit(moves)
 
-        if mistakes > limit:
+        if double_miss:
+            ended = "double_miss"
+        elif gave_up:
+            ended = "gave_up"
+        elif mistakes > limit:
+            ended = "over_limit"
+        else:
+            ended = "finished"
+
+        if ended != "finished":
             grade = "Again"
         elif mistakes == limit and mistakes > 0:
             grade = "Hard"
@@ -194,7 +212,8 @@ class MLEngine:
             grade = "Good" if band in ("fast", "normal") else "Hard"
         return {
             "grade": grade,
-            "moves": player_moves,
+            "ended": ended,
+            "moves": moves,
             "mistakes": mistakes,
             "limit": limit,
             "mean_ms": None if mean_ms is None else round(mean_ms),
@@ -202,8 +221,8 @@ class MLEngine:
         }
 
     @classmethod
-    def grade_session(cls, attempts):
-        return cls.grade_details(attempts)["grade"]
+    def grade_session(cls, attempts, moves, *, gave_up=False):
+        return cls.grade_details(attempts, moves, gave_up=gave_up)["grade"]
 
     def initial_schedule(self, now, zone=timezone.utc):
         """An empty FSRS card for a newly learned line, first due on the player's next day.
@@ -262,7 +281,7 @@ class MLEngine:
         """
         from fsrs import Card, Rating
 
-        grade = grade or self.grade_session(attempts)
+        grade = grade or self.grade_session(attempts, moves)
         card = Card.from_dict(json.loads(state))
         card, _ = self.scheduler_for(moves).review_card(card, Rating[grade], review_datetime=now)
         return grade, card.due, json.dumps(card.to_dict())

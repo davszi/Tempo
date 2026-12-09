@@ -38,6 +38,7 @@ from .grading import (
     EASY,
     GOOD,
     HARD,
+    RETRY_CHANCE,
     REVIEW_STATUSES,
     T_EASY_MS,
     T_SLOW_MS,
@@ -51,7 +52,7 @@ from .grading import (
 from .memory.fsrs import FSRSMemory
 from .memory.state import BLUNDER_REPS_PENALTY, LineMemory, next_reps, retrievability
 from .recall import (
-    DEFAULT_MAX_ATTEMPTS_PER_MOVE,
+    ATTEMPTS_PER_MOVE,
     MoveEvent,
     cognitive_strain,
     play_move,
@@ -61,8 +62,8 @@ from .recall import (
 
 __all__ = [
     "AGAIN", "ARCHETYPES", "BLUNDER_REPS_PENALTY", "CAP_MS", "CSV_COLUMNS", "ClientTraits",
-    "DEFAULT_MAX_ATTEMPTS_PER_MOVE", "EASY", "FSRSMemory", "GOOD", "HARD", "Line", "LineMemory",
-    "LineSpec", "MoveEvent", "REVIEW_STATUSES", "SessionOutcome", "SessionRecord",
+    "ATTEMPTS_PER_MOVE", "EASY", "FSRSMemory", "GOOD", "HARD", "Line", "LineMemory",
+    "LineSpec", "MoveEvent", "RETRY_CHANCE", "REVIEW_STATUSES", "SessionOutcome", "SessionRecord",
     "SyntheticClient", "T_EASY_MS", "T_SLOW_MS", "T_VERY_SLOW_MS", "TraitDistribution",
     "build_population", "calculate_session_grade", "clamp_traits", "cognitive_strain",
     "mistake_limit", "next_reps", "play_move", "practice_multiplier", "retrievability",

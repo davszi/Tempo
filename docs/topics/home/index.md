@@ -33,12 +33,12 @@ toc = []
 <div class="hm-node n1"><p class="hm-k"><b>1</b>Learning</p>
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="sq" d="M4 4h10v10H4zM24 4h10v10H24zM14 14h10v10H14zM34 14h10v10H34zM4 24h10v10H4zM24 24h10v10H24zM14 34h10v10H14zM34 34h10v10H34z"/><rect class="bd" x="4" y="4" width="40" height="40"/><path class="ar" d="M9 39L33 15"/><path class="ah" d="M38 10l-3 9-6-6z"/><path class="ln" d="M56 10h34M56 20h26M56 30h30M56 40h20"/><circle class="pt" cx="52" cy="20" r="2.5"/></svg>
 <h3>Learn a line with arrows</h3>
-<p>The player picks one of the catalog's 2,719 named lines and plays it with an arrow showing each move.</p>
+<p>The player picks one of the catalog's 1,243 learnable lines and plays it with an arrow showing each move.</p>
 <p class="hm-go"><a href="learning-why.html">Learning (proposal)</a> · <a href="opening-catalog.html">The catalog</a></p></div>
 <div class="hm-node n2"><p class="hm-k"><b>2</b>Repeating</p>
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="sq" d="M4 4h10v10H4zM24 4h10v10H24zM14 14h10v10H14zM34 14h10v10H34zM4 24h10v10H4zM24 24h10v10H24zM14 34h10v10H14zM34 34h10v10H34z"/><rect class="bd" x="4" y="4" width="40" height="40"/><path class="ok" d="M60 26l6 6 12-14"/><path class="no" d="M80 30l8 8M88 30l-8 8"/><path class="ln" d="M56 8h34"/></svg>
 <h3>Play it from memory</h3>
-<p>The planner picks a learned line. No arrow: only the move the line prescribes lands on the board.</p>
+<p>The planner picks a learned line. No arrow and no hint: a wrong move gets one retry, and the missed moves are shown after the review.</p>
 <p class="hm-go"><a href="repeating-redesign.html">Repeating (proposal)</a></p></div>
 <div class="hm-node n3"><p class="hm-k"><b>3</b>Grade</p>
 <div class="hm-grades" aria-hidden="true"><span class="g-a">Again</span><span class="g-h">Hard</span><span class="g-g">Good</span><span class="g-e">Easy</span></div>
@@ -86,10 +86,10 @@ toc = []
 </figure>
 
 <div class="hm-state" aria-labelledby="state-title">
-<p class="hm-state-h" id="state-title">Where it stands <span>summary of <a href="direction.html">What comes next</a>, written 2026-11-25, scheduling updated 2026-12-07; that page and its records own the status</span></p>
+<p class="hm-state-h" id="state-title">Where it stands <span>summary of <a href="direction.html">What comes next</a>, written 2026-11-25, scheduling updated 2026-12-07, grading 2026-12-09; that page and its records own the status</span></p>
 <div class="hm-state-row">
-<div class="hm-st is-dec"><p class="hm-st-k">Decided</p><p>How a review is graded (step 3). FSRS recall means one move, and a line is due when its pass chance falls to 0.9 (steps 4 and 5).</p></div>
-<div class="hm-st is-imp"><p class="hm-st-k">Implemented</p><p>The grading rule, in the app and the simulator. Per-move recall, in the simulator and training; the app loads per-move weights and, since 2026-12-07, makes a line due when its pass chance falls to 0.9, though it still shows one move's recall. The app's Repeating also lets a player choose the line and shows hints; which version stays is open.</p></div>
+<div class="hm-st is-dec"><p class="hm-st-k">Decided</p><p>How a review is graded (step 3), revised on 2026-12-09 to reviews without hints. FSRS recall means one move, and a line is due when its pass chance falls to 0.9 (steps 4 and 5).</p></div>
+<div class="hm-st is-imp"><p class="hm-st-k">Implemented</p><p>The grading rule, in the app and the simulator. Per-move recall, in the simulator and training; the app loads per-move weights and, since 2026-12-07, makes a line due when its pass chance falls to 0.9 and shows that chance. Since 2026-12-09 the app's Repeating shows no hints; it also lets a player choose the line, and whether that stays is open.</p></div>
 <div class="hm-st is-ppl"><p class="hm-st-k">Checked on people</p><p>Nothing yet. The grading time bands are starting values, and every fitted result comes from simulated players.</p></div>
 </div>
 </div>
@@ -104,7 +104,7 @@ toc = []
 <div class="hm-cards c3">
 <a class="hm-card" href="learning-why.html"><span class="hm-n">1</span><strong>Learning and Repeating</strong><span class="hm-t">Learning shows you the move; Repeating asks you to recall it.</span><span class="hm-step">loop steps 1–2</span></a>
 <a class="hm-card" href="system-architecture.html"><span class="hm-n">2</span><strong>How the app is built</strong><span class="hm-t">A React app talks to one Flask process, which checks moves, calls Py-FSRS and alone writes the SQLite file.</span><span class="hm-step">loop steps 2–5 · offline D</span></a>
-<a class="hm-card" href="opening-catalog.html"><span class="hm-n">3</span><strong>The database and the catalog</strong><span class="hm-t">2,719 named Lichess lines in 82 families, read by both the app and the simulator, and a proposal to rebuild them.</span><span class="hm-step">loop step 1</span></a>
+<a class="hm-card" href="opening-catalog.html"><span class="hm-n">3</span><strong>The database and the catalog</strong><span class="hm-t">1,962 lines in 72 families built from the Lichess opening list, read by both the app and the simulator, and how the rebuild of 2026-12-08 made them.</span><span class="hm-step">loop step 1</span></a>
 </div>
 </section>
 

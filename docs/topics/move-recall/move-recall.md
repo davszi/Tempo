@@ -19,14 +19,18 @@ that follow from that meaning. The two training approaches are described in
 | Runtime scheduling in the app | [System architecture record](../system-architecture/system-architecture.md) |
 
 **Status: decided 2026-11-16; implemented in the simulator, training and
-evaluation the same day, and in the app's scheduler on 2026-12-07; the app
-does not yet show the pass chance.** The decisions in section 3 were taken on
+evaluation the same day, and in the app's scheduler and display on
+2026-12-07.** The decisions in section 3 were taken on
 2026-11-16 by the ML owner. The ML implementation (section 6) landed the
 same day; the retraining is the experiment
 [`ml/experiments/2026-11-16-move-recall/`](../../../ml/experiments/2026-11-16-move-recall/PLAN.md).
 The app grades with the decided rule (`52e9535`), loads per-move weights
 since `fd3fe89` and schedules each line at `R*(M)` since 2026-12-07
-(section 6.1). Section 7 lists what is still open.
+(section 6.1). Since 2026-12-09 the pass chance follows the revised
+grading rule, with mistake limits of 1 and 2 and one retry per missed move
+([session grading, section 3.8](../session-grading/session-grading.md#38-pass-chance-and-scheduling));
+section 3.3 gives the current targets and keeps the table of the
+2026-11-16 rule as historical. Section 7 lists what is still open.
 
 This record answers the unresolved choice in the
 [move/line recall proposal](../../open/recall-target-mismatch.md): the
@@ -37,11 +41,12 @@ observation model includes line length and per-move behavior explicitly.
 | Term | Definition |
 |---|---|
 | `M` | Player moves in the line, as in the session grading record. |
-| `k` | Mistakes in a review: player moves whose first attempt was wrong. |
-| `L(M)` | Mistake limit: 0 for `M ≤ 3`, 1 for 4–7, 2 for 8–12, 3 for 13 or more ([session grading, section 3.2](../session-grading/session-grading.md#32-mistake-limits-by-line-length)). |
+| `k` | Mistakes in a review: player moves whose first attempt was wrong and whose one retry was right. |
+| `L(M)` | Mistake limit: 1 for `M ≤ 8`, 2 for 9 or more since 2026-12-09 ([session grading, section 3.2](../session-grading/session-grading.md#32-mistake-limits-by-line-length)); under the 2026-11-16 rule 0 for `M ≤ 3`, 1 for 4–7, 2 for 8–12, 3 for 13 or more. |
 | Per-move recall `R` | FSRS retrievability of one player move of the line: `R(t) = (1 + F·t/S)^(−C)`, `F = 0.9^(−1/C) − 1`. |
-| Pass | A review with `k ≤ L(M)`, i.e. grade Hard, Good or Easy. Training label `grade > 1`. |
-| Pass chance `p_pass(R, M)` | `Σ_{k=0..L(M)} C(M,k) (1−R)^k R^(M−k)`: the chance of at most `L(M)` mistakes when each move is recalled independently with probability `R`. |
+| Pass | A review that is not Again: at most `L(M)` mistakes and no wrong retry, i.e. grade Hard, Good or Easy. Training label `grade > 1`. |
+| Retry chance `r₂` | The chance that a missed move's one retry is right; `RETRY_CHANCE = 0.5`, a starting value ([session grading, section 3.8](../session-grading/session-grading.md#38-pass-chance-and-scheduling)). |
+| Pass chance `p_pass(R, M)` | `Σ_{k=0..L(M)} C(M,k) ((1−R)·r₂)^k R^(M−k)`: the chance of at most `L(M)` mistakes, each with a right retry, when each move is recalled independently with probability `R`. Before 2026-12-09 the formula had no `r₂` (retries were always right) and used the 2026-11-16 limits. |
 | Accuracy | `(M − k) / M`, the share of moves right on the first attempt. Already exported as `accuracy` ([review dataset, section 2](../review-dataset/record.md)). |
 | Per-move target `R*(M)` | The `R` at which `p_pass(R*, M) = 0.9`. |
 
@@ -82,6 +87,10 @@ part 2):
 | New-rule pass chance | exact | max error 0.051 | max error 0.086 | max error 0.112 |
 | Per-move recall | exact, C = 0.5 | exact, C = 0.5 | exact, C = 0.5 | exact, C = 0.5 |
 
+The "new-rule" row is the 2026-11-16 rule; it was not recomputed for the
+rule of 2026-12-09, whose pass chance is a sum of the same kind and equally
+not an FSRS curve.
+
 Under the earlier rule the shape fits but the decay grows with line length,
 so one set of weights cannot fit all lengths. Under the new rule a single
 FSRS curve fitted to all four lengths at once misses by up to 0.136 (the
@@ -95,9 +104,40 @@ A line is due when its pass chance falls to 0.9:
 `p_pass(R, M) = 0.9`, i.e. when per-move recall falls to `R*(M)`. The
 target does not depend on the player or the weights, so `R*(M)` is a fixed
 table. The app's displayed recall becomes the pass chance
-`p_pass(R, M)`; `target_recall` stays 0.9.
+`p_pass(R, M)`; `target_recall` stays 0.9. The owner kept the 0.9 target
+when the pass chance gained the retry chance on 2026-12-09
+([session grading, section 3.8](../session-grading/session-grading.md#38-pass-chance-and-scheduling)).
 
-`R*(M)` and the interval it gives for the example player
+**Current table (since 2026-12-09).** `R*(M)`, the pass chance at
+`R = 0.9` and the interval for stability `S = 10` days, for the lengths of
+the 1,243 learnable lines, with `r₂ = 0.5`; design arithmetic copied from
+[session grading, section 8.6](../session-grading/session-grading.md#86-the-current-rule-in-numbers-design-arithmetic),
+whose script computes it:
+
+| M | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `L(M)` | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| `R*(M)` | 0.9599 | 0.9665 | 0.9713 | 0.9749 | 0.9768 | 0.9791 | 0.9810 | 0.9825 | 0.9839 | 0.9850 | 0.9883 |
+| Pass chance at `R` = 0.9 | 0.755 | 0.709 | 0.664 | 0.622 | 0.624 | 0.591 | 0.559 | 0.528 | 0.499 | 0.471 | 0.371 |
+| Days (C = 0.5, S = 10) | 3.6 | 3.0 | 2.6 | 2.2 | 2.1 | 1.8 | 1.7 | 1.5 | 1.4 | 1.3 | 1.0 |
+| Days (app decay, S = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
+| Learnable lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
+
+The learnable-line row is measured
+([session grading, section 3.2](../session-grading/session-grading.md#32-mistake-limits-by-line-length)).
+`R*` is 0.8000, 0.9000, 0.9332 and 0.9499 for 1 to 4 moves, lengths no
+learnable line has. The target now rises with every extra move, also
+where the limit rises from 8 to 9 moves (0.9749 to 0.9768), so the
+sawtooth of the historical table is gone. The 8-move line, the longest with
+limit 1, still has a lower pass chance at the same recall than both
+neighbours: 0.622 at 8 against 0.664 at 7 and 0.624 at 9. Every line is due at a per-move recall
+between 0.96 and 0.99, so lines are due several times sooner than under the
+2026-11-16 rule: 2.89 days against 12.1 on 5-move lines and 1.68 against
+19.6 on 8-move lines, under the app's decay.
+
+**Historical table (2026-11-16 rule, until 2026-12-09).** Limits 0/1/2/3
+and no retry chance, over the catalog before the 2026-12-08 rebuild.
+`R*(M)` and the interval it gave for the example player
 ([evidence script](evidence/2026-11-16-pass-chance-arithmetic/pass_chance_arithmetic.py),
 part 1; design arithmetic):
 
@@ -110,7 +150,7 @@ part 1; design arithmetic):
 | Pass chance at `R` = 0.9 | 0.900 | 0.810 | 0.729 | 0.948 | 0.919 | 0.886 | 0.850 | 0.962 | 0.947 | 0.930 | 0.910 | 0.889 | 0.966 | 0.956 | 0.902 |
 | Catalog lines | – | – | 164 | 601 | 574 | 481 | 344 | 218 | 146 | 98 | 45 | 21 | 19 | 7 | 1 |
 
-The pass-chance row is the same script's part 1 output (column "pass
+The pass-chance row of the historical table is the same script's part 1 output (column "pass
 chance at R = 0.9"), reproduced on 2026-11-25. The catalog row is the
 measured count of lines per length in `backend/tempo_demo.sqlite`
 ([session grading, section 8.1](../session-grading/session-grading.md#81-catalog-line-lengths-measured));
@@ -124,13 +164,15 @@ part 2; design arithmetic, 2026-12-04). Both decays put a line due at the
 same per-move recall `R*(M)`; the decay changes only how many days that takes.
 
 Rationale: the team's 90% target keeps its meaning, a 90% chance to pass
-the line under the decided grading rule. The binomial assumption is used
+the line under the current grading rule. The binomial assumption is used
 only here; real reviews can check it directly (section 7.3).
 
 **INVARIANT:** weights fitted on per-move recall and the `R*(M)` scheduler
 ship together. Per-move weights in a line-level scheduler, as in the app
-until 2026-12-07, schedule 3-move lines at a pass chance of 0.729 and 14-move lines at 0.956
-(the pass-chance row above); line-level weights, such as the
+until 2026-12-07, scheduled 3-move lines at a pass chance of 0.729 and 14-move lines at 0.956
+under the 2026-11-16 rule (the historical pass-chance row above), and under
+the current rule would schedule every learnable line at 0.371 to 0.755
+(the current pass-chance row); line-level weights, such as the
 `backend/fitted_global.csv` shipped before `fd3fe89`, in the new scheduler
 are equally wrong. A weights file records which recall it means. The app
 meets this invariant since 2026-12-07 (section 6.1).
@@ -189,7 +231,8 @@ mistake count with intra-review correlation 0.05, at `R = 0.9`: 14 moves
 0.956 binomial against 0.910 clustered, 6 moves 0.886 against 0.867, and
 3 moves 0.729 against 0.741
 ([evidence script](evidence/2026-12-04-clustering-and-app-decay/clustering_and_app_decay.py),
-part 1; design arithmetic).
+part 1; design arithmetic). These numbers use the 2026-11-16 limits without
+a retry chance; clustering was not recomputed under the current rule.
 Simulation therefore cannot show how well either per-move approach handles
 real players; section 7.3 says how to check it.
 
@@ -198,7 +241,7 @@ real players; section 7.3 says how to check it.
 | Alternative | Why not taken |
 |---|---|
 | Keep line-level FSRS on pass/fail only (A1, A1c) | The new-rule pass curve has a shape FSRS cannot draw (section 3.2). Kept as baselines. |
-| Choose the grading rule so that the pass chance equals per-move recall | No mistake-count rule does it: the binomial tail is steeper than the identity. Near R = 0.9 the decided limits come close (pass chance 0.886, 0.930, 0.956 for 6, 10, 14 moves), but not at 0.8 (0.655, 0.678, 0.698) or 0.98. |
+| Choose the grading rule so that the pass chance equals per-move recall | No mistake-count rule does it: the binomial tail is steeper than the identity. Near R = 0.9 the 2026-11-16 limits came close (pass chance 0.886, 0.930, 0.956 for 6, 10, 14 moves), but not at 0.8 (0.655, 0.678, 0.698) or 0.98. With the retry chance of 2026-12-09 the pass chance is far below `R` (0.709, 0.591, 0.471 at `R = 0.9`). |
 | Schedule on 90% per-move recall | Changes the meaning of the team's 90% target from passing the line to recalling a move. Not taken. |
 | Train only one of the two per-move approaches | Their trade-off depends on whether real mistakes cluster, which simulation cannot show (section 4). Both are trained. |
 
@@ -212,7 +255,7 @@ link-aware scoring in `evaluate/metrics.py` and the days metric in
 `pass_chance.py` and its tests in `ml/tests/test_metrics.py` (enumeration
 of all outcomes, and the section 3.3 table). Of the app rows, the grading
 rule and browser timing landed in `52e9535`. Per-line scheduling at `R*(M)`
-is implemented (section 6.1); the displayed pass chance is not.
+and the displayed pass chance are implemented (section 6.1).
 
 | Work | Owner |
 |---|---|
@@ -249,20 +292,38 @@ What the app does now (`backend/ml_engine.py`):
 - `M` is the number of moves the player plays in that review, from the line
   and the side chosen for it: White counts odd plies, Black even plies, Both
   every ply, as in the
-  [session grading rule](../session-grading/session-grading.md). Whether a
-  line's progress should be kept per side is open
-  ([progress per side](../../open/progress-per-side.md)); taking `M` from
-  the review played needs no answer to it.
+  [session grading rule](../session-grading/session-grading.md). Progress
+  stays per line, learned from the family's side
+  ([decision 4](../catalog-data/catalog-data.md#4-progress-stays-per-line),
+  confirmed on 2026-12-07); taking `M` from the review played does not
+  depend on it.
 - Due dates already stored are not recomputed. A line moves to its own
   target at its next review.
-- `POST /api/repertoire` gives each line its `target_recall`, `R*(M)` for
-  the side of its last review (the family side before any review), and keeps
-  the top-level `target_recall` at the 0.9 pass-chance target. The browser
-  still shows per-move recall, compared with the line's own target.
+- `POST /api/repertoire` gives each line its `moves` (`M` for the side of
+  its last review, the family side before any review), its `mistake_limit`
+  `L(M)`, its per-move `recall` and its `pass_chance` `p_pass(R, M)`; the
+  top-level `target_recall` is the 0.9 pass-chance target.
+- The browser shows the pass chance, not per-move recall, against 0.9: the
+  recall ring, the memory bar, "chance to pass now", the due texts and the
+  chance before a review. `passChance` in `frontend/src/lib/memory.ts`
+  recomputes it each minute from the live recall, so every line is due when
+  its shown chance reaches 90%. The per-move recall stays in the API.
 
-Not changed: the displayed recall is not yet the pass chance `p_pass(R, M)`
-that section 3.3 names. That display choice belongs to the frontend owner
-([App & Practice](../app-practice/app-practice.md)).
+Changed on 2026-12-09: the app's `p_pass` now follows the
+[session grading record, section 3.8](../session-grading/session-grading.md#38-pass-chance-and-scheduling):
+limits 1 (up to 8 moves) and 2 (9 or more), and each missed move counts
+only with a right retry, chance `RETRY_CHANCE = 0.5`. The target stays a
+0.9 pass chance, so `R*(M)` rises to 0.96–0.99 for catalog lengths and
+lines are due far sooner. `POST /api/repertoire` sends `retry_chance`,
+which the browser's `passChance` uses. The same day
+`ml/tempo_ml/pass_chance.py`, the simulator, training's pass arm and the
+evaluation's hidden pass chance and days metric followed, so the app and
+`tempo_ml` agree again. The section 3.3 table, its days row and the
+example in [Training approaches](approaches.md) were computed with the
+earlier formula and are historical; under the new one the 6-move example
+(`C = 0.5`, `S = 10`) is due after 3.0 days instead of 9.1
+(`ml/tests/test_metrics.py`). The current values are the section 3.3
+current table, added the same day.
 
 ## 7. Open items
 
@@ -317,9 +378,12 @@ The four figures and four slide faces of the page
 `docs/site/fragments/move-recall/`, written by
 [`draw_figures.py`](draw_figures.py) and switched between a wide and a
 narrow drawing by [`move-recall.css`](move-recall.css). The script reads the
-section 3.3 table of this record, recomputes every value it draws with
-`p_pass` and the FSRS forgetting curve of the example player (section 3.2),
-and stops when a value differs from the table. Regenerate from the
+section 3.3 current table of this record (since 2026-12-09; before, the
+historical table), recomputes every value it draws with `p_pass`, including
+`r₂ = 0.5`, and the FSRS forgetting curve of the example player
+(section 3.2), and stops when a value differs from the table. Figure 3
+draws the no-mistake chance `R^M` of the earlier rule and needs no
+table. Regenerate from the
 repository root after changing the table or the script:
 
 ```text

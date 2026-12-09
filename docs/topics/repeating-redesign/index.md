@@ -32,7 +32,7 @@ page_only = "proposal under discussion"
 <figcaption><strong>Figure 1.</strong> One Repeating session in the proposal. Help comes only after the review ends, so the grade measures recall without help. Source: this proposal.</figcaption>
 </figure>
 
-Reviewing by line uses the decided [per-move recall model](move-recall.html) unchanged: each line is due when its chance of being passed falls to 0.9. Lines studied together forget at different speeds, so a weak line comes back sooner and a strong one later. A line studied as White and the same line studied as Black are two lines with separate schedules ([your side](learning-repertoire.html#side)).
+Reviewing by line uses the decided [per-move recall model](move-recall.html) unchanged: each line is due when its chance of being passed falls to 0.9. Lines studied together forget at different speeds, so a weak line comes back sooner and a strong one later. A line studied as White and the same line studied as Black are two lines with separate schedules ([your side](learning-study.html#side)).
 
 </section>
 
@@ -40,16 +40,16 @@ Reviewing by line uses the decided [per-move recall model](move-recall.html) unc
 
 ## What changes compared with today's Repeating
 
-<p class="bs-lead">The app suggests whole openings instead of single lines, the arrows after a mistake disappear, and a forgotten line goes back to study instead of ending at a fifth mistake.</p>
+<p class="bs-lead">The app suggests whole openings instead of single lines, and a line forgotten twice goes back to study. Reviews without hints, part of this proposal, were accepted by the owner and built on 2026-12-09.</p>
 
 | | Proposed Repeating | Repeating in the app today ([details](learning-and-repeating.html#open-difference)) |
 |---|---|---|
 | What is suggested | The planner picks the due lines, as today, and they are shown by opening: the opening with the most due lines first, its most urgent lines first | One due line, chosen by the planner |
 | Can you review something else? | Yes: any opening, at any time, even if it is not due | Yes: any learned line, from its card |
-| After a wrong move | Taken back; no hints; corrections after the review | An arrow shows the right move after each of the first four mistakes |
-| A forgotten line | A failed review brings the line back soon; two in a row send it to one study session like the first day of a batch | The fifth mistake ends the review with "Learn this line again" |
+| After a wrong move | Taken back; no hints; corrections after the review | The same since 2026-12-09: one retry without help, corrections after the review ([grading a review](session-grading.html#review)) |
+| A forgotten line | A failed review brings the line back soon; two in a row send it to one study session like the first day of a batch | A second miss at one move, or a mistake over the line's limit, ends the review as Again; FSRS brings the line back soon, and two failures in a row do not send it to study |
 
-Keeping hints out of the review keeps its grade honest: a review passed with revealed moves would tell the scheduler the memory is stronger than it is. Help now lives in Learning, where the [study sessions](learning-study.html) give it.
+Keeping hints out of the review keeps its grade honest, which is why the owner accepted this part first: a review passed with revealed moves would tell the scheduler the memory is stronger than it is. Help now lives in Learning, where the [study sessions](learning-study.html) give it.
 
 **A forgotten line.** A failed review is normal forgetting, and FSRS already brings the line back soon after an Again. Two failed reviews in a row suggest the memory is gone, so the line returns to Learning for one study session like the first day of a batch: the line is shown again, then played with help that fades, then recalled without help. Then it comes back to Repeating.
 

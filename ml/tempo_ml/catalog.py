@@ -10,6 +10,12 @@ number of repertoire moves M they must recall is ``white_moves`` or
 A line is offered to a player of ``side`` when its family's ``family_side``
 is that side; the catalog has only ``white`` and ``black`` families
 (docs/topics/opening-catalog/opening-catalog.md).
+
+Only learnable lines are read. Since 2026-12-08 ``opening_lines`` also holds
+heading rows (``learnable = 0``) that group lines in the tree; the app never
+schedules them, so neither does the simulator. A catalog without the
+``learnable`` column, such as the one experiments before that date read, has
+no headings and is read in full.
 """
 
 from __future__ import annotations
@@ -29,8 +35,9 @@ CATALOG_QUERY = """
 SELECT l.line_id, l.name, l.eco, l.moves_uci,
        f.name AS family, f.family_side
 FROM opening_lines AS l JOIN opening_families AS f USING (family_id)
-ORDER BY l.line_id
+{where}ORDER BY l.line_id
 """
+LEARNABLE_ONLY = "WHERE l.learnable = 1\n"
 
 
 @dataclass(frozen=True)
@@ -61,11 +68,13 @@ class OpeningLine:
 
 
 def load_opening_lines(db: str | Path = DEFAULT_CATALOG_DB) -> list[OpeningLine]:
-    """Read every line of the catalog, ordered by ``line_id``."""
+    """Read the catalog's learnable lines, ordered by ``line_id``."""
     uri = Path(db).resolve().as_uri() + "?mode=ro"
     con = sqlite3.connect(uri, uri=True)
     try:
-        rows = con.execute(CATALOG_QUERY).fetchall()
+        columns = {row[1] for row in con.execute("PRAGMA table_info(opening_lines)")}
+        where = LEARNABLE_ONLY if "learnable" in columns else ""
+        rows = con.execute(CATALOG_QUERY.format(where=where)).fetchall()
     finally:
         con.close()
     lines: list[OpeningLine] = []

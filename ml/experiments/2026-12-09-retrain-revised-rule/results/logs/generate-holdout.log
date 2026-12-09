@@ -1,0 +1,18 @@
+{
+  "sessions": 24897,
+  "learning_mode": 1688,
+  "repeating_mode": 23209,
+  "clients": 60,
+  "review_status": {
+    "new": 1688,
+    "relearning": 7662,
+    "review": 15547
+  },
+  "grade": {
+    "1": 7733,
+    "2": 2651,
+    "3": 4611,
+    "4": 9902
+  }
+}
+wrote data/retrain-revised-rule/holdout in 1.1 s

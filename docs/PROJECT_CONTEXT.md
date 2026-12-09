@@ -57,9 +57,15 @@ implementation facts, not additional accepted product decisions:
   been built on Render; no later record says it was, and the 2026-11-26
   site refactor did not check a deployment.
 - The current browser uses the opening family's side. The backend and terminal
-  demo also support White, Black and Both. The catalog has 2,719 lines in 82
-  families after cleaning and family regrouping; the dated evidence and
-  learnability rule are in [opening catalog structure](topics/catalog-data/catalog-data.md).
+  demo also support White, Black and Both. Since 2026-12-08 the app reads the
+  rebuilt catalog that `backend/catalog_build.py` writes from the catalog
+  before the rebuild (`backend/catalog_data/source_catalog.sqlite`, 2,719
+  lines in 82 families): 1,962 lines in 72 families, 1,243 of them
+  learnable, with learnability stored in a `learnable` column and the
+  practice tables cleared. Since 2026-12-08 Repeating also plays a line's
+  stored case-1 routes in turn, counted from completed reviews. The
+  rules and the switch are in [opening catalog structure](topics/catalog-data/catalog-data.md)
+  and the [catalog rebuild](open/catalog-rebuild.md).
 - A newly learned line's first Repeating review is due at 04:00 on the
   player's next local day, and Learning sets no FSRS memory; until then the
   line can only be practised without hints, off the schedule
@@ -76,20 +82,27 @@ implementation facts, not additional accepted product decisions:
   makes each line due when its pass chance falls to 0.9, at the per-move
   recall `R*(M)` for the moves `M` the player plays in that review
   ([move recall record, section 6.1](topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
-  The browser still shows per-move recall, not the pass chance; which
-  weights ship stays a team decision. The dated
+  The browser shows that pass chance; which weights ship stays a team
+  decision. Since 2026-12-09 the backend grades with the
+  [rule for Repeating without hints](topics/session-grading/session-grading.md#3-the-rule)
+  (mistake limits 1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
+  with a right retry (chance 0.5), so lines come due much sooner. The
+  simulator, training and evaluation in `ml/tempo_ml/` follow it as well,
+  and so do the review flow and the Repeating screen; no data or weights
+  have been regenerated under it. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early
-  from the opening, repertoire and schedule pages) and, since `42a6810`, shows
-  the expected move as an arrow after each Repeating mistake, up to four hints;
-  a fifth mistake ends the review, which counts as Again, and offers relearning
-  (the Repeating page has described this since `7b4643f`).
-  Illegal moves are ignored, and the "Review without hints" button after a lesson
-  now runs an unguided Learning session. The selected-line review and the hints
-  conflict with the settled Repeating behavior in sections 4 and 9 below. The
+  from the opening, repertoire and schedule pages). Since 2026-12-09 a
+  Repeating review shows no hints: a wrong move gets one unaided retry, a
+  second miss, the "I don't remember" button or a mistake over the limit ends
+  it as Again, and the missed moves are shown after it; from `42a6810` until
+  then it showed the expected move as an arrow, up to four hints. Illegal
+  moves are ignored, and the "Review without hints" button after a lesson
+  now runs an unguided Learning session. The selected-line review conflicts
+  with the settled Repeating behavior in sections 4 and 9 below. The
   [frontend's unresolved behavior choices](topics/app-practice/app-practice.md)
-  track the decision needed; this documentation pass does not approve either change.
+  track the decision needed; this documentation pass does not approve it.
 
 The [product backlog](open/product-backlog.md) separates remaining acceptance
 work from features already implemented. [Documentation setup](#documentation-website)
@@ -265,7 +278,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/topics/catalog-data/index.md`: Catalog & data, combining catalog rules, schema and historical provenance for readers.
 - `docs/topics/synthetic-clients/index.md`, `docs/topics/review-dataset/index.md`, `docs/topics/fsrs-training/index.md`: producer model (FSRS hidden memory; the multiplicative model is historical), telemetry/grading contract and parameter fitting/evaluation, respectively.
 - `docs/topics/session-grading/session-grading.md`: the decided session grading rule (mistake limits by line length, time bands), its rationale, implementation targets and validation plan; implemented in the app, the simulator, training and evaluation.
-- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, and since 2026-12-07 in the app's scheduler; the app does not show the pass chance.
+- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, and since 2026-12-07 in the app's scheduler and display.
 - `docs/topics/fsrs-training/fsrs-training.md`: fitting, evaluation, accepted metric criteria and scoped historical results.
 - `docs/topics/catalog-data/provenance.md`: historical opening-library classifier, inputs and side evidence within Catalog & Data.
 - `docs/development/ml.md`, `ml/pyproject.toml`: install and run commands for the `tempo_ml` package.
@@ -278,7 +291,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `.build/docs/`: ignored generated output, never source.
 
 - `frontend/`: React browser application. See [frontend ownership and scope](topics/app-practice/app-practice.md).
-- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), requirements, demo data, and tests in `backend/tests/`.
+- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), the catalog import tool (`catalog_build.py`, settings in `catalog_rules.py`, counts in `catalog_data/`), requirements, demo data, and tests in `backend/tests/`.
 - `Dockerfile`: container image for Render hosting (frontend build, Gunicorn, `backend.hosting:hosted_app()`).
 
 ## Build and review
@@ -294,10 +307,16 @@ python -m backend.web
 
 The server (Flask since `5be8698`; reinstall the requirements on an older environment) listens on `127.0.0.1:8000` and uses the SQLite catalog and FSRS weights in `backend/`. It also serves `frontend/dist` once `npm run build` has produced it, so the built app runs at `http://127.0.0.1:8000` without the Vite server. Google sign-in stays off until the server gets `--google-client-id` or `TEMPO_GOOGLE_CLIENT_ID`. Password reset emails stay off unless `TEMPO_RESET_FROM`, `TEMPO_GMAIL_CLIENT_ID`, `TEMPO_GMAIL_CLIENT_SECRET`, `TEMPO_GMAIL_REFRESH_TOKEN` and an HTTPS `TEMPO_PUBLIC_URL` (or Render's `RENDER_EXTERNAL_URL`) are set. The server and the terminal demo write practice history into the database they use; pass a copy with `--database` to keep the tracked `backend/tempo_demo.sqlite` unchanged. Run `.\backend\run-demo.cmd` from the repository root for the terminal demo.
 
-Run the backend tests (session grading, accounts and first review timing; none starts the Flask server) from the repository root:
+Run the backend tests (session grading, accounts, first review timing and the catalog import tool; none starts the Flask server) from the repository root:
 
 ```powershell
 python -m unittest discover -s backend/tests -t .
+```
+
+Rebuild the catalog from the catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, into a new file ([import tool](open/catalog-rebuild.md#6-the-import-tool)); `backend/tempo_demo.sqlite` holds the catalog it built on 2026-12-08:
+
+```powershell
+python -m backend.catalog_build --out new_catalog.sqlite
 ```
 
 ### Frontend development

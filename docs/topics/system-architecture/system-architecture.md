@@ -40,7 +40,8 @@ The Learning path uses `POST /api/learning` instead of steps 1–2; its final mo
 
 The [practice contract](../app-practice/app-practice.md#screens-and-practice)
 owns Learning/Repeating behavior and the difference between the settled
-planner-only/no-hints requirement and the current chosen-line/hint paths.
+planner-only requirement and the current chosen-line path; Repeating has
+shown no hints since 2026-12-09.
 Architecturally, the Practice controller handles move/session state; the ML
 controller handles stored progress and the engine; the store owns database
 transactions. Both modes append to the same `practice_events` history.
@@ -59,9 +60,12 @@ The response time is the browser's measurement when the request carries `respons
 
 Learning initializes a missing `player_lines` row only: existing progress,
 first learned date, last review and due date survive later Learning completions.
-An unfinished session may leave attempts without a completion. The early-close
-path (`abandon_review`, lines 108–129) requires a running review and at least one persisted wrong attempt;
-its Again grade, schedule update and completion are written in one transaction before the session is deleted.
+An unfinished session may leave attempts without a completion. Since 2026-12-09 a Repeating review
+ends in the backend on a second miss, "I don't remember" or a mistake over the limit (`_end_review`), and the
+leaving path (`abandon_review`) grades Again only a review whose wrong attempt waits for its retry and
+discards any other; an Again grade, schedule update and completion are written in one transaction before the
+session is deleted. A practice replay (`replay_review`) writes its completion without a grade and no schedule
+update ([App & Practice](../app-practice/app-practice.md#review-replays-and-leaving)).
 Browser saves and their resume limitations are owned by
 [App & Practice](../app-practice/app-practice.md#saved-lessons-and-interrupted-sessions).
 

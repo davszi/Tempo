@@ -2,25 +2,40 @@
 
 The page source is index.md.tmpl in this folder. Its {{name}} placeholders take
 the inline SVG drawings defined here and the links of the open-work records.
-The pass-chance plot takes its numbers from evidence/pass_chance_at_due.py,
-which uses the project's reference ml/tempo_ml/pass_chance.py; the other
-drawings hold text from the records named in direction.md, section 7.
+The pass-chance plot takes its numbers from the section 5 table of
+direction.md, the output of evidence/pass_chance_at_due.py as run on
+2026-11-26 at 54c6d0c. That script cannot be rerun on the current tree: the
+catalog was rebuilt on 2026-12-07 and the mistake limits were revised on
+2026-12-09, so the table is a historical record and is read, not recomputed.
+The other drawings hold text from the records named in direction.md, section 7.
 
-Run from the repository root with the app Python (it needs numpy):
+Run from the repository root:
 
     python -I docs/topics/direction/build_page.py          # write index.md
     python -I docs/topics/direction/build_page.py --check  # fail if index.md differs
 """
 import argparse
-import importlib.util
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("pass_chance_at_due", HERE / "evidence" / "pass_chance_at_due.py")
-evidence = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(evidence)
+
+
+def section_5_rows():
+    """(moves, mistake limit, pass chance, learnable leaves, all lines) from direction.md, section 5."""
+    text = (HERE / "direction.md").read_text(encoding="utf-8")
+    body = text[text.index("## 5. Pass chance when"):text.index("## 6. ")]
+    rows = []
+    for line in body.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("| ") and len(cells) == 5 and cells[0].isdigit():
+            m, lim, p, leaf, n = cells
+            rows.append((int(m), int(lim), float(p), int(leaf.replace(",", "")), int(n.replace(",", ""))))
+    assert [r[0] for r in rows] == [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18], rows
+    assert (sum(r[3] for r in rows), sum(r[4] for r in rows)) == (1889, 2719)
+    return rows
+
 
 # Literal colours, as the kit asks of generated SVG; text colours are classes in direction.css.
 LINE, ACC, ALT, WARM, HELD, TILE, TILE2 = "#2f3b4a", "#39d2c0", "#bc8cff", "#ffa657", "#5b6b80", "#121a24", "#162130"
@@ -29,7 +44,7 @@ INKC, SUBC = "#e6edf3", "#a9b4c2"
 TEXT_CLASS = {ACC: "acc", ALT: "alt", WARM: "warm"}
 
 # (moves, pass chance when due under the scheduler used until 2026-12-07, rounded to 3 places, learnable leaves of that length)
-DATA = [(m, round(p, 3), leaf) for m, _lim, p, leaf, _all in evidence.rows]
+DATA = [(m, round(p, 3), leaf) for m, _lim, p, leaf, _all in section_5_rows()]
 MAX_LEAVES = max(n for _m, _p, n in DATA)
 
 LINKS = {"FRT": "docs.open.first-review-timing.md.html", "RTM": "docs.open.recall-target-mismatch.md.html",

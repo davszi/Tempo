@@ -19,6 +19,8 @@ export type OpeningLine = {
 /** How a finished Repeating review was graded (docs/topics/session-grading, section 3). */
 export type Grading = {
   grade: Grade;
+  /** Why the review ended (session grading record, section 4.1). */
+  ended: "finished" | "double_miss" | "gave_up" | "over_limit";
   moves: number;
   mistakes: number;
   limit: number;
@@ -38,12 +40,26 @@ export type Session = {
   total_plies: number;
   played_moves: string[];
   hint: string | null;
+  /** Repeating only: the name of the stored route whose move order this review plays; null for the line's own order. */
+  route?: string | null;
+  /** Repeating only: a replay from the result screen, saved as practice and never graded for the schedule. */
+  practice?: boolean;
   correct?: boolean;
   fsrs_rating?: Grade | null;
-  /** Repeating only: the move that was expected after a wrong one. */
-  expected_move?: string | null;
   /** Repeating only, once the review is complete: the grade and how it was reached. */
   grading?: Grading | null;
+  /** Repeating only, once the review is complete: what the player missed (session grading record, section 4.1). */
+  corrections?: Corrections;
+};
+
+/** The corrections shown after a review: each missed move with the right one, then the untested rest. */
+export type Corrections = {
+  /** The move order this review played, in UCI. */
+  moves: string[];
+  /** Each missed move: the wrong attempts (empty after "I don't remember") and the right move. */
+  missed: { move_index: number; played: string[]; expected: string }[];
+  /** Where an early end stopped; the moves from here on were not tested. Null when the review was finished. */
+  ended_at: number | null;
 };
 
 export type ReviewStart = Session | { status: "learn_first" | "none_due" };
@@ -61,16 +77,21 @@ export type RepertoireLine = {
   next_review_at: string;
   /** FSRS stability in days; null until the first review. */
   stability_days: number | null;
-  /** Chance of recalling the line now; null until the first review. */
+  /** FSRS recall of one player move now; null until the first review. */
   recall: number | null;
-  /** Per-move recall at which this line is due: higher for short lines, lower for long ones (move-recall record, section 3.3). */
-  target_recall: number;
+  /** Player moves M in this line from the side of its last review (family side before any review). */
+  moves: number;
+  /** Most mistakes a review of this line may have without being Again. */
+  mistake_limit: number;
+  /** Chance a review now passes (at most mistake_limit mistakes in M moves, each followed by a right retry); null until the first review. */
+  pass_chance: number | null;
   reviews: { at: string; grade: Grade; side: string | null }[];
 };
 
 /** `decay` is the FSRS-6 forgetting-curve decay (w20), used to keep recall current between fetches.
- * `target_recall` is the pass chance every line is scheduled at; each line carries its own per-move target. */
-export type Repertoire = { now: string; target_recall: number; decay: number; lines: RepertoireLine[] };
+ * `target_recall` is the pass chance every line is due at (move-recall record, section 3.3), and
+ * `retry_chance` the chance a missed move's retry is right (session grading record, section 3.8). */
+export type Repertoire = { now: string; target_recall: number; retry_chance: number; decay: number; lines: RepertoireLine[] };
 
 /** The browser's IANA time zone as a request field, or nothing when the browser cannot tell (the server then uses UTC). */
 export function playerTimeZone(): { time_zone?: string } {
@@ -80,6 +101,17 @@ export function playerTimeZone(): { time_zone?: string } {
   } catch {
     return {};
   }
+}
+
+/** Leave a running review as the page goes away: the request outlives the page and its answer is not read. */
+export function leaveReview(sessionId: string) {
+  const playerId = localStorage.getItem("tempo-player");
+  void fetch("/api/review/abandon", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ player_id: playerId, session_id: sessionId }),
+    keepalive: true,
+  }).catch(() => undefined);
 }
 
 export async function practiceRequest<T>(path: string, fields: object = {}, signal?: AbortSignal): Promise<T> {

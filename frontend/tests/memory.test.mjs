@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DAY, dayStart, dueInfo, firstReviewWhen, recallLevel, recallNow, timeline } from "../src/lib/memory.ts";
+import { DAY, dayStart, dueInfo, firstReviewWhen, passChance, passLevel, recallNow, timeline } from "../src/lib/memory.ts";
 import { buildFamilies, closestLines, lineLabel, playerMoveCount, playerMovesIn, progressMoves, sharedPlies } from "../src/lib/catalog.ts";
 
 const noon = new Date(2026, 10, 14, 12, 0).getTime();
@@ -15,7 +15,7 @@ test("days until forgetting covers new, overdue, due, later-today and future lin
   assert.equal(dueInfo({ next_review_at: at(60 * 60_000), stability_days: 3 }, noon, 0.9).text, "Due later today");
   const later = dueInfo({ next_review_at: at(5 * DAY), stability_days: 9 }, noon, 0.9);
   assert.equal(later.text, "5 days left");
-  assert.match(later.long, /5 days until recall drops below 90%/);
+  assert.match(later.long, /5 days until the chance to pass drops below 90%/);
 });
 
 test("an untested line waits for its first review on the next day", () => {
@@ -55,10 +55,22 @@ test("recall is current: it falls within the first day and reaches 90% after sta
   assert.equal(recallNow({ stability_days: null, last_reviewed_at: null }, at(5), decay), null);
 });
 
-test("recall bands compare with the target", () => {
-  assert.equal(recallLevel(0.93, 0.9), "ok");
-  assert.equal(recallLevel(0.85, 0.9), "mid");
-  assert.equal(recallLevel(0.7, 0.9), "low");
+test("pass bands compare with the target", () => {
+  assert.equal(passLevel(0.93, 0.9), "ok");
+  assert.equal(passLevel(0.85, 0.9), "mid");
+  assert.equal(passLevel(0.7, 0.9), "low");
+});
+
+test("pass chance matches the backend's p_pass at per-move recall 0.9", () => {
+  // Session grading record, section 3.8: limit 1 up to 8 moves, 2 from 9, retry chance 0.5.
+  for (const [moves, limit, expected] of [[2, 1, 0.9], [5, 1, 0.755], [8, 1, 0.622], [9, 2, 0.624], [13, 2, 0.499], [18, 2, 0.371]]) {
+    assert.ok(Math.abs(passChance(0.9, moves, limit, 0.5) - expected) < 5e-4, `${moves} moves`);
+  }
+  // At the per-move target R*(M) every length passes with chance 0.9.
+  assert.ok(Math.abs(passChance(0.9599, 5, 1, 0.5) - 0.9) < 1e-3);
+  assert.ok(Math.abs(passChance(0.9768, 9, 2, 0.5) - 0.9) < 1e-3);
+  // Without retries (every miss retried right) it is the plain binomial tail.
+  assert.ok(Math.abs(passChance(0.9, 8, 2, 1) - 0.962) < 5e-4);
 });
 
 test("the timeline puts overdue lines on today and counts lines beyond the window", () => {

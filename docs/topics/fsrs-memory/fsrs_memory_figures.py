@@ -96,10 +96,22 @@ def sequence(w, grades):
     return steps
 
 
+def py_fsrs_version() -> str:
+    """The installed py-fsrs version, for the printed message only.
+
+    It is kept out of figure-data.json so that a patch release of py-fsrs
+    does not make the checked data stale; the record names the versions the
+    check has passed with."""
+    from importlib import metadata
+    try:
+        return metadata.version("fsrs")
+    except metadata.PackageNotFoundError:
+        return "not installed"
+
+
 def check_with_py_fsrs(w, grades, steps) -> str:
     try:
         from datetime import datetime, timezone
-        from importlib import metadata
         from fsrs import Card, Rating, Scheduler
         from fsrs import scheduler as py
     except ImportError:
@@ -114,7 +126,7 @@ def check_with_py_fsrs(w, grades, steps) -> str:
         assert abs(card.difficulty - step["d"]) < 1e-9, (card.difficulty, step)
         assert (card.due - now).days == step["next"], (card.due - now, step)
         now = card.due
-    return f"py-fsrs {metadata.version('fsrs')} Scheduler agrees within 1e-9"
+    return "py-fsrs Scheduler agrees within 1e-9"
 
 
 ROLES = [
@@ -1007,11 +1019,11 @@ def main() -> int:
         if stale:
             print("stale: " + ", ".join(stale))
             return 1
-        print("figures and data are current; " + d["sequence"]["check"])
+        print(f"figures and data are current; {d['sequence']['check']} (py-fsrs {py_fsrs_version()})")
         return 0
     DATA.write_text(data, encoding="utf-8")
     PAGE.write_text(page_new, encoding="utf-8")
-    print("wrote figure-data.json and index.md blocks; " + d["sequence"]["check"])
+    print(f"wrote figure-data.json and index.md blocks; {d['sequence']['check']} (py-fsrs {py_fsrs_version()})")
     return 0
 
 

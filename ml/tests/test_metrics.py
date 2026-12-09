@@ -14,22 +14,43 @@ from tempo_ml.fsrs.train import Objective
 from tempo_ml.pass_chance import mistake_limit, p_pass, per_move_target
 
 
-def brute_force_pass(r, m):
-    """Independent reference: enumerate all 2^M right/wrong outcomes and add the passing ones."""
-    limit = {1: 0, 2: 0, 3: 0}.get(m, 1 if m <= 7 else 2 if m <= 12 else 3)
+def enumerate_pass(r, m, retry=0.5):
+    """Reference for short lines: enumerate all 3^M per-move outcomes (right; missed, retry right; missed,
+    retry wrong) and add the passing ones: no wrong retry and at most L(M) misses (session grading record,
+    section 3.8)."""
+    limit = 1 if m <= 8 else 2
+    chance = {"right": r, "retried": (1 - r) * retry, "lost": (1 - r) * (1 - retry)}
     total = 0.0
-    for outcome in product((True, False), repeat=m):
-        k = outcome.count(False)
-        if k <= limit:
-            total += r ** (m - k) * (1 - r) ** k
+    for outcome in product(chance, repeat=m):
+        if "lost" not in outcome and outcome.count("retried") <= limit:
+            p = 1.0
+            for move in outcome:
+                p *= chance[move]
+            total += p
     return total
 
 
+def brute_force_pass(r, m, retry=0.5):
+    """Independent reference: play the line move by move, tracking the chance of each number of misses so far
+    with no wrong retry; the review passes with at most L(M) misses. Matches ``enumerate_pass`` exactly."""
+    limit = 1 if m <= 8 else 2
+    alive = [1.0] + [0.0] * m   # alive[k]: chance of k misses so far, every retry right
+    for _ in range(m):
+        alive = [alive[k] * r + (alive[k - 1] * (1 - r) * retry if k else 0.0) for k in range(m + 1)]
+    return sum(alive[: limit + 1])
+
+
+@pytest.mark.parametrize("m", [1, 2, 5, 7, 9])
+def test_move_by_move_reference_matches_enumeration(m):
+    for r in (0.5, 0.9):
+        assert brute_force_pass(r, m) == pytest.approx(enumerate_pass(r, m), abs=1e-12)
+
+
 def test_mistake_limits_match_record():
-    assert [mistake_limit(m) for m in (1, 3, 4, 7, 8, 12, 13, 18)] == [0, 0, 1, 1, 2, 2, 3, 3]
+    assert [mistake_limit(m) for m in (1, 3, 4, 7, 8, 9, 12, 13, 18)] == [1, 1, 1, 1, 1, 2, 2, 2, 2]
 
 
-@pytest.mark.parametrize("m", [1, 2, 3, 4, 6, 7, 8, 10, 12, 13, 14])
+@pytest.mark.parametrize("m", [1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, 14, 18])
 def test_p_pass_matches_enumeration(m):
     for r in (0.5, 0.8, 0.9, 0.97):
         assert float(p_pass(r, m)) == pytest.approx(brute_force_pass(r, m), abs=1e-12)
@@ -45,17 +66,19 @@ def test_p_pass_torch_matches_numpy():
 
 
 def test_per_move_target_table_from_record():
-    # move-recall record, section 3.3 (design arithmetic, four decimals)
-    expected = {1: 0.9000, 2: 0.9487, 3: 0.9655, 4: 0.8574, 6: 0.9074, 8: 0.8531, 10: 0.8842,
-                13: 0.8584, 14: 0.8691, 18: 0.8994}
+    # session grading record, section 3.8, and backend/tests/test_line_scheduling.py (four decimals)
+    expected = {1: 0.8000, 2: 0.9000, 3: 0.9332, 4: 0.9499, 6: 0.9665, 8: 0.9749, 10: 0.9791,
+                13: 0.9839, 14: 0.9850, 18: 0.9883}
     for m, r in expected.items():
         assert per_move_target(m) == pytest.approx(r, abs=5e-5)
+        assert float(p_pass(per_move_target(m), m)) == pytest.approx(0.9, abs=1e-9)
         assert brute_force_pass(per_move_target(m), m) == pytest.approx(0.9, abs=1e-9)
 
 
-def test_true_days_one_move_equals_stability():
+def test_true_days_two_moves_equals_stability():
+    # With limit 1 and retry chance 0.5, p_pass(R, 2) = R, so a 2-move line is due when R falls to 0.9.
     for C in (0.2, 0.5, 0.8):
-        assert true_days(12.5, 1, C) == pytest.approx(12.5)
+        assert true_days(12.5, 2, C) == pytest.approx(12.5)
 
 
 @pytest.mark.parametrize("m", [3, 6, 10, 14])
@@ -67,8 +90,9 @@ def test_true_days_solves_pass_chance(m):
 
 
 def test_record_example_six_moves():
-    # move-recall approaches: C = 0.5, S = 10, 6 moves -> due after about 9.1 days, not 1.5
-    assert float(true_days(10.0, 6, 0.5)) == pytest.approx(9.14, abs=0.01)
+    # move-recall approaches: C = 0.5, S = 10, 6 moves was due after about 9.1 days under the earlier
+    # limits without retries; with the session grading record's section 3.8 pass chance it is 3.0 days
+    assert float(true_days(10.0, 6, 0.5)) == pytest.approx(3.00, abs=0.01)
     assert per_move_targets([6, 6]).shape == (2,)
 
 
@@ -111,7 +135,7 @@ def test_predicted_pass_links():
     r = np.array([[0.9, 0.9]])
     mg = np.array([[1, 6]])
     assert np.allclose(predicted_pass(r, mg, "line"), r)
-    assert np.allclose(predicted_pass(r, mg, "move"), [[0.9, brute_force_pass(0.9, 6)]])
+    assert np.allclose(predicted_pass(r, mg, "move"), [[brute_force_pass(0.9, 1), brute_force_pass(0.9, 6)]])
     with pytest.raises(ValueError):
         predicted_pass(r, np.array([[0, 6]]), "move")
 
