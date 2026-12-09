@@ -2,6 +2,30 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Record the first refit run and prepare a second data seed
+
+Attempt 1 of
+[the refit experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
+ran from `3ed5326` in 5 min 19 s on a local CPU. On simulated players graded
+by the revised rule, the shipped weights predict too low a pass chance,
+from 1.4 points at 5 moves to 12.5 points at 13 or more (test players); the
+refit tracks the observed rate at every length, closes 0.906 of the gap to
+the perfect predictor against 0.827, and lowers per-client log-loss by
+0.0115 (95 % interval −0.0140 to −0.0089; the same on hold-out players).
+Intervals at a given stability barely change (`w20` 0.1198 against
+0.1178). The results, tables and dataset manifest are tracked; the record
+gains its results, attempt, running total, limits and next step.
+
+To see whether this repeats, `run.sh` and `tables.py` take a data seed, and
+`config-20261121.json` with its hold-out file add a second population
+(seeds 20261121 and 20261122, the 2026-11-16 pair). Without a seed both
+scripts behave as before; `tables.py` reproduced attempt 1's tables
+unchanged.
+
+Checked: `bash -n run.sh`; the manifest with `sha256sum -c` (10 files
+OK); the record's links by script; `docsite.py check`. Commit hash assigned
+by its landing commit.
+
 ## 2026-12-09 Plan the refit of the per-move weights under the revised rule
 
 After the owner of the grading revision agreed in the team chat that the ML

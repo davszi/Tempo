@@ -1,8 +1,9 @@
 """Tables of this experiment: pass rate by line length and the intervals.
 
-    python experiments/2026-12-09-retrain-revised-rule/tables.py      (from ml/, after run.sh)
+    python experiments/2026-12-09-retrain-revised-rule/tables.py [SEED]      (from ml/, after run.sh)
 
-Writes results/tables.json and results/tables.md. By length: for the test
+Writes results/tables.json and results/tables.md, or with a SEED, as
+``run.sh`` takes it, the same files under results/seed-SEED/. By length: for the test
 and the hold-out clients, the observed pass rate of tested Repeating reviews,
 the mean hidden true pass chance and the mean pass chance each weight set
 predicts, for M = 5 to 12 and 13 or more (as Figure 4 of the 2026-11-16
@@ -27,10 +28,8 @@ from tempo_ml.fsrs.model import predict  # noqa: E402
 from tempo_ml.pass_chance import per_move_target  # noqa: E402
 
 DATA = E.parents[1] / "data" / "retrain-revised-rule"
-WEIGHTS = {
-    "shipped": E.parent / "2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json",
-    "refit": E / "results/refit/fsrs6_general_parameters.json",
-}
+RESULTS = E / "results"
+SHIPPED = E.parent / "2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json"
 TOP = 13  # lengths of 13 or more share one row
 S_DAYS = 10.0
 INTERVAL_MOVES = (5, 8, 9, 14, 18)
@@ -59,18 +58,19 @@ def interval_days(w20: float, target: float, s: float = S_DAYS) -> float:
     return s * (target ** (-1 / w20) - 1) / (0.9 ** (-1 / w20) - 1)
 
 
-def main() -> None:
-    weights = {k: load_weights(p) for k, p in WEIGHTS.items()}
+def main(seed: str | None = None) -> None:
+    data, results = (DATA, RESULTS) if seed is None else (DATA / f"seed-{seed}", RESULTS / f"seed-{seed}")
+    weights = {"shipped": load_weights(SHIPPED), "refit": load_weights(results / "refit/fsrs6_general_parameters.json")}
     out = {"by_length": {}, "intervals": {}}
-    train = load_dataset(DATA / "train")
-    hold = load_dataset(DATA / "holdout")
+    train = load_dataset(data / "train")
+    hold = load_dataset(data / "holdout")
     out["by_length"]["test"] = by_length(train.part("test"), train.truth, weights)
     out["by_length"]["holdout"] = by_length(hold.part("all"), hold.truth, weights)
     for name, w in weights.items():
         w20 = float(w.parameters[20])
         out["intervals"][name] = {"w20": w20, **{str(mv): interval_days(w20, per_move_target(mv))
                                                  for mv in INTERVAL_MOVES}}
-    (E / "results/tables.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    (results / "tables.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
     md = ["# Tables (written by tables.py)", ""]
     for part, rows in out["by_length"].items():
@@ -86,9 +86,9 @@ def main() -> None:
            "|---|---|" + "---|" * len(INTERVAL_MOVES)]
     for name, v in out["intervals"].items():
         md.append(f"| {name} | {v['w20']:.4f} | " + " | ".join(f"{v[str(mv)]:.2f}" for mv in INTERVAL_MOVES) + " |")
-    (E / "results/tables.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (results / "tables.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
