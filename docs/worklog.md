@@ -2,6 +2,45 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Date the move-recall study page's claims about the rule and the app
+
+After the catalog rebuild (2026-12-08) and the revised grading rule
+(2026-12-09), the move-recall study page still presented the rule of
+2026-11-16 and older states as current. A keyword check found the
+`R*(M)` row and a "still open" display sentence; an independent read-only
+review of the whole page then found the rest. Changes, all on the study
+page:
+
+- "The decided rule" is defined once as the rule of 2026-11-16, which the
+  study used; its limits, the slide scope, the captions of Figures 4 and 6
+  and the binomial pass chance are dated to it, and the setup says "the
+  catalog of that time, 2,719 lines" instead of "the current catalog".
+- The `R*(M)` row reads "the app from 2026-12-07 to 2026-12-09"; "How the
+  app schedules now" adds the revised limits, the one retry (a second miss
+  is Again, retry chance 0.5, unmeasured), `R*(M)` of 0.96 to 0.99
+  ([session grading record, section 3.8](topics/session-grading/session-grading.md#38-pass-chance-and-scheduling)),
+  that stored due dates are not recomputed, and the displayed pass chance,
+  which moved out of "What is still open".
+- The 3-to-14-move example of the old scheduler and the by-length lead
+  are in the past tense and dated to the 2026-11-16 limits.
+- The last chapter says the app has shown the pass chance since
+  2026-12-07 (it said "still open") and that the study did not simulate
+  the revised rule's new limits and retry.
+- A1 is "how the app's weights were fitted until fd3fe89 (2026-11-17)",
+  not "the app's training path"; the clustering limit is dated to the
+  2026-11-16 limits; the step-back review is recorded as run on 2026-11-26
+  (worklog entry of that date), not as pending.
+
+Not changed here, outside the owner's scope or left for later: the same
+stale step-back line in the direction record, its "rebuild of 2026-12-07"
+(the catalog record says 2026-12-08), section "11.7" cited for the retry
+chance in the app-practice record and `backend/ml_engine.py`, and "the
+app's current training path" in the move recall record.
+
+Checked: `docsite.py build`, `lint --strict`, `build --check-reader`; the
+changed chapters at 1600 px and 390 px. Commit hash assigned by its
+landing commit.
+
 ## 2026-12-09 Fix the Learning and FSRS memory figure checks
 
 The two generator checks left failing by the entry below pass again.
