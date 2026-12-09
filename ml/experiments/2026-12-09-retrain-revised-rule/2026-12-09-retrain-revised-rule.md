@@ -44,10 +44,12 @@ needs a different study with new simulator code.
 
 ## Results
 
-Simulated players only, one population (seed 20261111; hold-out seed
-20261112), 60 test and 60 hold-out players. Numbers from
-[results/scores.json](results/scores.json), the two comparison files and
-[results/tables.md](results/tables.md).
+Simulated players only. Results 1 to 3 are attempt 1 (seed 20261111,
+hold-out seed 20261112; 60 test and 60 hold-out players), from
+[results/scores.json](results/scores.json), its two comparison files and
+[results/tables.md](results/tables.md). Results 4 and 5 add attempt 2
+(seeds 20261121 and 20261122), under [results/seed-20261121/](results/seed-20261121/tables.md),
+and two checks across the attempts.
 
 **1. The shipped weights predict too low a pass chance, more so on long
 lines.** On test players they predict a mean pass chance of 0.581 where
@@ -85,6 +87,34 @@ players, so with the shipped weights long lines are probably due earlier
 than the 0.9 target needs. How much later they would be due with the refit
 depends on the stabilities each set estimates for real histories; this run
 does not measure it.
+
+**4. The result repeats on a second population.** Attempt 2, test and
+hold-out players:
+
+| Measure | attempt 1 (test, hold-out) | attempt 2 (test, hold-out) |
+|---|---|---|
+| Log-loss, shipped → refit | 0.5785 → 0.5656, 0.5859 → 0.5729 | 0.5835 → 0.5707, 0.5820 → 0.5712 |
+| Gap closed, shipped → refit | 0.827 → 0.906, 0.825 → 0.905 | 0.836 → 0.911, 0.836 → 0.904 |
+| Calibration `rmse_bins`, shipped → refit | 0.060 → 0.017, 0.063 → 0.020 | 0.059 → 0.019, 0.057 → 0.017 |
+| 13+ moves, observed / shipped / refit | 0.388 / 0.263 / 0.352, 0.428 / 0.317 / 0.405 | 0.367 / 0.247 / 0.334, 0.417 / 0.330 / 0.409 |
+| `w20` of the refit | 0.1178 | 0.1180 |
+
+Pooled over both attempts (120 players, each attempt a group), the
+per-client difference `refit − shipped` is −0.0116, 95 % interval −0.0133
+to −0.0098 on test players (−0.0115 and −0.0116 per attempt), and −0.0105,
+−0.0121 to −0.0089 on hold-out players (−0.0115 and −0.0094); files
+`results/shipped-vs-refit-*-both-seeds.json`.
+
+**5. The two refits are interchangeable on these players, though several
+parameters are not pinned down.** Each refit scored on the other attempt's
+players: on attempt 1's test players log-loss 0.5656 (its own refit) and
+0.5653 (attempt 2's); on attempt 2's, 0.5707 and 0.5711; hold-out alike
+(`results/cross-seed-*-data.json`). Yet some parameters differ widely
+between the two fits (`w5` 0.150 and 0.001, `w17` 0.000 and 0.134, `w18`
+2.0 and 0.0, `w4` 1.35 and 1.00), several sit at a bound in both, and `w0`
+and `w1` keep the values of the shipped weights. The simulated histories do
+not constrain them, so the two sets could disagree on histories these
+players rarely produce.
 
 ## Arms, data and settings
 
@@ -148,6 +178,8 @@ is a new attempt with its reason.
 |---|---|---|
 | probe | 2026-12-09, before the source commit, on uncommitted code: 30 players (`--clients-per-archetype 10`, 180 days) and one `--arm pass` fit on CPU, to size the run; `tables.py` checked on it with 15 hold-out players | generation 0.6 s, fit 34 s (627 iterations, converged); not a result |
 | 1 | 2026-12-09, `run.sh` from `3ed5326`, 11:18:11 to 11:23:30 UTC (5 min 19 s), then `tables.py` | 101 ML tests passed; data generated; the refit converged in 290 s (1,416 iterations, largest projected gradient 3.4e-5, below the 1e-3 bar of 2026-11-16); both sets scored and compared; usable |
+| 2 | 2026-12-09, `SEED=20261121 run.sh` from `4a8d258`, 11:27:28 to 11:33:54 UTC (6 min 26 s), then `tables.py 20261121` | 101 ML tests passed; the refit converged in 358 s (1,401 iterations, largest projected gradient 2.0e-5); usable |
+| checks | 2026-12-09, at `4a8d258`, no new fit: the pooled comparison and each refit scored on the other attempt's data (commands under Reproduction) | written to `results/`; seconds |
 
 Running totals:
 
@@ -159,10 +191,14 @@ Running totals:
   person's minutes not recorded.
 - Before attempt 2: `run.sh` 51 lines and `tables.py` 94 (145 in all),
   after they learned to take a seed.
+- After attempt 2 and the checks: 2 attempts, 2 usable results, 145 lines
+  of supporting code and 0 lines of tests, wall time about 13 minutes in
+  all, no GPU, the person's minutes not recorded.
 
 ## Source and environment
 
-Source pin: `3ed5326` on `main` for attempt 1. `run.sh` refuses to run with
+Source pins: `3ed5326` on `main` for attempt 1, `4a8d258` for attempt 2 and
+the checks. `run.sh` refuses to run with
 uncommitted changes under `ml/` or in the catalog, or from a commit that is
 not on `origin/main`, so the pin cannot be lost to a rebase.
 
@@ -180,6 +216,20 @@ PY=../.build/app-env/bin/python bash experiments/2026-12-09-retrain-revised-rule
 SEED=20261121 PY=../.build/app-env/bin/python bash experiments/2026-12-09-retrain-revised-rule/run.sh
 ../.build/app-env/bin/python experiments/2026-12-09-retrain-revised-rule/tables.py 20261121
 sha256sum -c experiments/2026-12-09-retrain-revised-rule/dataset_MANIFEST*.txt
+# the checks across attempts, at attempt 2's pin
+E=experiments/2026-12-09-retrain-revised-rule; D=data/retrain-revised-rule; P=../.build/app-env/bin/python
+for part in test holdout; do
+  $P -m tempo_ml.evaluate.compare --scores $E/results/scores.json $E/results/seed-20261121/scores.json \
+      --a shipped --b refit --part $part --resamples 2000 --seed 20261209 --out $E/results/shipped-vs-refit-$part-both-seeds.json
+done
+$P -m tempo_ml.evaluate.score --data $D/train --holdout $D/holdout \
+    --weights refit=$E/results/refit/fsrs6_general_parameters.json \
+              refit-20261121=$E/results/seed-20261121/refit/fsrs6_general_parameters.json \
+    --out $E/results/cross-seed-20261111-data.json
+$P -m tempo_ml.evaluate.score --data $D/seed-20261121/train --holdout $D/seed-20261121/holdout \
+    --weights refit-20261111=$E/results/refit/fsrs6_general_parameters.json \
+              refit=$E/results/seed-20261121/refit/fsrs6_general_parameters.json \
+    --out $E/results/cross-seed-20261121-data.json
 ```
 
 ## Run output
@@ -191,7 +241,8 @@ listed with hashes in `dataset_MANIFEST.txt` (attempt 1) and
 
 ## Limits
 
-- One population and one data seed; the comparison is not replicated.
+- Two populations; the comparison repeats on both, but every player is
+  simulated.
 - The refit was fitted on players drawn like the test players, the shipped
   weights on the 2026-11-16 rule and catalog; part of its advantage is that
   match, which is the point of refitting, not a property of the method.
@@ -207,6 +258,7 @@ listed with hashes in `dataset_MANIFEST.txt` (attempt 1) and
 
 - Decide whether to propose the refit for `backend/fitted_global.csv`
   ([move recall record, section 7.4](../../../docs/topics/move-recall/move-recall.md#74-which-weights-ship)).
-  Attempt 2, on a second data seed, shows whether the gain repeats.
+  The gain repeats on two populations (result 4). Real reviews are the only
+  test of the parameters the simulator leaves free (result 5).
 - Review frequency is untouched by the refit (result 3); it needs a
   separate study of the target and the retry chance.

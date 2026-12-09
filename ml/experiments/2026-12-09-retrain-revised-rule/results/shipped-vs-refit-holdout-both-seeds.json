@@ -1,0 +1,19 @@
+{
+  "a": "shipped",
+  "b": "refit",
+  "part": "holdout",
+  "estimator": "mean over clients of per-client mean log-loss difference b - a; clients resampled with replacement",
+  "mean": -0.010463312336040592,
+  "interval": [
+    -0.012148098368321035,
+    -0.008856430105618993
+  ],
+  "level": 0.95,
+  "resamples": 2000,
+  "seed": 20261209,
+  "clients": 120,
+  "per_group": {
+    "experiments/2026-12-09-retrain-revised-rule/results/scores.json": -0.011523833406477993,
+    "experiments/2026-12-09-retrain-revised-rule/results/seed-20261121/scores.json": -0.009402791265603195
+  }
+}

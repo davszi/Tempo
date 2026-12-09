@@ -2,6 +2,25 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Record the second refit run and the checks across seeds
+
+Attempt 2 of
+[the refit experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
+(seeds 20261121 and 20261122) ran from `4a8d258` in 6 min 26 s and repeats
+attempt 1: the shipped weights again predict too low a pass chance, most on
+the longest lines (13 or more moves: 0.247 against 0.367 observed on test
+players), and the refit closes 0.911 of the gap against 0.836. Pooled over
+both attempts, per-client log-loss falls by 0.0116 (95 % interval −0.0133
+to −0.0098, test) and 0.0105 (hold-out). Each refit scores the same on the
+other attempt's players (within 0.0006), but several parameters differ
+widely between the two fits or sit at a bound: the simulated histories do
+not pin them down. The record gains results 4 and 5, the attempt, the
+checks with their commands, the running total and an updated next step.
+
+Checked: `sha256sum -c` on the second manifest (10 files OK); every number
+in results 4 and 5 against the result files; the record's links by script;
+`docsite.py check`. Commit hash assigned by its landing commit.
+
 ## 2026-12-09 Record the first refit run and prepare a second data seed
 
 Attempt 1 of
