@@ -2,6 +2,27 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Read only learnable lines into the simulator
+
+Since the switch to the rebuilt catalog on 2026-12-08,
+`ml/tempo_ml/catalog.py` read every row of `opening_lines`, so simulated
+players could practise the 719 heading rows (`learnable = 0`, 364 of them
+with 8 plies or fewer) that the app never schedules. No dataset had been
+generated on the rebuilt catalog, so no result used them.
+`test_backend_catalog_loads` had failed on this (`assert 1 >= 4`, a
+one-ply heading), which the 2026-12-09 entry "Simulate and evaluate by the
+revised rule" took for an outdated test. `load_opening_lines` now reads only
+rows with `learnable = 1` when the table has that column; a catalog without
+it, such as `backend/catalog_data/source_catalog.sqlite` that experiments
+before 2026-12-08 read, is still read in full (2,719 lines), so their
+reproduction commands are unchanged. Two tests cover both cases. The
+synthetic-client record and the ML guide state it.
+
+Checked: `python -m pytest -q` from `ml/` in `.build/app-env` (torch
+2.15.0, numpy 2.5.4, py-fsrs 6.3.2): 101 passed, including
+`test_backend_catalog_loads`; the rebuilt catalog loads 1,243 lines of 9
+plies or more. Commit hash assigned by its landing commit.
+
 ## 2026-12-09 Date the move-recall study page's claims about the rule and the app
 
 After the catalog rebuild (2026-12-08) and the revised grading rule

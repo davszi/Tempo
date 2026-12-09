@@ -450,8 +450,11 @@ by `(agent_name, opening_name)`.
 `catalog.load_opening_lines` opens SQLite read-only, joins lines/families,
 orders by `line_id`, and derives side-specific move counts as
 `(plies + 1) // 2` and `plies // 2`. A line must have the player's family
-side and the configured minimum move count. It does not apply the app's
-leaf-line rule. [Catalog & data](../catalog-data/catalog-data.md) owns tables,
+side and the configured minimum move count. When `opening_lines` has the
+`learnable` column, as the rebuilt catalog has since 2026-12-08, only rows
+with `learnable = 1` are read, so the 719 heading rows the app never
+schedules are skipped; a catalog without the column is read in full.
+[Catalog & data](../catalog-data/catalog-data.md) owns tables,
 catalog provenance and app learnability.
 
 The two configuration files `ml/configs/fsrs-memory.json` and

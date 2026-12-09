@@ -30,7 +30,7 @@ python -m tempo_ml.evaluate.compare --scores experiments/<date>-<name>/results/s
     --a defaults --b A1 --resamples 2000 --seed <seed from PLAN.md>
 ```
 
-- `tempo_ml/catalog.py`: reads the opening catalog from `backend/tempo_demo.sqlite`. Since 2026-12-08 that file holds the rebuilt catalog (1,962 rows, 1,243 of them learnable lines, the rest headings), which `catalog.py` reads in full; experiments before that date read the catalog now kept as `backend/catalog_data/source_catalog.sqlite`.
+- `tempo_ml/catalog.py`: reads the opening catalog from `backend/tempo_demo.sqlite`. Since 2026-12-08 that file holds the rebuilt catalog (1,962 rows, 1,243 of them learnable lines, the rest headings), of which `catalog.py` reads only the learnable lines since 2026-12-09; experiments before 2026-12-08 read the catalog now kept as `backend/catalog_data/source_catalog.sqlite`.
 - `tempo_ml/pass_chance.py`: mistake limits `L(M)`, the pass chance `p_pass(R, M)` and the per-move target `R*(M)`.
 - `tempo_ml/fsrs/`: the vectorised FSRS-6 model and input layout (`model.py`, numpy reference), its torch replay (`torch_model.py`) and the trainer (`train.py`, arms `line`, `pass`, `accuracy`, `true-recall`; `--trainer shared`, the L-BFGS-B fit, or `pyfsrs`, py-fsrs's `Optimizer` for arm `line`).
 - `tempo_ml/simulator/`: virtual players. `clients.py` archetypes, per-player spread and the client; `memory/fsrs.py` the hidden FSRS-6 memory and `memory/state.py` its per-line state; `recall.py` per-move recall, retries and move times; `practice.py` repertoire, new lines and scheduling; `grading.py` the decided grading rule and the session record; `generate.py` writes a dataset.

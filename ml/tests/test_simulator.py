@@ -4,6 +4,7 @@ Client tests run in memory; generator tests write only to pytest's tmp dir.
 The ``Line`` objects below are test fixtures, not opening data."""
 
 import math
+import sqlite3
 
 import numpy as np
 import pytest
@@ -314,6 +315,21 @@ def test_backend_catalog_loads():
     lines = load_opening_lines()
     assert len({l.line_id for l in lines}) == len(lines) > 0
     assert min(l.white_moves for l in lines) >= 4  # cleaned catalog: at least four White moves
+
+
+def test_catalog_skips_heading_rows(tiny_catalog):
+    """A catalog with the learnable column yields only its learnable lines."""
+    con = sqlite3.connect(tiny_catalog)
+    con.execute("ALTER TABLE opening_lines ADD COLUMN learnable INTEGER NOT NULL DEFAULT 1")
+    con.execute("UPDATE opening_lines SET learnable = 0 WHERE line_id IN (100, 105)")
+    con.commit()
+    con.close()
+    ids = {l.line_id for l in load_opening_lines(tiny_catalog)}
+    assert len(ids) == 10 and not ids & {"100", "105"}
+
+
+def test_catalog_without_learnable_column_reads_every_line(tiny_catalog):
+    assert len(load_opening_lines(tiny_catalog)) == 12
 
 
 def test_generate_tiny_dataset(tmp_path, tiny_catalog):
