@@ -271,10 +271,15 @@ Changed on 2026-12-09: the app's `p_pass` now follows the
 limits 1 (up to 8 moves) and 2 (9 or more), and each missed move counts
 only with a right retry, chance `RETRY_CHANCE = 0.5`. The target stays a
 0.9 pass chance, so `R*(M)` rises to 0.96–0.99 for catalog lengths and
-lines are due far sooner. `ml/tempo_ml/pass_chance.py` and the section 3.3
-table still describe the earlier formula until the simulator follows; the
-app no longer matches them. `POST /api/repertoire` sends `retry_chance`,
-which the browser's `passChance` uses.
+lines are due far sooner. `POST /api/repertoire` sends `retry_chance`,
+which the browser's `passChance` uses. The same day
+`ml/tempo_ml/pass_chance.py`, the simulator, training's pass arm and the
+evaluation's hidden pass chance and days metric followed, so the app and
+`tempo_ml` agree again. The section 3.3 table, its days row and the
+example in [Training approaches](approaches.md) were computed with the
+earlier formula and are historical; under the new one the 6-move example
+(`C = 0.5`, `S = 10`) is due after 3.0 days instead of 9.1
+(`ml/tests/test_metrics.py`).
 
 ## 7. Open items
 

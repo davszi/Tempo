@@ -254,7 +254,7 @@ simulator run. "Same" means the code computes what sections 2–5 specify.
 | Traits and bounds | Section 3.1: baseline 150–500 ms, $\alpha$ 0.1–0.5, $\sigma > 0$, $\beta \ge 0$, $C > 0$ | `clients.py` lines 33–34 and 57–69 (`ClientTraits`) | Same |
 | Forgetting curve | Section 3.2 | `memory/state.py` lines 17–24 (`retrievability`) | Same |
 | Move recall | Section 3.3: correct with probability $R$ | `recall.py` line 87; one $R$ for every move of the line (`clients.py` lines 287–289) | Same; per-line $R$ is the package's reading |
-| Retry after a wrong move | Section 3.3: retracted and retried | `recall.py` lines 30 and 80–92: at most five attempts | Differs: cap added; a failed fifth attempt is unresolved (above) |
+| Retry after a wrong move | Section 3.3: retracted and retried | Since 2026-12-09 `recall.py` `play_move`: one retry, right with `RETRY_CHANCE` = 0.5; a wrong retry ends the review as Again, as does a mistake over the limit ([session grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)). Until then: at most five attempts, each right with $R$ | Differs: one retry with a fixed chance instead of retries until right |
 | Move time | Section 3.4 | `recall.py` lines 53–77 (`sample_move_time_ms`) | Same; every attempt draws its own time with the same $R$ and reps |
 | Context multipliers | Section 5, deferred | Not implemented | Deferred in both |
 | Familiarity | Section 3.5: +1, or minus 2 with floor 0 | `memory/state.py` lines 14 and 27–31 (`next_reps`) | Same rule; the lapse is a review graded Again since 2026-11-16 |

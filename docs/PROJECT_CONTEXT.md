@@ -86,8 +86,10 @@ implementation facts, not additional accepted product decisions:
   decision. Since 2026-12-09 the backend grades with the limits of the
   [accepted revision for Repeating without hints](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)
   (1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
-  with a right retry (chance 0.5), so lines come due much sooner; the
-  review flow, the screen and the simulator do not follow it yet. The dated
+  with a right retry (chance 0.5), so lines come due much sooner. The
+  simulator, training and evaluation in `ml/tempo_ml/` follow it as well;
+  the review flow and the screen do not yet, and no data or weights have
+  been regenerated under it. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early

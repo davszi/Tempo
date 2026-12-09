@@ -18,6 +18,7 @@ from tempo_ml.simulator import (
     SessionRecord,
     calculate_session_grade,
     mistake_limit,
+    play_move,
     time_band,
     ARCHETYPES,
     ClientTraits,
@@ -66,52 +67,70 @@ def test_archetypes_match_record_table():
 # ------------------------------------------------------------------- grading
 
 
-# Section 3.7 of docs/topics/session-grading/session-grading.md. A move is a first-attempt time in ms
-# (correct), or None (wrong first attempt, then a correct retry, which does not count).
+# Section 11.8 of docs/topics/session-grading/session-grading.md, without vector 14 (simulated players never
+# press "I don't remember"). A move is a first-attempt time in ms (correct), "x" (wrong first attempt, then a
+# correct retry, which does not count) or "xx" (the retry was wrong too, which ends the review).
 GRADING_VECTORS = [
-    ([True, True, True], [5000, 900, 1100], 4),
-    ([True, True, False], [900, 900, None], 1),
-    ([True, True, True], [900, 20000, 1000], 2),
-    ([True, True, True, True], [900, 20000, 1000, 1000], 3),
-    ([True] * 5, [900, 2000, 2500, 3000, 2600], 3),
-    ([True, True, False, True, True, True], [900, 1000, None, 1200, 1100, 1300], 2),
-    ([True, False, False, True, True, True], [900, None, None, 1000, 1000, 1000], 1),
-    ([True, False] + [True] * 8, [900, None] + [1000] * 8, 3),
-    ([True, False] + [True] * 8, [900, None] + [4000] * 8, 2),
-    ([True, False, False] + [True] * 7, [900, None, None] + [1000] * 7, 2),
-    ([True, False, False] + [True] * 10, [900, None, None] + [2000] * 10, 3),
-    ([True, False, False, False] + [True] * 9, [900, None, None, None] + [2000] * 9, 2),
-    ([True] + [True] * 7, [900] + [9000] * 7, 2),
-    ([True, True] + [True] * 6, [900, 30000] + [1000] * 6, 3),
+    (1, 5, [5000, 1000, 1200, 1100, 1300], 4),
+    (2, 6, [900, 2000, 2500, 3000, 2600, 2400], 3),
+    (3, 8, [900] + [9000] * 7, 2),
+    (4, 8, [900, 30000] + [1000] * 6, 3),
+    (5, 6, [900, 1000, "x", 1200, 1100, 1300], 2),
+    (6, 8, [900, "x"] + [1000] * 6, 2),
+    (7, 8, [900, "x", 1000, "x"], 1),
+    (8, 10, [900, "x"] + [1000] * 8, 3),
+    (9, 10, [900, "x"] + [4000] * 8, 2),
+    (10, 10, [900, "x", "x"] + [1000] * 7, 2),
+    (11, 10, [900, "x", "x", 1000, "x"], 1),
+    (12, 13, [900, "x", "x"] + [2000] * 10, 2),
+    (13, 9, [900, 1000, "xx"], 1),
+    (15, 10, [3000, "x", 1000, 1000, 1000, 1000], 3),
 ]
 
 
-def test_grading_follows_section_3_7_vectors():
-    for correct, times, expected in GRADING_VECTORS:
+def test_grading_follows_section_11_8_vectors():
+    for number, num_moves, spec, expected in GRADING_VECTORS:
         # A wrong first attempt is graded from its first time only; the retry time is not part of the input.
-        first_times = [t if t is not None else 1500 for t in times]
-        first_correct = [c if t is not None else False for c, t in zip(correct, times)]
-        assert calculate_session_grade(first_correct, first_times) == expected, (correct, times)
+        first_correct = [isinstance(t, (int, float)) for t in spec]
+        first_times = [t if isinstance(t, (int, float)) else 1500 for t in spec]
+        grade = calculate_session_grade(first_correct, first_times, num_moves, double_miss="xx" in spec)
+        assert grade == expected, number
 
 
 def test_mistake_limits_and_time_bands():
-    assert [mistake_limit(m) for m in (3, 4, 7, 8, 12, 13)] == [0, 1, 1, 2, 2, 3]
+    assert [mistake_limit(m) for m in (1, 5, 8, 9, 13, 18)] == [1, 1, 1, 2, 2, 2]
     assert [time_band(t) for t in (None, 1499, 1500, 3500, 3501, 8000, 8001)] == [
         "normal", "fast", "normal", "normal", "slow", "slow", "very_slow"]
 
 
 def test_grading_boundaries_first_move_and_mistake_times():
     ok = [True] * 5
-    assert calculate_session_grade(ok, [0, 1499, 1499, 1499, 1499]) == 4   # Fast
-    assert calculate_session_grade(ok, [0, 1500, 1500, 1500, 1500]) == 3   # Normal starts at 1500
-    assert calculate_session_grade(ok, [0, 8001, 8001, 8001, 8001]) == 2   # Very slow
-    assert calculate_session_grade(ok, [60000, 1000, 1000, 1000, 1000]) == 4  # first move is never timed
-    # a wrong move's time does not count: vector 6 with a huge time on the mistake
-    assert calculate_session_grade([True, True, False, True, True, True], [900, 1000, 99999, 1200, 1100, 1300]) == 2
-    # one mistake below the limit on an 8-move line: Slow gives Hard
-    assert calculate_session_grade([True, False] + [True] * 6, [0, 0] + [3501] * 6) == 2
+    assert calculate_session_grade(ok, [0, 1499, 1499, 1499, 1499], 5) == 4   # Fast
+    assert calculate_session_grade(ok, [0, 1500, 1500, 1500, 1500], 5) == 3   # Normal starts at 1500
+    assert calculate_session_grade(ok, [0, 8001, 8001, 8001, 8001], 5) == 2   # Very slow
+    assert calculate_session_grade(ok, [60000, 1000, 1000, 1000, 1000], 5) == 4  # first move is never timed
+    # a wrong move's time does not count: vector 5 with a huge time on the mistake
+    assert calculate_session_grade([True, True, False, True, True, True], [900, 1000, 99999, 1200, 1100, 1300], 6) == 2
+    # one mistake below the limit on a 9-move line: Slow gives Hard, Normal gives Good
+    assert calculate_session_grade([True, False] + [True] * 7, [0, 0] + [3501] * 7, 9) == 2
+    assert calculate_session_grade([True, False] + [True] * 7, [0, 0] + [3500] * 7, 9) == 3
+    # the limit comes from the line: two mistakes in four moves of a 10-move line are not Again
+    assert calculate_session_grade([True, False, False, True], [900, 0, 0, 1000], 10) == 2
+    # a double miss is Again even within the limit
+    assert calculate_session_grade([True, False, True], [900, 0, 1000], 10, double_miss=True) == 1
     with pytest.raises(ValueError):
-        calculate_session_grade([], [])
+        calculate_session_grade([], [], 5)
+    with pytest.raises(ValueError):
+        calculate_session_grade([True] * 6, [1000] * 6, 5)
+
+
+def test_a_missed_move_gets_one_retry_right_with_the_retry_chance():
+    rng = np.random.default_rng(0)
+    events = [play_move(0, 0.0, 0, ARCHETYPES["balanced"], rng) for _ in range(4000)]
+    assert all(not e.first_attempt_correct and len(e.attempt_times_ms) == 2 for e in events)
+    assert sum(e.found for e in events) / len(events) == pytest.approx(0.5, abs=0.03)
+    right = play_move(0, 1.0, 0, ARCHETYPES["balanced"], rng)
+    assert right.first_attempt_correct and right.found and len(right.attempt_times_ms) == 1
 
 
 # ------------------------------------------------------------------ sessions
@@ -156,11 +175,12 @@ def test_record_fields_consistent():
     assert r.agent_name == "synth_balanced_01"
     assert r.t_days == 2.0
     assert r.total_time_ms == round(sum(m.time_ms for m in out.moves))
-    assert r.accuracy == (LINE.num_moves - out.blunder_count) / LINE.num_moves
+    assert r.accuracy == (len(out.moves) - out.blunder_count) / len(out.moves)
     assert 0.0 < out.retrievability < 1.0
     assert out.stability_before is not None
     expected_grade = calculate_session_grade(
-        [m.first_attempt_correct for m in out.moves], [m.attempt_times_ms[0] for m in out.moves]
+        [m.first_attempt_correct for m in out.moves], [m.attempt_times_ms[0] for m in out.moves],
+        LINE.num_moves, double_miss=any(not m.found for m in out.moves),
     )
     assert r.grade == expected_grade
     assert all(t >= 300 for m in out.moves for t in m.attempt_times_ms)
@@ -181,8 +201,9 @@ def test_again_lapses_relearning_and_penalty():
     assert out.reps_after == max(0, reps_before - 2)
     assert out.stability_after <= out.stability_before
     assert any(len(m.attempt_times_ms) > 1 for m in out.moves)
-    assert out.blunder_count > 1  # 6 moves allow one mistake
-    assert all(len(m.attempt_times_ms) <= c.max_attempts_per_move for m in out.moves)
+    # R near 0: the review ends early, on a second miss or on a second mistake (6 moves allow one)
+    assert len(out.moves) < LINE.num_moves
+    assert all(len(m.attempt_times_ms) <= 2 for m in out.moves)
     nxt = c.review(LINE, day=10_000.0)
     assert nxt.record.review_status == "relearning"
 
@@ -316,7 +337,7 @@ def test_generate_tiny_dataset(tmp_path, tiny_catalog):
 
 
 def test_mistake_within_limit_is_a_pass_not_a_lapse():
-    """A review with one mistake on a 6-move line passes (Hard): no relearning, reps grow."""
+    """A review with one retried mistake on a 6-move line passes (Hard): no relearning, reps grow."""
     c = make(seed=0)
     c.learn(LINE, 0.0)
     for seed in range(200):
@@ -324,7 +345,7 @@ def test_mistake_within_limit_is_a_pass_not_a_lapse():
         c.learn(LINE, 0.0)
         reps = c.memory(LINE).reps
         out = c.review(LINE, day=4.0)
-        if out.blunder_count == 1:
+        if out.blunder_count == 1 and all(m.found for m in out.moves):
             assert out.record.grade == 2
             assert out.reps_after == reps + 1
             assert c.review(LINE, day=8.0).record.review_status == "review"

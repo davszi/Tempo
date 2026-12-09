@@ -41,9 +41,10 @@ rule for Repeating without hints that the owner accepted: one unaided retry
 per move, Again on a second miss or on "I don't remember", an immediate end
 over the limit, corrections only after the review, and the limits 1 (up to
 8 moves) and 2 (9 or more). Since 2026-12-09 the backend grades with its
-limits and end reasons and schedules with its pass chance (section 11.9);
-the review flow, the Repeating screen and the simulator still follow
-sections 3 to 5.
+limits and end reasons and schedules with its pass chance, and the
+simulator, its pass chance and the evaluation follow it too (section 11.9);
+the review flow and the Repeating screen still follow sections 3 to 5, and
+no data has been regenerated or weights refitted under it.
 
 The time boundaries in section 3.4 are **starting values chosen from
 published orders of magnitude, not calibrated against human data**
@@ -714,10 +715,11 @@ the code; no browser session was run.
 
 **Accepted specification, partly implemented.** The heading keeps its
 original date and words so that links to it hold. Since 2026-12-09 the
-backend's grading and pass chance follow this section (section 11.9). The
-review flow, the Repeating screen, the simulator, training and evaluation
-still follow sections 3 to 5, which stay in force for them until this
-section lands there.
+backend's grading and pass chance, the simulator, `ml/tempo_ml/pass_chance.py`
+and with it training and evaluation follow this section (section 11.9). The
+review flow and the Repeating screen still follow sections 3 to 5, which stay
+in force for them until this section lands there. Synthetic datasets and
+weights recorded before 2026-12-09 were made under sections 3 to 5.
 
 Bogdan (owner) agreed the proposal with an agent on 2026-12-07 and settled
 its open points in a chat on 2026-12-09:
@@ -929,7 +931,7 @@ agent's scratch script implementing this section's procedure on
 | Step | Files | Status |
 |---|---|---|
 | Grading and pass chance | `backend/ml_engine.py` (`mistake_limit`, `RETRY_CHANCE`, `p_pass`, `grade_details(attempts, moves, gave_up=False)` with `ended`, `grade_session`), `backend/tests/` | Done on 2026-12-09; `POST /api/repertoire` also sends `retry_chance`, and the browser's `passChance` (`frontend/src/lib/memory.ts`) uses it |
-| Simulator and evaluation | `ml/tempo_ml/simulator/grading.py`, `simulator/clients.py` (retries with `r₂`), `ml/tempo_ml/pass_chance.py`, `ml/tests/` | Not started |
+| Simulator and evaluation | `ml/tempo_ml/simulator/grading.py`, `simulator/clients.py` (retries with `r₂`), `ml/tempo_ml/pass_chance.py`, `ml/tests/` | Done on 2026-12-09: `RETRY_CHANCE` and the limits in `grading.py`; `calculate_session_grade(first_correct, first_times_ms, num_moves, double_miss=False)`; `play_move` makes one retry, right with `RETRY_CHANCE`; a simulated review ends at a second miss or over the limit; `pass_chance.py` puts `r₂^k` in its coefficients, so training's pass arm, `generate.py`'s hidden `p_pass` and the days metric follow |
 | Review flow | `backend/practice_controller.py` (retry limit, early end and its reason, "I don't remember", replay as practice, leaving, part-way lines) | Not started; part-way lines need the redesign's review sessions |
 | Repeating screen | `frontend/src/components/LessonPage.tsx` (remove `REVIEW_HINT_LIMIT`, button, corrections), `frontend/src/lib/grading.ts` (explanations for each end reason) | Not started |
 | Scheduler target | `TARGET_PASS` in `backend/ml_engine.py` | Kept at 0.9 (section 11.7) |
@@ -939,10 +941,13 @@ Until weights are retrained under this rule, the app's per-move recall
 comes from weights fitted on data graded with section 3. Until the review
 flow lands, the browser still shows hints, so no review it sends can have a
 double miss, and the backend does not yet end a review early; a review over
-the limit is played to the end and graded Again. Until the simulator
-step lands, `ml/tempo_ml/pass_chance.py` and the simulator still use
-section 3's limits and no retries, so the app's `p_pass` and the
-evaluation's differ. When the
+the limit is played to the end and graded Again.
+
+The simulator's `accuracy` column is the first-attempt accuracy of the moves
+played, not of all `M` moves, since a review that ends early does not play
+the rest. This is the agent's reading, not decided by the owner. The
+accuracy arm (A1c-acc) still weights each review by `M`; it is not the
+shipped arm, and its weight for reviews that ended early is open. When the
 implementation lands, sections 3 to 5 become the historical rule and this
 section's content moves into them; the
 [page](index.md) is then rewritten to match.

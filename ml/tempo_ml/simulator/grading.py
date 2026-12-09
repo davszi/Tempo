@@ -18,22 +18,18 @@ HARD = 2
 GOOD = 3
 EASY = 4
 
-# Session grading rule: docs/topics/session-grading/session-grading.md, section 3.
+# Session grading rule: docs/topics/session-grading/session-grading.md, section 3, with the mistake
+# limits, retries and early ends of section 11 (accepted on 2026-12-09).
 CAP_MS = 20000.0          # section 3.3: each timed move is capped at this time
 T_EASY_MS = 1500.0        # section 3.4: fast below this mean
 T_SLOW_MS = 3500.0        # section 3.4: slow above this mean
 T_VERY_SLOW_MS = 8000.0   # section 3.4: very slow above this mean
+RETRY_CHANCE = 0.5        # section 11.7: chance a missed move's own retry is right; not measured
 
 
 def mistake_limit(num_moves: int) -> int:
-    """Most first-attempt mistakes a review of this many player moves may have and stay non-Again (section 3.2)."""
-    if num_moves <= 3:
-        return 0
-    if num_moves <= 7:
-        return 1
-    if num_moves <= 12:
-        return 2
-    return 3
+    """Most first-attempt mistakes a review of this many player moves may have and stay non-Again (section 11.3)."""
+    return 1 if num_moves <= 8 else 2
 
 
 def time_band(mean_ms: float | None) -> str:
@@ -50,30 +46,36 @@ def time_band(mean_ms: float | None) -> str:
     return "very_slow"
 
 
-def calculate_session_grade(first_correct: Sequence[bool], first_times_ms: Sequence[float]) -> int:
-    """Return the FSRS grade (1-4) for one finished review (section 3.5).
+def calculate_session_grade(first_correct: Sequence[bool], first_times_ms: Sequence[float], num_moves: int,
+                            double_miss: bool = False) -> int:
+    """Return the FSRS grade (1-4) for one review (sections 3.5 and 11.4).
 
     Args:
-        first_correct: For each of the line's ``M`` player moves, whether its first attempt was right.
-        first_times_ms: For each move, the time of its first attempt in milliseconds (browser-measured
+        first_correct: For each player move played, whether its first attempt was right. A review that ended
+            early lists only the moves it played.
+        first_times_ms: For each move played, the time of its first attempt in milliseconds (browser-measured
             in the app; the simulated physical move time, including the baseline, here).
+        num_moves: The line's player move count ``M``; the mistake limit comes from it, not from the moves played.
+        double_miss: Whether a move's retry was wrong too, which ends the review as Again.
 
     The first player move is never timed. Mistakes are the moves whose first attempt was wrong.
     """
-    num_moves = len(first_correct)
-    if num_moves <= 0:
-        raise ValueError(f"a review must contain at least one move, got {num_moves}")
-    if len(first_times_ms) != num_moves:
+    played = len(first_correct)
+    if played <= 0:
+        raise ValueError(f"a review must contain at least one move, got {played}")
+    if len(first_times_ms) != played:
         raise ValueError("first_correct and first_times_ms must have one entry per move")
+    if num_moves < played:
+        raise ValueError(f"a review cannot play more moves ({played}) than its line has ({num_moves})")
 
     mistakes = sum(1 for correct in first_correct if not correct)
+    limit = mistake_limit(num_moves)
+    if double_miss or mistakes > limit:
+        return AGAIN
     timed = [min(time, CAP_MS) for correct, time in zip(first_correct[1:], first_times_ms[1:]) if correct]
     mean_ms = sum(timed) / len(timed) if timed else None
     band = time_band(mean_ms)
-    limit = mistake_limit(num_moves)
 
-    if mistakes > limit:
-        return AGAIN
     if mistakes == limit and mistakes > 0:
         return HARD
     if mistakes == 0:

@@ -24,10 +24,10 @@ from typing import Mapping, Protocol, Sequence
 
 import numpy as np
 
-from .grading import AGAIN, SessionRecord, calculate_session_grade
+from .grading import AGAIN, SessionRecord, calculate_session_grade, mistake_limit
 from .memory.fsrs import FSRSMemory
 from .memory.state import LineMemory, next_reps, retrievability
-from .recall import DEFAULT_MAX_ATTEMPTS_PER_MOVE, MoveEvent, play_move, sample_move_time_ms
+from .recall import MoveEvent, play_move, sample_move_time_ms
 
 # Trait bounds from record section 3.1.
 BASELINE_MS_RANGE = (150.0, 500.0)
@@ -199,22 +199,17 @@ class SyntheticClient:
         seed: Seed for this client's private random stream.
         memory_model: Hidden FSRS-6 memory; defaults to the FSRS-6 default
             weights with the client's decay C.
-        max_attempts_per_move: Cap on retries after a retracted wrong move; once
-            reached, the client is assumed to find the move on that attempt.
     """
 
     name: str
     traits: ClientTraits
     seed: int | np.random.SeedSequence | None = None
     memory_model: FSRSMemory | None = None
-    max_attempts_per_move: int = DEFAULT_MAX_ATTEMPTS_PER_MOVE
     archetype: str | None = None
     _memory: dict[str, LineMemory] = field(default_factory=dict, init=False, repr=False)
     _rng: np.random.Generator = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
-        if self.max_attempts_per_move < 1:
-            raise ValueError("max_attempts_per_move must be >= 1")
         self._rng = np.random.default_rng(self.seed)
         if self.memory_model is None:
             self.memory_model = FSRSMemory.default(self.traits.C)
@@ -260,7 +255,7 @@ class SyntheticClient:
         )
 
         s_before = mem.stability
-        grade = self._grade(moves)
+        grade = self._grade(moves, line.num_moves)
         if s_before is None:
             s_after, d_after = self.memory_model.start(grade)
         else:
@@ -272,10 +267,12 @@ class SyntheticClient:
         """Run a Repeating Mode session (no hints; wrong moves are retracted).
 
         Each repertoire move's first attempt is correct with probability R.
-        A wrong move is taken back and retried; every attempt's latency counts
-        toward ``total_time_ms``. The review is a lapse when its grade is Again
-        (section 3.5 of the session grading record). Status is ``relearning``
-        after a lapse, else ``review``.
+        A wrong move is taken back and retried once (``play_move``); every
+        attempt's latency counts toward ``total_time_ms``. The review ends at
+        once on a second miss or when its mistakes exceed L(M), and is then
+        Again (session grading record, section 11.2); the rest of the line is
+        not played. The review is a lapse when its grade is Again. Status is
+        ``relearning`` after a lapse, else ``review``.
         """
         mem = self.memory(line)
         if not mem.seen:
@@ -286,8 +283,15 @@ class SyntheticClient:
         t_days = mem.elapsed(day)
         R = retrievability(t_days, mem.stability, self.traits.C)
 
-        moves = tuple(self._play_move(i, R, mem.reps) for i in range(line.num_moves))
-        grade = self._grade(moves)
+        limit = mistake_limit(line.num_moves)
+        played: list[MoveEvent] = []
+        for i in range(line.num_moves):
+            move = self._play_move(i, R, mem.reps)
+            played.append(move)
+            if not move.found or sum(not m.first_attempt_correct for m in played) > limit:
+                break
+        moves = tuple(played)
+        grade = self._grade(moves, line.num_moves)
         s_before = mem.stability
         s_after, d_after = self.memory_model.update(s_before, mem.difficulty, t_days, R, grade)
         outcome = self._finish(line, mem, day, status, "repeating", t_days, R, moves, grade,
@@ -298,15 +302,17 @@ class SyntheticClient:
     # --------------------------------------------------------------- internal
 
     @staticmethod
-    def _grade(moves: Sequence[MoveEvent]) -> int:
-        """The session grade from each move's first attempt (correctness and time)."""
+    def _grade(moves: Sequence[MoveEvent], num_moves: int) -> int:
+        """The session grade from each played move's first attempt (correctness and time)."""
         return calculate_session_grade(
             [m.first_attempt_correct for m in moves],
             [m.attempt_times_ms[0] for m in moves],
+            num_moves,
+            double_miss=any(not m.found for m in moves),
         )
 
     def _play_move(self, index: int, R: float, reps: int) -> MoveEvent:
-        return play_move(index, R, reps, self.traits, self._rng, self.max_attempts_per_move)
+        return play_move(index, R, reps, self.traits, self._rng)
 
     def _finish(
         self,
@@ -332,7 +338,8 @@ class SyntheticClient:
             t_days=round(float(t_days), 4),
             grade=grade,
             total_time_ms=int(round(total_ms)),
-            accuracy=(line.num_moves - blunders) / line.num_moves,
+            # First-attempt accuracy of the moves played; a review that ended early played fewer than M.
+            accuracy=(len(moves) - blunders) / len(moves),
         )
 
         reps_before = mem.reps

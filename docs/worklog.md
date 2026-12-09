@@ -2,6 +2,39 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Simulate and evaluate by the revised rule
+
+Step 3 of the [accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+started on the owner's "Start step 3". `ml/tempo_ml/simulator/grading.py`
+holds `RETRY_CHANCE = 0.5` and the limits 1 (up to 8 moves) and 2 (from 9);
+`calculate_session_grade` takes the line's `num_moves` and a `double_miss`
+flag. `play_move` makes one retry, right with `RETRY_CHANCE`, instead of up
+to five attempts each right with `R`; a simulated review ends at a second
+miss or over the limit, and its `accuracy` is taken over the moves played
+(the agent's reading; the accuracy arm's weight for such reviews is open).
+The manifest keeps `max_attempts_per_move` (now 2) and adds
+`retry_chance`. `pass_chance.py` multiplies its coefficients by `r₂^k`
+with `MAX_LIMIT = 2`, so training's pass arm, the generator's hidden
+`p_pass` and the days metric match the app's scheduler again. No data was
+generated and no weights were fitted, as the owner asked. The Session
+Grading, move-recall, synthetic-client and review-dataset records, the
+project context, `OPEN.md` and the redesign plan state it.
+
+The tests' pass-chance reference now plays a line move by move, checked
+against enumeration of every outcome on lines of up to 9 moves; a 3^M
+enumeration on 14-move lines did not finish.
+
+Checked: `python -m pytest -q` from `ml/` gave 97 passed and 2 failed in
+251 s. `test_backend_catalog_loads` fails on `HEAD` as well (it expects at
+least four White moves per line; the rebuilt catalog has shorter
+headings). `test_pyfsrs_trainer_writes_the_shared_trainers_keys` asserts
+py-fsrs 6.3.2 and the environment has 6.3.3. Docs build with `--check` and
+`--check-reader`, and `lint --strict`, pass. The backend is unchanged.
+Environment: `.build/app-env` was created for the ML tests from the global
+Python 3.13 (CPU torch 2.14.0, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1)
+with pytest 9.2.0 and py-fsrs's optimizer extra added; its py-fsrs 6.3.3
+is not the 6.3.2 that `ml/pyproject.toml` pins.
+
 ## 2026-12-09 Grade and schedule in the backend by the revised rule
 
 Step 2 of the [accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
