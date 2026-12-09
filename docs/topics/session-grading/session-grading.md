@@ -36,15 +36,17 @@ Before `fd3fe89` the app's weights were graded with the earlier rule.
 Section 5 tracks the implementation work; section 6 lists what is still
 open.
 
-**Accepted revision (2026-12-09), not implemented.** Section 11 holds the
-rule for Repeating without hints that the owner accepted: one unaided retry
-per move, Again on a second miss or on "I don't remember", an immediate end
-over the limit, corrections only after the review, and the limits 1 (up to
-8 moves) and 2 (9 or more). Since 2026-12-09 the backend grades with its
-limits and end reasons and schedules with its pass chance, and the
-simulator, its pass chance and the evaluation follow it too (section 11.9);
-the review flow and the Repeating screen still follow sections 3 to 5, and
-no data has been regenerated or weights refitted under it.
+**Accepted revision (2026-12-09), implemented except part-way lines.**
+Section 11 holds the rule for Repeating without hints that the owner
+accepted: one unaided retry per move, Again on a second miss or on "I don't
+remember", an immediate end over the limit, corrections only after the
+review, and the limits 1 (up to 8 moves) and 2 (9 or more). Since
+2026-12-09 the backend grades and schedules by it, the simulator, its pass
+chance and the evaluation follow it, and the review flow and the Repeating
+screen apply it (section 11.9). Part-way lines (section 11.5) wait for the
+review sessions of the redesign's W2, and no data has been regenerated or
+weights refitted under it. Sections 3 to 5 still describe the earlier
+review behaviour until section 11 is moved into them.
 
 The time boundaries in section 3.4 are **starting values chosen from
 published orders of magnitude, not calibrated against human data**
@@ -713,12 +715,13 @@ the code; no browser session was run.
 
 ### 11.1 Status and decision
 
-**Accepted specification, partly implemented.** The heading keeps its
-original date and words so that links to it hold. Since 2026-12-09 the
-backend's grading and pass chance, the simulator, `ml/tempo_ml/pass_chance.py`
-and with it training and evaluation follow this section (section 11.9). The
-review flow and the Repeating screen still follow sections 3 to 5, which stay
-in force for them until this section lands there. Synthetic datasets and
+**Accepted specification, implemented except part-way lines.** The heading
+keeps its original date and words so that links to it hold. Since
+2026-12-09 the backend's grading and pass chance, the simulator,
+`ml/tempo_ml/pass_chance.py` and with it training and evaluation, the review
+flow and the Repeating screen follow this section (section 11.9). Part-way
+lines (section 11.5) are not built. Sections 3 to 5 have not yet been
+rewritten to hold this rule. Synthetic datasets and
 weights recorded before 2026-12-09 were made under sections 3 to 5.
 
 Bogdan (owner) agreed the proposal with an agent on 2026-12-07 and settled
@@ -932,16 +935,16 @@ agent's scratch script implementing this section's procedure on
 |---|---|---|
 | Grading and pass chance | `backend/ml_engine.py` (`mistake_limit`, `RETRY_CHANCE`, `p_pass`, `grade_details(attempts, moves, gave_up=False)` with `ended`, `grade_session`), `backend/tests/` | Done on 2026-12-09; `POST /api/repertoire` also sends `retry_chance`, and the browser's `passChance` (`frontend/src/lib/memory.ts`) uses it |
 | Simulator and evaluation | `ml/tempo_ml/simulator/grading.py`, `simulator/clients.py` (retries with `r₂`), `ml/tempo_ml/pass_chance.py`, `ml/tests/` | Done on 2026-12-09: `RETRY_CHANCE` and the limits in `grading.py`; `calculate_session_grade(first_correct, first_times_ms, num_moves, double_miss=False)`; `play_move` makes one retry, right with `RETRY_CHANCE`; a simulated review ends at a second miss or over the limit; `pass_chance.py` puts `r₂^k` in its coefficients, so training's pass arm, `generate.py`'s hidden `p_pass` and the days metric follow |
-| Review flow | `backend/practice_controller.py` (retry limit, early end and its reason, "I don't remember", replay as practice, leaving, part-way lines) | Not started; part-way lines need the redesign's review sessions |
-| Repeating screen | `frontend/src/components/LessonPage.tsx` (remove `REVIEW_HINT_LIMIT`, button, corrections), `frontend/src/lib/grading.ts` (explanations for each end reason) | Not started |
+| Review flow | `backend/practice_controller.py` (retry limit, early end and its reason, "I don't remember", replay as practice, leaving, part-way lines) | Done on 2026-12-09 except part-way lines, which need the redesign's review sessions: `submit_move` keeps each move's wrong attempts and ends the review on a second miss or over the limit; `give_up_review`, `replay_review` and `abandon_review` serve "I don't remember", the practice replay and leaving; every ending response carries `corrections` ([App & Practice record](../app-practice/app-practice.md#review-replays-and-leaving) holds the owner's choices and the contract); tests in `backend/tests/test_review_flow.py` |
+| Repeating screen | `frontend/src/components/LessonPage.tsx` (remove `REVIEW_HINT_LIMIT`, button, corrections), `frontend/src/lib/grading.ts` (explanations for each end reason) | Done on 2026-12-09: no hint and no relearn prompt, an I don't remember button, corrections and Play it again as practice on the result card, leaving through `review/abandon`; `gradeExplanation` explains each end reason |
 | Scheduler target | `TARGET_PASS` in `backend/ml_engine.py` | Kept at 0.9 (section 11.7) |
 | Retraining | Regenerated synthetic data and refitted weights | Not part of this work, by the owner's choice |
 
 Until weights are retrained under this rule, the app's per-move recall
-comes from weights fitted on data graded with section 3. Until the review
-flow lands, the browser still shows hints, so no review it sends can have a
-double miss, and the backend does not yet end a review early; a review over
-the limit is played to the end and graded Again.
+comes from weights fitted on data graded with section 3. Before the review
+flow landed on 2026-12-09, the browser showed hints, so no review it sent
+could have a double miss, and a review over the limit was played to the end
+and graded Again.
 
 The simulator's `accuracy` column is the first-attempt accuracy of the moves
 played, not of all `M` moves, since a review that ends early does not play
@@ -957,6 +960,103 @@ chance at the same recall than both a 7-move and a 9-move line, because
 it is the longest length with limit 1; leaving a review
 with mistakes but no pending miss discards it, so a player can avoid a Hard
 grade by leaving.
+
+### 11.10 Handoff for the review flow and the Repeating screen
+
+**Landed on 2026-12-09.** Both steps were built in one deliverable; the
+three choices below were made by the owner the same day and are recorded in
+the [App & Practice record](../app-practice/app-practice.md#review-replays-and-leaving).
+What remains is listed in section 11.9 and routed in `docs/open/OPEN.md`.
+This handoff is a finished coordination note; deleting it waits for the
+owner's approval.
+
+Written on 2026-12-09 at the owner's request, for an agent that builds the
+two remaining steps in a new session. Steps 2 and 3 landed in `a82fe44`
+and `069681b`; this section's rule landed in `c1247d2`. The rule is
+sections 11.2 to 11.6; this section holds only what a new agent needs
+beyond it.
+
+**Deliverable.** The Repeating review behaves as section 11.2 describes,
+graded as section 11.4, in the backend (`backend/practice_controller.py`,
+`backend/web.py`, `backend/tests/`) and the browser
+(`frontend/src/components/LessonPage.tsx`, `frontend/src/lib/grading.ts`,
+`frontend/src/lib/practiceApi.ts`, `frontend/tests/`). Done when the table
+above marks both rows done, the backend tests and the frontend tests and
+build pass, a browser review shows the corrections after a double miss, an
+over-limit end, "I don't remember" and a finished review, and the records
+below say what landed.
+
+**Land both steps together.** Today the browser draws `expected_move`
+(returned by `submit_move` after a wrong Repeating attempt) as a hint, lets
+only that move be played, and after a fifth mistake offers only Learn this
+line again, which calls `POST /api/review/abandon`
+(`LessonPage.tsx`: `wrongMove`, `hintMove`, `allowedMoves`,
+`REVIEW_HINT_LIMIT`, `relearn`). Removing `expected_move` or ending reviews
+early in the backend alone breaks that screen.
+
+**What exists already.** `MLEngine.grade_details(attempts, moves,
+gave_up=False)` grades by section 11.4 and returns `ended`;
+`submit_move` and `abandon_review` pass the line's `M`,
+`player_moves(len(session.moves), session.side)`, to
+`MLController.complete_review`, which calls it. The browser's `Grading`
+type has `ended`. `abandon_review` grades a review Again when it has any
+wrong attempt and refuses one without.
+
+**Decisions not made yet; ask the owner before building them.**
+
+1. **The corrections contract.** Section 11.2 says what the corrections
+   show (each missed move with the right move, then the untested rest of
+   the line after an early end), not how they reach the browser: which
+   response carries them (for example the final `POST /api/move` response
+   and a new response for "I don't remember"), and their fields. Write the
+   chosen contract into the
+   [App & Practice record](../app-practice/app-practice.md) with the
+   endpoint table.
+2. **What "the same session" means for a replay (section 11.6).** The app
+   has no review session of several lines yet; those come with the
+   redesign's W2. A replay today could be a review of the same line
+   started from the result screen, or any review of a line already reviewed
+   that local day. The choice decides when a review is practice only.
+3. **The leaving endpoint.** Section 11.6 grades a review left with a
+   pending miss as Again and discards one left without. Whether
+   `POST /api/review/abandon` keeps its name and serves both, and what the
+   browser calls when the player leaves the screen, is open.
+
+**Out of scope.**
+
+- Part-way lines (section 11.5): they need the review sessions of the
+  redesign's W2, which waits for the team's confirmation.
+- Retraining: excluded by the owner.
+- Line selection (the selected-line review): still the owner's open
+  choice in the
+  [App & Practice record](../app-practice/app-practice.md#unresolved-repeating-behavior).
+
+**Records to update when it lands.** This section 11.9 table and the
+status paragraphs of sections 1 and 11.1; the
+[App & Practice record](../app-practice/app-practice.md) (screens,
+endpoint table, unresolved Repeating behaviour: hints done); the
+[project context](../../PROJECT_CONTEXT.md) implementation snapshot, which
+still describes the four hints; `docs/open/OPEN.md`; the W4 row of the
+[redesign plan](../../open/learning-repeating-redesign.md); and the
+worklog. Then the pages: this record's [page](index.md) (through
+`page.tmpl` and `page_figures.py`), the move-recall page's pass-chance
+table, and the Learning and Repeating page
+(`docs/topics/app-practice/index.md`); larger page work follows the kit's
+record-first rule.
+
+**Known conditions on this machine, found on 2026-12-09.**
+
+- The kit's docs tools need `PYTHONUTF8=1` on Windows; without it they
+  fail on a `UnicodeDecodeError`.
+- The ML tests ran in `.build/app-env`, an ignored environment built from
+  the global Python 3.13 with pytest and py-fsrs's optimizer added. It has
+  py-fsrs 6.3.3, so `test_pyfsrs_trainer_writes_the_shared_trainers_keys`
+  fails on its 6.3.2 check.
+- These fail on `HEAD` independently of this work: `ml/tests/test_simulator.py`
+  `test_backend_catalog_loads` (the rebuilt catalog has headings shorter
+  than four White moves), and `docs/topics/direction/build_page.py`, whose
+  `evidence/pass_chance_at_due.py` asserts the catalog counts from before
+  the rebuild.
 
 ## Page presentation and numeric sources
 

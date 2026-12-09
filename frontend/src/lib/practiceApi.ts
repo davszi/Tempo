@@ -42,12 +42,24 @@ export type Session = {
   hint: string | null;
   /** Repeating only: the name of the stored route whose move order this review plays; null for the line's own order. */
   route?: string | null;
+  /** Repeating only: a replay from the result screen, saved as practice and never graded for the schedule. */
+  practice?: boolean;
   correct?: boolean;
   fsrs_rating?: Grade | null;
-  /** Repeating only: the move that was expected after a wrong one. */
-  expected_move?: string | null;
   /** Repeating only, once the review is complete: the grade and how it was reached. */
   grading?: Grading | null;
+  /** Repeating only, once the review is complete: what the player missed (session grading record, section 11.2). */
+  corrections?: Corrections;
+};
+
+/** The corrections shown after a review: each missed move with the right one, then the untested rest. */
+export type Corrections = {
+  /** The move order this review played, in UCI. */
+  moves: string[];
+  /** Each missed move: the wrong attempts (empty after "I don't remember") and the right move. */
+  missed: { move_index: number; played: string[]; expected: string }[];
+  /** Where an early end stopped; the moves from here on were not tested. Null when the review was finished. */
+  ended_at: number | null;
 };
 
 export type ReviewStart = Session | { status: "learn_first" | "none_due" };
@@ -89,6 +101,17 @@ export function playerTimeZone(): { time_zone?: string } {
   } catch {
     return {};
   }
+}
+
+/** Leave a running review as the page goes away: the request outlives the page and its answer is not read. */
+export function leaveReview(sessionId: string) {
+  const playerId = localStorage.getItem("tempo-player");
+  void fetch("/api/review/abandon", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ player_id: playerId, session_id: sessionId }),
+    keepalive: true,
+  }).catch(() => undefined);
 }
 
 export async function practiceRequest<T>(path: string, fields: object = {}, signal?: AbortSignal): Promise<T> {

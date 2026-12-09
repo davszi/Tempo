@@ -85,6 +85,8 @@ class Session:
     family_side: str | None = None
     order: tuple[tuple[str, ...], str | None] | None = None   # Repeating: the move order this review plays
     route: str | None = None   # the stored route's name when the review plays one
+    practice: bool = False   # Repeating: a replay from the result screen, never passed to FSRS (grading record, 11.6)
+    misses: dict[int, list[str]] = field(default_factory=dict)   # Repeating: wrong attempts by move index
 
 
 class PracticeController:
@@ -96,6 +98,7 @@ class PracticeController:
         self.now = now
         self.timer = timer
         self.sessions = {}
+        self.ended = {}   # player_id -> (session_id, Session) of the last ended review, for a replay
         self.lock = Lock()
 
     def list_lines(self):
@@ -157,20 +160,20 @@ class PracticeController:
             return self._open_line(player_id, line_id, "repeating", row["family_side"])
 
     def abandon_review(self, player_id, session_id):
-        """Close a review the player stopped after a mistake to re-learn the line; it is graded Again."""
+        """Close a review the player leaves (grading record, section 11.6).
+
+        A review left while a wrong attempt waits for its retry is graded Again; any other review, and any
+        practice replay, is discarded without a grade.
+        """
         with self.lock:
             session = self._get_session(player_id, session_id)
-            if session.mode != "repeating" or session.side is None:
-                raise ValueError("Only a running review can be closed early")
+            if session.mode != "repeating":
+                raise ValueError("Only a running review can be left")
+            if session.practice or session.side is None or session.move_index not in session.misses:
+                del self.sessions[player_id]
+                return {"status": "discarded", "line_id": session.line_id, "fsrs_rating": None}
             now = self.now()
             with self.store.transaction(write=True) as db:
-                mistake = db.execute(
-                    """SELECT 1 FROM practice_events WHERE player_id = ? AND session_id = ?
-                         AND event_type = 'move_attempted' AND is_correct = 0 LIMIT 1""",
-                    (player_id, session_id),
-                ).fetchone()
-                if mistake is None:
-                    raise ValueError("Only a review with a mistake can be closed early")
                 grade, _ = self.ml.complete_review(
                     db, player_id, session.line_id, session_id, now,
                     moves=player_moves(len(session.moves), session.side), forced_grade="Again",
@@ -181,6 +184,32 @@ class PracticeController:
                 )
             del self.sessions[player_id]
             return {"status": "closed", "line_id": session.line_id, "fsrs_rating": grade}
+
+    def give_up_review(self, player_id, session_id):
+        """End a review as Again because the player pressed "I don't remember" (grading record, 11.2)."""
+        with self.lock:
+            session = self._get_session(player_id, session_id)
+            if session.mode != "repeating" or session.side is None:
+                raise ValueError("Only a running review can be given up")
+            return self._end_review(player_id, session_id, session, self.now(), gave_up=True)
+
+    def replay_review(self, player_id, session_id):
+        """Play the review that just ended again, in the same order and from the same side, as practice.
+
+        Only the player's last ended review can be replayed (grading record, 11.6): the replay follows its
+        corrections, so it is saved as practice and never passed to FSRS.
+        """
+        with self.lock:
+            ended = self.ended.get(player_id)
+            if ended is None or ended[0] != session_id:
+                raise LookupError("Only the review that just ended can be played again")
+            done = ended[1]
+            session = Session(player_id, done.line_id, "repeating", done.name, done.moves, side=done.side,
+                              move_index=int(done.side == "black"), move_started=self.timer(),
+                              family_side=done.family_side, route=done.route, practice=True)
+            replay_id = uuid4().hex
+            self.sessions[player_id] = (replay_id, session)
+            return self._view(replay_id, session)
 
     def start_repeating(self, player_id):
         with self.lock:
@@ -207,7 +236,8 @@ class PracticeController:
                 orders = review_orders(db, line_id)
                 done = db.execute(
                     """SELECT COUNT(*) FROM practice_events WHERE player_id = ? AND line_id = ?
-                         AND event_type = 'session_completed' AND mode = 'repeating'""",
+                         AND event_type = 'session_completed' AND mode = 'repeating'
+                         AND fsrs_rating IS NOT NULL""",
                     (player_id, line_id),
                 ).fetchone()[0]
                 order = orders[done % len(orders)]
@@ -253,9 +283,9 @@ class PracticeController:
         session.move_started = self.timer()
 
     @staticmethod
-    def _view(session_id, session):
+    def _view(session_id, session, ended=False):
         index = session.move_index
-        complete = index == len(session.moves)
+        complete = ended or index == len(session.moves)
         status = "choose_side" if session.side is None else "complete" if complete else "play"
         return {
             "status": status,
@@ -270,6 +300,7 @@ class PracticeController:
             "played_moves": list(session.moves[:index]),
             "hint": session.moves[index] if session.mode == "learning" and not complete else None,
             "route": session.route,
+            "practice": session.practice,
         }
 
     def submit_move(self, player_id, session_id, move_index, move_uci, response_time_ms=None):
@@ -289,8 +320,30 @@ class PracticeController:
                 elapsed_ms = max(0, round((self.timer() - session.move_started) * 1000))
             else:
                 elapsed_ms = checked_response_time(response_time_ms)
-            grade = None
-            grading = None
+
+            if session.mode == "repeating":
+                with self.store.transaction(write=True) as db:
+                    add_event(
+                        db, player_id, session.line_id, "move_attempted", session.mode, now,
+                        session_id=session_id, side=session.side, move_index=move_index,
+                        is_correct=correct, response_time_ms=elapsed_ms,
+                    )
+                if not correct:
+                    # One unaided retry per move; a second miss, or a miss over the limit, ends the review
+                    # (grading record, section 11.2). The browser is not told the expected move until the end.
+                    misses = session.misses.setdefault(move_index, [])
+                    misses.append(move_uci)
+                    limit = mistake_limit(player_moves(len(session.moves), session.side))
+                    if len(misses) > 1 or len(session.misses) > limit:
+                        return {**self._end_review(player_id, session_id, session, now), "correct": False}
+                    session.move_started = self.timer()
+                    return {**self._view(session_id, session), "correct": False, "fsrs_rating": None,
+                            "grading": None}
+                session.move_index = next_index
+                session.move_started = self.timer()
+                if complete:
+                    return {**self._end_review(player_id, session_id, session, now), "correct": True}
+                return {**self._view(session_id, session), "correct": True, "fsrs_rating": None, "grading": None}
 
             with self.store.transaction(write=True) as db:
                 add_event(
@@ -299,26 +352,60 @@ class PracticeController:
                     is_correct=correct, response_time_ms=elapsed_ms,
                 )
                 if complete:
-                    if session.mode == "learning":
-                        self.ml.initialize_progress(db, player_id, session.line_id, now, session.zone)
-                    else:
-                        grade, grading = self.ml.complete_review(
-                            db, player_id, session.line_id, session_id, now,
-                            moves=player_moves(len(session.moves), session.side),
-                        )
+                    self.ml.initialize_progress(db, player_id, session.line_id, now, session.zone)
                     add_event(
                         db, player_id, session.line_id, "session_completed", session.mode, now,
-                        session_id=session_id, side=session.side, fsrs_rating=grade,
+                        session_id=session_id, side=session.side,
                     )
 
             session.move_index = next_index
             session.move_started = self.timer()
             if complete:
                 del self.sessions[player_id]
-            # After a wrong move in Repeating, name the expected move so the app can show it once.
-            expected = session.moves[move_index] if not correct and session.mode == "repeating" else None
-            return {**self._view(session_id, session), "correct": correct, "fsrs_rating": grade,
-                    "expected_move": expected, "grading": grading}
+            return {**self._view(session_id, session), "correct": correct, "fsrs_rating": None,
+                    "grading": None}
+
+    def _end_review(self, player_id, session_id, session, now, *, gave_up=False):
+        """Grade and close a Repeating review, and return its final view with the corrections.
+
+        A practice replay is graded for the player to see but saved without a grade and not scheduled.
+        """
+        moves = player_moves(len(session.moves), session.side)
+        with self.store.transaction(write=True) as db:
+            if session.practice:
+                grade = None
+                grading = self.ml.grade_review(db, player_id, session.line_id, session_id, moves=moves,
+                                               gave_up=gave_up)
+            else:
+                grade, grading = self.ml.complete_review(db, player_id, session.line_id, session_id, now,
+                                                         moves=moves, gave_up=gave_up)
+            add_event(
+                db, player_id, session.line_id, "session_completed", session.mode, now,
+                session_id=session_id, side=session.side, fsrs_rating=grade,
+            )
+        del self.sessions[player_id]
+        self.ended[player_id] = (session_id, session)
+        return {**self._view(session_id, session, ended=True), "fsrs_rating": grade, "grading": grading,
+                "corrections": self._corrections(session, gave_up)}
+
+    @staticmethod
+    def _corrections(session, gave_up):
+        """What the player sees after a review (grading record, 11.2): each missed move with the right one,
+        then, when the review ended early, where it stopped; the rest of `moves` from there was not tested.
+
+        `missed` lists a move given up on with no wrong attempt too, with `played` empty.
+        """
+        index = session.move_index
+        early = index < len(session.moves)
+        missed = dict(session.misses)
+        if gave_up:
+            missed.setdefault(index, [])
+        return {
+            "moves": list(session.moves),
+            "missed": [{"move_index": at, "played": played, "expected": session.moves[at]}
+                       for at, played in sorted(missed.items())],
+            "ended_at": index if early else None,
+        }
 
 
 def create_backend(database_path, *, weights_file=None):

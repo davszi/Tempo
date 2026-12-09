@@ -87,21 +87,22 @@ implementation facts, not additional accepted product decisions:
   [accepted revision for Repeating without hints](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)
   (1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
   with a right retry (chance 0.5), so lines come due much sooner. The
-  simulator, training and evaluation in `ml/tempo_ml/` follow it as well;
-  the review flow and the screen do not yet, and no data or weights have
-  been regenerated under it. The dated
+  simulator, training and evaluation in `ml/tempo_ml/` follow it as well,
+  and so do the review flow and the Repeating screen; no data or weights
+  have been regenerated under it. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early
-  from the opening, repertoire and schedule pages) and, since `42a6810`, shows
-  the expected move as an arrow after each Repeating mistake, up to four hints;
-  a fifth mistake ends the review, which counts as Again, and offers relearning
-  (the Repeating page has described this since `7b4643f`).
-  Illegal moves are ignored, and the "Review without hints" button after a lesson
-  now runs an unguided Learning session. The selected-line review and the hints
-  conflict with the settled Repeating behavior in sections 4 and 9 below. The
+  from the opening, repertoire and schedule pages). Since 2026-12-09 a
+  Repeating review shows no hints: a wrong move gets one unaided retry, a
+  second miss, the "I don't remember" button or a mistake over the limit ends
+  it as Again, and the missed moves are shown after it; from `42a6810` until
+  then it showed the expected move as an arrow, up to four hints. Illegal
+  moves are ignored, and the "Review without hints" button after a lesson
+  now runs an unguided Learning session. The selected-line review conflicts
+  with the settled Repeating behavior in sections 4 and 9 below. The
   [frontend's unresolved behavior choices](topics/app-practice/app-practice.md)
-  track the decision needed; this documentation pass does not approve either change.
+  track the decision needed; this documentation pass does not approve it.
 
 The [product backlog](open/product-backlog.md) separates remaining acceptance
 work from features already implemented. [Documentation setup](#documentation-website)

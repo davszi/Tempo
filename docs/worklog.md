@@ -2,6 +2,62 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-09 Review without hints in the app
+
+Steps 4 and 5 of the
+[accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+built from the [handoff](topics/session-grading/session-grading.md#1110-handoff-for-the-review-flow-and-the-repeating-screen).
+The owner first chose its three open points in chat, each time the
+recommended option: corrections on every response that ends a review, a
+practice replay only from the result screen, and `review/abandon` kept for
+leaving with a new `review/give-up`
+([App & Practice record](topics/app-practice/app-practice.md#review-replays-and-leaving)).
+
+`backend/practice_controller.py` now holds the review rule: `submit_move`
+keeps each move's wrong attempts, never returns the expected move, and ends
+the review as Again on a second miss or when the mistakes exceed the limit;
+`give_up_review`, `replay_review` and `abandon_review` serve "I don't
+remember", the practice replay and leaving (Again with a pending miss,
+discarded otherwise). Every ending response carries `corrections`. A replay
+writes its completion with no grade and changes no schedule; review history
+and route turns skip such rows. `MLController.grade_review` grades without
+scheduling. In the browser, `LessonPage.tsx` drops the hints and the relearn
+prompt, adds the I don't remember button, the corrections and Play it again
+as practice on the result card, and leaves a running review on Back and when
+the page goes away; `grading.ts` explains each end reason, and the Repeating
+page's introduction states the rule. The terminal demo stops at an
+over-limit end. Part-way lines are not built (they need W2); sections 3 to 5
+of the Session Grading record and the pages that explain the hints are not
+yet rewritten. The App & Practice, Session Grading and system-architecture
+records, the project context, the redesign plan's W4 row and `OPEN.md`
+state it.
+
+Checked: `python -m unittest discover -s backend/tests -t .` in
+`.build/app-env` (98 tests, 12 new in `test_review_flow.py`); `npm run
+typecheck`, `npm test` (20 pass) and `npm run build`; the terminal demo on
+copies of the demo database graded Easy, Good, Hard and Again. In the
+browser (Vite dev server on a scratch copy of the database) a double miss,
+an over-limit end, I don't remember, a finished review with one miss
+(Hard), a practice replay that left the history at one Again, and leaving
+with a pending miss (saved Again) each showed as described. That check
+found that React's development double mount left the review at once; the
+fix keeps the mounted flag in a ref.
+
+## 2026-12-09 Hand off the review flow and the Repeating screen
+
+The owner asked whether an agent in a new chat would have the context for
+steps 4 and 5, then asked to write the handoff into the record. The
+Session Grading record gains
+[section 11.10](topics/session-grading/session-grading.md#1110-handoff-for-the-review-flow-and-the-repeating-screen):
+the deliverable and completion condition, why both steps land together,
+what exists already, three choices left for the owner (the corrections
+contract, what counts as a replay in the same session, the leaving
+endpoint), what is out of scope, the records and pages to update, and the
+conditions found on this machine. `OPEN.md` routes to it. No code changed.
+
+Checked: docs build with `--check` and `--check-reader`, and `lint
+--strict`.
+
 ## 2026-12-09 Simulate and evaluate by the revised rule
 
 Step 3 of the [accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),

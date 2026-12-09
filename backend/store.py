@@ -353,6 +353,7 @@ def repertoire_rows(db, player_id):
     for row in db.execute(
         """SELECT line_id, occurred_at, fsrs_rating, side FROM practice_events
            WHERE player_id = ? AND event_type = 'session_completed' AND mode = 'repeating'
+             AND fsrs_rating IS NOT NULL   -- a practice replay has no grade and is not a review
            ORDER BY event_id""",
         (player_id,),
     ):

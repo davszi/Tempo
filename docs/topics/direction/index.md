@@ -221,7 +221,7 @@ The app and the simulator now start a line's memory in different ways, as [Figur
 
 ### Hints and the player's choice of line in Repeating {#repeating}
 
-The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player tries again ([Learning and Repeating](learning-and-repeating.html)). The app departs from it twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And after each mistake in Repeating the app shows the expected move as an arrow, up to four times; a fifth mistake ends the review, which counts as Again, and offers relearning. One guard exists since 2026-11-17: a line that has not had its first review cannot be reviewed early and goes to practice without hints instead.
+The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player tries again ([Learning and Repeating](learning-and-repeating.html)). The app departs from it twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And until 2026-12-09, after each mistake in Repeating the app showed the expected move as an arrow, up to four times; since then it shows none, as the owner decided. One guard exists since 2026-11-17: a line that has not had its first review cannot be reviewed early and goes to practice without hints instead.
 
 The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-options).
 
@@ -242,7 +242,7 @@ The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-o
 
 <div class="dr-kns">
 <div class="is-known"><span>Known</span><p>Both departures are in the source. No record supersedes the settled rules. The backlog's request for direct review access conflicts with them too (<a href="docs.open.product-backlog.md.html#5-repertoire-access">product backlog 5</a>).</p></div>
-<div class="is-unknown"><span>Not known</span><p>The owner's choice on line selection. Hints were answered on 2026-12-09: Repeating will have none, with one unaided retry per move, and the change is not built yet (<a href="session-grading-record.html#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented">session grading 11</a>). The current grading rule does not depend on it: mistaken moves are not timed, so copying a hint does not change the time per move (<a href="session-grading-record.html#41-hints-after-mistakes">session grading 4.1</a>).</p></div>
+<div class="is-unknown"><span>Not known</span><p>The owner's choice on line selection. Hints were answered on 2026-12-09: Repeating has none, with one unaided retry per move, built on 2026-12-09 (<a href="session-grading-record.html#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented">session grading 11</a>). The current grading rule does not depend on it: mistaken moves are not timed, so copying a hint does not change the time per move (<a href="session-grading-record.html#41-hints-after-mistakes">session grading 4.1</a>).</p></div>
 <div class="is-settle"><span>What would settle it</span><p>The owner's decision; then the source change it implies and new acceptance checks for reviews.</p></div>
 </div>
 

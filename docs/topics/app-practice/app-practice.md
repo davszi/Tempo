@@ -16,7 +16,7 @@ awaits team feedback before adoption.
 
 The React application in `frontend/` uses the Python HTTP API in `backend/web.py`. It loads the SQLite opening catalog and browser player's repertoire, starts Learning and Repeating sessions, submits moves, and shows the saved schedule and review history. This describes source at `788e06039dd2869b23261dd80ea8fc49367ab33c`, inspected on 2026-11-15; it does not settle product choices left open in [project context](../../PROJECT_CONTEXT.md).
 
-The browser currently lets the player choose a review line and, since `42a6810`, shows the expected move as an arrow after each of the first four mistakes in a review. Both behaviors conflict with the settled Repeating contract. [Unresolved Repeating behavior](#unresolved-repeating-behavior) records the differences and decision needed.
+The browser currently lets the player choose a review line, which conflicts with the settled Repeating contract; [unresolved Repeating behavior](#unresolved-repeating-behavior) records the difference and the decision needed. Since 2026-12-09 a review shows no hints: a wrong move gets one unaided retry, and the missed moves are shown after the review ([Session Grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)).
 
 ## Scope and ownership
 
@@ -63,7 +63,7 @@ rule; the API and saved lesson progress still store half-move indices
 - **Dashboard:** due-review actions, unfinished lessons, and a selectable 30-day schedule with overdue lines grouped into today. It displays saved due dates; it does not simulate future reviews or refitting.
 - **Learning:** search by family, variation or ECO code; filter White, Black or all families; open a family to select a learnable variation. Family previews use a shortest catalog line. Only leaf lines can start Learning; [opening catalog structure](../catalog-data/catalog-data.md) owns that rule and distinguishing labels for same-name lines.
 - **Lesson:** the browser automatically uses the family's side. Learning shows an arrow and move notation, accepts click, keyboard and drag interactions, offers promotion pieces, and shows the opponent's reply together with a correct move. Wrong moves leave the position unchanged. Completion marks the line learned and refreshes repertoire data. Related variations are ranked by shared opening plies, then length; the next suggestion is the first unlearned line in that order.
-- **Repeating:** the main Start review action asks the planner for a due line. The browser selects its family's side automatically. Per-line Review and Practise actions also start a chosen repertoire line, including a first review before it is due. Since `42a6810`, each of the first four mistakes reveals the expected move with an arrow, and only that move is accepted until it is played; illegal moves are ignored. A fifth mistake ends the review with a prompt whose only action is Learn this line again, which closes the review as Again before starting Learning. The backend accepts early closure after any recorded mistake; the browser offers it after the fifth. The Repeating page's introduction states the four-hint limit.
+- **Repeating:** the main Start review action asks the planner for a due line. The browser selects its family's side automatically. Per-line Review and Practise actions also start a chosen repertoire line, including a first review before it is due. Since 2026-12-09 the review shows no hint ([Session Grading record, section 11.2](../session-grading/session-grading.md#112-review-behaviour)): a wrong move shakes the board, is taken back and leaves one more unaided try ("Not this move. One more try."); illegal moves are ignored. A second wrong attempt on the same move, the I don't remember button beside the board, or a mistake over the line's limit ends the review at once as Again. The result card then shows the grade, its reason, each missed move with the right move and, after an early end, the untested rest of the line. Its Play it again as practice action replays the same review as practice ([replays](#review-replays-and-leaving)); after an Again it also offers Learn this line again. The Repeating page's introduction states this rule.
 - **Repertoire:** since 2026-11-17, a grid of the opening families the player has started (a learned line or an unfinished local lesson), in the Learning page's card style: the family's preview board, lines learned out of the family's learnable lines, the weakest current chance to pass, and due, in-progress or next-test chips. Tabs filter families (all, with a due line, all learned lines fresh, with a lesson in progress); search covers family, line names and ECO; side chips filter White or Black. Families with due lines come first, then the soonest next review. Opening a family (`#/repertoire/<encoded family name>`) shows a page laid out like the Learning family page: its line list puts learned lines first (most urgent first, each with its pass-chance bar, "% chance to pass now" and due chip), then lessons in progress, then the family's other lines. The selected item's panel shows, for a learned line, the memory status, Review now or Practise early, Learn again, board, moves, learned/last/next review dates, memory strength and review history; for a lesson, its progress with Continue and Start over; for any other line, Start learning.
 - **Settings:** nine themes and six recoloured Lichess piece sets, with credits. Desktop navigation has a Settings control; mobile navigation includes Settings directly. The current shell has no mobile drawer.
 
@@ -108,11 +108,15 @@ replacing only `tempo-player` leaves them in that browser. No storage-event
 listener synchronizes open tabs. These are inspected code boundaries, not
 tested corruption or multi-tab behavior.
 
-Lesson Back clears the browser session reference and navigates away without
-calling a backend cancellation endpoint. Shell navigation also leaves the
-backend session open. A later start replaces it. Completion and explicit
-early review closure delete the active backend session; ordinary abandonment
-keeps any attempted-move events but creates no completion or schedule update.
+Lesson Back clears the browser session reference and navigates away. For a
+running Repeating review it first calls `review/abandon` and waits for the
+answer; leaving the page in other ways (shell navigation, closing or
+reloading the tab) sends the same request with `keepalive` and does not wait
+([review replays and leaving](#review-replays-and-leaving)). A Learning
+session left this way stays open in the backend until a later start replaces
+it. Completion, an ended review and a left review delete the active backend
+session; leaving Learning keeps any attempted-move events but creates no
+completion or schedule update.
 There is no endpoint to enumerate or recover active sessions, and no durable
 review resume. Process restart loses them. Session and elapsed-time mechanics
 are owned by [System Architecture](../system-architecture/system-architecture.md#session-and-transaction-boundaries).
@@ -158,10 +162,17 @@ are defined in its schema (`store.py:39–64`).
   `last_reviewed_at` and `next_review_at` (`MLController.complete_review`,
   `ml_controller.py:42–63`). Both then write one `session_completed` row, with
   the grade for a review.
-- **Early close.** Choosing Learn this line again after a review mistake calls
-  `abandon_review` (`practice_controller.py:108–129`): it saves Again, updates
-  the schedule and writes `session_completed` before deleting the session.
-- **Leaving.** Rows already written stay. Nothing else is written: no
+- **Early end of a review.** A second miss on one move, I don't remember or a
+  mistake over the limit grades the review Again at once in the same way
+  (`PracticeController._end_review`), with `MLController.complete_review`.
+- **Practice replay.** A review replayed from the result screen writes its
+  `move_attempted` rows and a `session_completed` row with `fsrs_rating` NULL,
+  and changes no schedule. Review history and the count that picks a line's
+  next move order skip rows without a grade.
+- **Leaving a review.** `abandon_review` saves Again, updates the schedule and
+  writes `session_completed` when a wrong attempt waits for its retry;
+  otherwise, and for a practice replay, it writes nothing more.
+- **Leaving Learning.** Rows already written stay. Nothing else is written: no
   `session_completed` row and no schedule change.
 
 A worked example on the human page uses the learnable catalog line 2446,
@@ -211,19 +222,14 @@ attempt from being submitted.
 
 A correct response that includes the opponent's reply shows the position
 after that reply at once; the 450 ms Learning reply delay of the `c12eb50`
-rebuild was removed in `41f1cb0`. Review hints and the relearn prompt are
-local lesson state (`REVIEW_HINT_LIMIT = 4`, `LessonPage.tsx:14,35,110–121`).
-The backend returns `expected_move` after every wrong Repeating attempt
-(`practice_controller.py:243–246`) and grades from persisted attempts. After
-each of the first four mistakes in a review the browser draws that move as an
-arrow and accepts only that move until it is played, so each hint belongs to a
-different move. The count covers the whole review, not one move. The fifth
-mistake ends play with a prompt whose only action is Learn this line again
-(`LessonPage.tsx:214–219`); it first closes the review as Again through
-`review/abandon`, then starts Learning. Learning without hints (“Practise
-without hints”) reveals the move after a mistake in the same way, with no
-limit. UI copy such as “Recall without hints” does not override these
-implemented behaviors.
+rebuild was removed in `41f1cb0`. In Repeating the backend holds the rule
+(`PracticeController.submit_move`): it keeps each move's wrong attempts,
+never names the expected move while the review runs, and ends the review on
+a second wrong attempt at one move or when the review's mistakes exceed
+`mistake_limit(M)`. The browser keeps only display state (the mistake count
+and whether a retry is pending) and draws the corrections it receives at the
+end. Learning without hints (“Practise without hints”) still reveals the move
+after a mistake as an arrow and accepts only that move, with no limit.
 
 ## HTTP interface
 
@@ -237,11 +243,23 @@ implemented behaviors.
 | `POST /api/review` | None | Planner-selected session awaiting side, or `learn_first` / `none_due`; `start_repeating` |
 | `POST /api/review/side` | `session_id`, `side` | Select White, Black or Both for a waiting review; `choose_review_side` |
 | `POST /api/review/line` | `line_id` | Chosen learned-line review from family side; `start_review_line`; see the unresolved deviation below |
-| `POST /api/review/abandon` | `session_id` | Close a running review with a recorded mistake, save Again and reschedule; `abandon_review` |
-| `POST /api/move` | `session_id`, `move_index`, `move_uci` | Correctness and updated session; completion may include `fsrs_rating` and `grading` (grade, `ended`, `moves`, `mistakes`, `limit`, `mean_ms`, `band`); a wrong review move includes `expected_move`; `submit_move` |
+| `POST /api/review/abandon` | `session_id` | Leave a running review: `closed` with `fsrs_rating` Again when a wrong attempt waits for its retry, else `discarded` with no grade; a practice replay is always discarded; `abandon_review` |
+| `POST /api/review/give-up` | `session_id` | "I don't remember": end the running review as Again with `ended` `gave_up`; the ended-review session response; `give_up_review` |
+| `POST /api/review/replay` | `session_id` of the review that just ended | Start a practice replay of it, same move order and side; `practice` true; `replay_review` |
+| `POST /api/move` | `session_id`, `move_index`, `move_uci` | Correctness and updated session. A Repeating response that ends the review (finished, second miss or over the limit) is the ended-review session response; `submit_move` |
 | `POST /api/repertoire` | None | Server `now`, top-level `target_recall` (the 0.9 pass-chance target), `retry_chance` (since 2026-12-09), forgetting-curve `decay`, learned lines with dates, stability, current per-move recall, the line's `moves` `M`, `mistake_limit` `L(M)` and `pass_chance` `p_pass(R, M)`, and completed review history with each review's side; `repertoire` |
 
-Session responses contain status, session and line IDs, name, mode, side, available sides, move index, total plies, played moves, a Learning-only `hint` and `route`: in Repeating, the name of the stored route whose move order the review plays, else null ([catalog rebuild, section 5](../../open/catalog-rebuild.md#5-proposed-schema-additions)); the review-complete card names it. The move index is zero-based across the full line. The browser chooses a side after a planner response before opening the board. Both-side sessions advance one ply; single-side sessions include the opponent reply automatically.
+Session responses contain status, session and line IDs, name, mode, side, available sides, move index, total plies, played moves, a Learning-only `hint`, `practice` (true for a replay) and `route`: in Repeating, the name of the stored route whose move order the review plays, else null ([catalog rebuild, section 5](../../open/catalog-rebuild.md#5-proposed-schema-additions)); the review-complete card names it. The move index is zero-based across the full line.
+
+The ended-review session response has status `complete`, played moves up to
+where the review stopped, `fsrs_rating` (null for a practice replay),
+`grading` (grade, `ended`, `moves`, `mistakes`, `limit`, `mean_ms`, `band`)
+and `corrections`: `moves`, the move order played in UCI; `missed`, one
+entry per missed move with `move_index`, `played` (its wrong attempts in UCI,
+empty for a move given up on) and `expected`; and `ended_at`, the move index
+the review stopped at, or null when it was finished. The untested rest is
+`moves` after `ended_at`. This contract was chosen by the owner on 2026-12-09
+([review replays and leaving](#review-replays-and-leaving)). The browser chooses a side after a planner response before opening the board. Both-side sessions advance one ply; single-side sessions include the opponent reply automatically.
 
 The handler returns JSON errors: 400 for missing/invalid request fields and controller validation failures, 404 for unknown routes or missing lines and sessions. Browser requests use relative `/api/` paths. Vite development and preview proxy them to `http://127.0.0.1:8000`; the Python server can also serve built `frontend/dist`. There is no HTTPS termination or authentication layer in this local server.
 
@@ -265,7 +283,8 @@ delegate to Python's static-file handler; its errors need not be JSON.
 | Side unavailable for line, or choosing side twice | 400, `This line cannot be played from the selected side` / `The review is not waiting for a side` |
 | Wrong/stale move index or no side yet | 400, `The move does not belong to the current position` |
 | Bad nonzero resume position | 400, `The saved position does not belong to this line and side` (or a caught type error before that check) |
-| Early close outside running Repeating, or without a recorded mistake | 400, `Only a running review can be closed early` / `Only a review with a mistake can be closed early` |
+| Leaving a session that is not a review, or giving up a review with no side yet | 400, `Only a running review can be left` / `Only a running review can be given up` |
+| Replay of anything but this player's review that just ended | 404, `Only the review that just ended can be played again` |
 
 Field presence is stronger than field-type validation: there is no common
 schema requiring integer `line_id`/`move_index` or string UCI. SQLite binding,
@@ -315,7 +334,7 @@ are owned by [System Architecture](../system-architecture/system-architecture.md
 Source first checked at `788e060` and rechecked at `54c6d0c` on 2026-11-25 shows two deviations:
 
 - **Line selection:** `PracticeController.start_review_line` (`backend/practice_controller.py:88–106`) and `/api/review/line` allow a player to choose a learned line. The Review or Practise button on dashboard line cards (`MemCard`, `frontend/src/components/common.tsx:76`), the Review button on review-queue rows (`MemRow`, `common.tsx:87`), Review without hints on the family page (`FamilyPage.tsx:54`) and Review now or Practise early on the repertoire page (`RepertoirePage.tsx:216`) call this path. Before a line's first review is due, the browser runs Learning without hints instead, which leaves the schedule alone (`App.tsx:143–149`). A chosen-line review of a line that has had its first review is graded and reschedules the line. Only the normal Start review action records a planner suggestion through `MLController.suggest`.
-- **Hints:** `PracticeController.submit_move` (`backend/practice_controller.py:243–246`) returns the expected move after a wrong Repeating attempt. `LessonPage` (`frontend/src/components/LessonPage.tsx:14,35,110–121`) draws it as an arrow after each of the first four mistakes in a review and ends the review at the fifth, as [board input and feedback](#board-input-and-feedback) describes. The settled contract says no hints and no arrows.
+- **Hints (resolved; the code before 2026-12-09):** `PracticeController.submit_move` (`backend/practice_controller.py:243–246`) returned the expected move after a wrong Repeating attempt. `LessonPage` (`frontend/src/components/LessonPage.tsx:14,35,110–121`) drew it as an arrow after each of the first four mistakes in a review and ended the review at the fifth, as [board input and feedback](#board-input-and-feedback) described then. The settled contract says no hints and no arrows.
 
 Options:
 
@@ -325,7 +344,31 @@ Options:
 
 Recommendation: restore the settled contract unless the user explicitly chooses revised behavior. No source change is made by this documentation pass. The implementation decision and any changed review acceptance checks wait on that answer; no inspected record explicitly supersedes the settled contract. The product to-do requesting direct Repeating access is also in conflict and must be resolved with it.
 
-**Hints answered on 2026-12-09, not implemented.** The owner accepted Repeating without hints: one unaided retry per move, Again on a second miss or on an "I don't remember" button, and the missed moves shown only after the review ([Session Grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)). The browser still shows the four hints until that lands. Line selection is not decided by it and stays open.
+**Hints answered on 2026-12-09 and implemented the same day.** The owner accepted Repeating without hints: one unaided retry per move, Again on a second miss or on an "I don't remember" button, and the missed moves shown only after the review ([Session Grading record, section 11](../session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented)). The review flow and the Repeating screen follow it since 2026-12-09; the hints bullet above describes the code before that. Line selection is not decided by it and stays open.
+
+### Review replays and leaving
+
+On 2026-12-09 the owner chose, in chat, the three points the Session Grading
+record's handoff left open (section 11.10). Each was offered with an
+alternative and the agent's recommendation; the owner chose the
+recommendation each time:
+
+- **Corrections contract.** "On every ending response": whichever response
+  ends a review carries `corrections`, rather than a separate request after
+  the end. The backend would otherwise have to keep the ended session.
+- **What a replay is.** "From the result screen": only a replay started with
+  Play it again on the result screen of the review that just ended is
+  practice (`POST /api/review/replay`). Any other review is graded, also a
+  second review of the line the same day. The alternative, any review of a
+  line already graded that local day, was not chosen: with the 0.9 target an
+  Again can come due again the same day, and that due review would then
+  never be graded. Known weakness: the backend remembers only each player's
+  last ended review in the app process, so a restart loses the replay.
+- **Leaving.** "Keep abandon + add give-up": `POST /api/review/abandon`
+  keeps its name and serves leaving (Again with a pending miss, discarded
+  otherwise), and `POST /api/review/give-up` serves the I don't remember
+  button. Known weakness, from section 11.9: leaving after a corrected miss
+  discards the review, so a player can avoid a Hard grade by leaving.
 
 ## Structure
 
@@ -432,8 +475,9 @@ is out of date. `docs/figures/manifest.json` lists the piece files as `chess-pie
 boards are drawings of the implemented rules, not captures of the running app
 and not measurements.
 
-Numeric ledger: 04:00 local time is the first-review rule; four hints and the
-fifth mistake are `REVIEW_HINT_LIMIT = 4`; 8 half-moves, 4 White moves and
+Numeric ledger: 04:00 local time is the first-review rule; until 2026-12-09
+four hints and the fifth mistake were `REVIEW_HINT_LIMIT = 4`, removed with
+the hints; 8 half-moves, 4 White moves and
 `move_index` 0, 2, 4 and 6 belong to line 2446; 30 days is the implemented
 display horizon, 5 px is a drag threshold, and 60,000 ms is the browser clock
 refresh. They are source constants or catalog facts, not measured latency or
