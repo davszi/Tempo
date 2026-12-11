@@ -2,6 +2,28 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-11 Run the review-load experiment
+
+[The review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results)
+ran from `52fc869` on the owner's laptop in 26 min 40 s (attempt 2; attempt
+1 was stopped after a minute to try the cluster, which did not answer from
+outside the university network). In the simulation a lower target saves
+reviews only on lines under about a month old and costs more on older ones:
+over a year, target 0.8 needs 11.8% and 14.8% more reviews than shipped
+(two seeds) and lowers readiness by 4.5 and 4.6 points; one more allowed
+mistake on lines of 13 or more moves changes almost nothing, since those
+lines carry about 4% of the reviews; the refit weights change the load by
+−2.2% to +2.6% and cost about half a point of readiness; the app predicts
+too low a pass chance for every archetype, the diligent most. The findings
+are exploratory. The 1.5 GB of daily data stays outside Git on the owner's
+laptop, by the owner's choice; it is rebuilt from the pin in about 27
+minutes and checked against the manifest.
+
+Checked: `sha256sum -c` on the manifest (240 files OK); 118 tests passed
+in the run; every figure inspected; the record's numbers against
+`results/tables.md`; `docsite.py check`. Commit hash assigned by its
+landing commit.
+
 ## 2026-12-10 Plan the review-load experiment and run players under the app's scheduler
 
 [The review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md)

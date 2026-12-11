@@ -1,9 +1,88 @@
 # Review load under the app's own scheduler (2026-12-10)
 
-**Status: planned and built, not run.** The ML owner agreed to run it on
-2026-12-10. Its design was changed after a full run of an earlier version
-was seen in an independent review (section "Changes after seeing a run"), so
-its findings are exploratory.
+**Status: run on 2026-12-11 (attempt 2), results below; exploratory.** Its
+design was changed after a full run of an earlier version was seen in an
+independent review (section "Changes after seeing a run"), so its findings
+need fresh evidence before a decision rests on them. The 1.5 GB of daily
+data the results are computed from stays outside Git, by the owner's choice
+(section "Run output").
+
+## Results
+
+Attempt 2, source pin `52fc869`; every number below is from
+`results/tables.md` (true r2 = 0.5, no daily budget, random session time,
+unless stated; intervals are 95% bootstrap intervals over the 300 players).
+Changes against shipped are the same players under the shipped arm.
+
+1. **A lower target saves reviews only while lines are young, and costs
+   more later.** By the age of a line (figure 7), target-0.8 reviews a line
+   20.9% and 19.6% less often in its first 30 days (seeds 20261111 and
+   20261121), about as often at 30–89 days (−3.9% and −0.7%), and 17.2% and
+   19.9% more often at 90–179 days; target-0.85 does the same at about half
+   the size (−12.7% and −13.1%; then +9.2% and +11.3%). More of the lower
+   target's reviews fail (pass at later reviews 72.3% and 70.9% against
+   80.9% and 79.6% for shipped), and a failed review starts the line again
+   at short intervals. Over a year with one repertoire the lower targets
+   cost more reviews in total: +11.8% and +14.8% for target-0.8, +3.5% and
+   +6.3% for target-0.85 (figure 1). In 30-day blocks the change for
+   target-0.8 goes from −20.5% in days 0–29 to +73.8% in days 330–359 (seed
+   20261111; figure 6).
+2. **And they always cost readiness.** Target-0.8 lowers readiness by 4.5
+   and 4.6 points over the run (from 94.3% and 94.1%), target-0.85 by 2.1
+   and 2.2, at every line age (figure 7, right).
+3. **Neither holds only in this world.** Across the six worlds (figure 2;
+   the comparison table), target-0.8 costs 3.0 to 6.0 points of readiness
+   everywhere; its change in total reviews runs from +0.8% (r2 = 0.7) to
+   +14.8%, never a saving whose interval excludes zero. It costs most
+   readiness at r2 = 0.3 (−5.8 to −6.0 points) and least at 0.7 (−3.0 to
+   −3.2); its extra reviews are similar at 0.3 and 0.5 (+11.1% to +14.8%)
+   and smallest at 0.7 (+0.8% to +6.5%).
+4. **One more mistake on long lines changes almost nothing.** Limit-plus-one
+   moves total reviews by −1.0% to +1.0% and readiness by less than 0.1
+   point in every world. Lines of 13 or more moves carry 0.10 and 0.09 of
+   the shipped arm's 2.34 and 2.43 reviews per active day, about 4% (figure
+   5); most of the load is lines of 2–8 moves (1.55 and 1.62).
+5. **The refit weights change the load little and lower readiness by about
+   half a point.** On seed 20261121, whose players the refit never saw:
+   total reviews +0.1% (−2.4 to +2.7), readiness −0.5 points (−0.6 to
+   −0.4); in the six worlds −2.2% to +2.6% and −0.4 to −0.5 points. In the
+   first 30 days of a line it reviews 5.2% less often.
+6. **The app predicts too low a pass chance for every kind of player, the
+   refit less so.** Observed minus predicted pass at reviews after a line's
+   first, seed 20261121 (figure 3): shipped +6.2 (balanced), +6.1
+   (blitzer), +7.9 points (diligent); refit +4.6, +4.6 and +5.9. The
+   diligent players are under-predicted most under both weights, by 1.3 to
+   1.8 points more than the others. Seed 20261111, on which the refit was
+   fitted, gives the same picture (refit +4.7, +4.4, +6.2).
+7. **The daily budget hardly binds.** Under the player budget of 8–30
+   lines, it stops a session on 1.1% and 1.7% of active days for shipped,
+   and leaves 0.03 and 0.08 lines overdue per active day (figure 4).
+8. **When players practise matters less than expected.** With a fixed
+   session time per player the comparisons with shipped keep their sign and
+   size (for target-0.8, +12.0% and +12.5% reviews, −4.6 and −4.7 points),
+   though in the shipped arm pass at later reviews is 1.9 and 2.0 points
+   lower than with a time drawn each day (79.0% and 77.6%).
+
+How the interpretation developed: the plan expected a lower target to save
+load at some cost in readiness. The second review's run of an earlier
+version first showed the saving reversing with the window; this run shows
+why, by line age: the saving is real for young lines and is paid back with
+interest on old ones, as lapses at the lower target bring lines back to
+short intervals.
+
+Caveats: every result holds for the synthetic players' memory model, one
+memory per line; the whole-run totals hold for a player who keeps one
+repertoire for a year and learns it within about 52 days; the 180+ day age
+group depends on the horizon; two seeds of 300 players; exploratory, as the
+status says.
+
+What it informs: decision 1, the simulation gives no case for a lower
+target or one more mistake on long lines; decision 2, the refit weights
+would not change the load and would cost about half a point of readiness;
+decision 3, one set of global weights under-predicts every archetype in this
+simulation, the diligent most, so a single calibration offset would not fit
+all of them. Each needs fresh evidence, ideally people's data, before it
+decides anything.
 
 ## Question
 
@@ -455,10 +534,48 @@ Total before attempt 1: 0 attempts, 0 usable results, 1,189 lines of
 supporting code and 335 lines of tests, 0 s of run wall time, no GPU (CPU
 only), person's minutes not recorded.
 
+- Attempt 1, 2026-12-11, `run.sh` from `52fc869` on the owner's laptop,
+  started 10:12:59 UTC: stopped by the owner after about a minute, to move
+  the run to the university cluster; no run had finished. The cluster
+  (`cloud-201`) did not answer over SSH from outside the university network,
+  and the owner chose to run on the laptop. The partial output (four runs'
+  folders under `ml/data/review-load`, 20 MB, and `results/logs`, all
+  untracked) was deleted before attempt 2. Not usable.
+
+Total after attempt 1: 1 attempt, 0 usable results, 1,189 lines of
+supporting code and 335 lines of tests, about 1 min of run wall time, no
+GPU, person's minutes not recorded.
+
+- Attempt 2, 2026-12-11, `run.sh` from `52fc869` on the owner's laptop
+  (Apple silicon, macOS; numpy 2.5.4, pandas 3.1.1, matplotlib 3.11.2,
+  py-fsrs 6.3.2, `results/logs/versions.log`): 118 tests passed, all 120
+  runs, summary and seven figures; 14:51:26 to 15:18:06 UTC, 26 min 40 s
+  (`results/logs/wall-time.log`). `sha256sum -c` on
+  `dataset_MANIFEST.txt`: 240 files OK. Figures inspected: all readable,
+  none empty. Usable.
+
+Total after attempt 2: 2 attempts, 1 usable result, 1,189 lines of
+supporting code and 335 lines of tests, about 27 min 40 s of run wall time,
+no GPU (CPU only), person's minutes not recorded.
+
 ## Source pin
 
-To be written at the commit the run uses. `run.sh` refuses a commit that is
-not on `origin/main`, so the producing commit must be pushed before the run.
+`52fc869` on `main` (attempts 1 and 2), pushed before the run; `run.sh`
+refuses a commit that is not on `origin/main`, so the pin cannot be lost to
+a rebase.
+
+## Run output
+
+Tracked in this folder: `results/summary.json` (every measure of every
+run), `results/tables.md`, `results/figures/`, `results/logs/` (wall time,
+versions, tests, the list of runs and each run's log) and
+`dataset_MANIFEST.txt` (240 lines: `days.csv` and `clients.csv` of each
+run). Not tracked: the daily data itself, `ml/data/review-load/`, 1.5 GB,
+from which `summarise.py` computes everything. It is rebuilt from the pin
+by `run.sh` in about 27 minutes and checked against the manifest. On
+2026-12-11 the owner chose to keep it outside Git, on the owner's laptop at
+that path; if it is lost, it is rebuilt from the pin and checked with
+`sha256sum -c dataset_MANIFEST.txt`.
 
 ## Reproduction
 
