@@ -1,0 +1,30 @@
+reviews 37861
+       share   ideal   sched  elapsed    app   true  again
+cls                                                       
+<0.5   0.374   0.172   1.000    2.022  0.825  0.873  0.419
+0.5-1  0.100   0.721   1.000    2.007  0.933  0.952  0.161
+1-1.5  0.068   1.253   1.000    1.933  0.960  0.972  0.087
+>=1.5  0.459  15.148  15.573   16.568  0.962  0.970  0.098
+                                   n  elapsed    app  again
+cls   src                                                  
+<0.5  late>=1d, no skip         1184    2.092  0.817  0.453
+      served at due             1283    1.023  0.865  0.288
+      skipped a day             5637    2.817  0.797  0.522
+      waited <1d (time of day)  6061    1.480  0.843  0.345
+0.5-1 late>=1d, no skip          334    2.087  0.927  0.174
+      served at due              302    1.023  0.959  0.083
+      skipped a day             1457    2.787  0.917  0.216
+      waited <1d (time of day)  1678    1.490  0.945  0.126
+1-1.5 late>=1d, no skip          230    2.093  0.955  0.087
+      served at due              241    1.023  0.975  0.046
+      skipped a day              960    2.675  0.948  0.127
+      waited <1d (time of day)  1131    1.464  0.968  0.062
+>=1.5 late>=1d, no skip         1532   17.190  0.961  0.102
+      served at due             1531   15.707  0.967  0.075
+      skipped a day             6566   17.051  0.958  0.109
+      waited <1d (time of day)  7734   16.206  0.965  0.091
+late>=1 share 0.375  of which no skipped day 0.23090461105244633
+on time (late<1) share 0.625 ; of them waited >0.05 d: 0.8580909705782888
+moves 2-8: ideal<1.0 0.417  ideal<1.5 0.479
+moves 9-12: ideal<1.0 0.579  ideal<1.5 0.664
+moves 13-999: ideal<1.0 0.808  ideal<1.5 0.837

@@ -2,6 +2,59 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-10 Plan the review-load experiment and run players under the app's scheduler
+
+[The review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md)
+asks how many reviews the app's scheduler asks of a player over 360 days,
+and what a target of 0.85 or 0.8, one more allowed mistake on lines of 13
+or more moves, or the 2026-12-09 refit weights save and cost in readiness,
+in worlds where the true retry chance is 0.3, 0.5 or 0.7 while the app
+assumes 0.5, with and without a daily budget, and with a session time new
+each day or fixed per player. A new practice policy,
+`tempo_ml/simulator/app_load.py`, runs the synthetic players under the
+app's own `MLEngine`, loaded from `backend/ml_engine.py`, and writes daily
+load, overdue lines, readiness and the pass chance the app predicted. The
+players' retry chance and mistake limit become settings with the old values
+as defaults; under a changed limit their hidden memory still updates with
+the shipped-limit grade. The record, config, run, summary and probe scripts
+are in the experiment's folder; nothing has run yet. The ML guide and the
+synthetic-clients record ("App-scheduler policy") describe the module; the
+capability map lists it, kept in the package by the owner's decision of
+2026-12-10.
+
+Two independent reviews shaped the design. A probe showed that the app's
+scheduler meets its target where it can: reviews under a day after their
+due time whose target interval had been at least 1.5 days fail 9.0% of the
+time, near the 10% the target allows. Most others come back later than the
+target asks, because py-fsrs schedules whole days of at least one and
+because a player's next session may start earlier in the day than the line
+fell due; reviews under a day late with a shorter target interval failed
+27.1%, and reviews a day or more late 28.5%. The second review ran an
+earlier version in full and found that which days are measured decides
+whether a target of 0.8 saves or costs reviews; the measures now cover the
+whole run, 30-day blocks and each player against the shipped arm, the
+horizon is 360 days, and the record says these changes came after seeing a
+run, so its findings will be exploratory. A third review, which ran the
+whole experiment, found that py-fsrs's interval fuzz was shared by all
+players in turn, so an arm that could not affect a player still changed its
+reviews by several percent; each player now has its own fuzz stream. It
+also found that one horizon still sets the sign of a target's saving, so
+the record adds reviews and readiness by the age of a line, and that the
+refit weights were fitted on seed 20261111's players, so the refit is read
+from seed 20261121. A fourth review of those fixes found that the pairing test
+could not detect the shared fuzz, and that the measures decision 1 rests on
+were not compared player by player; both are fixed, and a full-scale run in
+a scratch folder (120 runs, about 26 minutes) completed with every figure
+readable and the unaffected players identical across arms.
+
+Checked: the ML suite (118 passed), including a test that the policy's due
+dates equal `MLEngine`'s own and fail when the target differs; the
+2026-12-09 datasets regenerate byte-identical with the defaults; a test
+that an arm unable to change a player leaves that player's days identical;
+a dry run of the whole pipeline on a reduced config, its seven figures
+inspected;
+`docsite.py check`. Commit hash assigned by its landing commit.
+
 ## 2026-12-09 Record the second refit run and the checks across seeds
 
 Attempt 2 of

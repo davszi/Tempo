@@ -1,0 +1,1 @@
+players 300; whole repertoire learned by: median day 18, latest day 52, never 0
