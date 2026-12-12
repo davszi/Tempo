@@ -53,3 +53,20 @@ test("the history keeps the last 20 cards", () => {
   assert.equal(pastCard(1).lineId, 124);
   assert.equal(pastCard(20).lineId, 105);
 });
+
+test("with nothing else due, the next early review is the opening due soonest", async () => {
+  const { nextEarlyLine } = await import("../src/lib/reviewQueue.ts");
+  const upcoming = [line(5, -30), line(4, -10), line(6, -2)];
+  assert.equal(nextEarlyLine(upcoming, NOW, null, [], []), 6);
+  assert.equal(nextEarlyLine(upcoming, NOW, 6, [], []), 4);
+  // due openings are never offered as early ones
+  assert.equal(nextEarlyLine([line(1, 30), line(4, -10)], NOW, null, [], []), 4);
+});
+
+test("early reviews put skipped openings last and leave out ones reviewed this visit", async () => {
+  const { nextEarlyLine } = await import("../src/lib/reviewQueue.ts");
+  const upcoming = [line(5, -30), line(4, -10), line(6, -2)];
+  assert.equal(nextEarlyLine(upcoming, NOW, null, [6], []), 4);
+  assert.equal(nextEarlyLine(upcoming, NOW, null, [], [6, 4]), 5);
+  assert.equal(nextEarlyLine(upcoming, NOW, null, [], [4, 5, 6]), null);
+});
