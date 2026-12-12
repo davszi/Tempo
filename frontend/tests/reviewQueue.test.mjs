@@ -70,3 +70,10 @@ test("early reviews put skipped openings last and leave out ones reviewed this v
   assert.equal(nextEarlyLine(upcoming, NOW, null, [], [6, 4]), 5);
   assert.equal(nextEarlyLine(upcoming, NOW, null, [], [4, 5, 6]), null);
 });
+
+test("only reviewed cards count as reviewed this visit", async () => {
+  const { reviewedThisVisit } = await import("../src/lib/reviewQueue.ts");
+  const card = (lineId, status) => ({ lineId, status, title: "", side: "white", fen: "", grade: null, nextReviewAt: null });
+  assert.deepEqual(reviewedThisVisit([card(1, "skipped"), card(2, "reviewed"), card(3, "skipped")]), [2]);
+  assert.deepEqual(reviewedThisVisit([card(1, "skipped"), card(1, "reviewed")]), [1]);
+});

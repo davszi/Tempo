@@ -10,7 +10,7 @@ import { firstReviewWhen, isDue } from "../lib/memory";
 import { leaveReview, playerTimeZone, practiceRequest, type Corrections, type Grade, type OpeningLine, type RepertoireLine, type Session, type Side } from "../lib/practiceApi";
 import { usesSwipeFeed } from "../lib/platform";
 import { arrivedBySwipe, clearArrivedBySwipe, dragOffset, markArrivedBySwipe, swipeOutcome } from "../lib/swipe";
-import { forgetSkip, markSkipped, nextDueLine, nextEarlyLine, otherDueCount, pastCard, rememberCard, type PastCard } from "../lib/reviewQueue";
+import { forgetSkip, markSkipped, nextDueLine, nextEarlyLine, otherDueCount, pastCard, rememberCard, reviewedThisVisit, type PastCard } from "../lib/reviewQueue";
 import { playSound, savedSound } from "../lib/sound";
 import { PositionBar } from "./PositionBar";
 import { ChessBoard } from "./ChessBoard";
@@ -621,9 +621,12 @@ function PastReelCard({ card, lines, className = "", onReview, onExit, hasEarlie
   onReview?: (lineId: number) => void; onExit?: () => void; hasEarlier?: boolean;
 }) {
   const now = lines.find((item) => item.line_id === card.lineId);
-  const stillDue = card.status === "skipped" && !!now && isDue(now, Date.now());
+  // A skipped opening can be reviewed from its card, due or early, until it is reviewed in this visit.
+  const reviewedSince = card.status === "skipped" && reviewedThisVisit().includes(card.lineId);
+  const canReview = card.status === "skipped" && !reviewedSince && !!now;
+  const stillDue = canReview && isDue(now!, Date.now());
   const nextReview = card.nextReviewAt ?? now?.next_review_at ?? null;
-  const label = card.status === "reviewed" ? "REVIEWED" : stillDue ? "SKIPPED" : "REVIEWED SINCE";
+  const label = card.status === "reviewed" ? "REVIEWED" : reviewedSince ? "REVIEWED SINCE" : "SKIPPED";
   return <section className={`reel-card reel-past ${className}`} aria-hidden={onReview ? undefined : true}>
     {onExit && <div className="reel-top"><button className="back" onClick={onExit}><ArrowLeft size={16} /> Repeating</button>
       <span className="badge">Earlier</span></div>}
@@ -633,8 +636,9 @@ function PastReelCard({ card, lines, className = "", onReview, onExit, hasEarlie
     <div className="reel-past-result">
       {card.grade && <span className={`grade ${gradeClass[card.grade]}`}>{card.grade}</span>}
       <p className="muted">{stillDue ? "Skipped. It is still due and comes back after the others."
+        : canReview ? `Skipped. Not due until ${fmtDate(now!.next_review_at)}, but you can review it early.`
         : nextReview ? `Next review ${fmtDate(nextReview)}.` : "Saved."}</p>
-      {stillDue && onReview && <button className="btn primary" onClick={() => onReview(card.lineId)}><Play size={16} /> Review it now</button>}
+      {canReview && onReview && <button className="btn primary" onClick={() => onReview(card.lineId)}><Play size={16} /> Review it now</button>}
     </div>
     {onReview && <p className="swipe-hint"><ChevronUp size={16} /> Swipe up to go back{hasEarlier ? " · down for earlier" : ""}</p>}
   </section>;
