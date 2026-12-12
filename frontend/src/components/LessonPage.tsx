@@ -428,6 +428,10 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       <p className="muted">{title}</p>
       {session.route && <p className="muted small">Played in another move order: {session.route}</p>}
       <>
+        <div className={`grade-hero ${gradeClass[grade]}`} aria-hidden="true">
+          <b>{grade}</b>
+          <span>{after ? <>Next review <strong>{fmtDate(after.next_review_at)}</strong></> : "Saving…"}</span>
+        </div>
         <span className={`grade ${gradeClass[grade]}`}>{grade}</span>
         <p className="muted" style={{ margin: "12px 0 0", fontSize: 14 }}>{session.grading
           ? gradeExplanation(session.grading)
@@ -464,7 +468,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       {!learning && <button className="btn ghost full" style={{ marginBottom: 14 }} disabled={busy || !yourTurn} onClick={() => void giveUp()}>
         <CircleHelp size={16} /> I don't remember</button>}
       <h3 style={{ marginBottom: 10 }}>The line so far</h3>
-      <div className="moves">{game.history().map((move, index) => <span key={index} className="mv">{index % 2 === 0 && <small>{index / 2 + 1}.</small>}{move}</span>)}
+      <div className="moves line-strip" ref={(strip) => { if (strip) strip.scrollLeft = strip.scrollWidth; }}>{game.history().map((move, index) => <span key={index} className="mv">{index % 2 === 0 && <small>{index / 2 + 1}.</small>}{move}</span>)}
         {shown === 0 && <span className="muted small">No moves yet.</span>}</div>
       {learning && <><hr className="divider" /><span className="muted small">Progress is saved automatically.</span></>}
     </div>;

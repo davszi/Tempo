@@ -7,7 +7,7 @@ import { positionAt } from "../lib/learning";
 import type { OpeningLine, RepertoireLine } from "../lib/practiceApi";
 import type { LessonProgress } from "../lib/progress";
 import { ChessBoard } from "./ChessBoard";
-import { DueChip, LineTitle, Meter, MoveChips, SideDot, fmtDate, passText, plural, sideName } from "./common";
+import { DueChip, LoadingCards, LoadingRows, LineTitle, Meter, MoveChips, SideDot, fmtDate, passText, plural, sideName } from "./common";
 import { OpeningPreview } from "./LearnPage";
 
 const TABS = [
@@ -48,7 +48,7 @@ function RepertoireFamilies() {
   const lines = repertoire?.lines ?? [];
   const lessons: Lesson[] = Object.entries(progress).map(([id, saved]) => ({ line: lineById.get(Number(id)), saved }))
     .filter((item): item is Lesson => !!item.line);
-  if (!repertoire || !families.length) return <>{head}<div className="empty">Loading your repertoire…</div></>;
+  if (!repertoire || !families.length) return <>{head}<LoadingCards label="Loading your repertoire" /></>;
   if (!lines.length && !lessons.length) {
     return <>{head}<div className="card"><div className="steps">
       <div><span className="step-n">1</span><b>Learn a line</b><small>Follow the arrows in Learning mode.</small></div>
@@ -114,7 +114,7 @@ function RepertoireFamily({ name }: { name: string }) {
   if (!family || !repertoire) {
     return families.length && repertoire ? <div className="empty"><h3>Opening not found</h3>
       <button className="btn ghost" onClick={() => go("#/repertoire")}>Back to your repertoire</button></div>
-      : <div className="empty">Loading your repertoire…</div>;
+      : <LoadingRows label="Loading your repertoire" />;
   }
   const lessons: Lesson[] = Object.entries(progress).map(([id, saved]) => ({ line: lineById.get(Number(id)), saved }))
     .filter((item): item is Lesson => !!item.line);

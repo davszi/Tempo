@@ -4,7 +4,7 @@ import { useApp } from "../lib/app";
 import { linesByType, lineLabel, playerMoveCount, progressMoves } from "../lib/catalog";
 import { positionAt } from "../lib/learning";
 import { ChessBoard } from "./ChessBoard";
-import { LineTitle, MoveChips, SideDot, plural, sideName } from "./common";
+import { LineTitle, LoadingCards, MoveChips, SideDot, plural, sideName } from "./common";
 
 /** One opening family: the chosen line on a board on the left, every learnable variation on the right. */
 export function FamilyPage({ name }: { name: string }) {
@@ -16,7 +16,7 @@ export function FamilyPage({ name }: { name: string }) {
 
   if (!family) {
     return families.length ? <div className="empty"><h3>Opening not found</h3><button className="btn ghost" onClick={() => go("#/learn")}>Back to openings</button></div>
-      : <div className="empty">Loading openings…</div>;
+      : <LoadingCards label="Loading openings" count={2} />;
   }
   const matching = linesByType(family, selectedOpeningTypes);
   const lines = openingSort === "easy" ? [...matching].sort((a, b) => playerMoveCount(a) - playerMoveCount(b)) : matching;

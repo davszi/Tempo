@@ -2,7 +2,7 @@ import { BookOpen, Play } from "lucide-react";
 import { useApp } from "../lib/app";
 import { dayDiff, dayStart, dueAt, isDue } from "../lib/memory";
 import type { RepertoireLine } from "../lib/practiceApi";
-import { MemRow, fmtDate, plural } from "./common";
+import { LoadingRows, MemRow, fmtDate, plural } from "./common";
 
 /** Repeating mode: the review queue and what comes up next, as one timeline from now into the coming days. */
 export function ReviewPage() {
@@ -10,7 +10,7 @@ export function ReviewPage() {
   const lines = repertoire?.lines ?? [];
   const head = <header className="page-head"><p className="eyebrow">REPEATING MODE</p><h1>Recall without hints.</h1>
     <p className="lead">Play your side from memory. A wrong move gets one more try, with no hint. Missing a move twice, pressing I don't remember, or more mistakes than the line allows ends the review as Again. The moves you missed are shown when it ends.</p></header>;
-  if (!repertoire) return <>{head}<div className="empty">Loading your repertoire…</div></>;
+  if (!repertoire) return <>{head}<LoadingRows label="Loading your repertoire" /></>;
   if (!lines.length) return <>{head}<div className="empty"><h3>Your repertoire is empty</h3>Lines appear here automatically after you learn them.<br />
     <button className="btn primary" onClick={() => go("#/learn")}><BookOpen size={16} /> Learn your first line</button></div></>;
 

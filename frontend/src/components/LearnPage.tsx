@@ -7,7 +7,7 @@ import popularity from "../data/openingPopularity.json";
 import { positionAt } from "../lib/learning";
 import type { OpeningLine } from "../lib/practiceApi";
 import { ChessBoard } from "./ChessBoard";
-import { SideDot, plural, sideName } from "./common";
+import { LoadingCards, SideDot, plural, sideName } from "./common";
 
 // Sample counts from 825e9d8:ml/ml_1000bots/openings/family_side_evidence.csv.
 const popularityByFamily: Readonly<Partial<Record<string, number>>> = popularity;
@@ -143,11 +143,11 @@ export function LearnPage() {
       </div>
     </div>
     {catalog.length > 0 && <p className="result-count">{visibleCards.length} {side === "all" ? "" : `${sideName(side)} `}opening {visibleCards.length === 1 ? "family" : "families"} · {lineCount.toLocaleString()} lines to learn</p>}
-    {catalog.length === 0 ? <div className="empty">Loading openings…</div>
+    {catalog.length === 0 ? <LoadingCards label="Loading openings" />
       : visibleCards.length ? <div className="learning-sections">{sections.map(({ title, cards }) => (
         <section key={title ?? "popular"} aria-label={title ?? undefined}>
           {title && <h2 className="learning-tier-title">{title}</h2>}
-          <div className="fam-grid">{cards.map(({ family, lines, lineHits, learned, inProgress }) => {
+          <div className={`fam-grid${title ? " shelf" : ""}`}>{cards.map(({ family, lines, lineHits, learned, inProgress }) => {
             return <button key={family.name} className="fam" onClick={() => go(`#/family/${encodeURIComponent(family.name)}`)}
               onPointerEnter={(event) => { if (event.pointerType !== "touch") setHoveredFamily(family.name); }}
               onPointerLeave={() => setHoveredFamily(null)}>

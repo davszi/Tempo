@@ -91,3 +91,17 @@ export const finalPosition = (line: OpeningLine | RepertoireLine, ply?: number) 
   const moves = line.moves_uci.split(" ");
   return positionAt(moves, ply ?? moves.length);
 };
+
+/** Grey card shapes while openings load, in place of a "Loading…" line. */
+export function LoadingCards({ label, count = 6 }: { label: string; count?: number }) {
+  return <div className="skel-grid" role="status" aria-label={`${label}…`}>
+    {Array.from({ length: count }, (_, index) => <div key={index} className="skel-card" aria-hidden="true">
+      <i className="skel-board" /><i className="skel-line" /><i className="skel-line short" /></div>)}</div>;
+}
+
+/** Grey row shapes while the repertoire loads. */
+export function LoadingRows({ label, count = 4 }: { label: string; count?: number }) {
+  return <div className="skel-rows" role="status" aria-label={`${label}…`}>
+    {Array.from({ length: count }, (_, index) => <div key={index} className="skel-row" aria-hidden="true">
+      <i className="skel-dot" /><span><i className="skel-line" /><i className="skel-line short" /></span></div>)}</div>;
+}

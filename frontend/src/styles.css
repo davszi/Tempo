@@ -633,3 +633,84 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 /* The swipe feed: the board with its evaluation bar keeps the size the bare board had. */
 .reel-card .evaluated-board { flex: none; align-self: center; width: min(100%, max(240px, calc(100dvh - 380px))); }
 .reel-card .evaluated-board .board-frame { width: 100%; }
+
+/* Loading placeholders (all widths). */
+@keyframes skel-shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.skel-card { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.skel-rows { display: grid; gap: 10px; }
+.skel-row { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.skel-row > span { flex: 1; display: grid; gap: 8px; }
+.skel-board, .skel-line, .skel-dot { display: block; border-radius: 8px;
+  background: linear-gradient(90deg, var(--soft) 25%, var(--pale) 50%, var(--soft) 75%) 0 0 / 200% 100%; animation: skel-shine 1.3s linear infinite; }
+.skel-board { aspect-ratio: 1; border-radius: 10px; }
+.skel-line { height: 12px; }
+.skel-line.short { width: 55%; }
+.skel-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+
+/* The grade card after a review: on phones it replaces the small grade pill. */
+.grade-hero { display: none; }
+
+@media (max-width: 640px) {
+  /* 1. Opening sections as rows that scroll sideways. */
+  .fam-grid.shelf { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -14px; padding: 2px 14px 10px;
+    scrollbar-width: none; overscroll-behavior-x: contain; }
+  .fam-grid.shelf::-webkit-scrollbar { display: none; }
+  .learning-sections { grid-template-columns: minmax(0, 1fr); }
+  .learning-sections > section { min-width: 0; }
+  .fam-grid.shelf > .fam { flex: 0 0 min(42vw, 190px); scroll-snap-align: start; }
+  .fam-grid.shelf > .fam:hover { transform: none; }
+  .learning-sections { gap: 18px; }
+  .skel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  /* 2. Grade card. */
+  .grade-hero { display: grid; gap: 4px; justify-items: start; margin: 4px 0 2px; padding: 16px 18px; border-radius: 16px; color: #fff; }
+  .grade-hero b { font: 800 30px/1.1 "Manrope", sans-serif; letter-spacing: -.02em; }
+  .grade-hero span { font-size: 14px; opacity: .92; }
+  .grade-hero strong { font-weight: 800; }
+  .grade-hero + .grade { display: none; }
+
+  /* 3. The line so far as one row that scrolls sideways, newest move highlighted. */
+  .line-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .line-strip::-webkit-scrollbar { display: none; }
+  .line-strip .mv { flex: none; }
+  .line-strip .mv:last-child { background: var(--accent); color: var(--on-accent); }
+  .line-strip .mv:last-child small { color: inherit; opacity: .8; }
+
+  /* 6. Shorter intros: the bottom menu already says where you are. */
+  .page-head p.lead { display: none; }
+  .page-head { margin-bottom: 14px; }
+}
+
+/* 7. A pill behind the active bottom-menu icon. */
+@media (max-width: 860px) {
+  .bottom-nav button svg { box-sizing: content-box; padding: 3px 16px; border-radius: 999px; transition: background .15s; }
+  .bottom-nav button.on svg { background: var(--soft); }
+  .bottom-nav button.on { font-weight: 800; }
+}
+
+/* 8. Phones turned sideways: board on the left, the panel on the right. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .main { padding-top: 10px; }
+  .session { grid-template-columns: auto minmax(0, 1fr); gap: 16px; }
+  .session .board-col { width: min(calc(100dvh - 112px), 58vw); max-width: none; margin: 0; }
+  .session .board-col .feedback { margin-top: 4px; }
+  .back { margin-bottom: 2px; padding: 2px 0; }
+  .session-head { margin-bottom: 8px; }
+  .session-head h1 { font-size: 18px; }
+  .session-head .eyebrow { display: none; }
+  .bottom-nav { display: none !important; }
+  .main { padding-bottom: 16px; }
+  .reel-stage { height: 100dvh !important; }
+  .reel-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 14px; align-content: start; }
+  .reel-card > * { grid-column: 2; }
+  .reel-card > .evaluated-board, .reel-card > .board-frame { grid-column: 1; grid-row: 1 / span 8; width: calc(100dvh - 24px); align-self: start; }
+  .reel-card .reel-panel { max-height: calc(100dvh - 150px); }
+}
+
+/* 9. Touch screens: a clearer selected square and a lifted piece that shows above the finger. */
+@media (pointer: coarse) {
+  .sq.sel::after { box-shadow: inset 0 0 0 5px var(--accent); background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .sq.drop::after { box-shadow: inset 0 0 0 5px var(--arrow); background: color-mix(in srgb, var(--arrow) 22%, transparent); }
+  .drag-ghost { transform: translate(-50%, -95%) scale(1.45); }
+}

@@ -74,6 +74,9 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = appearance.theme;
     storeAppearance(appearance);
+    // The phone's status bar takes the page's colour, so the app looks native rather than like a browser tab.
+    const surface = getComputedStyle(document.documentElement).getPropertyValue("--surface").trim();
+    if (surface) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", surface);
   }, [appearance]);
   useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 60_000); return () => window.clearInterval(timer); }, []);
 
