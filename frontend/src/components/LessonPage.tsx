@@ -10,7 +10,7 @@ import { firstReviewWhen, isDue } from "../lib/memory";
 import { leaveReview, playerTimeZone, practiceRequest, type Corrections, type Grade, type OpeningLine, type RepertoireLine, type Session, type Side } from "../lib/practiceApi";
 import { isMobileApp } from "../lib/platform";
 import { arrivedBySwipe, clearArrivedBySwipe, dragOffset, markArrivedBySwipe, swipeOutcome } from "../lib/swipe";
-import { forgetSkip, markSkipped, nextDueLine, otherDueCount, pastCard, rememberCard, type PastCard } from "../lib/reviewQueue";
+import { forgetSkip, markSkipped, nextDueLine, nextEarlyLine, otherDueCount, pastCard, rememberCard, type PastCard } from "../lib/reviewQueue";
 import { playSound, savedSound } from "../lib/sound";
 import { PositionBar } from "./PositionBar";
 import { ChessBoard } from "./ChessBoard";
@@ -208,7 +208,10 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const canSwipe = feed && swipeState !== "leaving" && !busy && !pendingFinalMove
     && (!finished || reviewAfter !== undefined);
   const othersDue = otherDueCount(repertoire?.lines ?? [], Date.now(), session.line_id);
-  const nextId = feed ? nextDueLine(repertoire?.lines ?? [], Date.now(), session.line_id) : null;
+  // Due openings first; once none is left, the feed goes on into early reviews, the soonest due first.
+  const nextDue = feed ? nextDueLine(repertoire?.lines ?? [], Date.now(), session.line_id) : null;
+  const nextId = nextDue ?? (feed ? nextEarlyLine(repertoire?.lines ?? [], Date.now(), session.line_id) : null);
+  const nextIsEarly = nextDue == null && nextId != null;
   const upNext = nextId != null ? lineById.get(nextId) : undefined;
   useEffect(() => { if (finished && feed) forgetSkip(session.line_id); }, [finished, feed, session.line_id]);
 
@@ -255,7 +258,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
 
   async function goNext() {
     if (nextId == null) {
-      showToast(finished ? "All caught up. Nothing else is due right now." : "This is the only opening due right now.");
+      showToast(finished ? "That was the last opening in your repertoire." : "This is the only opening in your repertoire.");
       setSwipeY(0);
       return;
     }
@@ -481,7 +484,8 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
 
   if (feed) {
     const hint = othersDue === 0
-      ? (finished ? "All caught up. Nothing else is due right now." : "This is the only opening due right now.")
+      ? (nextIsEarly ? <><ChevronUp size={16} /> {finished ? "Nothing else is due · swipe up to review the next early" : "Swipe up to skip to an early review"}{earlier ? " · down for earlier" : ""}</>
+        : finished ? "All caught up. Nothing else is in your repertoire." : "This is the only opening in your repertoire.")
       : <><ChevronUp size={16} /> {finished ? "Swipe up for the next" : "Swipe up to skip"} · {othersDue} more due{earlier ? " · down for earlier" : ""}</>;
     return <div className="reel-stage" ref={stage} style={stageHeight ? { height: stageHeight } : undefined}>
       <div className={`reel-track${swipeState === "dragging" ? " dragging" : ""}`} style={swipeY ? { transform: `translateY(${swipeY}px)` } : undefined}
@@ -513,7 +517,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
             <div className="board-frame"><ChessBoard fen={game.fen()} flipped={side === "black"} mini /></div>
           </> : back > 1 && pastCard(back - 1) ? <PastPreview card={pastCard(back - 1)!} />
           : upNext ? <>
-            <p className="eyebrow">UP NEXT · {sideName(upNext.family_side)}</p>
+            <p className="eyebrow">{nextIsEarly ? "UP NEXT · EARLY REVIEW" : "UP NEXT"} · {sideName(upNext.family_side)}</p>
             <h1>{lineTitle(upNext)}</h1>
             <div className="board-frame"><ChessBoard fen={START_FEN} flipped={upNext.family_side === "black"} mini /></div>
           </> : <div className="reel-end"><Check size={28} /><h2>All caught up</h2><p className="muted">Nothing else is due right now.</p></div>}

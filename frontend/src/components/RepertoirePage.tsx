@@ -74,7 +74,7 @@ function RepertoireFamilies() {
   const current = TABS.find((item) => item[0] === tab)!;
 
   return <>{head}
-    <div className="seg" role="tablist" aria-label="Filter by status">{TABS.map(([id, label, dot]) =>
+    <div className="seg status-tabs" role="tablist" aria-label="Filter by status">{TABS.map(([id, label, dot]) =>
       <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>
         {dot && <span className="dot" style={{ background: dot }} />}{label}<span className="n">{counts[id]}</span></button>)}</div>
     <p className="tab-help">{current[3]}</p>
@@ -84,7 +84,7 @@ function RepertoireFamilies() {
       <div className="chips">{([["all", "All sides"], ["white", "White"], ["black", "Black"]] as const).map(([value, label]) =>
         <button key={value} className={`fchip ${side === value ? "on" : ""}`} onClick={() => setSide(value)}>{label}</button>)}</div>
     </div>
-    {shown.length ? <div className="fam-grid">{shown.map(({ family, learned, started: inProgress, due, weakest }) =>
+    {shown.length ? <div className="fam-grid rep-families">{shown.map(({ family, learned, started: inProgress, due, weakest }) =>
       <button key={family.name} className="fam" onClick={() => go(`#/repertoire/${encodeURIComponent(family.name)}`)}
         onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(family.name); }} onPointerLeave={() => setHovered(null)}>
         <OpeningPreview line={family.root} flipped={family.side === "black"} playing={hovered === family.name} />

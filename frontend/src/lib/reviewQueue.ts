@@ -27,6 +27,18 @@ export function nextDueLine(lines: QueueLine[], now: number, currentId: number |
   return due[0]?.line_id ?? null;
 }
 
+/**
+ * When nothing else is due, swiping on offers an early review: the opening due soonest, skipped ones last.
+ * Openings already reviewed in this visit are left out, so the feed does not go round in circles.
+ */
+export function nextEarlyLine(lines: QueueLine[], now: number, currentId: number | null,
+  skippedIds: readonly number[] = skipped, reviewedIds: readonly number[] = reviewedThisVisit()): number | null {
+  const order = (line: QueueLine) => skippedIds.indexOf(line.line_id);
+  const early = lines.filter((line) => line.line_id !== currentId && !isDue(line, now) && !reviewedIds.includes(line.line_id));
+  early.sort((a, b) => order(a) - order(b) || dueAt(a) - dueAt(b) || a.line_id - b.line_id);
+  return early[0]?.line_id ?? null;
+}
+
 export function otherDueCount(lines: QueueLine[], now: number, currentId: number | null): number {
   return lines.filter((line) => line.line_id !== currentId && isDue(line, now)).length;
 }
@@ -49,6 +61,11 @@ export function rememberCard(card: PastCard) {
 
 export function pastCards(): readonly PastCard[] {
   return past;
+}
+
+/** Openings reviewed (not skipped) earlier in this visit. */
+export function reviewedThisVisit(cards: readonly PastCard[] = past): number[] {
+  return cards.filter((card) => card.status === "reviewed").map((card) => card.lineId);
 }
 
 /** The card `stepsBack` steps behind the current one (1 = the previous card), or null. */

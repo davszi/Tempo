@@ -41,7 +41,8 @@ export function ReviewPage() {
         <button className="btn primary" onClick={() => void startReview()}><Play size={16} /> Start review</button></div>
       {lineRows(due)}</div>
       : <div className="q-node now idle"><span className="q-dot" />
-        <div className="q-when"><h2>Now</h2><span>Nothing is due. You're all caught up.</span></div>
+        <div className="q-when"><h2>Now</h2><span>Nothing is due. You're all caught up.</span><span className="spacer" />
+          {groups.length > 0 && <button className="btn ghost" onClick={() => void startReview(groups[0].lines[0].line_id)}><Play size={16} /> Review early</button>}</div>
         <p className="muted small" style={{ margin: 0 }}>Want to practise anyway? Pick any line below. It is graded and rescheduled the same way.</p></div>}
     {shown.map(groupRow)}
     {rest > 0 && <details className="more"><summary>Show {plural(rest, "more line")} scheduled later</summary>
