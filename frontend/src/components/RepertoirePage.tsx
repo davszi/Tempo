@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, ChevronRight, Play, RotateCcw, Search } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, Layers, Play, RotateCcw, Search } from "lucide-react";
 import { useApp } from "../lib/app";
 import { type Family, lineLabel, playerMoveCount, progressMoves } from "../lib/catalog";
 import { DAY, dueAt, dueInfo, isDue } from "../lib/memory";
@@ -9,6 +9,11 @@ import type { LessonProgress } from "../lib/progress";
 import { ChessBoard } from "./ChessBoard";
 import { DueChip, LineTitle, Meter, MoveChips, SideDot, fmtDate, passText, plural, sideName } from "./common";
 import { OpeningPreview } from "./LearnPage";
+import { OpeningTree } from "./OpeningTree";
+import { depthFirstOrder, mainLine } from "../lib/batches";
+
+/** A line failed in its last two reviews goes to "To relearn" (proposal R23, R26). */
+const toRelearn = (line: RepertoireLine) => line.reviews.length >= 2 && line.reviews.slice(-2).every((review) => review.grade === "Again");
 
 const TABS = [
   ["all", "All families", "", "Every opening family you've started, most urgent first."],
@@ -98,6 +103,7 @@ function RepertoireFamilies() {
             {due.length > 0 && <span className="chip bad">{due.length} due</span>}
             {inProgress.length > 0 && <span className="chip warn">{inProgress.length} in progress</span>}
             {learned.length > 0 && !due.length && <DueChip line={learned[0]} />}
+            {learned.length > 0 && <span className="btn sm ghost lb-show">Show lines</span>}
           </div>
         </div></button>)}</div>
       : <div className="empty">{tab === "due" && !term ? "Nothing needs a review right now. Nice." : tab === "learning" && !term ? "No unfinished lessons." : "No opening matches."}</div>}
@@ -106,7 +112,7 @@ function RepertoireFamilies() {
 
 /** One family in the repertoire: learned lines first with their memory, then lessons in progress, then the rest. */
 function RepertoireFamily({ name }: { name: string }) {
-  const { repertoire, progress, lineById, families, now, openingSort, go } = useApp();
+  const { repertoire, progress, lineById, families, now, openingSort, go, startReview } = useApp();
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
   useEffect(() => { setQuery(""); setPicked(null); }, [name]);
@@ -123,7 +129,8 @@ function RepertoireFamily({ name }: { name: string }) {
   const rest = family.lines.filter((line) => !taken.has(line.line_id));
   if (openingSort === "easy") rest.sort((a, b) => playerMoveCount(a) - playerMoveCount(b));
   const groups: [string, Item[]][] = [
-    ["Learned", learned.map((rep) => ({ key: `r${rep.line_id}`, rep }))],
+    ["To relearn", learned.filter(toRelearn).map((rep) => ({ key: `r${rep.line_id}`, rep }))],
+    ["Learned", learned.filter((rep) => !toRelearn(rep)).map((rep) => ({ key: `r${rep.line_id}`, rep }))],
     ["In progress", started.sort((a, b) => b.saved.at - a.saved.at).map((lesson) => ({ key: `p${lesson.line.line_id}`, lesson }))],
     ["Not learned yet", rest.map((line) => ({ key: `n${line.line_id}`, fresh: line }))],
   ];
@@ -143,6 +150,18 @@ function RepertoireFamily({ name }: { name: string }) {
     <header className="page-head fam-head"><div><p className="eyebrow">REPERTOIRE · {family.eco}</p><h1>{family.name}</h1>
       <p className="lead">{learned.length} of {plural(family.lines.length, "line")} learned{due.length ? ` · ${due.length} due` : ""}{started.length ? ` · ${started.length} in progress` : ""}</p></div>
       <span className="side-badge"><SideDot side={family.side} />You play {sideName(family.side)} in this opening</span></header>
+    <div className="row" style={{ marginBottom: 18 }}>
+      {due.length > 0 && <button className="btn primary" onClick={() => void startReview(due[0].line_id)}><RotateCcw size={16} /> Review opening ({due.length} due)</button>}
+      <button className="btn ghost" onClick={() => go(`#/family/${encodeURIComponent(family.name)}`)}><Layers size={16} /> Learn a new batch</button>
+    </div>
+    {learned.length > 0 && <section className="card" style={{ marginBottom: 22 }} aria-label="What you have learned">
+      <div className="row" style={{ justifyContent: "space-between", marginBottom: 10 }}><h2>What you have learned</h2><span className="muted small">tap a line</span></div>
+      <OpeningTree lines={depthFirstOrder(family.lines, mainLine(family.lines))}
+        status={(line) => learned.some((rep) => rep.line_id === line.line_id) ? "learned" : "later"}
+        pass={new Map(learned.map((rep) => [rep.line_id, rep.pass_chance]))} picked={selected?.rep?.line_id ?? null}
+        onPick={(line) => { const rep = learned.find((item) => item.line_id === line.line_id); if (rep) pick(`r${rep.line_id}`); }} />
+      <p className="muted small" style={{ margin: "10px 0 0" }}>Learned lines in blue with their chance to pass a review today; grey is not learned yet. Moves are not shown, so the repertoire never gives the answers away.</p>
+    </section>}
     <div className="fam-layout">
       {selected && <Detail item={selected} family={family} />}
       <section className="card fam-vars" aria-label="Lines in this opening">
@@ -174,7 +193,7 @@ function LineRow({ item, on, onPick }: { item: Item; on: boolean; onPick: () => 
 }
 
 function Detail({ item, family }: { item: Item; family: Family }) {
-  const { now, repertoire, startLearning, startReview } = useApp();
+  const { now, repertoire, startLearning, startReview, go } = useApp();
   if (item.fresh) {
     const line = item.fresh;
     const moves = line.moves_uci.split(" ");
@@ -202,8 +221,6 @@ function Detail({ item, family }: { item: Item; family: Family }) {
       <MoveChips moves={moves} upTo={saved.ply} /></aside>;
   }
   const line = item.rep!;
-  const moves = line.moves_uci.split(" ");
-  const position = positionAt(moves, moves.length);
   const info = dueInfo(line, now, repertoire?.target_recall ?? 0.9);
   const last = line.reviews.at(-1);
   const due = isDue(line, now);
@@ -213,10 +230,10 @@ function Detail({ item, family }: { item: Item; family: Family }) {
   return <aside className="card detail" aria-label="Selected line">
     <p className="eyebrow">{line.opening_family} · {line.eco}</p><h2><LineTitle line={line} /></h2>
     <div className="big-status"><b>{info.long}</b><Meter line={line} /><small>{passText(line)} · playing {sideName(line.family_side)}</small></div>
-    <div className="detail-actions"><button className="btn primary" onClick={() => void startReview(line.line_id)}><RotateCcw size={16} /> {due ? "Review now" : "Review early"}</button>
-      <button className="btn ghost" onClick={() => void startLearning(line.line_id, { restart: true })}><BookOpen size={16} /> Learn again</button></div>
-    <div className="detail-board"><div className="board-frame"><ChessBoard fen={position.fen()} flipped={line.family_side === "black"} /></div></div>
-    <MoveChips moves={moves} />
+    {toRelearn(line) && <p className="chip bad" style={{ margin: "0 0 10px" }}>Failed in the last two reviews</p>}
+    <div className="detail-actions"><button className="btn primary" onClick={() => void startReview(line.line_id)}><RotateCcw size={16} /> {due ? "Review now" : "Review"}</button>
+      <button className="btn ghost" onClick={() => go(`#/study/relearn-${line.line_id}`)}><BookOpen size={16} /> Relearn</button></div>
+    <p className="muted small" style={{ margin: "0 0 12px" }}>Relearn is one short session like the first study session: arrows, then help after a mistake, then alone. Nothing from it is recorded.</p>
     <div className="facts">
       <div className="fact"><span>Learned</span><b>{fmtDate(line.learned_at, { day: "numeric", month: "short" })}</b></div>
       <div className="fact"><span>Last review</span><b>{last ? <>{fmtDate(last.at, { day: "numeric", month: "short" })} <span className={`gt${gradeClass[last.grade].slice(1)}`}>{last.grade}</span></> : "Not yet"}</b></div>

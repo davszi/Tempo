@@ -14,6 +14,8 @@ export type OpeningLine = {
   parent_line_id: number | null;
   learnable: boolean;
   learned: boolean;
+  /** Master games reaching the line's end position (catalog rebuild data); used to pick a main line. */
+  master_games?: number | null;
 };
 
 /** How a finished Repeating review was graded (docs/topics/session-grading, section 3). */

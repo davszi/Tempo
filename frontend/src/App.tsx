@@ -11,6 +11,7 @@ import { DashboardPage } from "./components/DashboardPage";
 import { LearnPage } from "./components/LearnPage";
 import { FamilyPage } from "./components/FamilyPage";
 import { LessonPage } from "./components/LessonPage";
+import { StudyPage } from "./components/StudyPage";
 import { ReviewPage } from "./components/ReviewPage";
 import { RepertoirePage } from "./components/RepertoirePage";
 import { SettingsPage } from "./components/SettingsPage";
@@ -22,11 +23,11 @@ import { fetchAuthState, logout, rememberAccount, type Account } from "./lib/aut
 function readRoute(): Route {
   const [view, ...rest] = window.location.hash.replace(/^#\/?/, "").split("/");
   const arg = rest.length ? decodeURIComponent(rest.join("/")) : undefined;
-  const known = ["home", "learn", "family", "lesson", "review", "repertoire", "settings", "login", "signup", "forgot-password", "reset-password"] as const;
+  const known = ["home", "learn", "family", "study", "lesson", "review", "repertoire", "settings", "login", "signup", "forgot-password", "reset-password"] as const;
   return { view: known.find((name) => name === view) ?? "home", arg };
 }
 const titles: Record<Route["view"], string> = {
-  home: "Dashboard", learn: "Learning", family: "Learning", lesson: "Lesson", review: "Repeating", repertoire: "Repertoire", settings: "Settings",
+  home: "Dashboard", learn: "Learning", family: "Learning", study: "Study", lesson: "Lesson", review: "Repeating", repertoire: "Repertoire", settings: "Settings",
   login: "Sign in", signup: "Create account", "forgot-password": "Forgot password", "reset-password": "Reset password",
 };
 
@@ -225,6 +226,7 @@ export default function App() {
   switch (route.view) {
     case "learn": page = <LearnPage />; break;
     case "family": page = <FamilyPage name={route.arg ?? ""} />; break;
+    case "study": page = families.length ? <StudyPage key={route.arg} arg={route.arg ?? ""} /> : <div className="empty">Loading openings…</div>; break;
     case "lesson": page = session ? <LessonPage key={session.session_id} initial={session} withoutHints={session.withoutHints} onExit={(hash) => { setSession(null); go(hash); }} />
       : <LearnPage />; break;
     case "review": page = <ReviewPage />; break;

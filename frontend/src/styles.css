@@ -550,3 +550,61 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .position-white { position: absolute; inset-inline: 0; background: #f6f5f1; transition: height .25s ease; }
 .position-score { position: absolute; inset-inline: 0; text-align: center; font: 700 10px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .position-white { transition: none; } }
+
+/* Learning in batches: local prototype of the proposal (docs/open/learning-repeating-redesign.md). */
+:root { --study: #14907f; }
+.lb-banner { display: flex; gap: 10px; align-items: flex-start; margin: -12px 0 22px; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--hard); background: color-mix(in srgb, var(--hard) 8%, var(--surface)); color: var(--ink); font-size: 13px; }
+.lb-banner svg { flex: none; color: var(--hard); margin-top: 2px; }
+.lb-graph { min-width: 0; }
+.lb-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
+.lb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lb-legend i, .lb-status i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--line); }
+.otree { overflow: auto; max-height: min(64vh, 620px); border: 1px solid var(--line); border-radius: 14px; background: var(--pale); }
+.otree-in { position: relative; }
+.otree svg { position: absolute; inset: 0; }
+.ot-path { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.ot-end { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.ot-learned .ot-path, .ot-learned .ot-end { stroke: var(--easy); }
+.ot-study .ot-path, .ot-study .ot-end { stroke: var(--study); }
+.ot-batch .ot-path { stroke: var(--arrow); stroke-width: 4.5; }
+.ot-batch .ot-end { stroke: var(--arrow); fill: var(--arrow); }
+.ot-option .ot-path { stroke-dasharray: 2 5; stroke-linecap: round; stroke: var(--muted); opacity: .7; }
+.ot-picked .ot-path { stroke-width: 6; }
+.lb-legend .ot-learned i, .lb-status.ot-learned i { border-color: var(--easy); }
+.lb-legend .ot-study i, .lb-status.ot-study i { border-color: var(--study); }
+.lb-legend .ot-batch i, .lb-status.ot-batch i { border-color: var(--arrow); border-top-width: 4px; }
+.lb-legend .ot-option i, .lb-status.ot-option i { border-top-style: dotted; border-color: var(--muted); }
+.ot-label { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ot-label:hover:not(:disabled), .ot-label.on { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.ot-label.ot-learned { color: var(--easy); }
+.ot-label.ot-study { color: var(--study); }
+.ot-label.ot-batch { color: var(--ink); font-weight: 800; }
+.ot-label.ot-option { font-style: italic; opacity: .8; }
+.ot-label b { padding: 1px 6px; border-radius: 99px; background: color-mix(in srgb, var(--easy) 16%, transparent); color: var(--easy); font-size: 11px; }
+.lb-status { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.lb-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 6px; }
+.lb-list li { display: flex; align-items: center; gap: 6px; }
+.lb-item { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--pale); color: var(--ink); text-align: left; font-weight: 600; font-size: 13px; }
+.lb-item svg { color: var(--arrow); flex: none; }
+.lb-item span { flex: 1; }
+.lb-item small { color: var(--muted); font-weight: 500; }
+.lb-meter { height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.lb-meter i { display: block; height: 100%; background: var(--arrow); border-radius: 99px; }
+.lb-meter.over i { background: var(--again); }
+.lb-count { margin: 6px 0 8px; font-size: 13px; font-weight: 700; }
+.lb-count.over { color: var(--again); }
+.lb-dots { display: flex; gap: 8px; margin-top: 10px; }
+.lb-dots span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 700; }
+.lb-dots span.done { background: var(--study); border-color: var(--study); color: #fff; }
+.lb-dots span.next { border-color: var(--study); color: var(--study); }
+.lb-proto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12px; }
+.lb-dialog-back { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(10, 20, 15, .45); }
+.lb-dialog { max-width: 480px; width: 100%; box-shadow: var(--shadow); }
+.lb-dialog h2 { margin-bottom: 8px; }
+.lb-phases { display: flex; gap: 6px; margin-bottom: 10px; }
+.lb-phases span { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; }
+.lb-phases span.on { background: var(--study); border-color: var(--study); color: #fff; }
+.lb-look { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.mv.miss { background: color-mix(in srgb, var(--again) 18%, transparent); color: var(--again); }
+.lb-linedone h3 { margin: 0; }
+.lb-finish { max-width: 560px; margin: 30px auto; text-align: center; display: grid; gap: 8px; justify-items: center; }

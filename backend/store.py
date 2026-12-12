@@ -327,7 +327,7 @@ class Store:
                 for row in db.execute(
                     f"""SELECT o.line_id, f.name AS opening_family, f.family_side, o.name, o.eco,
                                o.moves_uci, o.parent_line_id, {LEARNABLE} AS learnable,
-                               p.line_id IS NOT NULL AS learned
+                               o.master_games, p.line_id IS NOT NULL AS learned
                         FROM opening_lines AS o
                         JOIN opening_families AS f USING (family_id)
                         LEFT JOIN player_lines AS p ON p.line_id = o.line_id AND p.player_id = ?
