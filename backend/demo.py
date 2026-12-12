@@ -74,6 +74,9 @@ def run_demo(database, weights, expected_grade, side):
             retry = backend.submit_move(player, review["session_id"], index, "0000")
             if retry["correct"] or retry["move_index"] != index:
                 raise RuntimeError("The wrong move did not trigger a retry")
+            if retry["status"] == "complete":   # a mistake over the limit ends the review at once
+                review = retry
+                break
         elapsed += RESPONSE_SECONDS[expected_grade]
         review = backend.submit_move(player, review["session_id"], index, moves[index])
     grade = review["fsrs_rating"]

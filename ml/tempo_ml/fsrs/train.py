@@ -1,8 +1,20 @@
 """Fit FSRS-6 on a synthetic session dataset, evaluate, and personalise.
 
     python -m tempo_ml.fsrs.train --data <generated dir> --out <dir> [--seed N]
-        [--arm {line,pass,accuracy,true-recall}] [--device {auto,cpu,cuda}]
-        [--clock {app,exact}] [--no-personalise]
+        [--trainer {shared,pyfsrs}] [--arm {line,pass,accuracy,true-recall}]
+        [--device {auto,cpu,cuda}] [--clock {app,exact}] [--no-personalise]
+
+Trainers (``--trainer``):
+
+- ``shared`` (default): the package's L-BFGS-B fit below, for every arm.
+- ``pyfsrs`` (A1): py-fsrs 6.3.2's ``Optimizer`` with its default settings
+  (Adam, learning rate 0.04, 5 epochs, batch 512), started at the FSRS-6
+  defaults, on the CPU. Only arm ``line`` and clock ``app``: py-fsrs fits R as
+  the chance of passing the line, and counts whole elapsed days between real
+  timestamps (a fixed start plus each session's exact simulation day from
+  ``ground_truth.csv``), as the app's scheduler does. Split, scoring and output
+  files are the shared trainer's; personalisation is skipped. This is the fit
+  of ``ml/experiments/2026-11-16-move-recall/train_pyfsrs.py``.
 
 Arms (move-recall record, section 3.4; training approaches record):
 
@@ -39,6 +51,8 @@ import argparse
 import json
 import platform
 import time
+from datetime import datetime, timedelta, timezone
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -55,6 +69,8 @@ from .torch_model import DTYPE, default_device, replay
 SPAN = UPPER_BOUNDS - LOWER_BOUNDS
 LAMBDA_GRID = (0.01, 0.1, 1.0, 10.0)
 EPS = 1e-6
+TRAINERS = ("shared", "pyfsrs")
+PYFSRS_T0 = datetime(2026, 1, 5, tzinfo=timezone.utc)  # timestamp of simulation day 0 for py-fsrs
 ARMS = {  # arm -> (link, target)
     "line": ("line", "pass"),
     "pass": ("move", "pass"),
@@ -137,6 +153,31 @@ def fit(w0, cards: Cards, mask: np.ndarray, arm: str = "line", target: np.ndarra
                    "device": str(obj.device)}
 
 
+def fit_pyfsrs(data_dir: Path, fit_agents) -> tuple[np.ndarray, dict]:
+    """FSRS-6 weights from py-fsrs's ``Optimizer`` on the sessions of ``fit_agents``.
+
+    One py-fsrs card per (client, opening); each session becomes a ``ReviewLog``
+    stamped ``PYFSRS_T0`` plus its exact simulation day. Default optimizer
+    settings; py-fsrs shuffles cards with its own fixed seed, so the fit is
+    deterministic for given data.
+    """
+    from fsrs import Optimizer, Rating, ReviewLog
+
+    started = time.time()
+    sessions = pd.read_csv(data_dir / "sessions.csv")
+    day = pd.read_csv(data_dir / "ground_truth.csv", usecols=["day"])["day"].to_numpy(float)
+    rows = sessions["agent_name"].isin(sorted(fit_agents)).to_numpy()
+    fit_sessions, fit_days = sessions[rows], day[rows]
+    card = pd.factorize(fit_sessions["agent_name"] + "\x1f" + fit_sessions["opening_name"])[0]
+    logs = [ReviewLog(card_id=int(c), rating=Rating(int(g)), review_datetime=PYFSRS_T0 + timedelta(days=float(d)),
+                      review_duration=int(ms))
+            for c, g, d, ms in zip(card, fit_sessions["grade"], fit_days, fit_sessions["total_time_ms"])]
+    w = np.array(Optimizer(logs).compute_optimal_parameters(), float)
+    return w, {"trainer": "py-fsrs Optimizer (default settings)", "fsrs": version("fsrs"),
+               "sessions": int(rows.sum()), "cards": int(card.max() + 1) if len(card) else 0,
+               "seconds": round(time.time() - started, 1), "device": "cpu"}
+
+
 def split_clients(clients: pd.DataFrame, seed: int) -> dict[str, set[str]]:
     rng = np.random.default_rng(seed)
     parts = {"fit": set(), "validation": set(), "test": set()}
@@ -199,6 +240,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--data", type=Path, required=True, help="directory written by the generator")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--trainer", choices=TRAINERS, default="shared",
+                    help="shared: the package's L-BFGS-B fit; pyfsrs: py-fsrs's Optimizer (arm line, clock app)")
     ap.add_argument("--arm", choices=sorted(ARMS), default="line",
                     help="line: R = line pass chance; pass: p_pass(R, M) on pass/fail; "
                          "accuracy: R on accuracy; true-recall: R on the hidden per-move recall (diagnostic)")
@@ -206,6 +249,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     ap.add_argument("--no-personalise", action="store_true", help="skip the per-client fine-tuning step")
     a = ap.parse_args(argv)
+    if a.trainer == "pyfsrs" and (a.arm != "line" or a.clock != "app"):
+        ap.error("--trainer pyfsrs fits R as the line's pass chance on the app clock: use --arm line --clock app")
     a.out.mkdir(parents=True, exist_ok=True)
     device = default_device() if a.device == "auto" else torch.device(a.device)
     link = ARMS[a.arm][0]
@@ -229,9 +274,13 @@ def main(argv: list[str] | None = None) -> None:
     target_of = (lambda c: truth.grid(c, truth.r_move)) if a.arm == "true-recall" else (lambda c: None)
 
     # ---- general model
-    log(f"fitting general FSRS-6 parameters on fit clients (arm={a.arm}, link={link}, clock={a.clock}) ...")
-    w_gen, info = fit(DEFAULT_PARAMETERS, fit_cards, fit_cards.loss_mask, arm=a.arm,
-                      target=target_of(fit_cards), device=device)
+    log(f"fitting general FSRS-6 parameters on fit clients (trainer={a.trainer}, arm={a.arm}, link={link}, "
+        f"clock={a.clock}) ...")
+    if a.trainer == "pyfsrs":
+        w_gen, info = fit_pyfsrs(a.data, parts["fit"])
+    else:
+        w_gen, info = fit(DEFAULT_PARAMETERS, fit_cards, fit_cards.loss_mask, arm=a.arm,
+                          target=target_of(fit_cards), device=device)
     log(f"done: {info}")
 
     # ---- evaluation on test clients
@@ -239,6 +288,7 @@ def main(argv: list[str] | None = None) -> None:
     y = test_cards.y[m]
     base_rate = float(fit_cards.y[fit_cards.loss_mask].mean())
     results = {
+        "trainer": a.trainer,
         "arm": a.arm,
         "link": link,
         "clock": a.clock,
@@ -264,6 +314,8 @@ def main(argv: list[str] | None = None) -> None:
     # ---- personalisation: choose lambda on validation clients
     if a.no_personalise:
         results["personalisation"] = "skipped (--no-personalise)"
+    elif a.trainer == "pyfsrs":
+        results["personalisation"] = "skipped (--trainer pyfsrs)"
     else:
         lam_scores = {}
         for lam in LAMBDA_GRID:
@@ -295,7 +347,8 @@ def main(argv: list[str] | None = None) -> None:
         log("personalisation (test, late reviews): " + json.dumps(
             {k: round(v["log_loss"], 4) for k, v in results["personalisation"]["test_late_reviews"].items()}))
 
-    params = {"model": "FSRS-6", "arm": a.arm, "recall_means": "one move" if link == "move" else "the line",
+    params = {"model": "FSRS-6", "trainer": a.trainer, "arm": a.arm,
+              "recall_means": "one move" if link == "move" else "the line",
               "clock": a.clock, "parameters": [round(float(x), 6) for x in w_gen],
               "default_parameters": DEFAULT_PARAMETERS.tolist(),
               "trained_on": {"data": str(a.data), "clients": len(parts["fit"]),
@@ -307,6 +360,8 @@ def main(argv: list[str] | None = None) -> None:
                               "device": str(device),
                               "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
                               "platform": platform.platform()}
+    if a.trainer == "pyfsrs":
+        results["environment"]["fsrs"] = version("fsrs")
     results["seconds"] = round(time.time() - started, 1)
     (a.out / "metrics.json").write_text(json.dumps(results, indent=2) + "\n")
     log(f"wrote {a.out}")

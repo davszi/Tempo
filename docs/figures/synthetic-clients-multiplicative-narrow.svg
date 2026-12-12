@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 690" width="340" height="690" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Growth factor of stability after one review in seven cases. Multiplicative memory gives 2.83 to every clean on-time review and 3.13 to a late one; FSRS memory gives 3.57 for Good, 2.54 for Hard, 5.81 for Easy, 1.86 for an often-failed line, 5.63 for a late review and 2.75 for a strong line. After a mistake multiplicative memory keeps 0.30 of S and FSRS memory falls to the one-day floor, 0.25 of S here.</title>
+<rect x="10" y="6" width="14" height="14" rx="2" fill="#ffa657"/>
+<text x="30" y="18" font-size="13.5" fill="#a9b4c2">multiplicative</text>
+<circle cx="160" cy="13" r="7" fill="#39d2c0"/>
+<text x="172" y="18" font-size="13.5" fill="#a9b4c2">FSRS memory</text>
+<text x="10" y="44" font-size="13.5" fill="#7d8896">new S ÷ old S after one review</text>
+<text x="10" y="74" font-size="14" fill="#e6edf3" font-weight="600">Good, on time</text>
+<text x="330" y="74" font-size="13.5" fill="#7d8896" text-anchor="end">R 0.9 · D 5</text>
+<path d="M14 98L314 98" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M14 93L14 103" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M114 93L114 103" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M214 93L214 103" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M314 93L314 103" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M155.6 98L192.3 98" stroke="#a9b4c2" stroke-width="1.6" fill="none"/>
+<rect x="149.6" y="92" width="12" height="12" rx="2" fill="#ffa657"/>
+<circle cx="192.3" cy="98" r="7" fill="#39d2c0"/>
+<text x="145.6" y="120" font-size="13.5" fill="#ffa657" text-anchor="end" font-family="IBM Plex Mono,monospace">×2.83</text>
+<text x="202.3" y="120" font-size="13.5" fill="#39d2c0" font-family="IBM Plex Mono,monospace">×3.57</text>
+<text x="10" y="156" font-size="14" fill="#e6edf3" font-weight="600">Hard, on time</text>
+<text x="330" y="156" font-size="13.5" fill="#7d8896" text-anchor="end">slow but clean</text>
+<path d="M14 180L314 180" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M14 175L14 185" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M114 175L114 185" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M214 175L214 185" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M314 175L314 185" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M155.6 180L141.2 180" stroke="#a9b4c2" stroke-width="1.6" fill="none"/>
+<rect x="149.6" y="174" width="12" height="12" rx="2" fill="#ffa657"/>
+<circle cx="141.2" cy="180" r="7" fill="#39d2c0"/>
+<text x="14" y="202" font-size="13.5" fill="#a9b4c2" font-family="IBM Plex Mono,monospace">FSRS ×2.54 · multiplicative ×2.83</text>
+<text x="10" y="238" font-size="14" fill="#e6edf3" font-weight="600">Easy, on time</text>
+<text x="330" y="238" font-size="13.5" fill="#7d8896" text-anchor="end">fast and clean</text>
+<path d="M14 262L314 262" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M14 257L14 267" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M114 257L114 267" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M214 257L214 267" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M314 257L314 267" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M155.6 262L304.3 262" stroke="#a9b4c2" stroke-width="1.6" fill="none"/>
+<rect x="149.6" y="256" width="12" height="12" rx="2" fill="#ffa657"/>
+<circle cx="304.3" cy="262" r="7" fill="#39d2c0"/>
+<text x="145.6" y="284" font-size="13.5" fill="#ffa657" text-anchor="end" font-family="IBM Plex Mono,monospace">×2.83</text>
+<text x="314.3" y="284" font-size="13.5" fill="#39d2c0" text-anchor="end" font-family="IBM Plex Mono,monospace">×5.81</text>
+<text x="10" y="320" font-size="14" fill="#e6edf3" font-weight="600">Good, often-failed line</text>
+<text x="330" y="320" font-size="13.5" fill="#7d8896" text-anchor="end">D 9</text>
+<path d="M14 344L314 344" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M14 339L14 349" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M114 339L114 349" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M214 339L214 349" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M314 339L314 349" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M155.6 344L106.8 344" stroke="#a9b4c2" stroke-width="1.6" fill="none"/>
+<rect x="149.6" y="338" width="12" height="12" rx="2" fill="#ffa657"/>
+<circle cx="106.8" cy="344" r="7" fill="#39d2c0"/>
+<text x="96.8" y="366" font-size="13.5" fill="#39d2c0" text-anchor="end" font-family="IBM Plex Mono,monospace">×1.86</text>
+<text x="165.6" y="366" font-size="13.5" fill="#ffa657" font-family="IBM Plex Mono,monospace">×2.83</text>
+<text x="10" y="402" font-size="14" fill="#e6edf3" font-weight="600">Good, late</text>
+<text x="330" y="402" font-size="13.5" fill="#7d8896" text-anchor="end">t 8 days · R 0.825</text>
+<path d="M14 426L314 426" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M14 421L14 431" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M114 421L114 431" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M214 421L214 431" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M314 421L314 431" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M170.4 426L295.4 426" stroke="#a9b4c2" stroke-width="1.6" fill="none"/>
+<rect x="164.4" y="420" width="12" height="12" rx="2" fill="#ffa657"/>
+<circle cx="295.4" cy="426" r="7" fill="#39d2c0"/>
+<text x="160.4" y="448" font-size="13.5" fill="#ffa657" text-anchor="end" font-family="IBM Plex Mono,monospace">×3.13</text>
+<text x="305.4" y="448" font-size="13.5" fill="#39d2c0" text-anchor="end" font-family="IBM Plex Mono,monospace">×5.63</text>
+<text x="10" y="484" font-size="14" fill="#e6edf3" font-weight="600">Good, strong line</text>
+<text x="330" y="484" font-size="13.5" fill="#7d8896" text-anchor="end">S 40 days</text>
+<path d="M14 508L314 508" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M14 503L14 513" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M114 503L114 513" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M214 503L214 513" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M314 503L314 513" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M155.6 508L151.4 508" stroke="#a9b4c2" stroke-width="1.6" fill="none"/>
+<rect x="149.6" y="502" width="12" height="12" rx="2" fill="#ffa657"/>
+<circle cx="151.4" cy="508" r="7" fill="#39d2c0"/>
+<text x="14" y="530" font-size="13.5" fill="#a9b4c2" font-family="IBM Plex Mono,monospace">FSRS ×2.75 · multiplicative ×2.83</text>
+<text x="10" y="566" font-size="14" fill="#e6edf3" font-weight="600">Mistake (Again)</text>
+<text x="330" y="566" font-size="13.5" fill="#7d8896" text-anchor="end">lapse</text>
+<path d="M14 590L314 590" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M14 585L14 595" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M114 585L114 595" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M214 585L214 595" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M314 585L314 595" stroke="#2f3b4a" stroke-width="1" fill="none"/>
+<path d="M29 590L26.5 590" stroke="#a9b4c2" stroke-width="1.6" fill="none"/>
+<rect x="23" y="584" width="12" height="12" rx="2" fill="#ffa657"/>
+<circle cx="26.5" cy="590" r="7" fill="#39d2c0"/>
+<text x="14" y="612" font-size="13.5" fill="#a9b4c2" font-family="IBM Plex Mono,monospace">FSRS ×0.25 · multiplicative ×0.30</text>
+<text x="14" y="636" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×0</text>
+<text x="114" y="636" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×2</text>
+<text x="214" y="636" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×4</text>
+<text x="314" y="636" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×6</text>
+</svg>

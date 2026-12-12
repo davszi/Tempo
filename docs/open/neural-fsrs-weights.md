@@ -167,7 +167,7 @@ The user asked to leave the optimizer-start issue unchanged.
    result; the data do not establish the best achievable FSRS fit. These are
    inspected historical numbers, not fresh measurements: see the
    [A2 raw log](../../ml/experiments/2026-11-13-fsrs-synthetic-v2/results/binary/train.log)
-   and [v1 comparison](../../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md#comparison-with-the-v1-weights-added-after-the-run).
+   and [v1 comparison](../../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md#comparison-with-the-v1-weights-added-after-the-run).
    B2 and A1c also reach iteration limits. Recommend bounded alternative
    starts, including v1, with final selection on validation clients rather
    than test results. Historical test exposure means confirmation needs fresh
@@ -175,13 +175,13 @@ The user asked to leave the optimizer-start issue unchanged.
 3. **The large official-trainer deficit is sensitive to the clock.**
    Historical A1/A1c log-loss is 0.7135/0.6084 with exact-time replay, versus
    0.6127/0.6117 with calendar replay; the latter reported interval includes
-   no difference. See the [recorded comparison](../../ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md#results).
+   no difference. See the [recorded comparison](../../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md#results).
    Calendar scoring still uses the original exact-clock eligibility cohort.
    This supports a clock-sensitive comparison, not universal optimizer
    equivalence. Verify shared timestamps, masks, transitions and probability
    outputs against the actual runtime.
 4. **Probability improvement is not scheduling benefit.**
-   The historical [A2 interval results](../../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md#results)
+   The historical [A2 interval results](../../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md#results)
    retain worse long-interval errors despite improved log-loss. Data are
    collected by a separate fixed policy; app Learning initialization and
    grading also differ. Those are transfer questions before human realism.

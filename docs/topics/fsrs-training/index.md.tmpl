@@ -1,0 +1,402 @@
++++
+toc = [
+  ["Offline fitting, runtime use", "#offline-and-runtime"],
+  ["Holding players out", "#method"],
+  ["Replaying the memory state", "#state-replay"],
+  ["The loss", "#loss"],
+  ["Probability metrics", "#metrics"],
+  ["The days metric", "#days-error"],
+  ["Clocks", "#clocks"],
+  ["Reproducing a study", "#reproduction-and-limits"],
+]
+title = "Fitting FSRS weights"
+slug = "fsrs-training"
+description = "How Tempo fits FSRS-6 weights offline on held-out synthetic players, and how each metric judges a fit."
+brand_sub = "offline fitting · held-out players · how a fit is judged"
+components = ["toc", "nav", "code", "filelinks"]
+page_css = ["build-sheet.css", "fsrs-training/fsrs-training.css"]
+math = true
++++
+
+# Fitting FSRS weights
+
+<section class="card" id="offline-and-runtime">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · where fitting happens</p>
+<p class="slide-title">Weights are fitted offline; the app only reads them from one file and schedules</p>
+<div class="slide-main ft-fill">
+<div class="ft-lanes" role="img" aria-label="Two lanes. Offline: synthetic review histories, then fit 21 weights, then score held-out players. A weights file, copied by hand in a commit, joins the fit to the runtime lane. Runtime: the player's stored reviews, then the py-fsrs Scheduler with the 21 weights, then each line's next due date.">
+<p class="ft-lane-name">Offline<small>ml/tempo_ml</small></p>
+<div class="ft-box"><b>Review histories</b><span>synthetic players, hidden truth beside them</span></div>
+<p class="ft-arrow">→</p>
+<div class="ft-box is-key"><b>Fit 21 weights</b><span>one global set for all players</span></div>
+<p class="ft-arrow">→</p>
+<div class="ft-box"><b>Score held-out players</b><span><code>metrics.json</code></span></div>
+<div class="ft-bridge"><span class="ft-file">fitted_global.csv</span><small>the fit's 21 weights, copied by hand in a commit</small></div>
+<p class="ft-note ft-bridge-note"><b>Loaded now: a per-move fit.</b> Since 2026-12-07 the runtime scheduler also reads R as one move's recall; which weights ship is still open.</p>
+<p class="ft-lane-name">Runtime<small>backend</small></p>
+<div class="ft-box"><b>Stored reviews</b><span>the player's own practice</span></div>
+<p class="ft-arrow">→</p>
+<div class="ft-box is-key"><b>py-fsrs Scheduler</b><span>the 21 weights, unchanged</span></div>
+<p class="ft-arrow">→</p>
+<div class="ft-box"><b>Next due date</b><span>of each line, for Repeating</span></div>
+</div>
+</div>
+<p class="slide-scope">Weights fitted on synthetic players only · the app never trains · which weights ship is a team decision</p>
+<!-- /slide -->
+
+## Tempo fits the weights offline, and the app only reads them from one file
+
+<p class="bs-lead">A separate Python package fits the FSRS weights on recorded review histories; the running app never trains and only schedules with 21 numbers read from one file.</p>
+
+Fitting matters because the default weights can misjudge how often players pass. In the FSRS-memory study of 14 November 2026, the default weights predicted that 67.7% of reviews would pass, but 38.4% passed. Weights fitted on 210 simulated players lowered the test log-loss from 0.8307 to 0.6084; [probability metrics](#metrics) explains this measure.
+
+FSRS-6 describes each line's memory with a stability, a difficulty and a recall that falls with time. [How FSRS models memory](fsrs-memory.html) explains these three quantities. The 21 weights `w0` to `w20` set how fast stability grows after a pass, how far it drops after a fail, and how recall decays. py-fsrs 6.3.2 ships a default set of weights. *Fitting* means choosing the 21 values that make the model's predictions agree best with recorded reviews.
+
+<figure id="fig-training-boundary">
+<div class="bs-grid g2" role="img" aria-label="Offline lane: synthetic review histories, fit one global set of 21 weights, score held-out players. Runtime lane: stored reviews, the py-fsrs Scheduler with the weights read from backend/fitted_global.csv, each line's next due date. A commit copies weights from the first lane to the second.">
+<div class="bs-part bs-violet"><h3>Offline: <code>ml/tempo_ml</code></h3><p><strong>Review histories → fit 21 weights → score held-out players</strong></p><p>The histories come from synthetic players. The simulator records each player's hidden memory beside them; that hidden memory serves only diagnostics and scoring.</p></div>
+<div class="bs-part bs-teal"><h3>Runtime: <code>backend</code></h3><p><strong>Stored reviews → py-fsrs Scheduler → next due date</strong></p><p>The web app reads <code>backend/fitted_global.csv</code> and passes its 21 values unchanged to the Scheduler. It never refits them.</p></div>
+</div>
+<figcaption><strong>Figure 1.</strong> The two lanes share only a weights file, which a developer copies in a commit. Source: <a href="fsrs-training-record.html#limits">runtime weights</a> in the training record.</figcaption>
+</figure>
+
+[Figure 1](#fig-training-boundary) shows that the weights file is the only connection between the lanes. Since commit `fd3fe89`, the file has held the per-move fit A1c-pass (seed 20261111) from the [move recall study](study-move-recall.html). That fit read R as the recall of one move. Until 2026-12-07 the runtime scheduler read R as the recall of the whole line; since then it makes each line due when the line's pass chance, computed from R, falls to 0.9 ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)), as the record requires for these weights. The team has not decided which weights ship ([section 7.4](move-recall-record.html#74-which-weights-ship)).
+
+The training data come from [synthetic players](synthetic-clients.html). They are recorded in the schema that [Simulated review dataset](review-dataset.html) describes. The simulator and the app also differ in how they handle Learning, review intervals, retries and eligible lines. These [implemented differences](synthetic-clients-record.html#8-simulator-app-and-accepted-specification) limit how well a fit on synthetic players transfers to the app. That limit applies before the separate question of how closely synthetic players resemble people.
+
+</section>
+
+<section class="card" id="method">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · holding players out</p>
+<p class="slide-title">Whole players are held out, so every score comes from histories the fit never saw</p>
+<div class="slide-main">
+<div class="ft-split">
+@@FACE:DOTS|Three archetype blocks of 100 players each: in every block 70 fit players, 10 validation players and 20 test players. Below, a separate hold-out population of 20 players per archetype, drawn dashed.@@
+<ol class="slide-points">
+<li class="is-key"><b>Fit 210 players</b><p>Their eligible reviews choose one global set of 21 weights.</p></li>
+<li><b>Validation 30 players</b><p>Choose the personalization strength; idle when personalization is skipped.</p></li>
+<li class="is-key"><b>Test 60 players</b><p>Scored only. No review of theirs enters the fit.</p></li>
+<li><b>Hold-out 60 players</b><p>A new population from its own seed, scored the same way.</p></li>
+</ol>
+</div>
+</div>
+<p class="slide-scope">Split of the dated studies: seed 7, 100 players per archetype · dots grouped by role, not by identity · synthetic players only</p>
+<!-- /slide -->
+
+## The trainer holds whole players out, so their reviews never reach the fit
+
+<p class="bs-lead">The fit sees only some of the players, and its scores come from players whose reviews never entered it.</p>
+
+`split_clients` shuffles the players of each archetype with a seed (default 7). It puts 20% of them in the test group and 10% in the validation group. The rest are the *fit players*, whose reviews choose the weights. Because the split is by player and not by review, no review of a test player enters fitting. The dated studies generate 100 players per archetype, which gives the split in [Figure 2](#fig-player-split).
+
+<figure id="fig-player-split">
+@@FIG:DOTS|Three archetype blocks of 100 players each, labelled balanced, blitzer and diligent: in every block 70 fit players, 10 validation players and 20 test players. Below, a separate hold-out population of 20 players per archetype, drawn dashed. Legend: fit 210, validation 30, test 60, hold-out 60.@@
+<figcaption><strong>Figure 2.</strong> The split of one dated study's 300 players, and its separate hold-out population. Each dot is one player; the dots are grouped by role. Generator: this page's source; inputs: <a href="fsrs-training-record.html#fitting-and-state-replay">client split</a> and the generation configs it names.</figcaption>
+</figure>
+
+[Figure 2](#fig-player-split) shows four roles. The 210 fit players produce one global set of weights. The 30 validation players choose the strength of optional personalization when it is enabled; the dated studies skip personalization. The 60 test players are only scored. A second population of 60 players is scored the same way. It is generated with its own seed (20261112 in the configs). This *hold-out* population checks that a result does not depend on one particular set of 300 players.
+
+<figure id="fig-fit-flow">
+<div class="bs-flow" role="img" aria-label="Generate synthetic histories, split by player, fit FSRS weights on fit players, then score test and hold-out players. Hidden truth enters fitting only in diagnostic arms, and only for fit players.">
+<div class="bs-node bs-violet"><span class="bs-label">Generate</span><b>Synthetic histories</b><p>Catalog, player traits and hidden memory.</p></div>
+<div class="bs-arrow"><span>split</span></div>
+<div class="bs-node bs-orange"><span class="bs-label">Fit</span><b>21 weights</b><p>Eligible reviews of fit players only.</p></div>
+<div class="bs-arrow"><span>score</span></div>
+<div class="bs-node bs-teal"><span class="bs-label">Evaluate</span><b>Test and hold-out players</b><p>Probability and days metrics.</p></div>
+</div>
+<figcaption><strong>Figure 3.</strong> One fit, from generated histories to scores. Source: <a href="fsrs-training-record.html#fitting-and-state-replay">fitting</a> and the <a href="fsrs-training-record.html#accepted-comparison-and-retired-protocol">accepted comparison</a>.</figcaption>
+</figure>
+
+The simulator also writes each player's hidden memory: the true recall and pass chance behind every session. This page calls it *hidden truth*. Ordinary fitting does not use it, as [Figure 3](#fig-fit-flow) shows. Real players never reveal their hidden memory, so only a diagnostic *arm* fits on it, and only on fit players. An arm is one training variant that an experiment compares; the command line selects it. For test players, hidden truth is evaluation data.
+
+</section>
+
+<section class="card" id="state-replay">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · replaying one line</p>
+<p class="slide-title">Every session moves the memory state; only tests a day or more apart add to the loss</p>
+<div class="slide-main ft-fill">
+<figure class="slide-figure">
+@@FACE:TIMELINE|Six sessions of one player's line in order: two guided Learning sessions, a passed review one day later, a failed review three days later, a relearning session the same day and a passed relearning session one day later. Every session updates the memory state; only the third, fourth and sixth are scored.@@
+<figcaption class="slide-legend"><span><b>●</b>scored: predict recall, then apply the grade</span><span>○ updates the state, adds no loss</span></figcaption>
+</figure>
+</div>
+<p class="slide-scope">A constructed history of one line, not simulator output · elapsed time on the app clock · the long-term FSRS-6 model, without learning steps</p>
+<!-- /slide -->
+
+## Every session moves the memory state, but only eligible tests add to the loss
+
+<p class="bs-lead">The trainer's replay of each line keeps guided and same-day sessions even though they add no loss, because they change the memory that later tests see.</p>
+
+A *card* is one player's line, keyed by <code>(agent_name, opening_name)</code>. The trainer replays each card's sessions in file order. The first row has no prediction: its grade sets the starting stability and difficulty. Every later row runs two steps. First the trainer predicts recall from the elapsed time; then it applies the row's grade to update stability and difficulty.
+
+<figure id="fig-state-replay">
+<div class="scroll">
+<div class="ft-wide">
+@@TIMELINE|Six sessions of one player's line in order: Learning guided, Learning guided the same day, Review passed one day later, Review failed three days later, Relearning passed the same day, Relearning passed one day later. Every session updates the memory state; only the third, fourth and sixth sessions are scored.@@
+</div>
+</div>
+<figcaption><strong>Figure 4.</strong> One constructed line replayed session by session. The state lane changes at every session; the loss lane counts only the three eligible tests. Generator: this page's source; input: <a href="fsrs-training-record.html#fitting-and-state-replay">fitting and state replay</a>.</figcaption>
+</figure>
+
+[Figure 4](#fig-state-replay) marks why three sessions add no loss. A row is *eligible*, and counts toward the loss, only when three conditions hold: it is a review or relearning test, it comes at least one elapsed day after the previous session, and it is not the card's first row. Learning sessions are guided. The arrow shows the move, so they test nothing. A session that comes less than a day after the previous one gets the short-term stability update, not the recall or forget update.
+
+Removing the guided rows from the data would change the model that the trainer fits. In Figure 4, the second Learning session changes the stability from which the trainer predicts the first test. Without that session, the replay would predict the test from a different memory. The replay uses the long-term FSRS-6 model and does not replay the runtime scheduler's learning steps. A pass means `grade > 1`. Under the [grading rule](session-grading.html), that means at most L(M) mistakes in a line of M moves.
+
+The loader keeps the file's row order; it neither sorts nor checks that order. Generated data are in time order within each card. A future export of human reviews needs a stable line identity and the same ordering guarantee. The [review dataset](review-dataset.html) page owns that schema.
+
+</section>
+
+<section class="card" id="loss">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · the loss and the optimizer</p>
+<p class="slide-title">The fit lowers the average log-loss, and a confident wrong prediction costs the most</p>
+<div class="slide-main">
+<div class="ft-split">
+@@FACE:LOSS|Cost of one review against the predicted pass chance p. The passed curve, minus log p, falls to zero at p equals 1. The failed curve, minus log of 1 minus p, rises steeply toward p equals 1. At p equals 0.9 a pass costs 0.105 nats and a fail costs 2.303 nats.@@
+<ol class="slide-points">
+<li><b>Predicted 0.9, passed: 0.105 nats</b><p>A confident right prediction costs little.</p></li>
+<li class="is-key"><b>Predicted 0.9, failed: 2.303 nats</b><p>The same confidence, wrong, costs 22 times as much.</p></li>
+<li><b>L-BFGS-B inside the FSRS-6 bounds</b><p>Exact gradients; the saved result records whether the fit converged.</p></li>
+</ol>
+</div>
+</div>
+<p class="slide-scope">Curves are the formula, not measurements · line arm shown; per-move arms change what p is computed from</p>
+<!-- /slide -->
+
+## The fit lowers the average log-loss over eligible reviews
+
+<p class="bs-lead">The trainer chooses the 21 weights that minimize the mean log-loss of the fit players' eligible reviews, and it searches only inside the bounds that py-fsrs allows.</p>
+
+For one review with predicted pass chance $p$ and outcome $y$ (1 for a pass, 0 for a fail), the log-loss is
+
+$$\ell(p, y) = -\big[\,y \ln p + (1 - y)\ln(1 - p)\,\big].$$
+
+<figure id="fig-log-loss">
+@@FIG:LOSS|Cost of one review against the predicted pass chance p. The passed curve, minus log p, falls to zero at p equals 1. The failed curve, minus log of 1 minus p, rises steeply toward p equals 1. At p equals 0.9 a pass costs 0.105 nats and a fail costs 2.303 nats.@@
+<figcaption><strong>Figure 5.</strong> The cost of one review as a function of the predicted pass chance, drawn from the formula above. Generator: this page's source; input: <a href="fsrs-training-record.html#evaluation-metrics">metric definitions</a>.</figcaption>
+</figure>
+
+[Figure 5](#fig-log-loss) shows why log-loss rewards honest probabilities. At $p = 0.9$, a pass costs $-\ln 0.9 = 0.105$ nats and a fail costs $-\ln 0.1 = 2.303$ nats, 22 times as much. Probabilities are clipped to 1e-6 through 1 − 1e-6, so one review never costs more than about 13.8 nats. The fit averages this cost over the fit players' eligible reviews.
+
+The meaning of $p$ depends on the training arm. In the default `line` arm, $p$ is the FSRS recall $R$ itself. The per-move arms read $R$ as the recall of one move. They train either on the line's pass chance or on the review's accuracy; [Per-move recall and line pass chance](move-recall.html) explains them. A diagnostic arm trains on the hidden recall of fit players; it is unavailable for real players.
+
+<div class="scroll" role="region" aria-label="Training arms; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div style="min-width:560px">
+
+| CLI arm | R means | Fitted against |
+|---|---|---|
+| `line` (default) | the line | pass or fail (`grade > 1`) |
+| `pass` | one move | pass or fail, through the pass chance of M moves |
+| `accuracy` | one move | the review's accuracy, weighted by M |
+| `true-recall` | one move | hidden per-move recall of fit players (diagnostic only) |
+
+</div>
+</div>
+
+The trainer uses SciPy's L-BFGS-B optimizer. The optimizer starts at the default weights and stays inside the FSRS-6 bounds. It takes exact gradients from a PyTorch replay, which runs on a GPU when one is available. It stops when the loss changes by less than a relative 1e-12, when the projected gradient falls below 1e-7, or after 2,000 iterations. The output records the loss, the number of iterations, the convergence message, the largest projected gradient and the device. Saved weights therefore record one fit attempt; they prove neither convergence nor a global optimum. The studies of 13 and 14 November used an earlier trainer, with finite-difference gradients and at most 300 iterations. The [training record](fsrs-training-record.html#fitting-and-state-replay) describes both versions and the optional personalization.
+
+</section>
+
+<section class="card" id="metrics">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · reading the probability metrics</p>
+<p class="slide-title">Log-loss is read between two references: a constant guess and the perfect predictor</p>
+<div class="slide-main">
+<div class="ft-split">
+@@FACE:SCALE|A log-loss scale. The perfect predictor scores 0.5735, the trained weights 0.6084, a constant guess 0.6661 and the default weights 0.8307. A bar from the defaults to the perfect predictor is 86 percent covered by the trained weights.@@
+<ol class="slide-points">
+<li class="is-key"><b>Constant guess: 0.6661</b><p>Always predicts the fit players' pass rate. A useful model must beat it.</p></li>
+<li class="is-key"><b>Perfect predictor: 0.5735</b><p>Predicts the hidden true pass chance. Only a simulator can supply it.</p></li>
+<li class="is-alert"><b>Defaults: 0.8307</b><p>Worse than the constant: they predicted 67.7% passes where 38.4% passed.</p></li>
+</ol>
+</div>
+</div>
+<p class="slide-scope">One illustration: test players of the FSRS-memory study of 14 November 2026, synthetic players, exact clock · its own page holds the results</p>
+<!-- /slide -->
+
+## Each probability metric answers a different question
+
+<p class="bs-lead">Log-loss, calibration error and error against hidden truth judge the same predictions, but each catches a different failure.</p>
+
+All probability metrics score the test players' eligible reviews; the loss uses the same eligibility rule. For every metric below except AUC, lower is better.
+
+<div class="scroll" role="region" aria-label="Probability metrics; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div style="min-width:620px">
+
+| Metric | Question it answers | Unit |
+|---|---|---|
+| Log-loss | How much does each observed outcome surprise the model? | nats per review |
+| Calibration RMSE | Among reviews given similar predictions, does the predicted chance match the observed pass rate? | percentage points |
+| Error against hidden truth | How far is each prediction from the simulator's true pass chance? | percentage points |
+| AUC | Does the model rank passed reviews above failed ones? | 0.5 is chance, 1 is perfect |
+
+</div>
+</div>
+
+A log-loss value has no meaning on its own, because it depends on how often players pass. [Figure 6](#fig-log-loss-scale) therefore places it between two references. Its example is the test players of the [FSRS-memory study](study-fsrs-memory.html) of 14 November 2026. A *constant guess* gives every review the fit players' pass rate; it scores 0.6661. The *perfect predictor* gives each review its hidden true pass chance; it scores 0.5735. No model can expect to do better on these outcomes.
+
+<figure id="fig-log-loss-scale">
+@@FIG:SCALE|A log-loss scale. The perfect predictor scores 0.5735, the trained weights 0.6084, a constant guess 0.6661 and the default weights 0.8307. A bar from the defaults to the perfect predictor is 86 percent covered by the trained weights.@@
+<figcaption><strong>Figure 6.</strong> Test log-loss of four predictors in one study: the shared trainer's pass/fail fit (A1c), a constant guess, the default weights and the perfect predictor. Source: <a href="fsrs-training-record.html#fsrs-memory-arms-a1-a1c-and-b1">FSRS-memory results</a> in the training record; synthetic players, exact clock.</figcaption>
+</figure>
+
+In that study, the default weights scored 0.8307, worse than the constant guess. They predicted 67.7% passes where 38.4% passed. The fitted weights scored 0.6084, which closed 86% of the gap between the defaults and the perfect predictor.
+
+*Calibration RMSE* groups the reviews into 20 equal-width bins of predicted chance. In each bin it compares the mean prediction with the observed pass rate. It then weights the bins by their review counts. A constant guess is perfectly calibrated but still useless. Calibration is therefore read beside log-loss, never alone. *Error against hidden truth* is the root-mean-square gap between each prediction and the simulator's true pass chance. It tests a memory model most directly, but it exists only for synthetic players. The evaluation matches hidden truth to reviews by row position in the exported files; it does not check an identity. The [metric definitions](fsrs-training-record.html#evaluation-metrics) list this prerequisite and the others.
+
+</section>
+
+<section class="card" id="days-error">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · the days metric</p>
+<p class="slide-title">A median days error near zero can hide reviews scheduled weeks early on long intervals</p>
+<div class="slide-main">
+<div class="ft-split">
+@@FACE:BANDS|Median days error of one fit by true interval. All 26,763 sessions: minus 0.14 days. Under 7 days, 21,185 sessions: minus 0.10 days. 7 to 30 days, 2,975 sessions: minus 5.2 days. 30 days or more, 2,603 sessions: minus 47.0 days.@@
+<div class="ft-stack">
+<div class="slide-stat is-plain"><b>−0.14 d</b><span>median error over all 26,763 test sessions</span></div>
+<div class="slide-stat is-alert"><b>−47.0 d</b><span>median error on the 2,603 sessions whose true interval is 30 days or more</span></div>
+<p class="ft-note">Most sessions have short true intervals, so the overall median follows them and hides the long ones.</p>
+</div>
+</div>
+</div>
+<p class="slide-scope">One illustration: the pass/fail fit (A2) of the multiplicative-memory study of 13 November 2026 · synthetic players · its 90% threshold is a clean session</p>
+<!-- /slide -->
+
+## The days metric measures how early or late the model would schedule the next review
+
+<p class="bs-lead">In one fit, the median days error is −0.14 days overall but −47.0 days on lines whose true interval is 30 days or more.</p>
+
+After each session, the fitted model predicts how many days pass before the line's pass chance falls to 90%. That threshold is the app's default desired retention. The simulator knows the true number of days from its hidden memory. The error is the predicted minus the true days. A negative error means the review would come early; a positive error means it would come late.
+
+<figure id="fig-days-metric">
+@@FIG:CONSTRUCT|Schematic. Two decaying pass-chance curves after one session: the hidden truth and the fitted model. Each crosses the dashed 0.9 line; the fitted curve crosses first, so the error, predicted minus true days, is negative: the review would come early.@@
+<figcaption><strong>Figure 7.</strong> How one session's days error is built: where each curve crosses 90%, and the difference. Schematic curves of the FSRS-6 form, not data. Generator: this page's source; input: <a href="fsrs-training-record.html#days-metric">days metric</a>.</figcaption>
+</figure>
+
+[Figure 7](#fig-days-metric) shows how the error is built. The true crossing depends on the player's hidden stability after the session, the line's move count M and the player's decay. Since 16 November, the threshold applies to the chance of passing the line, which allows at most L(M) mistakes. The studies of 13 and 14 November used the chance of a *clean session*, a session with no mistake. Their days results are therefore not comparable with later ones. A *line-level* model reads R as the recall of the whole line; it predicts its fitted stability. A *per-move* model reads R as the recall of one move; it predicts the day on which its pass chance falls to 90%. Days metrics use every valid session, guided ones included.
+
+The report gives medians rather than means. A probe found true intervals of up to 1,867 days, and these dominated the means. The report also splits the medians by true interval: under 7 days, 7 to 30 days, and 30 days or more. [Figure 8](#fig-days-bands) shows why the split matters. It uses the pass/fail fit A2 of the [multiplicative-memory study](study-multiplicative-memory.html) of 13 November 2026.
+
+<figure id="fig-days-bands">
+@@FIG:BANDS|Median days error of one fit by true interval. All 26,763 sessions: minus 0.14 days. Under 7 days, 21,185 sessions: minus 0.10 days. 7 to 30 days, 2,975 sessions: minus 5.2 days. 30 days or more, 2,603 sessions: minus 47.0 days.@@
+<figcaption><strong>Figure 8.</strong> Median days error of the A2 fit on 26,763 test sessions, overall and by true interval, with each band's session count. Source: <a href="fsrs-training-record.html#multiplicative-memory-arms-a2-and-b2">multiplicative-memory results</a> in the training record; synthetic players.</figcaption>
+</figure>
+
+Over all sessions, the median error is −0.14 days. Of the 26,763 sessions, 21,185 have true intervals under 7 days, so the overall median follows them. The 2,603 sessions with true intervals of 30 days or more have a median error of −47.0 days. For those lines, the model would schedule the review weeks early. Overall, 82% of A2's predicted intervals were early.
+
+A days error compares two curve crossings. It is not a count of reviews saved, and it does not say when a person forgets. Predictions beyond the simulated horizon are extrapolations. Review burden and forgetting under matched workloads remain [open product work](docs.open.product-backlog.md.html#3-practical-scheduling-benefit).
+
+</section>
+
+<section class="card" id="clocks">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · counting elapsed time</p>
+<p class="slide-title">Training and scheduling must count elapsed days the same way</p>
+<div class="slide-main">
+<div class="ft-split">
+@@FACE:CLOCK|Two sessions at simulation day 3.7 and day 5.2. Exact elapsed time: 1.5 days. The app clock, whole days elapsed: 1 day. Calendar dates: from day 3 to day 5, 2 days.@@
+<div class="ft-stack">
+<div class="slide-stat is-alert"><b>0.7135</b><span>test log-loss of weights trained on calendar days, replayed on the exact clock</span></div>
+<div class="slide-stat is-plain"><b>0.6127</b><span>the same weights, replayed on the calendar-day clock they were trained on</span></div>
+<p class="ft-note"><b>Since 16 November</b> the trainer uses the app clock by default, the whole days the scheduler counts.</p>
+</div>
+</div>
+</div>
+<p class="slide-scope">Illustration: py-fsrs-trained arm A1 of the FSRS-memory study of 14 November 2026, test players, synthetic · two clock replays of one set of weights</p>
+<!-- /slide -->
+
+## Training and scheduling must count elapsed days the same way
+
+<p class="bs-lead">Weights fitted on one clock score worse when replayed on another (0.7135 instead of 0.6127 in one study), and the clocks can place the same two sessions 1, 1.5 or 2 days apart.</p>
+
+The simulator exports elapsed time as fractional days. Tempo's training code has three ways to turn that value into the elapsed time that FSRS uses.
+
+<figure id="fig-clocks">
+@@FIG:CLOCK|Two sessions at simulation day 3.7 and day 5.2. Exact elapsed time: 1.5 days. The app clock, whole days elapsed: 1 day. Calendar dates: from day 3 to day 5, 2 days.@@
+<figcaption><strong>Figure 9.</strong> One pair of constructed sessions measured on three clocks. Dashed lines are midnights. Generator: this page's source; input: <a href="fsrs-training-record.html#fitting-and-state-replay">clock options</a> and the <a href="fsrs-training-record.html#clock-presentation-and-uncertainty-limits">calendar replay</a>.</figcaption>
+</figure>
+
+[Figure 9](#fig-clocks) places two sessions at simulation days 3.7 and 5.2.
+
+- **Exact** elapsed time keeps the fraction: 1.5 days. The studies of 13 and 14 November replayed this clock.
+- **App** time counts whole days elapsed, the floor of the exact value: 1 day. The app's py-fsrs scheduler counts the same way, so since 16 November the trainer uses this clock by default.
+- **Calendar** time counts the dates crossed: day 3 to day 5 is 2 days. In the FSRS-memory study of 14 November 2026, arm A1 trained the py-fsrs optimizer on reviews stamped at midnight of each simulation day. Its weights were therefore fitted on this clock.
+
+The clocks can also disagree about which update a session gets. Sessions at days 3.7 and 4.3 are 0.6 days apart on the exact clock and 0 days apart on the app clock, so both clocks give the short-term update. On the calendar clock they are 1 day apart, so the second session gets the full recall update.
+
+Replayed on the exact clock, the A1 weights scored a test log-loss of 0.7135. Replayed on the calendar clock they were trained on, they scored 0.6127. On that calendar clock, the shared trainer's A1c scored 0.6117, and the study found no difference between the two trainers. The shared trainer's apparent advantage on the exact clock therefore came from the clock, not from the trainer. Both replays scored the same set of reviews. The [driver audit](fsrs-training-record.html#clock-presentation-and-uncertainty-limits) explains this comparison.
+
+</section>
+
+<section class="card" id="reproduction-and-limits">
+
+<!-- slide -->
+<p class="slide-eyebrow">Fitting FSRS weights · reproducing a dated study</p>
+<p class="slide-title">A dated study reruns from its own code, catalog and clock, not from today's package</p>
+<div class="slide-main ft-fill">
+<div class="ft-matrix" role="table" aria-label="Three dated studies and the current package compared by code state, catalog, clock, optimizer and days threshold">
+<div role="row" class="ft-head"><span role="columnheader"></span><span role="columnheader">13 Nov<b>Multiplicative memory</b></span><span role="columnheader">14 Nov<b>FSRS memory</b></span><span role="columnheader">16 Nov<b>Move recall</b></span><span role="columnheader" class="is-now">Today<b>Current package</b></span></div>
+<div role="row"><span role="rowheader">Code state</span><span role="cell" class="is-diff"><span class="ft-k">13 Nov: </span><code>09f8a22</code> + diff</span><span role="cell" class="is-diff"><span class="ft-k">14 Nov: </span>landing commit <code>ea3d01d</code></span><span role="cell"><span class="ft-k">16 Nov: </span><code>b854419</code> + diff, since landed</span><span role="cell" class="is-now"><span class="ft-k">Today: </span><code>ml/tempo_ml</code></span></div>
+<div role="row"><span role="rowheader">Catalog</span><span role="cell" class="is-diff"><span class="ft-k">13 Nov: </span>91 families</span><span role="cell"><span class="ft-k">14 Nov: </span>82 families</span><span role="cell"><span class="ft-k">16 Nov: </span>82 families</span><span role="cell" class="is-now"><span class="ft-k">Today: </span>82 families</span></div>
+<div role="row"><span role="rowheader">Clock</span><span role="cell" class="is-diff"><span class="ft-k">13 Nov: </span>exact</span><span role="cell" class="is-diff"><span class="ft-k">14 Nov: </span>exact; A1 on calendar days</span><span role="cell"><span class="ft-k">16 Nov: </span>app</span><span role="cell" class="is-now"><span class="ft-k">Today: </span>app</span></div>
+<div role="row"><span role="rowheader">Optimizer</span><span role="cell" class="is-diff"><span class="ft-k">13 Nov: </span>finite differences, ≤ 300 iterations</span><span role="cell" class="is-diff"><span class="ft-k">14 Nov: </span>finite differences, ≤ 300 iterations</span><span role="cell"><span class="ft-k">16 Nov: </span>exact gradients, ≤ 2,000</span><span role="cell" class="is-now"><span class="ft-k">Today: </span>exact gradients, ≤ 2,000</span></div>
+<div role="row"><span role="rowheader">Days threshold</span><span role="cell" class="is-diff"><span class="ft-k">13 Nov: </span>clean session</span><span role="cell" class="is-diff"><span class="ft-k">14 Nov: </span>clean session</span><span role="cell"><span class="ft-k">16 Nov: </span>pass</span><span role="cell" class="is-now"><span class="ft-k">Today: </span>pass</span></div>
+</div>
+</div>
+<p class="slide-scope">Orange: differs from the current package · datasets are not in Git; each study's manifest rebuilds them byte for byte · results stay on the study pages</p>
+<!-- /slide -->
+
+## Reproducing a dated study needs its recorded inputs, not today's package
+
+<p class="bs-lead">Repeating a dated study needs that study's own code state, catalog, clock and settings, because today's package and catalog generate new data.</p>
+
+Each dated study keeps its producing code, input identities, settings, environment and results in its experiment folder. Generated datasets are not in Git; instead, each folder's `dataset_MANIFEST.txt` records their hashes and how to rebuild them byte for byte. Each study differs from the current package in ways that change its numbers.
+
+<!-- fold: detail How each dated study differs from the current package -->
+
+<div class="scroll" role="region" aria-label="What each dated study ran with; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
+<div style="min-width:720px">
+
+| | 13 Nov · multiplicative memory | 14 Nov · FSRS memory | 16 Nov · move recall | Current package |
+|---|---|---|---|---|
+| Code state | `09f8a22` plus `code.diff` | landing commit `ea3d01d` | `b854419` plus `code.diff`, since landed | `ml/tempo_ml` |
+| Catalog | 91 families | 82 families | 82 families | 82 families |
+| Clock | exact | exact; A1 on calendar days | app | app |
+| Optimizer | finite differences, ≤ 300 iterations | finite differences, ≤ 300 iterations | exact gradients, ≤ 2,000 | exact gradients, ≤ 2,000 |
+| Days threshold | clean session | clean session | pass | pass |
+
+</div>
+</div>
+
+<!-- /fold -->
+
+Today's command line cannot rerun the two earlier studies, because it replaced `--target` with `--arm`. Their numbers are also not directly comparable with each other. Between the two studies, the catalog was regrouped from 91 to 82 families and the hidden memory changed. To reproduce a study, start from its own instructions:
+
+- [ML setup](docs.development.ml.md.html) installs and runs the current package.
+- [Multiplicative memory, reproduce](study-multiplicative-memory-record.html#reproduce), [FSRS memory, reproduction](study-fsrs-memory-record.html#reproduction) and [move recall, source and environment](study-move-recall-record.html#source-and-environment) give each study's commands and inputs.
+- The [training record](fsrs-training-record.html#artifacts-and-reproduction) lists what the trainer writes: `fsrs6_general_parameters.json` with the fitted and default weights, and `metrics.json` with the split, every metric and the optimizer outcome.
+
+### Where the results are
+
+The studies that use this method report their results on their own pages.
+
+<div class="ft-studies">
+<div class="ft-study" id="multiplicative-results"><span class="ft-date">13 November 2026</span><b>Multiplicative memory</b><p>Do weights fitted on pass/fail beat the defaults when hidden memory is not FSRS, and does fitting on hidden truth add much?</p><a href="study-multiplicative-memory.html">Read the study</a></div>
+<div class="ft-study" id="fsrs-memory-results"><span class="ft-date">14 November 2026</span><b>FSRS memory</b><p>How close does a pass/fail fit get to a perfect predictor when hidden memory follows FSRS-6, and does the trainer matter?</p><a href="study-fsrs-memory.html">Read the study</a></div>
+<div class="ft-study" id="move-recall-results"><span class="ft-date">16 November 2026</span><b>Move recall</b><p>Does reading FSRS recall as one move's recall predict better than reading it as the whole line's?</p><a href="study-move-recall.html">Read the study</a></div>
+</div>
+
+All of these results come from synthetic players. They establish neither a calibration on humans nor a measured improvement in human retention. The [current limits](fsrs-training-record.html#limits) and [open choices](fsrs-training-record.html#open-research-and-implementation-choices) in the training record say what remains to decide.
+
+</section>

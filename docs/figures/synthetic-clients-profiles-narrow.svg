@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 700" width="340" height="700" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Mean first-attempt time against recall R for the three benchmark profiles on a new line: Fast rises from 827 to 962 ms, Balanced from 1,187 to 1,762 ms and Diligent from 1,815 to 4,691 ms as R falls from 1 to 0.5. Beside it, each profile&#x27;s traits.</title>
+<rect x="52" y="118" width="270" height="104" fill="#121a24"/>
+<path d="M52 300L322 300" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="44" y="304.7" font-size="13.5" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">0 s</text>
+<path d="M52 248L322 248" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="44" y="252.7" font-size="13.5" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">1 s</text>
+<path d="M52 196L322 196" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="44" y="200.7" font-size="13.5" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">2 s</text>
+<path d="M52 144L322 144" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="44" y="148.7" font-size="13.5" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">3 s</text>
+<path d="M52 92L322 92" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="44" y="96.7" font-size="13.5" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">4 s</text>
+<path d="M52 40L322 40" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.7"/>
+<text x="44" y="44.7" font-size="13.5" fill="#7d8896" text-anchor="end" font-family="IBM Plex Mono,monospace">5 s</text>
+<path d="M52 222L322 222" stroke="#7d8896" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<text x="314" y="241.5" font-size="13.5" fill="#7d8896" text-anchor="end">fast below 1.5 s</text>
+<path d="M52 118L322 118" stroke="#7d8896" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<text x="60" y="110" font-size="13.5" fill="#7d8896">slow above 3.5 s</text>
+<text x="52" y="321.5" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">1</text>
+<text x="106" y="321.5" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.9</text>
+<text x="160" y="321.5" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.8</text>
+<text x="214" y="321.5" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.7</text>
+<text x="268" y="321.5" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.6</text>
+<text x="322" y="321.5" font-size="13.5" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.5</text>
+<text x="322" y="345" font-size="13.5" fill="#a9b4c2" text-anchor="end">recall R of the move (falling)</text>
+<text x="8" y="22" font-size="13.5" fill="#a9b4c2">mean first-attempt time, new line</text>
+<path d="M52 257L58.7 256.8L65.5 256.7L72.2 256.5L79 256.3L85.8 256.2L92.5 256L99.3 255.9L106 255.7L112.8 255.5L119.5 255.4L126.2 255.2L133 255L139.8 254.9L146.5 254.7L153.2 254.5L160 254.4L166.8 254.2L173.5 254L180.3 253.8L187 253.7L193.7 253.5L200.5 253.3L207.2 253.1L214 253L220.8 252.8L227.5 252.6L234.2 252.4L241 252.2L247.8 252.1L254.5 251.9L261.2 251.7L268 251.5L274.8 251.3L281.5 251.1L288.2 250.9L295 250.8L301.8 250.6L308.5 250.4L315.2 250.2L322 250" stroke="#ffa657" stroke-width="3.2" fill="none"/>
+<circle cx="52" cy="257" r="5" fill="#ffa657"/>
+<circle cx="322" cy="250" r="5" fill="#ffa657"/>
+<path d="M52 238.3L58.7 237.7L65.5 237.1L72.2 236.5L79 235.9L85.8 235.3L92.5 234.7L99.3 234.1L106 233.4L112.8 232.8L119.5 232.1L126.2 231.5L133 230.8L139.8 230.1L146.5 229.5L153.2 228.8L160 228.1L166.8 227.4L173.5 226.6L180.3 225.9L187 225.2L193.7 224.4L200.5 223.7L207.2 222.9L214 222.1L220.8 221.4L227.5 220.6L234.2 219.8L241 219L247.8 218.1L254.5 217.3L261.2 216.5L268 215.6L274.8 214.7L281.5 213.9L288.2 213L295 212.1L301.8 211.2L308.5 210.2L315.2 209.3L322 208.4" stroke="#39d2c0" stroke-width="3.2" fill="none"/>
+<circle cx="52" cy="238.3" r="5" fill="#39d2c0"/>
+<circle cx="322" cy="208.4" r="5" fill="#39d2c0"/>
+<path d="M52 205.6L58.7 203.5L65.5 201.4L72.2 199.2L79 196.9L85.8 194.6L92.5 192.2L99.3 189.8L106 187.2L112.8 184.7L119.5 182L126.2 179.3L133 176.4L139.8 173.5L146.5 170.6L153.2 167.5L160 164.4L166.8 161.1L173.5 157.8L180.3 154.4L187 150.9L193.7 147.3L200.5 143.6L207.2 139.8L214 135.9L220.8 131.8L227.5 127.7L234.2 123.4L241 119.1L247.8 114.6L254.5 110L261.2 105.2L268 100.3L274.8 95.3L281.5 90.2L288.2 84.9L295 79.4L301.8 73.8L308.5 68L315.2 62.1L322 56.1" stroke="#bc8cff" stroke-width="3.2" fill="none"/>
+<circle cx="52" cy="205.6" r="5" fill="#bc8cff"/>
+<circle cx="322" cy="56.1" r="5" fill="#bc8cff"/>
+<text x="160" y="370" font-size="14" fill="#ffa657" text-anchor="middle" font-weight="600">Fast</text>
+<text x="232" y="370" font-size="14" fill="#39d2c0" text-anchor="middle" font-weight="600">Balanced</text>
+<text x="304" y="370" font-size="14" fill="#bc8cff" text-anchor="middle" font-weight="600">Diligent</text>
+<path d="M10 378L330 378" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.6"/>
+<text x="10" y="396" font-size="13.5" fill="#a9b4c2">baseline</text>
+<text x="160" y="396" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">220 ms</text>
+<text x="232" y="396" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">300 ms</text>
+<text x="304" y="396" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">380 ms</text>
+<path d="M10 404L330 404" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.6"/>
+<text x="10" y="422" font-size="13.5" fill="#a9b4c2">hesitation</text>
+<text x="160" y="422" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.55 s</text>
+<text x="232" y="422" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.82 s</text>
+<text x="304" y="422" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">1.35 s</text>
+<path d="M10 430L330 430" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.6"/>
+<text x="10" y="448" font-size="13.5" fill="#a9b4c2">spread σ</text>
+<text x="160" y="448" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.45</text>
+<text x="232" y="448" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.40</text>
+<text x="304" y="448" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.35</text>
+<path d="M10 456L330 456" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.6"/>
+<text x="10" y="474" font-size="13.5" fill="#a9b4c2">effort β</text>
+<text x="160" y="474" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.4</text>
+<text x="232" y="474" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">1.0</text>
+<text x="304" y="474" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">2.2</text>
+<path d="M10 482L330 482" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.6"/>
+<text x="10" y="500" font-size="13.5" fill="#a9b4c2">practice α</text>
+<text x="160" y="500" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.35</text>
+<text x="232" y="500" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.25</text>
+<text x="304" y="500" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.20</text>
+<path d="M10 508L330 508" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.6"/>
+<text x="10" y="526" font-size="13.5" fill="#a9b4c2">decay C</text>
+<text x="160" y="526" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.65</text>
+<text x="232" y="526" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.50</text>
+<text x="304" y="526" font-size="13.5" fill="#e6edf3" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.35</text>
+<text x="10" y="556" font-size="13.5" fill="#7d8896">each spread into 100 players</text>
+</svg>

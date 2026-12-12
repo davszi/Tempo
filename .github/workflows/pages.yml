@@ -27,9 +27,11 @@ jobs:
       - name: Install documentation dependencies
         run: python -m pip install -r .docs-kit/requirements.txt
       - name: Build the site
-        run: python .docs-kit/docsite.py build --project .
+        # Strict lint below reads this build with --built, so the site is rendered
+        # once; --notes prints what lint would have read from its own render.
+        run: python .docs-kit/docsite.py build --project . --notes
       - name: Lint strictly
-        run: python .docs-kit/docsite.py lint --project . --strict
+        run: python .docs-kit/docsite.py lint --project . --strict --built
       - name: Upload the documentation site
         uses: actions/upload-pages-artifact@v4
         with:

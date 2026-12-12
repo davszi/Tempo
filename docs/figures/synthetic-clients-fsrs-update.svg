@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>FSRS memory on a log scale of days. A line&#x27;s first session sets stability from its grade: 0.21, 1.29, 2.31 or 8.30 days for Again, Hard, Good or Easy. An on-time review of a line at 4 days moves it to 1.0, 10.2, 14.3 or 23.2 days, and its difficulty from 5 to 8.34, 6.67, 4.99 or 3.31.</title>
+<text x="90" y="34" font-size="21" fill="#e6edf3" font-weight="600">First session: the grade sets S</text>
+<text x="90" y="62" font-size="17" fill="#a9b4c2">first grade of a new line</text>
+<path d="M90 112L90 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="90" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.1</text>
+<path d="M134 112L134 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="134" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.2</text>
+<path d="M192.1 112L192.1 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="192.1" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.5</text>
+<path d="M236 112L236 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="236" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">1</text>
+<path d="M280 112L280 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="280" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">2</text>
+<path d="M338.1 112L338.1 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="338.1" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">5</text>
+<path d="M382.1 112L382.1 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="382.1" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">10</text>
+<path d="M426 112L426 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="426" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">20</text>
+<path d="M470 112L470 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="470" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">40</text>
+<text x="470" y="404" font-size="16" fill="#a9b4c2" text-anchor="end">days, log scale</text>
+<text x="76" y="128" font-size="18" fill="#ff7b72" text-anchor="end" font-weight="600">Again</text>
+<circle cx="137.7" cy="122" r="8" fill="#ff7b72"/>
+<text x="151.7" y="112" font-size="17" fill="#e6edf3" font-weight="600" font-family="IBM Plex Mono,monospace">0.21 d</text>
+<text x="76" y="196" font-size="18" fill="#ffa657" text-anchor="end" font-weight="600">Hard</text>
+<circle cx="252.3" cy="190" r="8" fill="#ffa657"/>
+<text x="266.3" y="180" font-size="17" fill="#e6edf3" font-weight="600" font-family="IBM Plex Mono,monospace">1.29 d</text>
+<text x="76" y="264" font-size="18" fill="#39d2c0" text-anchor="end" font-weight="600">Good</text>
+<circle cx="289" cy="258" r="8" fill="#39d2c0"/>
+<text x="303" y="248" font-size="17" fill="#e6edf3" font-weight="600" font-family="IBM Plex Mono,monospace">2.31 d</text>
+<text x="76" y="332" font-size="18" fill="#bc8cff" text-anchor="end" font-weight="600">Easy</text>
+<circle cx="370.2" cy="326" r="8" fill="#bc8cff"/>
+<text x="384.2" y="316" font-size="17" fill="#e6edf3" font-weight="600" font-family="IBM Plex Mono,monospace">8.30 d</text>
+<text x="620" y="34" font-size="21" fill="#e6edf3" font-weight="600">On-time review of a line at S = 4</text>
+<text x="620" y="62" font-size="17" fill="#a9b4c2">R 0.9 and D 5 before the review</text>
+<path d="M620 112L620 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="620" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.1</text>
+<path d="M670.9 112L670.9 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="670.9" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.2</text>
+<path d="M738.2 112L738.2 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="738.2" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.5</text>
+<path d="M789.1 112L789.1 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="789.1" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">1</text>
+<path d="M840 112L840 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="840" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">2</text>
+<path d="M907.3 112L907.3 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="907.3" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">5</text>
+<path d="M958.2 112L958.2 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="958.2" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">10</text>
+<path d="M1009.1 112L1009.1 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="1009.1" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">20</text>
+<path d="M1060 112L1060 352" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="1060" y="376" font-size="16" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">40</text>
+<text x="1060" y="404" font-size="16" fill="#a9b4c2" text-anchor="end">days, log scale</text>
+<path d="M890.9 100L890.9 352" stroke="#e6edf3" stroke-width="1.8" fill="none" stroke-dasharray="4 4"/>
+<text x="898.9" y="96" font-size="16" fill="#e6edf3">S = 4 before</text>
+<text x="606" y="128" font-size="18" fill="#ff7b72" text-anchor="end" font-weight="600">Again</text>
+<path d="M890.9 122L801.1 122" stroke="#ff7b72" stroke-width="3" fill="none"/>
+<path d="M789.1 122L801.1 127.4L801.1 116.6Z" fill="#ff7b72"/>
+<text x="803.1" y="112" font-size="17" fill="#e6edf3" font-weight="600" font-family="IBM Plex Mono,monospace">1.0 d</text>
+<text x="1076" y="128" font-size="17" fill="#ff7b72" font-family="IBM Plex Mono,monospace">8.34</text>
+<text x="606" y="196" font-size="18" fill="#ffa657" text-anchor="end" font-weight="600">Hard</text>
+<path d="M890.9 190L947.5 190" stroke="#ffa657" stroke-width="3" fill="none"/>
+<path d="M959.5 190L947.5 184.6L947.5 195.4Z" fill="#ffa657"/>
+<text x="973.5" y="180" font-size="17" fill="#e6edf3" font-weight="600" font-family="IBM Plex Mono,monospace">10.2 d</text>
+<text x="1076" y="196" font-size="17" fill="#ffa657" font-family="IBM Plex Mono,monospace">6.67</text>
+<text x="606" y="264" font-size="18" fill="#39d2c0" text-anchor="end" font-weight="600">Good</text>
+<path d="M890.9 258L972.3 258" stroke="#39d2c0" stroke-width="3" fill="none"/>
+<path d="M984.3 258L972.3 252.6L972.3 263.4Z" fill="#39d2c0"/>
+<text x="998.3" y="248" font-size="17" fill="#e6edf3" font-weight="600" font-family="IBM Plex Mono,monospace">14.3 d</text>
+<text x="1076" y="264" font-size="17" fill="#39d2c0" font-family="IBM Plex Mono,monospace">4.99</text>
+<text x="606" y="332" font-size="18" fill="#bc8cff" text-anchor="end" font-weight="600">Easy</text>
+<path d="M890.9 326L1008.1 326" stroke="#bc8cff" stroke-width="3" fill="none"/>
+<path d="M1020.1 326L1008.1 320.6L1008.1 331.4Z" fill="#bc8cff"/>
+<text x="1006.1" y="316" font-size="17" fill="#e6edf3" text-anchor="end" font-weight="600" font-family="IBM Plex Mono,monospace">23.2 d</text>
+<text x="1076" y="332" font-size="17" fill="#bc8cff" font-family="IBM Plex Mono,monospace">3.31</text>
+<text x="1076" y="94" font-size="16" fill="#7d8896">D after</text>
+<text x="90" y="470" font-size="17" fill="#7d8896">Same-day sessions (under 1 day) use FSRS&#x27;s short-term update.</text>
+<text x="90" y="496" font-size="17" fill="#7d8896">After Again, S never falls below 1 day unless it was already lower.</text>
+</svg>

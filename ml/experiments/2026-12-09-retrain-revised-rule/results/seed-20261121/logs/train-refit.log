@@ -1,0 +1,5 @@
+[    0.1s] 8007 cards, 93183 tested reviews; device cpu; fit: 210 clients / 66704 reviews, validation: 30 clients / 8231 reviews, test: 60 clients / 18248 reviews
+[    0.2s] fitting general FSRS-6 parameters on fit clients (trainer=shared, arm=pass, link=move, clock=app) ...
+[  358.5s] done: {'loss': 0.575348590944585, 'iterations': 1401, 'evaluations': 1707, 'converged': True, 'message': 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH', 'max_abs_projected_gradient': 1.9741694978668133e-05, 'device': 'cpu'}
+[  358.9s] test: {"constant_base_rate": 0.6711, "fsrs6_default": 0.6802, "fsrs6_trained": 0.5707}
+[  358.9s] wrote experiments/2026-12-09-retrain-revised-rule/results/seed-20261121/refit

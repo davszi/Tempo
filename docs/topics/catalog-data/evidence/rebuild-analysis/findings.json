@@ -1,0 +1,67 @@
+{
+ "source": "backend/tempo_demo.sqlite",
+ "lines": 2719,
+ "families": 82,
+ "leaves": 1889,
+ "headings": 830,
+ "leaves_by_own_moves": {
+  "3": 110,
+  "4": 368,
+  "5": 380,
+  "6": 337,
+  "7": 257,
+  "8": 154,
+  "9": 120,
+  "10": 81,
+  "11": 39,
+  "12": 18,
+  "13": 18,
+  "14": 6,
+  "18": 1
+ },
+ "median_leaf_own_moves": 6,
+ "leaves_ending_on_opponent": 953,
+ "leaves_ending_on_opponent_by_side": {
+  "white": 439,
+  "black": 514
+ },
+ "leaves_by_new_own_moves": {
+  "0": 511,
+  "1": 743,
+  "2": 285,
+  "3": 163,
+  "4": 83,
+  "5": 57,
+  "6": 23,
+  "7": 14,
+  "8": 5,
+  "9": 1,
+  "10": 1,
+  "11": 3
+ },
+ "leaves_with_no_new_own_move": 511,
+ "short_leaves": 478,
+ "short_leaves_without_parent": 381,
+ "lines_with_transposed_end": 228,
+ "leaves_with_transposed_end": 79,
+ "own_move_forks": 544,
+ "headings_with_one_child": 394,
+ "families_detail": {
+  "Caro-Kann Defense": {
+   "lines": 72,
+   "leaves": 57,
+   "roots": 36,
+   "short_leaves": 29,
+   "leaves_ending_on_opponent": 36,
+   "leaves_with_no_new_own_move": 16
+  },
+  "Scotch Game": {
+   "lines": 50,
+   "leaves": 33,
+   "roots": 8,
+   "short_leaves": 4,
+   "leaves_ending_on_opponent": 16,
+   "leaves_with_no_new_own_move": 7
+  }
+ }
+}

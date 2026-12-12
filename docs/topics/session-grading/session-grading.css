@@ -1,0 +1,18 @@
+/* Grading a review: slide-face figures. Each face figure carries a wide drawing (.sg-w) and a
+   tall one for the stacked narrow face (.sg-n); the face is the size container, so the switch
+   follows the kit's own 720 px stacking point. Declarations are !important like the kit's canvas rules. */
+.slide-face .sg-face {margin:0!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+.slide-face .sg-face svg {display:block!important;width:100%!important;height:auto!important;overflow:visible!important;}
+.slide-face .sg-face svg.sg-n {display:none!important;}
+@container (max-width: 719.98px) {
+  .slide-face .sg-face svg.sg-w {display:none!important;}
+  .slide-face .sg-face svg.sg-n {display:block!important;max-width:420px!important;margin:0 auto!important;}
+}
+
+/* Label styles of the generated drawings (page_figures.py): one class per colour, anchor, weight and face. */
+svg.sgv text {fill:#e6edf3;font-family:"IBM Plex Sans",system-ui,sans-serif;}
+svg.sgv .g-s {fill:#a9b4c2;} svg.sgv .g-d {fill:#7d8896;} svg.sgv .g-a {fill:#39d2c0;} svg.sgv .g-w {fill:#ffa657;}
+svg.sgv .g-v {fill:#bc8cff;} svg.sgv .g-u {fill:#79c0ff;} svg.sgv .g-r {fill:#ff7b72;}
+svg.sgv .g-c {text-anchor:middle;} svg.sgv .g-e {text-anchor:end;}
+svg.sgv .g-b {font-weight:700;} svg.sgv .g-h {font-weight:600;}
+svg.sgv .g-m {font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;}

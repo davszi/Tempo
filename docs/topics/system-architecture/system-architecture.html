@@ -19,15 +19,21 @@
   .diagram { overflow-x: auto; }
   .diagram:focus-visible, a:focus-visible { outline: 2px solid #a9e6c6; outline-offset: -2px; }
   svg { display: block; width: 100%; min-width: 900px; }
-  svg text { fill: #edf3fa; font-size: 14px; font-weight: 650; }
+  svg text { fill: #edf3fa; font-size: 16px; font-weight: 650; }
   svg .region { fill: #172535; stroke: #34485e; }
   svg .training { fill: #1c2832; }
   svg .node { fill: #23374b; stroke: #5a7993; }
+  svg .node.key { stroke: #39d2c0; stroke-width: 2; }
+  svg .ext { fill: none; stroke: #8b98a8; stroke-dasharray: 6 5; }
   svg .training-node { fill: #213a38; stroke: #629083; }
-  svg .region-title { fill: #b8cadd; font-size: 16px; }
-  svg .label { fill: #c9d8e8; font-size: 12px; font-weight: 500; }
+  svg .db { fill: #173a3a; stroke: #39d2c0; stroke-width: 2; }
+  svg .db-rim { fill: none; stroke: #39d2c0; stroke-width: 2; }
+  svg .region-title { fill: #b8cadd; font-size: 17px; }
+  svg .label { fill: #c9d8e8; font-size: 14px; font-weight: 500; }
+  svg .label.key { fill: #7fe3d6; font-weight: 650; }
   svg .request, svg .response, svg .transfer { fill: none; stroke-width: 2; }
   svg .request { stroke: #8fc8f3; }
+  svg .request.ext-line { stroke: #8b98a8; stroke-dasharray: 6 5; }
   svg .response { stroke: #d4dce5; stroke-dasharray: 6 4; }
   svg .transfer { stroke: #a9e6c6; }
   figcaption { border-top: 1px solid #344456; padding: 12px 16px; color: #c3cfdd; font-size: 14px; line-height: 1.5; }
@@ -45,58 +51,102 @@
 <main>
   <header>
     <h1>TEMPO System Architecture</h1>
-    <p>The React browser and Python backend use SQLite to share practice history between Learning and Repeating. Offline FSRS fitting is implemented separately; the app consumes supplied weights rather than importing new experiment output automatically.</p>
+    <p>The React app in the browser talks JSON over HTTP to one Python process, a Flask app, which keeps every lasting fact in one SQLite file. Offline FSRS fitting is separate; the app reads one weights file chosen by a commit, not new experiment output.</p>
   </header>
   <section aria-labelledby="flow-title">
     <h2 id="flow-title">Components and data flow</h2>
-    <p><a href="#component-diagram">Figure 1</a> shows component data flow and the separate offline fitting path. Local HTTP is implemented through Vite's API proxy or the backend serving the built frontend. Hosted HTTPS and persistent deployment storage remain proposals.</p>
+    <p><a href="#component-diagram">Figure 1</a> shows component data flow and the separate offline fitting path. Locally, Vite proxies the API or Flask serves the built frontend. A Docker image for hosting exists; no deployment is verified.</p>
     <figure id="component-diagram">
       <div class="diagram" role="region" aria-label="Scrollable system architecture diagram" tabindex="0">
-        <svg viewBox="0 0 970 422" role="img" aria-labelledby="diagram-title diagram-desc">
-          <title id="diagram-title">TEMPO local components and offline FSRS fitting</title>
-          <desc id="diagram-desc">The React browser exchanges session and move data over local HTTP with the Python practice backend. The Practice and ML controllers share a local SQLite file. The ML engine selects due repertoire lines and updates FSRS cards. Offline, the maintained simulator generates CSV data and the Python trainer fits FSRS weights. App weight selection is explicit, not an automatic import of experiment output. Hosted HTTPS remains proposed.</desc>
+        <svg viewBox="0 0 1100 600" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">TEMPO components: browser, one Python process, one SQLite file, offline fitting</title>
+          <desc id="diagram-desc">The React app in the browser sends JSON over HTTP to the Flask handler in one Python process. The handler asks Accounts which player the request is for and passes practice actions to the Practice controller, which calls the ML controller and the ML engine with Py-FSRS. Accounts may call Google's token check and the Gmail API when configured. Every read and write goes to one SQLite file holding the catalog, practice events, repertoire cards and accounts. Offline, ml/tempo_ml simulates players and fits weights; a commit by hand copies one fit into backend/fitted_global.csv, which the engine reads at start.</desc>
           <defs>
             <marker id="request-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8fc8f3"/></marker>
             <marker id="response-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d4dce5"/></marker>
             <marker id="transfer-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a9e6c6"/></marker>
           </defs>
-          <rect width="970" height="422" fill="#101822"/>
-          <rect class="region" x="16" y="48" width="196" height="118" rx="12"/>
-          <rect class="region" x="345" y="16" width="609" height="256" rx="12"/>
-          <rect class="region training" x="16" y="302" width="938" height="104" rx="12"/>
-          <text class="region-title" x="34" y="72">Player device</text>
-          <text class="region-title" x="365" y="44">Single application host · Python backend</text>
-          <text class="region-title" x="34" y="331">Offline FSRS fitting · separate package</text>
-          <g text-anchor="middle">
-            <rect class="node" x="42" y="82" width="150" height="52" rx="8"/><text x="117" y="113">Chess UI in browser</text>
-            <text class="label" x="117" y="153">React frontend</text>
-            <text class="label" x="269" y="65">Local HTTP</text>
-            <rect class="node" x="386" y="82" width="150" height="52" rx="8"/><text x="461" y="113">Practice controller</text>
-            <rect class="node" x="770" y="82" width="160" height="52" rx="8"/><text x="850" y="113">ML controller</text>
-            <rect class="node" x="386" y="207" width="150" height="48" rx="8"/><text x="461" y="227">SQLite file</text><text class="label" x="461" y="244">Local practice history</text>
-            <rect class="node" x="770" y="207" width="160" height="48" rx="8"/><text x="850" y="227">ML engine</text><text class="label" x="850" y="244">FSRS and review planner</text>
-
-            <path class="request" d="M192 97H386" marker-end="url(#request-arrow)"/><text class="label" x="289" y="89">Session or move request</text>
-            <path class="response" d="M386 118H192" marker-end="url(#response-arrow)"/><text class="label" x="289" y="136">Board state and feedback</text>
-            <path class="request" d="M536 97H770" marker-end="url(#request-arrow)"/><text class="label" x="653" y="89">Request next review line</text>
-            <path class="response" d="M770 118H536" marker-end="url(#response-arrow)"/><text class="label" x="653" y="136">Line ID or availability</text>
-            <path class="request" d="M448 134V207" marker-end="url(#request-arrow)"/><text class="label" x="438" y="165" text-anchor="end">Load lines</text><text class="label" x="438" y="181" text-anchor="end">Save practice</text>
-            <path class="response" d="M475 207V134" marker-end="url(#response-arrow)"/><text class="label" x="485" y="165" text-anchor="start">Lines or</text><text class="label" x="485" y="181" text-anchor="start">confirmation</text>
-            <path class="request" d="M782 134V196H570V223H536" marker-end="url(#request-arrow)"/><text class="label" x="667" y="188">Read history or save suggestion</text>
-            <path class="response" d="M536 240H748V202H800V134" marker-end="url(#response-arrow)"/><text class="label" x="650" y="255">Player data or confirmation</text>
-            <path class="request" d="M837 134V207" marker-end="url(#request-arrow)"/><text class="label" x="827" y="182" text-anchor="end">Suggest</text>
-            <path class="response" d="M864 207V134" marker-end="url(#response-arrow)"/><text class="label" x="874" y="182" text-anchor="start">Line ID or</text><text class="label" x="874" y="198" text-anchor="start">none due</text>
-
-            <rect class="node training-node" x="34" y="349" width="152" height="42" rx="8"/><text x="110" y="375">Synthetic clients</text>
-            <rect class="node training-node" x="254" y="349" width="182" height="42" rx="8"/><text x="345" y="375">Synthetic history CSV</text>
-            <rect class="node training-node" x="504" y="349" width="176" height="42" rx="8"/><text x="592" y="375">Python FSRS fitter</text>
-            <rect class="node training-node" x="752" y="349" width="178" height="42" rx="8"/><text x="841" y="375">FSRS weights CSV</text>
-            <path class="transfer" d="M186 370H254" marker-end="url(#transfer-arrow)"/><path class="transfer" d="M436 370H504" marker-end="url(#transfer-arrow)"/><path class="transfer" d="M680 370H752" marker-end="url(#transfer-arrow)"/>
-            <path class="transfer" d="M850 349V255" marker-end="url(#transfer-arrow)"/><text class="label" x="861" y="292" text-anchor="start">Select weights</text>
-          </g>
+<rect width="1100" height="600" fill="#101822"/>
+<rect class="region" x="16" y="44" width="236" height="380" rx="12"/>
+<text class="region-title" x="34" y="74">Player's browser</text>
+<rect class="region" x="300" y="16" width="560" height="432" rx="12"/>
+<text class="region-title" x="320" y="46">One Python process · Flask app</text>
+<rect class="region training" x="16" y="488" width="1068" height="96" rx="12"/>
+<text class="region-title" x="34" y="516">Offline · ml/tempo_ml · outside the app</text>
+<rect class="node" x="36" y="92" width="196" height="64" rx="8"/>
+<text x="134" y="120" text-anchor="middle">React app</text>
+<text class="label" x="134" y="143" text-anchor="middle">screens, board, chess.js</text>
+<text class="label key" x="36" y="198">localStorage</text>
+<text class="label" x="36" y="221">guest ID, tempo-player</text>
+<text class="label" x="36" y="244">lesson saves, appearance</text>
+<text class="label key" x="36" y="286">Cookie</text>
+<text class="label" x="36" y="309">tempo_session, HttpOnly</text>
+<text class="label" x="36" y="351">frontend/dist is built</text>
+<text class="label" x="36" y="374">by Vite, served by Flask</text>
+<rect class="node" x="320" y="64" width="520" height="64" rx="8"/>
+<text x="580" y="92" text-anchor="middle">Flask handler · web.py</text>
+<text class="label" x="580" y="115" text-anchor="middle">routes /api/*, picks the player, serves frontend/dist</text>
+<rect class="node" x="320" y="190" width="210" height="64" rx="8"/>
+<text x="425" y="218" text-anchor="middle">Accounts</text>
+<text class="label" x="425" y="241" text-anchor="middle">auth.py, reset_email.py</text>
+<rect class="node" x="580" y="190" width="260" height="64" rx="8"/>
+<text x="710" y="218" text-anchor="middle">Practice controller</text>
+<text class="label" x="710" y="241" text-anchor="middle">lock, open sessions in memory</text>
+<rect class="ext" x="320" y="330" width="210" height="64" rx="8"/>
+<text x="425" y="357" text-anchor="middle">Google, optional</text>
+<text class="label" x="425" y="380" text-anchor="middle">tokeninfo, Gmail API</text>
+<rect class="node" x="580" y="290" width="260" height="52" rx="8"/>
+<text x="710" y="321" text-anchor="middle">ML controller</text>
+<rect class="node key" x="580" y="370" width="260" height="64" rx="8"/>
+<text x="710" y="397" text-anchor="middle">ML engine + Py-FSRS</text>
+<text class="label" x="710" y="420" text-anchor="middle">grades; Scheduler with 21 weights</text>
+<path class="db" d="M920 100 C920 74 1084 74 1084 100 L1084 390 C1084 416 920 416 920 390 Z"/>
+<path class="db-rim" d="M920 100 C920 126 1084 126 1084 100"/>
+<text x="1002" y="156" text-anchor="middle">SQLite file</text>
+<text class="label key" x="936" y="190">catalog</text>
+<text class="label" x="936" y="212">opening_families,</text>
+<text class="label" x="936" y="233">opening_lines</text>
+<text class="label key" x="936" y="268">practice</text>
+<text class="label" x="936" y="290">practice_events,</text>
+<text class="label" x="936" y="311">player_lines + card</text>
+<text class="label key" x="936" y="346">accounts</text>
+<text class="label" x="936" y="368">users, auth_sessions,</text>
+<text class="label" x="936" y="389">password_resets</text>
+<path class="request" d="M232 112H320" marker-end="url(#request-arrow)"/>
+<text class="label" x="276" y="102" text-anchor="middle">JSON</text>
+<text class="label" x="276" y="132" text-anchor="middle">HTTP</text>
+<path class="request" d="M425 128V190" marker-end="url(#request-arrow)"/>
+<text class="label" x="415" y="164" text-anchor="end">who is it?</text>
+<path class="request" d="M710 128V190" marker-end="url(#request-arrow)"/>
+<text class="label" x="720" y="164" text-anchor="start">practice action</text>
+<path class="request" d="M710 254V290" marker-end="url(#request-arrow)"/>
+<text class="label" x="720" y="277" text-anchor="start">suggest, complete</text>
+<path class="request" d="M710 342V370" marker-end="url(#request-arrow)"/>
+<path class="request ext-line" d="M425 254V330" marker-end="url(#request-arrow)"/>
+<text class="label" x="435" y="296" text-anchor="start">sign-in checks</text>
+<path class="request" d="M860 250H920" marker-end="url(#request-arrow)"/>
+<text class="label" x="890" y="240" text-anchor="middle">SQL</text>
+<rect class="node training-node" x="34" y="528" width="196" height="42" rx="8"/>
+<text x="132" y="555" text-anchor="middle">Synthetic players</text>
+<path class="transfer" d="M230 549H276" marker-end="url(#transfer-arrow)"/>
+<rect class="node training-node" x="276" y="528" width="196" height="42" rx="8"/>
+<text x="374" y="555" text-anchor="middle">Simulated reviews</text>
+<path class="transfer" d="M472 549H518" marker-end="url(#transfer-arrow)"/>
+<rect class="node training-node" x="518" y="528" width="196" height="42" rx="8"/>
+<text x="616" y="555" text-anchor="middle">FSRS fitter</text>
+<path class="transfer" d="M714 549H760" marker-end="url(#transfer-arrow)"/>
+<rect class="node training-node" x="760" y="528" width="170" height="42" rx="8"/>
+<text x="845" y="555" text-anchor="middle">Dated run</text>
+<path class="transfer" d="M930 549H972" marker-end="url(#transfer-arrow)"/>
+<rect class="node training-node" x="972" y="528" width="100" height="42" rx="8"/>
+<text x="1022" y="555" text-anchor="middle">CSV</text>
+<text class="label" x="966" y="520" text-anchor="end">commit by hand</text>
+<path class="transfer" d="M1022 528V458H896V402H840" marker-end="url(#transfer-arrow)"/>
+<text class="label" x="1010" y="480" text-anchor="end">fitted_global.csv,</text>
+<text class="label" x="1010" y="500" text-anchor="end">read at start</text>
         </svg>
       </div>
-      <figcaption><strong>Figure 1.</strong> Solid blue arrows are requests, dashed arrows responses, and green arrows offline data or weight transfers. The app's final weight selection is explicit, not automatic. Diagram source is the architecture topic's <a href="component-flow.mmd">component flow</a>; this HTML owns the drawing.</figcaption>
+      <figcaption><strong>Figure 1.</strong> Blue arrows point from caller to callee; the dashed one is an optional call to Google. Green arrows are offline data and the weight file, which a commit copies by hand. Diagram source is the architecture topic's <a href="component-flow.mmd">component flow</a>; this HTML owns the drawing.</figcaption>
     </figure>
   </section>
   <section aria-labelledby="modes-title">
@@ -109,14 +159,14 @@
   <section aria-labelledby="scheduling-title">
     <h2 id="scheduling-title">Review scheduling</h2>
     <p>An empty repertoire directs the player to Learning. Normal review selects the earliest due line, then earliest learned date and lowest line ID to break ties. When nothing is due, the UI shows that state. The selector reads repertoire rows, not past suggestions or the full event history.</p>
-    <p>First Learning creates an unreviewed card due immediately. After Repeating, any wrong attempt gives Again; clean reviews use baseline-adjusted mean time per distinct move. The web baseline is zero and timing includes idle/waiting time. Py-FSRS updates the saved card and due date. Final attempt, completion and schedule save together. A scheduled due date is not an exact target-recall crossing.</p>
+    <p>First Learning creates an unreviewed card due at 04:00 on the player's next local day. A finished review is graded by the session grading rule: first-attempt mistakes against a limit that grows with line length, then the time band of the browser-measured move times. Py-FSRS updates the saved card and due date. Final attempt, completion and schedule save together. A scheduled due date is not an exact target-recall crossing.</p>
   </section>
   <section aria-labelledby="ownership-title">
     <h2 id="ownership-title">Component responsibilities</h2>
     <dl>
       <dt>Chess UI</dt><dd>React catalog, lessons, schedule, repertoire and settings; renders API session state and family-side practice.</dd>
       <dt>Practice controller</dt><dd>Loads lines, starts sessions, checks moves, and records practice events.</dd>
-      <dt>SQLite</dt><dd>Stores opening lines, real player practice history, and past suggestions.</dd>
+      <dt>SQLite</dt><dd>Stores opening lines, real player practice history, past suggestions and accounts.</dd>
       <dt>ML controller</dt><dd>Loads repertoire for selection, records suggestions and completes reviews using saved cards and current session attempts.</dd>
       <dt>ML engine</dt><dd>Chooses a due line, grades completed reviews, and uses Py-FSRS to update stability and the due date.</dd>
       <dt>Offline data</dt><dd>The maintained package generates, fits and evaluates FSRS-6. The backend presentation generator is separate. The app uses supplied weights, without live fitting or automatic import.</dd>
@@ -126,7 +176,7 @@
   <section id="live-demo" aria-labelledby="demo-title">
     <h2 id="demo-title">Run the demo</h2>
     <p>From the repo root in PowerShell, run <code>.\backend\run-demo.cmd</code> for a clean review or <code>.\backend\run-demo.cmd --side black --grade Again</code> to show a wrong move and retry.</p>
-    <p>Open <code>backend/tempo_demo.sqlite</code> in DB Browser for SQLite and filter <code>practice_events</code> and <code>player_lines</code> by the player ID printed by the demo. The terminal uses simulated timing. This explanation follows source inspected at <code>5d6b81c</code> on 2026-11-15; the documentation audit did not rerun application runtime checks.</p>
+    <p>Open <code>backend/tempo_demo.sqlite</code> in DB Browser for SQLite and filter <code>practice_events</code> and <code>player_lines</code> by the player ID printed by the demo. The terminal uses simulated timing. This explanation follows source inspected at <code>54c6d0c</code> on 2026-11-25; the documentation audit did not rerun application runtime checks.</p>
   </section>
 </main>
 </body>

@@ -29,7 +29,7 @@ for name, S in sc["sets"].items():
         for k, (g, lo, hi) in R["paired"].items():
             out.append(f"| {k} | {g:+.4f} | {lo:+.4f} to {hi:+.4f} |")
         out += ["", "Days to a 90% pass chance, predicted minus true (median; negative = too early):", "",
-                "| Weights | All sessions | < 7 d | 7–30 d | ≥ 30 d | Share too early |", "|---|---:|---:|---:|---:|---:|"]
+                "| Weights | All sessions | < 7 <span class=\"keep-case\">d</span> | 7–30 <span class=\"keep-case\">d</span> | ≥ 30 <span class=\"keep-case\">d</span> | Share too early |", "|---|---:|---:|---:|---:|---:|"]
         for key, label in ROWS[1:]:
             d = R[key]["days"]
             b = d["bands"]

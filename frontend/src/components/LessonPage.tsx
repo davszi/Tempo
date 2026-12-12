@@ -1,22 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { Square } from "chess.js";
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronRight, ChevronUp, Lightbulb, Play, RotateCcw, Undo2 } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ChevronRight, ChevronUp, CircleHelp, Lightbulb, Play, RotateCcw, Undo2 } from "lucide-react";
 import { useApp } from "../lib/app";
 import { closestLines, lineLabel, playerMoveCount, playerMovesIn } from "../lib/catalog";
 import { positionAt } from "../lib/learning";
 import { MAX_RESPONSE_MS, gradeExplanation } from "../lib/grading";
 import { clearProgress, saveProgress } from "../lib/progress";
-import { firstReviewWhen } from "../lib/memory";
+import { firstReviewWhen, isDue } from "../lib/memory";
+import { leaveReview, playerTimeZone, practiceRequest, type Corrections, type Grade, type OpeningLine, type RepertoireLine, type Session, type Side } from "../lib/practiceApi";
 import { isMobileApp } from "../lib/platform";
-import { practiceRequest, type Grade, type OpeningLine, type RepertoireLine, type Session } from "../lib/practiceApi";
 import { arrivedBySwipe, clearArrivedBySwipe, dragOffset, markArrivedBySwipe, swipeOutcome } from "../lib/swipe";
 import { forgetSkip, markSkipped, nextDueLine, otherDueCount, pastCard, rememberCard, type PastCard } from "../lib/reviewQueue";
 import { playSound, savedSound } from "../lib/sound";
-import { isDue } from "../lib/memory";
+import { PositionBar } from "./PositionBar";
 import { ChessBoard } from "./ChessBoard";
 import { LineTitle, fmtDate, plural, sideName } from "./common";
 
-const REVIEW_HINT_LIMIT = 4;
 const promotions = { q: "Queen", r: "Rook", b: "Bishop", n: "Knight" } as const;
 const gradeClass: Record<Grade, string> = { Again: "g1", Hard: "g2", Good: "g3", Easy: "g4" };
 const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -28,9 +27,9 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
 }) {
   const { lineById, families, repertoire, progress, startLearning, startReview, refreshRepertoire, markLearned, showToast } = useApp();
   const learning = initial.mode !== "repeating";
-  const line = lineById.get(initial.line_id);
-  const family = families.find((item) => item.name === line?.opening_family);
   const [session, setSession] = useState(initial);
+  const line = lineById.get(session.line_id);
+  const family = families.find((item) => item.name === line?.opening_family);
   const [selected, setSelected] = useState<Square | null>(null);
   const [promotion, setPromotion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -38,9 +37,10 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const [feedback, setFeedback] = useState<{ text: string; tone: "" | "ok" | "bad" }>(() =>
     learning && initial.move_index > 0 && progress[initial.line_id] ? { text: "Welcome back. You're continuing where you left off.", tone: "ok" } : { text: "", tone: "" });
   const [mistakes, setMistakes] = useState(0);
-  const [hintMove, setHintMove] = useState<string | null>(null);
-  const showRelearnChoice = !learning && mistakes > REVIEW_HINT_LIMIT;
+  const [hintMove, setHintMove] = useState<string | null>(null);   // Learning without hints: the move after a mistake
+  const [retrying, setRetrying] = useState(false);   // Repeating: a wrong attempt waits for its one retry
   const [shake, setShake] = useState(0);
+  const [variationChange, setVariationChange] = useState(0);
   const [reviewAfter, setReviewAfter] = useState<RepertoireLine | null>();
   const [learnedLine, setLearnedLine] = useState<RepertoireLine | null>(null);   // Learning: the saved first review
   const before = useRef(repertoire?.lines.find((item) => item.line_id === initial.line_id));
@@ -54,7 +54,23 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   }, [session.played_moves, shown, pendingFinalMove]);
   // In the app, a card reached by swiping shows the opening first; the review starts on "Review now".
   const [started, setStarted] = useState(() => !(!learning && isMobileApp() && arrivedBySwipe()));
-  const yourTurn = started && !finished && !showRelearnChoice && !pendingFinalMove;
+  const yourTurn = started && !finished && !pendingFinalMove;
+  // Repeating: leave the review when the page goes away (grading record, section 4.2). The backend grades it
+  // Again if a wrong attempt waits for its retry and discards it otherwise. The check waits a tick so that
+  // React's development remount does not leave a review that is still on screen.
+  const activeReview = useRef<string | null>(null);
+  activeReview.current = !learning && !finished ? session.session_id : null;
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    const leave = () => { if (activeReview.current) leaveReview(activeReview.current); activeReview.current = null; };
+    window.addEventListener("pagehide", leave);
+    return () => {
+      mounted.current = false;
+      window.removeEventListener("pagehide", leave);
+      setTimeout(() => { if (!mounted.current) leave(); }, 0);
+    };
+  }, []);
   // Move timing for grading (grading record, section 3.3): the clock starts when the player's position is ready.
   // A wrong attempt does not restart it, because only each move's first attempt is graded.
   const turnStartedAt = useRef(performance.now());
@@ -62,8 +78,17 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const guided = learning && !withoutHints;
   const hint = guided ? session.hint : hintMove;
   const legalMoves = useMemo(() => game.moves({ verbose: true }), [game]);
+  const branchLines = guided && family ? family.lines.filter((candidate) => {
+    const moves = candidate.moves_uci.split(" ");
+    return moves.length > shown && session.played_moves.every((move, index) => moves[index] === move);
+  }) : [];
+  const branchMoves = [...new Set(branchLines.map((candidate) => candidate.moves_uci.split(" ")[shown]))];
+  const hasChoice = branchMoves.length > 1;
+  const visibleMoves = hasChoice ? branchMoves : hint ? [hint] : [];
+  const arrows = yourTurn ? visibleMoves.map((move) => ({
+    from: move.slice(0, 2) as Square, to: move.slice(2, 4) as Square, promotion: move[4],
+  })) : [];
   const allowedMoves = hintMove ? legalMoves.filter((move) => move.lan === hintMove) : legalMoves;
-  const arrow = yourTurn && hint ? { from: hint.slice(0, 2) as Square, to: hint.slice(2, 4) as Square, promotion: hint[4] } : null;
   const nextSan = useMemo(() => {
     if (!hint) return null;
     try { return positionAt(session.played_moves, session.move_index).move(hint).san; } catch { return hint; }
@@ -79,7 +104,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const previousPlayerPly = side === "both" || lastPlayedPly % 2 === firstPlayerPly ? lastPlayedPly : lastPlayedPly - 1;
 
   const closest = useMemo(() => line && family ? closestLines(line, family.lines) : [], [line, family]);
-  const nextLine = closest.find((item) => !item.line.learned && item.line.line_id !== initial.line_id)?.line;
+  const nextLine = closest.find((item) => !item.line.learned && item.line.line_id !== session.line_id)?.line;
 
   async function submit(move: string) {
     if (!yourTurn || busy || !allowedMoves.some((candidate) => candidate.lan === move)) return;
@@ -95,20 +120,37 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     setPromotion("");
     try {
       const responseTime = Math.min(MAX_RESPONSE_MS, Math.round(performance.now() - turnStartedAt.current));
+      let active = session;
+      if (guided && move !== session.hint) {
+        const branch = branchLines.find((candidate) => candidate.moves_uci.split(" ")[previous] === move);
+        if (branch) {
+          active = await practiceRequest<Session>("learning", {
+            line_id: branch.line_id, side: session.side,
+            ...(previous ? { resume_at: previous } : {}), ...playerTimeZone(),
+          });
+          setSession(active);
+        }
+      }
       const next = await practiceRequest<Session>("move", {
-        session_id: session.session_id, move_index: previous, move_uci: move, response_time_ms: responseTime,
+        session_id: active.session_id, move_index: previous, move_uci: move, response_time_ms: responseTime,
       });
       setPendingFinalMove(null);
       setSession(next);
       if (next.correct) {
+        const changedLine = active.line_id !== session.line_id ? lineById.get(active.line_id) : undefined;
+        if (changedLine) setVariationChange((count) => count + 1);
         if (next.status !== "complete") playSound("move");
         setHintMove(null);
-        setFeedback(mistakes && !learning ? { text: "Good, keep going.", tone: "ok" } : { text: "", tone: "" });
+        setRetrying(false);
+        setFeedback(mistakes && !learning && next.status !== "complete" ? { text: "Good, keep going.", tone: "ok" } : { text: "", tone: "" });
         if (learning && next.status === "play") {
           saveProgress(next.line_id, { ply: next.move_index, total: next.total_plies, side, at: Date.now(), withoutHints });
         }
         if (next.status === "complete") await complete(next);
-      } else wrongMove(next);
+      } else {
+        wrongMove(next);
+        if (next.status === "complete") await complete(next);
+      }
     } catch (failure) {
       showToast((failure as Error).message);
     } finally {
@@ -118,17 +160,23 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   }
 
   function wrongMove(next: Session) {
-    playSound("mistake");
     setShake((count) => count + 1);
+    playSound("mistake");
     const count = mistakes + 1;
-    setMistakes(count);
-    if (guided) setFeedback({ text: "Not that move. Follow the arrow and try again.", tone: "bad" });
-    else if (!learning && count > REVIEW_HINT_LIMIT) {
-      setFeedback({ text: `${plural(count, "mistake")} in this line.`, tone: "bad" });
-    } else {
-      setHintMove((learning ? next.hint : next.expected_move) ?? null);
+    if (guided) setFeedback({ text: "Try a move shown on the board.", tone: "bad" });
+    else if (learning) {
+      setHintMove(next.hint ?? null);
       setFeedback({ text: "Follow the arrow to continue.", tone: "bad" });
+    } else if (next.status === "complete") {
+      setFeedback({ text: "Review ended. The right moves are shown beside the board.", tone: "bad" });
+    } else {
+      // Repeating gives no hint: one more unaided try (grading record, section 4.1).
+      if (!retrying) setMistakes(count);
+      setRetrying(true);
+      setFeedback({ text: "Not this move. One more try.", tone: "bad" });
+      return;
     }
+    setMistakes(count);
   }
 
   async function complete(done: Session) {
@@ -136,7 +184,8 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       clearProgress(done.line_id);
       if (!withoutHints) {
         markLearned(done.line_id);
-        showToast(`Added to your repertoire: ${line ? lineLabel(line) : done.name}`);
+        const completedLine = lineById.get(done.line_id);
+        showToast(`Added to your repertoire: ${completedLine ? lineLabel(completedLine) : done.name}`);
         const fresh = await refreshRepertoire();
         setLearnedLine(fresh?.lines.find((item) => item.line_id === done.line_id) ?? null);
       }
@@ -156,7 +205,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const [swipeY, setSwipeY] = useState(0);
   const [swipeState, setSwipeState] = useState<"idle" | "dragging" | "leaving">("idle");
   const swipeStart = useRef<{ x: number; y: number; at: number; id: number } | null>(null);
-  const canSwipe = feed && swipeState !== "leaving" && !busy && !pendingFinalMove && !showRelearnChoice
+  const canSwipe = feed && swipeState !== "leaving" && !busy && !pendingFinalMove
     && (!finished || reviewAfter !== undefined);
   const othersDue = otherDueCount(repertoire?.lines ?? [], Date.now(), session.line_id);
   const nextId = feed ? nextDueLine(repertoire?.lines ?? [], Date.now(), session.line_id) : null;
@@ -264,16 +313,51 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     setSwipeY(0);
   }
 
-  async function relearn() {
+  /** Repeating: "I don't remember" ends the review as Again and shows the corrections. */
+  async function giveUp() {
+    if (busy) return;
     setBusy(true);
+    setSelected(null);
     try {
-      await practiceRequest("review/abandon", { session_id: session.session_id });
-      showToast("Review saved as Again. Let's learn it again.");
-      await startLearning(session.line_id, { restart: true });
+      const done = await practiceRequest<Session>("review/give-up", { session_id: session.session_id });
+      setSession(done);
+      setFeedback({ text: "", tone: "" });
+      await complete(done);
     } catch (failure) {
       showToast((failure as Error).message);
+    } finally {
       setBusy(false);
     }
+  }
+
+  /** Repeating: play the review that just ended again, as practice that leaves the schedule alone. */
+  async function replay() {
+    setBusy(true);
+    try {
+      const next = await practiceRequest<Session>("review/replay", { session_id: session.session_id });
+      setSession(next);
+      setMistakes(0);
+      setRetrying(false);
+      setReviewAfter(undefined);
+      setFeedback({ text: "Practice: this replay does not change your schedule.", tone: "" });
+    } catch (failure) {
+      showToast((failure as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Leave the screen; a running review is left first so the player hears how it was saved. */
+  async function exit(hash: string) {
+    const running = activeReview.current;
+    if (running) {
+      activeReview.current = null;
+      try {
+        const left = await practiceRequest<{ status: string }>("review/abandon", { session_id: running });
+        if (left.status === "closed") showToast("You left after a wrong move, so the review was saved as Again.");
+      } catch { /* the review is gone already */ }
+    }
+    onExit(hash);
   }
 
   function attemptMove(from: Square, to: Square) {
@@ -297,8 +381,9 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     else if (selected) attemptMove(selected, square);
   }
 
-  const status = !started ? "Tap Review now when you're ready." : finished ? "Line complete." : pendingFinalMove ? "Finishing line…" : showRelearnChoice ? "Review ended."
-    : `${game.turn() === "w" ? "White" : "Black"} to move. ${hint ? "Follow the arrow." : "Recall the move."}`;
+  const endedEarly = finished && session.corrections?.ended_at != null;
+  const status = !started ? "Tap Review now when you're ready." : endedEarly ? "Review ended." : finished ? "Line complete." : pendingFinalMove ? "Finishing line…"
+    : `${game.turn() === "w" ? "White" : "Black"} to move. ${hasChoice ? (selected && arrows.some(move => move.from === selected) ? "Follow an arrow or pick another marked piece." : "Pick a piece with a teal dot.") : hint ? "Follow the arrow." : "Recall the move."}`;
   const title = line ? lineTitle(line) : session.name;
 
   let panel;
@@ -307,28 +392,49 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       <div className="learning-complete-header">
         <div className="done-icon" aria-hidden="true"><Check size={22} /></div>
         <div><h2>{withoutHints ? "Practice complete" : "Line learned"}</h2>
-          <p className="muted">{withoutHints ? "Practice does not change your review schedule."
-            : learnedLine && Date.parse(learnedLine.next_review_at) > Date.now()
-              ? `First review ${firstReviewWhen(Date.parse(learnedLine.next_review_at), Date.now())}, once it has had a night to settle.`
-              : "Ready to review."}</p></div>
+          <p className="muted">{line ? <>{line.opening_family}: <LineTitle line={line} /></> : session.name}</p></div>
+      </div>
+      <div className="completion-review">
+        <span>{withoutHints ? "Review schedule" : "Next review"}</span>
+        <strong>{withoutHints ? "Unchanged by practice"
+          : !learnedLine ? "Schedule unavailable"
+          : Date.parse(learnedLine.next_review_at) > Date.now()
+            ? firstReviewWhen(Date.parse(learnedLine.next_review_at), Date.now())
+            : "Ready to review"}</strong>
       </div>
       <div className="done-actions">
-        <button className="btn primary full" disabled={busy} onClick={() => void replayLearning(undefined, true)}><RotateCcw size={16} /> Practise without hints</button>
-        {nextLine && <button className="btn ghost full" onClick={() => void startLearning(nextLine.line_id)}><Play size={16} /><span>Learn next: <LineTitle line={nextLine} /></span></button>}
+        {nextLine && <button className="btn primary full" disabled={busy} onClick={() => void startLearning(nextLine.line_id)}><Play size={16} /><span>Learn next: <LineTitle line={nextLine} /></span></button>}
+        <button className="btn ghost full" disabled={busy} onClick={() => void replayLearning(undefined, true)}><RotateCcw size={16} /> Practise without hints</button>
         <button className="btn quiet full" onClick={() => onExit(`#/family/${encodeURIComponent(line?.opening_family ?? "")}`)}>Back to {line?.opening_family ?? "openings"}</button>
+      </div></div>;
+  } else if (finished && session.practice) {
+    panel = <div className="card"><p className="eyebrow">PRACTICE · NOT GRADED</p>
+      <h2>{endedEarly ? "Practice ended" : "Practice complete"}</h2>
+      <p className="muted">{title}</p>
+      {session.grading && <p className="muted" style={{ margin: "12px 0 0", fontSize: 14 }}>{gradeExplanation(session.grading)}</p>}
+      <p className="muted small">A replay right after a review is practice: your schedule is unchanged.</p>
+      {session.corrections && <CorrectionList corrections={session.corrections} side={side} />}
+      <div className="done-actions">
+        <button className="btn primary full" disabled={busy} onClick={() => void replay()}><RotateCcw size={16} /> Play it again</button>
+        <button className="btn ghost full" onClick={() => void startReview()}><Play size={16} /> Next review</button>
+        <button className="btn quiet full" onClick={() => onExit("#/review")}>Done</button>
       </div></div>;
   } else if (finished) {
     const grade = session.fsrs_rating ?? "Again";
     const after = reviewAfter;
-    const recallBefore = before.current?.recall;
+    const passBefore = before.current?.pass_chance;
     panel = <div className="card"><p className="eyebrow">REVIEW SAVED</p>
+      <h2>{endedEarly ? "Review ended" : after?.reviews.length === 1 ? "First test complete" : "Review complete"}</h2>
+      <p className="muted">{title}</p>
+      {session.route && <p className="muted small">Played in another move order: {session.route}</p>}
       <>
         <span className={`grade ${gradeClass[grade]}`}>{grade}</span>
         <p className="muted" style={{ margin: "12px 0 0", fontSize: 14 }}>{session.grading
           ? gradeExplanation(session.grading)
           : `This review was graded ${grade}.`}</p>
+        {session.corrections && <CorrectionList corrections={session.corrections} side={side} />}
         <div className="facts">
-          <div className="fact"><span>Recall before</span><b>{recallBefore == null ? "first test" : `${Math.round(recallBefore * 100)}%`}</b></div>
+          <div className="fact"><span>Chance to pass before</span><b>{passBefore == null ? "first test" : `${Math.round(passBefore * 100)}%`}</b></div>
           <div className="fact"><span>Memory strength</span><b>{before.current?.stability_days != null ? `${before.current.stability_days.toFixed(1)} → ` : ""}{after?.stability_days != null ? `${after.stability_days.toFixed(1)} d` : "—"}</b></div>
           <div className="fact"><span>Next review</span><b>{after ? fmtDate(after.next_review_at) : "—"}</b></div>
           <div className="fact"><span>At</span><b>{after ? new Date(after.next_review_at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "—"}</b></div>
@@ -337,15 +443,10 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       {after === undefined && <p className="muted small">Loading updated schedule...</p>}
       <div className="done-actions">
         <button className="btn primary full" onClick={() => void (feed ? goNext() : startReview())}><Play size={16} /> Next review</button>
+        <button className="btn ghost full" disabled={busy} onClick={() => void replay()}><RotateCcw size={16} /> Play it again as practice</button>
         {grade === "Again" && <button className="btn ghost full" onClick={() => void startLearning(session.line_id, { restart: true })}><BookOpen size={16} /> Learn this line again</button>}
         <button className="btn quiet full" onClick={() => onExit("#/review")}>Done</button>
       </div></div>;
-  } else if (showRelearnChoice) {
-    panel = <div className="card choice" role="alertdialog" aria-labelledby="choice-h"><p className="eyebrow" style={{ color: "var(--hard)" }}>THIS LINE IS FADING</p>
-      <h2 id="choice-h">Learn this line again?</h2>
-      <p>You’ve used all four hints. Learn the line again with arrows to save this review as Again.</p>
-      <button className="btn primary full" disabled={busy} onClick={() => void relearn()}><BookOpen size={16} /> Learn this line again</button>
-    </div>;
   } else if (!started) {
     const recallNow = before.current?.recall;
     panel = <div className="card reel-ready"><p className="eyebrow">READY WHEN YOU ARE</p>
@@ -357,12 +458,11 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     panel = <div className="card">
       <div className="progress-head"><span>Your progress</span><b>{Math.round(movesDone / movesTotal * 100)}%</b></div>
       <div className="bar"><i style={{ width: `${movesDone / movesTotal * 100}%` }} /></div>
-      {guided ? (yourTurn && nextSan ? <div className="next-move"><span className="icon"><ArrowUpRight size={24} /></span><div><span>YOUR NEXT MOVE</span><h2>{nextSan}</h2>
-          <small className="muted">{hint!.slice(0, 2)} → {hint!.slice(2, 4)}</small></div></div>
-        : null)
-        : <div className="next-move"><span className="icon">{hintMove ? <Lightbulb size={22} /> : <RotateCcw size={22} />}</span><div>
-          <span>{hintMove ? "HINT" : "YOUR NEXT MOVE"}</span><h2>{hintMove ? nextSan : "Recall the move"}</h2>
+      {!guided && <div className="next-move"><span className="icon">{hintMove ? <Lightbulb size={22} /> : <RotateCcw size={22} />}</span><div>
+          <span>{hintMove ? "HINT" : retrying ? "ONE MORE TRY" : "YOUR NEXT MOVE"}</span><h2>{hintMove ? nextSan : "Recall the move"}</h2>
           <small className="muted">{mistakes ? `${plural(mistakes, "mistake")} so far` : "Mistakes: none yet"}</small></div></div>}
+      {!learning && <button className="btn ghost full" style={{ marginBottom: 14 }} disabled={busy || !yourTurn} onClick={() => void giveUp()}>
+        <CircleHelp size={16} /> I don't remember</button>}
       <h3 style={{ marginBottom: 10 }}>The line so far</h3>
       <div className="moves">{game.history().map((move, index) => <span key={index} className="mv">{index % 2 === 0 && <small>{index / 2 + 1}.</small>}{move}</span>)}
         {shown === 0 && <span className="muted small">No moves yet.</span>}</div>
@@ -370,13 +470,13 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     </div>;
   }
 
-  const board = <ChessBoard fen={game.fen()} flipped={side === "black"} arrow={arrow} lastMove={lastMove} selected={selected} shake={shake}
+  const board = <ChessBoard fen={game.fen()} flipped={side === "black"} arrows={arrows} lastMove={lastMove} selected={selected} shake={shake}
     disabled={busy || !yourTurn || !!promotion} onSquareClick={clickSquare}
     onPieceDrop={finished ? undefined : (from, to) => { setSelected(null); if (yourTurn && !busy) attemptMove(from, to); }}
     canDrag={(square) => yourTurn && !busy && allowedMoves.some((move) => move.from === square)} />;
 
   if (feed) {
-    const hint = showRelearnChoice ? null : othersDue === 0
+    const hint = othersDue === 0
       ? (finished ? "All caught up. Nothing else is due right now." : "This is the only opening due right now.")
       : <><ChevronUp size={16} /> {finished ? "Swipe up for the next" : "Swipe up to skip"} · {othersDue} more due{earlier ? " · down for earlier" : ""}</>;
     return <div className="reel-stage" ref={stage} style={stageHeight ? { height: stageHeight } : undefined}>
@@ -388,12 +488,13 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
           : <>
         <section className="reel-card" aria-label={`Review: ${title}`}>
             <div className="reel-top">
-              <button className="back" onClick={() => onExit("#/review")}><ArrowLeft size={16} /> Repeating</button>
+              <button className="back" onClick={() => void exit("#/review")}><ArrowLeft size={16} /> Repeating</button>
               <span className="badge">{movesDone} / {plural(movesTotal, "move")}</span>
             </div>
             <p className="eyebrow">REPEATING · {sideName(side)}</p>
             <h1>{title}</h1>
-            <div className="board-frame">{board}</div>
+            <div className="evaluated-board"><PositionBar fen={game.fen()} flipped={side === "black"} drawn={game.isDraw()} />
+            <div className="board-frame">{board}</div></div>
             <p className={`feedback ${feedback.tone}`} role="status">{feedback.text || status}</p>
             {promotion && <div className="row" aria-label="Promotion piece">{Object.entries(promotions).map(([piece, label]) =>
               <button key={piece} className="btn sm ghost" disabled={busy} onClick={() => void submit(promotion + piece)}>{label}</button>)}
@@ -418,9 +519,9 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   }
 
   return <>
-    <button className="back" onClick={() => onExit(learning ? `#/family/${encodeURIComponent(line?.opening_family ?? "")}` : "#/review")}>
+    <button className="back" onClick={() => void exit(learning ? `#/family/${encodeURIComponent(line?.opening_family ?? "")}` : "#/review")}>
       <ArrowLeft size={16} /> {learning ? line?.opening_family ?? "Openings" : "Repeating"}</button>
-    <div className="session-head"><div><p className="eyebrow">{guided ? "GUIDED LEARNING" : learning ? "LEARNING · RECALL PRACTICE" : "REPEATING"} · {sideName(side)}</p><h1>{title}</h1></div>
+    <div className="session-head"><div><p className="eyebrow">{guided ? "GUIDED LEARNING" : learning ? "LEARNING · RECALL PRACTICE" : session.practice ? "REPEATING · PRACTICE" : "REPEATING"} · {sideName(side)}</p><h1>{title}</h1></div>
       <span className="badge">{movesDone} / {plural(movesTotal, "move")}</span></div>
     <div className="session">
       <div className="board-col">
@@ -430,7 +531,14 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
           <button type="button" className="btn quiet" title="Restart lesson" aria-label="Restart lesson"
             disabled={busy || (!finished && session.move_index <= firstPlayerPly)} onClick={() => void replayLearning()}><RotateCcw size={18} /></button>
         </div>}
-        <div className="board-frame">{board}</div>
+        {learning && line && <div key={variationChange} className={`current-variation ${variationChange ? "changed" : ""}`}>
+          <span>Current variation</span>
+          <strong>{line.opening_family}: <LineTitle line={line} /></strong>
+        </div>}
+        <div className="evaluated-board">
+        <PositionBar fen={game.fen()} flipped={side === "black"} drawn={game.isDraw()} />
+        <div className="board-frame">
+        {board}</div></div>
         <p className={`feedback ${feedback.tone}`} role="status">{feedback.text || status}</p>
         {promotion && <div className="row" aria-label="Promotion piece">{Object.entries(promotions).map(([piece, label]) =>
           <button key={piece} className="btn sm ghost" disabled={busy} onClick={() => void submit(promotion + piece)}>{label}</button>)}
@@ -469,6 +577,34 @@ function VariationItem({ lineId, shared, suggested }: { lineId: number; shared?:
     {line.learned ? <span className="chip"><Check size={12} /> Learned</span> : progress[lineId] ? <span className="chip warn">In progress</span>
       : suggested ? <span className="chip warn">Suggested next</span> : null}
     <ChevronRight size={16} /></button>;
+}
+
+/** The corrections after a review (grading record, section 4.1): each missed move, then the untested rest. */
+function CorrectionList({ corrections, side }: { corrections: Corrections; side: Side }) {
+  const { moves, missed, ended_at } = corrections;
+  const san = useMemo(() => positionAt(moves, moves.length).history(), [moves]);
+  const label = (ply: number) => `${Math.floor(ply / 2) + 1}${ply % 2 ? "…" : "."} ${san[ply]}`;
+  const sanAt = (ply: number, uci: string) => {
+    try { return positionAt(moves, ply).move(uci).san; } catch { return uci; }
+  };
+  // The move the review ended on is among the missed moves; the untested rest follows it.
+  const rest = ended_at == null ? [] : moves.slice(ended_at + 1).map((_, offset) => ended_at + 1 + offset);
+  const own = (ply: number) => side === "both" || ply % 2 === (side === "black" ? 1 : 0);
+  if (!missed.length && !rest.length) return null;
+  return <div className="corrections" style={{ marginTop: 14 }}>
+    {missed.length > 0 && <>
+      <h3 style={{ marginBottom: 8 }}>Moves to remember</h3>
+      <ul className="list" style={{ margin: 0 }}>{missed.map((miss) => <li key={miss.move_index} className="small">
+        <b>{label(miss.move_index)}</b>
+        <span className="muted"> {miss.played.length
+          ? `you played ${miss.played.map((uci) => sanAt(miss.move_index, uci)).join(", then ")}`
+          : "you did not remember it"}</span></li>)}</ul>
+    </>}
+    {rest.length > 0 && <>
+      <h3 style={{ margin: "14px 0 8px" }}>The rest of the line</h3>
+      <div className="moves">{rest.map((ply) => <span key={ply} className={`mv ${own(ply) ? "next" : ""}`}>{label(ply)}</span>)}</div>
+    </>}
+  </div>;
 }
 
 /** A card left behind earlier in this visit, shown read-only when the player swipes down. */

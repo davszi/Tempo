@@ -2,12 +2,12 @@ Datasets of the 2026-11-16 move-recall experiment
 ==================================================
 
 Not tracked in Git (ml/data/ is ignored). Whether to keep them outside Git is
-the person's decision and is still open (SUMMARY.md, "Run output").
+the person's decision and is still open (2026-11-16-move-recall.md, "Run output").
 Locations: ml/data/move-recall/ on the ML owner's machine, and
 ~/tempo-move-recall/ml/data/move-recall/ on the TU Clausthal cluster
 (cloud-201, user sc05). 17 MB in total.
 
-Regenerate from ml/ with the experiment's code (see SUMMARY.md, Source):
+Regenerate from ml/ with the experiment's code (see 2026-11-16-move-recall.md, Source):
 
   for s in 20261111 20261121 20261131; do
     python -m tempo_ml.simulator.generate --out data/move-recall/seed-$s/train   --config configs/fsrs-memory.json         --seed $s

@@ -48,14 +48,24 @@ implementation facts, not additional accepted product decisions:
   serves the API and the built `frontend/dist`. A `Dockerfile` builds the
   frontend and runs the app under Gunicorn (one worker, four threads) for
   Render hosting; `backend/hosting.py` creates the database named by
-  `TEMPO_DATABASE` (`/var/data/tempo.sqlite` on the persistent volume), fills
-  an empty one with the catalog only from `backend/tempo_demo.sqlite`, and
-  sets Secure cookies. The commit says the image has not yet been built on
-  Render; this sync did not check a deployment.
+  `TEMPO_DATABASE` (`/var/data/tempo.sqlite` by default), fills an empty one
+  with the catalog only from `backend/tempo_demo.sqlite`, and sets Secure
+  cookies. Since `b76e12d` there is no persistent volume: Render's free plan
+  has none, so `deploy/start.sh` restores the database from an S3-compatible
+  bucket and runs the app under `litestream replicate`
+  ([deploy notes](development/deploy.md)). `5be8698` says the image had not
+  been built on Render; no later record says it was, and the 2026-11-26
+  site refactor did not check a deployment.
 - The current browser uses the opening family's side. The backend and terminal
-  demo also support White, Black and Both. The catalog has 2,719 lines in 82
-  families after cleaning and family regrouping; the dated evidence and
-  learnability rule are in [opening catalog structure](topics/catalog-data/catalog-data.md).
+  demo also support White, Black and Both. Since 2026-12-08 the app reads the
+  rebuilt catalog that `backend/catalog_build.py` writes from the catalog
+  before the rebuild (`backend/catalog_data/source_catalog.sqlite`, 2,719
+  lines in 82 families): 1,962 lines in 72 families, 1,243 of them
+  learnable, with learnability stored in a `learnable` column and the
+  practice tables cleared. Since 2026-12-08 Repeating also plays a line's
+  stored case-1 routes in turn, counted from completed reviews. The
+  rules and the switch are in [opening catalog structure](topics/catalog-data/catalog-data.md)
+  and the [catalog rebuild](open/catalog-rebuild.md).
 - A newly learned line's first Repeating review is due at 04:00 on the
   player's next local day, and Learning sets no FSRS memory; until then the
   line can only be practised without hints, off the schedule
@@ -68,23 +78,31 @@ implementation facts, not additional accepted product decisions:
   since `54446db` they train on [per-move recall](topics/move-recall/move-recall.md),
   which beat line-level recall on synthetic data. Since `fd3fe89` the web and
   terminal demos load the per-move A1c-pass fit (seed 20261111) from that
-  experiment as `backend/fitted_global.csv`, but the scheduler still works at
-  line level rather than by the per-move pass chance. The move recall record
-  says those weights and that scheduler should ship together, and leaves which
-  weights ship to a team decision, so this pairing is an unresolved
-  difference, not an accepted choice. The dated
+  experiment as `backend/fitted_global.csv`. Since 2026-12-07 the scheduler
+  makes each line due when its pass chance falls to 0.9, at the per-move
+  recall `R*(M)` for the moves `M` the player plays in that review
+  ([move recall record, section 6.1](topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
+  The browser shows that pass chance; which weights ship stays a team
+  decision. Since 2026-12-09 the backend grades with the
+  [rule for Repeating without hints](topics/session-grading/session-grading.md#3-the-rule)
+  (mistake limits 1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
+  with a right retry (chance 0.5), so lines come due much sooner. The
+  simulator, training and evaluation in `ml/tempo_ml/` follow it as well,
+  and so do the review flow and the Repeating screen; no data or weights
+  have been regenerated under it. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early
-  from the opening, repertoire and schedule pages) and, since `42a6810`, shows
-  the expected move as an arrow after each Repeating mistake, up to four hints;
-  a fifth mistake ends the review, which counts as Again, and offers relearning
-  (the Repeating page has described this since `7b4643f`).
-  Illegal moves are ignored, and the "Review without hints" button after a lesson
-  now runs an unguided Learning session. The selected-line review and the hints
-  conflict with the settled Repeating behavior in sections 4 and 9 below. The
+  from the opening, repertoire and schedule pages). Since 2026-12-09 a
+  Repeating review shows no hints: a wrong move gets one unaided retry, a
+  second miss, the "I don't remember" button or a mistake over the limit ends
+  it as Again, and the missed moves are shown after it; from `42a6810` until
+  then it showed the expected move as an arrow, up to four hints. Illegal
+  moves are ignored, and the "Review without hints" button after a lesson
+  now runs an unguided Learning session. The selected-line review conflicts
+  with the settled Repeating behavior in sections 4 and 9 below. The
   [frontend's unresolved behavior choices](topics/app-practice/app-practice.md)
-  track the decision needed; this documentation pass does not approve either change.
+  track the decision needed; this documentation pass does not approve it.
 
 The [product backlog](open/product-backlog.md) separates remaining acceptance
 work from features already implemented. [Documentation setup](#documentation-website)
@@ -251,25 +269,29 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/site/site.toml`: site identity, source repository/ref and navigation.
 - `docs/topics/home/index.md`: rendered landing page and automatic site map.
 - `docs/index.md`: curated reading order and the boundary between overview pages and canonical Reference records.
-- `docs/topics/app-practice/index.md`: App & practice, combining the player journey and browser overview.
+- `docs/topics/app-practice/index.md`: Learning and Repeating (`learning-and-repeating.html`), the player journey and browser overview.
+- `docs/topics/fsrs-memory/`: How FSRS models memory, with the record `fsrs-memory.md` and the figure generator.
+- `docs/topics/study-multiplicative-memory/`, `docs/topics/study-fsrs-memory/`, `docs/topics/study-move-recall/`: one study page and study record for each dated experiment in `ml/experiments/`.
+- `docs/topics/weight-space-programming/`: the weight-space programming concept page and its record (moved from `docs/open/` on 2026-11-26).
+- `docs/topics/direction/`: What comes next; its record links each open direction to its owner.
 - `docs/topics/system-architecture/index.md`: technical component and deployment boundaries.
 - `docs/topics/catalog-data/index.md`: Catalog & data, combining catalog rules, schema and historical provenance for readers.
 - `docs/topics/synthetic-clients/index.md`, `docs/topics/review-dataset/index.md`, `docs/topics/fsrs-training/index.md`: producer model (FSRS hidden memory; the multiplicative model is historical), telemetry/grading contract and parameter fitting/evaluation, respectively.
 - `docs/topics/session-grading/session-grading.md`: the decided session grading rule (mistake limits by line length, time bands), its rationale, implementation targets and validation plan; implemented in the app, the simulator, training and evaluation.
-- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, not in the app's scheduler.
+- `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, and since 2026-12-07 in the app's scheduler and display.
 - `docs/topics/fsrs-training/fsrs-training.md`: fitting, evaluation, accepted metric criteria and scoped historical results.
 - `docs/topics/catalog-data/provenance.md`: historical opening-library classifier, inputs and side evidence within Catalog & Data.
 - `docs/development/ml.md`, `ml/pyproject.toml`: install and run commands for the `tempo_ml` package.
 - `ml/tempo_ml/`: catalog reader (`catalog.py`), FSRS-6 model and trainer (`fsrs/`), the synthetic-client simulator (`simulator/`: clients, hidden FSRS memory `memory/fsrs.py` with state in `memory/state.py`, recall, practice, grading, generate) and metrics (`evaluate/`); tests in `ml/tests/`.
 - `ml/configs/`: generator settings for `tempo_ml` datasets.
-- `ml/experiments/`: one dated folder per `tempo_ml` run; `SUMMARY.md` is its record, `results/` its weights and metrics, `dataset_MANIFEST.txt` where its data lives.
+- `ml/experiments/`: one dated folder per `tempo_ml` run; `<folder-name>.md` is its record and the record of its study page (renamed from `SUMMARY.md` on 2026-11-26), `results/` its weights and metrics, `dataset_MANIFEST.txt` where its data lives.
 - `ml/data/`: generated datasets of `tempo_ml` runs, ignored by Git.
 - `docs/open/OPEN.md`: unfinished-work routes.
 - `docs/worklog.md`: append-only chronology.
 - `.build/docs/`: ignored generated output, never source.
 
 - `frontend/`: React browser application. See [frontend ownership and scope](topics/app-practice/app-practice.md).
-- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), requirements, demo data, and tests in `backend/tests/`.
+- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), the catalog import tool (`catalog_build.py`, settings in `catalog_rules.py`, counts in `catalog_data/`), requirements, demo data, and tests in `backend/tests/`.
 - `Dockerfile`: container image for Render hosting (frontend build, Gunicorn, `backend.hosting:hosted_app()`).
 
 ## Build and review
@@ -285,10 +307,16 @@ python -m backend.web
 
 The server (Flask since `5be8698`; reinstall the requirements on an older environment) listens on `127.0.0.1:8000` and uses the SQLite catalog and FSRS weights in `backend/`. It also serves `frontend/dist` once `npm run build` has produced it, so the built app runs at `http://127.0.0.1:8000` without the Vite server. Google sign-in stays off until the server gets `--google-client-id` or `TEMPO_GOOGLE_CLIENT_ID`. Password reset emails stay off unless `TEMPO_RESET_FROM`, `TEMPO_GMAIL_CLIENT_ID`, `TEMPO_GMAIL_CLIENT_SECRET`, `TEMPO_GMAIL_REFRESH_TOKEN` and an HTTPS `TEMPO_PUBLIC_URL` (or Render's `RENDER_EXTERNAL_URL`) are set. The server and the terminal demo write practice history into the database they use; pass a copy with `--database` to keep the tracked `backend/tempo_demo.sqlite` unchanged. Run `.\backend\run-demo.cmd` from the repository root for the terminal demo.
 
-Run the backend tests (session grading, accounts and first review timing; none starts the Flask server) from the repository root:
+Run the backend tests (session grading, accounts, first review timing and the catalog import tool; none starts the Flask server) from the repository root:
 
 ```powershell
 python -m unittest discover -s backend/tests -t .
+```
+
+Rebuild the catalog from the catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, into a new file ([import tool](open/catalog-rebuild.md#6-the-import-tool)); `backend/tempo_demo.sqlite` holds the catalog it built on 2026-12-08:
+
+```powershell
+python -m backend.catalog_build --out new_catalog.sqlite
 ```
 
 ### Frontend development
@@ -307,7 +335,7 @@ Run `npm test` in `frontend/` for the helper and sample-line tests, including me
 
 ### Documentation website
 
-The project pins Documentation Kit 5.0.0. Run from the project root after
+The project pins Documentation Kit 6.5.0. Run from the project root after
 `git submodule update --init --recursive`. Use Python 3.12 or a later supported
 version and Node.js for formula checking. Keep the documentation environment
 separate from the application environment. On Windows:
@@ -321,8 +349,55 @@ python -m venv .build/docs-env
 .build/docs-env/Scripts/python.exe .docs-kit/docsite.py lint --project . --strict
 ```
 
-On POSIX, use `.build/docs-env/bin/python` for the same commands. The kit is pinned
-at `25c058d094160faa517ec16f72ab44ed984c87ad`; its requirements file declares
+On POSIX, use `.build/docs-env/bin/python` for the same commands.
+
+Several pages are generated or carry generated figures. Each generator has a
+`--check` mode that fails when the file on disk differs; run them with the
+application environment (they import `numpy`, `pandas`, `fsrs` or the
+`tempo_ml` package) from the repository root after changing a page, its
+record's numbers or their inputs:
+
+```bash
+for g in app-practice/board_figures.py catalog-data/catalog_figures.py \
+         fsrs-memory/fsrs_memory_figures.py move-recall/draw_figures.py \
+         session-grading/page_figures.py synthetic-clients/figures.py \
+         system-architecture/build_page.py fsrs-training/build_page.py \
+         study-fsrs-memory/build_page.py weight-space-programming/figures.py \
+         direction/build_page.py; do
+  python docs/topics/$g --check || echo "out of date: $g"
+done
+```
+
+Each topic record says how to regenerate its page. `docs/site/site.toml`
+declares this loop and the backend tests as `[[checks]]`, so
+`.build/docs-env/bin/python .docs-kit/docsite.py check --project .` runs
+build, strict lint, a trial publish, the page generators and the backend
+tests. The checks use `$TEMPO_APP_PYTHON`, else `.build/app-env/bin/python`,
+an application environment with `backend/requirements.txt` and
+`ml[test]` installed.
+
+The pre-push gate runs that command before every push. Switch it on once
+per clone, in the main checkout:
+
+```bash
+git config core.hooksPath "$(git rev-parse --show-toplevel)/.docs-kit/hooks"
+```
+
+A new worktree needs `git submodule update --init .docs-kit` before its
+first push. `git push --no-verify` skips the gate once. The browser check
+`docs/site/checks/browser_checks.cjs` (slide faces and text size of one page
+at 1600 and 390 px, with the kit's `assertSlideFaces` and `assertTextSize`;
+at 390 px the text size leaves out drawing labels, which the kit's figure
+rule asks to be 11 px only in a window of 1280 px or wider) is run by hand against a loopback server; it needs Node 22 and Playwright,
+which the project does not install.
+
+The kit is pinned at `f2666a3` (`v6.5.0`; 5.0.0 `25c058d` until 2026-11-25,
+then 5.5.1 `e0433b4` until 2026-11-26, then 5.6.1 `b176311` until
+2026-11-27, then 5.8.0 `679c4bf` until 2026-11-28, then 5.10.0 `eb9086d` until
+2026-11-28, then 6.0.0 `5afd204` until 2026-11-28, then 6.1.0 `293b9f8` until
+2026-11-28, then 6.1.1 `5c5a911` until 2026-11-29, then 6.2.0 `17393e9` until
+2026-11-29, then 6.3.1 `d943a36` until 2026-11-30, then 6.4.0 `0898fce` until
+2026-12-02); its requirements file declares
 the documentation dependencies. The [worklog](worklog.md#2026-11-15-relocate-the-kit-audit)
 records the interpreter and packages used for the completed audit. A fresh
 machine still needs its environment installed. Manifest-hashed SVG figures
@@ -342,10 +417,10 @@ Open `http://127.0.0.1:8321/html/system-architecture.html` through the approved 
 The [GitHub Pages workflow](../.github/workflows/pages.yml) checks out the pinned Documentation Kit, builds `.build/docs`, and runs strict lint before deploying. It publishes from `main`. The Pages artifact contains the generated documentation site.
 
 `reference_listing = true` enables kit 5's automatic Reference section, as
-requested on 2026-11-15. Tracked Markdown records, project setup and experiment
-summaries are listed there using the kit's normal eligibility rules. The
-starter Guide page and its source record have been removed. Home and eight
-curated TEMPO overviews form the main navigation; [the reading index](index.md#reading-order)
+requested on 2026-11-15. Tracked Markdown under `docs/` and `ml/experiments/` is listed there using the kit's normal eligibility rules. The
+starter Guide page and its source record have been removed. Home and the
+fifteen pages of the 2026-11-26 refactor (explanation and setup, studies,
+lessons, supporting, direction) form the main navigation; [the reading index](index.md#reading-order)
 defines their order and which canonical records each overview explains. A local build or commit is
 not a GitHub Pages deployment.
 
@@ -360,11 +435,31 @@ remove the starter Guide. No project-specific exclusions are configured;
 the build manifest lists the exact eligible sources. The prior opt-out is
 superseded. The user explicitly authorized checking and publishing this change.
 
+Decided by the owner on 2026-11-26: `reference_roots = ["docs",
+"ml/experiments"]`. The Reference section lists `docs/` and the experiment
+records the pages link; the root `README.md`, `AGENTS.md`, `CLAUDE.md` and
+the former `deploy/README.md` are no longer published as pages.
+`record_roots = ["ml/experiments"]` makes lint read those records too.
+
+### Kit optional choices {#kit-551-optional-choices}
+
+Adopted on 2026-11-26 at the owner's request, from the 5.1.0 to 5.5.0
+migrations: the pre-push gate and `[[checks]]` (see
+[documentation website](#documentation-website)), the router section that
+offers the kit owner's global agent instructions in `AGENTS.md`,
+`record_roots` above, and the tracked browser check with `assertTextSize`.
+The deployment notes moved from `deploy/README.md` to
+[docs/development/deploy.md](development/deploy.md), which clears the
+conformance finding that no `README.md` may sit below the repository root.
+
 ### Source audit and topic coverage
 
-The eight canonical topic folders are `app-practice`, `system-architecture`,
-`catalog-data`, `synthetic-clients`, `review-dataset`, `session-grading`,
-`move-recall` and `fsrs-training`. Each
+Since the 2026-11-26 site refactor there are fifteen topic folders with a
+page: the explanation topics `app-practice`, `catalog-data`, `fsrs-memory`,
+`move-recall`, `session-grading`, `synthetic-clients`, `review-dataset`,
+`system-architecture` and `fsrs-training`; the studies
+`study-multiplicative-memory`, `study-fsrs-memory` and `study-move-recall`;
+`lessons`; `weight-space-programming`; and `direction`. The original eight topics each
 has a human `index.md` and scoped source-to-topic coverage in its canonical
 record. Historical library provenance is a supporting Catalog & Data record;
 product acceptance is `docs/open/product-backlog.md`; package setup is

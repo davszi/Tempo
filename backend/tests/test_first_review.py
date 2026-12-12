@@ -125,12 +125,22 @@ class LearningSchedulesTheFirstReview(unittest.TestCase):
                                               moves[review["move_index"]], response_time_ms=2000)
         self.assertIsNotNone(json.loads(self.progress()["fsrs_state"])["stability"])
 
-    def test_a_chosen_line_cannot_be_reviewed_before_its_first_review_opens(self):
+    def test_early_first_review_is_graded_and_rescheduled(self):
         self.learn(time_zone="Europe/Berlin")
-        with self.assertRaises(ValueError):
-            self.backend.start_review_line(self.player, self.line["line_id"])
-        self.now = local(BERLIN, 2026, 11, 18, 4, 0).astimezone(timezone.utc)
-        self.assertEqual(self.backend.start_review_line(self.player, self.line["line_id"])["mode"], "repeating")
+        self.assertEqual(self.backend.start_repeating(self.player)["status"], "none_due")
+        review = self.backend.start_review_line(self.player, self.line["line_id"])
+        moves = self.line["moves_uci"].split()
+        while review["status"] == "play":
+            index = review["move_index"]
+            review = self.backend.submit_move(self.player, review["session_id"], index, moves[index],
+                                              response_time_ms=2000)
+        self.assertEqual(review["status"], "complete")
+        line, = self.backend.repertoire(self.player)["lines"]
+        self.assertIn(review["fsrs_rating"], ("Again", "Hard", "Good", "Easy"))
+        self.assertEqual([item["grade"] for item in line["reviews"]], [review["fsrs_rating"]])
+        self.assertGreater(line["stability_days"], 0)
+        self.assertEqual(datetime.fromisoformat(line["last_reviewed_at"]), self.now)
+        self.assertGreater(datetime.fromisoformat(line["next_review_at"]), self.now)
 
     def test_practice_after_learning_leaves_the_schedule_alone(self):
         self.learn(time_zone="Europe/Berlin")

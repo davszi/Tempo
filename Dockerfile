@@ -6,7 +6,7 @@ COPY frontend/index.html frontend/tsconfig.json frontend/vite.config.ts ./
 COPY frontend/src ./src
 RUN npm run build
 
-# Litestream copies the SQLite database to object storage so it survives restarts (deploy/README.md).
+# Litestream copies the SQLite database to object storage so it survives restarts (docs/development/deploy.md).
 FROM alpine:3.20 AS litestream
 ARG LITESTREAM_VERSION=0.5.17
 ARG LITESTREAM_SHA256=cfb371176d164437ae869f8351cfde49bd1804ae71c61923f75c9cba9c9c006d

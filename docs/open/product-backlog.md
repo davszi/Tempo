@@ -34,8 +34,8 @@ that date. The choice gates changed calculation and full demo acceptance.
 ## 2. Benchmark interpretation
 
 The previous assertion that no benchmarks exist is obsolete. The
-[pass/fail versus true-recall run](../../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md)
-and [FSRS-memory run](../../ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md)
+[pass/fail versus true-recall run](../../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md)
+and [FSRS-memory run](../../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md)
 retain synthetic results and reproduction inputs. Acceptance requires that
 readers can distinguish log-loss, calibration, error against hidden truth,
 and schedule error; identify baseline/oracle and held-out players; and see

@@ -1,0 +1,18 @@
+{
+  "sessions": 123218,
+  "learning_mode": 8297,
+  "repeating_mode": 114921,
+  "clients": 300,
+  "review_status": {
+    "new": 8297,
+    "relearning": 38597,
+    "review": 76324
+  },
+  "grade": {
+    "1": 38938,
+    "2": 12853,
+    "3": 24331,
+    "4": 47096
+  }
+}
+wrote data/retrain-revised-rule/train in 5.7 s

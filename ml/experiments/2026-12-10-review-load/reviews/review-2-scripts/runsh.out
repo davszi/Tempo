@@ -1,0 +1,6 @@
+host MacBook-Air.local  start 2026-12-10T13:14:49Z  commit e1f8423289261b3e63279c97dfea4274e008467f
+numpy 2.5.4 pandas 3.1.1 matplotlib 3.11.2 py-fsrs 6.3.2
+114 passed, 3 warnings in 15.77s
+wrote experiments/2026-12-10-review-load/results/summary.json, experiments/2026-12-10-review-load/results/tables.md and 5 figures
+end 2026-12-10T13:23:06Z
+exit 0

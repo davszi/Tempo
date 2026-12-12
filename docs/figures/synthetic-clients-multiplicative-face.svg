@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Growth factor of stability after one review in seven cases. Multiplicative memory gives 2.83 to every clean on-time review and 3.13 to a late one; FSRS memory gives 3.57 for Good, 2.54 for Hard, 5.81 for Easy, 1.86 for an often-failed line, 5.63 for a late review and 2.75 for a strong line. After a mistake multiplicative memory keeps 0.30 of S and FSRS memory falls to the one-day floor, 0.25 of S here.</title>
+<rect x="400" y="18" width="16" height="16" rx="3" fill="#ffa657"/>
+<text x="424" y="32" font-size="17" fill="#a9b4c2">multiplicative (historical)</text>
+<circle cx="690" cy="26" r="8" fill="#39d2c0"/>
+<text x="704" y="32" font-size="17" fill="#a9b4c2">FSRS memory (current)</text>
+<path d="M400 66L400 454" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="400" y="480" font-size="17" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×0</text>
+<path d="M516.7 66L516.7 454" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="516.7" y="480" font-size="17" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×1</text>
+<path d="M633.3 66L633.3 454" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="633.3" y="480" font-size="17" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×2</text>
+<path d="M750 66L750 454" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="750" y="480" font-size="17" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×3</text>
+<path d="M866.7 66L866.7 454" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="866.7" y="480" font-size="17" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×4</text>
+<path d="M983.3 66L983.3 454" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="983.3" y="480" font-size="17" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×5</text>
+<path d="M1100 66L1100 454" stroke="#2f3b4a" stroke-width="1" fill="none" stroke-opacity="0.8"/>
+<text x="1100" y="480" font-size="17" fill="#7d8896" text-anchor="middle" font-family="IBM Plex Mono,monospace">×6</text>
+<text x="1100" y="510" font-size="17" fill="#a9b4c2" text-anchor="end">new stability ÷ old stability after one review</text>
+<path d="M730.2 58L730.2 384" stroke="#ffa657" stroke-width="2.4" fill="none" stroke-dasharray="4 4"/>
+<rect x="660.2" y="400" width="140" height="30" fill="#0d1117"/>
+<text x="730.2" y="422" font-size="18" fill="#ffa657" text-anchor="middle" font-weight="600">one factor for all</text>
+<text x="20" y="84" font-size="19" fill="#e6edf3" font-weight="600">Good, on time</text>
+<path d="M730.4 82L816 82" stroke="#a9b4c2" stroke-width="2" fill="none"/>
+<rect x="722.4" y="74" width="16" height="16" rx="3" fill="#ffa657"/>
+<circle cx="816" cy="82" r="9" fill="#39d2c0"/>
+<text x="716.4" y="88" font-size="16" fill="#ffa657" text-anchor="end" font-family="IBM Plex Mono,monospace">×2.83</text>
+<text x="830" y="88" font-size="16" fill="#39d2c0" font-family="IBM Plex Mono,monospace">×3.57</text>
+<text x="20" y="144" font-size="19" fill="#e6edf3" font-weight="600">Hard, on time</text>
+<path d="M730.4 142L696.7 142" stroke="#a9b4c2" stroke-width="2" fill="none"/>
+<rect x="722.4" y="134" width="16" height="16" rx="3" fill="#ffa657"/>
+<circle cx="696.7" cy="142" r="9" fill="#39d2c0"/>
+<text x="746.4" y="148" font-size="16" fill="#a9b4c2" font-family="IBM Plex Mono,monospace">FSRS ×2.54 · multiplicative ×2.83</text>
+<text x="20" y="204" font-size="19" fill="#e6edf3" font-weight="600">Easy, on time</text>
+<path d="M730.4 202L1077.3 202" stroke="#a9b4c2" stroke-width="2" fill="none"/>
+<rect x="722.4" y="194" width="16" height="16" rx="3" fill="#ffa657"/>
+<circle cx="1077.3" cy="202" r="9" fill="#39d2c0"/>
+<text x="716.4" y="208" font-size="16" fill="#ffa657" text-anchor="end" font-family="IBM Plex Mono,monospace">×2.83</text>
+<text x="1091.3" y="208" font-size="16" fill="#39d2c0" font-family="IBM Plex Mono,monospace">×5.81</text>
+<text x="20" y="264" font-size="19" fill="#e6edf3" font-weight="600">Good, often-failed line</text>
+<path d="M730.4 262L616.5 262" stroke="#a9b4c2" stroke-width="2" fill="none"/>
+<rect x="722.4" y="254" width="16" height="16" rx="3" fill="#ffa657"/>
+<circle cx="616.5" cy="262" r="9" fill="#39d2c0"/>
+<text x="602.5" y="268" font-size="16" fill="#39d2c0" text-anchor="end" font-family="IBM Plex Mono,monospace">×1.86</text>
+<text x="744.4" y="268" font-size="16" fill="#ffa657" font-family="IBM Plex Mono,monospace">×2.83</text>
+<text x="20" y="324" font-size="19" fill="#e6edf3" font-weight="600">Good, late</text>
+<path d="M765 322L1056.6 322" stroke="#a9b4c2" stroke-width="2" fill="none"/>
+<rect x="757" y="314" width="16" height="16" rx="3" fill="#ffa657"/>
+<circle cx="1056.6" cy="322" r="9" fill="#39d2c0"/>
+<text x="751" y="328" font-size="16" fill="#ffa657" text-anchor="end" font-family="IBM Plex Mono,monospace">×3.13</text>
+<text x="1070.6" y="328" font-size="16" fill="#39d2c0" font-family="IBM Plex Mono,monospace">×5.63</text>
+<text x="20" y="384" font-size="19" fill="#e6edf3" font-weight="600">Good, strong line</text>
+<path d="M730.4 382L720.6 382" stroke="#a9b4c2" stroke-width="2" fill="none"/>
+<rect x="722.4" y="374" width="16" height="16" rx="3" fill="#ffa657"/>
+<circle cx="720.6" cy="382" r="9" fill="#39d2c0"/>
+<text x="746.4" y="388" font-size="16" fill="#a9b4c2" font-family="IBM Plex Mono,monospace">FSRS ×2.75 · multiplicative ×2.83</text>
+<text x="20" y="444" font-size="19" fill="#e6edf3" font-weight="600">Mistake (Again)</text>
+<path d="M435 442L429.2 442" stroke="#a9b4c2" stroke-width="2" fill="none"/>
+<rect x="427" y="434" width="16" height="16" rx="3" fill="#ffa657"/>
+<circle cx="429.2" cy="442" r="9" fill="#39d2c0"/>
+<text x="451" y="448" font-size="16" fill="#a9b4c2" font-family="IBM Plex Mono,monospace">FSRS ×0.25 · multiplicative ×0.30</text>
+</svg>

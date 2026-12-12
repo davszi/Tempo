@@ -2,22 +2,33 @@
 
 [Project context](PROJECT_CONTEXT.md) owns purpose, accepted decisions,
 repository orientation and run/build commands. [Task routes](../AGENTS.md)
-identify the adopted shared guides. The eight real topics below each have a
-canonical record and a requested explanatory HTML entry page. Reference
+identify the adopted shared guides. Since the 2026-11-26 site refactor the
+site has a home page and fifteen pages; each page below has
+a canonical record in its topic folder. The sidebar groups them as Learning
+(proposal), The app, Memory and scheduling, Simulator and training, Studies,
+Lessons, Supporting and Direction. The Learning proposal pages and the
+Repeating proposal page are not listed below. Reference
 renders supporting records, setup, open work and dated experiment material.
 
 ## Reading order
 
-| Order | Topic and HTML page | Canonical record and responsibility |
-|---|---|---|
-| 1 | [App & practice](https://davszi.github.io/Tempo/html/whole-flow.html) | [App & Practice](topics/app-practice/app-practice.md): player journey, screens, board input, identity, saved lessons, HTTP contract and display semantics |
-| 2 | [System architecture](https://davszi.github.io/Tempo/html/system-architecture.html) | [System Architecture](topics/system-architecture/system-architecture.md): components, process/session/transaction boundaries, due-line selection, runtime FSRS and demo |
-| 3 | [Catalog & data](https://davszi.github.io/Tempo/html/opening-catalog.html) | [Catalog & Data](topics/catalog-data/catalog-data.md): line identity, catalog decisions, all four tables, store operations, constraints and migration |
-| 4 | [Synthetic players](https://davszi.github.io/Tempo/html/synthetic-clients.html) | [Synthetic Players](topics/synthetic-clients/record.md): traits, memory models, recall/retry/timing/session generation and separate demo producer |
-| 5 | [Review data & grading](https://davszi.github.io/Tempo/html/review-dataset.html) | [Review Dataset](topics/review-dataset/record.md): observable export, grading inputs, the earlier grade rule, hidden-truth boundary and future human calibration |
-| 6 | [Session grading](https://davszi.github.io/Tempo/html/session-grading.html) | [Session Grading](topics/session-grading/session-grading.md): the decided grading rule (mistake limits, time bands), its rationale, test vectors, implementation targets, open items and validation plan |
-| 7 | [Move recall](https://davszi.github.io/Tempo/html/move-recall.html) | [Move Recall Model](topics/move-recall/move-recall.md) and [Training approaches](topics/move-recall/approaches.md): FSRS recall as one move, the pass chance and its 0.9 scheduling target, the training arms and the accuracy and pass-chance targets compared with the earlier arms |
-| 8 | [FSRS training](https://davszi.github.io/Tempo/html/fsrs-training.html) | [FSRS Training](topics/fsrs-training/fsrs-training.md): fitting inputs/objectives, optimizer, evaluation/clock/metric contracts, artifacts, dated results and limits |
+| Order | Group | Page | Canonical record and responsibility |
+|---|---|---|---|
+| 1 | The app (hidden) | [Learning and Repeating](https://davszi.github.io/Tempo/html/learning-and-repeating.html) | [App & Practice](topics/app-practice/app-practice.md): player journey, screens, board input, identity, saved lessons, HTTP contract and display semantics |
+| 2 | The app | [How the app is built](https://davszi.github.io/Tempo/html/system-architecture.html) | [System Architecture](topics/system-architecture/system-architecture.md): components, process/session/transaction boundaries, due-line selection, runtime FSRS and demo |
+| 3 | The app | [The database and the catalog rebuild](https://davszi.github.io/Tempo/html/opening-catalog.html) | [Catalog & Data](topics/catalog-data/catalog-data.md): the rebuilt catalog the app reads since 2026-12-08, line identity, catalog decisions, all five tables, store operations, constraints and migration; [catalog rebuild](open/catalog-rebuild.md) and how the import tool built it |
+| 4 | Memory and scheduling | [How FSRS models memory](https://davszi.github.io/Tempo/html/fsrs-memory.html) | [FSRS memory](topics/fsrs-memory/fsrs-memory.md): stability, difficulty and recall, grade updates, the review date and the 21 weights, computed from the repository model with the shipped weights |
+| 5 | Memory and scheduling | [Per-move recall and line pass chance](https://davszi.github.io/Tempo/html/move-recall.html) | [Move Recall Model](topics/move-recall/move-recall.md) and [Training approaches](topics/move-recall/approaches.md): FSRS recall as one move, the pass chance and its 0.9 scheduling target, the training arms and the accuracy and pass-chance targets compared with the earlier arms |
+| 6 | Memory and scheduling | [Grading a review](https://davszi.github.io/Tempo/html/session-grading.html) | [Session Grading](topics/session-grading/session-grading.md): the grading rule for Repeating without hints of 2026-12-09 (one retry per move, mistake limits, time bands, pass chance), the review on the Repeating screen, its rationale, test vectors, implementation targets, open items and validation plan; the first rule of 2026-11-16 and the rule before it as history |
+| 7 | Simulator and training | [Synthetic players](https://davszi.github.io/Tempo/html/synthetic-clients.html) | [Synthetic Players](topics/synthetic-clients/record.md): traits, memory models, recall/retry/timing/session generation and separate demo producer |
+| 8 | Simulator and training | [Simulated review dataset](https://davszi.github.io/Tempo/html/review-dataset.html) | [Review Dataset](topics/review-dataset/record.md): observable export, grading inputs, the earlier grade rule, hidden-truth boundary and future human calibration |
+| 9 | Simulator and training | [Fitting FSRS weights](https://davszi.github.io/Tempo/html/fsrs-training.html) | [FSRS Training](topics/fsrs-training/fsrs-training.md): fitting inputs/objectives, optimizer, evaluation/clock/metric contracts, artifacts, dated results and limits |
+| 10 | Studies | [Fitting on multiplicative memory](https://davszi.github.io/Tempo/html/study-multiplicative-memory.html) | Experiment record [2026-11-13-fsrs-synthetic-v2](../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md) |
+| 11 | Studies | [Fitting on FSRS memory](https://davszi.github.io/Tempo/html/study-fsrs-memory.html) | Experiment record [2026-11-14-fsrs-memory](../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md) |
+| 12 | Studies | [Line-level or per-move recall](https://davszi.github.io/Tempo/html/study-move-recall.html) | Experiment record [2026-11-16-move-recall](../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md) |
+| 13 | Lessons | [What went wrong](https://davszi.github.io/Tempo/html/lessons.html) | [Lessons](topics/lessons/lessons.md): what went wrong in the first three experiments and the records, the four lessons and the rule each failure gives, and the experiments refactor done on 2026-11-26 |
+| 14 | Supporting | [Weight-space programming](https://davszi.github.io/Tempo/html/weight-space-programming.html) | [Weight-space programming](topics/weight-space-programming/weight-space-programming.md): concept proposal for discussion, no Tempo implementation |
+| 15 | Direction | [What comes next](https://davszi.github.io/Tempo/html/direction.html) | [Direction](topics/direction/direction.md): each open direction with a link to its owning record; owns no status or decision |
 
 ## Actual merges and splits
 
@@ -38,8 +49,12 @@ Review Data & Grading remains one output contract; its human-calibration
 specification is marked future. The decided grading rule has its own topic,
 Session Grading, because its implementation spans the simulator, training
 and the app; Review Data keeps the export's grading inputs and the earlier
-synthetic evidence. Historical study protocols and results remain
-with their producing experiments. The completed retraining plan's durable
+synthetic evidence; the Grading a review page explains the earlier rule.
+Historical study protocols and results remain with their producing
+experiments; since 2026-11-26 each of the three studies has its own study
+page and study record, and Training keeps the method. FSRS memory has its
+own explanation page and record; Direction gathers open directions without
+owning them. The completed retraining plan's durable
 requirements are incorporated into Training; its superseded task text remains
 available through its pinned Git reference there.
 
@@ -54,14 +69,15 @@ inspection; a successful HTML build is not a completeness or app-acceptance test
   [Open work](open/OPEN.md) routes unresolved questions to their owners.
 - [ML setup and reproducibility](development/ml.md) owns package installation,
   CLI commands and configuration/artifact use.
-- [Multiplicative-memory study](../ml/experiments/2026-11-13-fsrs-synthetic-v2/SUMMARY.md)
-  and [FSRS-memory study](../ml/experiments/2026-11-14-fsrs-memory/SUMMARY.md)
+- [Multiplicative-memory study](../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md)
+  and [FSRS-memory study](../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md)
   retain their separate historical inputs, protocols, results and reproduction.
 - [Move recall model](topics/move-recall/move-recall.md) owns the decision
   that FSRS recall means one player move, the 0.9 pass-chance scheduling
   target and the training arms; [training approaches](topics/move-recall/approaches.md)
-  describes the accuracy and pass-chance targets. Decided 2026-11-16, not
-  implemented; no page yet.
+  describes the accuracy and pass-chance targets. Decided 2026-11-16; the
+  simulator, training and evaluation implement it, the app's scheduler does
+  not yet. Explained on the "Per-move recall and line pass chance" page.
 - [Capability map](CAPABILITY_MAP.md) identifies supporting tooling.
 - [Worklog](worklog.md) records dated changes and verification, including the
   code-to-documentation audit's scope and limits.

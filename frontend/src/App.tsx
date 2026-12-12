@@ -5,7 +5,7 @@ import { allOpeningTypes, buildFamilies, variantMoves, type OpeningSort, type Op
 import { AppearanceContext, loadAppearance, storeAppearance, type Appearance } from "./lib/appearance";
 import { playerTimeZone, practiceRequest, type OpeningLine, type Repertoire, type ReviewStart, type Session } from "./lib/practiceApi";
 import { clearProgress, saveProgress, useProgress } from "./lib/progress";
-import { dueAt, firstReviewWhen, isDue, recallNow } from "./lib/memory";
+import { isDue, passChance, recallNow } from "./lib/memory";
 import { AppContext, learningSideKey, type AppData, type LearningSide, type Route } from "./lib/app";
 import { Shell } from "./components/Shell";
 import { Toast } from "./components/common";
@@ -151,19 +151,12 @@ export default function App() {
   }, [lineById, progress, go, showToast]);
 
   const startReview = useCallback(async (lineId?: number) => {
-    // A line's first review waits for the next day; before then a chosen line is practised without hints.
-    const chosen = lineId != null ? repertoire?.lines.find((line) => line.line_id === lineId) : undefined;
-    if (chosen && chosen.stability_days == null && !isDue(chosen, Date.now())) {
-      showToast(`The first review opens ${firstReviewWhen(dueAt(chosen), Date.now())}. Until then, practise without hints; it does not change the schedule.`);
-      await startLearning(chosen.line_id, { restart: true, withoutHints: true });
-      return;
-    }
     try {
       let started: ReviewStart = lineId != null
         ? await practiceRequest<Session>("review/line", { line_id: lineId })
         : await practiceRequest<ReviewStart>("review");
       if (started.status === "learn_first") { showToast("Learn a line first. It joins your repertoire straight away."); go("#/learn"); return; }
-      if (started.status === "none_due") { showToast("Nothing is due right now. Pick any line to practise early."); go("#/review"); return; }
+      if (started.status === "none_due") { showToast("Nothing is due right now. Pick a line to review early."); go("#/review"); return; }
       if (started.status === "choose_side") {
         // The planner picked the line; play it from its opening family's side.
         const side = lineById.get(started.line_id)?.family_side ?? "white";
@@ -172,7 +165,7 @@ export default function App() {
       setSession(started as Session);
       go("#/lesson");
     } catch (failure) { showToast((failure as Error).message); }
-  }, [lineById, repertoire, startLearning, go, showToast]);
+  }, [lineById, go, showToast]);
 
   const markLearned = useCallback((lineId: number) => {
     setCatalog((lines) => lines.map((line) => (line.line_id === lineId ? { ...line, learned: true } : line)));
@@ -211,10 +204,13 @@ export default function App() {
   }, [account, route.view, replaceRoute]);
 
   const dueCount = repertoire ? repertoire.lines.filter((line) => isDue(line, now)).length : 0;
-  // Recall keeps falling between fetches; recompute it whenever the one-minute clock ticks.
+  // Recall and pass chance keep falling between fetches; recompute them whenever the one-minute clock ticks.
   const liveRepertoire = useMemo(() => repertoire && {
     ...repertoire,
-    lines: repertoire.lines.map((line) => ({ ...line, recall: recallNow(line, now, repertoire.decay) })),
+    lines: repertoire.lines.map((line) => {
+      const recall = recallNow(line, now, repertoire.decay);
+      return { ...line, recall, pass_chance: recall == null ? null : passChance(recall, line.moves, line.mistake_limit, repertoire.retry_chance) };
+    }),
   }, [repertoire, now]);
   const data: AppData = {
     catalog, families, variants, lineById, repertoire: liveRepertoire, progress, now, go, showToast,

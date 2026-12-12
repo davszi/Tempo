@@ -27,7 +27,7 @@ export function SettingsPage({ appearance, onChange, profile }: {
     {isMobileApp() && <><h2 className="settings-heading">Phone app</h2><AppPrefsSettings /></>}
     <h2 className="settings-heading">Theme and pieces</h2>
     <section className="card"><div className="appearance">
-      <div className="ap-preview"><div className="board-frame"><ChessBoard fen={PREVIEW.fen()} arrow={{ from: "e1", to: "g1" }} /></div>
+      <div className="ap-preview"><div className="board-frame"><ChessBoard fen={PREVIEW.fen()} arrows={[{ from: "e1", to: "g1" }]} /></div>
         <p className="muted small"><b style={{ color: "var(--ink)" }}>{theme.name}</b> theme with <b style={{ color: "var(--ink)" }}>{set.name}</b> pieces · Italian Game</p>
         <button className="btn ghost" onClick={surprise}><Sparkles size={16} /> Surprise me</button></div>
       <div>

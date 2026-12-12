@@ -1,0 +1,127 @@
+{
+ "all": {
+  "lines": 221,
+  "online_quartiles": [
+   211,
+   2704,
+   26534
+  ],
+  "zero": 1,
+  "at_least_100": 176,
+  "at_least_1000": 137,
+  "at_least_10000": 75
+ },
+ "by_own_moves": {
+  "5-6 own moves": {
+   "lines": 100,
+   "online_quartiles": [
+    1287,
+    7270,
+    83532
+   ],
+   "zero": 0,
+   "at_least_100": 90,
+   "at_least_1000": 77,
+   "at_least_10000": 49
+  },
+  "7-8 own moves": {
+   "lines": 59,
+   "online_quartiles": [
+    216,
+    2049,
+    24720
+   ],
+   "zero": 0,
+   "at_least_100": 48,
+   "at_least_1000": 35,
+   "at_least_10000": 19
+  },
+  "9 or more own moves": {
+   "lines": 62,
+   "online_quartiles": [
+    27,
+    446,
+    2954
+   ],
+   "zero": 1,
+   "at_least_100": 38,
+   "at_least_1000": 25,
+   "at_least_10000": 7
+  }
+ },
+ "by_family": {
+  "King's Gambit": {
+   "lines": 40,
+   "online_quartiles": [
+    91,
+    782,
+    3228
+   ],
+   "zero": 0,
+   "at_least_100": 27,
+   "at_least_1000": 19,
+   "at_least_10000": 8
+  },
+  "Italian Game": {
+   "lines": 32,
+   "online_quartiles": [
+    275,
+    4285,
+    28258
+   ],
+   "zero": 0,
+   "at_least_100": 26,
+   "at_least_1000": 19,
+   "at_least_10000": 12
+  },
+  "Ruy Lopez": {
+   "lines": 25,
+   "online_quartiles": [
+    66,
+    2049,
+    27246
+   ],
+   "zero": 0,
+   "at_least_100": 17,
+   "at_least_1000": 15,
+   "at_least_10000": 10
+  },
+  "Queen's Gambit": {
+   "lines": 17,
+   "online_quartiles": [
+    89,
+    3389,
+    22655
+   ],
+   "zero": 0,
+   "at_least_100": 12,
+   "at_least_1000": 9,
+   "at_least_10000": 6
+  },
+  "Scotch Game": {
+   "lines": 13,
+   "online_quartiles": [
+    591,
+    7243,
+    45944
+   ],
+   "zero": 1,
+   "at_least_100": 12,
+   "at_least_1000": 9,
+   "at_least_10000": 6
+  },
+  "Blackmar-Diemer Gambit": {
+   "lines": 8,
+   "online_quartiles": [
+    2620,
+    17949,
+    269153
+   ],
+   "zero": 0,
+   "at_least_100": 8,
+   "at_least_1000": 6,
+   "at_least_10000": 5
+  }
+ },
+ "fetched_now": 0
+}

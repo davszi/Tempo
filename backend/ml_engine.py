@@ -7,7 +7,8 @@ from math import isfinite
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
-# Session grading rule, from docs/topics/session-grading/session-grading.md (section 3).
+# Session grading rule, from docs/topics/session-grading/session-grading.md (section 3; mistake
+# limits, retries and early ends from sections 3 and 4, accepted on 2026-12-09).
 CAP_MS = 20000
 T_EASY_MS = 1500
 T_SLOW_MS = 3500
@@ -45,13 +46,53 @@ def first_review_due(learned_at, zone=timezone.utc):
 
 def mistake_limit(moves):
     """Most first-attempt mistakes a review of a line with this many player moves may have and stay non-Again."""
-    if moves <= 3:
-        return 0
-    if moves <= 7:
-        return 1
-    if moves <= 12:
-        return 2
-    return 3
+    return 1 if moves <= 8 else 2
+
+
+# Scheduling target, from docs/topics/move-recall/move-recall.md (section 3.3): the shipped
+# weights mean recall of one player move, and a line is due when its pass chance, not that
+# per-move recall, falls to this value.
+TARGET_PASS = 0.9
+
+# Chance that the player's own retry of a missed move is right (session grading record, section
+# 11.7): a starting value, not measured. A second miss on the same move ends the review as Again.
+RETRY_CHANCE = 0.5
+
+
+def player_moves(plies, side):
+    """M: the moves the player plays in a line of `plies` half-moves from `side` (every ply for Both)."""
+    if side == "both":
+        return plies
+    if side == "white":
+        return (plies + 1) // 2
+    if side == "black":
+        return plies // 2
+    raise ValueError("side must be white, black or both")
+
+
+def p_pass(recall, moves, retry=RETRY_CHANCE):
+    """Chance of a non-Again review: at most mistake_limit(moves) misses among `moves` independent
+    moves, each of them followed by a right retry (chance `retry`)."""
+    from math import comb
+
+    return sum(
+        comb(moves, k) * ((1 - recall) * retry) ** k * recall ** (moves - k)
+        for k in range(mistake_limit(moves) + 1)
+    )
+
+
+def per_move_target(moves, target=TARGET_PASS):
+    """R*(M): the per-move recall at which p_pass equals `target` (bisection; p_pass rises with recall)."""
+    if moves < 1:
+        raise ValueError("A line needs at least one player move")
+    low, high = 0.0, 1.0
+    for _ in range(100):
+        middle = (low + high) / 2
+        if p_pass(middle, moves) < target:
+            low = middle
+        else:
+            high = middle
+    return (low + high) / 2
 
 
 def time_band(mean_ms):
@@ -97,6 +138,17 @@ class MLEngine:
 
             scheduler = Scheduler(learning_steps=(), relearning_steps=())
         self.scheduler = scheduler
+        self._schedulers = {}
+
+    def scheduler_for(self, moves):
+        """The scheduler with this scheduler's settings and desired retention R*(moves), built once per M."""
+        if moves not in self._schedulers:
+            from fsrs import Scheduler
+
+            settings = self.scheduler.to_dict()
+            settings["desired_retention"] = self.target_recall(moves)
+            self._schedulers[moves] = Scheduler.from_dict(settings)
+        return self._schedulers[moves]
 
     @staticmethod
     def select_line(repertoire, now):
@@ -108,31 +160,49 @@ class MLEngine:
         ))["line_id"]
 
     @staticmethod
-    def grade_details(attempts):
-        """Grade one review and explain it. `attempts` are the move attempts in the order they were made.
+    def grade_details(attempts, moves, *, gave_up=False):
+        """Grade one review and explain it (session grading record, sections 3 and 11).
 
-        Only each move's first attempt counts. A timed move is a correct first attempt that is not the
-        line's first player move; its time is capped at CAP_MS.
+        `attempts` are the move attempts in the order they were made; `moves` is the line's player move
+        count M, passed in because a review that ends early plays fewer moves. `gave_up` is True when
+        the player pressed "I don't remember". A mistake is a move whose first attempt was wrong; a
+        second wrong attempt on the same move ends the review as Again. A timed move is a correct
+        first attempt that is not the review's first player move; its time is capped at CAP_MS.
+
+        `ended` says why the review ended: double_miss, gave_up, over_limit or finished.
         """
-        if not attempts:
+        if not attempts and not gave_up:
             raise ValueError("A review must contain at least one move")
         by_move = {}
         for attempt in attempts:
             by_move.setdefault(attempt["move_index"], []).append(attempt)
-        moves = sorted(by_move)
-        first = {index: by_move[index][0] for index in moves}
-        player_moves = len(moves)
-        mistakes = sum(1 for index in moves if not first[index]["is_correct"])
+        played = sorted(by_move)
+        if moves < max(1, len(played)):
+            raise ValueError("A review cannot play more moves than its line has")
+        first = {index: by_move[index][0] for index in played}
+        mistakes = sum(1 for index in played if not first[index]["is_correct"])
+        double_miss = any(
+            sum(1 for attempt in by_move[index] if not attempt["is_correct"]) >= 2 for index in played
+        )
         timed = [
             min(first[index]["response_time_ms"], CAP_MS)
-            for index in moves[1:]
+            for index in played[1:]
             if first[index]["is_correct"]
         ]
         mean_ms = sum(timed) / len(timed) if timed else None
         band = time_band(mean_ms)
-        limit = mistake_limit(player_moves)
+        limit = mistake_limit(moves)
 
-        if mistakes > limit:
+        if double_miss:
+            ended = "double_miss"
+        elif gave_up:
+            ended = "gave_up"
+        elif mistakes > limit:
+            ended = "over_limit"
+        else:
+            ended = "finished"
+
+        if ended != "finished":
             grade = "Again"
         elif mistakes == limit and mistakes > 0:
             grade = "Hard"
@@ -142,7 +212,8 @@ class MLEngine:
             grade = "Good" if band in ("fast", "normal") else "Hard"
         return {
             "grade": grade,
-            "moves": player_moves,
+            "ended": ended,
+            "moves": moves,
             "mistakes": mistakes,
             "limit": limit,
             "mean_ms": None if mean_ms is None else round(mean_ms),
@@ -150,8 +221,8 @@ class MLEngine:
         }
 
     @classmethod
-    def grade_session(cls, attempts):
-        return cls.grade_details(attempts)["grade"]
+    def grade_session(cls, attempts, moves, *, gave_up=False):
+        return cls.grade_details(attempts, moves, gave_up=gave_up)["grade"]
 
     def initial_schedule(self, now, zone=timezone.utc):
         """An empty FSRS card for a newly learned line, first due on the player's next day.
@@ -163,10 +234,10 @@ class MLEngine:
         card = Card(due=first_review_due(now, zone))
         return card.due, json.dumps(card.to_dict())
 
-    @property
-    def target_recall(self):
-        """The recall probability reviews are scheduled at (the scheduler's desired retention)."""
-        return self.scheduler.desired_retention
+    @staticmethod
+    def target_recall(moves):
+        """The per-move recall a line of `moves` player moves is scheduled at: R*(moves), pass chance 0.9."""
+        return per_move_target(moves)
 
     @property
     def decay(self):
@@ -203,10 +274,14 @@ class MLEngine:
 
         return Card.from_dict(json.loads(state)).stability
 
-    def schedule_review(self, state, attempts, now, grade=None):
+    def schedule_review(self, state, attempts, now, *, moves, grade=None):
+        """Grade a review of a line with `moves` player moves and schedule the next one.
+
+        The line is due when its per-move recall falls to R*(moves), so that its pass chance is 0.9.
+        """
         from fsrs import Card, Rating
 
-        grade = grade or self.grade_session(attempts)
+        grade = grade or self.grade_session(attempts, moves)
         card = Card.from_dict(json.loads(state))
-        card, _ = self.scheduler.review_card(card, Rating[grade], review_datetime=now)
+        card, _ = self.scheduler_for(moves).review_card(card, Rating[grade], review_datetime=now)
         return grade, card.due, json.dumps(card.to_dict())

@@ -84,8 +84,10 @@ rule). The target is `a = 5/6 = 0.83`. A review with no mistake has target
 **Weaknesses.**
 
 - If real mistakes cluster, the fitted mean recall is right, but the pass
-  chance derived from it with the binomial `p_pass` is too high, so the
-  scheduler's 0.9 pass target is missed. The error sits in `R*(M)`, not in
+  chance derived from it with the binomial `p_pass` is wrong: too high for
+  lines that allow a mistake, too low for lines of up to 3 moves
+  ([move recall record, section 4](move-recall.md#4-simulator-assumption)),
+  so the scheduler's 0.9 pass target is missed. The error sits in `R*(M)`, not in
   the weights ([move recall record, section 7.3](move-recall.md#73-checking-the-binomial-assumption-on-real-reviews)).
 - Fits the moves, not the quantity the app schedules on.
 
@@ -104,6 +106,13 @@ loss = −[ y · log q + (1 − y) · log(1 − q) ]
 **Example.** The same 6-move line with one mistake has `y = 1`, the same as
 a review without mistakes. The loss compares 1 with
 `q = R^6 + 6 R^5 (1 − R)`.
+
+Since 2026-12-09 `p_pass` counts a missed move only when its one retry is
+right, with chance `r₂ = 0.5`, and uses the limits 1 (up to 8 moves) and 2
+(9 or more): each term carries `((1 − R) · r₂)^k` instead of `(1 − R)^k`
+([move recall record, section 2](move-recall.md#2-terms)). The pass label
+is unchanged, `grade > 1`. The 2026-11-16 experiment trained with the
+formula above; no arm has been retrained under the revision.
 
 **Strengths.**
 
@@ -130,7 +139,7 @@ a review without mistakes. The loss compares 1 with
 | Information per review | Number of mistakes | Pass or fail |
 | Binomial assumption used in | Scheduling only | Training and scheduling |
 | Depends on `L(M)` | No | Yes |
-| If real mistakes cluster | `R` stays the mean move recall; the scheduled pass chance is too high | The predicted pass chance stays calibrated; `R` loses its per-move meaning |
+| If real mistakes cluster | `R` stays the mean move recall; the scheduled pass chance is wrong, too high for lines that allow a mistake | The predicted pass chance stays calibrated; `R` loses its per-move meaning |
 | py-fsrs Optimizer | Cannot | Cannot |
 
 ## 6. Expectations and how they are tested
@@ -167,7 +176,11 @@ the pass label directly.
 
 **Pass chance, worked once.** A 6-move line has the limit `L(6) = 1`. At
 per-move recall `R = 0.9`: no mistake `0.9^6 = 0.531`, exactly one mistake
-`6 · 0.9^5 · 0.1 = 0.354`, so `p_pass(0.9, 6) = 0.886`.
+`6 · 0.9^5 · 0.1 = 0.354`, so `p_pass(0.9, 6) = 0.886`. That is the 2026-11-16 rule. Under the current rule
+a missed move also needs a right retry, so the one-mistake term halves to
+`6 · 0.9^5 · 0.1 · 0.5 = 0.177` and `p_pass(0.9, 6) = 0.709` (0.709 is the
+unrounded 0.531441 + 0.177147)
+([session grading, section 8.6](../session-grading/session-grading.md#86-the-current-rule-in-numbers-design-arithmetic)).
 
 ## 8. Compared with the 2026-11-13 arms A2 and B2
 

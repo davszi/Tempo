@@ -1,0 +1,23 @@
+/* study-fsrs-memory.html: shared styles of the inline figures and slide faces.
+   Written by hand; build_page.py and figures.py reference these classes. */
+.sfm-g {font-family:"IBM Plex Sans",system-ui,sans-serif!important;}
+.sfm-g .m {font-family:"IBM Plex Mono",ui-monospace,monospace!important;}
+/* Faces: a wide drawing fills the canvas; below 720 px a tall drawing replaces it. */
+.sfm-main {justify-content:flex-start!important;gap:1.2cqi!important;}
+.sfm-fig {flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;margin:0!important;}
+.sfm-fig svg.sfm-wide {flex:1 1 0!important;min-height:0!important;width:100%!important;height:100%!important;display:block!important;}
+.sfm-fig svg.sfm-tall {display:none!important;}
+.sfm-pts {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2.4cqi!important;margin:0!important;padding:0!important;list-style:none!important;}
+.sfm-pts > li {margin:0!important;padding:.8cqi 0 0!important;border-top:1px solid var(--sf-line)!important;font:1.3cqi/1.35 "IBM Plex Sans",sans-serif!important;color:var(--sf-sub)!important;}
+.sfm-pts > li.is-key {border-top:2px solid var(--sf-accent)!important;}
+.sfm-pts > li b {display:block!important;margin-bottom:.2cqi!important;font:600 1.65cqi/1.2 "IBM Plex Sans",sans-serif!important;color:var(--sf-ink)!important;}
+@container (max-width: 719.98px) {
+  .sfm-fig {flex:none!important;}
+  .sfm-fig svg.sfm-wide {display:none!important;}
+  .sfm-fig svg.sfm-tall {display:block!important;width:100%!important;height:auto!important;}
+  .sfm-pts {grid-template-columns:1fr!important;gap:12px!important;}
+  .sfm-pts > li {font-size:14px!important;padding-top:8px!important;}
+  .sfm-pts > li b {font-size:16px!important;}
+}
+/* Chapter figures: a drawing keeps its natural width inside a labelled scroll region. */
+.sfm-chart svg {display:block;width:100%;height:auto;}

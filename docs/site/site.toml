@@ -3,54 +3,244 @@ gh_repo = "https://github.com/davszi/Tempo"
 gh_ref = "main"
 chapter_reader = true
 reference_listing = true
-tooling_roots = []
-worklog_links_checked_from = "2026-11-16"
+tooling_roots = ["docs/site/checks/"]
+capability_map = "docs/CAPABILITY_MAP.md"
+worklog_links_checked_from = "2026-12-08"
+reference_roots = ["docs", "ml/experiments"]
+record_roots = ["ml/experiments"]
+# Run output of a finished experiment, never edited: its generated header still
+# links the record's former name SUMMARY.md, renamed on 2026-11-26.
+record_roots_exclude = ["ml/experiments/2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md"]
+# Interactive batch explorer on the Batching proposal page.
+extra_components = ["batch-explorer"]
 
 [[source_pages]]
-source = "docs/open/weight-space-programming.md"
-slug = "weight-space-programming"
-description = "Concept proposal: directly reading and writing neural weights."
+source = "docs/topics/weight-space-programming/weight-space-programming.md"
+slug = "weight-space-programming-record"
+description = "Weight-space programming record: concept, worked neuron, fitting contrast, limits and checked sources."
+
+[[source_pages]]
+source = "docs/topics/app-practice/app-practice.md"
+slug = "app-practice-record"
+description = "App & Practice record: journey, screens, identity, HTTP contract and display semantics."
+
+[[source_pages]]
+source = "docs/topics/catalog-data/catalog-data.md"
+slug = "catalog-data-record"
+description = "Catalog & Data record: line identity, catalog decisions, tables and store operations."
+
+[[source_pages]]
+source = "docs/open/catalog-rebuild.md"
+slug = "catalog-rebuild-proposal"
+description = "Catalog rebuild proposal: findings, proposed rules, results, schema additions, import tool and the owner's decisions."
+
+[[source_pages]]
+source = "docs/topics/catalog-data/provenance.md"
+slug = "catalog-provenance"
+description = "Historical opening-library classifier, inputs and side evidence."
+
+[[source_pages]]
+source = "docs/topics/fsrs-training/fsrs-training.md"
+slug = "fsrs-training-record"
+description = "FSRS training record: fitting, evaluation, metric criteria and scoped results."
+
+[[source_pages]]
+source = "docs/topics/fsrs-memory/fsrs-memory.md"
+slug = "fsrs-memory-record"
+description = "FSRS memory record: forgetting curve, grade updates, due dates, elapsed days and the 21 weights."
+math = true
+
+[[source_pages]]
+source = "docs/topics/move-recall/move-recall.md"
+slug = "move-recall-record"
+description = "Move recall record: one-move recall, pass chance, 0.9 target and training arms."
+
+[[source_pages]]
+source = "docs/topics/move-recall/approaches.md"
+slug = "move-recall-approaches"
+description = "Accuracy and pass-chance training approaches for per-move recall."
+
+[[source_pages]]
+source = "docs/topics/review-dataset/record.md"
+slug = "review-dataset-record"
+description = "Review dataset record: export schema, grading inputs, hidden truth and calibration."
+math = true
+
+[[source_pages]]
+source = "docs/topics/session-grading/session-grading.md"
+slug = "session-grading-record"
+description = "Session grading record: mistake limits, time bands, rationale and validation."
+
+[[source_pages]]
+source = "ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md"
+slug = "study-multiplicative-memory-record"
+description = "Experiment record 2026-11-13: FSRS-6 fitted on synthetic players with multiplicative memory (arms A2 and B2), with the sources of the study page's numbers."
+
+[[source_pages]]
+source = "docs/topics/synthetic-clients/record.md"
+slug = "synthetic-clients-record"
+description = "Synthetic players record: traits, memory models, recall, timing and sessions."
+math = true
+
+[[source_pages]]
+source = "ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md"
+slug = "study-fsrs-memory-record"
+description = "Experiment record 2026-11-14: FSRS-6 fits on FSRS-6 memory (arms A1, A1c and B1), with the sources of the study page's numbers."
+
+[[source_pages]]
+source = "ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md"
+slug = "study-move-recall-record"
+description = "Experiment record 2026-11-16: line-level versus per-move FSRS under the decided grading rule, with the sources of the study page's numbers."
+
+[[source_pages]]
+source = "docs/topics/system-architecture/system-architecture.md"
+slug = "system-architecture-record"
+description = "System architecture record: components, boundaries, due-line selection and runtime FSRS."
+
+[[source_pages]]
+source = "docs/topics/lessons/lessons.md"
+slug = "lessons-record"
+description = "Lessons record: four lessons, what went wrong in the experiments and records, the rule each failure gives, and the refactor done on 2026-11-26."
+
+[[source_pages]]
+source = "docs/topics/direction/direction.md"
+slug = "direction-record"
+description = "Direction record: where the project stands and each open direction, linked to its owning record."
+
+[publication]
+pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "lessons.html", "weight-space-programming.html", "direction.html"]
+
+[[checks]]
+name = "page generators are current"
+command = ["sh", "-c", "py=${TEMPO_APP_PYTHON:-.build/app-env/bin/python}; for g in app-practice/board_figures.py catalog-data/catalog_figures.py fsrs-memory/fsrs_memory_figures.py move-recall/draw_figures.py session-grading/page_figures.py synthetic-clients/figures.py system-architecture/build_page.py fsrs-training/build_page.py study-fsrs-memory/build_page.py weight-space-programming/figures.py direction/build_page.py learning-redesign/learning_figures.py; do $py docs/topics/$g --check >/dev/null || { echo out of date: $g; exit 1; }; done"]
+
+[[checks]]
+name = "backend tests"
+command = ["sh", "-c", "${TEMPO_APP_PYTHON:-.build/app-env/bin/python} -m unittest discover -s backend/tests -t ."]
+
+[group_colors]
+"Lessons" = "#ff6b6b"
+"Supporting" = "#ffb35c"
+"Direction" = "#5cc8ff"
 
 [[nav]]
 label = "Home"
 file = "index.html"
 
+# Learning proposal group: pending team confirmation.
 [[nav]]
-label = "App & practice"
-file = "whole-flow.html"
-group = "tempo"
+label = "How does Learning mode work?"
+file = "learning-why.html"
+group = "Learning (proposal)"
 
 [[nav]]
-label = "System architecture"
+label = "An opening is a tree"
+file = "learning-opening-tree.html"
+group = "Learning (proposal)"
+
+[[nav]]
+label = "Your repertoire"
+file = "learning-repertoire.html"
+group = "Learning (proposal)"
+
+[[nav]]
+label = "Batching"
+file = "learning-redesign.html"
+group = "Learning (proposal)"
+
+[[nav]]
+label = "How popularity is measured"
+file = "learning-popularity.html"
+group = "Learning (proposal)"
+
+[[nav]]
+label = "Studying a batch"
+file = "learning-study.html"
+group = "Learning (proposal)"
+
+[[nav]]
+label = "When you can start more"
+file = "learning-more.html"
+group = "Learning (proposal)"
+
+[[nav]]
+label = "Repeating (proposal)"
+file = "repeating-redesign.html"
+group = "The app"
+
+[[nav]]
+label = "How the app is built"
 file = "system-architecture.html"
-group = "tempo"
+group = "The app"
 
 [[nav]]
-label = "Catalog & data"
+label = "The database and catalog"
 file = "opening-catalog.html"
-group = "tempo"
+group = "The app"
+
+# The current-app page stays built and reachable by its links while the two redesign proposals replace it in navigation.
+[[nav]]
+label = "Learning and Repeating"
+file = "learning-and-repeating.html"
+group = "The app"
+hidden = true
+
+[[nav]]
+label = "How FSRS models memory"
+file = "fsrs-memory.html"
+group = "Memory and scheduling"
+
+[[nav]]
+label = "Per-move recall and line pass chance"
+file = "move-recall.html"
+group = "Memory and scheduling"
+
+[[nav]]
+label = "Grading a review"
+file = "session-grading.html"
+group = "Memory and scheduling"
 
 [[nav]]
 label = "Synthetic players"
 file = "synthetic-clients.html"
-group = "model"
+group = "Simulator and training"
 
 [[nav]]
-label = "Review data & grading"
+label = "Simulated review dataset"
 file = "review-dataset.html"
-group = "model"
+group = "Simulator and training"
 
 [[nav]]
-label = "Session grading"
-file = "session-grading.html"
-group = "model"
-
-[[nav]]
-label = "Move recall"
-file = "move-recall.html"
-group = "model"
-
-[[nav]]
-label = "FSRS training"
+label = "Fitting FSRS weights"
 file = "fsrs-training.html"
-group = "model"
+group = "Simulator and training"
+
+[[nav]]
+label = "Fitting on multiplicative memory"
+file = "study-multiplicative-memory.html"
+group = "Studies"
+
+[[nav]]
+label = "Fitting on FSRS memory"
+file = "study-fsrs-memory.html"
+group = "Studies"
+
+[[nav]]
+label = "Line-level or per-move recall"
+file = "study-move-recall.html"
+group = "Studies"
+
+[[nav]]
+label = "What went wrong"
+file = "lessons.html"
+group = "Lessons"
+
+[[nav]]
+label = "Weight-space programming"
+file = "weight-space-programming.html"
+group = "Supporting"
+
+[[nav]]
+label = "What comes next"
+file = "direction.html"
+group = "Direction"

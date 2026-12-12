@@ -1,0 +1,7 @@
+later reviews 37861; app recall 0.908, target 0.971, true recall 0.932, Again 0.224
+  on time, target interval >= 1.5 d  share 0.291  app 0.965  target 0.969  true 0.972  Again 0.090
+  on time, target interval < 1.5 d   share 0.334  app 0.878  target 0.973  true 0.922  Again 0.271
+  late by >= 1 d                     share 0.375  app 0.890  target 0.971  true 0.911  Again 0.285
+  moves 2-8: reviews 26109, target interval < 1.5 d 0.479, Again 0.189
+  moves 9-12: reviews 10649, target interval < 1.5 d 0.664, Again 0.279
+  moves 13-+: reviews 1103, target interval < 1.5 d 0.837, Again 0.502
