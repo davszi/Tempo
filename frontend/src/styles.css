@@ -653,12 +653,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 @media (max-width: 640px) {
   /* 1. Opening sections as rows that scroll sideways. */
-  .fam-grid.shelf { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -14px; padding: 2px 14px 10px;
+  .fam-grid.shelf { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0; padding: 2px 0 10px;
     scrollbar-width: none; overscroll-behavior-x: contain; }
   .fam-grid.shelf::-webkit-scrollbar { display: none; }
   .learning-sections { grid-template-columns: minmax(0, 1fr); }
   .learning-sections > section { min-width: 0; }
-  .fam-grid.shelf > .fam { flex: 0 0 min(42vw, 190px); scroll-snap-align: start; }
+  /* Exactly two whole cards in view: each card is half the row less half the gap, and every stop lands on a card's edge. */
+  .fam-grid.shelf > .fam { flex: 0 0 calc((100% - 10px) / 2); scroll-snap-align: start; scroll-snap-stop: always; }
   .fam-grid.shelf > .fam:hover { transform: none; }
   .learning-sections { gap: 18px; }
   .skel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
