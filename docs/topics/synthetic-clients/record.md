@@ -253,14 +253,14 @@ simulator run. "Same" means the code computes what sections 2–5 specify.
 |---|---|---|---|
 | Traits and bounds | Section 3.1: baseline 150–500 ms, $\alpha$ 0.1–0.5, $\sigma > 0$, $\beta \ge 0$, $C > 0$ | `clients.py` lines 33–34 and 57–69 (`ClientTraits`) | Same |
 | Forgetting curve | Section 3.2 | `memory/state.py` lines 17–24 (`retrievability`) | Same |
-| Move recall | Section 3.3: correct with probability $R$ | `recall.py` line 87; one $R$ for every move of the line (`clients.py` lines 287–289) | Same; per-line $R$ is the package's reading |
+| Move recall | Section 3.3: correct with probability $R$ | `recall.py`, `play_move`; one $R$ for every move of the line (`clients.py`, `SyntheticClient.review`) | Same; per-line $R$ is the package's reading |
 | Retry after a wrong move | Section 3.3: retracted and retried | Since 2026-12-09 `recall.py` `play_move`: one retry, right with `RETRY_CHANCE` = 0.5; a wrong retry ends the review as Again, as does a mistake over the limit ([session grading record, section 4.1](../session-grading/session-grading.md#41-review-behaviour)). Until then: at most five attempts, each right with $R$ | Differs: one retry with a fixed chance instead of retries until right |
-| Move time | Section 3.4 | `recall.py` lines 53–77 (`sample_move_time_ms`) | Same; every attempt draws its own time with the same $R$ and reps |
+| Move time | Section 3.4 | `recall.py`, `sample_move_time_ms` | Same; every attempt draws its own time with the same $R$ and reps |
 | Context multipliers | Section 5, deferred | Not implemented | Deferred in both |
 | Familiarity | Section 3.5: +1, or minus 2 with floor 0 | `memory/state.py` lines 14 and 27–31 (`next_reps`) | Same rule; the lapse is a review graded Again since 2026-11-16 |
 | Stability and difficulty | Not specified | `memory/fsrs.py` (`FSRSMemory`), section 7 | Addition |
-| Session grade | Not specified here; owned by the session grading record | `grading.py` lines 22–83 (`calculate_session_grade`) | Implements that record's rule |
-| Learning sessions | Not specified | `clients.py` lines 241–269: every move correct, times at $R = 1$ | Addition |
+| Session grade | Not specified here; owned by the session grading record | `grading.py`, `calculate_session_grade` | Implements that record's rule |
+| Learning sessions | Not specified | `clients.py`, `SyntheticClient.learn`: every move correct, times at $R = 1$ | Addition |
 | Archetypes | Section 4 | `clients.py` lines 83–87 (`ARCHETYPES`) | Same values |
 | Trait spread and population | Not specified | `clients.py` lines 104–135 (`TraitDistribution`); `practice.py` lines 45–50 and 100–132 | Addition |
 | Collection policy | Not specified | `practice.py` (section 9) | Addition |
@@ -509,6 +509,36 @@ Its catalog hash excludes mutable practice history. A commit alone cannot
 capture uncommitted producing changes; reproduction needs the experiment's
 pin, diff and input identities. [Review Dataset](../review-dataset/record.md#5-generated-files-and-producer-boundaries)
 owns output fields and sidecar alignment.
+
+### App-scheduler policy
+
+Since 2026-12-10 a second practice policy, `simulator/app_load.py`, lets the
+same players practise under the app's own scheduler, for measuring review
+load rather than for training data. It loads `MLEngine` from
+`backend/ml_engine.py` by file and drives it with the simulated grade: a
+learned line gets no memory from Learning and is first due when the next
+day begins (day 0 starts at the app's rollover hour, UTC); the line due
+longest is reviewed next, picked anew after each review as
+`MLEngine.select_line` picks it, and scheduled when the review ends, until
+none is due or the player's budget is spent. A session starts at a time
+drawn anew each day, as in `practice.py`, or at one time per player. An arm
+with the shipped target, mistake limit and assumed retry chance runs
+`MLEngine` unchanged; other arms override only `target_recall`. It writes one
+row per player and day (reviews, Again grades, review time, overdue lines,
+the pass chance the app predicted at each review, and readiness, the mean
+true pass chance of the learned lines under the shipped rule), not a
+review-session dataset.
+
+For it, `SyntheticClient` has two settings with the old values as defaults:
+`retry_chance` (the true r2, default `RETRY_CHANCE`) and `limit_rule`
+(default `mistake_limit`), and `calculate_session_grade` takes an optional
+`limit`. `limit_rule` sets the grade the app sees and when a review ends;
+the hidden memory and familiarity always update with the grade the shipped
+limit gives the same moves, so a kinder label alone does not make a player
+remember better. With the defaults, regenerating the 2026-12-09 datasets gives files
+identical to that experiment's manifest (checked on 2026-12-10). The
+[review-load experiment](../../../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md)
+is its first user.
 
 ### Backend demo producer
 

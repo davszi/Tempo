@@ -20,11 +20,11 @@ from the opening catalog in ``backend/tempo_demo.sqlite``.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field, replace
-from typing import Mapping, Protocol, Sequence
+from typing import Callable, Mapping, Protocol, Sequence
 
 import numpy as np
 
-from .grading import AGAIN, SessionRecord, calculate_session_grade, mistake_limit
+from .grading import AGAIN, RETRY_CHANCE, SessionRecord, calculate_session_grade, mistake_limit
 from .memory.fsrs import FSRSMemory
 from .memory.state import LineMemory, next_reps, retrievability
 from .recall import MoveEvent, play_move, sample_move_time_ms
@@ -199,6 +199,13 @@ class SyntheticClient:
         seed: Seed for this client's private random stream.
         memory_model: Hidden FSRS-6 memory; defaults to the FSRS-6 default
             weights with the client's decay C.
+        retry_chance: True chance that a missed move's retry is right (r2);
+            defaults to the grading rule's starting value ``RETRY_CHANCE``.
+        limit_rule: The mistake limit L(M) the app grades the client's reviews
+            with, which also decides when a review ends; defaults to the shipped
+            ``mistake_limit``. The hidden memory always updates with the grade
+            the shipped limit gives the same moves, so a kinder label does not
+            by itself make the player remember better.
     """
 
     name: str
@@ -206,6 +213,8 @@ class SyntheticClient:
     seed: int | np.random.SeedSequence | None = None
     memory_model: FSRSMemory | None = None
     archetype: str | None = None
+    retry_chance: float = RETRY_CHANCE
+    limit_rule: Callable[[int], int] = mistake_limit
     _memory: dict[str, LineMemory] = field(default_factory=dict, init=False, repr=False)
     _rng: np.random.Generator = field(init=False, repr=False)
 
@@ -283,7 +292,7 @@ class SyntheticClient:
         t_days = mem.elapsed(day)
         R = retrievability(t_days, mem.stability, self.traits.C)
 
-        limit = mistake_limit(line.num_moves)
+        limit = self.limit_rule(line.num_moves)
         played: list[MoveEvent] = []
         for i in range(line.num_moves):
             move = self._play_move(i, R, mem.reps)
@@ -292,27 +301,30 @@ class SyntheticClient:
                 break
         moves = tuple(played)
         grade = self._grade(moves, line.num_moves)
+        memory_grade = grade if self.limit_rule is mistake_limit else self._grade(
+            moves, line.num_moves, limit=mistake_limit(line.num_moves))
         s_before = mem.stability
-        s_after, d_after = self.memory_model.update(s_before, mem.difficulty, t_days, R, grade)
+        s_after, d_after = self.memory_model.update(s_before, mem.difficulty, t_days, R, memory_grade)
         outcome = self._finish(line, mem, day, status, "repeating", t_days, R, moves, grade,
-                               s_before, s_after, d_after)
+                               s_before, s_after, d_after, memory_grade=memory_grade)
         mem.last_review_lapsed = grade == AGAIN
         return outcome
 
     # --------------------------------------------------------------- internal
 
-    @staticmethod
-    def _grade(moves: Sequence[MoveEvent], num_moves: int) -> int:
-        """The session grade from each played move's first attempt (correctness and time)."""
+    def _grade(self, moves: Sequence[MoveEvent], num_moves: int, limit: int | None = None) -> int:
+        """The session grade from each played move's first attempt (correctness and time), under
+        ``limit`` or, when None, the client's ``limit_rule``."""
         return calculate_session_grade(
             [m.first_attempt_correct for m in moves],
             [m.attempt_times_ms[0] for m in moves],
             num_moves,
             double_miss=any(not m.found for m in moves),
+            limit=self.limit_rule(num_moves) if limit is None else limit,
         )
 
     def _play_move(self, index: int, R: float, reps: int) -> MoveEvent:
-        return play_move(index, R, reps, self.traits, self._rng)
+        return play_move(index, R, reps, self.traits, self._rng, retry_chance=self.retry_chance)
 
     def _finish(
         self,
@@ -328,6 +340,7 @@ class SyntheticClient:
         s_before: float | None,
         s_after: float,
         d_after: float,
+        memory_grade: int | None = None,
     ) -> SessionOutcome:
         blunders = sum(1 for m in moves if not m.first_attempt_correct)
         total_ms = sum(m.time_ms for m in moves)
@@ -343,7 +356,8 @@ class SyntheticClient:
         )
 
         reps_before = mem.reps
-        mem.reps = next_reps(mem.reps, lapsed=grade == AGAIN)
+        # Familiarity is part of the hidden state: it follows the grade the memory updated with.
+        mem.reps = next_reps(mem.reps, lapsed=(grade if memory_grade is None else memory_grade) == AGAIN)
         mem.stability = s_after
         mem.difficulty = d_after
         mem.last_session_day = day

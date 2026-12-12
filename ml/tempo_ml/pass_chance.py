@@ -79,3 +79,30 @@ def per_move_target(num_moves: int, target: float = TARGET_PASS) -> float:
         else:
             hi = mid
     return 0.5 * (lo + hi)
+
+
+def line_pass_chance(R: float, num_moves: int, limit: int, retry: float = RETRY_CHANCE) -> float:
+    """Pass chance of one line under any mistake limit and retry chance (scalar).
+
+    The same sum as ``p_pass``, with ``limit`` and ``retry`` given instead of
+    taken from the shipped rule; experiments that vary the rule use it.
+    """
+    m = int(num_moves)
+    return float(sum(comb(m, k) * ((1.0 - R) * retry) ** k * R ** (m - k) for k in range(min(limit, m) + 1)))
+
+
+def per_move_target_for(num_moves: int, *, target: float = TARGET_PASS, limit: int | None = None,
+                        retry: float = RETRY_CHANCE) -> float:
+    """R*(M) under a given target, mistake limit (default: the shipped L(M)) and retry chance."""
+    m = int(num_moves)
+    if m < 1:
+        raise ValueError(f"num_moves must be >= 1, got {m}")
+    lim = mistake_limit(m) if limit is None else int(limit)
+    lo, hi = 0.0, 1.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if line_pass_chance(mid, m, lim, retry) < target:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)

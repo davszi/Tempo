@@ -47,7 +47,7 @@ def time_band(mean_ms: float | None) -> str:
 
 
 def calculate_session_grade(first_correct: Sequence[bool], first_times_ms: Sequence[float], num_moves: int,
-                            double_miss: bool = False) -> int:
+                            double_miss: bool = False, limit: int | None = None) -> int:
     """Return the FSRS grade (1-4) for one review (sections 3.5 and 11.4).
 
     Args:
@@ -57,6 +57,8 @@ def calculate_session_grade(first_correct: Sequence[bool], first_times_ms: Seque
             in the app; the simulated physical move time, including the baseline, here).
         num_moves: The line's player move count ``M``; the mistake limit comes from it, not from the moves played.
         double_miss: Whether a move's retry was wrong too, which ends the review as Again.
+        limit: The mistake limit to grade with; ``mistake_limit(num_moves)`` when None. Experiments that
+            vary the rule pass their own.
 
     The first player move is never timed. Mistakes are the moves whose first attempt was wrong.
     """
@@ -69,7 +71,8 @@ def calculate_session_grade(first_correct: Sequence[bool], first_times_ms: Seque
         raise ValueError(f"a review cannot play more moves ({played}) than its line has ({num_moves})")
 
     mistakes = sum(1 for correct in first_correct if not correct)
-    limit = mistake_limit(num_moves)
+    if limit is None:
+        limit = mistake_limit(num_moves)
     if double_miss or mistakes > limit:
         return AGAIN
     timed = [min(time, CAP_MS) for correct, time in zip(first_correct[1:], first_times_ms[1:]) if correct]
