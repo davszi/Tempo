@@ -26,3 +26,11 @@ test("markMobileApp sets the mobile-app class only inside the app", () => {
   markMobileApp(root);
   assert.deepEqual([...classes], []);
 });
+
+test("a phone browser is a touch screen no wider than 640 px", async () => {
+  const { isPhoneBrowser } = await import("../src/lib/platform.ts");
+  const media = (matches) => (query) => ({ matches: matches && query === "(pointer: coarse) and (max-width: 640px)" });
+  assert.equal(isPhoneBrowser(media(true)), true);
+  assert.equal(isPhoneBrowser(media(false)), false);
+  assert.equal(isPhoneBrowser(undefined), false);
+});

@@ -8,7 +8,7 @@ import { MAX_RESPONSE_MS, gradeExplanation } from "../lib/grading";
 import { clearProgress, saveProgress } from "../lib/progress";
 import { firstReviewWhen, isDue } from "../lib/memory";
 import { leaveReview, playerTimeZone, practiceRequest, type Corrections, type Grade, type OpeningLine, type RepertoireLine, type Session, type Side } from "../lib/practiceApi";
-import { isMobileApp } from "../lib/platform";
+import { usesSwipeFeed } from "../lib/platform";
 import { arrivedBySwipe, clearArrivedBySwipe, dragOffset, markArrivedBySwipe, swipeOutcome } from "../lib/swipe";
 import { forgetSkip, markSkipped, nextDueLine, nextEarlyLine, otherDueCount, pastCard, rememberCard, type PastCard } from "../lib/reviewQueue";
 import { playSound, savedSound } from "../lib/sound";
@@ -53,7 +53,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     return position;
   }, [session.played_moves, shown, pendingFinalMove]);
   // In the app, a card reached by swiping shows the opening first; the review starts on "Review now".
-  const [started, setStarted] = useState(() => !(!learning && isMobileApp() && arrivedBySwipe()));
+  const [started, setStarted] = useState(() => !(!learning && usesSwipeFeed() && arrivedBySwipe()));
   const yourTurn = started && !finished && !pendingFinalMove;
   // Repeating: leave the review when the page goes away (grading record, section 4.2). The backend grades it
   // Again if a wrong attempt waits for its retry and discards it otherwise. The check waits a tick so that
@@ -199,7 +199,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   // Repeating in the app works like Reels: each review is a full-screen card. Swipe the card up and the
   // next due opening rises from below. Before the line is finished this skips it without a grade; it
   // stays due and comes back after the others (lib/reviewQueue.ts).
-  const feed = !learning && isMobileApp();
+  const feed = !learning && usesSwipeFeed();
   const stage = useRef<HTMLDivElement>(null);
   const [stageHeight, setStageHeight] = useState<number | null>(null);
   const [swipeY, setSwipeY] = useState(0);

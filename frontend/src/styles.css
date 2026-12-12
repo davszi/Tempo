@@ -297,7 +297,7 @@ button.item:hover:not(:disabled) { border-color: var(--accent); background: var(
 /* Repeating in the app works like Reels (mobile/README.md): each review is a full-screen card and
    swiping the card up brings the next due opening up from below. Only the app renders .reel-stage. */
 html:has(.reel-stage), html:has(.reel-stage) body { overflow: hidden; overscroll-behavior: none; }
-.mobile-app .main:has(.reel-stage) { padding: 0; }
+.main:has(.reel-stage) { padding: 0; }
 .reel-stage { position: relative; height: calc(100dvh - 70px); overflow: hidden; }
 .reel-track { position: relative; height: 100%; touch-action: none; transition: transform .26s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
 .reel-track.dragging { transition: none; }

@@ -16,3 +16,13 @@ export function isMobileApp(userAgent: string = globalThis.navigator?.userAgent 
 export function markMobileApp(root: { classList: { toggle(name: string, on: boolean): void } } | undefined = globalThis.document?.documentElement) {
   root?.classList.toggle("mobile-app", isMobileApp());
 }
+
+/** A phone browser: a touch screen no wider than the phone layout (640 px). */
+export function isPhoneBrowser(media: ((query: string) => { matches: boolean }) | undefined = globalThis.matchMedia?.bind(globalThis)): boolean {
+  return !!media?.("(pointer: coarse) and (max-width: 640px)").matches;
+}
+
+/** Repeating's swipe feed runs in the app and in phone browsers. */
+export function usesSwipeFeed(): boolean {
+  return isMobileApp() || isPhoneBrowser();
+}
