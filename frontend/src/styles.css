@@ -585,3 +585,51 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .position-white { position: absolute; inset-inline: 0; background: #f6f5f1; transition: height .25s ease; }
 .position-score { position: absolute; inset-inline: 0; text-align: center; font: 700 10px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .position-white { transition: none; } }
+
+/* Phones (website and the Android app): more on each screen, less empty frame. */
+@media (max-width: 640px) {
+  .main { padding: 16px 14px 96px; }
+  .page-head { margin-bottom: 18px; }
+  .page-head h1 { font-size: 24px; }
+  .page-head p.lead { font-size: 14px; margin-top: 6px; }
+  .card { padding: 16px; border-radius: 16px; }
+  .btn { min-height: 44px; }
+  .btn.sm { min-height: 38px; }
+
+  /* Learning: the side filter on one line, Sort and Filter beside each other below it. */
+  .search { flex-basis: 100%; max-width: none; }
+  .learning-browse-controls { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .learning-browse-controls .seg { display: flex; flex-wrap: nowrap; width: 100%; }
+  .learning-browse-controls .seg button { flex: 1 1 0; justify-content: center; gap: 5px; padding: 8px 6px; font-size: 12.5px; white-space: nowrap; min-width: 0; }
+  .learning-browse-controls .seg .n { display: none; }
+  .learning-filter { flex: 1 1 0; }
+  .learning-filter > .btn { width: 100%; }
+
+  /* Opening cards two to a row, so the library is half as long. */
+  .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fam { padding: 8px; border-radius: 14px; }
+  .fam-body { padding: 10px 2px 2px; gap: 6px; }
+  .fam-body h3 { font-size: 14px; }
+  .fam-meta { font-size: 11px; gap: 4px 8px; }
+  .learning-tier-title { font-size: 18px; margin-bottom: 8px; }
+
+  /* Lessons and reviews: the board comes up sooner. */
+  .session-head { margin-bottom: 12px; gap: 8px; align-items: center; }
+  .session-head .eyebrow { margin-bottom: 4px; font-size: 10px; }
+  .session-head h1 { font-size: 19px; line-height: 1.25; }
+  .session-head .badge { padding: 4px 10px; font-size: 12px; }
+  .session { gap: 14px; }
+  .back { margin-bottom: 8px; }
+  .feedback { margin: 8px 0 0; font-size: 13.5px; }
+  .next-move h2 { font-size: 20px; }
+
+  /* Repertoire and Repeating lists. */
+  .rep-grid { grid-template-columns: minmax(0, 1fr); }
+  .rcard { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .fam-head { gap: 10px; }
+  .side-badge { font-size: 12px; }
+}
+
+/* The swipe feed: the board with its evaluation bar keeps the size the bare board had. */
+.reel-card .evaluated-board { flex: none; align-self: center; width: min(100%, max(240px, calc(100dvh - 380px))); }
+.reel-card .evaluated-board .board-frame { width: 100%; }
