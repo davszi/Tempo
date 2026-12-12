@@ -285,6 +285,38 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     settle();
   }
 
+  // A drag on a panel that scrolls belongs to the browser, so pointer swipes never see it. Touch events still
+  // arrive: a long swipe down that starts with the panel at its top goes back, and one up from its bottom goes on.
+  const panelSwipe = useRef({ up: () => {}, down: () => {} });
+  panelSwipe.current = {
+    up: () => { if (canSwipe) void (viewing ? showEarlier(-1) : goNext()); },
+    down: () => { if (canSwipe && earlier) void showEarlier(1); },
+  };
+  useEffect(() => {
+    if (!feed) return;
+    let start: { x: number; y: number; atTop: boolean; atBottom: boolean; panel: HTMLElement } | null = null;
+    const atTop = (panel: HTMLElement) => panel.scrollTop <= 0;
+    const atBottom = (panel: HTMLElement) => panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1;
+    const onStart = (event: TouchEvent) => {
+      const panel = (event.target as HTMLElement).closest<HTMLElement>(".reel-stage .reel-panel");
+      start = panel && event.touches.length === 1 && panel.scrollHeight > panel.clientHeight + 1
+        ? { x: event.touches[0].clientX, y: event.touches[0].clientY, atTop: atTop(panel), atBottom: atBottom(panel), panel } : null;
+    };
+    const onEnd = (event: TouchEvent) => {
+      const began = start;
+      start = null;
+      const touch = event.changedTouches[0];
+      if (!began || !touch) return;
+      const dx = touch.clientX - began.x, dy = touch.clientY - began.y;
+      if (Math.abs(dy) < 90 || Math.abs(dx) > Math.abs(dy)) return;
+      if (dy > 0 && began.atTop && atTop(began.panel)) panelSwipe.current.down();
+      else if (dy < 0 && began.atBottom && atBottom(began.panel)) panelSwipe.current.up();
+    };
+    document.addEventListener("touchstart", onStart, { passive: true });
+    document.addEventListener("touchend", onEnd, { passive: true });
+    return () => { document.removeEventListener("touchstart", onStart); document.removeEventListener("touchend", onEnd); };
+  }, [feed]);
+
   function swipeDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (!canSwipe || event.pointerType === "mouse") return;
     const target = event.target as HTMLElement;
@@ -621,9 +653,10 @@ function PastReelCard({ card, lines, className = "", onReview, onExit, hasEarlie
   onReview?: (lineId: number) => void; onExit?: () => void; hasEarlier?: boolean;
 }) {
   const now = lines.find((item) => item.line_id === card.lineId);
-  // A skipped opening can be reviewed from its card, due or early, until it is reviewed in this visit.
+  // Any earlier opening can be reviewed again from its card: a skipped one due or early, a reviewed one early.
   const reviewedSince = card.status === "skipped" && reviewedThisVisit().includes(card.lineId);
   const canReview = card.status === "skipped" && !reviewedSince && !!now;
+  const canReviewAgain = !canReview && !!now;
   const stillDue = canReview && isDue(now!, Date.now());
   const nextReview = card.nextReviewAt ?? now?.next_review_at ?? null;
   const label = card.status === "reviewed" ? "REVIEWED" : reviewedSince ? "REVIEWED SINCE" : "SKIPPED";
@@ -639,6 +672,7 @@ function PastReelCard({ card, lines, className = "", onReview, onExit, hasEarlie
         : canReview ? `Skipped. Not due until ${fmtDate(now!.next_review_at)}, but you can review it early.`
         : nextReview ? `Next review ${fmtDate(nextReview)}.` : "Saved."}</p>
       {canReview && onReview && <button className="btn primary" onClick={() => onReview(card.lineId)}><Play size={16} /> Review it now</button>}
+      {canReviewAgain && onReview && <button className="btn ghost" onClick={() => onReview(card.lineId)}><RotateCcw size={16} /> Review it again</button>}
     </div>
     {onReview && <p className="swipe-hint"><ChevronUp size={16} /> Swipe up to go back{hasEarlier ? " · down for earlier" : ""}</p>}
   </section>;
