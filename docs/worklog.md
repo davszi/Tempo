@@ -2,6 +2,65 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-13 Find why the refit has w17 = 0
+
+probed why the shipped refit has w17 = 0 (Krunal's report: a line reviewed again the same day stays due the next day) → the simulator's lapse floor, which FSRS-6 and the fitter lack, decisive: with the floor in the fitted model w17 comes back to about 0.53 and the loss falls, time not recorded.
+
+No change was decided; the shipped weights remain. The choice between the
+simulator's floor and a floor in the fitted model is open before the next
+refit. Recorded in the
+[move recall record, section 7.5](topics/move-recall/move-recall.md#75-same-day-reviews-and-w17--0),
+with pointers from the
+[FSRS memory record, sections 5.4 and 8](topics/fsrs-memory/fsrs-memory.md#54-the-simulators-lapse-floor),
+its page, the move-recall page and the open-work list. Evidence:
+`docs/topics/move-recall/evidence/2026-12-13-same-day-weights/` (script and
+output; the training data matched its dataset manifest). Checked:
+`docsite.py check`; an independent review of the documentation diff.
+Commit hash assigned by its landing commit.
+
+## 2026-12-12 Document the switch to the refit weights of 2026-12-09
+
+Since Krunal's `d64931c` (2026-12-12), `backend/fitted_global.csv` holds the refit of the
+[2026-12-09 experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+attempt 1 (seed 20261111): its 21 values equal `parameters` in
+`results/refit/fsrs6_general_parameters.json` (largest difference 0). From
+`fd3fe89` (2026-11-17) until `d64931c` it held the per-move A1c-pass fit
+of seed 20261111 from the 2026-11-16 move-recall experiment.
+
+Why: the refit was fitted under the grading rule of 2026-12-09, which the
+app uses, the A1c-pass fit under the earlier rule. In the
+[review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results)
+(results 5 and 6) it changed total reviews by −2.2% to +2.6% across the six
+worlds, lowered readiness by about half a point and under-predicted the
+pass chance less (+4.6 to +5.9 points against +6.1 to +7.9, seed
+20261121). Decision state: on 2026-12-11 and 12 the ML owner proposed the
+refit in the team chat; Krunal agreed and asked which refit; the ML owner
+answered the first (seed 20261111); Krunal replaced the file in `d64931c`,
+which changed only that file. Caveats: simulated players only, exploratory; 6 of the 21 weights
+sit at a py-fsrs bound (w7, w10, w11, w12, w17, w18; the A1c-pass fit had
+only w7 there); with w4 = 1.350391 and w5 = 0.150116 a first review graded
+Good or Easy starts difficulty at the minimum 1.
+
+Documentation: the FSRS memory figures and worked numbers were regenerated
+from the new weights (`fsrs_memory_figures.py`; its asserted values, axis
+ranges and the captions it now builds from the data changed), and the FSRS
+memory record and page now say that difficulty starts at its floor after
+Good or Easy, that w17 = 0 removes the grade from the same-day update, and
+which weights moved furthest. The move-recall record's section 7.4 records
+the decision, its reasons and caveats; the project context, README, session
+grading, system architecture, direction, FSRS training, first-review timing
+and capability map records, and the pages that explain them, state the
+switch as a dated change. Intervals computed with the old decay
+`w20 = 0.119761` (session grading 3.8 and 8.6, move recall 3.3) stay as
+dated design arithmetic, now labelled with that decay, beside the refit's
+2.88, 1.67 and 0.95 days from the refit record; no evidence script output
+was changed.
+
+Checked: `docsite.py check` (5 steps); `pytest` in `ml` (118 passed) and
+on `backend` (98 passed); `fsrs_memory_figures.py --check` and the other
+page generators current; browser checks of the eight changed pages at 1600
+and 390 px. Commit hash assigned by its landing commit.
+
 ## 2026-12-11 Run the review-load experiment
 
 [The review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results)

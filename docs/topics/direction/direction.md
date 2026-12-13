@@ -31,14 +31,18 @@ This record and the page add none.
 | Grading rule | Decided 2026-11-16; implemented in the app and the simulator in `52e9535`; revised on 2026-12-09 to Repeating without hints (one unaided retry per move, mistake limits 1 and 2), implemented in the app, backend and simulator the same day | [Session grading record, section 1](../session-grading/session-grading.md#1-scope-and-status) |
 | Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation, and in the app's scheduler and display since 2026-12-07 | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
 | First review on the next day | Implemented in the app on 2026-11-17 (due at 04:00 on the player's next local day); simulator and training deferred by the owner | [First review timing](../../open/first-review-timing.md) |
-| Shipped weights | Since `fd3fe89` `backend/fitted_global.csv` holds the per-move A1c-pass fit of seed 20261111; since 2026-12-07 the scheduler makes each line due at a pass chance of 0.9. Which weights ship stays a team decision | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
+| Shipped weights | Since 2026-12-12 `backend/fitted_global.csv` holds the per-move refit of the 2026-12-09 experiment, attempt 1 (seed 20261111), by team agreement ([move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship)); from `fd3fe89` to 2026-12-12 it held the per-move A1c-pass fit of seed 20261111. Since 2026-12-07 the scheduler makes each line due at a pass chance of 0.9 | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
 | Evidence | Every fitted result is on simulated players; nothing is measured on people | [Move-recall experiment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md), [synthetic players record, section 1](../synthetic-clients/record.md#1-scope--ownership) |
 
 Source check, 2026-11-25: the 21 values in `backend/fitted_global.csv` equal
 `parameters` in
 [`results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`](../../../ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json),
 whose `recall_means` is `one move` (read with the app Python; exact list
-equality). The CSV itself does not record which recall it means.
+equality). The CSV itself does not record which recall it means. Source
+check, 2026-12-12: the file's 21 values equal `parameters` in
+[`results/refit/fsrs6_general_parameters.json`](../../../ml/experiments/2026-12-09-retrain-revised-rule/results/refit/fsrs6_general_parameters.json)
+of the 2026-12-09 experiment, whose `recall_means` is also `one move`
+(largest difference 0).
 
 Where each decided item has landed (the page's first figure):
 
@@ -62,10 +66,15 @@ the pass chance. Invariant: per-move weights and the `R*(M)` scheduler ship
 together. Since 2026-12-07 the app schedules each line at `R*(M)` with the
 per-move weights it loads and shows the pass chance.
 Which weights ship is a team decision; the experiment's input is "either per-move arm, not a line-level arm".
+On 2026-12-11 and 12 the team agreed to load the refit of the 2026-12-09
+experiment, attempt 1, loaded since 2026-12-12
+([move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship)).
 Known: on simulated players per-move recall predicted the pass outcome better
 than line-level recall (per-move arms closed 80–81% of the gap from the FSRS-6
 defaults to a perfect predictor, line-level arms 33–34%). Not known: how the
-pairing behaves on people. Settles it: the team's weights decision. Owner:
+pairing behaves on people. Settles it: the team's weights decision, taken
+on 2026-12-11 and 12 for simulated evidence only; data from people would
+reopen it. Owner:
 [move recall record, sections 6 and 7.4](../move-recall/move-recall.md#6-implementation-targets);
 [experiment Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next).
 Section 5 gives the arithmetic of the current pairing.
@@ -77,8 +86,9 @@ hidden memory and tests the line after the guided duration plus three
 minutes. Until the simulator matches and the weights are retrained, the
 trained weights assume a different first-review pattern from the app. With
 the shipped weights a first review graded Again or Hard is next due after
-1 day, Good after 2 days and Easy after 10 days (design arithmetic at desired
-retention 0.9). The owner deferred this work. Open questions 2 to 4 of the
+1 day, Good after 2 days and Easy after 15 days (design arithmetic at desired
+retention 0.9, weights loaded since 2026-12-12; 10 days for Easy with the
+weights loaded until then). The owner deferred this work. Open questions 2 to 4 of the
 owner record: whether a failed same-day practice does anything, whether
 same-day practice is logged as its own event, and when the simulator and
 training follow. Owner: [first review timing](../../open/first-review-timing.md#open-questions);
@@ -209,7 +219,7 @@ page links `OPEN.md` for them.
 
 | Direction | Waits on |
 |---|---|
-| Per-move scheduler with the shipped weights | Team decision on which weights ship (the scheduler and the displayed pass chance landed on 2026-12-07) |
+| Per-move scheduler with the shipped weights | Evidence from people (the scheduler and the displayed pass chance landed on 2026-12-07; the team chose the weights on 2026-12-11 and 12) |
 | First-review timing in the simulator | The owner's go-ahead (deferred), then regeneration and retraining |
 | Selected-line review | The owner's decision between three options (hints answered on 2026-12-09) |
 | Side labels | Team confirmation |
@@ -297,7 +307,7 @@ site refactor merged every page (`8000715`):
 | Pass chance by length, 0.966; learnable lines by length; 722 of 1,889 (38.2%); 1,010 of 2,719 (37.1%) | Section 5 of this record |
 | 2,719 lines, 82 families, 1,889 learnable leaves (before 2026-12-07) | Section 5 of this record |
 | 80–81% and 33–34% of the gap | [Move recall 8](../move-recall/move-recall.md#8-results-2026-11-16) |
-| 04:00; 1, 2 and 10 days; three minutes | [First review timing](../../open/first-review-timing.md); [synthetic players 8](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification) |
+| 04:00; 1, 2 and 15 days; three minutes | [First review timing](../../open/first-review-timing.md); [synthetic players 8](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification) |
 | Four hints, fifth mistake (until 2026-12-09); one retry | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior); [session grading 4.1](../session-grading/session-grading.md#41-review-behaviour) |
 | 1,962 lines, 72 families, 1,243 learnable lines | [Opening catalog record](../catalog-data/catalog-data.md) |
 | 9 hand-labelled families | [Provenance open questions](../catalog-data/provenance.md#open-questions) |

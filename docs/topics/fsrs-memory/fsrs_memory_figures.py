@@ -364,7 +364,7 @@ def fig_curve(d, W):
     return chart("fig-curve", 1, width, height, "Forgetting curves for three stabilities",
                  "Predicted recall falls from 100% after a review. Curves for stability 2, 10 and 30 days each cross 90% at a number of days equal to their stability.",
                  p, "Predicted recall after a review for lines with stability 2, 10 and 30 days. Each curve crosses "
-                    "the dashed 90% line exactly S days after the review. Weights the app loads (w20 = 0.119761), "
+                    f"the dashed 90% line exactly S days after the review. Weights the app loads (w20 = {W[20]:g}), "
                     "with which R is the recall of one move.")
 
 
@@ -382,14 +382,15 @@ def fig_shape(d, W, W0):
     p.append(dot(x, ax.Y(ra), 6, ACCENT, INK, 2))
     p.append(dot(x, ax.Y(rd), 6, SUB, INK, 2))
     p.append(T(x + 16, ax.Y(ra) - 20, "weights the app loads", 15, ACCENT, "start", 600))
-    p.append(T(x + 16, ax.Y(ra) + 2, f"w20 = 0.119761: {pct(ra)} at 10S", 15, ACCENT, "start", 400, MONO))
+    p.append(T(x + 16, ax.Y(ra) + 2, f"w20 = {W[20]:g}: {pct(ra)} at 10S", 15, ACCENT, "start", 400, MONO))
     p.append(T(x + 16, ax.Y(rd) + 22, "FSRS-6 defaults", 15, SUB, "start", 600))
     p.append(T(x + 16, ax.Y(rd) + 44, f"w20 = 0.1542: {pct(rd)} at 10S", 15, SUB, "start", 400, MONO))
     return chart("fig-shape", 2, width, height, "Curve shape set by the decay weight",
-                 "Recall against time measured in units of stability, for the default decay weight and the weights the app loads. Both pass 90% at one stability; at ten stabilities the default curve is at 69% and the app's at 72%.",
+                 "Recall against time measured in units of stability, for the default decay weight and the weights the app loads. "
+                 f"Both pass 90% at one stability; at ten stabilities the default curve is at {pct(rd)} and the app's at {pct(ra)}.",
                  p, "The curves of Figure 1 with time counted in stabilities: they become one curve, whose shape is set "
                     "by the decay w20 alone. Grey dashed: FSRS-6 default, w20 = 0.1542. Teal: the app's weights, "
-                    "w20 = 0.119761, which forget a little more slowly after the 90% point.")
+                    f"w20 = {W[20]:g}, which forget a little more slowly after the 90% point.")
 
 
 def face_curve(d, W):
@@ -432,7 +433,7 @@ def first_panels(d, x0, y0, w, h, size, big, which=("app",), gap=60):
     rw = w - lw - gap
     rows = h / 4
     label_w = size * 4.2
-    axS = Axes(x0 + label_w, y0, lw - label_w, h, (0, 13), (0, 1))
+    axS = Axes(x0 + label_w, y0, lw - label_w, h, (0, 18), (0, 1))
     axD = Axes(x0 + lw + gap, y0, rw, h, (1, 10), (0, 1))
     out.append(T(x0, y0 - 18, "starting stability, days", size, SUB))
     out.append(T(axD.x0, y0 - 18, "starting difficulty, 1 to 10", size, SUB))
@@ -475,14 +476,19 @@ def fig_first(d):
     p.append(box(220, 395, 22, 12, INK, rx=2))
     p.append(T(250, 406, "weights the app loads (bars coloured by grade)", 15, INK))
     return chart("fig-first", 3, 960, 420, "Starting stability and difficulty by first grade",
-                 "Bars show the starting stability for Again, Hard, Good and Easy; dots show the starting difficulty. A better first grade gives a longer stability and a lower difficulty.",
+                 "Bars show the starting stability for Again, Hard, Good and Easy; dots show the starting difficulty. "
+                 "A better first grade gives a longer stability. With the app's weights every starting difficulty lies "
+                 "between 1 and 1.35, and Good and Easy both start at the minimum, 1.",
                  p, "What the first grade sets. Left: starting stability, the weights w0 to w3. Right: starting "
                     "difficulty, from w4 and w5. In each row the upper bar or hollow dot is the FSRS-6 default and the "
-                    "lower one the app's weights. Easy's difficulty would fall below 1 and is raised to 1.")
+                    "lower one the app's weights. With the app's weights Good gives 1.00 and Easy's would fall below 1 "
+                    "and is raised to 1, the minimum.")
 
 
 def face_first(d):
-    p = head(1200, 520, "First review", "Starting stability 0.21, 1.29, 2.01 and 9.68 days and starting difficulty 6.18, 5.05, 2.65 and 1.00 for Again, Hard, Good and Easy.")
+    fa = d["first"]["app"]
+    p = head(1200, 520, "First review", f"Starting stability {', '.join(f2(v) for v in fa['S'][:3])} and {f2(fa['S'][3])} days "
+             f"and starting difficulty {', '.join(f2(v) for v in fa['D'][:3])} and {f2(fa['D'][3])} for Again, Hard, Good and Easy.")
     p += first_panels(d, 40, 70, 1120, 400, 21, 26)
     q = head(360, 640, "First review", "Starting stability and difficulty for each first grade.")
     q += first_panels_tall(d)
@@ -492,7 +498,7 @@ def face_first(d):
 def first_panels_tall(d):
     out = []
     out.append(T(14, 24, "starting stability, days", 16, SUB))
-    axS = Axes(92, 40, 200, 240, (0, 13), (0, 1))
+    axS = Axes(92, 40, 200, 240, (0, 18), (0, 1))
     for k in range(4):
         cy = 40 + 60 * (k + 0.5)
         c = GRADE_COLOR[k + 1]
@@ -535,21 +541,28 @@ def growth_plot(ax, W, d, size, width, marks=(0.9,), label=True, big=None):
             out.append(T(ax.X(0.5) + 10, ax.Y(v) + size * .35, GRADES[k - 1], size, GRADE_COLOR[k], "start", 600))
     for r in marks:
         vs = [d["growth"]["new_S"][str(r)][GRADES[k - 1]] / s0 for k in (2, 3, 4)]
-        for k, v in zip((2, 3, 4), vs):
+        ly = spread([ax.Y(v) + big + 4 for v in vs], big + 2)   # "late" labels below their markers, kept apart
+        for k, v, yb in zip((2, 3, 4), vs, ly):
             x, y = ax.X(r), ax.Y(v)
             if r == 0.9:   # curves are close here: labels stacked in the empty corner, in curve order
-                yl = ax.Y({2: 13, 3: 17.5, 4: 22}[k])
+                yl = ax.Y({2: 15, 3: 25, 4: 35}[k])   # between the grid lines at 10, 20, 30 and 40
                 out.append(T(x - 8, yl + big * .35, f"{GRADES[k - 1]} ×{f2(v)}", big, GRADE_COLOR[k], "end", 600, MONO))
             else:          # curves apart: label just below and right of the marker
-                out.append(T(x + 10, y + big + 4, f"×{f2(v)}", big, GRADE_COLOR[k], "start", 600, MONO))
+                out.append(T(x + 10, yb, f"×{f2(v)}", big, GRADE_COLOR[k], "start", 600, MONO))
             out.append(dot(x, y, 6, GRADE_COLOR[k], INK, 2))
     return out
 
 
+def factors(d, r):
+    """Hard, Good and Easy growth factors at recall `r` for the growth example, as prose."""
+    v = [f2(d["growth"]["new_S"][r][g] / d["growth"]["S"]) for g in GRADES[1:]]
+    return f"{v[0]}, {v[1]} and {v[2]}"
+
+
 def fig_growth(d, W):
     p = []
-    ax = Axes(90, 50, 520, 290, (1.0, 0.5), (0, 30))
-    p += ax.frame([1.0, 0.9, 0.8, 0.7, 0.6, 0.5], [0, 10, 20, 30], fx=lambda v: pct(v), fy=lambda v: f"×{v}",
+    ax = Axes(90, 50, 520, 290, (1.0, 0.5), (0, 50))
+    p += ax.frame([1.0, 0.9, 0.8, 0.7, 0.6, 0.5], [0, 10, 20, 30, 40, 50], fx=lambda v: pct(v), fy=lambda v: f"×{v}",
                   size=15, xlabel="recall at the review (later review →)", ylabel="new stability ÷ old stability")
     p += growth_plot(ax, W, d, 15, 3, marks=(0.9, 0.7))
     ax2 = Axes(760, 50, 170, 290, (1.0, 0.5), (0, 10))
@@ -563,16 +576,22 @@ def fig_growth(d, W):
         p.append(T(ax2.X(r) + (10 if r > 0.6 else -10), ax2.Y(v) + (24 if r > 0.6 else -12), f"{f2(v)} d", 15, INK,
                    "start" if r > 0.6 else "end", 600, MONO))
     return chart("fig-growth", 4, 960, 420, "Stability growth after a review",
-                 "Left: new stability divided by old stability against the recall at the review, for Hard, Good and Easy. At 90% the factors are 2.25, 3.33 and 5.41; at 70% they are 5.19, 8.83 and 15.81. Right: after Again the new stability is 1.51 days at 90% recall and 6.70 days at 50%.",
+                 "Left: new stability divided by old stability against the recall at the review, for Hard, Good and Easy. "
+                 f"At 90% the factors are {factors(d, '0.9')}; at 70% they are {factors(d, '0.7')}. Right: after Again the "
+                 f"new stability is {f2(d['growth']['new_S']['0.9']['Again'])} days at 90% recall and "
+                 f"{f2(d['growth']['new_S']['0.5']['Again'])} days at 50%.",
                  p, "One line with stability 10 days and difficulty 5, app weights. Left: how many times longer its "
                     "stability becomes after Hard, Good or Easy, by the recall at the moment of the review; marked at "
                     "90% (on time) and 70% (late). Right: its new stability after Again, in days.")
 
 
 def face_growth(d, W):
-    p = head(1200, 520, "Growth after a review", "Growth factors at 90% recall: Hard 2.25, Good 3.33, Easy 5.41; at 70%: 5.19, 8.83 and 15.81. Again turns 10 days into 1.51 days.")
-    ax = Axes(110, 40, 640, 390, (1.0, 0.5), (0, 30))
-    p += ax.frame([1.0, 0.9, 0.8, 0.7, 0.6, 0.5], [0, 10, 20, 30], fx=lambda v: pct(v), fy=lambda v: f"×{v}",
+    g9 = [f2(d["growth"]["new_S"]["0.9"][g] / 10) for g in GRADES[1:]]
+    again = f2(d["growth"]["new_S"]["0.9"]["Again"])
+    p = head(1200, 520, "Growth after a review", f"Growth factors at 90% recall: Hard {g9[0]}, Good {g9[1]}, Easy {g9[2]}; "
+             f"at 70%: {factors(d, '0.7')}. Again turns 10 days into {again} days.")
+    ax = Axes(110, 40, 640, 390, (1.0, 0.5), (0, 50))
+    p += ax.frame([1.0, 0.9, 0.8, 0.7, 0.6, 0.5], [0, 10, 20, 30, 40, 50], fx=lambda v: pct(v), fy=lambda v: f"×{v}",
                   size=19, xlabel="recall at the review")
     p += growth_plot(ax, W, d, 21, 4.2, marks=(0.9, 0.7), big=21)
     x0 = 860
@@ -583,9 +602,9 @@ def face_growth(d, W):
     p.append(T(x0, 362, "stability after an Again", 20, SUB))
     p.append(T(x0, 390, "at 90% recall", 20, SUB))
     p.append(T(x0, 470, "S = 10 d, D = 5, app weights", 18, DIM))
-    q = head(360, 600, "Growth after a review", "Growth factors for Hard, Good and Easy against recall at the review; Again turns 10 days into 1.51 days.")
-    ax = Axes(60, 30, 230, 300, (1.0, 0.5), (0, 30))
-    q += ax.frame([1.0, 0.7, 0.5], [0, 10, 20, 30], fx=lambda v: pct(v), fy=lambda v: f"×{v}", size=15,
+    q = head(360, 600, "Growth after a review", f"Growth factors for Hard, Good and Easy against recall at the review; Again turns 10 days into {again} days.")
+    ax = Axes(60, 30, 230, 300, (1.0, 0.5), (0, 50))
+    q += ax.frame([1.0, 0.7, 0.5], [0, 10, 20, 30, 40, 50], fx=lambda v: pct(v), fy=lambda v: f"×{v}", size=15,
                   xlabel="recall at the review")
     q += growth_plot(ax, W, d, 15, 3, marks=(0.9,), big=15)
     q.append(ln(14, 420, 346, 420, LINE, 1))
@@ -630,16 +649,21 @@ def diff_panels(d, x0, y0, w, h, size, width, big, gap=80):
 
 
 def fig_difficulty(d):
+    gD = d["difficulty"]["good_growth_by_D"]
     p = diff_panels(d, 40, 50, 880, 290, 15, 3, 15)
     return chart("fig-difficulty", 5, 960, 420, "Difficulty under repeated grades and its effect on growth",
-                 "Left: difficulty starting at 5 under six reviews of the same grade; Again climbs toward 10, Hard climbs more slowly, Good stays near 5 and Easy falls to 1. Right: the Good growth factor at 90% recall falls from 4.89 at difficulty 1 to 1.39 at difficulty 10.",
+                 "Left: difficulty starting at 5 under six reviews of the same grade; Again climbs toward 10, Hard climbs more slowly, Good stays near 5 and Easy falls to 1. "
+                 f"Right: the Good growth factor at 90% recall falls from {f2(gD['1'])} at difficulty 1 to {f2(gD['10'])} at difficulty 10.",
                  p, "Left: a line starting at difficulty 5, given the same grade six times, app weights. Right: how "
                     "many times longer an on-time Good review (90% recall, S = 10 days) makes stability, at each "
                     "difficulty. The bars fall in equal steps because the growth contains the factor 11 − D.")
 
 
 def face_difficulty(d):
-    p = head(1200, 520, "Difficulty", "Again lifts difficulty from 5 to 8.67 and on toward 10; Easy drops it to 1. A Good review at 90% recall grows stability ×4.89 at difficulty 1, ×3.33 at 5 and ×1.78 at 9.")
+    gD = d["difficulty"]["good_growth_by_D"]
+    one = f2(d["difficulty"]["trajectory_from_5"]["Again"][1])
+    p = head(1200, 520, "Difficulty", f"Again lifts difficulty from 5 to {one} and on toward 10; Easy drops it to 1. "
+             f"A Good review at 90% recall grows stability ×{f2(gD['1'])} at difficulty 1, ×{f2(gD['5'])} at 5 and ×{f2(gD['9'])} at 9.")
     p += diff_panels(d, 30, 40, 1140, 400, 19, 4.2, 21, gap=90)
     q = head(360, 760, "Difficulty", "Difficulty under repeated grades and the growth factor of an on-time Good review by difficulty.")
     axT = Axes(46, 34, 220, 260, (0, 6), (1, 10))
@@ -689,16 +713,21 @@ def fig_date(d, W):
                  xlabel="days since the review", ylabel="predicted recall")
     p += date_plot(ax, d, W, 15, 3.2, 15)
     p.append(T(ax.x0 + ax.w, ax.Y(0.9) - 10, "90% target", 15, INK, "end", 600))
+    rd = d["review_date"]
+    s, due, (lo, hi) = f2(rd["S"]), rd["due"], rd["fuzz"]
     return chart("fig-date", 6, 960, 410, "From the forgetting curve to a due date",
-                 "A line with stability 10.47 days crosses 90% recall at 10.47 days; the scheduler rounds that to 10 whole days. With fuzzing the due day is drawn from days 8 to 12, where recall is 91.6% and 89.1%.",
-                 p, "The example line after its second review: stability 10.47 days, app weights, so R is the recall "
-                    "of one move. Recall reaches the 90% target at day 10.47. The scheduler rounds this to day 10, "
-                    "then, as in the app, picks the due day at random from the shaded days 8 to 12.")
+                 f"A line with stability {s} days crosses 90% recall at {s} days; the scheduler rounds that to {due} whole days. "
+                 f"With fuzzing the due day is drawn from days {lo} to {hi}, where recall is {pct(rd['R_lo'], 1)} and {pct(rd['R_hi'], 1)}.",
+                 p, f"The example line after its second review: stability {s} days, app weights, so R is the recall "
+                    f"of one move. Recall reaches the 90% target at day {s}. The scheduler rounds this to day {due}, "
+                    f"then, as in the app, picks the due day at random from the shaded days {lo} to {hi}.")
 
 
 def face_date(d, W):
     rd = d["review_date"]
-    p = head(1200, 520, "Review date", "Recall reaches 90% at 10.47 days; the scheduler rounds to day 10 and fuzzing draws a due day from 8 to 12, where recall is 91.6% to 89.1%.")
+    s, due, (lo, hi) = f2(rd["S"]), rd["due"], rd["fuzz"]
+    p = head(1200, 520, "Review date", f"Recall reaches 90% at {s} days; the scheduler rounds to day {due} and fuzzing draws a due day "
+             f"from {lo} to {hi}, where recall is {pct(rd['R_lo'], 1)} to {pct(rd['R_hi'], 1)}.")
     ax = Axes(100, 40, 660, 390, (0, 20), (0.84, 1.0))
     p += ax.frame(range(0, 21, 4), [0.84, 0.9, 0.96], fy=lambda v: pct(v), size=19, xlabel="days since the review")
     p += date_plot(ax, d, W, 20, 4.2, 21)
@@ -712,7 +741,7 @@ def face_date(d, W):
         p.append(T(x0, y, a_, 22, INK, "start", 600))
         p.append(T(x0, y + 40, b, 26, c, "start", 600, MONO))
     p.append(T(x0, 478, "target recall 90%, app weights", 18, DIM))
-    q = head(360, 560, "Review date", "Recall reaches 90% at 10.47 days; rounded to day 10; fuzz draws days 8 to 12.")
+    q = head(360, 560, "Review date", f"Recall reaches 90% at {s} days; rounded to day {due}; fuzz draws days {lo} to {hi}.")
     ax = Axes(62, 30, 280, 270, (0, 20), (0.84, 1.0))
     q += ax.frame([0, 4, 8, 12, 16, 20], [0.84, 0.9, 0.96], fy=lambda v: pct(v), size=15, xlabel="days since the review")
     q += date_plot(ax, d, W, 15, 3, 15, notes=False, hi_drop=3.2)
@@ -767,17 +796,22 @@ def seq_plot(ax, axD, d, W, size, width, big, labels=True):
 
 
 def fig_sequence(d, W):
-    ax = Axes(90, 60, 820, 230, (0, 80), (0.86, 1.0))
-    axD = Axes(90, 350, 820, 70, (0, 80), (1, 10))
+    ax = Axes(90, 60, 820, 230, (0, 90), (0.86, 1.0))
+    axD = Axes(90, 350, 820, 70, (0, 90), (1, 10))
     p = ax.frame([], [0.9, 0.95, 1.0], fy=lambda v: pct(v), size=15, base=False)
     p += [ln(axD.x0, axD.Y(v), axD.x0 + axD.w, axD.Y(v), LINE, 1) for v in (1, 10)]
     p += [T(axD.x0 - 10, axD.Y(v) + 5, str(v), 15, DIM, "end", family=MONO) for v in (1, 10)]
     p.append(T(axD.x0, axD.y0 - 12, "difficulty", 15, SUB))
     p.append(T(axD.x0 + axD.w, axD.y0 + axD.h + 30, "day", 15, SUB, "end"))
-    p += [T(axD.X(v), axD.y0 + axD.h + 30, str(v), 15, DIM, "middle", family=MONO) for v in range(0, 71, 10)]
+    p += [T(axD.X(v), axD.y0 + axD.h + 30, str(v), 15, DIM, "middle", family=MONO) for v in range(0, 81, 10)]
     p += seq_plot(ax, axD, d, W, 15, 3, 15)
+    st = d["sequence"]["steps"]
+    days = [str(x["day"]) for x in st]
+    stab = [f2(x["s"]) for x in st]
     return chart("fig-sequence", 7, 960, 470, "One line through six reviews",
-                 "Predicted recall of one line over 80 days with reviews on days 0, 2, 12, 55, 58 and 65. Stability after each review: 2.01, 10.47, 43.22, 2.58, 6.66 and 15.12 days. The Again on day 55 raises difficulty from 2.64 to 8.05.",
+                 f"Predicted recall of one line over 90 days with reviews on days {', '.join(days[:-1])} and {days[-1]}. "
+                 f"Stability after each review: {', '.join(stab[:-1])} and {stab[-1]} days. "
+                 f"The Again on day {st[3]['day']} raises difficulty from {f2(st[2]['d'])} to {f2(st[3]['d'])}.",
                  p, "One line reviewed on each due date with the grades Good, Good, Good, Again, Good, Good, app "
                     "weights, no random shift. Teal: predicted recall; labels: stability after each review; orange: "
                     "difficulty. Computed from the formulas; no player was recorded.")
@@ -785,18 +819,20 @@ def fig_sequence(d, W):
 
 def face_sequence(d, W):
     st = d["sequence"]["steps"]
-    p = head(1200, 520, "Six reviews", "Stability climbs 2.01, 10.47, 43.22 days; the Again on day 55 drops it to 2.58 and raises difficulty from 2.64 to 8.05, so it regrows to 6.66 and 15.12.")
-    ax = Axes(100, 60, 1050, 280, (0, 80), (0.86, 1.0))
-    axD = Axes(100, 400, 1050, 60, (0, 80), (1, 10))
+    p = head(1200, 520, "Six reviews", f"Stability climbs {f2(st[0]['s'])}, {f2(st[1]['s'])}, {f2(st[2]['s'])} days; the Again on day "
+             f"{st[3]['day']} drops it to {f2(st[3]['s'])} and raises difficulty from {f2(st[2]['d'])} to {f2(st[3]['d'])}, "
+             f"so it regrows to {f2(st[4]['s'])} and {f2(st[5]['s'])}.")
+    ax = Axes(100, 60, 1050, 280, (0, 90), (0.86, 1.0))
+    axD = Axes(100, 400, 1050, 60, (0, 90), (1, 10))
     p += ax.frame([], [0.9, 1.0], fy=lambda v: pct(v), size=19, base=False)
     p += [ln(axD.x0, axD.Y(v), axD.x0 + axD.w, axD.Y(v), LINE, 1) for v in (1, 10)]
     p.append(T(axD.x0 - 10, axD.Y(5.5) + 7, "D", 19, WARM, "end", 600))
     p += [T(axD.X(v), axD.y0 + axD.h + 36, f"day {v}" if v == 0 else str(v), 19, DIM, "middle", family=MONO)
-          for v in (0, 12, 55, 65)]
+          for v in (0, st[2]["day"], st[3]["day"], st[5]["day"])]
     p += seq_plot(ax, axD, d, W, 20, 4.2, 21)
-    q = head(360, 600, "Six reviews", "Stability after each review and the lapse on day 55.")
-    ax = Axes(56, 40, 286, 190, (0, 80), (0.86, 1.0))
-    axD = Axes(56, 270, 286, 50, (0, 80), (1, 10))
+    q = head(360, 600, "Six reviews", f"Stability after each review and the lapse on day {st[3]['day']}.")
+    ax = Axes(56, 40, 286, 190, (0, 90), (0.86, 1.0))
+    axD = Axes(56, 270, 286, 50, (0, 90), (1, 10))
     q += ax.frame([], [0.9, 1.0], fy=lambda v: pct(v), size=15)
     q += seq_plot(ax, axD, d, W, 15, 2.6, 15, labels=False)
     q.append(T(56, 350, "D", 15, WARM, "start", 600))
@@ -841,20 +877,23 @@ def fig_elapsed(d, W):
     p = ax.frame([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], [0.84, 0.9, 0.96, 1.0], fx=lambda v: f"{v:g}",
                  fy=lambda v: pct(v), size=15, xlabel="days since the review", ylabel="predicted recall")
     p += elapsed_plot(ax, d, W, 15, 3.2, 15)
+    s, fr = f2(d["elapsed"]["S"]), pct(d["elapsed"]["fractional"]["0.99"], 1)
     return chart("fig-elapsed", 8, 960, 410, "Fractional and whole elapsed days",
-                 "After a Good first review (stability 2.01 days) the app shows recall falling smoothly, 93.9% after 0.99 days, while py-fsrs counts zero whole days and treats recall as 100% until a full day has passed.",
-                 p, "The first four days after a Good first review (stability 2.01 days, app weights). Teal: the "
+                 f"After a Good first review (stability {s} days) the app shows recall falling smoothly, {fr} after 0.99 days, "
+                 "while py-fsrs counts zero whole days and treats recall as 100% until a full day has passed.",
+                 p, f"The first four days after a Good first review (stability {s} days, app weights). Teal: the "
                     "recall the app shows, from the exact time. Orange dashed: the recall the scheduler uses for its "
                     "update, from whole days. Shaded: the first 24 hours, where a review uses the same-day formula.")
 
 
 def face_elapsed(d, W):
-    p = head(1200, 520, "Elapsed days", "0.99 days after a Good first review the app shows 93.9% recall; py-fsrs counts 0 whole days, uses 100% and treats a review then as same-day.")
+    fr = pct(d["elapsed"]["fractional"]["0.99"], 1)
+    p = head(1200, 520, "Elapsed days", f"0.99 days after a Good first review the app shows {fr} recall; py-fsrs counts 0 whole days, uses 100% and treats a review then as same-day.")
     ax = Axes(100, 40, 1050, 390, (0, 4), (0.84, 1.0))
     p += ax.frame([0, 1, 2, 3, 4], [0.84, 0.9, 0.96], fx=lambda v: f"{v:g}", fy=lambda v: pct(v), size=19,
                   xlabel="days since the review")
     p += elapsed_plot(ax, d, W, 20, 4.2, 22)
-    q = head(360, 470, "Elapsed days", "Fractional recall 93.9% against whole-day recall 100% after 0.99 days.")
+    q = head(360, 470, "Elapsed days", f"Fractional recall {fr} against whole-day recall 100% after 0.99 days.")
     ax = Axes(62, 30, 280, 300, (0, 4), (0.84, 1.0))
     q += ax.frame([0, 1, 2, 3, 4], [0.84, 0.9, 0.96], fx=lambda v: f"{v:g}", fy=lambda v: pct(v), size=15,
                   xlabel="days since the review")
@@ -907,6 +946,14 @@ def weight_plot(x0, y0, w, h, d, size, big, group_size=None, label_every=1):
     return out
 
 
+def largest_moves(d, n=4):
+    """The `n` weights whose fitted value lies furthest from the default, as a share of the allowed range."""
+    pos = d["weight_position"]
+    order = sorted(range(21), key=lambda i: -abs(pos["app"][i] - pos["default"][i]))[:n]
+    names = [f"w{i}" for i in order]
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def fig_weights(d):
     p = weight_plot(110, 40, 830, 290, d, 15, 15)
     p.append(dot(90, 452, 5, "none", SUB, 2))
@@ -914,14 +961,15 @@ def fig_weights(d):
     p.append(dot(270, 452, 5, ACCENT, INK, 1.5))
     p.append(T(284, 457, "weights the app loads (fitted on synthetic players)", 15, INK))
     return chart("fig-weights", 9, 960, 480, "The 21 weights inside their bounds",
-                 "Each of the 21 weights drawn between its lower and upper bound, default as a hollow dot and the app's weight as a filled dot, grouped by the part of the model it sets. The lapse weights w11 and w14 moved furthest.",
+                 "Each of the 21 weights drawn between its lower and upper bound, default as a hollow dot and the app's weight as a filled dot, "
+                 f"grouped by the part of the model it sets. {largest_moves(d)} lie furthest from their defaults.",
                  p, "Each weight drawn between the lowest and highest value FSRS-6 allows for it. Hollow: FSRS-6 "
                     "default; filled: the app's weights; an arrow marks a move of more than 2% of the allowed range. "
                     "Exact values are in the table below.")
 
 
 def face_weights(d):
-    p = head(1200, 520, "Weights", "21 weights grouped by role, each between its bounds; the fit on synthetic players moved the lapse weights w11 and w14 furthest.")
+    p = head(1200, 520, "Weights", f"21 weights grouped by role, each between its bounds; the fit on synthetic players moved {largest_moves(d)} furthest.")
     p += weight_plot(130, 30, 1050, 320, d, 19, 19, group_size=18)
     p.append(dot(140, 503, 7, "none", SUB, 2))
     p.append(T(156, 510, "FSRS-6 default", 19, SUB))
@@ -988,16 +1036,16 @@ def assert_page_values(d):
     """Values the page and record state in prose; a change in the weights or formulas fails here."""
     st = d["sequence"]["steps"]
     expect = {
-        "S after reviews": ([round(x["s"], 2) for x in st], [2.01, 10.47, 43.22, 2.58, 6.66, 15.12]),
-        "D after reviews": ([round(x["d"], 2) for x in st], [2.65, 2.65, 2.64, 8.05, 8.04, 8.03]),
-        "review days": ([x["day"] for x in st], [0, 2, 12, 55, 58, 65]),
-        "first S (app)": ([round(x, 2) for x in d["first"]["app"]["S"]], [0.21, 1.29, 2.01, 9.68]),
-        "first D (app)": ([round(x, 2) for x in d["first"]["app"]["D"]], [6.18, 5.05, 2.65, 1.0]),
-        "growth at 0.9": ([round(d["growth"]["new_S"]["0.9"][g] / 10, 2) for g in GRADES[1:]], [2.25, 3.33, 5.41]),
-        "Again at 0.9": (round(d["growth"]["new_S"]["0.9"]["Again"], 2), 1.51),
+        "S after reviews": ([round(x["s"], 2) for x in st], [2.23, 10.97, 51.96, 3.32, 8.4, 20.84]),
+        "D after reviews": ([round(x["d"], 2) for x in st], [1.0, 1.0, 1.0, 6.98, 6.97, 6.97]),
+        "review days": ([x["day"] for x in st], [0, 2, 13, 65, 68, 76]),
+        "first S (app)": ([round(x, 2) for x in d["first"]["app"]["S"]], [0.21, 1.29, 2.23, 14.56]),
+        "first D (app)": ([round(x, 2) for x in d["first"]["app"]["D"]], [1.35, 1.19, 1.0, 1.0]),
+        "growth at 0.9": ([round(d["growth"]["new_S"]["0.9"][g] / 10, 2) for g in GRADES[1:]], [2.72, 3.25, 5.26]),
+        "Again at 0.9": (round(d["growth"]["new_S"]["0.9"]["Again"], 2), 1.85),
         "ruler app": ([round(100 * d["curve"]["ruler"]["app"][k]) for k in ("1", "2", "5", "10")], [90, 85, 78, 72]),
-        "fuzz": (d["review_date"]["fuzz"], [8, 12]),
-        "elapsed 0.99": (round(100 * d["elapsed"]["fractional"]["0.99"], 1), 93.9),
+        "fuzz": (d["review_date"]["fuzz"], [9, 13]),
+        "elapsed 0.99": (round(100 * d["elapsed"]["fractional"]["0.99"], 1), 94.3),
     }
     bad = {k: v for k, v in expect.items() if v[0] != v[1]}
     if bad:

@@ -1,0 +1,24 @@
+Run 2026-12-13 at d64931c; fsrs 6.3.2, torch 2.15.0, numpy 2.5.4, pandas 3.1.1; 5 training files match the dataset manifest
+1. Same-day reviews in the training data
+   22397 of 114921 reviews; by grade {1: 4030, 2: 1556, 3: 6498, 4: 10313}
+2. Training loss, model as fitted (no lapse floor)
+   refit with w17 = 0.0: 0.571732
+   refit with w17 = 0.1: 0.572818
+   refit with w17 = 0.3: 0.582322
+   refit with w17 = 0.5: 0.607807
+   refit with w17-w19 = [0.5425, 0.0912, 0.0658]: 0.585347
+   w17-w19 held at those values, other weights refitted: 0.580217
+3. Same fit with the simulator's lapse floor in the model
+   start FSRS-6 defaults: loss 0.567256, converged True, w17-w19 [0.544, 0.0, 0.0]
+   start w17-w19 = 0: loss 0.567330, converged True, w17-w19 [0.529, 0.0, 0.056]
+   last fit with w17 = 0.0: 0.570933
+   last fit with w17 = 0.25: 0.568397
+   last fit with w17 = 0.5425: 0.567332
+   last fit with w17 = 1.0: 0.569930
+4. App scheduler: next due day after a first review and n Easy reviews on the same day
+   M= 5 first Again shipped n=10: 1-1 d; shipped n=15: 1-1 d; previous n=10: 2-5 d; previous n=15: 8-13 d
+   M= 5 first Good  shipped n=10: 1-1 d; shipped n=15: 1-1 d; previous n=10: 8-13 d; previous n=15: 21-28 d
+   M= 8 first Again shipped n=10: 1-1 d; shipped n=15: 1-1 d; previous n=10: 2-2 d; previous n=15: 4-9 d
+   M= 8 first Good  shipped n=10: 1-1 d; shipped n=15: 1-1 d; previous n=10: 4-9 d; previous n=15: 12-17 d
+   M=14 first Again shipped n=10: 1-1 d; shipped n=15: 1-1 d; previous n=10: 1-1 d; previous n=15: 2-5 d
+   M=14 first Good  shipped n=10: 1-1 d; shipped n=15: 1-1 d; previous n=10: 2-5 d; previous n=15: 6-11 d

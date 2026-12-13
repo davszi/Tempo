@@ -424,8 +424,8 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 <p class="slide-title">Since 2026-12-07 the app makes every line due at a 0.9 pass chance; before, a 3-move line fell to 0.729 first</p>
 <div class="slide-main"><div class="smr-split is-left">
 <div class="smr smr-chain">
-<div class="smr-node"><b>A1c-pass fit, population 20261111</b><small>recall means one move</small></div>
-<div class="smr-node"><b><code>backend/fitted_global.csv</code></b><small>since commit fd3fe89, loaded by the web app and the terminal demo</small></div>
+<div class="smr-node"><b>A1c-pass fit, population 20261111</b><small>recall means one move; loaded until 2026-12-12</small></div>
+<div class="smr-node"><b><code>backend/fitted_global.csv</code></b><small>since commit fd3fe89, loaded by the web app and the terminal demo; since 2026-12-12 it holds a later refit</small></div>
 <div class="smr-node is-test"><b>py-fsrs Scheduler: due at R*(M)</b><small>since 2026-12-07, from the player moves M of each review; until then due at R = 0.9 for every length</small></div>
 </div>
 <div class="smr smr-stack">
@@ -440,14 +440,14 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 <p class="smr-key"><span><i class="is-dash"></i>since 2026-12-07: due at a 0.9 pass chance, at per-move recall R*(M)</span></p>
 </div>
 </div></div>
-<p class="slide-scope">Design arithmetic under the binomial assumption, not a measurement · the app shows the pass chance since 2026-12-07 · which weights ship is a team decision</p>
+<p class="slide-scope">Design arithmetic under the binomial assumption, not a measurement · the app shows the pass chance since 2026-12-07 · since 2026-12-12 the app loads a refit under the current rule</p>
 <!-- /slide -->
 
 ## Since 2026-12-07 the app schedules each line at its own per-move target R*(M)
 
-<p class="bs-lead">Since commit fd3fe89 the app loads the per-move A1c-pass weights of one population, and since 2026-12-07 it makes each line due when its pass chance falls to 0.9, as the decided records require; until then it made every line due when the fitted recall fell to 0.9, whatever the line's length.</p>
+<p class="bs-lead">From commit fd3fe89 to 2026-12-12 the app loaded the per-move A1c-pass weights of one population, and since 2026-12-07 it makes each line due when its pass chance falls to 0.9, as the decided records require; until then it made every line due when the fitted recall fell to 0.9, whatever the line's length.</p>
 
-**What the app loads.** `backend/fitted_global.csv` holds the A1c-pass fit of population 20261111. Its 21 values equal the experiment's saved parameters for that arm. The header of that parameter file says that recall means one move. Commit `fd3fe89` made this file the default for the web app and the terminal demo. The weights are fitted on simulated players, not on people.
+**What the app loaded.** From commit `fd3fe89` to 2026-12-12, `backend/fitted_global.csv` held the A1c-pass fit of population 20261111. Its 21 values equal the experiment's saved parameters for that arm. The header of that parameter file says that recall means one move. Commit `fd3fe89` made this file the default for the web app and the terminal demo. Since 2026-12-12 the file holds the refit of the 2026-12-09 experiment (attempt 1, seed 20261111), fitted with the same arm on simulated players graded by the rule of 2026-12-09 ([which weights ship](move-recall-record.html#74-which-weights-ship)). Both sets are fitted on simulated players, not on people.
 
 **How the app scheduled until 2026-12-07.** The app's engine gave those weights to a py-fsrs `Scheduler` with its default desired retention of 0.9, for every line. A line was therefore due when the fitted recall fell to 0.9, whatever its length. With per-move weights, that recall is the recall of *one move*. The pass chance of the whole line at its due date therefore depended on the length ([Figure 6](#fig-shipped)). Under the 2026-11-16 limits a 3-move line allowed no mistake, and it became due only when its pass chance had fallen to 0.729. A 14-move line allowed three mistakes and became due at 0.956.
 
@@ -484,7 +484,7 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 
 **How the app schedules now.** Since 2026-12-07 each review passes its number of player moves $M$ to the engine: White counts the odd plies of the line, Black the even plies, and Both every ply, depending on the side chosen for that review. The engine schedules the review with a copy of the scheduler, with the same weights, whose desired retention is $R^*(M)$. A line is then due when its pass chance falls to 0.9. Stability and difficulty do not depend on the target, so only the due date changes. Due dates stored before the change are not recomputed; a line moves to its own target at its next review ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)). The per-move weights the app loads and its scheduler now meet the invariant above. Since 2026-12-09 the pass chance follows the revised grading rule: one mistake allowed up to 8 moves and two from 9, and each missed move counts toward the limit and must be put right on its one retry, and a second miss on the same move is Again; the chance of a right retry is taken as 0.5, which has not been measured. $R^*(M)$ is then 0.96 to 0.99 on the rebuilt catalog's lengths instead of the values in the table above, so lines come back more often, each from its next review, because stored due dates are not recomputed ([session grading record, section 3.8](session-grading-record.html#38-pass-chance-and-scheduling)). Since 2026-12-07 the app also shows each line's pass chance instead of per-move recall, so a line is due when the shown chance reaches 90%.
 
-**What is still open.** Which weights ship is a team decision. The study's input to it is "either per-move arm, not a line-level arm" ([which weights ship](move-recall-record.html#74-which-weights-ship)). The [experiment record](study-move-recall-record.html#what-shipped-and-the-unresolved-pairing) cites the code lines of the earlier pairing, as it stood when the study was written.
+**Which weights ship.** A team decision. The study's input to it is "either per-move arm, not a line-level arm". On 2026-12-11 and 12 the team agreed in its chat to load the refit of the 2026-12-09 experiment, a per-move arm fitted under the current rule ([which weights ship](move-recall-record.html#74-which-weights-ship)). The [experiment record](study-move-recall-record.html#what-shipped-and-the-unresolved-pairing) cites the code lines of the earlier pairing, as it stood when the study was written.
 
 </section>
 
@@ -498,7 +498,7 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 <div class="smr-col is-labels"><span class="is-head"></span><span>Per-move predicts passes better</span><span>The two per-move targets</span><span>Mistakes are independent</span><span>Due at a 0.9 pass chance</span></div>
 <div class="smr-col is-per"><span class="is-head">Simulated players<small>this study</small></span><span data-k="Per-move predicts passes better" class="smr-cell is-ok"><b>Established</b><small>Q1, all three populations</small></span><span data-k="The two per-move targets" class="smr-cell is-ok"><b>No difference shown</b><small>Q2, also on 60 days</small></span><span data-k="Mistakes are independent" class="smr-cell"><b>True by construction</b><small>so the pass chance formula is exact here</small></span><span data-k="Due at a 0.9 pass chance" class="smr-cell is-ok"><b>Timing error 5.5–5.8 days</b><small>per-move arms, exploratory</small></span></div>
 <div class="smr-col"><span class="is-head">Real players</span><span data-k="Per-move predicts passes better" class="smr-cell is-open"><b>Not measured</b></span><span data-k="The two per-move targets" class="smr-cell is-open"><b>Not measured</b><small>depends on whether mistakes cluster</small></span><span data-k="Mistakes are independent" class="smr-cell is-open"><b>Not checked</b><small>needs M and k from real reviews</small></span><span data-k="Due at a 0.9 pass chance" class="smr-cell is-open"><b>Not measured</b></span></div>
-<div class="smr-col"><span class="is-head">The app</span><span data-k="Per-move predicts passes better" class="smr-cell"><b>Per-move weights loaded</b><small>fd3fe89</small></span><span data-k="The two per-move targets" class="smr-cell is-open"><b>Team decision</b></span><span data-k="Mistakes are independent" class="smr-cell"><b>Not applicable</b></span><span data-k="Due at a 0.9 pass chance" class="smr-cell is-ok"><b>Implemented</b><small>since 2026-12-07, due at R*(M)</small></span></div>
+<div class="smr-col"><span class="is-head">The app</span><span data-k="Per-move predicts passes better" class="smr-cell"><b>Per-move weights loaded</b><small>fd3fe89</small></span><span data-k="The two per-move targets" class="smr-cell"><b>Pass arm loaded</b><small>refit since 2026-12-12</small></span><span data-k="Mistakes are independent" class="smr-cell"><b>Not applicable</b></span><span data-k="Due at a 0.9 pass chance" class="smr-cell is-ok"><b>Implemented</b><small>since 2026-12-07, due at R*(M)</small></span></div>
 </div>
 </div>
 <p class="slide-scope">One shared set of weights per arm · personalization not run · next steps across studies: Direction</p>
@@ -506,7 +506,7 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 
 ## Every result comes from simulated players only
 
-<p class="bs-lead">The study settles a modelling question for simulated players only, and three questions remain open: whether real players' mistakes behave the same way, which per-move target suits them and which weights the app ships.</p>
+<p class="bs-lead">The study settles a modelling question for simulated players only, and two questions remain open: whether real players' mistakes behave the same way and which per-move target suits them.</p>
 
 **Where each result stands.** On simulated players, Q1 is established and Q2 shows no difference, also with 60 days of history. The per-move arms predict when the pass chance crosses 0.9 to within a median 5.5–5.8 days (exploratory). None of these results is measured on real players. Since 2026-12-07 the app schedules by the pass chance, but nothing has been measured on its reviews.
 
@@ -520,7 +520,7 @@ The days metric uses the pass chance of the decided rule, introduced on 2026-11-
 
 **What comes next**, from the experiment record and the move recall record:
 
-- The team decides which weights ship ([move recall record, section 7.4](move-recall-record.html#74-which-weights-ship)). The app's scheduler at $R^*(M)$, the experiment's other next step, has been in place since 2026-12-07, and the app has shown the pass chance instead of per-move recall since the same day ([section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)).
+- Which weights ship: since 2026-12-12 the app loads a per-move refit under the current rule, by team agreement ([move recall record, section 7.4](move-recall-record.html#74-which-weights-ship)). The app's scheduler at $R^*(M)$, the experiment's other next step, has been in place since 2026-12-07, and the app has shown the pass chance instead of per-move recall since the same day ([section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)).
 - Once the app records the number of moves and mistakes of each review, real reviews can check the binomial assumption. The checks are the pass rate at the due date by line length, and the spread of mistakes ([section 7.3](move-recall-record.html#73-checking-the-binomial-assumption-on-real-reviews)).
 - The step-back review across the three finished experiments (2026-11-13, 2026-11-14, 2026-11-16) ran on 2026-11-26; its findings are rows of the [capability map](docs.capability_map.md.html#seen-but-not-built).
 - Whether the study's datasets stay outside Git is not yet decided. Until that decision, the experiment is formally not complete.

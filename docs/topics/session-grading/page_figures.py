@@ -524,8 +524,8 @@ def fig_review_narrow():
 
 
 # ---------------------------------------------------------------- Figure 7 / face 7: days until due
-# Days for stability S = 10 under the shipped decay: current rule from record section 8.6 (part 5),
-# 2026-11-16 rule from the move-recall record, section 3.3 ("Days (app decay, S = 10)").
+# Days for stability S = 10 under the decay w20 = 0.119761 the app loaded until 2026-12-12: current rule from record section 8.6 (part 5),
+# 2026-11-16 rule from the move-recall record, section 3.3 (historical table, "Days (`w20` = 0.119761, S = 10)").
 DUE_LEN = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18]
 DUE_1116 = [12.1, 8.9, 7.0, 19.6, 15.5, 12.7, 10.8, 9.3, 18.3, 15.8, 10.1]
 DUE_NOW = [2.89, 2.33, 1.95, 1.68, 1.54, 1.37, 1.23, 1.12, 1.03, 0.95, 0.73]

@@ -18,8 +18,9 @@ that the rule assumes.
 | Pass label and fitting | [FSRS training record](../fsrs-training/fsrs-training.md) |
 
 **Status (2026-12-09): decided and implemented in the app, the simulator,
-training and evaluation, except part-way lines (section 4.3); no synthetic
-data regenerated and no weights refitted under it.** Section 3 holds the
+training and evaluation, except part-way lines (section 4.3). This work
+regenerated no synthetic data and refitted no weights; since 2026-12-12 the
+app loads weights refitted under the rule (section 6.10).** Section 3 holds the
 rule and section 4 the review it grades. Bogdan (owner) accepted them on
 2026-12-09 (section 7.11) as a revision of the rule decided on 2026-11-16,
 which commit `52e9535` implemented and which the app ran until 2026-12-09
@@ -31,12 +32,14 @@ first written down, moved into sections 3 to 8; section 11 keeps its
 heading and a map of the former section numbers. Its finished handoff
 (11.10) was deleted the same day with the owner's approval.
 
-Since `fd3fe89` (2026-11-17) the app's `backend/fitted_global.csv` is the
+From `fd3fe89` (2026-11-17) to 2026-12-12 the app's `backend/fitted_global.csv` was the
 per-move A1c-pass fit of seed 20261111 from the dated experiment
 [`ml/experiments/2026-11-16-move-recall`](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md),
-trained on data graded with the 2026-11-16 rule; which weights ship is a
-team decision
-([move recall record, section 7.4](../move-recall/move-recall.md#74-which-weights-ship)).
+trained on data graded with the 2026-11-16 rule. Since 2026-12-12 it is the
+refit of the [2026-12-09 experiment](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+attempt 1 (seed 20261111), trained on simulated data graded with the rule of
+2026-12-09; why it ships is in the
+[move recall record, section 7.4](../move-recall/move-recall.md#74-which-weights-ship).
 Synthetic datasets and weights recorded before that experiment were graded
 with the earlier rule of section 7.1. Section 5 tracks the implementation
 work; section 6 lists what is still open.
@@ -251,8 +254,9 @@ and used the 2026-11-16 limits (section 7.10).
 with the table below). Under this formula a pass chance of 0.9 needs
 per-move recall of 0.96 to 0.99 on the catalog's lengths, so reviews
 become far more frequent. The owner was shown the 0.7 and 0.8 columns and
-chose 0.9. Design arithmetic, not a simulation: with the shipped
-`backend/fitted_global.csv` decay `w20 = 0.119761`, the interval until
+chose 0.9. Design arithmetic, not a simulation: with the decay
+`w20 = 0.119761` of the weights the app loaded until 2026-12-12 (the
+A1c-pass fit), the interval until
 recall falls to `R*` is
 `t / S = (R*^(−1/w20) − 1) / (0.9^(−1/w20) − 1)` in units of the line's
 stability `S`:
@@ -264,7 +268,10 @@ stability `S`:
 | 10 | 1.27 S | 1.27 S | 0.14 S | 0.32 S | 0.58 S |
 | 13 | 1.83 S | 0.82 S | 0.10 S | 0.24 S | 0.41 S |
 
-Retrained weights would change `S` and `R`, not this formula. A two-move
+Retrained weights change `S` and `R`, not this formula. The refit the app
+loads since 2026-12-12 has `w20 = 0.117834`, which changes the intervals in
+days by at most 0.01 day
+([refit record, result 3](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md#results)). A two-move
 line keeps per-move target 0.9 exactly, since
 `p_pass(R, 2) = R² + 2R(1 − R) · 0.5 = R`; `R*(M)` for the lengths tested
 in `backend/tests/test_line_scheduling.py` runs from 0.8 (1 move) to
@@ -368,7 +375,7 @@ file's sections 5.1 to 5.4.
 | Review flow | `backend/practice_controller.py`, `backend/web.py`, `backend/tests/test_review_flow.py` | Done in `6dd53f8` except part-way lines (section 4.3) |
 | Repeating screen | `frontend/src/components/LessonPage.tsx`, `frontend/src/lib/grading.ts`, `frontend/src/lib/practiceApi.ts` | Done in `6dd53f8` (section 4.1) |
 | Scheduler target | `TARGET_PASS` in `backend/ml_engine.py` | Kept at 0.9 (section 3.8) |
-| Retraining | Regenerated synthetic data and refitted weights | Not part of this work, by the owner's choice (section 7.11) |
+| Retraining | Regenerated synthetic data and refitted weights | Not part of this work, by the owner's choice (section 7.11); refitted afterwards and loaded by the app since 2026-12-12 (section 6.10) |
 
 ### 5.1 Simulator (`ml/tempo_ml/simulator/`)
 
@@ -415,9 +422,10 @@ at an over-limit end.
 
 ### 5.4 Data and documentation
 
-Synthetic data has not been regenerated and weights have not been refitted
-under the revision, by the owner's choice (section 7.11); the app's weights
-come from data graded with the 2026-11-16 rule (section 1). The
+This work regenerated no synthetic data and refitted no weights, by the
+owner's choice (section 7.11). Until 2026-12-12 the app's weights came from
+data graded with the 2026-11-16 rule; since then they come from data graded
+with the revision (sections 1 and 6.10). The
 documentation pass of 2026-12-09 moved the revision into this record's
 sections 3 to 8 and rewrote the [page](index.md); the move-recall,
 App & Practice and other records and pages followed the same day
@@ -426,7 +434,7 @@ CSV stays open (section 6.3).
 
 ## 6. Open items
 
-Items 6.2, 6.3 and 6.5 to 6.10 are open; 6.1 is resolved. Item 6.4 is a
+Items 6.2, 6.3 and 6.5 to 6.9 are open; 6.1 is resolved and 6.10 done. Item 6.4 is a
 trade-off accepted on 2026-11-16, kept here because it qualifies `CAP_MS`.
 
 ### 6.1 Memory update for a passed review with mistakes
@@ -513,13 +521,18 @@ which waits for the team's confirmation.
 
 ### 6.10 Retraining under the revision
 
-No synthetic data has been regenerated and no weights refitted under the
-revision, by the owner's choice on 2026-12-09 (section 7.11). Until that
-is done, the app's per-move recall comes from weights fitted on data graded
+Done on 2026-12-12 (`d64931c`). The work of the revision regenerated no synthetic data and refitted no
+weights, by the owner's choice on 2026-12-09 (section 7.11). Until
+2026-12-12 the app's per-move recall came from weights fitted on data graded
 with the 2026-11-16 rule.
 Later on 2026-12-09 the owner agreed in the team chat that the ML owner
 refits them; the [refit experiment](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
-holds its plan and, after the run, its results.
+holds its plan and its results. Since 2026-12-12 the app loads that
+experiment's refit of attempt 1 (seed 20261111), fitted on simulated players
+graded by the revision
+([move recall record, section 7.4](../move-recall/move-recall.md#74-which-weights-ship)).
+No check against real players exists; step 1 of the validation
+plan (section 9) is not run beyond what that experiment covers.
 
 ## 7. Decisions and rationale
 
@@ -1005,7 +1018,9 @@ add more Hard):
 
 Per-move target `R*(M)` for a 0.9 pass chance, the pass chance at `R =
 0.9`, and the days until a line is due for stability `S = 10` days under
-the example decay `C = 0.5` and the app's decay `w20 = 0.119761` (part 5):
+the example decay `C = 0.5` and the decay `w20 = 0.119761` of the weights
+the app loaded until 2026-12-12 (part 5; section 3.8 gives the refit's days
+for three lengths):
 
 | `M` | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1013,9 +1028,9 @@ the example decay `C = 0.5` and the app's decay `w20 = 0.119761` (part 5):
 | `R*(M)` | 0.9599 | 0.9665 | 0.9713 | 0.9749 | 0.9768 | 0.9791 | 0.9810 | 0.9825 | 0.9839 | 0.9850 | 0.9883 |
 | Pass chance at `R` = 0.9 | 0.755 | 0.709 | 0.664 | 0.622 | 0.624 | 0.591 | 0.559 | 0.528 | 0.499 | 0.471 | 0.371 |
 | Days (C = 0.5, S = 10) | 3.6 | 3.0 | 2.6 | 2.2 | 2.1 | 1.8 | 1.7 | 1.5 | 1.4 | 1.3 | 1.0 |
-| Days (app decay, S = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
+| Days (`w20` = 0.119761, S = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
 
-The app-decay days divided by 10 are the `r₂ = 0.5`, target 0.9 column of
+The `w20` = 0.119761 days divided by 10 are the `r₂ = 0.5`, target 0.9 column of
 section 3.8 (0.29 S, 0.17 S, 0.14 S and 0.10 S at 5, 8, 10 and 13 moves),
 and `R*(18) = 0.9883` is the value of `backend/tests/test_line_scheduling.py`.
 The script also prints `R*` for 1 to 4 moves (0.8000, 0.9000, 0.9332,
@@ -1140,7 +1155,7 @@ the owner's approval.
 | Decision procedure and end reasons | Section 3.5 |
 | Grade table, at most `L(M) + 1` mistakes | Section 3.6 |
 | Test vector values (Figures 1, 2 and 4, worked examples) | Section 3.7 |
-| Pass-chance formula, `r₂ = 0.5`, target 0.9, 0.96 to 0.99, intervals in units of `S` for targets 0.9 and 0.8, `w20 = 0.119761` | Section 3.8 |
+| Pass-chance formula, `r₂ = 0.5`, target 0.9, 0.96 to 0.99, intervals in units of `S` for targets 0.9 and 0.8, `w20 = 0.119761`, the refit's `w20 = 0.117834` | Section 3.8 |
 | Review behaviour, replays, leaving, part-way lines | Sections 4.1 to 4.3 |
 | Commits `a82fe44`, `069681b`, `6dd53f8`; 3,600,000 ms | Sections 1, 5 and 5.3 |
 | Open items, weaknesses (8-move dip) | Sections 6.1 to 6.10 |
