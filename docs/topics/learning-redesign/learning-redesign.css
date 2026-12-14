@@ -704,3 +704,117 @@
   .lx-wide-only { display: none; }
   .lx-narrow-list { display: grid; }
 }
+
+/* ---------- 2026-12-14: Repeating page (rv-*): review date, forgetting date, order, session, review, calendar ---------- */
+.lx-rv-forget { stroke: var(--orange); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.lx-ax.is-forget { fill: var(--orange); font-weight: 700; }
+.lx-rv-drop { stroke-width: 1.5; stroke-dasharray: 3 5; }
+.lx-rv-drop.is-due { stroke: var(--secondary); }
+.lx-rv-drop.is-forget { stroke: var(--orange); }
+.lx-rv-pt { stroke: var(--bg); stroke-width: 3; }
+.lx-rv-pt.is-due { fill: var(--secondary); }
+.lx-rv-pt.is-forget { fill: var(--orange); }
+.lx-rv-lab { font: 700 18px var(--sans); }
+.lx-rv-lab.is-due { fill: var(--secondary); }
+.lx-rv-lab.is-forget { fill: var(--orange); }
+.lx-rv-sub { font-size: 16px; fill: var(--text); }
+.lx-key.is-rv-forget, .lx-key.is-rv-review { width: 26px; height: 0; border-radius: 0; border-width: 2px 0 0; border-top-style: dashed; background: none; }
+.lx-key.is-rv-forget { border-color: var(--orange); }
+.lx-key.is-rv-review { border-color: var(--secondary); }
+.lx-key.is-miss-c { border-radius: 4px; border-color: var(--red); background: transparent; }
+.lx-mvc.is-miss { color: var(--red); border-color: var(--red); text-decoration: line-through; }
+@media (max-width: 700px) { .lx-chart.lx-rv-due { min-width: 640px; } }
+.lx-rv-day { display: grid; gap: 10px; align-content: start; }
+.lx-rv-op { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--bg); }
+.lx-rv-op.is-first { border-color: var(--secondary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--secondary) 25%, transparent); }
+.lx-rv-ophead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+.lx-rv-ophead b { color: var(--bright); }
+.lx-rv-ophead span { font: 600 13px var(--mono); color: var(--muted); }
+.lx-rv-op.is-first .lx-rv-ophead span { color: var(--secondary); }
+.lx-rv-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lx-rv-lines li { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 8px; align-items: baseline; color: var(--muted); }
+.lx-rv-lines li b { font-weight: 500; }
+.lx-rv-lines li small { grid-column: 2; font: 500 12.5px var(--mono); }
+.lx-rv-lines li.is-due { color: var(--text); }
+.lx-rv-lines li.is-due b { color: var(--bright); font-weight: 700; }
+.lx-rv-lines li.is-due small { color: var(--secondary); }
+.lx-rv-lines li.is-relearn small { color: var(--orange); }
+.lx-rv-n { font: 700 14px var(--mono); text-align: center; }
+.lx-rv-lines li.is-due .lx-rv-n { color: var(--bg); background: var(--secondary); border-radius: 50%; }
+.lx-rv-note { margin: 8px 0 0; font-size: 15px; color: var(--text); }
+.lx-rv-ph { font-weight: 700; color: var(--bright); }
+.lx-rv-sub2 { font: 500 13px var(--mono) !important; color: var(--muted); }
+.lx-rv-msg { padding: 8px 10px; border-left: 3px solid var(--red); color: var(--text); }
+.lx-rv-hint { font-size: 13px !important; color: var(--muted); font-style: italic; }
+.lx-rv-grade b { color: var(--secondary); }
+.lx-rv-cal { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lx-rv-cal li { display: grid; grid-template-columns: 70px 170px minmax(0, 1fr); gap: 10px; align-items: baseline;
+  padding: 6px 10px; border-left: 3px solid var(--secondary); border-radius: 4px; background: var(--bg2); }
+.lx-rv-cal li.is-forget { border-left-color: var(--orange); }
+.lx-rv-date { font: 700 14px var(--mono); color: var(--bright); }
+.lx-rv-cal li b { color: var(--bright); }
+.lx-rv-cal li small { color: var(--text); }
+.lx-rv-cal li.is-forget small { color: var(--orange); }
+@media (max-width: 720px) { .lx-rv-cal li { grid-template-columns: 60px minmax(0, 1fr); } .lx-rv-cal li small { grid-column: 2; } }
+
+/* ---------- 2026-12-14: Repeating figures as SVG (lx-rv), one drawing for the chapter and its slide face ---------- */
+.lx-rv text { font-family: var(--sans); }
+.lx-rv .rv-h { font-size: 23px; font-weight: 700; fill: var(--bright); }
+.lx-rv .rv-b { font-size: 20px; font-weight: 600; fill: var(--text); }
+.lx-rv .rv-s { font-size: 17px; fill: var(--muted); }
+.lx-rv .rv-tag { font: 600 17px var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.lx-rv .is-rep { fill: var(--secondary); }
+.lx-rv .is-warn { fill: var(--orange); }
+.lx-rv .is-bad { fill: var(--red); }
+.lx-rv .is-you { fill: var(--accent); }
+.lx-rv .is-todo { fill: var(--muted); }
+.lx-rv .is-dark { fill: var(--bg); }
+.lx-rv .rv-strike { text-decoration: line-through; }
+.lx-rv .rv-box { fill: var(--bg2); stroke: var(--border); stroke-width: 2; }
+.lx-rv .rv-box.is-rep { stroke: var(--secondary); fill: color-mix(in srgb, var(--secondary) 8%, var(--bg2)); }
+.lx-rv .rv-box.is-warn { stroke: var(--orange); fill: color-mix(in srgb, var(--orange) 7%, var(--bg2)); }
+.lx-rv .rv-box.is-bad { stroke: var(--red); fill: color-mix(in srgb, var(--red) 7%, var(--bg2)); }
+.lx-rv .rv-box.is-todo { stroke: var(--muted); stroke-dasharray: 7 6; fill: transparent; }
+.lx-rv .rv-arr { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+.lx-rv .rv-arr.is-rep { stroke: var(--secondary); }
+.lx-rv .rv-arr.is-warn { stroke: var(--orange); }
+.lx-rv .rv-arr.is-bad { stroke: var(--red); }
+.lx-rv .rv-head { fill: var(--muted); }
+.lx-rv .rv-phone { fill: var(--bg); stroke: var(--border); stroke-width: 3; }
+.lx-rv .rv-sep { stroke: var(--border); stroke-width: 1.5; }
+.lx-rv .rv-btn { fill: none; stroke: var(--border); stroke-width: 2; }
+.lx-rv .rv-btn.is-primary { fill: var(--accent); stroke: var(--accent); }
+.lx-rv .rv-bad-bar { stroke: var(--red); stroke-width: 4; }
+.lx-rv .rv-curve { fill: none; stroke: var(--secondary); stroke-width: 4; }
+.lx-rv .rv-curve.is-short { stroke-dasharray: 10 7; }
+.lx-rv .rv-drop { stroke: var(--secondary); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.lx-rv .rv-dot { stroke: var(--bg); stroke-width: 3; fill: var(--secondary); }
+.lx-rv .rv-dot.is-forget { fill: var(--orange); }
+.lx-rv .rv-dot.is-again { fill: var(--red); }
+.lx-rv .rv-n { font: 700 15px var(--mono); fill: var(--bg); }
+.lx-rv .rv-scale { stroke: var(--border); stroke-width: 4; }
+.lx-rv .rv-tick { stroke: var(--muted); stroke-width: 2; }
+.lx-rv .rv-band.is-forget { fill: color-mix(in srgb, var(--orange) 22%, transparent); }
+.lx-rv .rv-band.is-due { fill: color-mix(in srgb, var(--secondary) 25%, transparent); }
+.lx-rv .rv-band.is-relearn { fill: color-mix(in srgb, var(--orange) 10%, transparent); }
+.lx-rv .rv-bar { fill: var(--muted); }
+.lx-rv .rv-span { stroke: var(--muted); stroke-width: 4; stroke-dasharray: 2 7; stroke-linecap: round; }
+.lx-rv .rv-split { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 6; }
+.lx-rv .rv-mv { stroke-width: 3; }
+.lx-rv .rv-mv.is-play { fill: var(--accent); stroke: var(--accent); }
+.lx-rv .rv-mv.is-miss { fill: transparent; stroke: var(--red); }
+.lx-rv .rv-mv.is-skip { fill: transparent; stroke: var(--accent); opacity: .4; }
+.lx-rv .rv-mvn { font: 700 18px var(--mono); fill: var(--bg); }
+.lx-rv .rv-mvn.is-miss { fill: var(--red); }
+.lx-rv .rv-mvn.is-skip { fill: var(--accent); opacity: .55; }
+.lx-rv .rv-mvs { font: 500 17px var(--mono); fill: var(--muted); }
+.lx-rv .rv-mark { font: 600 17px var(--mono); fill: var(--secondary); }
+.lx-rv .rv-cell { fill: var(--bg2); stroke: var(--border); stroke-width: 1.5; }
+.lx-rv .rv-cell.is-again { fill: color-mix(in srgb, var(--red) 14%, var(--bg2)); stroke: var(--red); }
+.lx-rv .is-again { fill: var(--red); }
+@media (max-width: 700px) { .lx-chart.lx-rv { min-width: 640px; } }
+.slide-face .lx-chart.lx-rv { min-width: 0 !important; width: 100% !important; height: auto !important; }
+.lx-rv .rv-tbar { fill: var(--accent); }
+.lx-rv .rv-tbar.is-skip { fill: var(--muted); opacity: .45; }
+.lx-rv .rv-tbar.is-miss { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 6 5; }
+.lx-rv .rv-mean { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 10 6; }

@@ -39,7 +39,7 @@ toc = []
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="sq" d="M4 4h10v10H4zM24 4h10v10H24zM14 14h10v10H14zM34 14h10v10H34zM4 24h10v10H4zM24 24h10v10H24zM14 34h10v10H14zM34 34h10v10H34z"/><rect class="bd" x="4" y="4" width="40" height="40"/><path class="ok" d="M60 26l6 6 12-14"/><path class="no" d="M80 30l8 8M88 30l-8 8"/><path class="ln" d="M56 8h34"/></svg>
 <h3>Play it from memory</h3>
 <p>The planner picks a learned line. No arrow and no hint: a wrong move gets one retry, and the missed moves are shown after the review.</p>
-<p class="hm-go"><a href="repeating-redesign.html">Repeating (proposal)</a></p></div>
+<p class="hm-go"><a href="repeating-redesign.html">Repeating design</a></p></div>
 <div class="hm-node n3"><p class="hm-k"><b>3</b>Grade</p>
 <div class="hm-grades" aria-hidden="true"><span class="g-a">Again</span><span class="g-h">Hard</span><span class="g-g">Good</span><span class="g-e">Easy</span></div>
 <h3>Grade the review</h3>

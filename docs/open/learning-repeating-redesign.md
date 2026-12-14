@@ -4,8 +4,13 @@
 "now we have to make it official", as an accepted future specification, not
 implemented. R1 to R17 and R24 to R27 now live in seven topic records, starting
 at the [Learning overview](../topics/learning-why/learning-why.md); section 2
-keeps each R-number as a pointer. **Repeating (R18 to R23): waiting for team
-confirmation**, except R20 to R22, accepted by the owner on 2026-12-09.
+keeps each R-number as a pointer. **Repeating confirmed on 2026-12-14 by
+Priyaaaanshu** (team member): "Accepted, like Learning", as an accepted future
+specification, partly implemented. R18 to R23 and the new R28 and R29 now live
+in five Repeating records, starting at the
+[Repeating overview](../topics/repeating-redesign/repeating-redesign.md),
+built from a teammate's description of 2026-12-10 (the
+`repeating-mode-spec.md` it names was not available).
 Do not start a workstream below until the remaining steps of section 1 are
 done and a person assigns it.
 
@@ -25,11 +30,10 @@ and the current behaviour in the
 The design is explained for people on pages: the Learning group,
 which starts at [How does Learning mode work?](../topics/learning-why/index.md)
 (`learning-why.html`) and includes [Batching](../topics/learning-redesign/index.md)
-(`learning-redesign.html`), and
-[Repeating: proposed redesign](../topics/repeating-redesign/index.md)
-(`repeating-redesign.html`). The Learning requirements live in the topic
-records; this plan keeps the Repeating requirements, the open choices and the
-workstreams.
+(`learning-redesign.html`), and the Repeating group of five pages, which
+starts at [How does Repeating mode work?](../topics/repeating-redesign/index.md)
+(`repeating-redesign.html`). The Learning and Repeating requirements live in
+the topic records; this plan keeps the open choices and the workstreams.
 
 ## 1. When the team confirms
 
@@ -38,6 +42,11 @@ Do these in order, before any workstream starts:
 Progress on 2026-12-09, for Learning: step 1 is done; step 5 is done for the
 records (the seven Learning topic records, not the App & Practice record) and
 the pages are being rewritten from them; steps 2, 3, 4 and 6 are not done.
+
+Progress on 2026-12-14, for Repeating: steps 1, 5 and 6 are done (the five
+Repeating records, starting at the
+[Repeating overview](../topics/repeating-redesign/repeating-redesign.md), their
+pages and the worklog); steps 2, 3 and 4 are not done.
 
 1. Change the status line above to `Confirmed on YYYY-MM-DD by NAME`, with the
    confirming words.
@@ -96,6 +105,14 @@ Accepted on 2026-12-09; each item now lives in its record.
 
 ### 2.3 Repeating
 
+Accepted on 2026-12-14; each item now lives in a Repeating record
+(R18: [overview, section 4](../topics/repeating-redesign/repeating-redesign.md#4-when-a-line-is-due);
+R19 and R20: [Reviewing an opening](../topics/repeating-session/repeating-session.md);
+R21, R22 and R28: [One review](../topics/repeating-review/repeating-review.md);
+R23 and R27: [A line you keep forgetting](../topics/repeating-relearn/repeating-relearn.md);
+R29: [The calendar](../topics/repeating-calendar/repeating-calendar.md)). The text below is kept as it was accepted,
+with the 2026-12-14 changes marked.
+
 - R18. Each learned line (per side) is reviewed individually, with its own
   FSRS state and due date, using the decided
   [per-move recall model](../topics/move-recall/move-recall.md).
@@ -108,10 +125,16 @@ Accepted on 2026-12-09; each item now lives in its record.
   session due: 2026-12-10, Priyaaaanshu, "Relearn, reviews, study",
   [Repertoire, section 2](../topics/learning-repertoire/learning-repertoire.md#2-the-repertoire-screen)),
   the opening with the most due lines first, and inside
-  it the most urgent lines first (lowest pass chance). The player
+  it the most urgent lines first (lowest pass chance). Ties (2026-12-14):
+  openings with as many due lines by the lowest pass chance among them
+  ("Lowest pass chance among its due lines"); lines with the same pass
+  chance in the batch's walk order ("Batch's walk order"). The player
   may review any opening at any time, stop or switch. Reviews of lines not yet
   due follow the usual FSRS rules.
-- R20. **Line order in a review session.** As R15. Shared moves played
+- R20. **Line order in a review session.** Lowest pass chance first, as R19
+  (2026-12-14, "Lowest pass chance first"; this replaces "As R15", walk
+  order). Each next line starts as R15 says, from the last position it
+  shares with the line before; shared moves played
   correctly in the line before count as recalled for the next line. Grading
   of such part-way lines (limit from the whole line, clean prefix only, time
   from the new moves) was accepted by the owner on 2026-12-09:
@@ -138,6 +161,14 @@ Accepted on 2026-12-09; each item now lives in its record.
   "Like a newly studied line"), itself still open in
   [first-review timing](first-review-timing.md)
   ([Repertoire, section 7](../topics/learning-repertoire/learning-repertoire.md#7-relearn-and-to-relearn)).
+- R28. **Hidden line name.** During a review only the opening's name shows;
+  the line's name appears on the result card (asked by Bogdan on
+  2026-12-10; accepted 2026-12-14, "Yes, accepted").
+- R29. **Calendar.** Each opening's review date and forgetting date, the first
+  day its pass chance would be below `FORGET_PASS` (0.6, starting value) if
+  never reviewed (asked by Bogdan on 2026-12-10; accepted 2026-12-14,
+  "Accept, 60% as a starting value"). An opening's dates being the earliest
+  of its lines is still to confirm.
 
 ### 2.4 Side
 
@@ -213,6 +244,12 @@ The settings and their starting values (`BATCH_CAP`,
   ([Batching, section 6](../topics/learning-redesign/learning-redesign.md#6-batch-order-default-depth-first)).
 - First Repeating review after a batch has finished studying: when it is
   due (see step 4 of section 1).
+- Repeating (2026-12-14): an opening's calendar dates as the earliest of its
+  lines (R29); whether "Learn this line again" stays after a failed review;
+  whether a forced relearn keeps the line's memory state; what the calendar
+  shows for a line under "To relearn"
+  ([A line you keep forgetting, section 6](../topics/repeating-relearn/repeating-relearn.md#6-decisions-and-open-items);
+  [The calendar, section 6](../topics/repeating-calendar/repeating-calendar.md#6-open-items)).
 - Repertoire card thumbnail (R26): 13 of 72 families share no first move
   among their learnable lines, for example the English Opening; what the
   start-board thumbnail shows for them is open.

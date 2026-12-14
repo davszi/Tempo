@@ -1,4 +1,4 @@
-"""Draw the boards and graphs of the Learning pages.
+"""Draw the boards and graphs of the Learning pages and of the Repeating page.
 
 Each Learning page (`docs/topics/learning-*/index.md` and
 `docs/topics/learning-redesign/index.md`) marks a figure with a pair of
@@ -16,6 +16,9 @@ inline SVG or HTML between them.
 - The Repertoire designs (`rep-*`) draw one example repertoire: its lines are batch 1 of openings of the
   rebuilt catalog, and its reviews and pass chances are those of the app's scheduler and formulas in
   `docs/topics/learning-repertoire/evidence/repertoire_example.json`.
+- The Repeating designs (`rv-*`) continue that example for two days: its reviews, grades, due days and
+  forgetting dates are those of the app's grading function, scheduler and formulas in
+  `docs/topics/repeating-redesign/evidence/repeating_example.json`.
 - Boards are seen from the player's side: Black's openings with Black at the bottom.
 
 Run from the repository root:
@@ -38,7 +41,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 TOPICS = ROOT / "docs/topics"
 PAGES = ["learning-why", "learning-repertoire", "learning-opening-tree", "learning-redesign",
-         "learning-popularity", "learning-study", "learning-more"]
+         "learning-popularity", "learning-study", "learning-more",
+         "repeating-redesign", "repeating-review", "repeating-session", "repeating-relearn", "repeating-calendar"]
 
 _spec = importlib.util.spec_from_file_location("board_figures", TOPICS / "app-practice/board_figures.py")
 bf = importlib.util.module_from_spec(_spec)
@@ -1825,6 +1829,677 @@ def rep_relearn():
             f'<div><span class="lx-tag">When you choose to relearn</span>{own}</div></div>')
 
 
+# ---------------------------------------------------------------- Repeating page: the worked example
+
+# repeating-redesign/evidence/repeating_example.json continues the Repertoire example (same player, same lines):
+# day 19 the Alekhine Defense is reviewed, day 21 the Ruy Lopez. Its grades come from the app's grading function
+# and its days from the app's scheduler (repeating_example.py says how); this script checks the example against
+# the Repertoire example, the catalog and the app's formulas, and asserts every number the Repeating page states.
+RV_EXAMPLE = TOPICS / "repeating-redesign/evidence/repeating_example.json"
+FORGET_PASS = 0.6  # Repeating record, section 9
+
+
+def rv_example():
+    """The Repeating example, checked: (example, {line id: line}, pass chance pc(line, stability, days))."""
+    ex = json.loads(RV_EXAMPLE.read_text(encoding="utf-8"))
+    rex, rlines = rep_example()
+    with open(WEIGHTS_FILE, encoding="utf-8-sig", newline="") as f:
+        w = [float(v) for v in next(csv.DictReader(f)).values()]
+    assert ex["weights"] == w == rex["weights"], "repeating_example.json is out of date: run repeating_example.py"
+    assert ex["fuzz"] is False and ex["forget_pass"] == FORGET_PASS and ex["target_pass"] == ml_engine.TARGET_PASS == 0.9
+    assert ex["retry_chance"] == ml_engine.RETRY_CHANCE
+    model = types.SimpleNamespace(decay=w[20])
+    pc = lambda l, s, t: ml_engine.p_pass(ml_engine.MLEngine.recall_after(model, s, t), l["moves"])
+    # the tie-break walk orders are batch 1 of the Batching record, as the Repertoire example checks
+    assert ex["walk"] == {"Alekhine Defense": [1005, 1008, 986, 985], "Ruy Lopez": [2854, 2851]}
+    lines = {}
+    for k, l in ex["lines"].items():
+        lid = int(k)
+        r = rlines[lid]
+        o = r["o"]
+        assert l["moves"] == r["moves"] and l["uci"] == o.lines[lid]["uci"] and l["to_relearn"] == r["to_relearn"]
+        assert [(h["day"], h["grade"]) for h in l["history"][:len(r["reviews"])]] == [(x["day"], x["grade"]) for x in r["reviews"]]
+        for rv in l["reviews"]:
+            d = rv["details"]
+            assert (d["grade"], d["moves"], d["limit"]) == (rv["grade"], l["moves"], ml_engine.mistake_limit(l["moves"]))
+            assert d["mistakes"] == len(rv["mistakes"]) and d["ended"] == "finished"
+            assert rv["new_moves"] == list(range(rv["start_move"], l["moves"] + 1))
+        if l["reviews"]:
+            last = l["reviews"][-1]
+            # the next review comes when the pass chance has fallen to about 0.9 (whole days)
+            assert abs(pc(l, last["stability"], last["next_day"] - last["day"]) - l["pass_at_next"]) < 1e-9
+            assert 0.89 <= l["pass_at_next"] <= 0.91 and pc(l, last["stability"], last["next_day"] - last["day"] - 1) > 0.9
+            # the forgetting date: the first whole day the pass chance is below 0.6
+            t = l["forget_day"] - last["day"]
+            assert pc(l, last["stability"], t) < FORGET_PASS <= pc(l, last["stability"], t - 1)
+        if not l["to_relearn"]:
+            # every line on the calendar: due at a pass chance of 89% to 91%, forgotten on the first day below 60%
+            assert 0.89 <= l["pass_at_next"] <= 0.91 and l["pass_at_forget"] < FORGET_PASS, lid
+        lines[lid] = dict(l, name=r["name"], o=o, short=o.lines[lid]["short"])
+    d19, d21 = ex["days"]
+    st = lambda d, lid: d["status"][str(lid)]
+    # day 19: the Repertoire page's today; Alekhine first, its two due lines tie at 90.2% and go in walk order
+    assert d19["day"] == rex["today"] == 19 and d19["opening_order"] == ["Alekhine Defense"] and d19["line_order"] == [1005, 1008]
+    assert st(d19, 1005)["pass"] == st(d19, 1008)["pass"] and round(100 * st(d19, 1005)["pass"], 1) == 90.2
+    assert all(abs(st(d19, lid)["pass"] - rlines[lid]["pass_today"]) < 1e-12 for lid in rlines)
+    assert st(d19, 985)["to_relearn"] and not st(d19, 985)["due"]
+    # day 21: Ruy Lopez; 2851 (89.0%) before 2854 (89.8%), the reverse of the walk order
+    assert d21["day"] == 21 and d21["opening_order"] == ["Ruy Lopez"] and d21["line_order"] == [2851, 2854]
+    assert [round(100 * st(d21, lid)["pass"], 1) for lid in (2851, 2854)] == [89.0, 89.8]
+    assert [round(100 * st(d21, lid)["pass"], 1) for lid in (1005, 1008, 986)] == [99.0, 99.0, 94.6]
+    y2 = lines[2851]
+    assert round(100 * y2["pass_at_next"], 1) == 89.8  # Figure 1: 89.8% on day 33, 90.5% the day before
+    assert round(100 * pc(y2, y2["reviews"][-1]["stability"], y2["next_day"] - 1 - y2["reviews"][-1]["day"]), 1) == 90.5
+    a, b = lines[1005]["reviews"][0], lines[1008]["reviews"][0]
+    assert (a["start_move"], b["start_move"], b["new_moves"], a["grade"], b["grade"]) == (1, 5, [5], "Good", "Good")
+    assert a["details"]["mean_ms"] == 2300 and b["details"]["mean_ms"] is None and b["details"]["band"] == "normal"
+    y, p = lines[2851]["reviews"][0], lines[2854]["reviews"][0]
+    assert y["mistakes"] == [{"move": 9, "played": "d2d4"}] and y["details"]["mistakes"] == 1 and y["details"]["limit"] == 2
+    assert (y["grade"], y["details"]["band"], y["details"]["mean_ms"]) == ("Good", "normal", 2417)
+    assert (p["start_move"], p["grade"], p["details"]["mistakes"], p["details"]["mean_ms"]) == (9, "Good", 0, 2050)
+    # the shared moves: 2854 shares its first 12 moves of yours with 2851; the mistake at move 9 makes it start there
+    o = lines[2851]["o"]
+    shared = sum(1 for i in range(len(o.lines[2854]["uci"])) if o.lines[2854]["uci"][:i + 1] == o.lines[2851]["uci"][:i + 1] and o.own_turn(i))
+    assert shared == 12
+    assert [(l["next_day"], l["forget_day"]) for l in (lines[1005], lines[1008], lines[986], lines[2851], lines[2854])] == \
+        [(44, 243), (44, 243), (27, 94), (33, 94), (34, 102)]
+    # longer lines come back sooner: after Good on days 19 and 21, a 5-move line with stability 85.7 days returns in
+    # 25 days, a 14-move line with stability 123.9 days in 12
+    gap = lambda lid: lines[lid]["next_day"] - lines[lid]["reviews"][-1]["day"]
+    stab = lambda lid: round(lines[lid]["reviews"][-1]["stability"], 1)
+    assert (gap(1005), stab(1005), gap(2851), stab(2851), gap(2854), stab(2854)) == (25, 85.7, 12, 123.9, 13, 123.9)
+    # the forgetting date comes 61 (2851) to 199 (1005, 1008) days after the review date: "more than two months"
+    spans = {lid: l["forget_day"] - l["next_day"] for lid, l in lines.items() if not l["to_relearn"]}
+    assert min(spans.values()) == spans[2851] == 61 and max(spans.values()) == spans[1005] == spans[1008] == 199
+    assert ex["calendar"] == {"Alekhine Defense": {"review_day": 27, "forget_day": 94}, "Ruy Lopez": {"review_day": 33, "forget_day": 94}}
+    return ex, lines, pc
+
+
+def rv_due_forget():
+    """Figure 1 of the Repeating page: one line's pass chance after a review, its review date and forgetting date."""
+    ex, lines, pc = rv_example()
+    l = lines[2851]
+    last = l["reviews"][-1]
+    d0, nd, fd = last["day"], l["next_day"], l["forget_day"]
+    s = last["stability"]
+    end = 110
+    W, H = 1000, 330
+    L, R, T, B = 90, 970, 30, 250
+    X = lambda d: L + (R - L) * (d - d0) / (end - d0)
+    Y = lambda q: B - (B - T) * (q - 0.4) / 0.6
+    o = [f'<svg class="lx-chart lx-rv-due" viewBox="0 0 {W} {H}" role="img" aria-label="The pass chance of the Ruy Lopez, '
+         f'Chigorin, Yugoslav System after its review on day {d0}: it is due again on day {nd}, the first whole day its pass chance '
+         f'is at or below 90% ({100 * l["pass_at_next"]:.1f}%), and if it is never reviewed it falls below 60% on day {fd}, its forgetting date.">']
+    for q, lab in [(1, "100%"), (0.4, "40%")]:
+        o.append(f'<line class="lx-grid-l" x1="{L}" x2="{R}" y1="{Y(q):.0f}" y2="{Y(q):.0f}"/>'
+                 f'<text class="lx-ax" x="{L - 10}" y="{Y(q) + 6:.0f}" text-anchor="end">{lab}</text>')
+    o.append(f'<line class="lx-mem-target" x1="{L}" x2="{R}" y1="{Y(0.9):.0f}" y2="{Y(0.9):.0f}"/>'
+             f'<text class="lx-ax is-target" x="{L - 10}" y="{Y(0.9) + 6:.0f}" text-anchor="end">90%</text>'
+             f'<line class="lx-rv-forget" x1="{L}" x2="{R}" y1="{Y(FORGET_PASS):.0f}" y2="{Y(FORGET_PASS):.0f}"/>'
+             f'<text class="lx-ax is-forget" x="{L - 10}" y="{Y(FORGET_PASS) + 6:.0f}" text-anchor="end">60%</text>')
+    for d in range(d0 - d0 % 10 + 10, end + 1, 10):
+        o.append(f'<text class="lx-ax" x="{X(d):.0f}" y="{B + 28}" text-anchor="middle">{d}</text>')
+    o.append(f'<text class="lx-ax-title" x="{(L + R) / 2:.0f}" y="{B + 62}" text-anchor="middle">day</text>'
+             f'<text class="lx-ax-title" x="24" y="{(T + B) / 2:.0f}" transform="rotate(-90 24 {(T + B) / 2:.0f})" text-anchor="middle">pass chance</text>')
+    assert min(pc(l, s, end - d0), 1) > 0.4  # the curve stays inside the 40% to 100% window
+    pts = " ".join(f"{X(d0 + (end - d0) * i / 300):.1f},{Y(pc(l, s, (end - d0) * i / 300)):.1f}" for i in range(301))
+    o.append(f'<polyline class="lx-curve is-rep" points="{pts}"/>')
+    o.append(f'<circle class="lx-mem-r" cx="{X(d0):.1f}" cy="{Y(1):.1f}" r="8"/>'
+             f'<text class="lx-mem-lab" x="{X(d0) + 14:.0f}" y="{Y(1) - 12:.0f}">review, day {d0}</text>')
+    yn, yf = Y(pc(l, s, nd - d0)), Y(pc(l, s, fd - d0))
+    o.append(f'<line class="lx-rv-drop is-due" x1="{X(nd):.1f}" x2="{X(nd):.1f}" y1="{yn:.1f}" y2="{B}"/>'
+             f'<circle class="lx-rv-pt is-due" cx="{X(nd):.1f}" cy="{yn:.1f}" r="8"/>'
+             f'<text class="lx-rv-lab is-due" x="{X(nd) + 14:.0f}" y="{B - 112}">review date: day {nd}</text>'
+             f'<text class="lx-rv-sub" x="{X(nd) + 14:.0f}" y="{B - 88}">due: pass chance {100 * l["pass_at_next"]:.1f}%</text>')
+    o.append(f'<line class="lx-rv-drop is-forget" x1="{X(fd):.1f}" x2="{X(fd):.1f}" y1="{yf:.1f}" y2="{B}"/>'
+             f'<circle class="lx-rv-pt is-forget" cx="{X(fd):.1f}" cy="{yf:.1f}" r="8"/>'
+             f'<text class="lx-rv-lab is-forget" x="{X(fd) - 14:.0f}" y="{yf + 30:.0f}" text-anchor="end">forgetting date: day {fd}</text>'
+             f'<text class="lx-rv-sub" x="{X(fd) - 14:.0f}" y="{yf + 54:.0f}" text-anchor="end">below 60% if never reviewed</text>')
+    o.append("</svg>")
+    return ('<div class="lx-graph-wrap">' + "".join(o) + "</div>"
+            + legend([("is-mem-r", "review"), ("is-mem-rep", "pass chance if never reviewed again"),
+                      ("is-mem-target", "90%: due"), ("is-rv-forget", "60%: likely forgotten")]))
+
+
+def _rv_pct(q):
+    return f"{100 * q:.1f}%"
+
+
+_RV_IDS = [0]
+
+
+def _svg(w, h, label, body, cls=""):
+    """A Repeating figure: one SVG, wide enough to fill a slide face and a chapter alike. A page may show a figure
+    twice (on a chapter's slide face and in the chapter), so each drawing numbers its arrow marker: ids stay unique."""
+    _RV_IDS[0] += 1
+    body = [x.replace("rv-head\"", f"rv-head-{_RV_IDS[0]}\"").replace("url(#rv-head)", f"url(#rv-head-{_RV_IDS[0]})") for x in body]
+    return (f'<div class="lx-graph-wrap"><svg class="lx-chart lx-rv {cls}" viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="{html.escape(label)}">{"".join(body)}</svg></div>')
+
+
+def _t(x, y, text, cls="rv-b", anchor="start"):
+    return f'<text class="{cls}" x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}">{html.escape(str(text))}</text>'
+
+
+def _box(x, y, w, h, cls="rv-box", rx=12):
+    return f'<rect class="{cls}" x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{rx}"/>'
+
+
+def _arrow(d, cls="rv-arr"):
+    return f'<path class="{cls}" d="{d}" marker-end="url(#rv-head)"/>'
+
+
+_RV_DEFS = ('<defs><marker id="rv-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+            '<path class="rv-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>')
+
+
+# ---------------------------------------------------------------- overview page
+
+def rv_loop():
+    """How does Repeating mode work?, Figure 1: the loop every learned line goes round."""
+    b = [_RV_DEFS]
+    b += [_box(20, 40, 190, 92), _t(115, 78, "Learning", "rv-h", "middle"), _t(115, 108, "study the batch", "rv-s", "middle")]
+    b += [_box(270, 40, 200, 92, "rv-box is-rep"), _t(370, 78, "Due", "rv-h is-rep", "middle"),
+          _t(370, 108, "pass chance 90%", "rv-s", "middle")]
+    b += [_box(530, 40, 190, 92, "rv-box is-rep"), _t(625, 78, "Review", "rv-h is-rep", "middle"),
+          _t(625, 108, "no help", "rv-s", "middle")]
+    b += [_arrow("M210,86 L266,86"), _arrow("M470,86 L526,86")]
+    outs = [(30, "Passed", "Hard, Good or Easy", "is-rep"), (150, "Failed once", "Again", "is-warn"),
+            (270, "Failed twice", "Again twice in a row", "is-bad")]
+    for y, h1, h2, cls in outs:
+        b += [_box(790, y, 195, 80, f"rv-box {cls}"), _t(887, y + 34, h1, f"rv-b {cls}", "middle"),
+              _t(887, y + 60, h2, "rv-s", "middle"), _arrow(f"M720,86 C750,86 755,{y + 40} 786,{y + 40}")]
+    b += [_arrow("M887,28 C887,-2 380,-2 372,34", "rv-arr is-rep"), _t(620, 30, "comes back later", "rv-s is-rep", "middle")]
+    b += [_arrow("M790,182 C640,190 470,190 400,136", "rv-arr is-warn"), _t(560, 206, "comes back soon", "rv-s is-warn", "middle")]
+    b += [_box(530, 268, 190, 82, "rv-box is-warn"), _t(625, 302, "To relearn", "rv-b is-warn", "middle"),
+          _t(625, 328, "reviews paused", "rv-s", "middle"), _arrow("M790,310 L724,310", "rv-arr is-bad")]
+    b += [_box(270, 268, 200, 82), _t(370, 302, "One study session", "rv-b", "middle"), _t(370, 328, "show, help, alone", "rv-s", "middle"),
+          _arrow("M530,310 L474,310"), _arrow("M330,268 L330,140")]
+    b += [_t(342, 228, "back to Repeating", "rv-s")]
+    return _svg(1000, 370, "The loop of Repeating. After Learning a line is due when its pass chance falls to 90%; it is reviewed "
+                "without help. Passed, it comes back later; failed once, it comes back soon; failed twice in a row, it goes on "
+                "To relearn, its reviews pause, it gets one study session and then returns to Repeating.", b)
+
+
+def rv_length():
+    """How does Repeating mode work?, Figure 2: a short and a long line after a review graded Good."""
+    ex, lines, pc = rv_example()
+    W, H, L, R, T, B = 1000, 400, 90, 760, 30, 330
+    D = 30
+    X = lambda d: L + (R - L) * d / D
+    Y = lambda q: B - (B - T) * (q - 0.6) / 0.4
+    b = []
+    for q, lab in [(1, "100%"), (0.9, "90%"), (0.8, "80%"), (0.7, "70%"), (0.6, "60%")]:
+        cls = "lx-mem-target" if q == 0.9 else "lx-grid-l"
+        b.append(f'<line class="{cls}" x1="{L}" x2="{R}" y1="{Y(q):.0f}" y2="{Y(q):.0f}"/>')
+        b.append(_t(L - 10, Y(q) + 6, lab, "lx-ax is-target" if q == 0.9 else "lx-ax", "end"))
+    for d in range(0, D + 1, 5):
+        b.append(_t(X(d), B + 28, d, "lx-ax", "middle"))
+    b.append(_t((L + R) / 2, B + 62, "days since the review", "lx-ax-title", "middle"))
+    rows = []
+    for lid, cls in ((1005, "is-short"), (2851, "is-long")):
+        l = lines[lid]
+        r = l["reviews"][-1]
+        gap = l["next_day"] - r["day"]
+        pts = " ".join(f"{X(D * i / 200):.1f},{Y(pc(l, r['stability'], D * i / 200)):.1f}" for i in range(201))
+        b.append(f'<polyline class="rv-curve {cls}" points="{pts}"/>')
+        y = Y(pc(l, r["stability"], gap))
+        b.append(f'<line class="rv-drop {cls}" x1="{X(gap):.1f}" x2="{X(gap):.1f}" y1="{y:.1f}" y2="{B}"/>'
+                 f'<circle class="rv-dot {cls}" cx="{X(gap):.1f}" cy="{y:.1f}" r="8"/>')
+        rows.append((l, gap, r["stability"], cls))
+    for k, (l, gap, s, cls) in enumerate(rows):
+        y0 = 60 + 160 * k
+        name = l["short"].rsplit(", ", 1) if len(l["short"]) > 20 else [l["short"]]
+        b += [f'<line class="rv-curve {cls}" x1="790" x2="830" y1="{y0 - 8}" y2="{y0 - 8}"/>',
+              _t(842, y0, f"{l['moves']} moves", f"rv-h {cls}")]
+        b += [_t(790, y0 + 28 + 22 * j, part + ("," if j < len(name) - 1 else ""), "rv-s") for j, part in enumerate(name)]
+        yy = y0 + 28 + 22 * len(name)
+        b += [_t(790, yy + 28, f"due after {gap} days", "rv-b"), _t(790, yy + 52, f"stability {s:.1f} days", "rv-s")]
+    assert [(l["moves"], gap, round(s, 1)) for l, gap, s, _ in rows] == [(5, 25, 85.7), (14, 12, 123.9)]
+    assert [round(100 * l["pass_at_next"], 1) for l, _, _, _ in rows] == [89.9, 89.8]
+    return _svg(W, H, "Pass chance after a review graded Good, for a line of 5 moves and one of 14. The 14-move line has the "
+                "higher stability, 123.9 days against 85.7, yet is due after 12 days, the 5-move line after 25.", b)
+
+
+RV_PARTS = [("Pass chance and due date", True), ("Review without hints", True), ("Grade and corrections", True),
+            ("Play it again as practice", True), ("Suggested opening", False), ("Hidden line name", False),
+            ("Next line from shared moves", False), ("To relearn and relearn", False), ("Calendar", False)]
+
+
+def rv_built():
+    """How does Repeating mode work?, Figure 3: which parts run in the app and which are accepted but not built."""
+    b = [_t(20, 34, "In the app", "rv-h is-rep"), _t(520, 34, "Accepted, not built yet", "rv-h")]
+    built = [p for p, ok in RV_PARTS if ok]
+    todo = [p for p, ok in RV_PARTS if not ok]
+    for k, p in enumerate(built):
+        b += [_box(20, 56 + 58 * k, 460, 46, "rv-box is-rep", 10), _t(44, 86 + 58 * k, p, "rv-b")]
+    for k, p in enumerate(todo):
+        b += [_box(520, 56 + 58 * k, 460, 46, "rv-box is-todo", 10), _t(544, 86 + 58 * k, p, "rv-b is-todo")]
+    assert (len(built), len(todo)) == (4, 5)
+    return _svg(1000, 56 + 58 * len(todo) + 8, "Parts of Repeating. In the app: " + ", ".join(built)
+                + ". Accepted, not built yet: " + ", ".join(todo) + ".", b)
+
+
+def rv_values():
+    """How does Repeating mode work?, Figure 4: the starting values on one pass-chance scale."""
+    L, R, Y0 = 40, 960, 120
+    X = lambda q: L + (R - L) * q
+    b = [f'<line class="rv-scale" x1="{L}" x2="{R}" y1="{Y0}" y2="{Y0}"/>']
+    for q in (0, 0.25, 0.5, 0.75, 1):
+        b += [f'<line class="rv-tick" x1="{X(q):.0f}" x2="{X(q):.0f}" y1="{Y0 - 8}" y2="{Y0 + 8}"/>',
+              _t(X(q), Y0 + 36, f"{round(100 * q)}%", "lx-ax", "middle")]
+    b += [f'<rect class="rv-band is-forget" x="{X(0):.0f}" y="{Y0 - 14}" width="{X(0.6) - X(0):.0f}" height="28" rx="4"/>',
+          f'<rect class="rv-band is-due" x="{X(0.9):.0f}" y="{Y0 - 14}" width="{X(1) - X(0.9):.0f}" height="28" rx="4"/>',
+          f'<circle class="rv-dot is-forget" cx="{X(0.6):.0f}" cy="{Y0}" r="10"/>', f'<circle class="rv-dot is-due" cx="{X(0.9):.0f}" cy="{Y0}" r="10"/>',
+          _t(X(0.6), Y0 - 60, "60%: forgetting date", "rv-b is-warn", "middle"), _t(X(0.6), Y0 - 34, "FORGET_PASS", "rv-s", "middle"),
+          _t(X(0.9), Y0 - 60, "90%: due", "rv-b is-rep", "end"), _t(X(0.9), Y0 - 34, "TARGET_PASS", "rv-s", "end"),
+          _t(L, 40, "pass chance", "lx-ax-title")]
+    tiles = [("Mistakes allowed", "1 up to 8 moves, 2 from 9"), ("Retry chance", "0.5, assumed"),
+             ("To relearn after", "2 failed reviews in a row")]
+    for k, (h, v) in enumerate(tiles):
+        x = 40 + 310 * k
+        b += [_box(x, 196, 290, 92, "rv-box", 10), _t(x + 20, 232, h, "rv-s"), _t(x + 20, 266, v, "rv-b")]
+    return _svg(1000, 300, "Starting values of Repeating: a line is due at a pass chance of 90% and counts as likely forgotten "
+                "below 60%; 1 mistake allowed up to 8 moves, 2 from 9; a retry chance of 0.5, assumed; to relearn after 2 failed "
+                "reviews in a row.", b)
+
+
+# ---------------------------------------------------------------- one review
+
+def _rv_phone(x, title, rows):
+    out = [_box(x, 14, 330, 346, "rv-phone", 28), _t(x + 24, 48, title, "rv-s"), f'<line class="rv-sep" x1="{x}" x2="{x + 330}" y1="62" y2="62"/>']
+    return out + [r(x) for r in rows]
+
+
+def rv_review():
+    """One review, Figure 1: what the screen shows during a review and after it (design)."""
+    ex, lines, pc = rv_example()
+    l = lines[2851]
+    d = l["reviews"][0]["details"]
+    assert (d["grade"], d["mistakes"], d["limit"], d["band"]) == ("Good", 1, 2, "normal")
+    san = l["o"].lines[2851]["san"]
+    during = [lambda x: _t(x + 24, 98, "Ruy Lopez", "rv-h"), lambda x: _t(x + 24, 124, "line 1 of 2 · no line name", "rv-s"),
+              lambda x: f'<line class="rv-bad-bar" x1="{x + 26}" x2="{x + 26}" y1="146" y2="190"/>',
+              lambda x: _t(x + 40, 164, "Not this move.", "rv-b"), lambda x: _t(x + 40, 188, "One more try.", "rv-b"),
+              lambda x: _t(x + 24, 228, "No arrow, no hint,", "rv-s"), lambda x: _t(x + 24, 252, "no right move shown.", "rv-s"),
+              lambda x: _box(x + 24, 292, 282, 46, "rv-btn", 23), lambda x: _t(x + 165, 322, "I don't remember", "rv-b", "middle")]
+    after = [lambda x: _t(x + 24, 94, "Closed, Chigorin,", "rv-h"), lambda x: _t(x + 24, 120, "Yugoslav System", "rv-h"),
+             lambda x: _t(x + 24, 154, f"Grade: {d['grade']}", "rv-b is-rep"),
+             lambda x: _t(x + 24, 180, f"{d['mistakes']} mistake (limit {d['limit']}) · normal speed", "rv-s"),
+             lambda x: _t(x + 24, 214, "Move 9:", "rv-b"), lambda x: _t(x + 112, 214, "9.d4", "rv-b is-bad rv-strike"),
+             lambda x: _t(x + 170, 214, f"→ 9.{san[16]}", "rv-b is-you"),
+             lambda x: _box(x + 24, 240, 282, 42, "rv-btn", 21), lambda x: _t(x + 165, 267, "Play it again as practice", "rv-b", "middle"),
+             lambda x: _box(x + 24, 294, 282, 42, "rv-btn is-primary", 21), lambda x: _t(x + 165, 321, "Next line ›", "rv-b is-dark", "middle")]
+    b = [_RV_DEFS]
+    b += _rv_phone(190, "DURING THE REVIEW", during) + [_arrow("M540,190 L592,190")] + _rv_phone(610, "AFTER THE REVIEW", after)
+    b += [_t(20, 40 + 24 * k, w, "rv-tag") for k, w in enumerate(("Design ·", "not in", "the app", "yet"))]
+    return _svg(1000, 370, "Design of one review, the first line of day 21. During it the screen names the opening, Ruy Lopez, not "
+                "the line; a wrong move gets one more try. After it the result card names the line, gives the grade, Good, with "
+                "1 mistake under a limit of 2 at normal speed, shows the mistake 9.d4 and the right move 9.h3, and offers Play it "
+                "again as practice and Next line.", b)
+
+
+def _catalog_limits():
+    """Learnable catalog lines by mistake limit (Session Grading record, section 3.2), counted again here."""
+    con = sqlite3.connect(f"file:{CATALOG}?mode=ro", uri=True)
+    rows = con.execute("select l.moves_uci, f.family_side from opening_lines l join opening_families f "
+                       "on f.family_id = l.family_id where l.learnable = 1").fetchall()
+    M = [(len(u.split()) + 1) // 2 if s == "white" else len(u.split()) // 2 for u, s in rows]
+    n1, n2 = sum(ml_engine.mistake_limit(m) == 1 for m in M), sum(ml_engine.mistake_limit(m) == 2 for m in M)
+    assert (len(M), n1, n2, round(100 * n1 / len(M), 1), round(100 * n2 / len(M), 1)) == (1243, 980, 263, 78.8, 21.2)
+    return n1, n2
+
+
+def rv_attempt():
+    """One review, Figure 2: what happens at each of your moves, and the mistake limit by line length."""
+    n1, n2 = _catalog_limits()
+    b = [_RV_DEFS]
+    b += [_box(20, 40, 170, 70), _t(105, 82, "Your move", "rv-h", "middle")]
+    b += [_box(260, 40, 170, 70, "rv-box is-rep"), _t(345, 72, "Right", "rv-b is-rep", "middle"), _t(345, 96, "next move", "rv-s", "middle")]
+    b += [_box(260, 150, 170, 80, "rv-box is-warn"), _t(345, 182, "Wrong", "rv-b is-warn", "middle"),
+          _t(345, 208, "taken back", "rv-s", "middle")]
+    b += [_box(500, 150, 210, 80, "rv-box is-warn"), _t(605, 182, "Retry right", "rv-b", "middle"), _t(605, 208, "1 mistake", "rv-s", "middle")]
+    b += [_box(500, 270, 210, 70, "rv-box is-bad"), _t(605, 300, "Retry wrong", "rv-b is-bad", "middle"),
+          _t(605, 324, "Again: review ends", "rv-s", "middle")]
+    b += [_box(20, 270, 210, 70, "rv-box is-bad"), _t(125, 300, "I don't remember", "rv-b is-bad", "middle"),
+          _t(125, 324, "Again: review ends", "rv-s", "middle")]
+    b += [_arrow("M190,75 L256,75"), _arrow("M150,110 C170,170 210,190 256,190"), _arrow("M430,190 L496,190"),
+          _arrow("M400,230 C420,280 460,305 496,305"), _arrow("M105,110 L105,266")]
+    b += [_t(610, 120, "more mistakes than the limit:", "rv-s", "middle"), _t(610, 140, "Again", "rv-b is-bad", "middle")]
+    b += [_t(760, 60, "Mistake limit", "rv-h"), _t(760, 86, "learnable catalog lines", "rv-s")]
+    tot = n1 + n2
+    for k, (lab, lim, n) in enumerate((("8 moves or fewer", 1, n1), ("9 moves or more", 2, n2))):
+        y = 120 + 110 * k
+        w = 220 * n / tot
+        b += [_t(760, y, lab, "rv-b"), _t(760, y + 26, f"limit {lim} · {n} lines ({100 * n / tot:.1f}%)", "rv-s"),
+              f'<rect class="rv-bar" x="760" y="{y + 40}" width="{w:.0f}" height="18" rx="4"/>']
+    return _svg(1000, 360, f"At each of your moves: right, the review goes on; wrong, it is taken back and you get one more try; "
+                f"a right retry counts as 1 mistake, a wrong retry ends the review as Again, so does I don't remember and so do more "
+                f"mistakes than the limit. Limit 1 for lines of 8 moves or fewer, {n1} lines; limit 2 from 9 moves, {n2} lines.", b)
+
+
+def rv_times():
+    """One review, Figure 3: how the speed of 2851's review on day 21 is measured, move by move."""
+    ex, lines, pc = rv_example()
+    r = lines[2851]["reviews"][0]
+    miss = {m["move"] for m in r["mistakes"]}
+    L, R, T, B = 110, 980, 30, 300
+    top = 6000
+    Y = lambda ms: B - (B - T) * ms / top
+    n = len(r["new_moves"])
+    w = (R - L) / n
+    b = [f'<rect class="rv-band is-due" x="{L}" y="{Y(3500):.0f}" width="{R - L}" height="{Y(1500) - Y(3500):.0f}"/>',
+         _t(R - 8, Y(3500) + 24, "Normal: 1.5 to 3.5 s", "rv-s is-rep", "end")]
+    for ms in (0, 2000, 4000, 6000):
+        b += [f'<line class="lx-grid-l" x1="{L}" x2="{R}" y1="{Y(ms):.0f}" y2="{Y(ms):.0f}"/>',
+              _t(L - 12, Y(ms) + 6, f"{ms / 1000:g} s", "lx-ax", "end")]
+    timed = []
+    for k, (mv, ms) in enumerate(zip(r["new_moves"], r["times_ms"])):
+        x = L + w * k + 6
+        if mv in miss:
+            b += [f'<rect class="rv-tbar is-miss" x="{x:.0f}" y="{Y(1200):.0f}" width="{w - 12:.0f}" height="{B - Y(1200):.0f}" rx="4"/>',
+                  _t(x + (w - 12) / 2, Y(1200) - 10, "mistake", "rv-s is-bad", "middle")]
+        elif k == 0:
+            b += [f'<rect class="rv-tbar is-skip" x="{x:.0f}" y="{Y(ms):.0f}" width="{w - 12:.0f}" height="{B - Y(ms):.0f}" rx="4"/>',
+                  _t(x + (w - 12) / 2, Y(ms) - 10, "not timed", "rv-s", "start")]
+        else:
+            timed.append(ms)
+            b.append(f'<rect class="rv-tbar" x="{x:.0f}" y="{Y(ms):.0f}" width="{w - 12:.0f}" height="{B - Y(ms):.0f}" rx="4"/>')
+        b.append(_t(x + (w - 12) / 2, B + 26, mv, "lx-ax", "middle"))
+    mean = sum(timed) / len(timed)
+    b += [f'<line class="rv-mean" x1="{L}" x2="{R}" y1="{Y(mean):.1f}" y2="{Y(mean):.1f}"/>',
+          _t(L + w * 2.2, Y(mean) - 12, f"mean of {len(timed)} timed moves: {round(mean):,} ms", "rv-b is-you"),
+          _t((L + R) / 2, B + 58, "your move in the Yugoslav System, day 21", "lx-ax-title", "middle")]
+    assert (len(timed), round(mean), r["times_ms"][0], min(timed), max(timed)) == (12, 2417, 5000, 2100, 2700)
+    assert r["details"]["band"] == "normal"
+    return _svg(1000, 370, "The speed of the Yugoslav System's review on day 21. Move 1 took 5 seconds and is not timed; move 9 "
+                "was a mistake and is not timed; the other 12 moves took 2.1 to 2.7 seconds, a mean of 2,417 ms, inside the Normal "
+                "band of 1.5 to 3.5 seconds.", b)
+
+
+RV_BANDS = ["Fast", "Normal", "Slow", "Very slow"]
+RV_ROW_LABELS = [["No mistakes"], ["1 mistake,", "line of 9+ moves"], ["At the line's limit"], ["Over the limit,", "2nd miss, gave up"]]
+RV_GRADE_ROWS = [("No mistakes", ["Easy", "Good", "Good", "Hard"]),
+                 ("1 mistake, line of 9+", ["Good", "Good", "Hard", "Hard"]),
+                 ("At the line's limit", ["Hard", "Hard", "Hard", "Hard"]),
+                 ("Over it, 2nd miss, gave up", ["Again", "Again", "Again", "Again"])]
+
+
+def rv_grades():
+    """One review, Figure 3: the grade from mistakes and speed, with the example's reviews placed in it."""
+    ex, lines, pc = rv_example()
+    # the table is the Session Grading rule: check every cell against the app's grading function
+    ms = {"Fast": 1000, "Normal": 2500, "Slow": 5000, "Very slow": 9000}
+    for (row, grades) in RV_GRADE_ROWS[:3]:
+        for band, g in zip(RV_BANDS, grades):
+            M = 10 if row.startswith("1 mistake") or row.startswith("At") else 6
+            k = {"No mistakes": 0, "1 mistake, line of 9+": 1, "At the line's limit": ml_engine.mistake_limit(M)}[row]
+            att = [{"move_index": 1, "is_correct": True, "response_time_ms": 900}]
+            for i in range(2, M + 1):
+                if i - 1 <= k:
+                    att.append({"move_index": i, "is_correct": False, "response_time_ms": 0})
+                att.append({"move_index": i, "is_correct": True, "response_time_ms": ms[band]})
+            assert ml_engine.MLEngine.grade_details(att, M)["grade"] == g, (row, band)
+    for band in RV_BANDS:  # at the limit on a short line: 1 mistake on 6 moves
+        att = [{"move_index": 1, "is_correct": True, "response_time_ms": 900},
+               {"move_index": 2, "is_correct": False, "response_time_ms": 0}]
+        att += [{"move_index": i, "is_correct": True, "response_time_ms": ms[band]} for i in range(2, 7)]
+        assert ml_engine.MLEngine.grade_details(att, 6)["grade"] == "Hard", band
+    L, T, CW, RH = 250, 70, 180, 72
+    b = [_t(20, T - 22, "Mistakes", "rv-s")]
+    for j, band in enumerate(RV_BANDS):
+        b.append(_t(L + CW * j + CW / 2, T - 22, band, "rv-b", "middle"))
+    b.append(_t(L + CW * 2, T - 46, "mean time a move: under 1.5 s · up to 3.5 s · up to 8 s · over 8 s", "rv-s", "middle"))
+    for i, (row, grades) in enumerate(RV_GRADE_ROWS):
+        y = T + RH * i
+        lab = RV_ROW_LABELS[i]
+        b += [_t(20, y + 43 - 11 * (len(lab) - 1) + 24 * j, part, "rv-b") for j, part in enumerate(lab)]
+        for j, g in enumerate(grades):
+            b += [_box(L + CW * j + 4, y + 4, CW - 8, RH - 8, f"rv-cell is-{g.lower()}", 8),
+                  _t(L + CW * j + CW / 2, y + 50, g, f"rv-b is-{g.lower()}", "middle")]
+    # the example's reviews: 1005 and 1008 no mistakes at normal pace; 2851 1 mistake at normal pace; 2854 none, normal
+    marks = {(0, 1): [], (1, 1): []}
+    for lid in (1005, 1008, 2854, 2851):
+        d = lines[lid]["reviews"][0]["details"]
+        assert d["band"] == "normal" and d["grade"] == "Good"
+        marks[(min(d["mistakes"], 1), 1)].append(str(lid))
+    assert marks == {(0, 1): ["1005", "1008", "2854"], (1, 1): ["2851"]}
+    # timed moves: every newly played move but the first, without the mistaken ones (Session Grading, section 3.3)
+    timed = {}
+    for lid in (1005, 1008, 2851, 2854):
+        r = lines[lid]["reviews"][0]
+        miss = {m["move"] for m in r["mistakes"]}
+        t = [ms for n, ms in zip(r["new_moves"][1:], r["times_ms"][1:]) if n not in miss]
+        timed[lid] = (len(t), round(sum(t) / len(t)) if t else None)
+        assert timed[lid][1] == r["details"]["mean_ms"], lid
+    assert timed == {1005: (4, 2300), 1008: (0, None), 2851: (12, 2417), 2854: (4, 2050)}
+    for (i, j), ids in marks.items():
+        b.append(_t(L + CW * j + CW / 2, T + RH * i + 26, " ".join(ids), "rv-mark", "middle"))
+    return _svg(1000, T + RH * 4 + 8, "The grade from mistakes and the mean time of your right first tries: no mistakes is Easy when "
+                "fast, Good at normal or slow pace, Hard when very slow; 1 mistake on a line of 9 moves or more is Good when fast or "
+                "normal, else Hard; reaching the limit is Hard; over it, a second miss or I don't remember is Again. The example's "
+                "reviews 1005, 1008 and 2854 are Good with no mistakes, 2851 Good with 1 mistake.", b)
+
+
+# ---------------------------------------------------------------- reviewing an opening
+
+def rv_order():
+    """Reviewing an opening, Figure 1: which opening and which line come first, on day 19 and day 21."""
+    ex, lines, pc = rv_example()
+    b = []
+    for k, d in enumerate(ex["days"]):
+        x0 = 20 + 495 * k
+        st = {int(i): v for i, v in d["status"].items()}
+        b.append(_t(x0, 28, f"Day {d['day']}", "rv-h"))
+        y = 44
+        nm = lambda lid: lines[lid]["short"] if len(lines[lid]["short"]) <= 22 else lines[lid]["short"].rsplit(", ", 1)[1]
+        for name in [d["opening"]] + [n for n in ex["walk"] if n != d["opening"]]:
+            due = d["line_order"] if name == d["opening"] else []
+            rows = [(lid, True) for lid in due] + [(lid, False) for lid in ex["walk"][name] if lid not in due]
+            h = 40 + 32 * len(rows)
+            b.append(_box(x0, y, 470, h, "rv-box is-rep" if due else "rv-box", 12))
+            b += [_t(x0 + 18, y + 28, name, "rv-b"),
+                  _t(x0 + 452, y + 28, f"{len(due)} due lines" if due else "nothing due", "rv-s is-rep" if due else "rv-s", "end")]
+            for r, (lid, is_due) in enumerate(rows):
+                yy = y + 60 + 32 * r
+                s = st[lid]
+                if is_due:
+                    b += [f'<circle class="rv-dot is-due" cx="{x0 + 32}" cy="{yy - 6}" r="12"/>',
+                          _t(x0 + 32, yy, r + 1, "rv-n", "middle"), _t(x0 + 56, yy, nm(lid), "rv-b"),
+                          _t(x0 + 452, yy, _rv_pct(s["pass"]), "rv-b is-rep", "end")]
+                elif s["to_relearn"]:
+                    b += [_t(x0 + 56, yy, nm(lid), "rv-s"), _t(x0 + 452, yy, "to relearn", "rv-s is-warn", "end")]
+                else:
+                    b += [_t(x0 + 56, yy, nm(lid), "rv-s"), _t(x0 + 452, yy, f"{_rv_pct(s['pass'])} · day {s['next_day']}", "rv-s", "end")]
+            y += h + 12
+    return _svg(1000, 360, "Day 19: the Alekhine Defense has 2 due lines, Modern, Flohr and Modern, Vitolins Attack, both at 90.2%, "
+                "so the walk order puts the Flohr first; the Ruy Lopez has nothing due. Day 21: the Ruy Lopez has 2 due lines, the "
+                "Yugoslav System at 89.0% first and the Panov System at 89.8% second; the Alekhine Defense has nothing due; the "
+                "Exchange, Karpov is to relearn on both days.", b)
+
+
+def rv_session():
+    """Reviewing an opening, Figure 2: day 21, your moves in the two lines; the second line starts at the mistake."""
+    ex, lines, pc = rv_example()
+    o = lines[2851]["o"]
+    b = []
+    order = ex["days"][1]["line_order"]
+    for k, lid in enumerate(order):
+        l, rv = o.lines[lid], lines[lid]["reviews"][0]
+        own = [i for i in range(len(l["san"])) if o.own_turn(i)]
+        miss = {m["move"] for m in rv["mistakes"]}
+        y = 92 + 150 * k
+        b += [_t(20, y - 50, f"{k + 1} · {lines[lid]['short']}", "rv-b"),
+              _t(980, y - 50, f"{rv['grade']}, starts at move {rv['start_move']}", "rv-b is-rep", "end")]
+        for n, i in enumerate(own, start=1):
+            x = 40 + 66 * (n - 1)
+            skipped = n < rv["start_move"]
+            cls = "is-skip" if skipped else ("is-miss" if n in miss else "is-play")
+            b += [f'<circle class="rv-mv {cls}" cx="{x}" cy="{y}" r="24"/>', _t(x, y + 7, n, f"rv-mvn {cls}", "middle"),
+                  _t(x, y + 48, l["san"][i], "rv-mvs", "middle")]
+            if n in miss:
+                b.append(_t(x, y - 32, "✗ 9.d4, retry right", "rv-s is-bad", "middle"))
+    shared = 12
+    xs = 40 + 66 * (shared - 1) + 33
+    b += [f'<line class="rv-split" x1="{xs}" x2="{xs}" y1="{y0 - 30}" y2="{y0 + 56}"/>' for y0 in (92, 242)]
+    b.append(_t(xs - 8, 338, "the lines share moves 1 to 12", "rv-s", "end"))
+    assert [lines[lid]["reviews"][0]["start_move"] for lid in order] == [1, 9]
+    return _svg(1000, 350, "Day 21, the Ruy Lopez. Line 1, the Yugoslav System, plays your 14 moves from move 1; move 9 was a "
+                "mistake, 9.d4, then a right retry. Line 2, the Panov System, shares your moves 1 to 12 with it and starts at move 9, "
+                "the first shared move not played cleanly; both are graded Good.", b)
+
+
+def rv_when():
+    """Reviewing an opening, Figure 3: when 2851 is reviewed next changes its next due day; a same-day review changes nothing."""
+    ex, lines, pc = rv_example()
+    alt = ex["alternatives_2851"]
+    assert [(a["when"], a["day"], a["next_day"], round(a["stability_after"], 1)) for a in alt] == \
+        [("same day", 21, 33, 123.9), ("early", 27, 41, 149.4), ("on time", 33, 49, 173.7)]
+    assert alt[0]["stability_after"] == alt[0]["stability_before"]  # w17 = 0: a same-day pass changes nothing
+    assert [_rv_pct(a["pass_before"]) for a in alt] == ["99.7%", "94.6%", "89.8%"] and alt[0]["hours_later"] == 8
+    L, R, D0, D1 = 350, 880, 20, 50
+    X = lambda d: L + (R - L) * (d - D0) / (D1 - D0)
+    b = [_RV_DEFS]
+    for d in range(D0, D1 + 1, 5):
+        b += [f'<line class="lx-grid-l" x1="{X(d):.0f}" x2="{X(d):.0f}" y1="40" y2="300"/>', _t(X(d), 326, d, "lx-ax", "middle")]
+    b.append(_t((L + R) / 2, 356, "day", "lx-ax-title", "middle"))
+    labels = {"same day": "Same day, 8 hours later", "early": "Early, on day 27", "on time": "On its due day, 33"}
+    for k, a in enumerate(alt):
+        y = 80 + 80 * k
+        t = a["day"] + a["hours_later"] / 24
+        b += [_t(20, y - 4, f'{labels[a["when"]]} · {_rv_pct(a["pass_before"])}', "rv-b"),
+              _t(20, y + 22, f"stability {a['stability_before']:.1f} → {a['stability_after']:.1f} days", "rv-s"),
+              f'<circle class="rv-dot is-rev" cx="{X(t):.1f}" cy="{y}" r="9"/>',
+              _arrow(f"M{X(t) + 12:.1f},{y} L{X(a['next_day']) - 12:.1f},{y}", "rv-arr is-rep"),
+              f'<circle class="rv-dot is-due" cx="{X(a["next_day"]):.1f}" cy="{y}" r="9"/>',
+              _t(X(a["next_day"]) + 16, y + 6, f"due day {a['next_day']}", "rv-b is-rep")]
+    return _svg(1000, 370, "The Yugoslav System after its review on day 21, due on day 33. Reviewed again the same day, 8 hours later, at a pass "
+                "chance of 99.7%: stability stays 123.9 days and it is still due on day 33. Reviewed early on day 27, at 94.6%: "
+                "stability 149.4 days, due day 41. Reviewed on day 33, at 89.8%: stability 173.7 days, due day 49. Every "
+                "alternative graded Good.", b)
+
+
+# ---------------------------------------------------------------- a line you keep forgetting
+
+def rv_karpov():
+    """A line you keep forgetting, Figure 1: the Exchange, Karpov, from its first review to day 19."""
+    rex, rlines = rep_example()
+    k = rlines[985]
+    model = types.SimpleNamespace(decay=float(rex["weights"][20]))
+    pcK = lambda s, t: ml_engine.p_pass(ml_engine.MLEngine.recall_after(model, s, t), k["moves"])
+    rv = k["reviews"]
+    T = rex["today"]
+    L, R, Tp, B = 90, 960, 36, 290
+    X = lambda d: L + (R - L) * d / T
+    Y = lambda q: B - (B - Tp) * q
+    b = []
+    for q, lab in [(1, "100%"), (0.5, "50%"), (0, "0%")]:
+        b += [f'<line class="lx-grid-l" x1="{L}" x2="{R}" y1="{Y(q):.0f}" y2="{Y(q):.0f}"/>', _t(L - 10, Y(q) + 6, lab, "lx-ax", "end")]
+    b += [f'<line class="lx-mem-target" x1="{L}" x2="{R}" y1="{Y(0.9):.0f}" y2="{Y(0.9):.0f}"/>', _t(L - 10, Y(0.9) + 6, "90%", "lx-ax is-target", "end")]
+    paused = rv[-1]["day"]
+    b.append(f'<rect class="rv-band is-relearn" x="{X(paused):.0f}" y="{Tp}" width="{X(T) - X(paused):.0f}" height="{B - Tp}"/>')
+    b += [_t(X(T) - 10, Tp + 56, "To relearn:", "rv-b is-warn", "end"), _t(X(T) - 10, Tp + 80, "reviews paused", "rv-b is-warn", "end")]
+    pts = []
+    for a, nxt in zip(rv, rv[1:] + [None]):
+        end = nxt["day"] if nxt else T
+        pts += [f"{X(a['day'] + (end - a['day']) * j / 40):.1f},{Y(pcK(a['stability'], (end - a['day']) * j / 40)):.1f}" for j in range(41)]
+    b.append(f'<polyline class="rv-curve" points="{" ".join(pts)}"/>')
+    for a in rv:
+        cls = "is-again" if a["grade"] == "Again" else "is-rev"
+        b.append(f'<circle class="rv-dot {cls}" cx="{X(a["day"]):.1f}" cy="{Y(1):.1f}" r="9"/>')
+        b.append(_t(X(a["day"]), B + 28, a["day"], "lx-ax", "middle"))
+    b.append(_t(X(T), B + 28, T, "lx-ax", "middle"))
+    b += [_t((L + R) / 2, B + 60, "day", "lx-ax-title", "middle"),
+          _t(X(T) - 6, Y(k["pass_today"]) + 34, f"day {T}: {_rv_pct(k['pass_today'])}", "rv-b is-warn", "end"),
+          _t(X(4), Y(1) - 18, "5 reviews passed", "rv-s is-rep", "middle"), _t(X(12.5), Y(1) - 18, "2 failed", "rv-s is-bad", "middle")]
+    assert [(a["day"], a["grade"]) for a in rv] == [(0, "Good"), (1, "Good"), (2, "Good"), (4, "Good"), (7, "Good"), (12, "Again"), (13, "Again")]
+    assert _rv_pct(k["pass_today"]) == "20.3%" and k["to_relearn"] and k["moves"] == 10
+    assert [(round(a["stability"], 1), a["next_day"]) for a in rv] ==         [(2.2, 1), (7.2, 2), (12.4, 4), (22.1, 7), (36.2, 12), (2.2, 13), (0.7, 14)]
+    return _svg(1000, 370, "The Exchange, Karpov, 10 moves: reviews passed on days 0, 1, 2, 4 and 7, then failed on days 12 and 13, "
+                "two in a row; from day 13 it is under To relearn and its reviews pause; its pass chance falls to 20.3% on day 19.", b)
+
+
+def rv_relearn():
+    """A line you keep forgetting, Figure 2: the two ways to relearn a line."""
+    b = [_RV_DEFS, _t(20, 34, "After 2 failed reviews in a row", "rv-h is-warn"), _t(20, 214, "When you choose to relearn", "rv-h")]
+    steps = [("To relearn", "reviews paused"), ("Study session", "show, help, alone"), ("Recorded", "fail count back to 0"),
+             ("Back in Repeating", "planned as a new line")]
+    for k, (h, s) in enumerate(steps):
+        x = 20 + 245 * k
+        b += [_box(x, 52, 215, 84, "rv-box is-rep" if k == 3 else ("rv-box is-warn" if k == 0 else "rv-box")),
+              _t(x + 107, 88, h, "rv-b", "middle"), _t(x + 107, 116, s, "rv-s", "middle")]
+        if k:
+            b.append(_arrow(f"M{x - 28},94 L{x - 4},94"))
+    own = [("Any learned line", "Relearn in its menu"), ("Same study session", "show, help, alone"), ("Nothing recorded", "date, memory unchanged")]
+    for k, (h, s) in enumerate(own):
+        x = 20 + 245 * k
+        b += [_box(x, 232, 215, 84), _t(x + 107, 268, h, "rv-b", "middle"), _t(x + 107, 296, s, "rv-s", "middle")]
+        if k:
+            b.append(_arrow(f"M{x - 28},274 L{x - 4},274"))
+    b += [_box(755, 232, 225, 84, "rv-box is-todo"), _t(867, 268, "Open:", "rv-b is-todo", "middle"),
+          _t(867, 296, "memory kept or fresh?", "rv-s", "middle")]
+    return _svg(1000, 330, "Two ways to relearn. After 2 failed reviews in a row: To relearn, reviews paused; one study session; "
+                "recorded, the count of failed reviews back to 0; back in Repeating, the next review planned like a new line's. When "
+                "you choose: any learned line, the same session, nothing recorded, due date and memory unchanged. Open: whether a "
+                "forced relearn keeps the line's memory or starts fresh.", b)
+
+
+# ---------------------------------------------------------------- the calendar
+
+def rv_calendar():
+    """The calendar, Figure 2: each opening's review date and forgetting date after day 21 (design)."""
+    ex, lines, pc = rv_example()
+    L, R, D0, D1 = 260, 960, 20, 100
+    X = lambda d: L + (R - L) * (d - D0) / (D1 - D0)
+    b = []
+    for d in range(D0, D1 + 1, 10):
+        b += [f'<line class="lx-grid-l" x1="{X(d):.0f}" x2="{X(d):.0f}" y1="50" y2="250"/>', _t(X(d), 276, d, "lx-ax", "middle")]
+    b += [_t((L + R) / 2, 306, "day", "lx-ax-title", "middle"), _t(20, 30, "Design · not in the app yet", "rv-tag")]
+    for k, (name, cal) in enumerate(ex["calendar"].items()):
+        mine = [l for l in lines.values() if l["opening"] == name and not l["to_relearn"]]
+        rev = min(mine, key=lambda l: (l["next_day"], l["line_id"]))
+        fog = min(mine, key=lambda l: (l["forget_day"], l["line_id"]))
+        assert (rev["next_day"], fog["forget_day"]) == (cal["review_day"], cal["forget_day"])
+        y = 100 + 100 * k
+        b += [_t(20, y + 6, name, "rv-b"), f'<line class="rv-span" x1="{X(cal["review_day"]):.0f}" x2="{X(cal["forget_day"]):.0f}" y1="{y}" y2="{y}"/>',
+              f'<circle class="rv-dot is-due" cx="{X(cal["review_day"]):.0f}" cy="{y}" r="11"/>',
+              f'<circle class="rv-dot is-forget" cx="{X(cal["forget_day"]):.0f}" cy="{y}" r="11"/>',
+              _t(X(cal["review_day"]), y - 22, f"review: day {cal['review_day']}", "rv-b is-rep", "middle"),
+              _t(X(cal["forget_day"]), y - 22, f"forgetting: day {cal['forget_day']}", "rv-b is-warn", "middle"),
+              _t(X(cal["review_day"]), y + 36, rev["short"], "rv-s", "middle")]
+    return _svg(1000, 320, "Calendar after day 21. Alekhine Defense: review day 27 and forgetting day 94, both from the Exchange, "
+                "Voronezh. Ruy Lopez: review day 33 and forgetting day 94, both from the Yugoslav System.", b)
+
+
+def rv_gaps():
+    """The calendar, Figure 3: every line's review date and forgetting date; the gap between them."""
+    ex, lines, pc = rv_example()
+    L, R, D0, D1 = 330, 960, 20, 250
+    X = lambda d: L + (R - L) * (d - D0) / (D1 - D0)
+    rows = sorted((l for l in lines.values() if not l["to_relearn"]), key=lambda l: (l["next_day"], l["line_id"]))
+    b = []
+    for d in range(50, D1 + 1, 50):
+        b += [f'<line class="lx-grid-l" x1="{X(d):.0f}" x2="{X(d):.0f}" y1="30" y2="{40 + 56 * len(rows)}"/>',
+              _t(X(d), 66 + 56 * len(rows), d, "lx-ax", "middle")]
+    for k, l in enumerate(rows):
+        y = 56 + 56 * k
+        gap = l["forget_day"] - l["next_day"]
+        nm = l["short"] if len(l["short"]) <= 22 else l["short"].rsplit(", ", 1)[1]
+        b += [_t(20, y + 6, f"{l['line_id']} {nm}", "rv-b"),
+              f'<line class="rv-span" x1="{X(l["next_day"]):.0f}" x2="{X(l["forget_day"]):.0f}" y1="{y}" y2="{y}"/>',
+              f'<circle class="rv-dot is-due" cx="{X(l["next_day"]):.0f}" cy="{y}" r="9"/>',
+              f'<circle class="rv-dot is-forget" cx="{X(l["forget_day"]):.0f}" cy="{y}" r="9"/>',
+              _t((X(l["next_day"]) + X(l["forget_day"])) / 2, y - 12, f"{gap} days", "rv-s", "middle")]
+    b.append(_t((L + R) / 2, 96 + 56 * len(rows), "day", "lx-ax-title", "middle"))
+    gaps = [(l["line_id"], l["forget_day"] - l["next_day"]) for l in rows]
+    assert gaps == [(986, 67), (2851, 61), (2854, 68), (1005, 199), (1008, 199)]
+    assert [(l["line_id"], l["moves"], l["history"][-1]["day"], round(l["stability_now"], 1)) for l in rows] ==         [(986, 8, 15, 71.3), (2851, 14, 21, 123.9), (2854, 13, 21, 123.9), (1005, 5, 19, 85.7), (1008, 5, 19, 85.7)]
+    l = lines[2851]
+    assert [round(100 * pc(l, l["stability_now"], d - 21), 2) for d in (93, 94)] == [60.27, 59.95]
+    return _svg(1000, 110 + 56 * len(rows), "Each line's review date and forgetting date after day 21: 986, day 27 to 94, 67 days; "
+                "2851, day 33 to 94, 61 days; 2854, day 34 to 102, 68 days; 1005 and 1008, day 44 to 243, 199 days.", b)
+
+
 # ---------------------------------------------------------------- page regions
 
 FIGS = {"alekhine-explorer": alekhine_explorer, "batch-count": batch_count, "main-line-rule": main_line_rule, "caro-walk": caro_walk,
@@ -1835,17 +2510,24 @@ FIGS = {"alekhine-explorer": alekhine_explorer, "batch-count": batch_count, "mai
              "learning-loop": learning_loop, "student-timeline": student_timeline,
              "study-start": study_start, "board-show": board_show, "board-fade": board_fade, "study-back": study_back,
              "study-wrong": study_wrong, "line-order": line_order, "study-saved": study_saved,
-             "rep-home": rep_home, "rep-card": rep_card_parts, "rep-opening": rep_opening, "rep-relearn": rep_relearn}
+             "rep-home": rep_home, "rep-card": rep_card_parts, "rep-opening": rep_opening, "rep-relearn": rep_relearn,
+             "rv-loop": rv_loop, "rv-length": rv_length, "rv-built": rv_built, "rv-values": rv_values,
+             "rv-review": rv_review, "rv-attempt": rv_attempt, "rv-times": rv_times, "rv-grades": rv_grades,
+             "rv-order": rv_order, "rv-session": rv_session, "rv-when": rv_when,
+             "rv-karpov": rv_karpov, "rv-relearn": rv_relearn,
+             "rv-due-forget": rv_due_forget, "rv-calendar": rv_calendar, "rv-gaps": rv_gaps}
 REGION = re.compile(r"(<!-- fig:([a-z0-9-]+) -->)(.*?)(<!-- /fig -->)", re.S)
 
 
 def page_text(current):
+    _RV_IDS[0] = 0
     return REGION.sub(lambda m: m.group(1) + FIGS[m.group(2)]() + m.group(4), current)
 
 
 def outputs():
     check_walks()
     rep_example()
+    rv_example()
     files = {}
     for name in PAGES:
         path = TOPICS / name / "index.md"

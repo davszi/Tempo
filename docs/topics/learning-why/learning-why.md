@@ -25,8 +25,9 @@ stay in force until the work lands.
   2026-11-30 to 2026-12-07; each item's agreement is dated in the record that
   holds it.
 - The acceptance covers Learning: R1 to R17 and R24 to R27, and the
-  decisions of 2026-12-09 in these records. Repeating (R18 to R23) stays in
-  the plan; its grading rule is decided and implemented under the
+  decisions of 2026-12-09 in these records. Repeating (R18 to R23, R28, R29) was
+  accepted on 2026-12-14 and is specified in the
+  five Repeating records starting at the [Repeating overview](../repeating-redesign/repeating-redesign.md); its grading rule is decided and implemented under the
   [Session Grading record](../session-grading/session-grading.md#1-scope-and-status).
 - Implementation is owned by the plan's workstreams
   ([section 3](../../open/learning-repeating-redesign.md#3-workstreams)); none

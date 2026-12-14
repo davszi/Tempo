@@ -1,0 +1,750 @@
+{
+ "weights_file": "backend/fitted_global.csv",
+ "weights": [
+  0.212,
+  1.2931,
+  2.231371,
+  14.557158,
+  1.350391,
+  0.150116,
+  2.993027,
+  0.001,
+  0.080296,
+  0.082268,
+  3.5,
+  5.0,
+  0.001,
+  0.094695,
+  3.736694,
+  0.761342,
+  1.891284,
+  0.0,
+  2.0,
+  0.637647,
+  0.117834
+ ],
+ "fuzz": false,
+ "target_pass": 0.9,
+ "forget_pass": 0.6,
+ "retry_chance": 0.5,
+ "walk": {
+  "Alekhine Defense": [
+   1005,
+   1008,
+   986,
+   985
+  ],
+  "Ruy Lopez": [
+   2854,
+   2851
+  ]
+ },
+ "days": [
+  {
+   "day": 19,
+   "status": {
+    "1005": {
+     "pass": 0.9023703145146852,
+     "next_day": 19,
+     "due": true,
+     "to_relearn": false
+    },
+    "1008": {
+     "pass": 0.9023703145146852,
+     "next_day": 19,
+     "due": true,
+     "to_relearn": false
+    },
+    "986": {
+     "pass": 0.9634292678642136,
+     "next_day": 27,
+     "due": false,
+     "to_relearn": false
+    },
+    "985": {
+     "pass": 0.20278933100301896,
+     "next_day": 14,
+     "due": false,
+     "to_relearn": true
+    },
+    "2854": {
+     "pass": 0.9182043781899241,
+     "next_day": 21,
+     "due": false,
+     "to_relearn": false
+    },
+    "2851": {
+     "pass": 0.9121833831079735,
+     "next_day": 20,
+     "due": false,
+     "to_relearn": false
+    }
+   },
+   "opening_order": [
+    "Alekhine Defense"
+   ],
+   "opening": "Alekhine Defense",
+   "line_order": [
+    1005,
+    1008
+   ]
+  },
+  {
+   "day": 21,
+   "status": {
+    "1005": {
+     "pass": 0.9902513634882263,
+     "next_day": 44,
+     "due": false,
+     "to_relearn": false
+    },
+    "1008": {
+     "pass": 0.9902513634882263,
+     "next_day": 44,
+     "due": false,
+     "to_relearn": false
+    },
+    "986": {
+     "pass": 0.9463120858680493,
+     "next_day": 27,
+     "due": false,
+     "to_relearn": false
+    },
+    "985": {
+     "pass": 0.16853688355623564,
+     "next_day": 14,
+     "due": false,
+     "to_relearn": true
+    },
+    "2854": {
+     "pass": 0.8976046939191952,
+     "next_day": 21,
+     "due": true,
+     "to_relearn": false
+    },
+    "2851": {
+     "pass": 0.8901508155363437,
+     "next_day": 20,
+     "due": true,
+     "to_relearn": false
+    }
+   },
+   "opening_order": [
+    "Ruy Lopez"
+   ],
+   "opening": "Ruy Lopez",
+   "line_order": [
+    2851,
+    2854
+   ]
+  }
+ ],
+ "end_day": 21,
+ "alternatives_2851": [
+  {
+   "when": "same day",
+   "day": 21,
+   "hours_later": 8,
+   "pass_before": 0.996805426326652,
+   "stability_before": 123.93338573001749,
+   "stability_after": 123.93338573001749,
+   "next_day": 33
+  },
+  {
+   "when": "early",
+   "day": 27,
+   "hours_later": 0,
+   "pass_before": 0.9458281748082721,
+   "stability_before": 123.93338573001749,
+   "stability_after": 149.3810960920899,
+   "next_day": 41
+  },
+  {
+   "when": "on time",
+   "day": 33,
+   "hours_later": 0,
+   "pass_before": 0.8978324964595442,
+   "stability_before": 123.93338573001749,
+   "stability_after": 173.6753995939359,
+   "next_day": 49
+  }
+ ],
+ "lines": {
+  "1005": {
+   "opening": "Alekhine Defense",
+   "line_id": 1005,
+   "moves": 5,
+   "uci": [
+    "e2e4",
+    "g8f6",
+    "e4e5",
+    "f6d5",
+    "d2d4",
+    "d7d6",
+    "g1f3",
+    "c8g4",
+    "f1e2",
+    "c7c6"
+   ],
+   "history": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "next_day": 3
+    },
+    {
+     "day": 3,
+     "grade": "Good",
+     "next_day": 8
+    },
+    {
+     "day": 8,
+     "grade": "Good",
+     "next_day": 19
+    },
+    {
+     "day": 19,
+     "grade": "Good",
+     "next_day": 44
+    }
+   ],
+   "to_relearn": false,
+   "reviews": [
+    {
+     "day": 19,
+     "pass_before": 0.9023703145146852,
+     "start_move": 1,
+     "new_moves": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "mistakes": [],
+     "times_ms": [
+      4000,
+      2200,
+      2600,
+      2400,
+      2000
+     ],
+     "details": {
+      "grade": "Good",
+      "ended": "finished",
+      "moves": 5,
+      "mistakes": 0,
+      "limit": 1,
+      "mean_ms": 2300,
+      "band": "normal"
+     },
+     "grade": "Good",
+     "stability": 85.73446934800783,
+     "difficulty": 1.0,
+     "next_day": 44
+    }
+   ],
+   "last_day": 19,
+   "stability_now": 85.73446934800783,
+   "next_day": 44,
+   "forget_day": 243,
+   "pass_at_next": 0.8988433905627533,
+   "pass_at_forget": 0.5993442623326162
+  },
+  "1008": {
+   "opening": "Alekhine Defense",
+   "line_id": 1008,
+   "moves": 5,
+   "uci": [
+    "e2e4",
+    "g8f6",
+    "e4e5",
+    "f6d5",
+    "d2d4",
+    "d7d6",
+    "g1f3",
+    "c8g4",
+    "c2c4",
+    "d5b6"
+   ],
+   "history": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "next_day": 3
+    },
+    {
+     "day": 3,
+     "grade": "Good",
+     "next_day": 8
+    },
+    {
+     "day": 8,
+     "grade": "Good",
+     "next_day": 19
+    },
+    {
+     "day": 19,
+     "grade": "Good",
+     "next_day": 44
+    }
+   ],
+   "to_relearn": false,
+   "reviews": [
+    {
+     "day": 19,
+     "pass_before": 0.9023703145146852,
+     "start_move": 5,
+     "new_moves": [
+      5
+     ],
+     "mistakes": [],
+     "times_ms": [
+      3000
+     ],
+     "details": {
+      "grade": "Good",
+      "ended": "finished",
+      "moves": 5,
+      "mistakes": 0,
+      "limit": 1,
+      "mean_ms": null,
+      "band": "normal"
+     },
+     "grade": "Good",
+     "stability": 85.73446934800783,
+     "difficulty": 1.0,
+     "next_day": 44
+    }
+   ],
+   "last_day": 19,
+   "stability_now": 85.73446934800783,
+   "next_day": 44,
+   "forget_day": 243,
+   "pass_at_next": 0.8988433905627533,
+   "pass_at_forget": 0.5993442623326162
+  },
+  "986": {
+   "opening": "Alekhine Defense",
+   "line_id": 986,
+   "moves": 8,
+   "uci": [
+    "e2e4",
+    "g8f6",
+    "e4e5",
+    "f6d5",
+    "d2d4",
+    "d7d6",
+    "c2c4",
+    "d5b6",
+    "e5d6",
+    "c7d6",
+    "b1c3",
+    "g7g6",
+    "c1e3",
+    "f8g7",
+    "a1c1",
+    "e8g8"
+   ],
+   "history": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "next_day": 4
+    },
+    {
+     "day": 4,
+     "grade": "Good",
+     "next_day": 8
+    },
+    {
+     "day": 8,
+     "grade": "Good",
+     "next_day": 15
+    },
+    {
+     "day": 15,
+     "grade": "Good",
+     "next_day": 27
+    }
+   ],
+   "to_relearn": false,
+   "reviews": [],
+   "last_day": 15,
+   "stability_now": 71.27032228997263,
+   "next_day": 27,
+   "forget_day": 94,
+   "pass_at_next": 0.8990761769617298,
+   "pass_at_forget": 0.5996727675885782
+  },
+  "985": {
+   "opening": "Alekhine Defense",
+   "line_id": 985,
+   "moves": 10,
+   "uci": [
+    "e2e4",
+    "g8f6",
+    "e4e5",
+    "f6d5",
+    "d2d4",
+    "d7d6",
+    "c2c4",
+    "d5b6",
+    "e5d6",
+    "c7d6",
+    "b1c3",
+    "g7g6",
+    "h2h3",
+    "f8g7",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "b8c6",
+    "e1g1",
+    "c8f5"
+   ],
+   "history": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "next_day": 4
+    },
+    {
+     "day": 4,
+     "grade": "Good",
+     "next_day": 7
+    },
+    {
+     "day": 7,
+     "grade": "Good",
+     "next_day": 12
+    },
+    {
+     "day": 12,
+     "grade": "Again",
+     "next_day": 13
+    },
+    {
+     "day": 13,
+     "grade": "Again",
+     "next_day": 14
+    }
+   ],
+   "to_relearn": true,
+   "reviews": [],
+   "last_day": 13,
+   "stability_now": 0.7226158316426964,
+   "next_day": 14,
+   "forget_day": 14,
+   "pass_at_next": 0.5222669276946884,
+   "pass_at_forget": 0.5222669276946884
+  },
+  "2854": {
+   "opening": "Ruy Lopez",
+   "line_id": 2854,
+   "moves": 13,
+   "uci": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1b5",
+    "a7a6",
+    "b5a4",
+    "g8f6",
+    "e1g1",
+    "f8e7",
+    "f1e1",
+    "b7b5",
+    "a4b3",
+    "d7d6",
+    "c2c3",
+    "e8g8",
+    "h2h3",
+    "c6a5",
+    "b3c2",
+    "c7c5",
+    "d2d4",
+    "d8c7",
+    "b1d2",
+    "c5d4",
+    "c3d4"
+   ],
+   "history": [
+    {
+     "day": -6,
+     "grade": "Good",
+     "next_day": -5
+    },
+    {
+     "day": -5,
+     "grade": "Good",
+     "next_day": -4
+    },
+    {
+     "day": -4,
+     "grade": "Good",
+     "next_day": -3
+    },
+    {
+     "day": -3,
+     "grade": "Good",
+     "next_day": -1
+    },
+    {
+     "day": -1,
+     "grade": "Good",
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "next_day": 6
+    },
+    {
+     "day": 6,
+     "grade": "Good",
+     "next_day": 12
+    },
+    {
+     "day": 12,
+     "grade": "Good",
+     "next_day": 21
+    },
+    {
+     "day": 21,
+     "grade": "Good",
+     "next_day": 34
+    }
+   ],
+   "to_relearn": false,
+   "reviews": [
+    {
+     "day": 21,
+     "pass_before": 0.8976046939191952,
+     "start_move": 9,
+     "new_moves": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "mistakes": [],
+     "times_ms": [
+      3000,
+      2000,
+      2200,
+      1900,
+      2100
+     ],
+     "details": {
+      "grade": "Good",
+      "ended": "finished",
+      "moves": 13,
+      "mistakes": 0,
+      "limit": 2,
+      "mean_ms": 2050,
+      "band": "normal"
+     },
+     "grade": "Good",
+     "stability": 123.93338573001749,
+     "difficulty": 1.0,
+     "next_day": 34
+    }
+   ],
+   "last_day": 21,
+   "stability_now": 123.93338573001749,
+   "next_day": 34,
+   "forget_day": 102,
+   "pass_at_next": 0.8977931520542177,
+   "pass_at_forget": 0.5991385735068626
+  },
+  "2851": {
+   "opening": "Ruy Lopez",
+   "line_id": 2851,
+   "moves": 14,
+   "uci": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1b5",
+    "a7a6",
+    "b5a4",
+    "g8f6",
+    "e1g1",
+    "f8e7",
+    "f1e1",
+    "b7b5",
+    "a4b3",
+    "d7d6",
+    "c2c3",
+    "e8g8",
+    "h2h3",
+    "c6a5",
+    "b3c2",
+    "c7c5",
+    "d2d4",
+    "d8c7",
+    "b1d2",
+    "c8d7",
+    "d2f1",
+    "f8e8",
+    "f1e3"
+   ],
+   "history": [
+    {
+     "day": -6,
+     "grade": "Good",
+     "next_day": -5
+    },
+    {
+     "day": -5,
+     "grade": "Good",
+     "next_day": -4
+    },
+    {
+     "day": -4,
+     "grade": "Good",
+     "next_day": -3
+    },
+    {
+     "day": -3,
+     "grade": "Good",
+     "next_day": -1
+    },
+    {
+     "day": -1,
+     "grade": "Good",
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "next_day": 6
+    },
+    {
+     "day": 6,
+     "grade": "Good",
+     "next_day": 12
+    },
+    {
+     "day": 12,
+     "grade": "Good",
+     "next_day": 20
+    },
+    {
+     "day": 21,
+     "grade": "Good",
+     "next_day": 33
+    }
+   ],
+   "to_relearn": false,
+   "reviews": [
+    {
+     "day": 21,
+     "pass_before": 0.8901508155363437,
+     "start_move": 1,
+     "new_moves": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "mistakes": [
+      {
+       "move": 9,
+       "played": "d2d4"
+      }
+     ],
+     "times_ms": [
+      5000,
+      2400,
+      2100,
+      2600,
+      2300,
+      2500,
+      2200,
+      2400,
+      0,
+      2600,
+      2300,
+      2700,
+      2500,
+      2400
+     ],
+     "details": {
+      "grade": "Good",
+      "ended": "finished",
+      "moves": 14,
+      "mistakes": 1,
+      "limit": 2,
+      "mean_ms": 2417,
+      "band": "normal"
+     },
+     "grade": "Good",
+     "stability": 123.93338573001749,
+     "difficulty": 1.0,
+     "next_day": 33
+    }
+   ],
+   "last_day": 21,
+   "stability_now": 123.93338573001749,
+   "next_day": 33,
+   "forget_day": 94,
+   "pass_at_next": 0.8978324964595442,
+   "pass_at_forget": 0.599457473939414
+  }
+ },
+ "calendar": {
+  "Alekhine Defense": {
+   "review_day": 27,
+   "forget_day": 94
+  },
+  "Ruy Lopez": {
+   "review_day": 33,
+   "forget_day": 94
+  }
+ }
+}

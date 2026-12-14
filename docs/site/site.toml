@@ -164,9 +164,29 @@ file = "learning-more.html"
 group = "Learning"
 
 [[nav]]
-label = "Repeating (proposal)"
+label = "How does Repeating mode work?"
 file = "repeating-redesign.html"
-group = "The app"
+group = "Repeating"
+
+[[nav]]
+label = "One review"
+file = "repeating-review.html"
+group = "Repeating"
+
+[[nav]]
+label = "Reviewing an opening"
+file = "repeating-session.html"
+group = "Repeating"
+
+[[nav]]
+label = "A line you keep forgetting"
+file = "repeating-relearn.html"
+group = "Repeating"
+
+[[nav]]
+label = "The calendar"
+file = "repeating-calendar.html"
+group = "Repeating"
 
 [[nav]]
 label = "How the app is built"

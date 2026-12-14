@@ -1,0 +1,199 @@
+REPEATING MODE IN TEMPO - HOW IT LOOKS AND HOW IT WORKS
+=======================================================
+
+Written on 10 December 2026 for a teammate. It explains, in plain words, the
+Repeating mode we have designed.
+Status: the design is a proposal waiting for the team's confirmation. Some
+parts are already built (marked [BUILT] below); the rest is still to build
+(marked [TO BUILD]). Pictures of screens below are sketches, not the app.
+
+
+1. WHAT REPEATING IS FOR
+------------------------
+
+TEMPO has two modes:
+
+  LEARNING   - you study opening lines that are new to you, with help at
+               first (arrows), over a few days.
+  REPEATING  - every line you have learned comes back as a short test, a
+               "review", without any help, so that you keep it.
+
+A "line" is one exact sequence of moves through an opening. An "opening"
+(for example the Caro-Kann Defense) has many lines.
+
+Repeating never teaches. It only tests, and from how well you did it works
+out when to test that line again.
+
+
+2. WHEN DOES A LINE COME BACK?  [BUILT]
+---------------------------------------
+
+Every learned line has its own memory, worked out by FSRS (the scheduling
+model). From it the app computes the line's PASS CHANCE: how likely you are
+to play the whole line correctly right now.
+
+  - Right after a review the pass chance is high.
+  - It falls slowly as days go by.
+  - When it falls to 90%, the line is DUE: time for a review.
+  - After each good review the line comes back later than the time before.
+
+        pass chance
+        100% |\        |\              |\
+             | \       | \             |  \
+         90% |--\------|--\------------|----\----  <- due: review it
+             |   review    review          review
+             +------------------------------------> days
+                  gaps get longer each time
+
+Longer lines are harder to play perfectly, so they come back a bit sooner.
+Each line has its own dates, even lines learned together.
+
+
+3. ONE REVIEW: HOW A SINGLE LINE IS TESTED  [BUILT]
+---------------------------------------------------
+
+You play your moves; the app plays your opponent's moves. There is no arrow
+and no hint while you play.
+
+You are also NOT told which line you are playing. The screen shows only the
+opening's name (for example "Caro-Kann Defense"), never the line's name
+(like "Classical Variation"), because the name would tell you which branch
+comes next. The line's name appears only on the result card, after the
+review. [TO BUILD - today the app still shows the line's name during a
+review; asked by Bogdan on 10 December, not yet in the plan]
+
+  - A wrong move is taken back. You get ONE more try at that move, still
+    without help. ("Not this move. One more try.")
+  - A second wrong try at the same move ends the review: failed.
+  - An "I don't remember" button ends the review: failed.
+  - Too many mistakes in one line also end it: failed.
+        lines of 8 of your moves or fewer: 1 mistake allowed
+        lines of 9 or more of your moves:   2 mistakes allowed
+  - Only AFTER the review ends do you see your mistakes, each with the
+    right move. If it ended early, you also see the rest of the line.
+
+The review gets a grade:
+    Again (failed) / Hard / Good / Easy
+from the number of mistakes and how fast you played. Fast and clean is
+Easy; clean is Good; very slow play, or reaching the mistake limit, is Hard.
+On long lines (9+ moves) one mistake can still be Good if you played at a
+normal pace.
+
+Sketch of the end of a review:
+
+    +--------------------------------------------------+
+    |  Caro-Kann: Classical               Grade: Hard  |
+    |  1 mistake (limit 1) - normal speed              |
+    |                                                  |
+    |  Your mistake:  move 4   you played 4...Nf6      |
+    |                          right move 4...Bf5      |
+    |                                                  |
+    |  [ Play it again as practice ]   [ Next line > ] |
+    +--------------------------------------------------+
+
+"Play it again as practice" lets you replay at once; it is not graded,
+because you have just seen the answer.
+
+
+4. REVIEWING A WHOLE OPENING  [TO BUILD]
+----------------------------------------
+
+Today the app gives you one due line at a time. In the new design you
+review by OPENING:
+
+  - The app groups your due lines by opening.
+  - The opening with the most due lines comes first.
+  - Inside it, the line you are most likely to have forgotten (lowest pass
+    chance) comes first.
+  - You press "Review opening" and play its due lines one after another.
+  - You can stop after any line, or switch to another opening, any time.
+  - You can also review an opening that has nothing due; that is allowed,
+    it just counts as an early review.
+
+Lines in an opening share their first moves. So the next line does not
+start again from move 1: it starts from the last position it shares with a
+line you just played. Example:
+
+    Line A:  1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5      (played first)
+    Line B:  1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5
+                             ^
+                             Line B starts here, after 2...d5,
+                             because the moves before it were just
+                             played correctly in line A.
+
+If you made a mistake on those shared moves in line A, line B starts
+earlier, at that move, so it still tests it.
+
+When the next line starts, no name tells you which line it is: the board
+just goes on from the shared position, and you play from memory.
+
+
+5. A LINE YOU KEEP FORGETTING  [TO BUILD]
+-----------------------------------------
+
+One failed review is normal: the line simply comes back soon.
+
+Two failed reviews IN A ROW mean the memory is gone. Then:
+
+  - The line goes on a "To relearn" list on the Repertoire screen.
+  - It gets ONE short study session, like the first study day of Learning:
+       1. the arrows show the moves (you may step back to look again),
+       2. then you play it with help only after a mistake,
+       3. then you play it alone, until it is right once.
+  - Then it is back in Repeating as normal.
+
+    In Repeating --fail--> fail again --> "To relearn"
+         ^                                     |
+         |                                     v
+         +------- one short study session <----+
+
+Still to decide with Bogdan: when the next review comes after that study
+session, and whether the "Learn this line again" button after a failed
+review stays.
+
+
+6. RELEARN ANY LINE YOURSELF  [TO BUILD]
+----------------------------------------
+
+Any line you have learned has a "Relearn" button. It runs the same short
+study session as above. It is just for you: NOTHING is recorded. It is not
+a review, and it does not change when the line is next due.
+
+
+
+7. THE CALENDAR WITH A "FORGETTING DATE"  [TO BUILD - asked by Bogdan,
+   not yet in the plan]
+---------------------------------------------------------------------
+
+The app's calendar shows, for each opening, two dates:
+
+  - REVIEW DATE: when its next line is due (pass chance 90%).
+  - FORGETTING DATE: when, if you never review, a line's pass chance would
+    drop below about 60% - the point where you have most likely forgotten
+    it.
+
+    Dec 10   Caro-Kann   review
+    Dec 12   Italian     review
+    Dec 15   Caro-Kann   likely forgotten (if not reviewed)
+
+For now this is only in the calendar. Still to confirm with Bogdan: that an
+opening's dates are the earliest ones among its lines.
+
+
+8. WHAT DOES NOT CHANGE
+-----------------------
+
+  - The grading rule and the 90% target.
+  - No hints during a review; mistakes shown only afterwards.
+  - Each line keeps its own memory and dates.
+  - An opening is always played from its own side (Black for the
+    Caro-Kann, White for the Italian); there is no side choice.
+
+
+10. WHERE TO READ MORE
+----------------------
+
+  - repeating-mode-spec.md (the same as exact requirements, for an agent)
+  - docs/open/learning-repeating-redesign.md (the plan, R18-R27)
+  - docs/topics/session-grading/session-grading.md (how a review is graded)
+  - Site pages: "Repeating: proposed redesign" and "Your repertoire"

@@ -2,6 +2,48 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-14 Make the Repeating design official in five records with checked pages
+
+The project member accepted Repeating in the team's name ("Accepted, like
+Learning"), from a teammate's description of 2026-12-10, now kept as
+[evidence](topics/repeating-redesign/evidence/repeating-mode-explained.txt).
+The `repeating-mode-spec.md` it names was not available, so the description,
+the plan and the Session Grading record are the sources ("Use the .txt and
+the repo"). Five new records, one per topic as the project member asked ("5
+topics"), hold R18 to R23 and two new requirements: the
+[overview](topics/repeating-redesign/repeating-redesign.md),
+[One review](topics/repeating-review/repeating-review.md),
+[Reviewing an opening](topics/repeating-session/repeating-session.md),
+[A line you keep forgetting](topics/repeating-relearn/repeating-relearn.md) and
+[The calendar](topics/repeating-calendar/repeating-calendar.md). The new requirements are R28, the line's name hidden during
+a review, and R29, a calendar with a forgetting date at `FORGET_PASS` 0.6,
+a starting value. Decided the same day:
+
+- inside an opening the lowest pass chance comes first, replacing R20's walk
+  order ("Lowest pass chance first");
+- ties between lines go to the batch's walk order ("Batch's walk order");
+- ties between openings go to the lowest pass chance among their due lines
+  ("Lowest pass chance among its due lines").
+
+The worked example
+([overview, section 10](topics/repeating-redesign/repeating-redesign.md#10-worked-example))
+continues the Repertoire example for days 19 to 21. Each review is graded by
+the app's `grade_details` and scheduled by `schedule_review` with the shipped
+weights. 1008 starts at move 5 after 1005. 2851, at 89.0%, is reviewed before
+2854, at 89.8%, and a mistake at its move 9 makes 2854 start at move 9.
+Forgetting dates come 61 to 199 days after the review dates. Three
+alternative reviews of 2851 show that a same-day pass keeps its due day 33,
+an early pass on day 27 makes it due on day 41 and one on day 33 on day 49.
+Each record has a page with a slide face on every chapter, 18 chapters in
+all: `repeating-redesign.html` ("How does Repeating mode work?"),
+`repeating-review.html`, `repeating-session.html`, `repeating-relearn.html`
+and `repeating-calendar.html`, with 16 figures drawn and asserted by
+`learning_figures.py`; the grade table is checked cell by cell against the
+grading function and the mistake-limit counts against the catalog. The plan, the
+Learning overview, the open-work index, the home page link and the colour
+table follow. Steps 2 to 4 of the plan's confirmation list (project context,
+App & Practice record, first-review timing) are not done.
+
 ## 2026-12-14 Rerun the Learning examples with the shipped refit weights
 
 `d64931c` shipped the per-move weights refitted on 2026-12-09, so the two

@@ -55,7 +55,7 @@ The screen suggests nothing new: no new batch and no new opening. Learning more 
 <a href="#fig-card">Figure 2</a> numbers the parts of a card. Two of them need a word more:
 
 - **The bar** shows a big opening in a few blocks instead of hundreds of lines. In the figures of the Learning pages, the Repeating colour marks lines kept by reviews; a batch in study is drawn white and what you have not learned grey. Every colour also has a label.
-- **Review opening** reviews every due line of the opening in one session, the lowest pass chance first. You may review any opening at any time, or stop and switch: a line not due yet is then reviewed early, and the scheduler counts that review by its usual rules. Reviewing the Ruy Lopez today would be such an early review ([plan, R19](../open/learning-repeating-redesign.md#23-repeating)).
+- **Review opening** reviews every due line of the opening in one session, the lowest pass chance first. You may review any opening at any time, or stop and switch: a line not due yet is then reviewed early, and the scheduler counts that review by its usual rules. Reviewing the Ruy Lopez today would be such an early review ([How is an opening reviewed?](repeating-session.html#when)).
 
 </section>
 
