@@ -878,11 +878,11 @@ def memory_example():
         assert a["next_day"] == b["day"] and b["day"] - a["day"] == max(1, round(exact))  # whole days, at least one
         assert b["stability"] > a["stability"]
         at.append(pc(a["stability"], b["day"] - a["day"]))
-    assert [r["day"] for r in rv] == [0, 1, 2, 3, 5, 8, 12, 18, 27, 39, 55] and rv[-1]["next_day"] > MEM_DAYS
-    # the page's numbers: the first three reviews come at 68%, 88% and 92%, the others between 89% and 91%;
-    # never reviewed again after the first review, the pass chance is 44% after 3 days and 8% after 30
-    assert [round(100 * p) for p in at[:3]] == [68, 88, 92] and all(0.89 <= p <= 0.91 for p in at[3:])
-    assert round(100 * pc(rv[0]["stability"], 3)) == 44 and round(100 * pc(rv[0]["stability"], 30)) == 8
+    assert [r["day"] for r in rv] == [0, 1, 2, 3, 5, 8, 13, 20, 30, 45] and rv[-1]["next_day"] > MEM_DAYS
+    # the page's numbers: reviews 2 to 4 come at 70%, 88% and 93%, the others between 89% and 91%;
+    # never reviewed again after the first review, the pass chance is 46% after 3 days and 9% after 30
+    assert [round(100 * p) for p in at[:3]] == [70, 88, 93] and all(0.89 <= p <= 0.91 for p in at[3:])
+    assert round(100 * pc(rv[0]["stability"], 3)) == 46 and round(100 * pc(rv[0]["stability"], 30)) == 9
     return rv, pc, at
 
 
@@ -897,7 +897,7 @@ def memory_chart():
     o = [f'<svg class="lx-chart lx-mem" viewBox="0 0 {W} {H}" role="img" aria-label="One line of 12 moves in TEMPO\'s memory model. '
          'In Learning, three study sessions on different days, with no memory curve. In Repeating, the predicted pass chance '
          f'falls after each review, and the next review comes when it reaches 90%; the gaps grow from {gaps[0]} day to {gaps[-1]} days '
-         f'within {MEM_DAYS} days. The same line reviewed once and never again falls to 44% after 3 days and 8% after 30 days.">']
+         f'within {MEM_DAYS} days. The same line reviewed once and never again falls to 46% after 3 days and 9% after 30 days.">']
     # Learning: three study sessions, no curve
     o.append(f'<rect class="lx-mem-zone" x="10" y="{T - 50}" width="250" height="{ph + 50}" rx="12"/>'
              f'<text class="lx-mem-zt" x="30" y="{T - 18}">Learning</text>')
@@ -1602,12 +1602,12 @@ def rep_example():
         relearn = [x["grade"] for x in rv[-2:]] == ["Again", "Again"]
         assert l["to_relearn"] == relearn and l["due_today"] == (not relearn and rv[-1]["next_day"] <= T)
         lines[l["line_id"]] = dict(l, pc=round(100 * p), name=o.lines[l["line_id"]]["short"], o=o)
-    assert {k: v["pc"] for k, v in lines.items()} == {1005: 90, 1008: 90, 986: 95, 985: 16, 2854: 91, 2851: 93}
+    assert {k: v["pc"] for k, v in lines.items()} == {1005: 90, 1008: 90, 986: 96, 985: 20, 2854: 92, 2851: 91}
     assert [k for k, v in lines.items() if v["due_today"]] == [1005, 1008] and [k for k, v in lines.items() if v["to_relearn"]] == [985]
-    assert T - lines[986]["reviews"][-1]["day"] == 5  # the page: the Voronezh, reviewed five days ago
+    assert T - lines[986]["reviews"][-1]["day"] == 4  # the page: the Voronezh, reviewed four days ago
     kar = lines[985]["reviews"]
     assert [(x["day"], x["grade"]) for x in kar] == [(0, "Good"), (1, "Good"), (2, "Good"), (4, "Good"), (7, "Good"), (12, "Again"), (13, "Again")]
-    assert [lines[k]["reviews"][-1]["next_day"] for k in (2854, 2851)] == [20, 22] and ex["study"]["session_1_day"] == T - 1
+    assert [lines[k]["reviews"][-1]["next_day"] for k in (2854, 2851)] == [21, 20] and ex["study"]["session_1_day"] == T - 1
     return ex, lines
 
 

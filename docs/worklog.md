@@ -2,6 +2,26 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-14 Rerun the Learning examples with the shipped refit weights
+
+`d64931c` shipped the per-move weights refitted on 2026-12-09, so the two
+Learning examples that run the app's `MLEngine` were rerun with them, as the
+project member asked before pushing. The memory example
+([Learning overview record, section 7](topics/learning-why/learning-why.md#7-memory-example))
+now has 10 reviews in 60 days, at 70%, 88% and 93% before reviews 2 to 4 and
+89.2% to 90.4% after; reviewed once, the line falls to 46% after 3 days and
+9% after 30. In the repertoire example
+([Repertoire record, section 10](topics/learning-repertoire/learning-repertoire.md#10-worked-example))
+the pass chances today are 90, 90, 96, 20, 92 and 91%; the cards (2 due,
+1 to relearn, Ruy Lopez next review tomorrow) are unchanged. The figure
+script's asserts, both records and the Why and Repertoire pages follow; the
+note that the weights predict too low is replaced by one that they are not
+yet checked against real reviews.
+
+Checked: `learning_figures.py --check`, `docsite.py build --draft`,
+`lint --strict --draft`, `--check-reader`, and `docsite.py check` on the
+committed state.
+
 ## 2026-12-13 Find why the refit has w17 = 0
 
 probed why the shipped refit has w17 = 0 (Krunal's report: a line reviewed again the same day stays due the next day) → the simulator's lapse floor, which FSRS-6 and the fitter lack, decisive: with the floor in the fitted model w17 comes back to about 0.53 and the loss falls, time not recorded.

@@ -3,25 +3,25 @@
  "weights": [
   0.212,
   1.2931,
-  2.01454,
-  9.681611,
-  6.175234,
-  0.754793,
-  3.315901,
+  2.231371,
+  14.557158,
+  1.350391,
+  0.150116,
+  2.993027,
   0.001,
-  1.598997,
-  0.163431,
-  1.084093,
-  4.525247,
-  0.022574,
-  0.089338,
-  3.72068,
-  0.535142,
-  1.89156,
-  0.37429,
-  0.115077,
-  0.061497,
-  0.119761
+  0.080296,
+  0.082268,
+  3.5,
+  5.0,
+  0.001,
+  0.094695,
+  3.736694,
+  0.761342,
+  1.891284,
+  0.0,
+  2.0,
+  0.637647,
+  0.117834
  ],
  "fuzz": false,
  "today": 19,
@@ -43,34 +43,34 @@
     {
      "day": 0,
      "grade": "Good",
-     "stability": 2.01454,
-     "difficulty": 2.650376884356347,
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
      "next_day": 1
     },
     {
      "day": 1,
      "grade": "Good",
-     "stability": 7.138666211530807,
-     "difficulty": 2.6452765959425637,
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
      "next_day": 3
     },
     {
      "day": 3,
      "grade": "Good",
-     "stability": 16.404448163297623,
-     "difficulty": 2.6401814078171943,
+     "stability": 16.941985720495772,
+     "difficulty": 1.0,
      "next_day": 8
     },
     {
      "day": 8,
      "grade": "Good",
-     "stability": 36.37635952847932,
-     "difficulty": 2.63509131487995,
+     "stability": 39.38427777990807,
+     "difficulty": 1.0,
      "next_day": 19
     }
    ],
-   "recall_today": 0.9583526283925948,
-   "pass_today": 0.8962279039847608,
+   "recall_today": 0.9608326051200642,
+   "pass_today": 0.9023703145146852,
    "to_relearn": false,
    "due_today": true
   },
@@ -83,34 +83,34 @@
     {
      "day": 0,
      "grade": "Good",
-     "stability": 2.01454,
-     "difficulty": 2.650376884356347,
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
      "next_day": 1
     },
     {
      "day": 1,
      "grade": "Good",
-     "stability": 7.138666211530807,
-     "difficulty": 2.6452765959425637,
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
      "next_day": 3
     },
     {
      "day": 3,
      "grade": "Good",
-     "stability": 16.404448163297623,
-     "difficulty": 2.6401814078171943,
+     "stability": 16.941985720495772,
+     "difficulty": 1.0,
      "next_day": 8
     },
     {
      "day": 8,
      "grade": "Good",
-     "stability": 36.37635952847932,
-     "difficulty": 2.63509131487995,
+     "stability": 39.38427777990807,
+     "difficulty": 1.0,
      "next_day": 19
     }
    ],
-   "recall_today": 0.9583526283925948,
-   "pass_today": 0.8962279039847608,
+   "recall_today": 0.9608326051200642,
+   "pass_today": 0.9023703145146852,
    "to_relearn": false,
    "due_today": true
   },
@@ -123,48 +123,48 @@
     {
      "day": 0,
      "grade": "Good",
-     "stability": 2.01454,
-     "difficulty": 2.650376884356347,
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
      "next_day": 1
     },
     {
      "day": 1,
      "grade": "Good",
-     "stability": 7.138666211530807,
-     "difficulty": 2.6452765959425637,
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
      "next_day": 2
     },
     {
      "day": 2,
      "grade": "Good",
-     "stability": 12.152603081652211,
-     "difficulty": 2.6401814078171943,
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
      "next_day": 4
     },
     {
      "day": 4,
      "grade": "Good",
-     "stability": 21.218021923249704,
-     "difficulty": 2.63509131487995,
+     "stability": 22.115026482637084,
+     "difficulty": 1.0,
      "next_day": 8
     },
     {
      "day": 8,
      "grade": "Good",
-     "stability": 37.55166057748141,
-     "difficulty": 2.6300063120356434,
-     "next_day": 14
+     "stability": 40.51985595074156,
+     "difficulty": 1.0,
+     "next_day": 15
     },
     {
-     "day": 14,
+     "day": 15,
      "grade": "Good",
-     "stability": 60.26019437491866,
-     "difficulty": 2.6249263941941807,
-     "next_day": 24
+     "stability": 71.27032228997263,
+     "difficulty": 1.0,
+     "next_day": 27
     }
    ],
-   "recall_today": 0.9868343043391893,
-   "pass_today": 0.9473990454532157,
+   "recall_today": 0.9908520794119317,
+   "pass_today": 0.9634292678642136,
    "to_relearn": false,
    "due_today": false
   },
@@ -177,55 +177,55 @@
     {
      "day": 0,
      "grade": "Good",
-     "stability": 2.01454,
-     "difficulty": 2.650376884356347,
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
      "next_day": 1
     },
     {
      "day": 1,
      "grade": "Good",
-     "stability": 7.138666211530807,
-     "difficulty": 2.6452765959425637,
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
      "next_day": 2
     },
     {
      "day": 2,
      "grade": "Good",
-     "stability": 12.152603081652211,
-     "difficulty": 2.6401814078171943,
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
      "next_day": 4
     },
     {
      "day": 4,
      "grade": "Good",
-     "stability": 21.218021923249704,
-     "difficulty": 2.63509131487995,
+     "stability": 22.115026482637084,
+     "difficulty": 1.0,
      "next_day": 7
     },
     {
      "day": 7,
      "grade": "Good",
-     "stability": 33.81222554733067,
-     "difficulty": 2.6300063120356434,
+     "stability": 36.19433049267262,
+     "difficulty": 1.0,
      "next_day": 12
     },
     {
      "day": 12,
      "grade": "Again",
-     "stability": 1.7961932466485662,
-     "difficulty": 8.050200009855244,
+     "stability": 2.210344997307438,
+     "difficulty": 6.9798494789468934,
      "next_day": 13
     },
     {
      "day": 13,
      "grade": "Again",
-     "stability": 0.5330608811605673,
-     "difficulty": 9.475006207956822,
+     "stability": 0.7226158316426964,
+     "difficulty": 8.980396198308716,
      "next_day": 14
     }
    ],
-   "recall_today": 0.7128969370925563,
-   "pass_today": 0.16404281990577896,
+   "recall_today": 0.7391614379380287,
+   "pass_today": 0.20278933100301896,
    "to_relearn": true,
    "due_today": false
   },
@@ -238,62 +238,62 @@
     {
      "day": -6,
      "grade": "Good",
-     "stability": 2.01454,
-     "difficulty": 2.650376884356347,
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
      "next_day": -5
     },
     {
      "day": -5,
      "grade": "Good",
-     "stability": 7.138666211530807,
-     "difficulty": 2.6452765959425637,
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
      "next_day": -4
     },
     {
      "day": -4,
      "grade": "Good",
-     "stability": 12.152603081652211,
-     "difficulty": 2.6401814078171943,
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
      "next_day": -3
     },
     {
      "day": -3,
      "grade": "Good",
-     "stability": 16.919412719872636,
-     "difficulty": 2.63509131487995,
+     "stability": 17.429494570034244,
+     "difficulty": 1.0,
      "next_day": -1
     },
     {
      "day": -1,
      "grade": "Good",
-     "stability": 25.755643061473734,
-     "difficulty": 2.6300063120356434,
+     "stability": 27.09193285167827,
+     "difficulty": 1.0,
      "next_day": 2
     },
     {
      "day": 2,
      "grade": "Good",
-     "stability": 38.15102641185409,
-     "difficulty": 2.6249263941941807,
+     "stability": 41.09468698872116,
+     "difficulty": 1.0,
      "next_day": 6
     },
     {
      "day": 6,
      "grade": "Good",
-     "stability": 53.7718878056446,
-     "difficulty": 2.6198515562705595,
+     "stability": 59.24730181644635,
+     "difficulty": 1.0,
      "next_day": 12
     },
     {
      "day": 12,
      "grade": "Good",
-     "stability": 75.84600775633169,
-     "difficulty": 2.614781793184862,
-     "next_day": 20
+     "stability": 85.62100125910922,
+     "difficulty": 1.0,
+     "next_day": 21
     }
    ],
-   "recall_today": 0.9854528836799314,
-   "pass_today": 0.9093653971206943,
+   "recall_today": 0.9869263434102045,
+   "pass_today": 0.9182043781899241,
    "to_relearn": false,
    "due_today": false
   },
@@ -306,69 +306,62 @@
     {
      "day": -6,
      "grade": "Good",
-     "stability": 2.01454,
-     "difficulty": 2.650376884356347,
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
      "next_day": -5
     },
     {
      "day": -5,
      "grade": "Good",
-     "stability": 7.138666211530807,
-     "difficulty": 2.6452765959425637,
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
      "next_day": -4
     },
     {
      "day": -4,
      "grade": "Good",
-     "stability": 12.152603081652211,
-     "difficulty": 2.6401814078171943,
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
      "next_day": -3
     },
     {
      "day": -3,
      "grade": "Good",
-     "stability": 16.919412719872636,
-     "difficulty": 2.63509131487995,
+     "stability": 17.429494570034244,
+     "difficulty": 1.0,
      "next_day": -1
     },
     {
      "day": -1,
      "grade": "Good",
-     "stability": 25.755643061473734,
-     "difficulty": 2.6300063120356434,
-     "next_day": 1
+     "stability": 27.09193285167827,
+     "difficulty": 1.0,
+     "next_day": 2
     },
     {
-     "day": 1,
+     "day": 2,
      "grade": "Good",
-     "stability": 34.22325546764418,
-     "difficulty": 2.6249263941941807,
-     "next_day": 4
+     "stability": 41.09468698872116,
+     "difficulty": 1.0,
+     "next_day": 6
     },
     {
-     "day": 4,
+     "day": 6,
      "grade": "Good",
-     "stability": 46.2783278305562,
-     "difficulty": 2.6198515562705595,
-     "next_day": 8
+     "stability": 59.24730181644635,
+     "difficulty": 1.0,
+     "next_day": 12
     },
     {
-     "day": 8,
+     "day": 12,
      "grade": "Good",
-     "stability": 61.599461314324685,
-     "difficulty": 2.614781793184862,
-     "next_day": 14
-    },
-    {
-     "day": 14,
-     "grade": "Good",
-     "stability": 83.39354562983563,
-     "difficulty": 2.6097170998622503,
-     "next_day": 22
+     "stability": 85.62100125910922,
+     "difficulty": 1.0,
+     "next_day": 20
     }
    ],
-   "recall_today": 0.9903258324793146,
-   "pass_today": 0.934331815882083,
+   "recall_today": 0.9869263434102045,
+   "pass_today": 0.9121833831079735,
    "to_relearn": false,
    "due_today": false
   }

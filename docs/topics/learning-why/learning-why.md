@@ -137,25 +137,27 @@ measurement on players.
 - **Start:** study sets no memory
   ([Studying, section 7](../learning-study/learning-study.md#7-saving-and-memory-state), R17),
   so the first Repeating review, day 0, is the curve's start.
-- **Review days** (from the JSON): 0, 1, 2, 3, 5, 8, 12, 18, 27, 39, 55; the
-  next would be day 77.
+- **Review days** (from the JSON): 0, 1, 2, 3, 5, 8, 13, 20, 30, 45; the
+  next would be day 67.
 - **Pass chance just before each review**, computed from the JSON's
-  stabilities with the FSRS-6 forgetting curve (decay `w20` = 0.119761) and
+  stabilities with the FSRS-6 forgetting curve (decay `w20` = 0.117834) and
   `p_pass(R, 12)` with mistake limit 2 and retry chance 0.5
   ([Session Grading, section 3.8](../session-grading/session-grading.md#38-pass-chance-and-scheduling)):
 
-  | Review on day | 1 | 2 | 3 | 5 | 8 | 12 | 18 | 27 | 39 | 55 |
-  |---|---|---|---|---|---|---|---|---|---|---|
-  | Pass chance | 68.3% | 87.9% | 92.4% | 89.5% | 89.7% | 90.6% | 90.1% | 89.5% | 90.0% | 90.3% |
+  | Review on day | 1 | 2 | 3 | 5 | 8 | 13 | 20 | 30 | 45 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Pass chance | 70.3% | 88.0% | 92.5% | 89.7% | 90.1% | 89.2% | 90.1% | 90.4% | 90.1% |
 
   From day 5 on, each review falls at the scheduler's 0.9 pass target
   (`TARGET_PASS`; per-move target 0.9825 for 12 moves), within whole-day
-  rounding: 89.5% to 90.6%. Before reviews 2 to 4 it is 68%, 88% and 92%,
+  rounding: 89.2% to 90.4%. Before reviews 2 to 4 it is 70%, 88% and 93%,
   because the scheduler sets intervals in whole days of at least 1
   (reading of the numbers, not checked in the scheduler's code).
-- **The weights' known bias:** The shipped weights are known to predict too low a pass chance: on simulated
-  players graded by the revised rule, [the refit experiment of 2026-12-09](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md) found them
-  too low by 1.4 points at 5 moves and by 12.5 points at 13 moves or more. The
-  numbers here are the app's predictions, not what players would score.
-- **Reviewed once and never again:** from the day-0 review (stability 2.01
-  days), the pass chance falls to 43.6% at day 3 and 8.2% at day 30.
+- **Weights:** the run uses the per-move weights shipped on 2026-12-12
+  (`d64931c`), refitted in [the refit experiment of 2026-12-09](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md).
+  On simulated players they predict the pass chance far better than the
+  weights before them, which predicted too low; but all those players were
+  simulated, and some parameters are not pinned down by that data. The
+  numbers here are the app's predictions, to be checked against real reviews.
+- **Reviewed once and never again:** from the day-0 review (stability 2.23
+  days), the pass chance falls to 46.0% at day 3 and 9.2% at day 30.

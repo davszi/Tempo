@@ -134,14 +134,14 @@ holds for the owner's decision.
 The numbers the page's mockups show. Script and output:
 [`evidence/repertoire_example.py`](evidence/repertoire_example.py) and
 [`evidence/repertoire_example.json`](evidence/repertoire_example.json): the
-app's `MLEngine` with the shipped FSRS-6 weights (`backend/fitted_global.csv`),
-interval fuzz off, run with the system Python and `-I`. A model run on a
-stated example, not a measurement on players. On 2026-12-10 the pass chances
-were re-derived from the JSON's stabilities and agree to 0.01 percentage
-point. The shipped weights are known to predict too low a pass chance: on simulated
-players graded by the revised rule, [the refit experiment of 2026-12-09](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md) found them
-too low by 1.4 points at 5 moves and by 12.5 points at 13 moves or more. The
-numbers here are the app's predictions, not what players would score.
+app's `MLEngine` with the per-move weights shipped on 2026-12-12 (`d64931c`,
+`backend/fitted_global.csv`), interval fuzz off, run with the system Python
+and `-I`. A model run on a stated example, not a measurement on players. On
+2026-12-14 the example was rerun with those weights, and the figure script
+re-derives every pass chance from the JSON's stabilities (to 1e-9). The
+weights were refitted on simulated players in [the refit experiment of 2026-12-09](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md);
+they are still to be checked against real reviews, so the numbers here are
+the app's predictions.
 
 - **Today is day 19.** Every review is graded Good and done on the day the
   scheduler sets, except as stated.
@@ -153,12 +153,12 @@ numbers here are the app's predictions, not what players would score.
 
 | Opening | Line | Own moves | Review days | Next review set for | Pass chance today | State today |
 |---|---|---|---|---|---|---|
-| Alekhine | 1005 Modern, Flohr | 5 | 0, 1, 3, 8 | day 19 | 89.6% (shown 90%) | due |
-| Alekhine | 1008 Modern, Vitolins Attack | 5 | 0, 1, 3, 8 | day 19 | 89.6% (90%) | due |
-| Alekhine | 986 Exchange, Voronezh | 8 | 0, 1, 2, 4, 8, 14 | day 24 | 94.7% (95%) | not due |
-| Alekhine | 985 Exchange, Karpov | 10 | 0, 1, 2, 4, 7, then 12 and 13 graded Again | paused | 16.4% (16%) | to relearn |
-| Ruy Lopez | 2854 Closed, Chigorin, Panov System | 13 | -6, -5, -4, -3, -1, 2, 6, 12 | day 20 | 90.9% (91%) | not due |
-| Ruy Lopez | 2851 Closed, Chigorin, Yugoslav System | 14 | -6, -5, -4, -3, -1, 1, 4, 8, 14 | day 22 | 93.4% (93%) | not due |
+| Alekhine | 1005 Modern, Flohr | 5 | 0, 1, 3, 8 | day 19 | 90.2% (shown 90%) | due |
+| Alekhine | 1008 Modern, Vitolins Attack | 5 | 0, 1, 3, 8 | day 19 | 90.2% (90%) | due |
+| Alekhine | 986 Exchange, Voronezh | 8 | 0, 1, 2, 4, 8, 15 | day 27 | 96.3% (96%) | not due |
+| Alekhine | 985 Exchange, Karpov | 10 | 0, 1, 2, 4, 7, then 12 and 13 graded Again | paused | 20.3% (20%) | to relearn |
+| Ruy Lopez | 2854 Closed, Chigorin, Panov System | 13 | -6, -5, -4, -3, -1, 2, 6, 12 | day 21 | 91.8% (92%) | not due |
+| Ruy Lopez | 2851 Closed, Chigorin, Yugoslav System | 14 | -6, -5, -4, -3, -1, 2, 6, 12 | day 20 | 91.2% (91%) | not due |
 
 - **Alekhine card:** 4 lines learned, 2 due today, 1 to relearn. Line 985
   failed two reviews in a row (`FAILS_TO_RESTUDY` 2), so it is under "To
