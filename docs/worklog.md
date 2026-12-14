@@ -136,6 +136,65 @@ a dry run of the whole pipeline on a reduced config, its seven figures
 inspected;
 `docsite.py check`. Commit hash assigned by its landing commit.
 
+## 2026-12-10 Make the Learning design official: records, main lines and seven pages
+
+The project member (Git author Priyaaaanshu) asked on 2026-12-09 to make
+Learning official: "now we have to make it official", to bring every
+Learning page in line with the kit's rules and to make it accurate and easy
+to understand. Asked what official means, they chose to follow the kit:
+the design is an **accepted future specification, not implemented**
+([From open work to subject knowledge](../.docs-kit/rules/documentation.md#from-open-work-to-subject-knowledge)).
+Repeating stays a proposal.
+
+- **Audit.** Three read-only reviews of the seven pages against the kit's
+  page, figure and record rules, the plan, the rebuilt catalog and the
+  Repeating rule of 2026-12-09 found about 55 problems: the dropped side
+  choice still shown, "next batch already prepared" against R9, catalog
+  counts from before the rebuild, a wrong pass-chance definition, invented
+  percentages and sample numbers, wrong chess labels, undefined terms and
+  mechanisms without a figure.
+- **Records.** Each Learning topic gains its record
+  (`docs/topics/learning-*/<topic>.md`) holding the accepted rules with their
+  R-numbers, status, decisions and open items; the pages drop
+  `page_only = "proposal under discussion"` and explain their records. The
+  plan keeps open items, Repeating and the work table, with pointers for the
+  moved requirements; the handoff and `OPEN.md` follow.
+- **Main lines.** The member chose "Book, then masters": the book main line
+  where public references agree and the catalog has it, else the rival book
+  line masters play most, else the line masters play most.
+  [`evidence/main-lines/`](topics/learning-redesign/evidence/main-lines/main-lines.md)
+  computes it for all 72 families: book 19, rival 17, masters 36 (sources:
+  English Wikipedia and Lichess opening names; no access to MCO, NCO or ECO;
+  missing masters counts fetched from the public explorer without a token).
+- **Decisions on 2026-12-09 and 2026-12-10**, each in its record with the
+  member's words: remove the other-side chapter and state the limit; computed
+  real numbers in mockups; a forced relearn is recorded, resets the fail count,
+  pauses reviews until done, and plans the next review like a newly studied
+  line; "position" is the board; teach joining branches (Caro-Kann 3.Nc3 dxe4
+  4.Nxe4) and review them as their own lines; the walk takes the opponent
+  reply masters play most first; study session 1 shows the right move after a
+  mistake; cards order relearn, reviews, study; a session takes lines in the
+  batch's walk order. The title "When you can start more" is kept.
+- **Pages.** All seven rewritten from their records: terms on the first
+  slide, one sentence that the app does not work this way yet, figures before
+  prose, catalog line numbers off the pages, examples redrawn from the rebuilt
+  catalog with generator asserts, the memory curve and the repertoire mockups
+  computed with the app's `MLEngine`
+  ([`learning-why/evidence/`](topics/learning-why/evidence/memory_example.py),
+  [`learning-repertoire/evidence/`](topics/learning-repertoire/evidence/repertoire_example.py)),
+  mockups tagged "Design · not in the app yet". New
+  [development conventions](development/conventions.md) hold the figure
+  colour table. The sidebar group is now "Learning"; unused `lx-*` CSS is
+  removed.
+
+Checked on 2026-12-10: `learning_figures.py --check`, `docsite.py build
+--project . --draft`, `lint --project . --strict --draft` (0 warnings) and
+`--check-reader`. The page agents report capturing every chapter of their
+pages at 1440 px and 390 px and looking at them; the coordinating agent looked
+at four captures itself (Why, Batching and Repertoire at 1440 px, Repertoire
+at 390 px). Pass chances use the shipped weights, which the 2026-12-09 refit
+found predict too low. Not committed.
+
 ## 2026-12-09 Record the second refit run and the checks across seeds
 
 Attempt 2 of
