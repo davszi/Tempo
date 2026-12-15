@@ -205,10 +205,11 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const [swipeY, setSwipeY] = useState(0);
   const [swipeState, setSwipeState] = useState<"idle" | "dragging" | "leaving">("idle");
   const swipeStart = useRef<{ x: number; y: number; at: number; id: number } | null>(null);
-  // While an opening is reviewed (R19, R20), its lines are played in turn as on the website: no skipping
-  // a line part-way, since the next one starts where it leaves the line just played.
   const canSwipe = feed && swipeState !== "leaving" && !busy && !pendingFinalMove
-    && (!finished || reviewAfter !== undefined) && (finished || !(initial.queue?.remaining));
+    && (!finished || reviewAfter !== undefined);
+  // While an opening is reviewed (R19, R20), its lines are played in turn as on the website: swiping up does not
+  // skip a line part-way, since the next one starts where it leaves the line just played. Looking back still works.
+  const holdLine = !finished && !!initial.queue?.remaining;
   const othersDue = otherDueCount(repertoire?.lines ?? [], Date.now(), session.line_id);
   // Due openings first; once none is left, the feed goes on into early reviews, the soonest due first.
   const nextDue = feed ? nextDueLine(repertoire?.lines ?? [], Date.now(), session.line_id) : null;
@@ -302,7 +303,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   // arrive: a long swipe down that starts with the panel at its top goes back, and one up from its bottom goes on.
   const panelSwipe = useRef({ up: () => {}, down: () => {} });
   panelSwipe.current = {
-    up: () => { if (canSwipe) void (viewing ? showEarlier(-1) : goNext()); },
+    up: () => { if (canSwipe && (viewing || !holdLine)) void (viewing ? showEarlier(-1) : goNext()); },
     down: () => { if (canSwipe && earlier) void showEarlier(1); },
   };
   useEffect(() => {
@@ -355,7 +356,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     const box = event.currentTarget.getBoundingClientRect();
     const outcome = event.type === "pointercancel" ? "cancel"
       : swipeOutcome(event.clientX - start.x, event.clientY - start.y, performance.now() - start.at, box.width, box.height);
-    if (outcome === "up") { void (viewing ? showEarlier(-1) : goNext()); return; }
+    if (outcome === "up" && (viewing || !holdLine)) { void (viewing ? showEarlier(-1) : goNext()); return; }
     if (outcome === "down" && earlier) { void showEarlier(1); return; }
     setSwipeState("idle");
     setSwipeY(0);
