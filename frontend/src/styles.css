@@ -765,3 +765,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .mem-row.opening-row { grid-template-columns: 12px minmax(0, 1fr) auto auto; }
   .mem-row.opening-row .mem-meter { grid-column: 2 / -1; grid-row: 2; }
 }
+
+/* The tree on phones: the same graph as on the website, tighter, with thinner rails and smaller labels. */
+.otree.compact { max-height: min(62vh, 560px); -webkit-overflow-scrolling: touch; }
+.otree.compact .ot-path { stroke-width: 2.5; }
+.otree.compact .ot-batch .ot-path { stroke-width: 3.5; }
+.otree.compact .ot-picked .ot-path { stroke-width: 4.5; }
+.otree.compact .ot-label { gap: 6px; padding: 0 6px; font-size: 12px; }
+.otree.compact .ot-label b { padding: 1px 5px; font-size: 10.5px; }
+.otree.compact .ot-label em { width: 18px; height: 18px; font-size: 10px; }
