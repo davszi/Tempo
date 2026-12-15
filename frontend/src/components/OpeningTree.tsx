@@ -92,10 +92,12 @@ export function useNarrow(query = "(max-width: 640px)") {
  * are dotted, and lines no batch has reached yet are faded. Leaves show the walk step of a line in the batch, or a
  * learned line's chance to pass now. On narrow screens the tree becomes a list (R10, R26).
  */
-export function OpeningTree({ lines, walk, side, state, picked, onPick, label }: {
+export function OpeningTree({ lines, walk, side, state, picked, onPick, label, hideMoves }: {
   lines: TreeLine[]; walk: number[]; side: "white" | "black";
   state: (lineId: number) => LineState;
   picked?: number | null; onPick?: (lineId: number) => void; label: string;
+  /** Leave the moves out of the labels' tooltips, where they would give an answer away. */
+  hideMoves?: boolean;
 }) {
   const narrow = useNarrow();
   // Room for the longest name, after the step number or pass chance when the tree shows them.
@@ -141,14 +143,14 @@ export function OpeningTree({ lines, walk, side, state, picked, onPick, label }:
         <button type="button" className={`otl-row k-${info.kind} e-${status(leaf.id)} ${picked === line.line_id ? "on" : ""}`} disabled={!onPick}
           onClick={() => onPick?.(line.line_id)} style={{ paddingLeft: 10 + Math.min(leaf.depth, 6) * 7 }}>
           <i className={`otl-dot k-${info.kind} p-${passTone(info.pass)}`} aria-hidden="true" />
-          <span className="otl-name"><b>{lineLabel(line)}</b><small>{where} · {lineKindLabel[info.kind]}</small></span>
+          <span className="otl-name"><b>{lineLabel(line)}</b><small>{hideMoves ? "" : `${where} · `}{lineKindLabel[info.kind]}</small></span>
           {info.step != null && <em className="otl-step">{info.step}</em>}
           {info.pass != null && <em className={`otl-pass p-${passTone(info.pass)}`}>{Math.round(info.pass * 100)}%</em>}
         </button></li>;
     })}</ol>;
   }
 
-  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} />;
+  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} hideMoves={hideMoves} />;
 }
 
 const ROW = 30, PLY = 11, RAIL_TOP = 18, RAIL_LABEL = 330;
@@ -157,9 +159,9 @@ const ROW = 30, PLY = 11, RAIL_TOP = 18, RAIL_LABEL = 330;
  * The opening drawn as rails, one row per line in walk order (main line first): each line leaves the row above it
  * that shares the most moves with it, at the move where they part, and runs to its last move.
  */
-function RailTree({ lines, walk, state, picked, onPick, label }: {
+function RailTree({ lines, walk, state, picked, onPick, label, hideMoves }: {
   lines: TreeLine[]; walk: number[]; state: (lineId: number) => LineState;
-  picked?: number | null; onPick?: (lineId: number) => void; label: string;
+  picked?: number | null; onPick?: (lineId: number) => void; label: string; hideMoves?: boolean;
 }) {
   const rows = useMemo(() => {
     const order = new Map(walk.map((lineId, index) => [lineId, index]));
@@ -198,7 +200,7 @@ function RailTree({ lines, walk, state, picked, onPick, label }: {
       return <button key={row.line.line_id} type="button" disabled={!onPick}
         className={`ot-label ot-${info.kind} ${picked === row.line.line_id ? "on" : ""}`}
         style={{ top: y(index) - ROW / 2 + 2, left: x(row.end) + 12, height: ROW - 4 }}
-        title={`${row.line.name} · ${lineKindLabel[info.kind]}${row.split ? ` · leaves the line above at ${row.split}` : ""}`}
+        title={`${row.line.name} · ${lineKindLabel[info.kind]}${row.split && !hideMoves ? ` · leaves the line above at ${row.split}` : ""}`}
         onClick={() => onPick?.(row.line.line_id)}>
         {info.step != null && <em>{info.step}</em>}
         <span>{lineLabel(row.line)}</span>

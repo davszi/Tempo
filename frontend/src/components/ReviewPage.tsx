@@ -1,7 +1,9 @@
-import { BookOpen, Play } from "lucide-react";
+import { useState } from "react";
+import { BookOpen, ListTree, Play } from "lucide-react";
 import { useApp } from "../lib/app";
 import { dayDiff, dayStart, dueAt, isDue } from "../lib/memory";
 import type { RepertoireLine } from "../lib/practiceApi";
+import { FamilyTree } from "./FamilyTree";
 import { DueChip, LineTitle, Meter, SideDot, fmtDate, passText, plural, sideName } from "./common";
 
 /** Repeating mode: the review queue and what comes up next, as one timeline from now into the coming days. */
@@ -67,6 +69,7 @@ export function ReviewPage() {
  *  Review, which plays the opening's lines in turn (R19, R20), and those lines by name, weakest first. */
 function OpeningRow({ lines }: { lines: RepertoireLine[] }) {
   const { now, startReviewOpening } = useApp();
+  const [tree, setTree] = useState(false);
   const first = lines[0];
   const due = lines.some((line) => isDue(line, now));
   const order = [...lines].sort((a, b) => (a.pass_chance ?? 0) - (b.pass_chance ?? 0));
@@ -76,7 +79,13 @@ function OpeningRow({ lines }: { lines: RepertoireLine[] }) {
     <span><b>{first.opening_family}</b><small>{sideName(first.family_side)} · {plural(lines.length, "line")}{due ? " due" : ""}</small></span>
     <span className="mem-meter"><Meter line={weakest} /><small className="muted">{lines.length > 1 && weakest.pass_chance != null ? `Weakest line ${Math.round(weakest.pass_chance * 100)}% to pass` : passText(weakest)}</small></span>
     <DueChip line={soonest} />
-    <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button>
+    <span className="or-actions">
+      <button className={`btn sm ${tree ? "primary" : "ghost"}`} aria-expanded={tree} onClick={() => setTree(!tree)}><ListTree size={14} /> Tree</button>
+      <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button></span>
     <ul className="or-lines">{order.map((line) => <li key={line.line_id}><LineTitle line={line} />
-      {line.pass_chance != null && <small>{Math.round(line.pass_chance * 100)}%</small>}</li>)}</ul></div>;
+      {line.pass_chance != null && <small>{Math.round(line.pass_chance * 100)}%</small>}</li>)}</ul>
+    {tree && <div className="or-tree">
+      <div className="lb-legend"><span className="ot-batch"><i />{due ? "Due now" : "Up for review"}</span><span className="ot-learned"><i />Learned</span><span className="ot-relearn"><i />To relearn</span><span className="ot-study"><i />In study</span></div>
+      <FamilyTree familyId={first.family_id} mark={lines.map((line) => line.line_id)} label={`The lines of the ${first.opening_family}, with the ones up for review marked`} />
+    </div>}</div>;
 }

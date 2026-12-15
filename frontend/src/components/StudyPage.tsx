@@ -7,6 +7,7 @@ import { positionAt } from "../lib/learning";
 import { completeRelearn, completeStudySession, isOwnPly, refreshStudy, relearnAttempt, sessionStarts, sharedPrefix, studyAttempt, useStudy, type Step } from "../lib/study";
 import { ChessBoard } from "./ChessBoard";
 import { numbered } from "./OpeningTree";
+import { FamilyTree } from "./FamilyTree";
 import { fmtDate, plural } from "./common";
 
 const stepName: Record<Step, string> = { show: "Show", fading: "Fading help", recall: "Recall without help" };
@@ -16,7 +17,7 @@ const stepHelp: Record<Step, string> = {
   recall: "No help. After a wrong move the right one is shown and the line goes on; your mistakes are shown again when the line ends.",
 };
 /** One line of a study session: where it is in the batch, which step, and where it starts (R15). */
-type Task = { position: number; name: string; moves: string[]; step: Step; start: number; branch: number };
+type Task = { position: number; line_id: number | null; name: string; moves: string[]; step: Step; start: number; branch: number };
 type Miss = { ply: number; played: string };
 
 /**
@@ -54,7 +55,7 @@ export function StudyPage({ arg }: { arg: string }) {
     const starts = sessionStarts(paths);                       // R15: from the last position shared with a line played before
     const branches = paths.map((moves, index) => Math.min(moves.length - 1, Math.max(0, ...[...known, ...paths.slice(0, index)].map((other) => sharedPrefix(moves, other)))));
     return items.flatMap((item, index) => {
-      const base = { position: item.position, name: name(item), moves: item.moves, branch: branches[index] };
+      const base = { position: item.position, line_id: item.line_id, name: name(item), moves: item.moves, branch: branches[index] };
       return firstSession
         ? [{ ...base, step: "show" as Step, start: branches[index] }, { ...base, step: "fading" as Step, start: starts[index] },
            { ...base, step: "recall" as Step, start: starts[index] }]
@@ -233,6 +234,12 @@ export function StudyPage({ arg }: { arg: string }) {
           </> : <p style={{ margin: 0 }}><Check size={15} /> {task.step === "recall" ? "Right on your own." : task.step === "fading" && helped ? "Done, with some help." : "Done."}</p>}
           <button className="btn primary full" style={{ marginTop: 12 }} onClick={() => void next()}>
             {index + 1 < queue.length || (task.step === "recall" && misses.length) ? <><Play size={15} /> {task.step === "recall" ? "Next line" : "Next step"}</> : <><Eye size={15} /> Finish the session</>}</button>
+        </div>}
+        {family.lines[0] && <div className="card study-tree">
+          <h3 style={{ margin: "0 0 4px" }}>Where this line is</h3>
+          <div className="lb-legend"><span className="ot-batch"><i />This line</span><span className="ot-study"><i />In study</span><span className="ot-learned"><i />Learned</span></div>
+          <FamilyTree familyId={family.lines[0].family_id} mark={task.line_id != null ? [task.line_id] : []} current={task.line_id}
+            label={`The lines of the ${family.name}, with the line you are playing marked`} />
         </div>}
       </div>
     </div>
