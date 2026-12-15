@@ -6,6 +6,8 @@ export type Grade = "Again" | "Hard" | "Good" | "Easy";
 
 export type OpeningLine = {
   line_id: number;
+  /** The opening family's ID, which the batch and review-session endpoints take. */
+  family_id: number;
   opening_family: string;
   family_side: FamilySide;
   name: string;
@@ -14,6 +16,8 @@ export type OpeningLine = {
   parent_line_id: number | null;
   learnable: boolean;
   learned: boolean;
+  /** Master games reaching the line's end position (catalog rebuild data); used to pick a main line. */
+  master_games?: number | null;
 };
 
 /** How a finished Repeating review was graded (docs/topics/session-grading, section 3). */
@@ -32,7 +36,7 @@ export type Session = {
   status: "choose_side" | "play" | "complete";
   session_id: string;
   line_id: number;
-  name: string;
+  name: string | null;
   mode?: "learning" | "repeating";
   side: Side | null;
   available_sides: Side[];
@@ -44,6 +48,12 @@ export type Session = {
   route?: string | null;
   /** Repeating only: a replay from the result screen, saved as practice and never graded for the schedule. */
   practice?: boolean;
+  /** The opening's name. A review shows only this while it runs; `name` is null until the review ends (R28). */
+  opening?: string;
+  /** Repeating: the ply a part-way line of a review session starts at; the moves before count as recalled (R20). */
+  start_index?: number;
+  /** A review session of one opening (R19, R20): how many lines are left after this one. */
+  queue?: { family_id: number; remaining: number; total: number } | null;
   correct?: boolean;
   fsrs_rating?: Grade | null;
   /** Repeating only, once the review is complete: the grade and how it was reached. */
@@ -67,6 +77,7 @@ export type ReviewStart = Session | { status: "learn_first" | "none_due" };
 /** One learned line, as returned by /api/repertoire. */
 export type RepertoireLine = {
   line_id: number;
+  family_id: number;
   opening_family: string;
   family_side: FamilySide;
   name: string;
@@ -86,12 +97,21 @@ export type RepertoireLine = {
   /** Chance a review now passes (at most mistake_limit mistakes in M moves, each followed by a right retry); null until the first review. */
   pass_chance: number | null;
   reviews: { at: string; grade: Grade; side: string | null }[];
+  /** Failed reviews (Again) in a row; FAILS_TO_RESTUDY of them put the line under "To relearn" (R23). */
+  fails_in_row: number;
+  /** Under "To relearn": its reviews pause until it is relearned (R23). */
+  to_relearn: boolean;
+  /** The first day the pass chance, never reviewed again, falls below `forget_pass`; null before the first review (R29). */
+  forget_at: string | null;
 };
 
 /** `decay` is the FSRS-6 forgetting-curve decay (w20), used to keep recall current between fetches.
  * `target_recall` is the pass chance every line is due at (move-recall record, section 3.3), and
  * `retry_chance` the chance a missed move's retry is right (session grading record, section 3.8). */
-export type Repertoire = { now: string; target_recall: number; retry_chance: number; decay: number; lines: RepertoireLine[] };
+export type Repertoire = { now: string; target_recall: number; retry_chance: number; forget_pass: number; decay: number;
+  lines: RepertoireLine[];
+  /** The opening a review session would start with (R19): most due lines, then the lowest pass chance among them. */
+  suggested_family_id: number | null };
 
 /** The browser's IANA time zone as a request field, or nothing when the browser cannot tell (the server then uses UTC). */
 export function playerTimeZone(): { time_zone?: string } {

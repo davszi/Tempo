@@ -74,9 +74,52 @@ CREATE TABLE IF NOT EXISTS player_lines (
     last_reviewed_at TEXT,
     next_review_at TEXT NOT NULL,
     fsrs_state TEXT NOT NULL,
+    fails_in_row INTEGER NOT NULL DEFAULT 0,   -- failed reviews (Again) in a row (R23)
+    to_relearn INTEGER NOT NULL DEFAULT 0,     -- listed under "To relearn": reviews pause (R23)
     PRIMARY KEY (player_id, line_id)
 );
 
+-- Learning in batches (Batching and Studying records): a batch of one opening, studied in study sessions.
+CREATE TABLE IF NOT EXISTS study_batches (
+    batch_id INTEGER PRIMARY KEY,
+    player_id TEXT NOT NULL,
+    family_id INTEGER NOT NULL REFERENCES opening_families,
+    status TEXT NOT NULL CHECK (status IN ('in_study', 'finished')),
+    created_at TEXT NOT NULL,
+    sessions_done INTEGER NOT NULL DEFAULT 0,
+    window_start_day TEXT,      -- the player's day the current study window started (R14)
+    last_session_day TEXT,      -- the player's day of the last study session that counted
+    finished_at TEXT
+);
+
+-- A batch's lines in walk order: a catalog line, or a joining branch (line_id NULL, its moves up to the join).
+CREATE TABLE IF NOT EXISTS study_batch_items (
+    batch_id INTEGER NOT NULL REFERENCES study_batches,
+    position INTEGER NOT NULL,
+    line_id INTEGER REFERENCES opening_lines,
+    moves_uci TEXT NOT NULL,
+    new_own_moves INTEGER NOT NULL,
+    PRIMARY KEY (batch_id, position)
+);
+
+-- Every study and relearn attempt (R16): its batch, study session number and step, each move with its time.
+CREATE TABLE IF NOT EXISTS study_attempts (
+    attempt_id INTEGER PRIMARY KEY,
+    player_id TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('study', 'relearn')),
+    batch_id INTEGER REFERENCES study_batches,
+    session_number INTEGER,
+    step TEXT NOT NULL CHECK (step IN ('show', 'fading', 'recall')),
+    line_id INTEGER REFERENCES opening_lines,
+    moves_uci TEXT NOT NULL,
+    move_index INTEGER NOT NULL,
+    move_uci TEXT NOT NULL,
+    is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
+    response_time_ms INTEGER CHECK (response_time_ms >= 0),
+    occurred_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS study_batches_player ON study_batches (player_id, family_id);
 CREATE INDEX IF NOT EXISTS practice_events_player ON practice_events (player_id, event_id);
 CREATE INDEX IF NOT EXISTS player_lines_due ON player_lines (player_id, next_review_at);
 """
@@ -184,6 +227,12 @@ class Store:
             elif columns and "learnable" not in columns:
                 self._add_rebuild_columns(db)
             run_statements(db, CATALOG_SCHEMA + PRACTICE_SCHEMA)
+            # Repeating's fail count and "To relearn" (R23) on lines learned before these columns existed.
+            line_columns = {row["name"] for row in db.execute("PRAGMA table_info(player_lines)")}
+            if "fails_in_row" not in line_columns:
+                db.execute("ALTER TABLE player_lines ADD COLUMN fails_in_row INTEGER NOT NULL DEFAULT 0")
+            if "to_relearn" not in line_columns:
+                db.execute("ALTER TABLE player_lines ADD COLUMN to_relearn INTEGER NOT NULL DEFAULT 0")
 
     @staticmethod
     def _rebuild_catalog(db, columns):
@@ -325,9 +374,9 @@ class Store:
             return [
                 {**dict(row), "learned": bool(row["learned"]), "learnable": bool(row["learnable"])}
                 for row in db.execute(
-                    f"""SELECT o.line_id, f.name AS opening_family, f.family_side, o.name, o.eco,
+                    f"""SELECT o.line_id, f.family_id, f.name AS opening_family, f.family_side, o.name, o.eco,
                                o.moves_uci, o.parent_line_id, {LEARNABLE} AS learnable,
-                               p.line_id IS NOT NULL AS learned
+                               o.master_games, p.line_id IS NOT NULL AS learned
                         FROM opening_lines AS o
                         JOIN opening_families AS f USING (family_id)
                         LEFT JOIN player_lines AS p ON p.line_id = o.line_id AND p.player_id = ?
@@ -340,8 +389,9 @@ class Store:
 def repertoire_rows(db, player_id):
     """A player's repertoire with catalog details, plus each line's completed reviews."""
     lines = db.execute(
-        """SELECT p.line_id, f.name AS opening_family, f.family_side, o.name, o.eco, o.moves_uci,
-                  p.learned_at, p.last_reviewed_at, p.next_review_at, p.fsrs_state
+        """SELECT p.line_id, f.family_id, f.name AS opening_family, f.family_side, o.name, o.eco, o.moves_uci,
+                  p.learned_at, p.last_reviewed_at, p.next_review_at, p.fsrs_state,
+                  p.fails_in_row, p.to_relearn
            FROM player_lines AS p
            JOIN opening_lines AS o USING (line_id)
            JOIN opening_families AS f USING (family_id)

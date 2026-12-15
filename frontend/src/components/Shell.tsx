@@ -13,7 +13,7 @@ const NAV = [
 
 export function Shell({ route, session, children }: { route: Route; session: Session | null; children: ReactNode }) {
   const { dueCount, go, account } = useApp();
-  const active = route.view === "family" ? "learn"
+  const active = route.view === "family" || route.view === "study" ? "learn"
     : route.view === "lesson" ? (session?.mode === "repeating" ? "review" : "learn") : route.view;
   // The profile icon opens the Profile section of Settings.
   const profileLabel = account ? `${account.name}: open your profile` : "Guest: sign in or create an account";

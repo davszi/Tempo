@@ -550,3 +550,199 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .position-white { position: absolute; inset-inline: 0; background: #f6f5f1; transition: height .25s ease; }
 .position-score { position: absolute; inset-inline: 0; text-align: center; font: 700 10px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .position-white { transition: none; } }
+
+/* Learning in batches: local prototype of the proposal (docs/open/learning-repeating-redesign.md). */
+:root { --study: #14907f; }
+.lb-banner { display: flex; gap: 10px; align-items: flex-start; margin: -12px 0 22px; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--hard); background: color-mix(in srgb, var(--hard) 8%, var(--surface)); color: var(--ink); font-size: 13px; }
+.lb-banner svg { flex: none; color: var(--hard); margin-top: 2px; }
+.lb-graph { min-width: 0; }
+.lb-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
+.lb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lb-status { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.lb-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 6px; }
+.lb-list li { display: flex; align-items: center; gap: 6px; }
+.lb-item { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--pale); color: var(--ink); text-align: left; font-weight: 600; font-size: 13px; }
+.lb-item svg { color: var(--arrow); flex: none; }
+.lb-item span { flex: 1; }
+.lb-item small { color: var(--muted); font-weight: 500; }
+.lb-meter { height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.lb-meter i { display: block; height: 100%; background: var(--arrow); border-radius: 99px; }
+.lb-meter.over i { background: var(--again); }
+.lb-count { margin: 6px 0 8px; font-size: 13px; font-weight: 700; }
+.lb-count.over { color: var(--again); }
+.lb-dots { display: flex; gap: 8px; margin-top: 10px; }
+.lb-dots span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 700; }
+.lb-dots span.done { background: var(--study); border-color: var(--study); color: #fff; }
+.lb-dots span.next { border-color: var(--study); color: var(--study); }
+.lb-proto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12px; }
+.lb-dialog-back { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(10, 20, 15, .45); }
+.lb-dialog { max-width: 480px; width: 100%; box-shadow: var(--shadow); }
+.lb-dialog h2 { margin-bottom: 8px; }
+.lb-phases { display: flex; gap: 6px; margin-bottom: 10px; }
+.lb-phases span { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; }
+.lb-phases span.on { background: var(--study); border-color: var(--study); color: #fff; }
+.lb-look { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.mv.miss { background: color-mix(in srgb, var(--again) 18%, transparent); color: var(--again); }
+.lb-linedone h3 { margin: 0; }
+.lb-finish { max-width: 560px; margin: 30px auto; text-align: center; display: grid; gap: 8px; justify-items: center; }
+
+/* ---- Learning and Repeating (Learning and Repeating records) ---- */
+.lb-legend i { display: inline-block; width: 20px; height: 0; border-top: 3px solid var(--line); }
+.lb-legend .lg-them i { border-color: var(--easy); }
+.lb-legend .lg-you i { border-color: var(--study); }
+.lb-legend .lg-grey i { border-top-style: dotted; border-color: var(--muted); }
+.lb-legend .lg-later i { border-color: var(--line); }
+/* The opening tree as rails, one row per line (the prototype's drawing). */
+.otree { overflow: auto; max-height: min(70vh, 720px); border: 1px solid var(--line); border-radius: 14px; background: var(--pale); }
+.otree-in { position: relative; }
+.otree svg { position: absolute; inset: 0; }
+.ot-path { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.ot-end { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.ot-learned .ot-path, .ot-learned .ot-end { stroke: var(--easy); }
+.ot-learned .ot-end { fill: var(--easy); }
+.ot-relearn .ot-path, .ot-relearn .ot-end { stroke: var(--again); }
+.ot-study .ot-path, .ot-study .ot-end { stroke: var(--study); }
+.ot-batch .ot-path { stroke: var(--arrow); stroke-width: 4.5; }
+.ot-batch .ot-end { stroke: var(--arrow); fill: var(--arrow); }
+.ot-greyed .ot-path { stroke-dasharray: 2 5; stroke-linecap: round; stroke: var(--muted); opacity: .7; }
+.ot-greyed .ot-end { stroke-dasharray: 2 2; }
+.ot-picked .ot-path { stroke-width: 6; }
+.ot-label { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ot-label:disabled { cursor: default; }
+.ot-label:hover:not(:disabled), .ot-label.on { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.ot-label.on { border-color: var(--accent); }
+.ot-label.ot-learned { color: var(--easy); }
+.ot-label.ot-relearn { color: var(--again); }
+.ot-label.ot-study { color: var(--study); }
+.ot-label.ot-batch { color: var(--ink); font-weight: 800; }
+.ot-label.ot-greyed { font-style: italic; opacity: .8; }
+.ot-label em { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--arrow); color: #fff; font-style: normal; font-size: 11px; font-weight: 800; }
+.ot-label b { padding: 1px 7px; border-radius: 99px; font-size: 11px; }
+.ot-label b.p-high { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.ot-label b.p-mid { background: color-mix(in srgb, var(--hard) 18%, transparent); color: var(--hard); }
+.ot-label b.p-low { background: color-mix(in srgb, var(--again) 16%, transparent); color: var(--again); }
+.lb-legend .ot-learned i { border-color: var(--easy); }
+.lb-legend .ot-relearn i { border-color: var(--again); }
+.lb-legend .ot-study i { border-color: var(--study); }
+.lb-legend .ot-batch i { border-color: var(--arrow); border-top-width: 4px; }
+.lb-legend .ot-greyed i { border-top-style: dotted; border-color: var(--muted); }
+/* The tree as a list on narrow screens (R10, R26). */
+.otl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.otl-row { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-align: left; }
+.otl-row:disabled { opacity: 1; cursor: default; }
+.otl-row.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.otl-row.e-out { opacity: .6; }
+.otl-row.k-greyed { border-style: dashed; }
+.otl-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--muted); background: var(--surface); }
+.otl-dot.k-learned.p-high { background: var(--good); border-color: var(--good); }
+.otl-dot.k-learned.p-mid { background: var(--hard); border-color: var(--hard); }
+.otl-dot.k-learned.p-low { background: var(--again); border-color: var(--again); }
+.otl-dot.k-learned.p-none { background: var(--easy); border-color: var(--easy); }
+.otl-dot.k-relearn { border-color: var(--again); }
+.otl-dot.k-study { background: var(--study); border-color: var(--study); }
+.otl-dot.k-batch { background: var(--arrow); border-color: var(--arrow); }
+.otl-dot.k-greyed { border-style: dotted; }
+.otl-name { flex: 1; min-width: 0; display: grid; }
+.otl-name b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.otl-name small { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.otl-step { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--arrow); color: #fff; font-style: normal; font-weight: 800; font-size: 12px; }
+.otl-pass { flex: none; font-style: normal; font-weight: 800; font-size: 13px; }
+.otl-pass.p-high { color: var(--good); } .otl-pass.p-mid { color: var(--hard); } .otl-pass.p-low { color: var(--again); }
+/* The batch panel. */
+.lb-list { counter-reset: none; }
+.lb-item em { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--arrow); color: #fff; font-style: normal; font-weight: 800; font-size: 11px; }
+.lb-list li.conflict .lb-item { border-color: var(--again); background: color-mix(in srgb, var(--again) 8%, var(--surface)); }
+.lb-warn { margin: 0 0 10px; color: var(--again); font-size: 13px; font-weight: 600; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* The learning loop (Learning overview, Figure 3). */
+.loop-details { margin: -8px 0 22px; }
+.loop-details > summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+.loop-fig { margin: 0; padding: 14px; }
+.loop-fig svg { width: 100%; height: auto; display: block; }
+.loop-flow { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+.loop-ahead { fill: var(--muted); }
+.loop-flowt { font-size: 18px; fill: var(--muted); font-style: italic; }
+.loop-head { font-size: 22px; font-weight: 800; fill: var(--ink); }
+.loop-br { fill: none; stroke-width: 6; stroke-linecap: round; }
+.loop-br.rep { stroke: var(--good); } .loop-br.study { stroke: var(--study); } .loop-br.later { stroke: var(--muted); stroke-dasharray: 2 10; }
+.loop-nd { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
+.loop-brt { font-size: 17px; font-weight: 700; }
+.loop-brt.rep { fill: var(--good); } .loop-brt.study { fill: var(--study); } .loop-brt.later { fill: var(--muted); }
+.loop-box { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.loop-box.rep { stroke: var(--good); }
+.loop-num { fill: var(--accent); } .loop-numt { fill: var(--on-accent); font-weight: 800; font-size: 17px; }
+.loop-mode { font-size: 14px; font-weight: 700; fill: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.loop-title { font-size: 20px; font-weight: 800; fill: var(--ink); }
+.loop-text { margin: 0; font-size: 17px; line-height: 1.4; color: var(--muted); }
+.loop-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.loop-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.loop-legend i { width: 20px; border-top: 4px solid; }
+.loop-legend .rep i { border-color: var(--good); } .loop-legend .study i { border-color: var(--study); } .loop-legend .later i { border-color: var(--muted); border-top-style: dotted; }
+.loop-card { padding: 16px; }
+.loop-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.loop-list li { display: flex; gap: 10px; }
+.loop-list small { display: block; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.loop-list li.rep small { color: var(--good); }
+.loop-list b { font-size: 13.5px; }
+.loop-list p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.loop-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 12px; }
+.loop-back { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; font-style: italic; }
+/* A line's memory chart (Learning overview, Figure 1, for the player's own line). */
+.mem-chart { margin: 4px 0 12px; }
+.mem-chart svg { width: 100%; max-width: 560px; height: auto; display: block; }
+.mc-grid { stroke: var(--line); stroke-width: 1; }
+.mc-ax { font-size: 17px; fill: var(--muted); }
+.mc-ax.target { fill: var(--good); font-weight: 700; } .mc-ax.forget { fill: var(--again); font-weight: 700; } .mc-ax.now { fill: var(--ink); font-weight: 700; }
+.mc-target { stroke: var(--good); stroke-dasharray: 6 5; stroke-width: 1.5; }
+.mc-forget { stroke: var(--again); stroke-dasharray: 6 5; stroke-width: 1.5; opacity: .8; }
+.mc-curve { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mc-now { stroke: var(--ink); stroke-dasharray: 2 4; opacity: .6; }
+.mc-dot { stroke: var(--surface); stroke-width: 2.5; }
+.mc-dot.due { fill: var(--good); } .mc-dot.forget { fill: var(--again); } .mc-dot.now { fill: var(--ink); }
+.mc-review { stroke: var(--surface); stroke-width: 1.5; }
+.mc-review.g1 { fill: var(--again); } .mc-review.g2 { fill: var(--hard); } .mc-review.g3 { fill: var(--good); } .mc-review.g4 { fill: var(--easy); }
+/* The Repertoire screen (R26). */
+.today-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.today-item { display: flex; align-items: baseline; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--muted); font-size: 13px; }
+.today-item b { font-size: 26px; color: var(--ink); }
+.today-item.bad b { color: var(--again); } .today-item.warn b { color: var(--hard); } .today-item.study b { color: var(--study); }
+.rep-card { cursor: default; }
+.rep-card-board { padding: 0; border: 0; background: none; cursor: pointer; }
+.state-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+.chip.study { background: color-mix(in srgb, var(--study) 16%, transparent); color: var(--study); }
+.batch-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--soft); margin: 4px 0 4px; }
+.batch-bar i { display: block; height: 100%; }
+.batch-bar .learned { background: var(--good); } .batch-bar .study { background: var(--study); }
+.weak { display: block; margin-top: 4px; font-weight: 700; }
+.weak.p-high { color: var(--good); } .weak.p-mid { color: var(--hard); } .weak.p-low { color: var(--again); }
+.next-step { margin: 8px 0 10px; font-size: 13px; color: var(--ink); }
+.rc-actions { gap: 6px; margin-top: auto; }
+.start-opening { align-items: center; justify-content: center; gap: 6px; min-height: 180px; border-style: dashed; color: var(--muted); cursor: pointer; }
+.start-opening b { color: var(--ink); }
+.relearn-list { margin-bottom: 18px; border-color: color-mix(in srgb, var(--again) 40%, var(--line)); }
+.relearn-list h2 { color: var(--again); }
+.relearn-list ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.relearn-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; font-size: 13.5px; }
+.line-menu h2 { margin: 6px 0 10px; }
+.big-status .p-high { color: var(--good); } .big-status .p-mid { color: var(--hard); } .big-status .p-low { color: var(--again); }
+.skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.skel-card { height: 260px; border-radius: 18px; background: linear-gradient(90deg, var(--soft), var(--pale), var(--soft)); background-size: 200% 100%; animation: skel 1.4s ease-in-out infinite; }
+@keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (max-width: 640px) {
+  .today-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .today-item { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 10px; border-radius: 12px; font-size: 11px; line-height: 1.25; }
+  .today-item b { font-size: 20px; }
+  .rep-cards { grid-template-columns: minmax(0, 1fr); }
+  .rep-cards .rep-card { flex-direction: row; gap: 12px; align-items: flex-start; }
+  .rep-cards .rep-card-board { flex: none; width: 96px; }
+  .rep-cards .fam-body { flex: 1; min-width: 0; }
+  .start-opening { min-height: 72px; flex-direction: row; }
+  .lb-list li { gap: 4px; }
+  .lb-item { min-height: 44px; }
+  .mem-chart .mc-ax { font-size: 20px; }
+  .relearn-list li { flex-wrap: wrap; }
+}
+
+
+/* Pages with the opening tree: the panel goes under the tree until the screen is wide enough for both. */
+@media (max-width: 1399px) { .fam-layout.tree-page { grid-template-columns: minmax(0, 1fr); } }

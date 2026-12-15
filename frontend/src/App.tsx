@@ -3,6 +3,7 @@ import { allOpeningTypes, buildFamilies, variantMoves, type OpeningSort, type Op
 import { AppearanceContext, loadAppearance, storeAppearance, type Appearance } from "./lib/appearance";
 import { playerTimeZone, practiceRequest, type OpeningLine, type Repertoire, type ReviewStart, type Session } from "./lib/practiceApi";
 import { clearProgress, saveProgress, useProgress } from "./lib/progress";
+import { refreshStudy } from "./lib/study";
 import { isDue, passChance, recallNow } from "./lib/memory";
 import { AppContext, learningSideKey, type AppData, type LearningSide, type Route } from "./lib/app";
 import { Shell } from "./components/Shell";
@@ -11,6 +12,7 @@ import { DashboardPage } from "./components/DashboardPage";
 import { LearnPage } from "./components/LearnPage";
 import { FamilyPage } from "./components/FamilyPage";
 import { LessonPage } from "./components/LessonPage";
+import { StudyPage } from "./components/StudyPage";
 import { ReviewPage } from "./components/ReviewPage";
 import { RepertoirePage } from "./components/RepertoirePage";
 import { SettingsPage } from "./components/SettingsPage";
@@ -22,11 +24,11 @@ import { fetchAuthState, logout, rememberAccount, type Account } from "./lib/aut
 function readRoute(): Route {
   const [view, ...rest] = window.location.hash.replace(/^#\/?/, "").split("/");
   const arg = rest.length ? decodeURIComponent(rest.join("/")) : undefined;
-  const known = ["home", "learn", "family", "lesson", "review", "repertoire", "settings", "login", "signup", "forgot-password", "reset-password"] as const;
+  const known = ["home", "learn", "family", "study", "lesson", "review", "repertoire", "settings", "login", "signup", "forgot-password", "reset-password"] as const;
   return { view: known.find((name) => name === view) ?? "home", arg };
 }
 const titles: Record<Route["view"], string> = {
-  home: "Dashboard", learn: "Learning", family: "Learning", lesson: "Lesson", review: "Repeating", repertoire: "Repertoire", settings: "Settings",
+  home: "Dashboard", learn: "Learning", family: "Learning", study: "Study", lesson: "Lesson", review: "Repeating", repertoire: "Repertoire", settings: "Settings",
   login: "Sign in", signup: "Create account", "forgot-password": "Forgot password", "reset-password": "Reset password",
 };
 
@@ -96,7 +98,8 @@ export default function App() {
 
   // Recall falls as time passes, so fetch fresh numbers whenever a memory view opens.
   useEffect(() => {
-    if (["home", "review", "repertoire"].includes(route.view)) void refreshRepertoire();
+    if (["home", "review", "repertoire", "family"].includes(route.view)) void refreshRepertoire();
+    if (["home", "learn", "family", "repertoire", "study"].includes(route.view)) void refreshStudy().catch(() => undefined);
   }, [route.view, refreshRepertoire]);
 
   const go = useCallback((hash: string) => {
@@ -139,11 +142,36 @@ export default function App() {
     }
   }, [lineById, progress, go, showToast]);
 
+  /** "Review opening" (R19, R20): every due line of one opening, lowest pass chance first, one after another. */
+  const startReviewOpening = useCallback(async (familyId: number) => {
+    try {
+      setSession(await practiceRequest<Session>("review/opening", { family_id: familyId }));
+      go("#/lesson");
+    } catch (failure) { showToast((failure as Error).message); }
+  }, [go, showToast]);
+
+  /** The next line of the running review session; it may start part-way (R20). */
+  const nextInOpening = useCallback(async () => {
+    try {
+      const next = await practiceRequest<Session | { status: "session_done" }>("review/next");
+      if (next.status === "session_done") { showToast("That was the last due line of this opening."); go("#/review"); return; }
+      setSession(next as Session);
+      go("#/lesson");
+    } catch (failure) { showToast((failure as Error).message); }
+  }, [go, showToast]);
+
   const startReview = useCallback(async (lineId?: number) => {
     try {
-      let started: ReviewStart = lineId != null
-        ? await practiceRequest<Session>("review/line", { line_id: lineId })
-        : await practiceRequest<ReviewStart>("review");
+      if (lineId == null) {
+        // R19: the opening with the most due lines, ties to the lowest pass chance among them.
+        const fresh = await practiceRequest<Repertoire>("repertoire");
+        setRepertoire(fresh);
+        if (!fresh.lines.length) { showToast("Learn a batch first: its lines join Repeating after its last study session."); go("#/learn"); return; }
+        if (fresh.suggested_family_id == null) { showToast("Nothing is due right now. Pick a line to review early."); go("#/review"); return; }
+        await startReviewOpening(fresh.suggested_family_id);
+        return;
+      }
+      let started = await practiceRequest<ReviewStart>("review/line", { line_id: lineId });
       if (started.status === "learn_first") { showToast("Learn a line first. It joins your repertoire straight away."); go("#/learn"); return; }
       if (started.status === "none_due") { showToast("Nothing is due right now. Pick a line to review early."); go("#/review"); return; }
       if (started.status === "choose_side") {
@@ -154,7 +182,7 @@ export default function App() {
       setSession(started as Session);
       go("#/lesson");
     } catch (failure) { showToast((failure as Error).message); }
-  }, [lineById, go, showToast]);
+  }, [lineById, go, showToast, startReviewOpening]);
 
   const markLearned = useCallback((lineId: number) => {
     setCatalog((lines) => lines.map((line) => (line.line_id === lineId ? { ...line, learned: true } : line)));
@@ -192,7 +220,7 @@ export default function App() {
     if (account && (route.view === "login" || route.view === "signup")) replaceRoute("#/home");
   }, [account, route.view, replaceRoute]);
 
-  const dueCount = repertoire ? repertoire.lines.filter((line) => isDue(line, now)).length : 0;
+  const dueCount = repertoire ? repertoire.lines.filter((line) => !line.to_relearn && isDue(line, now)).length : 0;
   // Recall and pass chance keep falling between fetches; recompute them whenever the one-minute clock ticks.
   const liveRepertoire = useMemo(() => repertoire && {
     ...repertoire,
@@ -205,7 +233,7 @@ export default function App() {
     catalog, families, variants, lineById, repertoire: liveRepertoire, progress, now, go, showToast,
     openingSort, setOpeningSort, selectedOpeningTypes, setSelectedOpeningTypes,
     availableOpeningTypes, learningSide, setLearningSide,
-    startLearning, startReview, refreshRepertoire, markLearned, dueCount, account, signOut, accountChanged, accountDeleted,
+    startLearning, startReview, startReviewOpening, nextInOpening, refreshRepertoire, markLearned, dueCount, account, signOut, accountChanged, accountDeleted,
   };
 
   if (route.view === "forgot-password" || route.view === "reset-password") {
@@ -225,6 +253,7 @@ export default function App() {
   switch (route.view) {
     case "learn": page = <LearnPage />; break;
     case "family": page = <FamilyPage name={route.arg ?? ""} />; break;
+    case "study": page = families.length ? <StudyPage key={route.arg} arg={route.arg ?? ""} /> : <div className="empty">Loading openings…</div>; break;
     case "lesson": page = session ? <LessonPage key={session.session_id} initial={session} withoutHints={session.withoutHints} onExit={(hash) => { setSession(null); go(hash); }} />
       : <LearnPage />; break;
     case "review": page = <ReviewPage />; break;
