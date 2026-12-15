@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { lineLabel } from "../lib/catalog";
 import { positionAt } from "../lib/learning";
-import { isOwnPly } from "../lib/study";
 
 /** How a line shows on the tree (Opening tree and Repertoire records): learned with its pass chance, to relearn,
  * in study, in the batch being prepared (with its walk step), an own move not kept (rule 1), or a later batch. */
@@ -16,7 +15,7 @@ type Node = { id: number; parent: number; start: number; end: number; prefix: st
   kids: number[]; x: number; y: number };
 
 // Drawn in the units of the record's batch explorer: it scales with the page and keeps labels of at least 11 px.
-const RH = 44, DX = 78, X0 = 24, TOP = 34, NAME = 20;
+const RH = 44, DX = 78, X0 = 24, TOP = 34;
 
 /** The pass chance colour of a learned line: the same bands as the Repertoire's chips. */
 export const passTone = (pass: number | null | undefined) => pass == null ? "none" : pass >= 0.9 ? "high" : pass >= 0.75 ? "mid" : "low";
@@ -90,9 +89,9 @@ export function useNarrow(query = "(max-width: 640px)") {
  * The opening from the player's side as a tree (Opening tree record; the Batching record's explorer). Edges where
  * the opponent chooses are blue, where you choose your colour; at your own choice points the moves you do not keep
  * are dotted, and lines no batch has reached yet are faded. Leaves show the walk step of a line in the batch, or a
- * learned line's chance to pass now. On narrow screens the tree becomes a list (R10, R26).
+ * learned line's chance to pass now. Phones get the same graph, drawn tighter (R10, R26).
  */
-export function OpeningTree({ lines, walk, side, state, picked, onPick, label, hideMoves }: {
+export function OpeningTree({ lines, walk, state, picked, onPick, label, hideMoves }: {
   lines: TreeLine[]; walk: number[]; side: "white" | "black";
   state: (lineId: number) => LineState;
   picked?: number | null; onPick?: (lineId: number) => void; label: string;
@@ -100,69 +99,23 @@ export function OpeningTree({ lines, walk, side, state, picked, onPick, label, h
   hideMoves?: boolean;
 }) {
   const narrow = useNarrow();
-  // Room for the longest name, after the step number or pass chance when the tree shows them.
-  const badges = lines.some((line) => { const info = state(line.line_id); return info.step != null || info.pass != null; });
-  const nameAt = badges ? 66 : 22;
-  const nameRoom = useMemo(() => Math.round(Math.max(0, ...lines.map((line) => lineLabel(line).length)) * NAME * 0.54) + nameAt + 24, [lines, nameAt]);
-  const tree = useMemo(() => treeLayout(lines, walk, 0, nameRoom), [lines, walk, nameRoom]);
-  const { nodes, leaves } = tree;
-
-  // Which nodes lead to a line of the player's (learned, in study or in this batch), and which branch away from
-  // them at one of the player's own choice points (dotted, as the record's explorer draws them).
-  const marks = useMemo(() => {
-    const focus = new Set<number>();
-    for (const leaf of leaves) {
-      const kind = state(leaf.leaf!.line_id).kind;
-      if (kind === "greyed" || kind === "later") continue;
-      for (let id = leaf.id; id >= 0; id = nodes[id].parent) focus.add(id);
-    }
-    const grey = new Set<number>();
-    const markAll = (id: number) => { grey.add(id); nodes[id].kids.forEach(markAll); };
-    for (const id of focus) {
-      const node = nodes[id];
-      if (!node.leaf && isOwnPly(node.end, side)) node.kids.forEach((kid) => { if (!focus.has(kid)) markAll(kid); });
-    }
-    for (const leaf of leaves) {
-      if (state(leaf.leaf!.line_id).kind !== "greyed") continue;
-      for (let id = leaf.id; id >= 0 && !focus.has(id); id = nodes[id].parent) grey.add(id);
-    }
-    return { focus, grey };
-  }, [nodes, leaves, side, state]);
-
   if (!lines.length) return null;
-  const status = (id: number) => marks.focus.has(id) ? "in" : marks.grey.has(id) ? "grey" : "out";
 
-  if (narrow) {
-    return <ol className="otl" aria-label={label}>{leaves.map((leaf) => {
-      const line = leaf.leaf!;
-      const info = state(line.line_id);
-      const parent = leaf.parent >= 0 ? nodes[leaf.parent] : null;
-      const moves = line.moves_uci.split(" ");
-      const where = parent && parent.end > 0 ? `after ${numbered(moves, parent.end - 1, parent.end)}` : numbered(moves, 0, Math.min(4, moves.length));
-      return <li key={line.line_id}>
-        <button type="button" className={`otl-row k-${info.kind} e-${status(leaf.id)} ${picked === line.line_id ? "on" : ""}`} disabled={!onPick}
-          onClick={() => onPick?.(line.line_id)} style={{ paddingLeft: 10 + Math.min(leaf.depth, 6) * 7 }}>
-          <i className={`otl-dot k-${info.kind} p-${passTone(info.pass)}`} aria-hidden="true" />
-          <span className="otl-name"><b>{lineLabel(line)}</b><small>{hideMoves ? "" : `${where} · `}{info.note ?? lineKindLabel[info.kind]}</small></span>
-          {info.step != null && <em className="otl-step">{info.step}</em>}
-          {info.pass != null && <em className={`otl-pass p-${passTone(info.pass)}`}>{Math.round(info.pass * 100)}%</em>}
-        </button></li>;
-    })}</ol>;
-  }
-
-  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} hideMoves={hideMoves} />;
+  // Phones get the same graph, drawn tighter, with taller rows to tap; long names scroll sideways.
+  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} hideMoves={hideMoves} compact={narrow} />;
 }
 
-const ROW = 30, PLY = 11, RAIL_TOP = 18, RAIL_LABEL = 330;
+const ROW_WIDE = 30, PLY_WIDE = 11, RAIL_TOP = 18, RAIL_LABEL = 330;
 
 /**
  * The opening drawn as rails, one row per line in walk order (main line first): each line leaves the row above it
  * that shares the most moves with it, at the move where they part, and runs to its last move.
  */
-function RailTree({ lines, walk, state, picked, onPick, label, hideMoves }: {
+function RailTree({ lines, walk, state, picked, onPick, label, hideMoves, compact }: {
   lines: TreeLine[]; walk: number[]; state: (lineId: number) => LineState;
-  picked?: number | null; onPick?: (lineId: number) => void; label: string; hideMoves?: boolean;
+  picked?: number | null; onPick?: (lineId: number) => void; label: string; hideMoves?: boolean; compact?: boolean;
 }) {
+  const ROW = compact ? 36 : ROW_WIDE, PLY = compact ? 6 : PLY_WIDE, LABEL = compact ? 250 : RAIL_LABEL;
   const rows = useMemo(() => {
     const order = new Map(walk.map((lineId, index) => [lineId, index]));
     const sorted = [...lines].sort((a, b) => (order.get(a.line_id) ?? 1e6 + a.line_id) - (order.get(b.line_id) ?? 1e6 + b.line_id));
@@ -179,12 +132,12 @@ function RailTree({ lines, walk, state, picked, onPick, label, hideMoves }: {
     });
   }, [lines, walk]);
   const maxPly = Math.max(1, ...rows.map((row) => row.end));
-  const width = maxPly * PLY + RAIL_LABEL + 30;
+  const width = maxPly * PLY + LABEL + 30;
   const height = rows.length * ROW + RAIL_TOP;
   const y = (index: number) => RAIL_TOP + index * ROW;
-  const x = (ply: number) => 14 + ply * PLY;
+  const x = (ply: number) => (compact ? 10 : 14) + ply * PLY;
 
-  return <div className="otree" role="group" aria-label={label}><div className="otree-in" style={{ width, height }}>
+  return <div className={`otree${compact ? " compact" : ""}`} role="group" aria-label={label}><div className="otree-in" style={{ width, height }}>
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
       {rows.map((row, index) => {
         const kind = state(row.line.line_id).kind;
@@ -199,7 +152,7 @@ function RailTree({ lines, walk, state, picked, onPick, label, hideMoves }: {
       const info = state(row.line.line_id);
       return <button key={row.line.line_id} type="button" disabled={!onPick}
         className={`ot-label ot-${info.kind} ${picked === row.line.line_id ? "on" : ""}`}
-        style={{ top: y(index) - ROW / 2 + 2, left: x(row.end) + 12, height: ROW - 4 }}
+        style={{ top: y(index) - ROW / 2 + 2, left: x(row.end) + (compact ? 8 : 12), height: ROW - 4 }}
         title={`${row.line.name} · ${info.note ?? lineKindLabel[info.kind]}${row.split && !hideMoves ? ` · leaves the line above at ${row.split}` : ""}`}
         onClick={() => onPick?.(row.line.line_id)}>
         {info.step != null && <em>{info.step}</em>}
