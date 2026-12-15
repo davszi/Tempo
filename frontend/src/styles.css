@@ -746,3 +746,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 /* Pages with the opening tree: the panel goes under the tree until the screen is wide enough for both. */
 @media (max-width: 1399px) { .fam-layout.tree-page { grid-template-columns: minmax(0, 1fr); } }
+
+/* Repeating: an opening's due lines, by name, under its row. */
+.mem-row .or-lines { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mem-row .or-lines li { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 12.5px; }
+.mem-row .or-lines li small { display: inline; font-size: 11.5px; }
+@media (max-width: 640px) { .mem-row .or-lines { grid-row: 4; } }

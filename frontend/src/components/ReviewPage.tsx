@@ -28,8 +28,8 @@ export function ReviewPage() {
   const shown = groups.slice(0, 6), later = groups.slice(6);
   const rest = later.reduce((sum, group) => sum + group.lines.length, 0);
   const when = (day: number) => { const days = dayDiff(day, now); return days <= 0 ? "Later today" : days === 1 ? "Tomorrow" : `In ${days} days`; };
-  // One row per opening, never per line: a review is of the whole opening (R19), and a line's name
-  // stays hidden until after it is answered (R28). The suggested opening comes first, then the most lines.
+  // One row per opening: a review is of the whole opening (R19). Its lines are listed by name under it.
+  // The suggested opening comes first, then the one with the most lines.
   const lineRows = (items: RepertoireLine[]) => {
     const openings: RepertoireLine[][] = [];
     items.forEach((line) => {
@@ -63,17 +63,20 @@ export function ReviewPage() {
   </section>}</>;
 }
 
-/** An opening in the review list: how many of its lines come up, the weakest one's chance to pass, and
- *  Review, which plays the opening's lines in turn (R19, R20). Line names are not shown here (R28). */
+/** An opening in the review list: how many of its lines come up, the weakest one's chance to pass,
+ *  Review, which plays the opening's lines in turn (R19, R20), and those lines by name, weakest first. */
 function OpeningRow({ lines }: { lines: RepertoireLine[] }) {
   const { now, startReviewOpening } = useApp();
   const first = lines[0];
   const due = lines.some((line) => isDue(line, now));
-  const weakest = [...lines].sort((a, b) => (a.pass_chance ?? 0) - (b.pass_chance ?? 0))[0];
+  const order = [...lines].sort((a, b) => (a.pass_chance ?? 0) - (b.pass_chance ?? 0));
+  const weakest = order[0];
   const soonest = [...lines].sort((a, b) => dueAt(a) - dueAt(b))[0];
   return <div className="mem-row"><SideDot side={first.family_side} />
     <span><b>{first.opening_family}</b><small>{sideName(first.family_side)} · {plural(lines.length, "line")}{due ? " due" : ""}</small></span>
     <span className="mem-meter"><Meter line={weakest} /><small className="muted">{lines.length > 1 && weakest.pass_chance != null ? `Weakest line ${Math.round(weakest.pass_chance * 100)}% to pass` : passText(weakest)}</small></span>
     <DueChip line={soonest} />
-    <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button></div>;
+    <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button>
+    <ul className="or-lines">{order.map((line) => <li key={line.line_id}><LineTitle line={line} />
+      {line.pass_chance != null && <small>{Math.round(line.pass_chance * 100)}%</small>}</li>)}</ul></div>;
 }
