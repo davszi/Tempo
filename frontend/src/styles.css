@@ -689,7 +689,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .loop-back { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; font-style: italic; }
 /* A line's memory chart (Learning overview, Figure 1, for the player's own line). */
 .mem-chart { margin: 4px 0 12px; }
-.mem-chart svg { width: 100%; height: auto; display: block; }
+.mem-chart svg { width: 100%; max-width: 560px; height: auto; display: block; }
 .mc-grid { stroke: var(--line); stroke-width: 1; }
 .mc-ax { font-size: 17px; fill: var(--muted); }
 .mc-ax.target { fill: var(--good); font-weight: 700; } .mc-ax.forget { fill: var(--again); font-weight: 700; } .mc-ax.now { fill: var(--ink); font-weight: 700; }
@@ -743,3 +743,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .relearn-list li { flex-wrap: wrap; }
 }
 
+
+/* Pages with the opening tree: the panel goes under the tree until the screen is wide enough for both. */
+@media (max-width: 1399px) { .fam-layout.tree-page { grid-template-columns: minmax(0, 1fr); } }

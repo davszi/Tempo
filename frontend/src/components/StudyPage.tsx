@@ -78,7 +78,8 @@ export function StudyPage({ arg }: { arg: string }) {
   const [lineDone, setLineDone] = useState(false);
   const [shake, setShake] = useState(0);
   const [selected, setSelected] = useState<Square | null>(null);
-  const [finished, setFinished] = useState<null | { counted: boolean; finished: boolean; nextDay?: string | null; next?: string }>(null);
+  const finishing = useRef(false);
+  const [finished, setFinished] = useState<null | { counted: boolean; finished: boolean; nextDay?: string | null; next?: string; session?: number }>(null);
   const moveStarted = useRef(Date.now());
 
   useEffect(() => {
@@ -147,11 +148,14 @@ export function StudyPage({ arg }: { arg: string }) {
   }
 
   async function next() {
+    if (finishing.current) return;
     // A line with a mistake in recall comes back later in the session, from move 1 (R12, R13).
     const again = task.step === "recall" && misses.length > 0;
     const list = again ? [...queue, { ...task, start: 0 }] : queue;
     if (again) setQueue(list);
     if (index + 1 < list.length) { setIndex(index + 1); return; }
+    // Saving the session: a second tap must not send it again.
+    finishing.current = true;
     try {
       if (relearnId != null) {
         const done = await completeRelearn(relearnId);
@@ -160,9 +164,9 @@ export function StudyPage({ arg }: { arg: string }) {
       } else {
         const done = await completeStudySession(batch!.batch_id);
         if (done.finished) await refreshRepertoire();
-        setFinished({ counted: done.counted, finished: done.finished, nextDay: done.batch.window_end_day });
+        setFinished({ counted: done.counted, finished: done.finished, nextDay: done.batch.window_end_day, session: sessionNumber });
       }
-    } catch (failure) { showToast((failure as Error).message); }
+    } catch (failure) { finishing.current = false; showToast((failure as Error).message); }
   }
 
   if (finished) {
@@ -171,12 +175,12 @@ export function StudyPage({ arg }: { arg: string }) {
       <button className="back" onClick={() => go(backHash)}><ArrowLeft size={16} /> {family.name}</button>
       <div className="card lb-finish">
         <div className="done-icon" aria-hidden="true"><Check size={22} /></div>
-        <h2>{relearnId != null ? "Relearned" : finished.finished ? "The batch has finished studying" : finished.counted ? `Study session ${sessionNumber} done` : "Practice done"}</h2>
+        <h2>{relearnId != null ? "Relearned" : finished.finished ? "The batch has finished studying" : finished.counted ? `Study session ${finished.session ?? sessionNumber} done` : "Practice done"}</h2>
         <p className="muted">{relearnId != null
           ? finished.counted ? `It is off “To relearn”. Its next review comes like a newly studied line's${finished.next ? `, ${fmtDate(finished.next)}` : ""}.`
             : "A relearn you choose is for you only: nothing was recorded, and the line's next review is unchanged."
           : finished.finished ? `${plural(lines, "line")} joined Repeating. Each comes back for its first review on your next day.`
-          : finished.counted ? `Study session ${sessionNumber + 1} counts from tomorrow${finished.nextDay ? `, best done by ${fmtDate(`${finished.nextDay}T12:00:00`)}` : ""}.`
+          : finished.counted ? `Study session ${(finished.session ?? sessionNumber) + 1} counts from tomorrow${finished.nextDay ? `, best done by ${fmtDate(`${finished.nextDay}T12:00:00`)}` : ""}.`
           : "It is saved, but only one study session a day counts towards the three."}</p>
         <div className="row" style={{ justifyContent: "center", marginTop: 12 }}>
           <button className="btn primary" onClick={() => go(backHash)}>Back to {family.name}</button>

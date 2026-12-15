@@ -227,14 +227,14 @@ export function FamilyPage({ name }: { name: string }) {
     <header className="page-head fam-head"><div><p className="eyebrow">LEARNING · {family.eco}</p><h1>{family.name}</h1>
       <p className="lead">{plural(family.lines.length, "line")} · {learnedCount} learned{studyCount ? ` · ${studyCount} in study` : ""}{draft ? ` · ${draft.items.length} in the next batch` : ""}</p></div>
       <span className="side-badge"><SideDot side={family.side} />You play {sideName(family.side)}</span></header>
-    <div className="fam-layout">
+    <div className="fam-layout tree-page">
       <section className="card lb-graph" aria-label="The opening as a tree">
         <div className="row" style={{ justifyContent: "space-between", marginBottom: 8 }}><h2>The opening from your side</h2><span className="chip plain">{plural(family.lines.length, "line")}</span></div>
         <div className="lb-legend">
           <span className="ot-learned"><i />Learned</span><span className="ot-study"><i />In study</span>
           <span className="ot-batch"><i />This batch</span><span className="ot-greyed"><i />Your move not kept</span><span><i />A later batch</span></div>
         {walk.length ? <OpeningTree lines={family.lines} walk={walk} side={family.side} state={state} picked={picked}
-          onPick={(lineId) => { setPicked(lineId); if (window.innerWidth <= 1100) requestAnimationFrame(() => document.querySelector(".lb-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }} label={`The ${family.lines.length} lines of the ${family.name} as a tree`} />
+          onPick={(lineId) => { setPicked(lineId); if (window.innerWidth < 1400) requestAnimationFrame(() => document.querySelector(".lb-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }} label={`The ${family.lines.length} lines of the ${family.name} as a tree`} />
           : <div className="empty">Loading the tree…</div>}
         <p className="muted small" style={{ margin: "10px 0 0" }}>Main line first, then the lines in the order batches take them. Numbers are this batch's order; percentages are learned lines' chance to pass now.</p>
       </section>

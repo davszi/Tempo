@@ -142,7 +142,7 @@ function OpeningLines({ name, batches, walks }: { name: string; batches: StudyBa
   const selected = picked != null ? learned.find((line) => line.line_id === picked) : undefined;
   const pick = (lineId: number) => {
     setPicked(learned.some((line) => line.line_id === lineId) ? lineId : null);
-    if (window.innerWidth <= 1100) requestAnimationFrame(() => document.querySelector(".line-menu")?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    if (window.innerWidth < 1400) requestAnimationFrame(() => document.querySelector(".line-menu")?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
   };
 
   return <>
@@ -161,7 +161,7 @@ function OpeningLines({ name, batches, walks }: { name: string; batches: StudyBa
       <ul>{relearn.map((line) => <li key={line.line_id}><span>{lineLabel(line)}</span>
         <button className="btn sm primary" onClick={() => go(`#/study/relearn-${line.line_id}`)}><BookOpen size={14} /> Relearn</button></li>)}</ul>
     </section>}
-    <div className="fam-layout">
+    <div className="fam-layout tree-page">
       <section className="card" aria-label="The opening's lines">
         <div className="row" style={{ justifyContent: "space-between", marginBottom: 8 }}><h2>Your lines</h2><span className="muted small">tap a learned line</span></div>
         <div className="lb-legend"><span className="ot-learned"><i />Learned</span><span className="ot-relearn"><i />To relearn</span>

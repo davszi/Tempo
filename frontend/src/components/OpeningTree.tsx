@@ -151,7 +151,7 @@ export function OpeningTree({ lines, walk, side, state, picked, onPick, label }:
   return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} />;
 }
 
-const ROW = 30, PLY = 14, RAIL_TOP = 18, RAIL_LABEL = 340;
+const ROW = 30, PLY = 11, RAIL_TOP = 18, RAIL_LABEL = 330;
 
 /**
  * The opening drawn as rails, one row per line in walk order (main line first): each line leaves the row above it
