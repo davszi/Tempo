@@ -15,6 +15,8 @@ class MLController:
             repertoire = db.execute(
                 "SELECT * FROM player_lines WHERE player_id = ?", (player_id,)
             ).fetchall()
+            # A line under "To relearn" is never due: its reviews pause until it is relearned (R23).
+            repertoire = [line for line in repertoire if not line["to_relearn"]]
             if not repertoire:
                 return "learn_first", None
             line_id = self.engine.select_line(repertoire, now)
@@ -70,9 +72,17 @@ class MLController:
             progress["fsrs_state"], attempts, now, moves=moves,
             grade=forced_grade or grading["grade"],
         )
+        # Failed reviews in a row: FAILS_TO_RESTUDY of them put the line under "To relearn"; a pass resets the
+        # count (R23, Repertoire record section 7).
+        from .learning import FAILS_TO_RESTUDY
+
+        fails = db.execute("SELECT fails_in_row FROM player_lines WHERE player_id = ? AND line_id = ?",
+                           (player_id, line_id)).fetchone()["fails_in_row"]
+        fails = fails + 1 if grade == "Again" else 0
         db.execute(
-            """UPDATE player_lines SET last_reviewed_at = ?, next_review_at = ?, fsrs_state = ?
+            """UPDATE player_lines SET last_reviewed_at = ?, next_review_at = ?, fsrs_state = ?,
+                   fails_in_row = ?, to_relearn = ?
                WHERE player_id = ? AND line_id = ?""",
-            (timestamp(now), timestamp(due), state, player_id, line_id),
+            (timestamp(now), timestamp(due), state, fails, int(fails >= FAILS_TO_RESTUDY), player_id, line_id),
         )
         return grade, grading

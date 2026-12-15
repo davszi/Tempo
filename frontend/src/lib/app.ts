@@ -30,6 +30,10 @@ export type AppData = {
   showToast: (text: string) => void;
   startLearning: (lineId: number, options?: { restart?: boolean; replayFrom?: number; withoutHints?: boolean }) => Promise<void>;
   startReview: (lineId?: number) => Promise<void>;
+  /** Review every due line of one opening in turn (R19, R20). */
+  startReviewOpening: (familyId: number) => Promise<void>;
+  /** Go on to the next line of the running review session. */
+  nextInOpening: () => Promise<void>;
   refreshRepertoire: () => Promise<Repertoire | undefined>;
   markLearned: (lineId: number) => void;
   /** The signed-in account, or null for a guest. */
