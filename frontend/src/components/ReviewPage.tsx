@@ -2,7 +2,7 @@ import { BookOpen, Play } from "lucide-react";
 import { useApp } from "../lib/app";
 import { dayDiff, dayStart, dueAt, isDue } from "../lib/memory";
 import type { RepertoireLine } from "../lib/practiceApi";
-import { LineTitle, MemRow, fmtDate, plural } from "./common";
+import { DueChip, LineTitle, Meter, SideDot, fmtDate, passText, plural, sideName } from "./common";
 
 /** Repeating mode: the review queue and what comes up next, as one timeline from now into the coming days. */
 export function ReviewPage() {
@@ -28,25 +28,29 @@ export function ReviewPage() {
   const shown = groups.slice(0, 6), later = groups.slice(6);
   const rest = later.reduce((sum, group) => sum + group.lines.length, 0);
   const when = (day: number) => { const days = dayDiff(day, now); return days <= 0 ? "Later today" : days === 1 ? "Tomorrow" : `In ${days} days`; };
-  const lineRows = (items: RepertoireLine[]) => <>
-    {items.slice(0, 5).map((line) => <MemRow key={line.line_id} line={line} />)}
-    {items.length > 5 && <details className="more">
-      <summary>Show {plural(items.length - 5, "more line")}</summary>
-      {items.slice(5).map((line) => <MemRow key={line.line_id} line={line} />)}
-    </details>}
-  </>;
+  // One row per opening, never per line: a review is of the whole opening (R19), and a line's name
+  // stays hidden until after it is answered (R28). The suggested opening comes first, then the most lines.
+  const lineRows = (items: RepertoireLine[]) => {
+    const openings: RepertoireLine[][] = [];
+    items.forEach((line) => {
+      const opening = openings.find((group) => group[0].family_id === line.family_id);
+      if (opening) opening.push(line); else openings.push([line]);
+    });
+    openings.sort((a, b) => Number(b[0].family_id === suggested) - Number(a[0].family_id === suggested) || b.length - a.length);
+    return <>{openings.map((group) => <OpeningRow key={group[0].family_id} lines={group} />)}</>;
+  };
   const groupRow = (group: { day: number; lines: RepertoireLine[] }) => <div className="q-node later" key={group.day}><span className="q-dot" />
     <div className="q-when"><h2>{when(group.day)}</h2><span>{fmtDate(group.day, { weekday: "long", day: "numeric", month: "short" })} · {plural(group.lines.length, "line")}</span></div>
     {lineRows(group.lines)}</div>;
 
   return <>{head}<section className="card queue" aria-label="Review queue">
     {due.length ? <div className="q-node now"><span className="q-dot" />
-      <div className="q-when"><h2>Now</h2><span>{plural(due.length, "line")} ready{suggestedName ? ` · ${suggestedName} first: ${plural(due.filter((line) => line.family_id === suggested).length, "due line")}` : ""}</span><span className="spacer" />
+      <div className="q-when"><h2>Now</h2><span>{plural(due.length, "line")} ready in {plural(new Set(due.map((line) => line.family_id)).size, "opening")}{suggestedName ? ` · ${suggestedName} first: ${plural(due.filter((line) => line.family_id === suggested).length, "due line")}` : ""}</span><span className="spacer" />
         <button className="btn primary" onClick={() => void (suggested != null ? startReviewOpening(suggested) : startReview())}><Play size={16} /> Review {suggestedName ?? "now"}</button></div>
       {lineRows(due)}</div>
       : <div className="q-node now idle"><span className="q-dot" />
         <div className="q-when"><h2>Now</h2><span>Nothing is due. You're all caught up.</span></div>
-        <p className="muted small" style={{ margin: 0 }}>Want to practise anyway? Pick any line below. It is graded and rescheduled the same way.</p></div>}
+        <p className="muted small" style={{ margin: 0 }}>Want to practise anyway? Review any opening below early. It is graded and rescheduled the same way.</p></div>}
     {shown.map(groupRow)}
     {rest > 0 && <details className="more"><summary>Show {plural(rest, "more line")} scheduled later</summary>
       {later.map(groupRow)}</details>}
@@ -57,4 +61,19 @@ export function ReviewPage() {
     <ul>{relearn.map((line) => <li key={line.line_id}><span><LineTitle line={line} /></span>
       <button className="btn sm primary" onClick={() => go(`#/study/relearn-${line.line_id}`)}><BookOpen size={14} /> Relearn</button></li>)}</ul>
   </section>}</>;
+}
+
+/** An opening in the review list: how many of its lines come up, the weakest one's chance to pass, and
+ *  Review, which plays the opening's lines in turn (R19, R20). Line names are not shown here (R28). */
+function OpeningRow({ lines }: { lines: RepertoireLine[] }) {
+  const { now, startReviewOpening } = useApp();
+  const first = lines[0];
+  const due = lines.some((line) => isDue(line, now));
+  const weakest = [...lines].sort((a, b) => (a.pass_chance ?? 0) - (b.pass_chance ?? 0))[0];
+  const soonest = [...lines].sort((a, b) => dueAt(a) - dueAt(b))[0];
+  return <div className="mem-row"><SideDot side={first.family_side} />
+    <span><b>{first.opening_family}</b><small>{sideName(first.family_side)} · {plural(lines.length, "line")}{due ? " due" : ""}</small></span>
+    <span className="mem-meter"><Meter line={weakest} /><small className="muted">{lines.length > 1 && weakest.pass_chance != null ? `Weakest line ${Math.round(weakest.pass_chance * 100)}% to pass` : passText(weakest)}</small></span>
+    <DueChip line={soonest} />
+    <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button></div>;
 }
