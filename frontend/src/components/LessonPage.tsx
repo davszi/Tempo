@@ -205,8 +205,10 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const [swipeY, setSwipeY] = useState(0);
   const [swipeState, setSwipeState] = useState<"idle" | "dragging" | "leaving">("idle");
   const swipeStart = useRef<{ x: number; y: number; at: number; id: number } | null>(null);
+  // While an opening is reviewed (R19, R20), its lines are played in turn as on the website: no skipping
+  // a line part-way, since the next one starts where it leaves the line just played.
   const canSwipe = feed && swipeState !== "leaving" && !busy && !pendingFinalMove
-    && (!finished || reviewAfter !== undefined);
+    && (!finished || reviewAfter !== undefined) && (finished || !(initial.queue?.remaining));
   const othersDue = otherDueCount(repertoire?.lines ?? [], Date.now(), session.line_id);
   // Due openings first; once none is left, the feed goes on into early reviews, the soonest due first.
   const nextDue = feed ? nextDueLine(repertoire?.lines ?? [], Date.now(), session.line_id) : null;
@@ -532,7 +534,9 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     canDrag={(square) => yourTurn && !busy && allowedMoves.some((move) => move.from === square)} />;
 
   if (feed) {
-    const hint = othersDue === 0
+    const hint = openingLeft > 0
+      ? (finished ? <><ChevronUp size={16} /> Swipe up for the next line · {plural(openingLeft, "line")} left in this opening</> : `${plural(openingLeft, "more line")} of this opening after this one`)
+      : othersDue === 0
       ? (nextIsEarly ? <><ChevronUp size={16} /> {finished ? "Nothing else is due · swipe up to review the next early" : "Swipe up to skip to an early review"}{earlier ? " · down for earlier" : ""}</>
         : finished ? "All caught up. Nothing else is in your repertoire." : "This is the only opening in your repertoire.")
       : <><ChevronUp size={16} /> {finished ? "Swipe up for the next" : "Swipe up to skip"} · {othersDue} more due{earlier ? " · down for earlier" : ""}</>;
