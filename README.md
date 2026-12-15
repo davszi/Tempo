@@ -37,8 +37,8 @@ From the repository root, run `.\backend\run-demo.cmd` in PowerShell. To demonst
 The tracked SQLite seed contains 2,719 Lichess lines across 82 opening families;
 1,889 terminal variations can be learned. Each line reaches at least White's
 fourth move. The app loads 21 fitted FSRS weights from `backend/fitted_global.csv`.
-Those are the historical first-run weights, not automatically replaced by the
-newer experiments. `backend/synthetic_reviews.csv` is presentation telemetry;
+Since 2026-12-12 they are the refit of the 2026-12-09 experiment (attempt 1,
+seed 20261111); a new fit never replaces them automatically. `backend/synthetic_reviews.csv` is presentation telemetry;
 current generated training data lives under ignored `ml/data/` paths named
 by each experiment's manifest. See [ML setup](docs/development/ml.md).
 

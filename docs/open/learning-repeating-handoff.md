@@ -1,6 +1,14 @@
 # Handoff: Learning and Repeating proposal pages
 
-Status: **proposal pending team confirmation.** Nothing in the app changes. This
+Status (2026-12-09): **the Learning design is accepted as a future
+specification, not implemented.** Priyaaaanshu (team member) asked on
+2026-12-09: "now we have to make it official". The seven Learning topic
+records, starting at the
+[Learning overview](../topics/learning-why/learning-why.md), are now the
+reference; where this handoff differs from them, the records hold. Repeating
+is still a proposal pending team confirmation. Nothing in the app changes.
+
+Earlier status: **proposal pending team confirmation.** This
 file hands the documentation work over to a teammate and their agent. It
 summarises what the owner (Bogdan) decided in chat between 2026-11-30 and
 2026-12-02.
@@ -11,6 +19,11 @@ That plan says not to start building the app until the team confirms. This
 handoff only covers the documentation pages.
 
 ## 1. Do not modify
+
+**Superseded on 2026-12-09.** Priyaaaanshu's request of 2026-12-09 to make
+the Learning design official covers all seven Learning pages, including
+`learning-why/index.md` and its figures: they are rewritten from their
+records. The freeze below applied before that request.
 
 - **`docs/topics/learning-why/index.md`** ("Why Learning works the way it
   does") is finished and agreed with the owner. Do not change its text,
@@ -33,23 +46,26 @@ handoff only covers the documentation pages.
 - **App screens:** draw mockups labelled "Mockup · proposed, not built ·
   sample content". No screenshots.
 - **Proposal labels:** every page keeps `page_only = "proposal under
-  discussion"` and the orange Proposal banner on its first slide.
+  discussion"` and the orange Proposal banner on its first slide. Since
+  2026-12-09 this holds only for the Repeating page: the Learning pages
+  explain their records and say once that the app does not work this way
+  yet.
 - **Commits:** commit only when the owner asks. Never push; the owner pushes
   himself.
 
 ## 3. What exists
 
-### Pages (nav group "Learning (proposal)" in `docs/site/site.toml`)
+### Pages (nav group "Learning" in `docs/site/site.toml`)
 
 | Order | Page | Source | State |
 |---|---|---|---|
-| 1 | How does Learning mode work? | `docs/topics/learning-why/index.md` | **Final: do not modify** |
-| 2 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | Draft for review |
-| 3 | Your repertoire | `docs/topics/learning-repertoire/index.md` | Draft for review |
-| 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | Draft for review |
-| 5 | How popularity is measured | `docs/topics/learning-popularity/index.md` | Draft for review |
-| 6 | Studying a batch | `docs/topics/learning-study/index.md` | Draft for review |
-| 7 | When you can start more | `docs/topics/learning-more/index.md` | Draft for review |
+| 1 | How does Learning mode work? | `docs/topics/learning-why/index.md` | To rewrite from its record (freeze superseded 2026-12-09) |
+| 2 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | To rewrite from its record |
+| 3 | Your repertoire | `docs/topics/learning-repertoire/index.md` | To rewrite from its record |
+| 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | To rewrite from its record |
+| 5 | How popularity is measured | `docs/topics/learning-popularity/index.md` | To rewrite from its record |
+| 6 | Studying a batch | `docs/topics/learning-study/index.md` | To rewrite from its record |
+| 7 | When you can start more | `docs/topics/learning-more/index.md` | To rewrite from its record |
 | – | Repeating: proposed redesign | `docs/topics/repeating-redesign/index.md` | Older single page; to be replaced by a Repeating group |
 
 The slug of "Batching" stays `learning-redesign` so that older links still work.
@@ -97,6 +113,15 @@ python .docs-kit/docsite.py build --draft --check-reader
 sideways on a phone.
 
 ## 4. The agreed design (still a proposal)
+
+**Learning superseded on 2026-12-09** by the seven Learning topic records.
+Known differences from the summary below, resolved there: an opening is
+learned from its family side only; the next batch is prepared only when the
+player taps "Learn a new batch"; in study sessions 2 and 3 the right move is
+shown at once and the line goes on, with the mistakes shown again when the
+line ends; a forced relearn is recorded; a position is the board; the main
+line follows "Book, then masters"; the rebuilt catalog names a "Main Line" in
+18 of 72 families, not 29 of 82.
 
 ### Learning
 

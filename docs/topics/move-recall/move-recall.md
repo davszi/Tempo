@@ -120,7 +120,7 @@ whose script computes it:
 | `R*(M)` | 0.9599 | 0.9665 | 0.9713 | 0.9749 | 0.9768 | 0.9791 | 0.9810 | 0.9825 | 0.9839 | 0.9850 | 0.9883 |
 | Pass chance at `R` = 0.9 | 0.755 | 0.709 | 0.664 | 0.622 | 0.624 | 0.591 | 0.559 | 0.528 | 0.499 | 0.471 | 0.371 |
 | Days (C = 0.5, S = 10) | 3.6 | 3.0 | 2.6 | 2.2 | 2.1 | 1.8 | 1.7 | 1.5 | 1.4 | 1.3 | 1.0 |
-| Days (app decay, S = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
+| Days (`w20` = 0.119761, S = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
 | Learnable lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
 
 The learnable-line row is measured
@@ -133,7 +133,7 @@ limit 1, still has a lower pass chance at the same recall than both
 neighbours: 0.622 at 8 against 0.664 at 7 and 0.624 at 9. Every line is due at a per-move recall
 between 0.96 and 0.99, so lines are due several times sooner than under the
 2026-11-16 rule: 2.89 days against 12.1 on 5-move lines and 1.68 against
-19.6 on 8-move lines, under the app's decay.
+19.6 on 8-move lines, under the decay `w20` = 0.119761 (below the table).
 
 **Historical table (2026-11-16 rule, until 2026-12-09).** Limits 0/1/2/3
 and no retry chance, over the catalog before the 2026-12-08 rebuild.
@@ -146,7 +146,7 @@ part 1; design arithmetic):
 | `L(M)` | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 |
 | `R*(M)` | 0.9000 | 0.9487 | 0.9655 | 0.8574 | 0.8878 | 0.9074 | 0.9212 | 0.8531 | 0.8705 | 0.8842 | 0.8952 | 0.9043 | 0.8584 | 0.8691 | 0.8994 |
 | Days (C = 0.5, S = 10) | 10.0 | 4.7 | 3.1 | 15.4 | 11.5 | 9.1 | 7.6 | 15.9 | 13.6 | 11.9 | 10.6 | 9.5 | 15.2 | 13.8 | 10.1 |
-| Days (app decay, S = 10) | 10.0 | 3.9 | 2.4 | 18.5 | 12.1 | 8.9 | 7.0 | 19.6 | 15.5 | 12.7 | 10.8 | 9.3 | 18.3 | 15.8 | 10.1 |
+| Days (`w20` = 0.119761, S = 10) | 10.0 | 3.9 | 2.4 | 18.5 | 12.1 | 8.9 | 7.0 | 19.6 | 15.5 | 12.7 | 10.8 | 9.3 | 18.3 | 15.8 | 10.1 |
 | Pass chance at `R` = 0.9 | 0.900 | 0.810 | 0.729 | 0.948 | 0.919 | 0.886 | 0.850 | 0.962 | 0.947 | 0.930 | 0.910 | 0.889 | 0.966 | 0.956 | 0.902 |
 | Catalog lines | – | – | 164 | 601 | 574 | 481 | 344 | 218 | 146 | 98 | 45 | 21 | 19 | 7 | 1 |
 
@@ -156,12 +156,17 @@ measured count of lines per length in `backend/tempo_demo.sqlite`
 ([session grading, section 8.1](../session-grading/session-grading.md#81-catalog-line-lengths-measured));
 the catalog has no 1- or 2-move lines and no lines of 15 to 17 moves.
 
-The example decay `C = 0.5` is not the app's. The row "Days (app decay)"
-uses the decay of the weights the app loads, `w20 = 0.119761` in
-`backend/fitted_global.csv`, with the same `S = 10`
+The example decay `C = 0.5` is not the app's. The rows "Days (`w20` =
+0.119761)" use the decay of the weights the app loaded from `fd3fe89`
+(2026-11-17) to 2026-12-12, the A1c-pass fit in `backend/fitted_global.csv`,
+with the same `S = 10`
 ([evidence script](evidence/2026-12-04-clustering-and-app-decay/clustering_and_app_decay.py),
-part 2; design arithmetic, 2026-12-04). Both decays put a line due at the
-same per-move recall `R*(M)`; the decay changes only how many days that takes.
+part 2; design arithmetic, 2026-12-04). The refit the app loads since
+2026-12-12 has `w20 = 0.117834`, which changes these intervals by at most
+0.01 day
+([refit record, result 3](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md#results)).
+Every decay puts a line due at the same per-move recall `R*(M)`; the decay
+changes only how many days that takes.
 
 Rationale: the team's 90% target keeps its meaning, a 90% chance to pass
 the line under the current grading rule. The binomial assumption is used
@@ -271,11 +276,14 @@ for the shipped weights.
 
 ### 6.1 Per-line scheduling in the app (2026-12-07)
 
-The web and terminal demos load the per-move A1c-pass fit of seed 20261111
-as `backend/fitted_global.csv` (since `fd3fe89`, 2026-11-17); its 21 values
-equal
+From `fd3fe89` (2026-11-17) to 2026-12-12 the web and terminal demos
+loaded the per-move A1c-pass fit of seed 20261111 as
+`backend/fitted_global.csv`; its 21 values equal
 [`results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`](../../../ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json),
-whose `recall_means` is `one move`. Until this change the app built one
+whose `recall_means` is `one move`. Since 2026-12-12 they load the refit of
+the 2026-12-09 experiment, attempt 1, whose 21 values equal
+[`results/refit/fsrs6_general_parameters.json`](../../../ml/experiments/2026-12-09-retrain-revised-rule/results/refit/fsrs6_general_parameters.json),
+also `recall_means` `one move` (section 7.4). Until this change the app built one
 py-fsrs `Scheduler` with the default `desired_retention` of 0.9 for every
 line, so a line was due when its per-move recall fell to 0.9: a pass chance
 of 0.729 for 3-move lines and 0.956 for 14-move lines (section 3.3).
@@ -353,8 +361,106 @@ need not change.
 
 A team decision. Input from the retraining (section 8): either per-move
 arm, not a line-level arm; the two per-move arms did not differ on
-simulated clients. The demos load the per-move A1c-pass fit, and since the
-change of section 6.1 the scheduler matches it.
+simulated clients. From `fd3fe89` (2026-11-17) to 2026-12-12 the demos
+loaded the per-move A1c-pass fit of seed 20261111, fitted under the rule of
+2026-11-16; since the change of section 6.1 the scheduler matches per-move
+weights.
+
+**Since 2026-12-12 the app loads the refit of the
+[2026-12-09 experiment](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+attempt 1 (seed 20261111)**, the per-move pass arm fitted on simulated
+players graded by the rule of 2026-12-09. Decision state: on 2026-12-11 and
+12 the ML owner proposed this refit in the team chat; Krunal agreed and
+asked which refit; the ML owner answered the first (seed 20261111), and
+Krunal replaced `backend/fitted_global.csv` in `d64931c`.
+
+Reasons on record, all on simulated players:
+
+- It was fitted under the grading rule of 2026-12-09, which the app uses;
+  the A1c-pass fit was fitted under the earlier rule.
+- It predicts the pass chance better on players it never saw: log-loss
+  difference refit minus A1c-pass −0.0115 on test and on hold-out players,
+  calibration error 0.017 against 0.060 on test players
+  ([refit record, results 1–4](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md#results)).
+- In the [review-load experiment](../../../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results),
+  results 5 and 6: on seed 20261121, whose players the refit never saw, it
+  changes total reviews by +0.1% (−2.4 to +2.7) and readiness by −0.5
+  points (−0.6 to −0.4); in the six worlds by −2.2% to +2.6% and −0.4 to
+  −0.5 points. It under-predicts the pass chance at reviews after a line's
+  first by +4.6 to +5.9 points on seed 20261121, against +6.1 to +7.9 for
+  the A1c-pass fit.
+
+Caveats:
+
+- Simulated players only, from an exploratory investigation; nothing is
+  measured on people.
+- Six of its 21 weights sit at a bound of py-fsrs, against one for the
+  A1c-pass fit ([FSRS memory record, section 8](../fsrs-memory/fsrs-memory.md#8-the-21-weights-and-what-fitting-means)
+  lists them).
+  The two attempts' refits differ widely in w4, w5, w17 and w18 though
+  they score alike, so the simulated histories do not pin those weights
+  down ([refit record, result 5](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md#results)).
+- With w4 = 1.350391 and w5 = 0.150116 a first review graded Good or Easy
+  gives difficulty 1.0, the minimum, and Again or Hard 1.35 or 1.19
+  ([FSRS memory record, section 4](../fsrs-memory/fsrs-memory.md#4-the-first-review)).
+- It costs about half a point of readiness in that simulation (result 5
+  above).
+- Its w17 = 0 does not come from the players' memory but from a
+  difference between the simulator and FSRS-6: in the app a second pass on
+  the same day leaves the due date where it was, or the next day for a
+  line below 1 day of stability (section 7.5).
+
+### 7.5 Same-day reviews and w17 = 0
+
+On 2026-12-13 Krunal reported in the team chat that with the refit a line
+reviewed again on the same day stays due the next day, even after 10 to 15
+Easy reviews in a row. Exploratory probe, 2026-12-13
+([evidence script](evidence/2026-12-13-same-day-weights/same_day_weights.py),
+[its output](evidence/2026-12-13-same-day-weights/same_day_weights.txt)):
+
+- **Not missing data.** 22,397 of the 114,921 reviews in the refit's
+  training data come less than a day after the previous review of the same
+  line. The simulated players' same-day weights are the FSRS-6 defaults
+  w17–w19 = 0.5425, 0.0912, 0.0658.
+- **The fit prefers w17 = 0.** On the fit clients the refit's loss is
+  0.571732 at w17 = 0 and rises to 0.607807 at w17 = 0.5. With w17–w19 held
+  at the players' values and the other 18 weights refitted it is 0.580217.
+- **The cause is the simulator's lapse floor.** After an Again the
+  simulator keeps stability at 1 day or more unless it was already lower
+  ([FSRS memory record, section 5.4](../fsrs-memory/fsrs-memory.md#54-the-simulators-lapse-floor));
+  FSRS-6, the fitter and py-fsrs have no such floor. With the floor added
+  to the fitted model, w17 comes back to 0.544 when started from the
+  defaults and to 0.529 when started from 0, and the loss falls to
+  0.567256; w18 and w19 then go to about 0. Without the floor the fit
+  imitates it: with w17 = 0 and w19 = 0.637647 a same-day Again gives
+  S^0.362, a large drop that never goes below 1 day when S was above it,
+  as the floor does. w18
+  has no effect while w17 = 0, so its bound value 2.0 is not a fitted
+  result.
+- **In the app.** With w17 = 0, a same-day review graded Hard, Good or Easy
+  keeps a stability above 1 day, and so the due date give or take fuzz, and
+  raises one below 1 day toward 1 day; an Again shrinks a stability above
+  1 day. After a first Again (S = 0.21 days) repeated same-day passes reach
+  S = 1 day, due the next day, which is the case Krunal reported. With the app's scheduler a line answered Again or Good and
+  then Easy 10 or 15 times on the same day is due after 1 day under the
+  refit, and after 1 to 28 days under the A1c-pass fit, by line length.
+  The normal queue serves only due lines, at least a day apart, so a
+  same-day review happens only when a player starts a review of a chosen
+  line ([App & Practice, unresolved Repeating behavior](../app-practice/app-practice.md#unresolved-repeating-behavior)).
+
+Decision state: no change was decided, and the shipped weights remain. In the chat on 2026-12-13 the ML owner
+described the present behaviour (a same-day pass keeps the due date, an
+Again brings the line back the next day, an early review on a later day
+counts with less gain) and asked whether early reviews should count for
+scheduling at all; Krunal answered that the present behaviour is fine for
+now. Open: whether the simulator keeps its lapse floor or the fitted model
+gets one, before the next refit; whether chosen-line reviews update the
+schedule stays with the App & Practice decision.
+
+Scope: one training population (seed 20261111), its fit split, simulated
+players only; attempt 2's refit (seed 20261121) has w17 = 0.134 and was not
+probed. The output was produced on 2026-12-13 from `d64931c` plus the
+evidence script, on CPU; it prints its own versions.
 
 ## 8. Results (2026-11-16)
 

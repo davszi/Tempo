@@ -59,7 +59,7 @@ The rule uses two signals and no third: recall, counted as mistakes, and fluency
 
 <div class="bs-checks">
 <div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Revised on 2026-12-09</h3><p>No hints, one retry per move, mistake limits of 1 and 2 by line length. The time bands and Easy only without mistakes carry over from the rule of 2026-11-16.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Implemented</span><h3>The app, the simulator and training run it</h3><p>Grading and scheduling since <code>a82fe44</code>, the simulator and evaluation since <code>069681b</code>, the review flow and the Repeating screen since <code>6dd53f8</code>. No data was regenerated and no weights were refitted under it.</p></div>
+<div class="bs-check"><span class="bs-badge bs-ok">Implemented</span><h3>The app, the simulator and training run it</h3><p>Grading and scheduling since <code>a82fe44</code>, the simulator and evaluation since <code>069681b</code>, the review flow and the Repeating screen since <code>6dd53f8</code>. Since 2026-12-12 the app loads weights refitted under it.</p></div>
 <div class="bs-check"><span class="bs-badge bs-wait">Not calibrated</span><h3>Time values and retry chance are starting values</h3><p>The time values come from published orders of magnitude, and the retry chance was chosen, not measured. <a href="#next">The last chapter</a> says how they will be checked.</p></div>
 </div>
 
@@ -439,7 +439,7 @@ The current rule allows Good with up to $L(M) - 1$ mistakes. Hard then marks a r
 <p class="slide-eyebrow">Grading a review · pass chance</p>
 <p class="slide-title">Counting the retry makes lines come due several times sooner than under the 2026-11-16 rule</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_DUE_W}}{{FACE_DUE_N}}</figure></div>
-<p class="slide-scope">Design arithmetic for a line of stability 10 days under the shipped decay, pass target 0.9 · retry chance 0.5 is a starting value, not a measurement · weights not refitted</p>
+<p class="slide-scope">Design arithmetic for a line of stability 10 days under the decay the app loaded until 2026-12-12, pass target 0.9 · retry chance 0.5 is a starting value, not a measurement</p>
 <!-- /slide -->
 
 ## A line is due when its chance to pass falls to 0.9, and a missed move passes only with a right retry
@@ -462,7 +462,7 @@ The backend's `p_pass` and the simulator use this formula with $r_2 = 0.5$ (`RET
 | $L(M)$ | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
 | $R^*(M)$ | 0.9599 | 0.9665 | 0.9713 | 0.9749 | 0.9768 | 0.9791 | 0.9810 | 0.9825 | 0.9839 | 0.9850 | 0.9883 |
 | Pass chance at $R$ = 0.9 | 0.755 | 0.709 | 0.664 | 0.622 | 0.624 | 0.591 | 0.559 | 0.528 | 0.499 | 0.471 | 0.371 |
-| Days (app decay, $S$ = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
+| Days ($w_{20}$ = 0.119761, $S$ = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
 
 </div>
 </div>
@@ -471,16 +471,16 @@ The backend's `p_pass` and the simulator use this formula with $r_2 = 0.5$ (`RET
 <div>
 {{FIG_DUE}}
 </div>
-<figcaption><strong>Figure 7.</strong> Days until a line of stability 10 days is due under the decay of the shipped weights, <code>w20 = 0.119761</code>, at pass target 0.9: the rule of 2026-11-16 (<a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">move recall record, section 3.3</a>) against the current rule (<a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">session grading record, section 8.6</a>). Design arithmetic, not a simulation. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+<figcaption><strong>Figure 7.</strong> Days until a line of stability 10 days is due under the decay of the weights the app loaded until 2026-12-12, <code>w20 = 0.119761</code>, at pass target 0.9: the rule of 2026-11-16 (<a href="move-recall-record.html#33-the-scheduler-targets-a-09-pass-chance">move recall record, section 3.3</a>) against the current rule (<a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">session grading record, section 8.6</a>). Design arithmetic, not a simulation. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-[Figure 7](#fig-due) shows the cost of an honest review. Under the rule of 2026-11-16 a line of stability 10 days came due after 7.0 to 19.6 days, depending on its length. Under the current rule it comes due after 2.89 days on a 5-move line and 0.73 days on the 18-move line. In units of the line's stability $S$, the interval is 0.29 S at 5 moves, 0.17 S at 8, 0.14 S at 10 and 0.10 S at 13. With target 0.8 these would be 0.73 S, 0.39 S, 0.32 S and 0.24 S; the owner chose 0.9. Retrained weights would change $S$ and $R$, not this formula, and no weights have been refitted under the revision.
+[Figure 7](#fig-due) shows the cost of an honest review. Under the rule of 2026-11-16 a line of stability 10 days came due after 7.0 to 19.6 days, depending on its length. Under the current rule it comes due after 2.89 days on a 5-move line and 0.73 days on the 18-move line. In units of the line's stability $S$, the interval is 0.29 S at 5 moves, 0.17 S at 8, 0.14 S at 10 and 0.10 S at 13. With target 0.8 these would be 0.73 S, 0.39 S, 0.32 S and 0.24 S; the owner chose 0.9. Retrained weights change $S$ and $R$, not this formula. The refit the app loads since 2026-12-12 has $w_{20}$ = 0.117834, which changes these intervals by at most 0.01 day ([record section 3.8](session-grading-record.html#38-pass-chance-and-scheduling)).
 
 The table also shows a known weakness. An 8-move line, the longest with a limit of 1, has a lower chance to pass at the same recall than both its neighbours: 0.622 at 8 moves against 0.664 at 7 and 0.624 at 9 ([record section 6.8](session-grading-record.html#68-known-weaknesses-of-the-revision)).
 
 <!-- fold: math How the days follow from the target -->
 
-With the decay $w_{20}$ of the shipped weights, the time until recall falls from its value just after a review to $R^*$ is, in units of the line's stability $S$,
+With the decay $w_{20}$ of the app's weights, the time until recall falls from its value just after a review to $R^*$ is, in units of the line's stability $S$,
 
 $$\frac{t}{S} = \frac{(R^*)^{-1/w_{20}} - 1}{0.9^{-1/w_{20}} - 1}$$
 
@@ -568,17 +568,17 @@ If the first rule's boundaries had been kept unchanged without the baseline subt
 <p class="slide-eyebrow">Grading a review · what remains open</p>
 <p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_CHECKS_W}}{{FACE_CHECKS_N}}</figure></div>
-<p class="slide-scope">Validation plan, not run · also open: the retry chance, part-way lines, retraining under the revision, grading of guided Learning, grading inputs in the export, which weights ship</p>
+<p class="slide-scope">Validation plan, not run · also open: the retry chance, part-way lines, grading of guided Learning, grading inputs in the export</p>
 <!-- /slide -->
 
 ## The rule is in use, but its time values, its retry chance and its training data are still open
 
-<p class="bs-lead">The app, the simulator and evaluation use the rule, but whether its time values and its retry chance fit real players is unmeasured, and no weights have been trained on data graded by it.</p>
+<p class="bs-lead">The app, the simulator and evaluation use the rule, but whether its time values and its retry chance fit real players is unmeasured; the weights the app loads since 2026-12-12 were trained on simulated data graded by it, not on people.</p>
 
 <div class="bs-board">
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Retry chance</b><span>$r_2 = 0.5$ is a starting value. It sets how soon every line is due. Once the app has real reviews, it can be measured (<a href="session-grading-record.html#66-calibration-of-the-retry-chance">record section 6.6</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Time values</b><span>1500, 3500, 8000 and 20000 ms await the checks below.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Retraining under the revision</b><span>No synthetic data has been regenerated and no weights refitted under it, by the owner's choice. Until then the app's per-move recall comes from weights fitted on data graded with the rule of 2026-11-16 (<a href="session-grading-record.html#610-retraining-under-the-revision">record section 6.10</a>). Which weights ship is a team decision (<a href="move-recall-record.html#74-which-weights-ship">move recall record, section 7.4</a>).</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Retraining under the revision</b><span>The work of the revision refitted no weights, by the owner's choice. Until 2026-12-12 the app's per-move recall came from weights fitted on data graded with the rule of 2026-11-16; since then it loads the refit of the 2026-12-09 experiment, fitted on simulated players graded by the revision (<a href="session-grading-record.html#610-retraining-under-the-revision">record section 6.10</a>). Why that refit ships is in the <a href="move-recall-record.html#74-which-weights-ship">move recall record, section 7.4</a>; no check against real players exists.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Part-way lines</b><span>Accepted, not built: they wait for review sessions of several lines in the Learning and Repeating redesign (<a href="session-grading-record.html#69-part-way-lines">record section 6.9</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Accuracy of a review that ended early</b><span>The simulator counts the accuracy of the moves played; how the accuracy training arm weights such a review is not decided (<a href="session-grading-record.html#67-accuracy-of-a-review-that-ended-early">record section 6.7</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Guided Learning sessions</b><span>It is not decided whether they use the time bands, a fixed grade or no grade. The app grades no Learning session.</span></div>

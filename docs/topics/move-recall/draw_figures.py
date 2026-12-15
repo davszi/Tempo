@@ -65,7 +65,7 @@ def r_star(m, target=0.9):
 
 
 C, S = 0.5, 10.0  # the record's example player
-W20 = 0.119761  # decay of the app's backend/fitted_global.csv (record section 3.3)
+W20 = 0.119761  # decay of backend/fitted_global.csv until 2026-12-12, the A1c-pass fit (record section 3.3)
 
 
 def days_until(r_target, c, s=S):
@@ -106,7 +106,7 @@ for m in RSTAR:
     assert f"{p_pass(0.9, m):.3f}" == PASS09[m], (m, p_pass(0.9, m), PASS09[m])
     assert int(TABLE["`L(M)`"][m]) == limit(m)
     assert f"{days_until(r_star(m), C):.1f}" == TABLE["Days (C = 0.5, S = 10)"][m], m
-    assert f"{days_until(r_star(m), W20):.2f}" == TABLE["Days (app decay, S = 10)"][m], m
+    assert f"{days_until(r_star(m), W20):.2f}" == TABLE["Days (`w20` = 0.119761, S = 10)"][m], m
 TOTAL = sum(COUNTS.values())
 assert TOTAL == 1243, TOTAL
 CURVE_LENGTHS = (3, 6, 10, 14)

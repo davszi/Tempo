@@ -2,6 +2,127 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-14 Make the Repeating design official in five records with checked pages
+
+The project member accepted Repeating in the team's name ("Accepted, like
+Learning"), from a teammate's description of 2026-12-10, now kept as
+[evidence](topics/repeating-redesign/evidence/repeating-mode-explained.txt).
+The `repeating-mode-spec.md` it names was not available, so the description,
+the plan and the Session Grading record are the sources ("Use the .txt and
+the repo"). Five new records, one per topic as the project member asked ("5
+topics"), hold R18 to R23 and two new requirements: the
+[overview](topics/repeating-redesign/repeating-redesign.md),
+[One review](topics/repeating-review/repeating-review.md),
+[Reviewing an opening](topics/repeating-session/repeating-session.md),
+[A line you keep forgetting](topics/repeating-relearn/repeating-relearn.md) and
+[The calendar](topics/repeating-calendar/repeating-calendar.md). The new requirements are R28, the line's name hidden during
+a review, and R29, a calendar with a forgetting date at `FORGET_PASS` 0.6,
+a starting value. Decided the same day:
+
+- inside an opening the lowest pass chance comes first, replacing R20's walk
+  order ("Lowest pass chance first");
+- ties between lines go to the batch's walk order ("Batch's walk order");
+- ties between openings go to the lowest pass chance among their due lines
+  ("Lowest pass chance among its due lines").
+
+The worked example
+([overview, section 10](topics/repeating-redesign/repeating-redesign.md#10-worked-example))
+continues the Repertoire example for days 19 to 21. Each review is graded by
+the app's `grade_details` and scheduled by `schedule_review` with the shipped
+weights. 1008 starts at move 5 after 1005. 2851, at 89.0%, is reviewed before
+2854, at 89.8%, and a mistake at its move 9 makes 2854 start at move 9.
+Forgetting dates come 61 to 199 days after the review dates. Three
+alternative reviews of 2851 show that a same-day pass keeps its due day 33,
+an early pass on day 27 makes it due on day 41 and one on day 33 on day 49.
+Each record has a page with a slide face on every chapter, 18 chapters in
+all: `repeating-redesign.html` ("How does Repeating mode work?"),
+`repeating-review.html`, `repeating-session.html`, `repeating-relearn.html`
+and `repeating-calendar.html`, with 16 figures drawn and asserted by
+`learning_figures.py`; the grade table is checked cell by cell against the
+grading function and the mistake-limit counts against the catalog. The plan, the
+Learning overview, the open-work index, the home page link and the colour
+table follow. Steps 2 to 4 of the plan's confirmation list (project context,
+App & Practice record, first-review timing) are not done.
+
+## 2026-12-14 Rerun the Learning examples with the shipped refit weights
+
+`d64931c` shipped the per-move weights refitted on 2026-12-09, so the two
+Learning examples that run the app's `MLEngine` were rerun with them, as the
+project member asked before pushing. The memory example
+([Learning overview record, section 7](topics/learning-why/learning-why.md#7-memory-example))
+now has 10 reviews in 60 days, at 70%, 88% and 93% before reviews 2 to 4 and
+89.2% to 90.4% after; reviewed once, the line falls to 46% after 3 days and
+9% after 30. In the repertoire example
+([Repertoire record, section 10](topics/learning-repertoire/learning-repertoire.md#10-worked-example))
+the pass chances today are 90, 90, 96, 20, 92 and 91%; the cards (2 due,
+1 to relearn, Ruy Lopez next review tomorrow) are unchanged. The figure
+script's asserts, both records and the Why and Repertoire pages follow; the
+note that the weights predict too low is replaced by one that they are not
+yet checked against real reviews.
+
+Checked: `learning_figures.py --check`, `docsite.py build --draft`,
+`lint --strict --draft`, `--check-reader`, and `docsite.py check` on the
+committed state.
+
+## 2026-12-13 Find why the refit has w17 = 0
+
+probed why the shipped refit has w17 = 0 (Krunal's report: a line reviewed again the same day stays due the next day) → the simulator's lapse floor, which FSRS-6 and the fitter lack, decisive: with the floor in the fitted model w17 comes back to about 0.53 and the loss falls, time not recorded.
+
+No change was decided; the shipped weights remain. The choice between the
+simulator's floor and a floor in the fitted model is open before the next
+refit. Recorded in the
+[move recall record, section 7.5](topics/move-recall/move-recall.md#75-same-day-reviews-and-w17--0),
+with pointers from the
+[FSRS memory record, sections 5.4 and 8](topics/fsrs-memory/fsrs-memory.md#54-the-simulators-lapse-floor),
+its page, the move-recall page and the open-work list. Evidence:
+`docs/topics/move-recall/evidence/2026-12-13-same-day-weights/` (script and
+output; the training data matched its dataset manifest). Checked:
+`docsite.py check`; an independent review of the documentation diff.
+Commit hash assigned by its landing commit.
+
+## 2026-12-12 Document the switch to the refit weights of 2026-12-09
+
+Since Krunal's `d64931c` (2026-12-12), `backend/fitted_global.csv` holds the refit of the
+[2026-12-09 experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+attempt 1 (seed 20261111): its 21 values equal `parameters` in
+`results/refit/fsrs6_general_parameters.json` (largest difference 0). From
+`fd3fe89` (2026-11-17) until `d64931c` it held the per-move A1c-pass fit
+of seed 20261111 from the 2026-11-16 move-recall experiment.
+
+Why: the refit was fitted under the grading rule of 2026-12-09, which the
+app uses, the A1c-pass fit under the earlier rule. In the
+[review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results)
+(results 5 and 6) it changed total reviews by −2.2% to +2.6% across the six
+worlds, lowered readiness by about half a point and under-predicted the
+pass chance less (+4.6 to +5.9 points against +6.1 to +7.9, seed
+20261121). Decision state: on 2026-12-11 and 12 the ML owner proposed the
+refit in the team chat; Krunal agreed and asked which refit; the ML owner
+answered the first (seed 20261111); Krunal replaced the file in `d64931c`,
+which changed only that file. Caveats: simulated players only, exploratory; 6 of the 21 weights
+sit at a py-fsrs bound (w7, w10, w11, w12, w17, w18; the A1c-pass fit had
+only w7 there); with w4 = 1.350391 and w5 = 0.150116 a first review graded
+Good or Easy starts difficulty at the minimum 1.
+
+Documentation: the FSRS memory figures and worked numbers were regenerated
+from the new weights (`fsrs_memory_figures.py`; its asserted values, axis
+ranges and the captions it now builds from the data changed), and the FSRS
+memory record and page now say that difficulty starts at its floor after
+Good or Easy, that w17 = 0 removes the grade from the same-day update, and
+which weights moved furthest. The move-recall record's section 7.4 records
+the decision, its reasons and caveats; the project context, README, session
+grading, system architecture, direction, FSRS training, first-review timing
+and capability map records, and the pages that explain them, state the
+switch as a dated change. Intervals computed with the old decay
+`w20 = 0.119761` (session grading 3.8 and 8.6, move recall 3.3) stay as
+dated design arithmetic, now labelled with that decay, beside the refit's
+2.88, 1.67 and 0.95 days from the refit record; no evidence script output
+was changed.
+
+Checked: `docsite.py check` (5 steps); `pytest` in `ml` (118 passed) and
+on `backend` (98 passed); `fsrs_memory_figures.py --check` and the other
+page generators current; browser checks of the eight changed pages at 1600
+and 390 px. Commit hash assigned by its landing commit.
+
 ## 2026-12-11 Run the review-load experiment
 
 [The review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results)
@@ -76,6 +197,65 @@ that an arm unable to change a player leaves that player's days identical;
 a dry run of the whole pipeline on a reduced config, its seven figures
 inspected;
 `docsite.py check`. Commit hash assigned by its landing commit.
+
+## 2026-12-10 Make the Learning design official: records, main lines and seven pages
+
+The project member (Git author Priyaaaanshu) asked on 2026-12-09 to make
+Learning official: "now we have to make it official", to bring every
+Learning page in line with the kit's rules and to make it accurate and easy
+to understand. Asked what official means, they chose to follow the kit:
+the design is an **accepted future specification, not implemented**
+([From open work to subject knowledge](../.docs-kit/rules/documentation.md#from-open-work-to-subject-knowledge)).
+Repeating stays a proposal.
+
+- **Audit.** Three read-only reviews of the seven pages against the kit's
+  page, figure and record rules, the plan, the rebuilt catalog and the
+  Repeating rule of 2026-12-09 found about 55 problems: the dropped side
+  choice still shown, "next batch already prepared" against R9, catalog
+  counts from before the rebuild, a wrong pass-chance definition, invented
+  percentages and sample numbers, wrong chess labels, undefined terms and
+  mechanisms without a figure.
+- **Records.** Each Learning topic gains its record
+  (`docs/topics/learning-*/<topic>.md`) holding the accepted rules with their
+  R-numbers, status, decisions and open items; the pages drop
+  `page_only = "proposal under discussion"` and explain their records. The
+  plan keeps open items, Repeating and the work table, with pointers for the
+  moved requirements; the handoff and `OPEN.md` follow.
+- **Main lines.** The member chose "Book, then masters": the book main line
+  where public references agree and the catalog has it, else the rival book
+  line masters play most, else the line masters play most.
+  [`evidence/main-lines/`](topics/learning-redesign/evidence/main-lines/main-lines.md)
+  computes it for all 72 families: book 19, rival 17, masters 36 (sources:
+  English Wikipedia and Lichess opening names; no access to MCO, NCO or ECO;
+  missing masters counts fetched from the public explorer without a token).
+- **Decisions on 2026-12-09 and 2026-12-10**, each in its record with the
+  member's words: remove the other-side chapter and state the limit; computed
+  real numbers in mockups; a forced relearn is recorded, resets the fail count,
+  pauses reviews until done, and plans the next review like a newly studied
+  line; "position" is the board; teach joining branches (Caro-Kann 3.Nc3 dxe4
+  4.Nxe4) and review them as their own lines; the walk takes the opponent
+  reply masters play most first; study session 1 shows the right move after a
+  mistake; cards order relearn, reviews, study; a session takes lines in the
+  batch's walk order. The title "When you can start more" is kept.
+- **Pages.** All seven rewritten from their records: terms on the first
+  slide, one sentence that the app does not work this way yet, figures before
+  prose, catalog line numbers off the pages, examples redrawn from the rebuilt
+  catalog with generator asserts, the memory curve and the repertoire mockups
+  computed with the app's `MLEngine`
+  ([`learning-why/evidence/`](topics/learning-why/evidence/memory_example.py),
+  [`learning-repertoire/evidence/`](topics/learning-repertoire/evidence/repertoire_example.py)),
+  mockups tagged "Design · not in the app yet". New
+  [development conventions](development/conventions.md) hold the figure
+  colour table. The sidebar group is now "Learning"; unused `lx-*` CSS is
+  removed.
+
+Checked on 2026-12-10: `learning_figures.py --check`, `docsite.py build
+--project . --draft`, `lint --project . --strict --draft` (0 warnings) and
+`--check-reader`. The page agents report capturing every chapter of their
+pages at 1440 px and 390 px and looking at them; the coordinating agent looked
+at four captures itself (Why, Batching and Repertoire at 1440 px, Repertoire
+at 390 px). Pass chances use the shipped weights, which the 2026-12-09 refit
+found predict too low. Not committed.
 
 ## 2026-12-09 Record the second refit run and the checks across seeds
 

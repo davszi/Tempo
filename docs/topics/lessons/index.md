@@ -371,7 +371,7 @@ The package trainer `ml/tempo_ml/fsrs/train.py` already did everything both copi
 <figcaption>Figure 5. Each row runs from the code commit (dot) to the commit that fixed the records (accent mark), in days of November 2026. Source: <a href="lessons-record.html#6-records-that-drifted-from-the-code">lessons record, section 6</a>.</figcaption>
 </figure>
 
-- **The app's weights.** Since `fd3fe89` on 2026-11-17, `backend/fitted_global.csv` holds the per-move A1c-pass fit of seed 20261111. The move-recall, session-grading and FSRS-training records still described it as line-level or older weights.
+- **The app's weights.** From `fd3fe89` on 2026-11-17 until 2026-12-12, `backend/fitted_global.csv` held the per-move A1c-pass fit of seed 20261111. The move-recall, session-grading and FSRS-training records still described it as line-level or older weights.
 - **Review hints.** From `42a6810` on 2026-11-17 until 2026-12-09, Repeating showed the right move after each of the first four mistakes. One bullet of the App & Practice record was updated the same day in `7b4643f`; its other passages still described a hint after the first mistake, and the session-grading record, section 4.2, still described prompts after 2 and 4 wrong attempts.
 - **Hosting.** Since `b76e12d` on 2026-11-17 the database is kept with Litestream; the project context still spoke of a persistent volume.
 - **Grading.** The decided grading rule was implemented in `52e9535` on 2026-11-16; the review dataset record still called it "not yet implemented".

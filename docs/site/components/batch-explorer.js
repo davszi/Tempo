@@ -44,7 +44,7 @@
         el.classList.toggle('is-target', id === target);
       });
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-target') === target)); });
-      text.textContent = g ? 'Batch for ' + byId[target].name + ': ' + g.label + '.' : (data.suggestedText || '');
+      text.textContent = g ? byId[target].name + ': ' + g.label + '.' : (data.suggestedText || '');
     }
 
     function bindTarget(el) {

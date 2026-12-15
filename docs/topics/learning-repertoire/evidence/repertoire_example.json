@@ -1,0 +1,369 @@
+{
+ "weights_file": "backend/fitted_global.csv",
+ "weights": [
+  0.212,
+  1.2931,
+  2.231371,
+  14.557158,
+  1.350391,
+  0.150116,
+  2.993027,
+  0.001,
+  0.080296,
+  0.082268,
+  3.5,
+  5.0,
+  0.001,
+  0.094695,
+  3.736694,
+  0.761342,
+  1.891284,
+  0.0,
+  2.0,
+  0.637647,
+  0.117834
+ ],
+ "fuzz": false,
+ "today": 19,
+ "fails_to_restudy": 2,
+ "retry_chance": 0.5,
+ "target_pass": 0.9,
+ "study": {
+  "opening": "Caro-Kann Defense",
+  "session_1_day": 18,
+  "session_2_day": 19
+ },
+ "lines": [
+  {
+   "opening": "Alekhine Defense",
+   "line_id": 1005,
+   "moves": 5,
+   "first_day": 0,
+   "reviews": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
+     "next_day": 3
+    },
+    {
+     "day": 3,
+     "grade": "Good",
+     "stability": 16.941985720495772,
+     "difficulty": 1.0,
+     "next_day": 8
+    },
+    {
+     "day": 8,
+     "grade": "Good",
+     "stability": 39.38427777990807,
+     "difficulty": 1.0,
+     "next_day": 19
+    }
+   ],
+   "recall_today": 0.9608326051200642,
+   "pass_today": 0.9023703145146852,
+   "to_relearn": false,
+   "due_today": true
+  },
+  {
+   "opening": "Alekhine Defense",
+   "line_id": 1008,
+   "moves": 5,
+   "first_day": 0,
+   "reviews": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
+     "next_day": 3
+    },
+    {
+     "day": 3,
+     "grade": "Good",
+     "stability": 16.941985720495772,
+     "difficulty": 1.0,
+     "next_day": 8
+    },
+    {
+     "day": 8,
+     "grade": "Good",
+     "stability": 39.38427777990807,
+     "difficulty": 1.0,
+     "next_day": 19
+    }
+   ],
+   "recall_today": 0.9608326051200642,
+   "pass_today": 0.9023703145146852,
+   "to_relearn": false,
+   "due_today": true
+  },
+  {
+   "opening": "Alekhine Defense",
+   "line_id": 986,
+   "moves": 8,
+   "first_day": 0,
+   "reviews": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
+     "next_day": 4
+    },
+    {
+     "day": 4,
+     "grade": "Good",
+     "stability": 22.115026482637084,
+     "difficulty": 1.0,
+     "next_day": 8
+    },
+    {
+     "day": 8,
+     "grade": "Good",
+     "stability": 40.51985595074156,
+     "difficulty": 1.0,
+     "next_day": 15
+    },
+    {
+     "day": 15,
+     "grade": "Good",
+     "stability": 71.27032228997263,
+     "difficulty": 1.0,
+     "next_day": 27
+    }
+   ],
+   "recall_today": 0.9908520794119317,
+   "pass_today": 0.9634292678642136,
+   "to_relearn": false,
+   "due_today": false
+  },
+  {
+   "opening": "Alekhine Defense",
+   "line_id": 985,
+   "moves": 10,
+   "first_day": 0,
+   "reviews": [
+    {
+     "day": 0,
+     "grade": "Good",
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
+     "next_day": 1
+    },
+    {
+     "day": 1,
+     "grade": "Good",
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
+     "next_day": 4
+    },
+    {
+     "day": 4,
+     "grade": "Good",
+     "stability": 22.115026482637084,
+     "difficulty": 1.0,
+     "next_day": 7
+    },
+    {
+     "day": 7,
+     "grade": "Good",
+     "stability": 36.19433049267262,
+     "difficulty": 1.0,
+     "next_day": 12
+    },
+    {
+     "day": 12,
+     "grade": "Again",
+     "stability": 2.210344997307438,
+     "difficulty": 6.9798494789468934,
+     "next_day": 13
+    },
+    {
+     "day": 13,
+     "grade": "Again",
+     "stability": 0.7226158316426964,
+     "difficulty": 8.980396198308716,
+     "next_day": 14
+    }
+   ],
+   "recall_today": 0.7391614379380287,
+   "pass_today": 0.20278933100301896,
+   "to_relearn": true,
+   "due_today": false
+  },
+  {
+   "opening": "Ruy Lopez",
+   "line_id": 2854,
+   "moves": 13,
+   "first_day": -6,
+   "reviews": [
+    {
+     "day": -6,
+     "grade": "Good",
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
+     "next_day": -5
+    },
+    {
+     "day": -5,
+     "grade": "Good",
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
+     "next_day": -4
+    },
+    {
+     "day": -4,
+     "grade": "Good",
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
+     "next_day": -3
+    },
+    {
+     "day": -3,
+     "grade": "Good",
+     "stability": 17.429494570034244,
+     "difficulty": 1.0,
+     "next_day": -1
+    },
+    {
+     "day": -1,
+     "grade": "Good",
+     "stability": 27.09193285167827,
+     "difficulty": 1.0,
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "stability": 41.09468698872116,
+     "difficulty": 1.0,
+     "next_day": 6
+    },
+    {
+     "day": 6,
+     "grade": "Good",
+     "stability": 59.24730181644635,
+     "difficulty": 1.0,
+     "next_day": 12
+    },
+    {
+     "day": 12,
+     "grade": "Good",
+     "stability": 85.62100125910922,
+     "difficulty": 1.0,
+     "next_day": 21
+    }
+   ],
+   "recall_today": 0.9869263434102045,
+   "pass_today": 0.9182043781899241,
+   "to_relearn": false,
+   "due_today": false
+  },
+  {
+   "opening": "Ruy Lopez",
+   "line_id": 2851,
+   "moves": 14,
+   "first_day": -6,
+   "reviews": [
+    {
+     "day": -6,
+     "grade": "Good",
+     "stability": 2.231371,
+     "difficulty": 1.0002189888504294,
+     "next_day": -5
+    },
+    {
+     "day": -5,
+     "grade": "Good",
+     "stability": 7.242828556495166,
+     "difficulty": 1.0000003028084727,
+     "next_day": -4
+    },
+    {
+     "day": -4,
+     "grade": "Good",
+     "stability": 12.381781230772082,
+     "difficulty": 1.0,
+     "next_day": -3
+    },
+    {
+     "day": -3,
+     "grade": "Good",
+     "stability": 17.429494570034244,
+     "difficulty": 1.0,
+     "next_day": -1
+    },
+    {
+     "day": -1,
+     "grade": "Good",
+     "stability": 27.09193285167827,
+     "difficulty": 1.0,
+     "next_day": 2
+    },
+    {
+     "day": 2,
+     "grade": "Good",
+     "stability": 41.09468698872116,
+     "difficulty": 1.0,
+     "next_day": 6
+    },
+    {
+     "day": 6,
+     "grade": "Good",
+     "stability": 59.24730181644635,
+     "difficulty": 1.0,
+     "next_day": 12
+    },
+    {
+     "day": 12,
+     "grade": "Good",
+     "stability": 85.62100125910922,
+     "difficulty": 1.0,
+     "next_day": 20
+    }
+   ],
+   "recall_today": 0.9869263434102045,
+   "pass_today": 0.9121833831079735,
+   "to_relearn": false,
+   "due_today": false
+  }
+ ]
+}

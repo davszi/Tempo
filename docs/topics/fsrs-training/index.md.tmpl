@@ -34,7 +34,7 @@ math = true
 <p class="ft-arrow">→</p>
 <div class="ft-box"><b>Score held-out players</b><span><code>metrics.json</code></span></div>
 <div class="ft-bridge"><span class="ft-file">fitted_global.csv</span><small>the fit's 21 weights, copied by hand in a commit</small></div>
-<p class="ft-note ft-bridge-note"><b>Loaded now: a per-move fit.</b> Since 2026-12-07 the runtime scheduler also reads R as one move's recall; which weights ship is still open.</p>
+<p class="ft-note ft-bridge-note"><b>Loaded now: a per-move fit.</b> Since 2026-12-12 the refit of the 2026-12-09 experiment; since 2026-12-07 the runtime scheduler also reads R as one move's recall.</p>
 <p class="ft-lane-name">Runtime<small>backend</small></p>
 <div class="ft-box"><b>Stored reviews</b><span>the player's own practice</span></div>
 <p class="ft-arrow">→</p>
@@ -43,7 +43,7 @@ math = true
 <div class="ft-box"><b>Next due date</b><span>of each line, for Repeating</span></div>
 </div>
 </div>
-<p class="slide-scope">Weights fitted on synthetic players only · the app never trains · which weights ship is a team decision</p>
+<p class="slide-scope">Weights fitted on synthetic players only · the app never trains · the team chose the weights on 2026-12-11 and 12</p>
 <!-- /slide -->
 
 ## Tempo fits the weights offline, and the app only reads them from one file
@@ -62,7 +62,7 @@ FSRS-6 describes each line's memory with a stability, a difficulty and a recall 
 <figcaption><strong>Figure 1.</strong> The two lanes share only a weights file, which a developer copies in a commit. Source: <a href="fsrs-training-record.html#limits">runtime weights</a> in the training record.</figcaption>
 </figure>
 
-[Figure 1](#fig-training-boundary) shows that the weights file is the only connection between the lanes. Since commit `fd3fe89`, the file has held the per-move fit A1c-pass (seed 20261111) from the [move recall study](study-move-recall.html). That fit read R as the recall of one move. Until 2026-12-07 the runtime scheduler read R as the recall of the whole line; since then it makes each line due when the line's pass chance, computed from R, falls to 0.9 ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)), as the record requires for these weights. The team has not decided which weights ship ([section 7.4](move-recall-record.html#74-which-weights-ship)).
+[Figure 1](#fig-training-boundary) shows that the weights file is the only connection between the lanes. From commit `fd3fe89` to 2026-12-12 the file held the per-move fit A1c-pass (seed 20261111) from the [move recall study](study-move-recall.html). Since 2026-12-12 it holds the refit of the 2026-12-09 experiment (attempt 1, seed 20261111), fitted with the same arm on simulated players graded by the current rule. Both read R as the recall of one move. Until 2026-12-07 the runtime scheduler read R as the recall of the whole line; since then it makes each line due when the line's pass chance, computed from R, falls to 0.9 ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)), as the record requires for these weights. The team agreed on 2026-12-11 and 12 to load the refit, on evidence from simulated players only ([section 7.4](move-recall-record.html#74-which-weights-ship)).
 
 The training data come from [synthetic players](synthetic-clients.html). They are recorded in the schema that [Simulated review dataset](review-dataset.html) describes. The simulator and the app also differ in how they handle Learning, review intervals, retries and eligible lines. These [implemented differences](synthetic-clients-record.html#8-simulator-app-and-accepted-specification) limit how well a fit on synthetic players transfers to the app. That limit applies before the separate question of how closely synthetic players resemble people.
 

@@ -4,10 +4,11 @@
 repository orientation and run/build commands. [Task routes](../AGENTS.md)
 identify the adopted shared guides. Since the 2026-11-26 site refactor the
 site has a home page and fifteen pages; each page below has
-a canonical record in its topic folder. The sidebar groups them as Learning
-(proposal), The app, Memory and scheduling, Simulator and training, Studies,
-Lessons, Supporting and Direction. The Learning proposal pages and the
-Repeating proposal page are not listed below. Reference
+a canonical record in its topic folder. The sidebar groups them as Learning,
+The app, Memory and scheduling, Simulator and training, Studies,
+Lessons, Supporting and Direction. The Learning pages, which explain the
+accepted Learning design (not built yet; records in `topics/learning-*/`), and
+the Repeating proposal page are not listed below. Reference
 renders supporting records, setup, open work and dated experiment material.
 
 ## Reading order
@@ -69,6 +70,9 @@ inspection; a successful HTML build is not a completeness or app-acceptance test
   [Open work](open/OPEN.md) routes unresolved questions to their owners.
 - [ML setup and reproducibility](development/ml.md) owns package installation,
   CLI commands and configuration/artifact use.
+- [Development conventions](development/conventions.md) owns conventions
+  that hold across pages, such as the colour meanings of the Learning
+  figures.
 - [Multiplicative-memory study](../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md)
   and [FSRS-memory study](../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md)
   retain their separate historical inputs, protocols, results and reproduction.
