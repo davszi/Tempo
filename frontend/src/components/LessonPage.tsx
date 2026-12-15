@@ -25,7 +25,7 @@ const lineTitle = (line: OpeningLine) => lineLabel(line) === "Main line" ? line.
 export function LessonPage({ initial, withoutHints = false, onExit }: {
   initial: Session; withoutHints?: boolean; onExit: (hash: string) => void;
 }) {
-  const { lineById, families, repertoire, progress, startLearning, startReview, refreshRepertoire, markLearned, showToast } = useApp();
+  const { lineById, families, repertoire, progress, startLearning, startReview, nextInOpening, refreshRepertoire, markLearned, showToast, go } = useApp();
   const learning = initial.mode !== "repeating";
   const [session, setSession] = useState(initial);
   const line = lineById.get(session.line_id);
@@ -213,6 +213,8 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const nextId = nextDue ?? (feed ? nextEarlyLine(repertoire?.lines ?? [], Date.now(), session.line_id) : null);
   const nextIsEarly = nextDue == null && nextId != null;
   const upNext = nextId != null ? lineById.get(nextId) : undefined;
+  // Reviewing an opening (R19, R20): swiping up goes on to the opening's next line before any other opening.
+  const openingLeft = feed ? initial.queue?.remaining ?? 0 : 0;
   useEffect(() => { if (finished && feed) forgetSkip(session.line_id); }, [finished, feed, session.line_id]);
 
   // The card fills the screen between its top and the bottom menu.
@@ -257,6 +259,15 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   }
 
   async function goNext() {
+    if (openingLeft > 0) {
+      await slide(-1);
+      leaveLiveCard();
+      markArrivedBySwipe("up");
+      await nextInOpening();
+      setSwipeState("idle");
+      setSwipeY(0);
+      return;
+    }
     if (nextId == null) {
       showToast(finished ? "That was the last opening in your repertoire." : "This is the only opening in your repertoire.");
       setSwipeY(0);
@@ -419,7 +430,10 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const endedEarly = finished && session.corrections?.ended_at != null;
   const status = !started ? "Tap Review now when you're ready." : endedEarly ? "Review ended." : finished ? "Line complete." : pendingFinalMove ? "Finishing line…"
     : `${game.turn() === "w" ? "White" : "Black"} to move. ${hasChoice ? (selected && arrows.some(move => move.from === selected) ? "Follow an arrow or pick another marked piece." : "Pick a piece with a teal dot.") : hint ? "Follow the arrow." : "Recall the move."}`;
-  const title = line ? lineTitle(line) : session.name;
+  // A review shows the opening only; the line's name would tell which branch comes next (R28). It shows on the result.
+  const fullTitle = line ? lineTitle(line) : session.name ?? "";
+  const title = !learning && !finished ? session.opening ?? line?.opening_family ?? "" : fullTitle;
+  const queue = initial.queue;
 
   let panel;
   if (finished && learning) {
@@ -480,10 +494,13 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
         </div>
       </>
       {after === undefined && <p className="muted small">Loading updated schedule...</p>}
+      {after?.to_relearn && <p className="chip bad" style={{ marginTop: 12 }}>Failed in two reviews in a row: it is now under “To relearn”, and its reviews pause until you relearn it.</p>}
       <div className="done-actions">
-        <button className="btn primary full" onClick={() => void (feed ? goNext() : startReview())}><Play size={16} /> Next review</button>
+        {queue && queue.remaining > 0
+          ? <button className="btn primary full" onClick={() => void nextInOpening()}><Play size={16} /> Next line of {session.opening ?? "this opening"} ({queue.remaining} left)</button>
+          : <button className="btn primary full" onClick={() => void (feed ? goNext() : startReview())}><Play size={16} /> {queue ? "Next opening" : "Next review"}</button>}
         <button className="btn ghost full" disabled={busy} onClick={() => void replay()}><RotateCcw size={16} /> Play it again as practice</button>
-        {grade === "Again" && <button className="btn ghost full" onClick={() => void startLearning(session.line_id, { restart: true })}><BookOpen size={16} /> Learn this line again</button>}
+        {grade === "Again" && <button className="btn ghost full" onClick={() => go(`#/study/relearn-${session.line_id}`)}><BookOpen size={16} /> Relearn this line</button>}
         <button className="btn quiet full" onClick={() => onExit("#/review")}>Done</button>
       </div></div>;
   } else if (!started) {
@@ -548,9 +565,13 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
             <p className="eyebrow">NOW · {sideName(side)}</p><h1>{title}</h1>
             <div className="board-frame"><ChessBoard fen={game.fen()} flipped={side === "black"} mini /></div>
           </> : back > 1 && pastCard(back - 1) ? <PastPreview card={pastCard(back - 1)!} />
-          : upNext ? <>
+          : openingLeft > 0 ? <>
+            <p className="eyebrow">UP NEXT · {plural(openingLeft, "line")} left · {sideName(side)}</p>
+            <h1>{session.opening ?? line?.opening_family}</h1>
+            <div className="board-frame"><ChessBoard fen={START_FEN} flipped={side === "black"} mini /></div>
+          </> : upNext ? <>
             <p className="eyebrow">{nextIsEarly ? "UP NEXT · EARLY REVIEW" : "UP NEXT"} · {sideName(upNext.family_side)}</p>
-            <h1>{lineTitle(upNext)}</h1>
+            <h1>{upNext.opening_family}</h1>
             <div className="board-frame"><ChessBoard fen={START_FEN} flipped={upNext.family_side === "black"} mini /></div>
           </> : <div className="reel-end"><Check size={28} /><h2>All caught up</h2><p className="muted">Nothing else is due right now.</p></div>}
         </section>

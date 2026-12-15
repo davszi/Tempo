@@ -127,46 +127,66 @@ command = ["sh", "-c", "${TEMPO_APP_PYTHON:-.build/app-env/bin/python} -m unitte
 label = "Home"
 file = "index.html"
 
-# Learning proposal group: pending team confirmation.
+# Learning group: the accepted Learning design (2026-12-09), not built yet.
 [[nav]]
 label = "How does Learning mode work?"
 file = "learning-why.html"
-group = "Learning (proposal)"
+group = "Learning"
 
 [[nav]]
 label = "An opening is a tree"
 file = "learning-opening-tree.html"
-group = "Learning (proposal)"
+group = "Learning"
 
 [[nav]]
 label = "Your repertoire"
 file = "learning-repertoire.html"
-group = "Learning (proposal)"
+group = "Learning"
 
 [[nav]]
 label = "Batching"
 file = "learning-redesign.html"
-group = "Learning (proposal)"
+group = "Learning"
 
 [[nav]]
 label = "How popularity is measured"
 file = "learning-popularity.html"
-group = "Learning (proposal)"
+group = "Learning"
 
 [[nav]]
 label = "Studying a batch"
 file = "learning-study.html"
-group = "Learning (proposal)"
+group = "Learning"
 
 [[nav]]
 label = "When you can start more"
 file = "learning-more.html"
-group = "Learning (proposal)"
+group = "Learning"
 
 [[nav]]
-label = "Repeating (proposal)"
+label = "How does Repeating mode work?"
 file = "repeating-redesign.html"
-group = "The app"
+group = "Repeating"
+
+[[nav]]
+label = "One review"
+file = "repeating-review.html"
+group = "Repeating"
+
+[[nav]]
+label = "Reviewing an opening"
+file = "repeating-session.html"
+group = "Repeating"
+
+[[nav]]
+label = "A line you keep forgetting"
+file = "repeating-relearn.html"
+group = "Repeating"
+
+[[nav]]
+label = "The calendar"
+file = "repeating-calendar.html"
+group = "Repeating"
 
 [[nav]]
 label = "How the app is built"

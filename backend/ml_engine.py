@@ -54,6 +54,10 @@ def mistake_limit(moves):
 # per-move recall, falls to this value.
 TARGET_PASS = 0.9
 
+# Pass chance below which a line counts as likely forgotten: the calendar's forgetting date (Calendar record,
+# section 2). A starting value, not measured.
+FORGET_PASS = 0.6
+
 # Chance that the player's own retry of a missed move is right (session grading record, section
 # 11.7): a starting value, not measured. A second miss on the same move ends the review as Again.
 RETRY_CHANCE = 0.5
@@ -252,6 +256,13 @@ class MLEngine:
         decay = -self.decay
         factor = 0.9 ** (1 / decay) - 1
         return (1 + factor * max(0.0, elapsed_days) / stability) ** decay
+
+    def forgetting_day(self, stability, moves, limit_days=3650):
+        """Whole days after the last review until the pass chance, never reviewed again, is below FORGET_PASS."""
+        for days in range(1, limit_days + 1):
+            if p_pass(self.recall_after(stability, days), moves) < FORGET_PASS:
+                return days
+        return None
 
     def memory(self, state, now):
         """Return (stability in days, chance of recall now), or (None, None) before the first review.

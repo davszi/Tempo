@@ -1,0 +1,304 @@
+{
+ "inputs": {
+  "catalog": "backend/tempo_demo.sqlite",
+  "catalog_sha256": "5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2",
+  "families": 72,
+  "lines": 1962,
+  "learnable_lines": 1243,
+  "masters_cache": "docs/topics/catalog-data/evidence/rebuild-analysis/masters.json",
+  "masters_cache_sha256": "401c21c9c85358dc7a8c6a082d1edafb3eafd9e757c844444a787a31d58051ef",
+  "masters_cache_positions": 2862,
+  "masters_extra_positions": 186
+ },
+ "network": {
+  "fetched": 0,
+  "failed": 0
+ },
+ "counts_per_rule": {
+  "book": 19,
+  "masters": 36,
+  "rival": 17
+ },
+ "counts_per_status": {
+  "AGREE": 17,
+  "NONE": 25,
+  "PARTIAL": 2,
+  "NOT_IN_CATALOG": 11,
+  "DISAGREE": 17
+ },
+ "families_per_flag_kind": {
+  "partial coverage": 6,
+  "cache miss": 34,
+  "tie": 1,
+  "transposition": 6,
+  "stop": 1
+ },
+ "flagged": [
+  {
+   "family_id": 8,
+   "family_name": "Benoni Defense",
+   "rule_used": "book",
+   "main_line_id": 752,
+   "flags": "partial coverage: catalog follows 20 of 21 book plies"
+  },
+  {
+   "family_id": 9,
+   "family_name": "Bird Opening",
+   "rule_used": "masters",
+   "main_line_id": 185,
+   "flags": "cache miss: split at ply 7 decided by a public explorer answer (masters_extra.json) | tie: ply 7, equal master games for ['d1e2', 'g1e2']; took the first by UCI"
+  },
+  {
+   "family_id": 11,
+   "family_name": "Blackmar-Diemer Gambit",
+   "rule_used": "rival",
+   "main_line_id": 2863,
+   "flags": "cache miss: rival split after 9 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 13 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 15 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 16,
+   "family_name": "Bogo-Indian Defense",
+   "rule_used": "masters",
+   "main_line_id": 3559,
+   "flags": "cache miss: split at ply 6 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 17,
+   "family_name": "Caro-Kann Defense",
+   "rule_used": "book",
+   "main_line_id": 1193,
+   "flags": "transposition: line 1193 reaches book ply 19 by another move order | cache miss: split at ply 20 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 18,
+   "family_name": "Catalan Opening",
+   "rule_used": "rival",
+   "main_line_id": 3528,
+   "flags": "cache miss: rival split after 7 plies decided by a public explorer answer (masters_extra.json) | transposition: line 3528 reaches book ply 15 by another move order | stop: walk stopped at line 3528, which other learnable lines continue (1 lines)"
+  },
+  {
+   "family_id": 23,
+   "family_name": "Dutch Defense",
+   "rule_used": "rival",
+   "main_line_id": 799,
+   "flags": "cache miss: rival split after 5 plies decided by a public explorer answer (masters_extra.json) | partial coverage: catalog follows 8 of 9 plies of the winning rival"
+  },
+  {
+   "family_id": 25,
+   "family_name": "English Defense",
+   "rule_used": "masters",
+   "main_line_id": 501,
+   "flags": "cache miss: split at ply 7 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 26,
+   "family_name": "English Opening",
+   "rule_used": "rival",
+   "main_line_id": 362,
+   "flags": "cache miss: rival split after 1 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 3 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 4 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 29,
+   "family_name": "Four Knights Game",
+   "rule_used": "rival",
+   "main_line_id": 2426,
+   "flags": "cache miss: rival split after 6 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 11 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 12 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 13 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 14 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 30,
+   "family_name": "French Defense",
+   "rule_used": "rival",
+   "main_line_id": 1803,
+   "flags": "cache miss: rival split after 4 plies decided by a public explorer answer (masters_extra.json) | cache miss: rival split after 5 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 13 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 14 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 32,
+   "family_name": "Grünfeld Defense",
+   "rule_used": "book",
+   "main_line_id": 3472,
+   "flags": "transposition: line 3472 reaches book ply 25 by another move order"
+  },
+  {
+   "family_id": 34,
+   "family_name": "Indian Defense",
+   "rule_used": "masters",
+   "main_line_id": 666,
+   "flags": "cache miss: split at ply 6 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 8 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 35,
+   "family_name": "Italian Game",
+   "rule_used": "rival",
+   "main_line_id": 2534,
+   "flags": "cache miss: rival split after 8 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 11 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 13 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 39,
+   "family_name": "King's Indian Defense",
+   "rule_used": "book",
+   "main_line_id": 3857,
+   "flags": "cache miss: split at ply 17 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 40,
+   "family_name": "King's Pawn Game",
+   "rule_used": "masters",
+   "main_line_id": 2307,
+   "flags": "cache miss: split at ply 5 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 7 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 46,
+   "family_name": "London System",
+   "rule_used": "masters",
+   "main_line_id": 642,
+   "flags": "cache miss: split at ply 9 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 51,
+   "family_name": "Neo-Grünfeld Defense",
+   "rule_used": "masters",
+   "main_line_id": 3425,
+   "flags": "cache miss: split at ply 5 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 52,
+   "family_name": "Nimzo-Indian Defense",
+   "rule_used": "rival",
+   "main_line_id": 3737,
+   "flags": "cache miss: rival split after 6 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 14 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 16 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 55,
+   "family_name": "Old Indian Defense",
+   "rule_used": "book",
+   "main_line_id": 681,
+   "flags": "transposition: line 681 reaches book ply 9 by another move order"
+  },
+  {
+   "family_id": 57,
+   "family_name": "Petrov's Defense",
+   "rule_used": "book",
+   "main_line_id": 2253,
+   "flags": "cache miss: split at ply 12 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 58,
+   "family_name": "Philidor Defense",
+   "rule_used": "rival",
+   "main_line_id": 2206,
+   "flags": "cache miss: rival split after 5 plies decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 59,
+   "family_name": "Pirc Defense",
+   "rule_used": "rival",
+   "main_line_id": 1084,
+   "flags": "cache miss: split at ply 10 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 61,
+   "family_name": "Ponziani Opening",
+   "rule_used": "book",
+   "main_line_id": 2324,
+   "flags": "partial coverage: catalog follows 9 of 12 book plies"
+  },
+  {
+   "family_id": 63,
+   "family_name": "Pterodactyl Defense",
+   "rule_used": "masters",
+   "main_line_id": 1307,
+   "flags": "cache miss: split at ply 5 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 66,
+   "family_name": "Queen's Indian Defense",
+   "rule_used": "book",
+   "main_line_id": 3606,
+   "flags": "cache miss: split at ply 12 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 67,
+   "family_name": "Queen's Pawn Game",
+   "rule_used": "masters",
+   "main_line_id": 647,
+   "flags": "cache miss: split at ply 5 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 70,
+   "family_name": "Rubinstein Opening",
+   "rule_used": "masters",
+   "main_line_id": 2986,
+   "flags": "cache miss: split at ply 12 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 71,
+   "family_name": "Ruy Lopez",
+   "rule_used": "book",
+   "main_line_id": 2854,
+   "flags": "cache miss: split at ply 18 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 20 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 24 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 72,
+   "family_name": "Réti Opening",
+   "rule_used": "rival",
+   "main_line_id": 276,
+   "flags": "cache miss: rival split after 3 plies decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 73,
+   "family_name": "Scandinavian Defense",
+   "rule_used": "masters",
+   "main_line_id": 918,
+   "flags": "cache miss: split at ply 6 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 8 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 10 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 74,
+   "family_name": "Scotch Game",
+   "rule_used": "rival",
+   "main_line_id": 2366,
+   "flags": "cache miss: rival split after 7 plies decided by a public explorer answer (masters_extra.json) | partial coverage: catalog follows 11 of 15 plies of the winning rival"
+  },
+  {
+   "family_id": 75,
+   "family_name": "Semi-Slav Defense",
+   "rule_used": "book",
+   "main_line_id": 3312,
+   "flags": "transposition: line 3312 reaches book ply 14 by another move order | cache miss: split at ply 16 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 77,
+   "family_name": "Sicilian Defense",
+   "rule_used": "rival",
+   "main_line_id": 1574,
+   "flags": "cache miss: rival split after 9 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 11 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 12 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 14 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 83,
+   "family_name": "Torre Attack",
+   "rule_used": "book",
+   "main_line_id": 626,
+   "flags": "cache miss: split at ply 7 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 87,
+   "family_name": "Vienna Gambit",
+   "rule_used": "masters",
+   "main_line_id": 1915,
+   "flags": "cache miss: split at ply 6 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 7 decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 9 decided by a public explorer answer (masters_extra.json)"
+  },
+  {
+   "family_id": 93,
+   "family_name": "King's Gambit",
+   "rule_used": "rival",
+   "main_line_id": 2143,
+   "flags": "cache miss: rival split after 5 plies decided by a public explorer answer (masters_extra.json) | cache miss: split at ply 11 decided by a public explorer answer (masters_extra.json) | partial coverage: catalog follows 10 of 24 plies of the winning rival"
+  },
+  {
+   "family_id": 94,
+   "family_name": "Queen's Gambit",
+   "rule_used": "rival",
+   "main_line_id": 3230,
+   "flags": "cache miss: rival split after 6 plies decided by a public explorer answer (masters_extra.json) | transposition: line 3230 reaches book ply 17 by another move order | partial coverage: catalog follows 17 of 21 plies of the winning rival"
+  }
+ ]
+}

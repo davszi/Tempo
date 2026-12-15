@@ -76,14 +76,18 @@ implementation facts, not additional accepted product decisions:
   [session grading rule](topics/session-grading/session-grading.md) (`52e9535`).
   Offline model fitting and the synthetic-client simulator live in `ml/tempo_ml/`;
   since `54446db` they train on [per-move recall](topics/move-recall/move-recall.md),
-  which beat line-level recall on synthetic data. Since `fd3fe89` the web and
-  terminal demos load the per-move A1c-pass fit (seed 20261111) from that
-  experiment as `backend/fitted_global.csv`. Since 2026-12-07 the scheduler
+  which beat line-level recall on synthetic data. The web and terminal demos
+  load per-move weights from `backend/fitted_global.csv`: from `fd3fe89`
+  (2026-11-17) to 2026-12-12 the A1c-pass fit (seed 20261111) of that
+  experiment, since 2026-12-12 the refit of the
+  [2026-12-09 experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+  attempt 1 (seed 20261111), fitted under the rule of 2026-12-09
+  ([move recall record, section 7.4](topics/move-recall/move-recall.md#74-which-weights-ship)).
+  Since 2026-12-07 the scheduler
   makes each line due when its pass chance falls to 0.9, at the per-move
   recall `R*(M)` for the moves `M` the player plays in that review
   ([move recall record, section 6.1](topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
-  The browser shows that pass chance; which weights ship stays a team
-  decision. Since 2026-12-09 the backend grades with the
+  The browser shows that pass chance. Since 2026-12-09 the backend grades with the
   [rule for Repeating without hints](topics/session-grading/session-grading.md#3-the-rule)
   (mistake limits 1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
   with a right retry (chance 0.5), so lines come due much sooner. The

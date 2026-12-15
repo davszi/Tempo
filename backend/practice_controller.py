@@ -6,9 +6,14 @@ from threading import Lock
 from time import monotonic
 from uuid import uuid4
 
+from datetime import timedelta
+
 from .catalog_build import case, replay
+from .learning import Learning
 from .ml_controller import MLController
-from .ml_engine import RETRY_CHANCE, TARGET_PASS, MLEngine, mistake_limit, p_pass, player_moves, player_zone
+from .ml_engine import (FORGET_PASS, RETRY_CHANCE, TARGET_PASS, MLEngine, mistake_limit, p_pass, player_moves,
+                        player_zone)
+from .opening_walk import load as load_walk
 from .store import Store, add_event, is_learnable, repertoire_rows, timestamp
 
 
@@ -87,6 +92,8 @@ class Session:
     route: str | None = None   # the stored route's name when the review plays one
     practice: bool = False   # Repeating: a replay from the result screen, never passed to FSRS (grading record, 11.6)
     misses: dict[int, list[str]] = field(default_factory=dict)   # Repeating: wrong attempts by move index
+    start_index: int = 0   # Repeating: where a part-way line of a review session starts (R20)
+    opening: str | None = None   # the opening's name, shown while the line's own name is hidden (R28)
 
 
 class PracticeController:
@@ -99,7 +106,9 @@ class PracticeController:
         self.timer = timer
         self.sessions = {}
         self.ended = {}   # player_id -> (session_id, Session) of the last ended review, for a replay
+        self.queues = {}   # player_id -> the review session of one opening: {family_id, remaining line IDs} (R19, R20)
         self.lock = Lock()
+        self.learning = Learning(store, ml, lambda: self.now())
 
     def list_lines(self):
         return self.store.list_lines()
@@ -137,12 +146,130 @@ class PracticeController:
             # The line's moves M come from the side its last review was played from, as its due date does.
             side = row["reviews"][-1]["side"] if row["reviews"] else row["family_side"]
             moves = player_moves(len(row["moves_uci"].split()), side)
-            lines.append({**row, "stability_days": stability, "recall": recall, "moves": moves,
-                          "mistake_limit": mistake_limit(moves),
-                          "pass_chance": None if recall is None else p_pass(recall, moves)})
+            # Forgetting date (R29): the first day the pass chance, never reviewed again, is below FORGET_PASS.
+            forget_at = None
+            if stability is not None and row["last_reviewed_at"]:
+                days = engine.forgetting_day(stability, moves)
+                if days is not None:
+                    forget_at = timestamp(datetime.fromisoformat(row["last_reviewed_at"]) + timedelta(days=days))
+            lines.append({**row, "to_relearn": bool(row["to_relearn"]), "stability_days": stability,
+                          "recall": recall, "moves": moves, "mistake_limit": mistake_limit(moves),
+                          "pass_chance": None if recall is None else p_pass(recall, moves), "forget_at": forget_at})
         # target_recall is the pass chance every line is due at; the browser shows pass_chance against it.
         return {"now": timestamp(now), "target_recall": TARGET_PASS, "retry_chance": RETRY_CHANCE,
-                "decay": engine.decay, "lines": lines}
+                "forget_pass": FORGET_PASS, "decay": engine.decay, "lines": lines,
+                "suggested_family_id": self._suggested_opening(lines, now)}
+
+    @staticmethod
+    def _due(line, now):
+        return not line["to_relearn"] and datetime.fromisoformat(line["next_review_at"]) <= now
+
+    def _suggested_opening(self, lines, now):
+        """R19: the opening with the most due lines; ties go to the lowest pass chance among its due lines."""
+        due = {}
+        for line in lines:
+            if self._due(line, now):
+                due.setdefault(line["family_id"], []).append(line["pass_chance"] if line["pass_chance"] is not None else 0)
+        if not due:
+            return None
+        return min(due, key=lambda family: (-len(due[family]), min(due[family]), family))
+
+    # ------------------------------------------------------------------ Learning in batches (learning.py)
+
+    def suggest_batch(self, player_id, family_id):
+        return self.learning.suggest_batch(player_id, family_id)
+
+    def check_batch(self, player_id, family_id, items):
+        return self.learning.check_batch(player_id, family_id, items)
+
+    def start_batch(self, player_id, family_id, items):
+        return self.learning.start_batch(player_id, family_id, items)
+
+    def learning_state(self, player_id, time_zone=None):
+        return self.learning.learning_state(player_id, time_zone)
+
+    def study_attempt(self, player_id, batch_id, session_number, step, position, move_index, move_uci,
+                      response_time_ms=None):
+        return self.learning.study_attempt(player_id, batch_id, session_number, step, position, move_index,
+                                           move_uci, response_time_ms)
+
+    def complete_study_session(self, player_id, batch_id, time_zone=None):
+        return self.learning.complete_session(player_id, batch_id, time_zone)
+
+    def relearn_attempt(self, player_id, line_id, step, move_index, move_uci, response_time_ms=None):
+        return self.learning.relearn_attempt(player_id, line_id, step, move_index, move_uci, response_time_ms)
+
+    def complete_relearn(self, player_id, line_id, time_zone=None):
+        return self.learning.complete_relearn(player_id, line_id, time_zone)
+
+    # ------------------------------------------------------------------ Repeating by opening (R19, R20)
+
+    def _review_queue(self, player_id, family_id):
+        """The opening's lines for a review session: due lines, lowest pass chance first, ties by walk order.
+        With nothing due, every learned line of the opening is reviewed early, in the same order."""
+        now = self.now()
+        lines = [line for line in self.repertoire(player_id)["lines"]
+                 if line["family_id"] == family_id and not line["to_relearn"]]
+        if not lines:
+            raise LookupError("You have no lines of this opening to review")
+        due = [line for line in lines if self._due(line, now)] or lines
+        walk = (load_walk().get(family_id) or {}).get("walk", [])
+        rank = {line_id: index for index, line_id in enumerate(walk)}
+        due.sort(key=lambda line: (line["pass_chance"] if line["pass_chance"] is not None else 0,
+                                   rank.get(line["line_id"], len(rank)), line["line_id"]))
+        return [line["line_id"] for line in due]
+
+    def start_review_opening(self, player_id, family_id):
+        """"Review opening": play the opening's due lines one after another, a review session."""
+        queue = self._review_queue(player_id, family_id)
+        with self.lock:
+            self.queues[player_id] = {"family_id": family_id, "remaining": queue[1:], "total": len(queue)}
+            view = self._open_line(player_id, queue[0], "repeating", self._family_side(queue[0]))
+        return {**view, "queue": self._queue_view(player_id)}
+
+    def _family_side(self, line_id):
+        with self.store.transaction() as db:
+            return db.execute(
+                """SELECT f.family_side FROM opening_lines AS o JOIN opening_families AS f USING (family_id)
+                   WHERE o.line_id = ?""", (line_id,)).fetchone()["family_side"]
+
+    def _queue_view(self, player_id):
+        queue = self.queues.get(player_id)
+        if queue is None:
+            return None
+        return {"family_id": queue["family_id"], "remaining": len(queue["remaining"]), "total": queue["total"]}
+
+    def next_in_opening(self, player_id):
+        """The next line of the review session. It starts from the last position it shares with the line
+        just played, at the first shared move that line did not play cleanly or did not reach (R20); the
+        moves before are not replayed and count as recalled."""
+        with self.lock:
+            queue = self.queues.get(player_id)
+            if queue is None or not queue["remaining"]:
+                self.queues.pop(player_id, None)
+                return {"status": "session_done"}
+            line_id = queue["remaining"].pop(0)
+            last = self.ended.get(player_id)
+            view = self._open_line(player_id, line_id, "repeating", self._family_side(line_id))
+            session_id, session = self.sessions[player_id]
+            if last is not None:
+                played = last[1]
+                clean = len(played.moves) if played.move_index >= len(played.moves) else played.move_index
+                if played.misses:
+                    clean = min(clean, min(played.misses))
+                shared = 0
+                while (shared < min(len(played.moves), len(session.moves), clean)
+                       and played.moves[shared] == session.moves[shared]):
+                    shared += 1
+                start = shared
+                own = int(session.side == "black")
+                if session.side != "both" and start % 2 != own:
+                    start += 1   # the app plays the opponent's move from the shared position
+                if own < start < len(session.moves):
+                    session.move_index = session.start_index = start
+                    session.move_started = self.timer()
+                    view = self._view(session_id, session)
+        return {**view, "queue": self._queue_view(player_id)}
 
     def start_review_line(self, player_id, line_id):
         """Review one chosen repertoire line now, from its opening family's side."""
@@ -157,6 +284,12 @@ class PracticeController:
                 ).fetchone()
             if row is None:
                 raise LookupError("This line is not in your repertoire")
+            with self.store.transaction() as db:
+                paused = db.execute("SELECT to_relearn FROM player_lines WHERE player_id = ? AND line_id = ?",
+                                    (player_id, line_id)).fetchone()["to_relearn"]
+            if paused:
+                raise ValueError("This line is under To relearn: relearn it before reviewing it again")
+            self.queues.pop(player_id, None)
             return self._open_line(player_id, line_id, "repeating", row["family_side"])
 
     def abandon_review(self, player_id, session_id):
@@ -221,7 +354,7 @@ class PracticeController:
     def _open_line(self, player_id, line_id, mode, side=None):
         with self.store.transaction() as db:
             line = db.execute(
-                """SELECT o.name, o.moves_uci, f.family_side FROM opening_lines AS o
+                """SELECT o.name, o.moves_uci, f.family_side, f.name AS opening FROM opening_lines AS o
                    JOIN opening_families AS f USING (family_id) WHERE o.line_id = ?""",
                 (line_id,),
             ).fetchone()
@@ -244,7 +377,7 @@ class PracticeController:
 
         session_id = uuid4().hex
         session = Session(player_id, line_id, mode, line["name"], tuple(line["moves_uci"].split()),
-                          family_side=line["family_side"], order=order)
+                          family_side=line["family_side"], order=order, opening=line["opening"])
         if side is not None:
             self._choose_side(session, side)
         elif mode == "learning":
@@ -291,7 +424,10 @@ class PracticeController:
             "status": status,
             "session_id": session_id,
             "line_id": session.line_id,
-            "name": session.name,
+            # A review shows the opening's name only; the line's name would tell which branch comes next (R28).
+            "name": session.name if session.mode != "repeating" or complete else None,
+            "opening": session.opening,
+            "start_index": session.start_index,
             "mode": session.mode,
             "side": session.side,
             "available_sides": PracticeController._available_sides(session),

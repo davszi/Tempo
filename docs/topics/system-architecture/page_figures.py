@@ -285,26 +285,27 @@ def face3_narrow():
 
 # ------------------------------------------------------------------ face 4: weights
 def face4_wide():
-    s = Svg(1000, 440, "Left, offline: simulated players with seed 20261111 are fitted with arm A1c-pass into a parameter file. A commit "
+    s = Svg(1000, 440, "Left, offline: simulated players with seed 20261111, graded by the rule of 2026-12-09, are fitted with the per-move pass arm "
+            "into a parameter file (the refit of the 2026-12-09 experiment). Commit d64931c (2026-12-12) "
             "copies its 21 values into backend/fitted_global.csv. Right, at app start: the loader checks columns w0 to w20 in order, one "
             "complete row, finite numbers, and that Py-FSRS keeps them unchanged, then builds one Scheduler with no learning steps. "
             "Each review is scheduled by a copy of it whose target is R*(M), the per-move recall at which a line of M player moves has a "
             "0.9 pass chance, and updates the player's card, stored as JSON in player_lines. Since 2026-12-07 the scheduler matches the "
-            "per-move weights; which weights ship is a team decision.")
+            "per-move weights. Until 2026-12-12 the file held the A1c-pass fit of 2026-11-16, copied in fd3fe89.")
     # offline region
     s.rect(0, 30, 300, 300, "sa-region is-held", rx=12)
     s.text(16, 20, "OFFLINE  ml/tempo_ml", 17, "sa-cap is-alt")
     s.text(20, 72, "Simulated players", 20, "sa-t")
     s.text(20, 98, "seed 20261111", 17, "sa-m")
     s.line([(60, 112), (60, 146)], "sa-a is-alt", hs=8)
-    s.text(20, 176, "Fit, arm A1c-pass", 20, "sa-t")
-    s.text(20, 202, "per-move recall", 17, "sa-s")
+    s.text(20, 176, "Refit of 2026-12-09", 20, "sa-t")
+    s.text(20, 202, "pass arm, per-move recall", 17, "sa-s")
     s.line([(60, 216), (60, 250)], "sa-a is-alt", hs=8)
     s.text(20, 280, "fsrs6_general_", 17, "sa-m")
     s.text(20, 302, "parameters.json", 17, "sa-m")
     # gate
     s.add('<path class="sa-gate" d="M330 30V330"/>')
-    s.text(345, 52, "COMMIT fd3fe89", 17, "sa-cap is-alt")
+    s.text(345, 52, "COMMIT d64931c", 17, "sa-cap is-alt")
     s.text(345, 76, "copies by hand", 17, "sa-s")
     # 21 cells strip
     cw = 30
@@ -332,22 +333,22 @@ def face4_wide():
     s.text(660, 344, "in player_lines.fsrs_state", 17, "sa-m")
     # limit
     s.add('<path class="sa-rule" d="M0 372H1000"/>')
-    s.text(0, 402, "STILL OPEN", 17, "sa-cap is-warm")
-    s.text(130, 402, "Scheduler and per-move weights match since 2026-12-07; the team picks the weights.", 18, "sa-s", maxw=870)
+    s.text(0, 402, "LIMIT", 17, "sa-cap is-warm")
+    s.text(130, 402, "Simulated players only; until 2026-12-12 the file held the A1c-pass fit (fd3fe89).", 18, "sa-s", maxw=870)
     s.text(130, 428, "Updating the weights is a manual commit; the app never reads experiment output.", 18, "sa-s", maxw=870)
     save("face4-wide", s)
 
 def face4_narrow():
-    s = Svg(320, 560, "Vertical: offline fit with seed 20261111, arm A1c-pass; a commit copies 21 values into backend/fitted_global.csv; "
+    s = Svg(320, 560, "Vertical: offline refit of 2026-12-09 with seed 20261111, pass arm; a commit of 2026-12-12 copies 21 values into backend/fitted_global.csv; "
             "the loader checks them; one Scheduler with no learning steps; each review is scheduled by a copy at target R*(M) and stores a new card JSON. "
-            "Still open: which weights ship.")
+            "Limit: fitted on simulated players only.")
     s.rect(0, 0, 320, 120, "sa-region is-held", rx=10)
     s.text(14, 24, "OFFLINE  ml/tempo_ml", 13, "sa-cap is-alt")
     s.text(14, 50, "Simulated players, seed 20261111", 14, "sa-t", maxw=292)
-    s.text(14, 74, "Fit, arm A1c-pass, per-move recall", 14, "sa-s", maxw=292)
+    s.text(14, 74, "Refit of 2026-12-09, pass arm", 14, "sa-s", maxw=292)
     s.text(14, 98, "fsrs6_general_parameters.json", 13, "sa-m", maxw=292)
     s.line([(160, 120), (160, 150)], "sa-a is-alt", hs=7)
-    s.text(172, 140, "commit fd3fe89", 13, "sa-m is-alt")
+    s.text(150, 140, "commit d64931c", 13, "sa-m is-alt", anchor="end")
     for i in range(21):
         x = 14 + (i % 7) * 42
         y = 160 + (i // 7) * 26
@@ -363,8 +364,8 @@ def face4_narrow():
     s.rect(0, 436, 320, 64, "sa-node is-key", rx=10)
     s.text(14, 462, "One Scheduler, no learning steps", 16, "sa-t is-key", maxw=300)
     s.text(14, 486, "each review: a copy at target R*(M)", 14, "sa-s", maxw=300)
-    s.text(0, 526, "STILL OPEN", 12, "sa-cap is-warm")
-    s.text(0, 548, "which weights ship, a team decision", 14, "sa-s", maxw=320)
+    s.text(0, 526, "LIMIT", 12, "sa-cap is-warm")
+    s.text(0, 548, "fitted on simulated players only", 14, "sa-s", maxw=320)
     save("face4-narrow", s)
 
 # ------------------------------------------------------------------ face 5: which player
@@ -654,12 +655,13 @@ def fig_threads():
     save("fig-threads", s)
 
 def fig_weights():
-    s = Svg(1000, 330, "From experiment to card: the offline fit writes a parameter file; commit fd3fe89 copied its 21 values into backend/fitted_global.csv; "
+    s = Svg(1000, 330, "From experiment to card: the offline fit writes a parameter file; a commit of 2026-12-12 copied the 21 values of the 2026-12-09 refit "
+            "into backend/fitted_global.csv (commit fd3fe89 had copied the A1c-pass fit); "
             "web.main, hosting.hosted_app and the terminal demo pass that file to MLEngine.from_weights_file, which checks it and builds one Scheduler; "
             "each review reads the player's card JSON, calls review_card on a copy of the Scheduler at target R*(M) and writes the new card back.")
     cols = [
-        (0, 190, "OFFLINE", "is-alt", ["move-recall run", "seed 20261111", "arm A1c-pass"], "sa-region is-held"),
-        (230, 190, "IN GIT", "is-alt", ["fitted_global.csv", "one row, w0 to w20", "copied in fd3fe89"], "sa-node"),
+        (0, 190, "OFFLINE", "is-alt", ["2026-12-09 refit", "seed 20261111", "pass arm"], "sa-region is-held"),
+        (230, 190, "IN GIT", "is-alt", ["fitted_global.csv", "one row, w0 to w20", "copied 2026-12-12"], "sa-node"),
         (460, 250, "AT START", "is-key", ["from_weights_file", "checks the file, then", "builds one Scheduler"], "sa-node is-key"),
         (750, 250, "EVERY REVIEW", "is-key", ["card from player_lines", "review_card at R*(M)", "new card JSON back"], "sa-node"),
     ]

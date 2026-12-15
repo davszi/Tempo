@@ -1,3 +1,4 @@
+import { LearningLoop } from "./LearningCharts";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDownWideNarrow, LockKeyhole, Search, SlidersHorizontal } from "lucide-react";
 import { learningSideKey, useApp, type LearningSide } from "../lib/app";
@@ -68,7 +69,8 @@ export function LearnPage() {
 
   return <>
     <header className="page-head"><p className="eyebrow">LEARNING MODE</p><h1>Build your repertoire.</h1>
-      <p className="lead">Every opening family in the TEMPO library. Open one to see all of its variations, pick a line, and follow the arrows on the board.</p></header>
+      <p className="lead">Pick an opening, then learn it a batch at a time: about 15 new moves of yours, studied on three days, then kept by Repeating.</p></header>
+    <details className="loop-details"><summary>How Learning works</summary><LearningLoop /></details>
     <div className="controls">
       <label className="search"><Search size={18} /><span className="sr">Search openings</span>
         <input type="search" placeholder="Search openings, variations or ECO codes" value={query} onChange={(event) => setQuery(event.target.value)} autoComplete="off" /></label>
