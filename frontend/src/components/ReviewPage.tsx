@@ -30,7 +30,7 @@ export function ReviewPage() {
   const shown = groups.slice(0, 6), later = groups.slice(6);
   const rest = later.reduce((sum, group) => sum + group.lines.length, 0);
   const when = (day: number) => { const days = dayDiff(day, now); return days <= 0 ? "Later today" : days === 1 ? "Tomorrow" : `In ${days} days`; };
-  // One row per opening: a review is of the whole opening (R19). Its lines are listed by name under it.
+  // One row per opening: a review is of the whole opening (R19). Its lines show in its tree (the Tree button).
   // The suggested opening comes first, then the one with the most lines.
   const lineRows = (items: RepertoireLine[]) => {
     const openings: RepertoireLine[][] = [];
@@ -66,7 +66,7 @@ export function ReviewPage() {
 }
 
 /** An opening in the review list: how many of its lines come up, the weakest one's chance to pass,
- *  Review, which plays the opening's lines in turn (R19, R20), and those lines by name, weakest first. */
+ *  Review, which plays the opening's lines in turn (R19, R20), and Tree, which shows them in the opening's tree. */
 function OpeningRow({ lines }: { lines: RepertoireLine[] }) {
   const { now, startReviewOpening } = useApp();
   const [tree, setTree] = useState(false);
@@ -75,17 +75,15 @@ function OpeningRow({ lines }: { lines: RepertoireLine[] }) {
   const order = [...lines].sort((a, b) => (a.pass_chance ?? 0) - (b.pass_chance ?? 0));
   const weakest = order[0];
   const soonest = [...lines].sort((a, b) => dueAt(a) - dueAt(b))[0];
-  return <div className="mem-row"><SideDot side={first.family_side} />
+  return <div className="mem-row opening-row"><SideDot side={first.family_side} />
     <span><b>{first.opening_family}</b><small>{sideName(first.family_side)} · {plural(lines.length, "line")}{due ? " due" : ""}</small></span>
     <span className="mem-meter"><Meter line={weakest} /><small className="muted">{lines.length > 1 && weakest.pass_chance != null ? `Weakest line ${Math.round(weakest.pass_chance * 100)}% to pass` : passText(weakest)}</small></span>
     <DueChip line={soonest} />
     <span className="or-actions">
       <button className={`btn sm ${tree ? "primary" : "ghost"}`} aria-expanded={tree} onClick={() => setTree(!tree)}><ListTree size={14} /> Tree</button>
       <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button></span>
-    <ul className="or-lines">{order.map((line) => <li key={line.line_id}><LineTitle line={line} />
-      {line.pass_chance != null && <small>{Math.round(line.pass_chance * 100)}%</small>}</li>)}</ul>
     {tree && <div className="or-tree">
       <div className="lb-legend"><span className="ot-batch"><i />{due ? "Due now" : "Up for review"}</span><span className="ot-learned"><i />Learned</span><span className="ot-relearn"><i />To relearn</span><span className="ot-study"><i />In study</span></div>
-      <FamilyTree familyId={first.family_id} mark={lines.map((line) => line.line_id)} label={`The lines of the ${first.opening_family}, with the ones up for review marked`} />
+      <FamilyTree familyId={first.family_id} mark={lines.map((line) => line.line_id)} markLabel={due ? "Due now" : "Up for review"} label={`The lines of the ${first.opening_family}, with the ones up for review marked`} />
     </div>}</div>;
 }

@@ -238,7 +238,7 @@ export function StudyPage({ arg }: { arg: string }) {
         {family.lines[0] && <div className="card study-tree">
           <h3 style={{ margin: "0 0 4px" }}>Where this line is</h3>
           <div className="lb-legend"><span className="ot-batch"><i />This line</span><span className="ot-study"><i />In study</span><span className="ot-learned"><i />Learned</span></div>
-          <FamilyTree familyId={family.lines[0].family_id} mark={task.line_id != null ? [task.line_id] : []} current={task.line_id}
+          <FamilyTree familyId={family.lines[0].family_id} mark={task.line_id != null ? [task.line_id] : []} markLabel="This line" current={task.line_id}
             label={`The lines of the ${family.name}, with the line you are playing marked`} />
         </div>}
       </div>

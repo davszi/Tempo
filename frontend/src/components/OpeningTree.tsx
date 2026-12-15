@@ -6,7 +6,7 @@ import { isOwnPly } from "../lib/study";
 /** How a line shows on the tree (Opening tree and Repertoire records): learned with its pass chance, to relearn,
  * in study, in the batch being prepared (with its walk step), an own move not kept (rule 1), or a later batch. */
 export type LineKind = "learned" | "relearn" | "study" | "batch" | "greyed" | "later";
-export type LineState = { kind: LineKind; pass?: number | null; step?: number };
+export type LineState = { kind: LineKind; pass?: number | null; step?: number; /** Replaces the kind's usual label. */ note?: string };
 export const lineKindLabel: Record<LineKind, string> = {
   learned: "Learned", relearn: "To relearn", study: "In study", batch: "In this batch",
   greyed: "Your move not kept here", later: "A later batch",
@@ -143,7 +143,7 @@ export function OpeningTree({ lines, walk, side, state, picked, onPick, label, h
         <button type="button" className={`otl-row k-${info.kind} e-${status(leaf.id)} ${picked === line.line_id ? "on" : ""}`} disabled={!onPick}
           onClick={() => onPick?.(line.line_id)} style={{ paddingLeft: 10 + Math.min(leaf.depth, 6) * 7 }}>
           <i className={`otl-dot k-${info.kind} p-${passTone(info.pass)}`} aria-hidden="true" />
-          <span className="otl-name"><b>{lineLabel(line)}</b><small>{hideMoves ? "" : `${where} · `}{lineKindLabel[info.kind]}</small></span>
+          <span className="otl-name"><b>{lineLabel(line)}</b><small>{hideMoves ? "" : `${where} · `}{info.note ?? lineKindLabel[info.kind]}</small></span>
           {info.step != null && <em className="otl-step">{info.step}</em>}
           {info.pass != null && <em className={`otl-pass p-${passTone(info.pass)}`}>{Math.round(info.pass * 100)}%</em>}
         </button></li>;
@@ -200,7 +200,7 @@ function RailTree({ lines, walk, state, picked, onPick, label, hideMoves }: {
       return <button key={row.line.line_id} type="button" disabled={!onPick}
         className={`ot-label ot-${info.kind} ${picked === row.line.line_id ? "on" : ""}`}
         style={{ top: y(index) - ROW / 2 + 2, left: x(row.end) + 12, height: ROW - 4 }}
-        title={`${row.line.name} · ${lineKindLabel[info.kind]}${row.split && !hideMoves ? ` · leaves the line above at ${row.split}` : ""}`}
+        title={`${row.line.name} · ${info.note ?? lineKindLabel[info.kind]}${row.split && !hideMoves ? ` · leaves the line above at ${row.split}` : ""}`}
         onClick={() => onPick?.(row.line.line_id)}>
         {info.step != null && <em>{info.step}</em>}
         <span>{lineLabel(row.line)}</span>
