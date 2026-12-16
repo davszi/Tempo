@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-16 Revert the default batch walk to basic depth-first search without master counts
+
+At the owner's direction, reverted the 2026-12-09 `"Most-played first"` master-count sorting in the default batching suggesting algorithm back to basic pre-order depth-first search in catalog order after the main line, leaving the optional 5%-threshold popularity setting unchanged:
+
+- Updated `backend/opening_walk.py` (`family_walk`), regenerated `backend/opening_walk.json` (72 openings, 1,243 lines), and updated the walk assertions in `backend/tests/test_learning_batches.py`.
+- Updated [Batching record](topics/learning-redesign/learning-redesign.md) (sections 6, 10, and 12), `docs/topics/learning-redesign/learning_figures.py`, [Batching](topics/learning-redesign/index.md), [Studying a batch](topics/learning-study/index.md), and [Your repertoire](topics/learning-repertoire/index.md) figures.
+
+Checks: `python -m backend.opening_walk`, `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas). `backend/tests/test_learning_batches.py` was not run locally because `.venv` lacks `python-chess`. Commit hash assigned by the landing commit.
+
 ## 2026-12-16 Revise Learning pages, soften 4-day and one-move limits, and merge popularity into Batching
 
 At the owner's direction, revised the Learning documentation records and pages:

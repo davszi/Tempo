@@ -122,27 +122,22 @@ worked examples are computed (section 12).
 
 R8, default (Bogdan, 2026-12-07: "start with the main line and basic depth
 first search, to keep it simple for now, leave the popularity version as an
-option for the user"):
+option for the user"; confirmed 2026-12-16 to revert the 2026-12-09
+master-count sorting back to basic depth-first search):
 
 - Batch 1 starts with the opening's main line (section 5), to the end of its
   line. A main line with more than `BATCH_CAP` new own moves is split over
   batches.
-- Then candidates are taken in the order of a pre-order depth-first walk of
-  the opening's tree from the main line: after a branch is finished, the walk
-  goes back to the nearest opponent turn with an uncovered move. Children of
-  one position are walked with the main line's move first; then, at a split
-  where the opponent chooses, the reply masters play most is walked first
-  (2026-12-09, "Most-played first"). The counts are the masters per-move
-  counts the main-line rule uses (section 5): the masters cache of the catalog
-  rebuild (`docs/topics/catalog-data/evidence/rebuild-analysis/masters.json`)
-  plus the positions fetched from the public Lichess masters explorer for the main-line evidence and, for every split
-  of the worked examples where the cache misses a catalog move, by `main_lines.py --fetch-splits`
-  (`evidence/main-lines/masters_extra.json`, 2026-12-09). Where no count exists for a reply, catalog order decides.
+- Then candidates are taken in the order of a basic pre-order depth-first walk
+  of the opening's tree from the main line: after a branch is finished, the
+  walk goes back to the nearest opponent turn with an uncovered move. Children
+  of one position are walked with the main line's move first, then in catalog
+  order (lowest `line_id` through the move), without using master game counts.
 - Every batch, batch 1 included, is filled in this order up to about
   `BATCH_CAP` new own moves; when the next candidate would go over, the
   suggestion stops there (suggested, not agreed; section 11).
-- The walk needs no W1 counts: it uses only the masters counts above, which
-  exist today.
+- The walk needs no external game counts at all (neither W1 counts nor master
+  game counts); it works from the catalog's lines alone.
 
 Each new line leaves from moves just learned or in the batch, so rule 3 holds
 along the walk.
@@ -210,6 +205,7 @@ every order the player can change the batch within the rules.
 | 2026-12-10 | the project member (Git author Priyaaaanshu) | "Own line" | A learned joining branch is reviewed in Repeating as its own short line, the moves up to the join | One more short line in daily reviews |
 | 2026-12-09 | the project member (Git author Priyaaaanshu) | "Teach the joining branch" | An opponent move that reaches a known or batched board by another move order is taught as a short joining branch: only the new own moves up to the join count | The team must build branches that are not catalog lines; W2's batch builder needs board matching |
 | 2026-12-09 | Priyaaaanshu (team member) | "Book, then masters" | Main-line rule of section 5 | References are Wikipedia and Lichess opening names, not MCO, NCO or ECO themselves; the book line can differ from what is played most today (Caro-Kann: book Classical, Advance most played); a book line can run past the catalog (Alekhine) |
+| 2026-12-16 | Bogdan (owner) | "in the default batching suggesting algotithm we are gonna go back to the previous one , so basic depth first search one , without the taking into account the popularity at grand master level.Also the optional setting with the 5% stays the same" | Revert the 2026-12-09 master-count sorting in the default walk back to basic depth-first search (catalog order after the main line); keep the 5%-threshold popularity option unchanged | Catalog order can still walk a rare sibling branch before a common one |
 
 ## 11. Open items
 
@@ -226,16 +222,15 @@ with hundreds of lines stays readable (R10); the daily review load of a batch
 
 ## 12. Worked examples
 
-Computed on 2026-12-09 from the rebuilt catalog (`backend/tempo_demo.sqlite`,
-read only) with the rules of sections 3 to 6, `BATCH_CAP` 15, main lines from
-[`main_lines.csv`](evidence/main-lines/main_lines.csv), masters counts from
-the sources named in section 6, and one choice this record leaves open:
-stopping (not skipping) at the first candidate that goes over (section 11). Every White
-split of both openings' learnable lines has a masters count, so catalog order
-decides none of the splits below. The page's figures compute these numbers
-with [`learning_figures.py`](learning_figures.py) (`check_walks` asserts
-them). Each later batch starts with the candidate that stopped the one before.
-These are design arithmetic on catalog data, not measurements.
+Computed from the rebuilt catalog (`backend/tempo_demo.sqlite`, read only)
+with the rules of sections 3 to 6 (updated 2026-12-16 to basic depth-first
+search in catalog order, without master game counts), `BATCH_CAP` 15, main
+lines from [`main_lines.csv`](evidence/main-lines/main_lines.csv), and one
+choice this record leaves open: stopping (not skipping) at the first candidate
+that goes over (section 11). The page's figures compute these numbers with
+[`learning_figures.py`](learning_figures.py) (`check_walks` asserts them).
+Each later batch starts with the candidate that stopped the one before. These
+are design arithmetic on catalog data, not measurements.
 
 **Alekhine Defense** (Black; main line 1005, Modern Variation, Flohr
 Variation, `1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.Be2 c6`).
@@ -244,31 +239,23 @@ Variation, `1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.Be2 c6`).
 |---|---|---|
 | 1 | 1005 Modern, Flohr (main line) | 5 |
 | 2 | 1008 Modern, Vitolins Attack (`5.c4`) | 1 |
-| – | 1000 Keres, 1001 Larsen, 1002 Larsen-Haakert, 1003 Schmid | not kept: rule 1, they play another 4th move where batch 1 has `4...Bg4` |
-| 3 | 986 Exchange, Voronezh (`4.c4 Nb6 5.exd6 cxd6 6.Nc3 g6 7.Be3`) | 5 |
-| 4 | 985 Exchange, Karpov (`7.h3`) | 4 |
-| | **Batch 1** | **5 + 1 + 5 + 4 = 15** |
+| – | 1000 Keres, 1001 Larsen, 1002 Larsen-Haakert, 1003 Schmid | skipped in default suggestion: they play another 4th move where batch 1 suggests `4...Bg4` |
+| 3 | 985 Exchange, Karpov (`4.c4 Nb6 5.exd6 cxd6 6.Nc3 g6 7.h3`) | 7 |
+| 4 | 986 Exchange, Voronezh (`7.Be3`) | 2 |
+| | **Batch 1** | **5 + 1 + 7 + 2 = 15** |
 
-- The Karpov adds 4, not 5: its own moves up to `6...g6` are the Voronezh's;
-  `7...Bg7` counts again because after `7.h3` it is played on another board
-  than after `7.Be3`.
+- The Voronezh adds 2, not 5: its own moves up to `6...g6` are already in the
+  Karpov; `7...Bg7` counts again because after `7.Be3` it is played on another
+  board than after `7.h3`.
 - The next candidate in walk order is the Cambridge Gambit (988,
   `4.c4 Nb6 5.f4 g5`, 1 new own move): 15 + 1 = 16 would go over, so the
   suggestion stops at 15. Adding it anyway makes 16 of 15, with the warning
   of section 4.
 - Batch 2: 988 Cambridge Gambit 1, 996 Alekhine Gambit 1 (`4.c4 Nb6 5.Nf3
   Bg4`; it ends on the Vitolins Attack's final board), 958 Hunt, Matsukevich
-  Gambit 4, 959 Hunt, Mikenas Gambit 3, 960 Kmoch 3 = 12 (the next, 971
-  Spielmann Gambit, 4, would make 16). Batch 3: 971 Spielmann Gambit 4, 970
-  Scandinavian, Myers Gambit 3 = 7. The other Four Pawns lines (989, 990,
-  991, 993, 994) are not kept: rule 1, they play another 5th move where batch
-  2 has `5...g5`.
-- Masters counts at the White splits the walk passes (games): after
-  `2...Nd5` `3.d4` 15,505, `3.c4` 1,754, `3.Bc4` 99; after `3...d6`
-  `4.Nf3` 9,867, `4.c4` 4,596; after `4...Bg4` `5.Be2` 3,196, `5.c4` 47;
-  after `4.c4 Nb6` `5.exd6` 4,034, `5.f4` 1,497, `5.Nf3` 125; after
-  `6...g6` `7.Be3` 1,148, `7.h3` 205; after `1...Nf6` `2.e5` 18,573,
-  `2.Nc3` 2,753.
+  Gambit 4, 959 Hunt, Mikenas Gambit 3, 960 Kmoch 3 = 12 (the next, 970
+  Scandinavian, Myers Gambit, 4, would make 16). Batch 3: 970 Scandinavian,
+  Myers Gambit 4, 971 Spielmann Gambit 3 = 7.
 
 **Caro-Kann Defense** (Black; main line 1193, Classical Variation, Lobron
 System, through `3.Nd2 dxe4 4.Nxe4 Bf5`).
@@ -276,33 +263,23 @@ System, through `3.Nd2 dxe4 4.Nxe4 Bf5`).
 | Batch | Candidates in walk order (new own moves) | Total |
 |---|---|---|
 | 1 | 1193 Classical, Lobron System, main line (12); 1191 Martian Gambit, `5.Ng5` (2) | 14 |
-| 2 | 1128 Advance, Van der Wiel Attack, `3.e5 Bf5 4.Nc3` (4); 1130 Advance, Short, `4.c3` (2); joining branch `3.Nc3 dxe4 4.Nxe4` (1); 1154 Panov Attack, Modern Defense, Mieses Line (4); 1152 Panov Attack, Modern Defense, Carlsbad Line (1); 1147 Exchange, Rubinstein (2) | 14 |
-| 3 | 1145 Exchange (2); 1135 Maróczy Gambit, `3.f3` (3); 1138 Mieses Attack, Landau Gambit, `3.Bd3` (3); 1141 Ulysses Gambit, `3.Nf3` (7) | 15 |
-| 4 | 1103 Hector Gambit, `2.Nc3` (4); 1109 Scorpion-Horus Gambit (3); 1100 Endgame, `2.Nf3` (5) | 12 |
-| 5 | 1095 Apocalypse Attack (6); 1093 Accelerated Panov Attack, Pseudo-Scandinavian, `2.c4` (9) | 15 |
-| 6 | joining branch `2.c4 d5 3.cxd5 cxd5 4.exd5` (1); 1097 Breyer, Stein Attack, `2.d3` (6); 1105 Hillbilly Attack, Schaeffer Gambit, `2.Bc4` (8) | 15 |
+| 2 | 1128 Advance, Van der Wiel Attack, `3.e5 Bf5 4.Nc3` (4); 1130 Advance, Short, `4.c3` (2); 1135 Maróczy Gambit, `3.f3` (3); 1138 Mieses Attack, Landau Gambit, `3.Bd3` (3) | 12 |
+| 3 | 1141 Ulysses Gambit, `3.Nf3` (7); 1145 Exchange, `3.exd5` (3); 1147 Exchange, Rubinstein (2); 1152 Panov Attack, Modern Defense, Carlsbad Line (3) | 15 |
+| 4 | 1154 Panov Attack, Modern Defense, Mieses Line (1); joining branch `3.Nc3 dxe4 4.Nxe4` (1); 1093 Accelerated Panov Attack, Pseudo-Scandinavian, `2.c4` (9); joining branch `2.c4 d5 3.cxd5 cxd5 4.exd5` (1) | 12 |
+| 5 | 1095 Apocalypse Attack, `2.Nf3` (6); 1100 Endgame (5) | 11 |
+| 6 | 1097 Breyer, Stein Attack, `2.d3` (6); 1103 Hector Gambit, `2.Nc3` (4); 1109 Scorpion-Horus Gambit (3) | 13 |
+| 7 | 1105 Hillbilly Attack, Schaeffer Gambit, `2.Bc4` (8) | 8 |
 
 - Batch 1 stops at 14: the next candidate, 1128 (4 new own moves), would
   make 18.
-- Masters counts after `1.e4 c6`: `2.d4` 89,940, `2.Nc3` 8,182, `2.Nf3`
-  5,598, `2.c4` 4,408, `2.d3` 2,710, `2.Bc4` 21 games. After `2.d4 d5`:
-  `3.e5` 34,936, `3.Nc3` 20,890, `3.exd5` 17,742, `3.Nd2` 11,940, `3.f3`
-  2,639, `3.Bd3` 28, `3.Nf3` 6. So the walk takes White's third moves as
-  `3.Nd2` (main line), `3.e5`, `3.Nc3`, `3.exd5`, `3.f3`, `3.Bd3`, `3.Nf3`,
-  and White's second moves as `2.d4` (main line), `2.Nc3`, `2.Nf3`, `2.c4`,
-  `2.d3`, `2.Bc4`.
+- In basic depth-first catalog order, the walk takes White's third moves as
+  `3.Nd2` (main line), `3.e5`, `3.f3`, `3.Bd3`, `3.Nf3`, `3.exd5`, `3.Nc3`,
+  and White's second moves as `2.d4` (main line), `2.c4`, `2.Nf3`, `2.d3`,
+  `2.Nc3`, `2.Bc4`.
 - With the joining branch (section 3), `3.Nc3 dxe4 4.Nxe4` costs 1 new own
-  move (`3...dxe4`) and comes second of White's six other third moves, after
-  the branch of `3.e5`, in batch 2. The four catalog lines through `3.Nc3`
-  (1167, 1175, 1177, 1183) are not kept, and neither are the main-line-board
-  alternatives `4...h6` (1178) and `4...Nd7` (1180, 1182, 1185, 1186).
-- The second joining branch, `2.c4 d5 3.cxd5 cxd5 4.exd5` (1 new own move,
-  `3...cxd5`), reaches the board of 1093 after `3.exd5 cxd5 4.cxd5`, where
-  1093 plays `4...Qxd5`; 1094 Van Weersel Attack plays `4...Nf6` there and is
-  not kept.
-- Other lines not kept (rule 1): 1194 Classical, Seirawan; 1129 Advance, Van
-  der Wiel Attack, Dreyev Defense; 1153, 1155, 1156, 1158, 1159, 1162, 1163
-  (Panov lines after `3.exd5`); 1116, 1117 (Two Knights Attack, Mindeno).
+  move (`3...dxe4`) and comes last of White's six other third moves, in batch 4.
+  The second joining branch, `2.c4 d5 3.cxd5 cxd5 4.exd5` (1 new own move,
+  `3...cxd5`), reaches the board of 1093 after `3.exd5 cxd5 4.cxd5`.
 
 **Ruy Lopez** (White; main line 2854, Closed, Chigorin Defense, Panov
 System; 86 learnable lines), recomputed on 2026-12-10 the same way.

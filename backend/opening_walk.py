@@ -1,15 +1,15 @@
 """Each opening's main line and the default walk order of its lines (Batching record, sections 5 and 6).
 
 The walk is fixed for an opening: batch 1 starts with the main line, then the lines come in the order of a
-pre-order depth-first walk of the opening's tree. Children of a position are walked with the main line's move
-first; at a split where the opponent chooses, the reply masters play most comes next; where no count exists,
-catalog order decides (the line ID of the first line through the move).
+basic pre-order depth-first walk of the opening's tree. Children of a position are walked with the main
+line's move first, then in catalog order (the line ID of the first line through the move), without using
+master game counts.
 
 The app reads the result from `opening_walk.json`, built from the catalog and the main-line evidence with
 
     python -m backend.opening_walk
 
-so the app needs neither the evidence files nor the masters counts at run time. This is the same walk as
+so the app needs neither the evidence files nor any external counts at run time. This is the same walk as
 `docs/topics/learning-redesign/learning_figures.py` (Opening.order and Opening.walk), whose asserts check the
 record's worked examples.
 """
@@ -51,10 +51,11 @@ class _Masters:
         return None
 
 
-def family_walk(lines, main_line_id, side, masters):
-    """The walk order of one opening's learnable lines: the main line first, then depth first.
+def family_walk(lines, main_line_id, side=None, masters=None):
+    """The walk order of one opening's learnable lines: the main line first, then basic depth first.
 
-    `lines` maps line ID to its UCI moves; `side` is "white" or "black".
+    `lines` maps line ID to its UCI moves. Sibling moves after the main line's move follow catalog order
+    (lowest line ID through the move), without master game counts.
     """
     kids, first, ends = {}, {}, {}
     for line_id in sorted(lines):
@@ -67,14 +68,11 @@ def family_walk(lines, main_line_id, side, masters):
             first.setdefault(prefix + (move,), line_id)
         ends.setdefault(tuple(moves), []).append(line_id)
     main = lines[main_line_id]
-    own_first = 0 if side == "white" else 1
 
     def order(prefix):
         children = kids.get(prefix, [])
         main_move = main[len(prefix)] if tuple(main[:len(prefix)]) == prefix and len(prefix) < len(main) else None
-        own_turn = len(prefix) % 2 == own_first
-        counts = (None if own_turn else masters.counts(prefix, children)) or {}
-        return sorted(children, key=lambda move: (move != main_move, -counts.get(move, -1), first[prefix + (move,)]))
+        return sorted(children, key=lambda move: (move != main_move, first[prefix + (move,)]))
 
     walk = []
 
@@ -89,7 +87,6 @@ def family_walk(lines, main_line_id, side, masters):
 
 
 def build(catalog=CATALOG, out=WALK_FILE):
-    masters = _Masters(_counts_file(MASTERS_CACHE), _counts_file(MASTERS_EXTRA))
     with open(EVIDENCE / "main_lines.csv", encoding="utf-8", newline="") as handle:
         main_lines = {int(row["family_id"]): int(row["main_line_id"]) for row in csv.DictReader(handle)}
     db = sqlite3.connect(f"file:{catalog}?mode=ro", uri=True)
@@ -102,7 +99,7 @@ def build(catalog=CATALOG, out=WALK_FILE):
         main = main_lines.get(family_id)
         if main not in lines:
             raise ValueError(f"Family {family_id} has no learnable main line in main_lines.csv")
-        result[str(family_id)] = {"main_line_id": main, "walk": family_walk(lines, main, side, masters)}
+        result[str(family_id)] = {"main_line_id": main, "walk": family_walk(lines, main, side)}
     out.write_text(json.dumps(result, separators=(",", ":")) + "\n", encoding="utf-8")
     return result
 

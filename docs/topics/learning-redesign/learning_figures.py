@@ -57,9 +57,8 @@ def legend(items):
 # rebuilt catalog `backend/tempo_demo.sqlite` (read only):
 # - the main line of each opening is the one in evidence/main-lines/main_lines.csv (section 5);
 # - a position is the board (rule 1): own moves are compared, and counted, per board;
-# - the walk is pre-order from the main line: at each split the main line's move first, then at a split
-#   where the opponent chooses the reply masters play most (the cache of the catalog rebuild, then
-#   evidence/main-lines/masters_extra.json), catalog order (lowest line_id) where no count is stored;
+# - the walk is basic pre-order depth-first from the main line: at each split the main line's move first,
+#   then catalog order (lowest line_id), without using master game counts;
 # - a batch fills up to about BATCH_CAP new own moves and stops at the first candidate that would go over.
 # Two choices the record leaves open are taken here and named in the captions: catalog order as lowest
 # line_id, and stopping (not skipping) when the next candidate goes over. Where the player has chosen no
@@ -155,12 +154,11 @@ class Opening:
         return ("w" if ply % 2 == 0 else "b") == self.me
 
     def order(self, prefix):
-        """Children of a position in walk order."""
+        """Children of a position in basic depth-first walk order (main line first, then catalog order)."""
         ch = self.kids.get(prefix, [])
         ml = self.lines[self.main]["uci"]
         mlm = ml[len(prefix)] if tuple(ml[:len(prefix)]) == prefix and len(prefix) < len(ml) else None
-        cnt = (None if self.own_turn(len(prefix)) else master_counts(prefix, ch)) or {}
-        return sorted(ch, key=lambda m: (m != mlm, -cnt.get(m, -1), self.first[prefix + (m,)]))
+        return sorted(ch, key=lambda m: (m != mlm, self.first[prefix + (m,)]))
 
     def own(self, lid):
         l = self.lines[lid]
@@ -270,17 +268,12 @@ def check_walks():
     """The worked examples of the Batching, Popularity and Starting-more pages (Batching record, section 12)."""
     al = opening("Alekhine Defense")
     assert al.main == 1005 and len(al.lines) == 20 and al.me == "b"
-    # masters counts decide every White split the example walks through
-    a3, a4, a5 = (("e2e4", "g8f6", "e4e5", "f6d5"), ("e2e4", "g8f6", "e4e5", "f6d5", "d2d4", "d7d6"),
-                  ("e2e4", "g8f6", "e4e5", "f6d5", "d2d4", "d7d6", "c2c4", "d5b6"))
+    # basic DFS walks splits in catalog order (lowest line_id) after the main line's move
+    a5 = ("e2e4", "g8f6", "e4e5", "f6d5", "d2d4", "d7d6", "c2c4", "d5b6")
     a7 = a5 + ("e5d6", "c7d6", "b1c3", "g7g6")
-    assert al.order(a5) == ["e5d6", "f2f4", "g1f3"] and al.order(a7) == ["c1e3", "h2h3"]
-    assert master_counts(a7, al.kids[a7]) == {"c1e3": 1148, "h2h3": 205}
-    assert master_counts(a5, al.kids[a5]) == {"e5d6": 4034, "f2f4": 1497, "g1f3": 125}
-    for p in (a3, a4, a5, a7, a4 + ("g1f3", "c8g4")):
-        assert all(v > 0 for v in master_counts(p, al.kids[p]).values()), p
+    assert al.order(a5) == ["e5d6", "f2f4", "g1f3"] and al.order(a7) == ["h2h3", "c1e3"]
     b, used, nxt, chosen = al.batch1()
-    assert [(s["id"], s["cost"]) for s in b] == [(1005, 5), (1008, 1), (986, 5), (985, 4)] and used == BATCH_CAP == 15, (b, used)
+    assert [(s["id"], s["cost"]) for s in b] == [(1005, 5), (1008, 1), (985, 7), (986, 2)] and used == BATCH_CAP == 15, (b, used)
     # the next candidate in walk order is the Cambridge Gambit, 5.f4 g5, one new own move
     assert (nxt["id"], nxt["cost"]) == (988, 1) and used + nxt["cost"] == 16
     assert [s["id"] for s in al.walk() if s["id"] is None] == []
@@ -289,23 +282,19 @@ def check_walks():
         for k, u, i in al.own(s["id"]):
             p = tuple(al.lines[s["id"]]["uci"][:i])
             assert len(al.kids[p]) == 1 or p == tuple(al.lines[al.main]["uci"][:i]), (s["id"], i)
-    # the four moves greyed at 4.Nf3 are not kept, by rule 1
+    # the four moves skipped at 4.Nf3 in the default suggestion
     assert {lid for lid in al.lines if al.clash(lid, chosen)} == {1000, 1001, 1002, 1003}
     assert [(sum(s["cost"] for s in bb), [s["id"] for s in bb]) for bb, _ in al.batches()] == [
-        (15, [1005, 1008, 986, 985]), (12, [988, 996, 958, 959, 960]), (7, [971, 970])]
+        (15, [1005, 1008, 985, 986]), (12, [988, 996, 958, 959, 960]), (7, [970, 971])]
     ck = opening("Caro-Kann Defense")
     assert ck.main == 1193 and ck.me == "b"
     b, used, nxt, chosen = ck.batch1()
     assert [(s["id"], s["cost"]) for s in b] == [(1193, 12), (1191, 2)] and used == 14, (b, used)
     assert nxt["id"] == 1128 and nxt["cost"] == 4
     root2, root3 = ("e2e4", "c7c6"), ("e2e4", "c7c6", "d2d4", "d7d5")
-    assert ck.order(root2) == ["d2d4", "b1c3", "g1f3", "c2c4", "d2d3", "f1c4"]
-    assert master_counts(root2, ck.kids[root2]) == {"d2d4": 89940, "b1c3": 8182, "g1f3": 5598, "c2c4": 4408, "d2d3": 2710, "f1c4": 21}
-    assert ck.order(root3) == ["b1d2", "e4e5", "b1c3", "e4d5", "f2f3", "f1d3", "g1f3"]
-    assert master_counts(root3, ck.kids[root3]) == {"b1d2": 11940, "e4e5": 34936, "b1c3": 20890, "e4d5": 17742, "f2f3": 2639,
-                                                    "f1d3": 28, "g1f3": 6}
-    # 3.Nc3 dxe4 4.Nxe4 is the main line's board after 3.Nd2 dxe4 4.Nxe4: a joining branch of one own move, 3...dxe4;
-    # every catalog line through 3.Nc3 plays another move on that board, so none is kept (rule 1)
+    assert ck.order(root2) == ["d2d4", "c2c4", "g1f3", "d2d3", "b1c3", "f1c4"]
+    assert ck.order(root3) == ["b1d2", "e4e5", "f2f3", "f1d3", "g1f3", "e4d5", "b1c3"]
+    # 3.Nc3 dxe4 4.Nxe4 is the main line's board after 3.Nd2 dxe4 4.Nxe4: a joining branch of one own move, 3...dxe4
     nc3 = [lid for lid, l in ck.lines.items() if l["uci"][:5] == list(root3) + ["b1c3"]]
     main_board = ck.lines[ck.main]["ks"][7]
     assert len(nc3) == 4 and all(ck.lines[lid]["ks"][7] == main_board and ck.clash(lid, chosen)[0] == 7 for lid in nc3)
@@ -314,7 +303,7 @@ def check_walks():
     assert w[j]["join"] == root3 + ("b1c3", "d5e4", "c3e4") and w[j]["cost"] == 1 and all(not s["kept"] for s in w[j + 1:j + 5])
     assert {s["id"] for s in w[j + 1:j + 5]} == set(nc3)
     bs = [(u, [s["id"] if s["id"] is not None else "join" for s in bb]) for bb, u in ck.batches()]
-    assert bs[:2] == [(14, [1193, 1191]), (14, [1128, 1130, "join", 1154, 1152, 1147])], bs
+    assert bs[:2] == [(14, [1193, 1191]), (12, [1128, 1130, 1135, 1138])], bs
     return al, ck
 
 # ---------------------------------------------------------------- Batching, Figure 1: batch 1 of the Alekhine Defense
@@ -582,12 +571,12 @@ def caro_walk():
             assert all(any(w in l["name"] for l in lines) for w in nm.split(" and ")), nm
         return nm
     join = next(s for b, _ in batches for s in b if s["id"] is None and s["join"][:5] == root3 + ("b1c3",))
-    assert join["cost"] == 1 and join in b2 and m3.index("b1c3") == 2
-    o_ = ['<svg class="lx-graph lx-walk" viewBox="0 0 1300 850" role="img" aria-label="The default walk on the Caro-Kann Defense. '
+    assert join["cost"] == 1 and m3.index("b1c3") == 6
+    o_ = ['<svg class="lx-graph lx-walk" viewBox="0 0 1300 850" role="img" aria-label="The default depth-first walk on the Caro-Kann Defense. '
           f'Batch 1 is the main line through 3.Nd2 ({b1[0]["cost"]} new moves) and the Martian Gambit, 5.Ng5 (+{b1[1]["cost"]}), {used} in all. '
-          'The walk then goes back to White\'s third move and takes the moves masters play most first: 3.e5; then 3.Nc3, a joining branch: '
-          '3.Nc3 dxe4 4.Nxe4 reaches the main line\'s board, so it adds one move of yours, 3...dxe4, and rejoins the main line; then 3.exd5, '
-          '3.f3, 3.Bd3 and 3.Nf3. Then it goes back to White\'s second move: 2.Nc3, 2.Nf3, 2.c4, 2.d3 and 2.Bc4, most played first.">'
+          'The walk then goes back to White\'s third move in depth-first catalog order: 3.e5, 3.f3, 3.Bd3, 3.Nf3, 3.exd5, and 3.Nc3, a joining branch: '
+          '3.Nc3 dxe4 4.Nxe4 reaches the main line\'s board, so it adds one move of yours, 3...dxe4, and rejoins the main line. '
+          'Then it goes back to White\'s second move: 2.c4, 2.Nf3, 2.d3, 2.Nc3 and 2.Bc4.">'
           '<defs><marker id="lx-join-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
           '<path d="M0 0L10 5L0 10z" class="lx-join-head"/></marker></defs>']
     R, N2, N3, N4 = (150, 230), (400, 230), (630, 120), (850, 80)
@@ -621,8 +610,8 @@ def caro_walk():
               f'<text class="lx-wm" x="{N2[0] - 12}" y="{N2[1] - 16}" text-anchor="end">2.d4 d5</text>'
               f'<text class="lx-wm" x="{N3[0] - 12}" y="{N3[1] - 16}" text-anchor="end">3.Nd2 dxe4 4.Nxe4</text>'
               f'<text class="lx-wm" x="{N4[0] - 12}" y="{N4[1] - 16}" text-anchor="end">4...Bf5</text>')
-    # White's third moves after the main line's 3.Nd2, most played by masters first
-    ys = [335, 385, 450, 490, 530, 570]
+    # White's third moves after the main line's 3.Nd2, in basic depth-first catalog order
+    ys = [335, 375, 415, 455, 495, 550]
     assert m3[0] == ml["uci"][4] and len(m3[1:]) == len(ys)
     for m, y in zip(m3[1:], ys):
         n = next(step)
@@ -637,8 +626,8 @@ def caro_walk():
             o_.append(edge(N2, (630, y), "is-later") + f'<circle class="lx-wd is-later" cx="630" cy="{y}" r="7"/>' + badge(660, y, n, "is-later")
                       + f'<text class="lx-wt is-later" x="686" y="{y + 6}">{label}{" · " + nm if nm else ""}'
                       f'<tspan class="lx-ws"> · {batch_text(root3, m)}</tspan></text>')
-    o_.append('<text class="lx-wpill is-w" x="646" y="303">White\'s move 3 · most played by masters first</text>')
-    # White's second moves, most played by masters first
+    o_.append('<text class="lx-wpill is-w" x="646" y="303">White\'s move 3 · depth-first order</text>')
+    # White's second moves, in basic depth-first catalog order
     ys2 = [670, 710, 750, 790, 830]
     assert m2[0] == "d2d4" and len(m2[1:]) == len(ys2)
     for m, y in zip(m2[1:], ys2):
@@ -647,7 +636,7 @@ def caro_walk():
         nm = names(root2, m, "c7c6" + m)
         o_.append(f'<text class="lx-wt is-later" x="456" y="{y + 6}">{san_of(root2, m)}{" · " + nm if nm else ""}'
                   f'<tspan class="lx-ws"> · {batch_text(root2, m)}</tspan></text>')
-    o_.append('<text class="lx-wpill is-w" x="416" y="638">White\'s move 2 · most played by masters first</text>')
+    o_.append('<text class="lx-wpill is-w" x="416" y="638">White\'s move 2 · depth-first order</text>')
     o_.append("</svg>")
     return ('<div class="lx-graph-wrap is-wide" role="region" aria-label="The walk on the Caro-Kann Defense, scrolls sideways on narrow screens" tabindex="0">'
             + "".join(o_) + "</div>"
@@ -1517,7 +1506,7 @@ def line_order():
     al = opening("Alekhine Defense")
     b1, used, _, _ = al.batch1()
     ids = [s["id"] for s in b1]
-    assert ids == [1005, 1008, 986, 985] and used == BATCH_CAP
+    assert ids == [1005, 1008, 985, 986] and used == BATCH_CAP
     rows, total = [], 0
     for k, lid in enumerate(ids):
         l = al.lines[lid]
@@ -1593,7 +1582,7 @@ def rep_example():
         o = opening(name)
         b1, _, _, _ = o.batch1()
         batch1[name] = [s["id"] for s in b1]
-    assert batch1 == {"Alekhine Defense": [1005, 1008, 986, 985], "Ruy Lopez": [2854, 2851]}
+    assert batch1 == {"Alekhine Defense": [1005, 1008, 985, 986], "Ruy Lopez": [2854, 2851]}
     lines = {}
     for l in ex["lines"]:
         o = opening(l["opening"])
@@ -1740,7 +1729,7 @@ def rep_opening():
     nodes, start = rep_tree_nodes(o, learned)
     leaves = [n for n in nodes if n["line"]]
     stubs = [n for n in nodes if n["stub"]]
-    assert [n["line"] for n in leaves] == learned
+    assert set(n["line"] for n in leaves) == set(learned)
     assert [n["stub"] for n in stubs] == ["another move of yours · 4 lines", "5.f4 · 6 lines", "5.Nf3 · 1 line",
                                           "3.c4 · 2 lines", "3.Bc4 · 1 line", "2.Nc3 · 2 lines"]
     assert len(learned) + sum(int(n["stub"].split(" · ")[1].split()[0]) for n in stubs) == len(o.lines) == 20

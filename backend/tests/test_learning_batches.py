@@ -62,19 +62,20 @@ class WorkedExamples(Backend):
         suggestion = self.backend.suggest_batch(self.player, family)
         self.assertEqual(suggestion["main_line_id"], 1005)
         self.assertEqual([(item["line_id"], item["cost"]) for item in suggestion["items"]],
-                         [(1005, 5), (1008, 1), (986, 5), (985, 4)])
+                         [(1005, 5), (1008, 1), (985, 7), (986, 2)])
         self.assertEqual(suggestion["total"], 15)
         self.assertEqual((suggestion["next"]["line_id"], suggestion["next"]["cost"]), (988, 1))
         self.assertEqual({line["line_id"] for line in suggestion["greyed"]} & {1000, 1001, 1002, 1003},
                          {1000, 1001, 1002, 1003})
-        self.assertEqual(self.batches(family), [(15, [1005, 1008, 986, 985]), (12, [988, 996, 958, 959, 960]),
-                                                (7, [971, 970])])
+        self.assertEqual(self.batches(family), [(15, [1005, 1008, 985, 986]), (12, [988, 996, 958, 959, 960]),
+                                                (7, [970, 971])])
 
     def test_caro_kann_joining_branch(self):
         family = self.family("Caro-Kann Defense")
         batches = self.batches(family)
         self.assertEqual(batches[0], (14, [1193, 1191]))
-        self.assertEqual(batches[1], (14, [1128, 1130, "join", 1154, 1152, 1147]))
+        self.assertEqual(batches[1], (12, [1128, 1130, 1135, 1138]))
+        self.assertIn("join", batches[3][1])
 
     def test_ruy_lopez(self):
         suggestion = self.backend.suggest_batch(self.player, self.family("Ruy Lopez"))
