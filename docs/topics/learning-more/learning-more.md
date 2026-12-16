@@ -64,7 +64,7 @@ All are starting values to tune after testing, not measured choices.
 | `MAIN_BRANCH_THRESHOLD` | 5% reach, popularity option only | [Popularity, section 4](../learning-popularity/learning-popularity.md#4-the-popularity-option) (R8) |
 | `MAX_OPENINGS_IN_STUDY` | 3, recommended | Section 4 (R11) |
 | `STUDY_SESSIONS` | 3 | [Studying, section 3](../learning-study/learning-study.md#3-schedule) (R14) |
-| `STUDY_WINDOW_DAYS` | 4 | [Studying, section 3](../learning-study/learning-study.md#3-schedule) (R14) |
+| `STUDY_WINDOW_DAYS` | 4, strongly recommended | [Studying, section 3](../learning-study/learning-study.md#3-schedule) (R14) |
 | `FAILS_TO_RESTUDY` | 2 failed reviews in a row | [Repertoire, section 7](../learning-repertoire/learning-repertoire.md#7-relearn-and-to-relearn) (R23) |
 
 ## 8. Decisions

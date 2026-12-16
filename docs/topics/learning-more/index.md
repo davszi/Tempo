@@ -17,13 +17,6 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 
 **The app does not work this way yet.** This page explains an accepted design that is not built; its status is in the [starting-more record, section 1](../topics/learning-more/learning-more.md#1-status).
 
-<dl class="lx-terms">
-<div><dt>Batch</dt><dd>A few lines of one opening that you study together. <a href="learning-redesign.html">Batching</a> explains how the app suggests them.</dd></div>
-<div><dt>In study</dt><dd>A batch is in study from its first study session until its last one is done; then its lines go to Repeating.</dd></div>
-<div><dt>Review</dt><dd>One test of one learned line in Repeating, without help, on the day it is due.</dd></div>
-<div><dt>Overdue</dt><dd>A review whose due date has passed and that you have not done yet.</dd></div>
-</dl>
-
 <figure id="fig-check">
 <div class="bs-flow">
 <div class="bs-node"><span class="bs-label">You ask</span><b>Learn a new batch, or start an opening</b><small>Nothing is prepared before you tap; the Repertoire screen suggests nothing new.</small></div>
@@ -82,7 +75,7 @@ The batch size works the same way: about 15 new moves of yours are recommended, 
 <div><span class="bs-label">New moves per batch, recommended</span><b>15</b></div>
 <div><span class="bs-label">Openings in study, recommended</span><b>3</b></div>
 <div><span class="bs-label">Study sessions per batch</span><b>3</b></div>
-<div><span class="bs-label">Days to fit them in</span><b>4</b></div>
+<div><span class="bs-label">Days to fit them in, strongly recommended</span><b>4</b></div>
 <div><span class="bs-label">Failed reviews in a row before relearning</span><b>2</b></div>
 <div><span class="bs-label">Main-branch threshold, popularity option</span><b>5%</b></div>
 </div>

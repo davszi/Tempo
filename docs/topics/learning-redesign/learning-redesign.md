@@ -24,13 +24,15 @@ lines on its own.
 
 ## 3. Rules every batch follows
 
-- **Rule 1, one own move per position** (R2) and **rule 2, any number of
-  opponent moves** (R3): [Opening tree, sections 3 and 4](../learning-opening-tree/learning-opening-tree.md#3-rule-1-one-own-move-per-position).
-- **Rule 3, no gaps** (R4). A line can be added only when all moves before
-  its new part are learned or in the same batch.
+- **One own move per position** (R2, strongly recommended since 2026-12-16,
+  not a hard constraint) and **any number of opponent moves** (R3):
+  [Opening tree, sections 3 and 4](../learning-opening-tree/learning-opening-tree.md#3-rule-1-one-own-move-per-position).
+- **No gaps** (R4). A line can be added only when all moves before its new
+  part are learned or in the same batch.
 
-The three rules always hold: breaking one makes a batch impossible to learn or
-to review. The size (section 4) is a recommendation only.
+No gaps always holds, because a line with missing earlier moves cannot be
+learned or played from the start. One own move per position (R2) and the
+batch size (section 4) are recommendations with a warning, not hard blocks.
 
 **Joining branches** (2026-12-09, "Teach the joining branch"). Rule 1 compares
 boards, so an opponent move can lead, by another move order, to a board the
@@ -158,9 +160,11 @@ for it ("Learn a new batch" in the opening's Show lines view,
 only then is it shown on the opening's tree. The Repertoire screen suggests no
 new batch (Bogdan, 2026-12-07). The app never prompts the player to learn.
 
-- The player may swap an own move, add or drop opponent moves, and stop,
-  always within rules 1 to 3. Swapping an own move greys out the lines below
-  the old one; a line that would leave a gap cannot be added.
+- The player may swap an own move, add another own move in the same position
+  (with a warning, since one own move per position is a strong suggestion
+  rather than a hard constraint), add or drop opponent moves, and stop,
+  always without leaving a gap (rule 3). A line that would leave a gap cannot
+  be added.
 - Going over `BATCH_CAP` brings a warning only (section 4).
 - This holds for every batch, batch 1 included: starting with the main line
   is a suggestion (Bogdan, 2026-12-01: "starting with the main line should be

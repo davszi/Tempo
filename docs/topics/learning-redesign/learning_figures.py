@@ -41,7 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 TOPICS = ROOT / "docs/topics"
 PAGES = ["learning-why", "learning-repertoire", "learning-opening-tree", "learning-redesign",
-         "learning-popularity", "learning-study", "learning-more",
+         "learning-study", "learning-more",
          "repeating-redesign", "repeating-review", "repeating-session", "repeating-relearn", "repeating-calendar"]
 
 _spec = importlib.util.spec_from_file_location("board_figures", TOPICS / "app-practice/board_figures.py")
@@ -418,7 +418,7 @@ def alekhine_explorer():
     out = [f'<svg class="lx-graph lx-g2 lx-bx" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="The {len(leaves)} learnable lines of the '
            f'Alekhine Defense as a tree from Black\'s side. Batch 1 is the main line, Modern Variation, Flohr, and three lines that branch '
            f'off it: the Vitolins Attack, the Exchange Voronezh and the Exchange Karpov, {used} new moves of yours. Your four other moves '
-           'after 4.Nf3 are not kept; the rest of the opening is left for later batches.">']
+           'after 4.Nf3 are skipped by the suggestion; the rest of the opening is left for later batches.">']
     for n in nodes:
         if n["parent"]:
             p = byid[n["parent"]]
@@ -463,8 +463,8 @@ def alekhine_explorer():
             groups[n["id"]] = {"targets": [leaf_of[i] for i in in1], "label": f"in batch 1, step {step[lid]} of the walk ({how[lid]})"}
         elif lid in not_kept:
             ply, inst = o.clash(lid, chosen)
-            groups[n["id"]] = {"targets": [n["id"]], "label": f"not kept: on move {ply // 2 + 1} it plays {numbered(o.lines[lid]['san'], ply, ply + 1)}, "
-                                                              f"where batch 1 plays {ply // 2 + 1}...{inst}; one move per position (rule 1)"}
+            groups[n["id"]] = {"targets": [n["id"]], "label": f"not in suggestion: on move {ply // 2 + 1} it plays {numbered(o.lines[lid]['san'], ply, ply + 1)}, "
+                                                              f"where batch 1 suggests {ply // 2 + 1}...{inst} (you can still add it with a warning)"}
         elif lid == nxt_id:
             groups[n["id"]] = {"targets": [n["id"]], "label": f"next in the walk, +{nxt_cost}: {used + nxt_cost} of {BATCH_CAP} would go over, "
                                                               "so batch 1 stops before it; batch 2 starts here"}
@@ -480,8 +480,8 @@ def alekhine_explorer():
             '<div class="lx-bx-ui"><p class="lx-bx-hint">The tree starts with batch 1. Hover over a line, or choose one below, to see where it stands.</p>'
             f'<div class="lx-bx-btns" role="group" aria-label="Line of the Alekhine Defense">{buttons}</div>'
             f'<div class="lx-bx-status" aria-live="polite"><p class="lx-bx-text">{html.escape(suggested)}</p></div></div>'
-            + legend([("is-white", "White chooses: prepare for each move"), ("is-you", "you choose: keep one move"),
-                      ("is-offline", "your move not kept"), ("is-dim", "a later batch"), ("is-step", "step of the walk in batch 1")]) + "</div>")
+            + legend([("is-white", "White chooses: prepare for each move"), ("is-you", "you choose: one move suggested"),
+                      ("is-offline", "other move of yours (not in suggestion)"), ("is-dim", "a later batch"), ("is-step", "step of the walk in batch 1")]) + "</div>")
 
 # ---------------------------------------------------------------- Batching, Figure 2: counting batch 1
 
@@ -612,7 +612,7 @@ def caro_walk():
     others = sorted({l["san"][7] for l in o.lines.values() if len(l["san"]) > 7 and l["ks"][7] == main_board} - {ml["san"][7]})
     assert others == ["Nd7", "Nf6", "h6"], others
     o_.append(edge(N3, (850, 250), "is-off") + '<circle class="lx-wd is-off" cx="850" cy="250" r="7"/>'
-              f'<text class="lx-ws" x="868" y="256">{", ".join("4..." + s for s in others)}: not kept, you play 4...Bf5</text>')
+              f'<text class="lx-ws" x="868" y="256">{", ".join("4..." + s for s in others)}: not in suggestion (batch 1 suggests 4...Bf5)</text>')
     # nodes on the main line
     for x, y in (R, N2, N3, N4):
         o_.append(f'<circle class="lx-wd is-node" cx="{x}" cy="{y}" r="9"/>')
@@ -652,7 +652,7 @@ def caro_walk():
     return ('<div class="lx-graph-wrap is-wide" role="region" aria-label="The walk on the Caro-Kann Defense, scrolls sideways on narrow screens" tabindex="0">'
             + "".join(o_) + "</div>"
             + legend([("is-wb1", "batch 1"), ("is-wlater", "later batches, numbered in walk order"), ("is-wjoin", "joining branch: rejoins a known board"),
-                      ("is-offline", "not kept")]))
+                      ("is-offline", "not in suggestion")]))
 
 # ---------------------------------------------------------------- Batching, Figure 5: the batch on the tree (design)
 
@@ -1233,7 +1233,7 @@ def alekhine_tree():
     assert len(o.kids[("e2e4", "g8f6", "e4e5", "f6d5", "d2d4", "d7d6", "g1f3")]) == 5
     out = [f'<svg class="lx-graph lx-g2 lx-tf" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="The {len(leaves)} learnable lines of the '
            f'Alekhine Defense as one tree from Black\'s side. All start with 1.e4 Nf6; then the lines split {len(splits)} times: '
-           f'{len(splits) - yours} times White chooses, so you prepare for each move, and {yours} times you choose, so you keep one move. '
+           f'{len(splits) - yours} times White chooses, so you prepare for each move, and {yours} times you choose, where one move is suggested. '
            'Each end of the tree is one line, named on the right.">']
     placed = []
     for n in nodes:
@@ -1277,7 +1277,7 @@ def alekhine_tree():
     out.append("</svg>")
     return ('<div class="lx-graph-wrap is-wide" role="region" aria-label="Tree of the Alekhine Defense, scrolls sideways on narrow screens" '
             f'tabindex="0">{"".join(out)}</div>'
-            + legend([("is-white", "White chooses: prepare for each move"), ("is-you", "you choose: keep one move")]))
+            + legend([("is-white", "White chooses: prepare for each move"), ("is-you", "you choose: one move suggested")]))
 
 
 def join_board():
@@ -1385,7 +1385,7 @@ def study_start():
                 f'<p class="lx-rp-pnote">Suggested batch 1, {len(b1)} lines:</p><ul class="lx-adj-list">{items}</ul>'
                 f'<div class="lx-adj-meter"><i style="width:{100 * used / BATCH_CAP:.0f}%"></i></div>'
                 f'<p class="lx-rp-pnote">{used} of {BATCH_CAP} new moves of yours</p>'
-                '<p class="lx-rp-pnote">3 study sessions on different days, within 4 days</p>'
+                '<p class="lx-rp-pnote">3 study sessions on different days (4 days recommended)</p>'
                 '<div class="lx-adj-btns"><span class="lx-btn is-primary">Start session 1</span><span class="lx-btn">Change on the tree</span></div>')
     arrow = '<span class="lx-rp-arrow" aria-hidden="true">→</span>'
     return (f'<div class="lx-mock"><div class="lx-mock-bar">{DESIGN_TAG}<b>Start an opening</b></div>'
@@ -1397,7 +1397,7 @@ def study_calendar():
     rows = [("Session 1", "show, less help, alone", {0: "pick"}),
             ("Session 2", "from memory", {1: "pick", 2: "ok"}),
             ("Session 3", "from memory", {2: "ok", 3: "pick"})]
-    o = ['<div class="lx-cal" role="table" aria-label="When each study session can be done, by day">',
+    o = ['<div class="lx-cal" role="table" aria-label="Recommended days for each study session of one batch">',
          '<div class="lx-cal-row is-head" role="row"><span role="columnheader"></span>'
          + "".join(f'<span role="columnheader">{d}</span>' for d in days) + "</div>"]
     for name, what, cells in rows:
@@ -1409,7 +1409,7 @@ def study_calendar():
         o.append("</div>")
     o.append('<div class="lx-cal-row is-rep" role="row"><span role="rowheader"><b>Repeating</b><small>reviews start</small></span>'
              + '<span role="cell"></span>' * 4 + '<span role="cell" class="lx-cal-c is-rep">from here</span></div>')
-    o.append('<div class="lx-cal-window" aria-hidden="true"><span>the four-day window: day 0 to day 3</span></div></div>')
+    o.append('<div class="lx-cal-window" aria-hidden="true"><span>strongly recommended 4-day window: day 0 to day 3 (not a hard limit)</span></div></div>')
     return "".join(o)
 
 

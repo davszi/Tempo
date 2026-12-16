@@ -2,6 +2,16 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-16 Revise Learning pages, soften 4-day and one-move limits, and merge popularity into Batching
+
+At the owner's direction, revised the Learning documentation records and pages:
+
+- **Softened two constraints to strong recommendations:** updated `STUDY_WINDOW_DAYS` (4 days) in [Studying a batch](topics/learning-study/learning-study.md#3-schedule), [When to start more](topics/learning-more/learning-more.md#7-starting-values) and [Learning overview](topics/learning-why/learning-why.md#3-the-loop) so the 4-day study window is strongly recommended rather than a hard constraint; updated one own move per position (R2) in [An opening is a tree](topics/learning-opening-tree/learning-opening-tree.md#3-rule-1-one-own-move-per-position) and [Batching](topics/learning-redesign/learning-redesign.md#3-rules-every-batch-follows) so the batching algorithm suggests one move per position while players remain free to learn additional moves in the same position with a warning.
+- **Restructured Batching and merged Popularity:** split `docs/topics/learning-redesign/index.md` into grouped chapters (`Main suggesting algorithm`, `Optional setting: ordering by popularity`, `Comparison and open items`), moved `How popularity is measured` into the optional setting group (removing `learning-popularity.html` from `docs/site/site.toml` and retiring `docs/topics/learning-popularity/index.md` while keeping [learning-popularity.md](topics/learning-popularity/learning-popularity.md)), restored the illustrative Caro-Kann 5%-threshold tree diagram (`8811526`) with its CSS, removed the `#main-line` slide and `#fig-count` diagram from Batching, and shortened all Batching slide titles.
+- **Trimmed overlap and shortened titles across Learning pages:** removed repeated `<dl class="lx-terms">` term boxes from every Learning page except `learning-why/index.md`, removed the duplicate `#relearn` slide from `learning-repertoire/index.md` (linking to `repeating-relearn.html`), removed the `#position` slide from `learning-opening-tree/index.md`, and shortened slide headings on `learning-why`, `learning-opening-tree` and `learning-repertoire`.
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas compiled). Commit hash assigned by the landing commit.
+
 ## 2026-12-14 Make the Repeating design official in five records with checked pages
 
 The project member accepted Repeating in the team's name ("Accepted, like

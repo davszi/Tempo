@@ -30,15 +30,17 @@ The opening joins the player's repertoire.
 
 R14.
 
-- `STUDY_SESSIONS` study sessions (starting value 3), on different days,
-  within `STUDY_WINDOW_DAYS` days (starting value 4; session 1 is day 0). With
-  these values session 2 falls on day 1 or 2 and session 3 on day 2 or 3
-  (derived, not a separate rule).
+- `STUDY_SESSIONS` study sessions (starting value 3), on different days.
+  Finishing all three within `STUDY_WINDOW_DAYS` days (starting value 4;
+  session 1 is day 0) is **strongly recommended, not a hard constraint**:
+  session 2 typically falls on day 1 or 2 and session 3 on day 2 or 3, but
+  the app does not lock or constrain the player to that window.
 - Extra practice is allowed and saved, but at most one study session per day
   counts.
-- After a pause, completed study sessions still count, and the remaining
-  ones get a new window of `STUDY_WINDOW_DAYS` days from the day the player
-  returns.
+- After a pause (or after day 3), completed study sessions still count, and
+  the player can finish the remaining sessions on later days without losing
+  progress; finishing the remaining sessions within `STUDY_WINDOW_DAYS` days
+  from the day the player returns is recommended.
 - When the last study session is done, the batch has finished studying and
   its lines enter Repeating.
 
@@ -110,6 +112,7 @@ session. In the show step a line starts where it leaves what is known.
 | 2026-12-07 | Bogdan (owner) | "option B use family side only" | No side step when starting an opening | The other side cannot be prepared |
 | 2026-12-10 | the project member (Git author Priyaaaanshu) | "Batch's walk order" | Within a study session the next line is the next in the batch's walk order | The order can jump between distant branches |
 | 2026-12-09 | the project member (Git author Priyaaaanshu) | "Show right move, go on" | In step 3 of study session 1, after a wrong move the right move is shown at once, the line goes on, and its mistakes are shown again at the end, as in sessions 2 and 3 | Showing the move at once gives the answer without a second unaided try, unlike a review's one retry |
+| 2026-12-16 | Bogdan (owner) | "it shouldnt be a hard set rule, it should be strongly siggested , but the user shouldnt be constraind to learn in that given window" | `STUDY_WINDOW_DAYS` (4 days) is a strong recommendation, not a hard constraint; players can finish remaining study sessions after day 3 without being locked | Long gaps between study sessions may weaken retention before Repeating starts |
 
 ## 9. Open items
 

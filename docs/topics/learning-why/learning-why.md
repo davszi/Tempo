@@ -72,8 +72,9 @@ Every batch of an opening goes through the same four steps:
 1. **Prepare a batch.** On the player's request ("Learn a new batch"), the app
    suggests the next batch, the main line first; the player may change it
    ([Batching, section 8](../learning-redesign/learning-redesign.md#8-adjusting-a-batch-on-the-tree)).
-2. **Study it.** `STUDY_SESSIONS` (3) study sessions on different days within
-   `STUDY_WINDOW_DAYS` (4) days: session 1 shows the moves with help that
+2. **Study it.** `STUDY_SESSIONS` (3) study sessions on different days,
+   strongly recommended within `STUDY_WINDOW_DAYS` (4) days (not a hard
+   constraint): session 1 shows the moves with help that
    fades, sessions 2 and 3 are recall only
    ([Studying](../learning-study/learning-study.md)).
 3. **Repeating keeps it.** Each line of the finished batch is reviewed on its

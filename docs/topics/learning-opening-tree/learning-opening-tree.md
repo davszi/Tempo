@@ -42,17 +42,21 @@ The catalog facts below (lines, `position`, family side) are implemented.
 
 ## 3. Rule 1: one own move per position
 
-R2. In a batch, and in everything the player has learned from that opening,
-every position where the family side is to move has exactly one own move.
-Choosing one greys out its sibling own moves and every line below them.
+R2. **Strongly recommended, not a hard constraint** (updated 2026-12-16 by
+Bogdan (owner)). In a batch suggestion, and as a strong recommendation for
+everything the player learns from an opening, every position where the family
+side is to move has one own move. If the player tries to add a second own move
+in the same position, the app warns them rather than prohibiting it.
 
-Reason: two own moves at one position would be two "right" answers; in a game
-the player would hesitate, and a review could not say which move is correct.
+Reason for the recommendation: two own moves at one position create two "right"
+answers in one place; in a game the player may hesitate, and Repeating needs to
+disambiguate which line is being reviewed when both lines pass through that
+position.
 
 **A position is the board** (Priyaaaanshu, 2026-12-09, "The board"). Two move
 orders that reach the same board are the same position:
 
-- they have the same own move;
+- they share the recommended own move;
 - that own move is learned once;
 - it counts once toward the batch size
   ([Batching, section 4](../learning-redesign/learning-redesign.md#4-recommended-size)).
@@ -72,8 +76,10 @@ R3. At a position where the opponent is to move, a batch, and the player's
 learned lines, may cover any number of opponent moves. Each leads to a
 different position with its own single own move, so rule 1 still holds.
 
-Rules 1 and 2 together give every position the player can reach exactly one
-correct move, which is what lets a review be graded.
+Rules 1 and 2 together normally give every position the player can reach one
+correct move; when a player overrides the recommendation and learns two own
+moves in the same position, Repeating must tell the player which line is being
+tested (or accept either learned move—to be decided when built).
 
 ## 5. Family side only
 
@@ -97,6 +103,7 @@ says, and stores no side.
 |---|---|---|---|---|
 | 2026-12-07 | Bogdan (owner) | "option B use family side only" | R24 dropped: family side only; R25 step 2 dropped | The other side of an opening cannot be prepared (section 5) |
 | 2026-12-09 | Priyaaaanshu (team member) | "The board" | A position in rule 1 is the board, not the move order | The catalog stores a board only at line ends, so the batch builder must compute boards along every line (W2); boards shared between openings are not covered |
+| 2026-12-16 | Bogdan (owner) | "This hard enposed rule should be changed ,just like the one with the 4 day timeframe:It should be strong suggestion , not a set rule" | One own move per position (R2) is a strong suggestion with a warning, not a hard constraint | Learning two own moves in one position requires Repeating to handle ambiguous positions during review |
 
 ## 7. Open items
 

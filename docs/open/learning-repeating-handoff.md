@@ -63,7 +63,7 @@ records. The freeze below applied before that request.
 | 2 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | To rewrite from its record |
 | 3 | Your repertoire | `docs/topics/learning-repertoire/index.md` | To rewrite from its record |
 | 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | To rewrite from its record |
-| 5 | How popularity is measured | `docs/topics/learning-popularity/index.md` | To rewrite from its record |
+| 5 | How popularity is measured | Merged into `docs/topics/learning-redesign/index.md#popularity` (record kept at `docs/topics/learning-popularity/learning-popularity.md`) | Merged on 2026-12-16 |
 | 6 | Studying a batch | `docs/topics/learning-study/index.md` | To rewrite from its record |
 | 7 | When you can start more | `docs/topics/learning-more/index.md` | To rewrite from its record |
 | – | Repeating: proposed redesign | `docs/topics/repeating-redesign/index.md` | Older single page; to be replaced by a Repeating group |
@@ -168,13 +168,13 @@ line follows "Book, then masters"; the rebuilt catalog names a "Main Line" in
       `2.Nf3` 4.8%, `2.c4` 4.1%.
     - After `2.d4 d5` (113,391 games): `3.e5` 29.9%, `3.Nc3` 29.3%,
       `3.exd5` 26.5%, `3.Nd2` 12.6%.
-- **Study sessions:** three sessions on different days within four days.
+- **Study sessions:** three sessions on different days, strongly recommended within four days (not a hard constraint).
   - Session 1 (day 0): show the moves, then less help (an arrow only after a
     mistake), then recall alone, until each line is correct once.
   - Session 2 (day 1 or 2) and session 3 (day 2 or 3): recall only. Mistakes
     are shown at the end of the line.
   - The schedule is lenient: after a pause, the sessions already done still
-    count and a new four-day window starts.
+    count and finishing the remaining ones within four days from the return is recommended.
   - Extra practice is allowed, but only one session per day counts.
   - The first line of a session starts at move 1; every later line starts
     from the last point it shares with the line before.
@@ -223,7 +223,7 @@ line follows "Book, then masters"; the rebuilt catalog names a "Main Line" in
 | `MAIN_BRANCH_THRESHOLD` | 5%, popularity option only |
 | `MAX_OPENINGS_IN_STUDY` | 3, suggested |
 | `STUDY_SESSIONS` | 3 |
-| `STUDY_WINDOW_DAYS` | 4 |
+| `STUDY_WINDOW_DAYS` | 4 (strongly recommended) |
 | `FAILS_TO_RESTUDY` | 2 |
 
 The pages label all of these as starting values.

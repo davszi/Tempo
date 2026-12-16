@@ -1,8 +1,9 @@
 # How popularity is measured
 
 This record holds the share and reach of a line, the popularity option of the
-batch order, and the game counts it needs (workstream W1). The page
-[How popularity is measured](index.md) explains it for people. Terms are those
+batch order, and the game counts it needs (workstream W1). The optional
+setting section of [Batching](../learning-redesign/index.md#popularity)
+explains it for people. Terms are those
 of the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
 
 ## 1. Status

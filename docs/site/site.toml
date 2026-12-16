@@ -149,11 +149,6 @@ file = "learning-redesign.html"
 group = "Learning"
 
 [[nav]]
-label = "How popularity is measured"
-file = "learning-popularity.html"
-group = "Learning"
-
-[[nav]]
 label = "Studying a batch"
 file = "learning-study.html"
 group = "Learning"
