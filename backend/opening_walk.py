@@ -2,14 +2,13 @@
 
 The walk is fixed for an opening: batch 1 starts with the main line, then the lines come in the order of a
 basic pre-order depth-first walk of the opening's tree. Children of a position are walked with the main
-line's move first, then in catalog order (the line ID of the first line through the move), without using
-master game counts.
+line's move first, then in catalog order (the line ID of the first line through the move).
 
 The app reads the result from `opening_walk.json`, built from the catalog and the main-line evidence with
 
     python -m backend.opening_walk
 
-so the app needs neither the evidence files nor any external counts at run time. This is the same walk as
+so the app needs no evidence files at run time. This is the same walk as
 `docs/topics/learning-redesign/learning_figures.py` (Opening.order and Opening.walk), whose asserts check the
 record's worked examples.
 """
@@ -23,39 +22,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WALK_FILE = Path(__file__).with_name("opening_walk.json")
 EVIDENCE = ROOT / "docs/topics/learning-redesign/evidence/main-lines"
-MASTERS_CACHE = ROOT / "docs/topics/catalog-data/evidence/rebuild-analysis/masters.json"
-MASTERS_EXTRA = EVIDENCE / "masters_extra.json"
 CATALOG = Path(__file__).with_name("tempo_demo.sqlite")
-_CASTLE = {"e1h1": "e1g1", "e1a1": "e1c1", "e8h8": "e8g8", "e8a8": "e8c8"}   # the explorer writes castling as king takes rook
 
 
-def _counts_file(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
-    return {key: {_CASTLE.get(move[0], move[0]): move[2] for move in value["moves"]} for key, value in data.items()}
-
-
-class _Masters:
-    def __init__(self, cache, extra):
-        self.cache, self.extra = cache, extra
-
-    def counts(self, prefix, moves):
-        """Master games of each move at a position, or None when no count is stored (learning_figures.master_counts)."""
-        key = ",".join(prefix)
-        cache, extra = self.cache, self.extra
-        if key in cache and all(move in cache[key] for move in moves):
-            return {move: cache[key][move] for move in moves}
-        if key in extra:
-            return {move: extra[key].get(move, 0) for move in moves}
-        if key in cache and any(move in cache[key] for move in moves):
-            return {move: cache[key].get(move, -1) for move in moves}
-        return None
-
-
-def family_walk(lines, main_line_id, side=None, masters=None):
+def family_walk(lines, main_line_id, side=None):
     """The walk order of one opening's learnable lines: the main line first, then basic depth first.
 
     `lines` maps line ID to its UCI moves. Sibling moves after the main line's move follow catalog order
-    (lowest line ID through the move), without master game counts.
+    (lowest line ID through the move).
     """
     kids, first, ends = {}, {}, {}
     for line_id in sorted(lines):

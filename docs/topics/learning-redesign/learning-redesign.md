@@ -122,8 +122,7 @@ worked examples are computed (section 12).
 
 R8, default (Bogdan, 2026-12-07: "start with the main line and basic depth
 first search, to keep it simple for now, leave the popularity version as an
-option for the user"; confirmed 2026-12-16 to revert the 2026-12-09
-master-count sorting back to basic depth-first search):
+option for the user"):
 
 - Batch 1 starts with the opening's main line (section 5), to the end of its
   line. A main line with more than `BATCH_CAP` new own moves is split over
@@ -132,12 +131,11 @@ master-count sorting back to basic depth-first search):
   of the opening's tree from the main line: after a branch is finished, the
   walk goes back to the nearest opponent turn with an uncovered move. Children
   of one position are walked with the main line's move first, then in catalog
-  order (lowest `line_id` through the move), without using master game counts.
+  order (lowest `line_id` through the move).
 - Every batch, batch 1 included, is filled in this order up to about
   `BATCH_CAP` new own moves; when the next candidate would go over, the
   suggestion stops there (suggested, not agreed; section 11).
-- The walk needs no external game counts at all (neither W1 counts nor master
-  game counts); it works from the catalog's lines alone.
+- The walk works from the catalog's lines alone and needs no game counts.
 
 Each new line leaves from moves just learned or in the batch, so rule 3 holds
 along the walk.
@@ -201,20 +199,16 @@ every order the player can change the batch within the rules.
 | 2026-12-07 | Bogdan (owner) | "keep it a warning" | The size is a recommendation with a warning | Bigger batches can bring more reviews than a player keeps up with |
 | 2026-12-07 | Bogdan (owner) | "start with the main line and basic depth first search, to keep it simple for now, leave the popularity version as an option for the user" | Default order depth first; popularity an option | The default may teach a rare branch before a common one |
 | 2026-12-07 | Bogdan (owner) | (agreed in chat) | Next batch prepared only on request; tree of the Show lines view is the screen (R9, R10) | Large openings not designed (section 11) |
-| 2026-12-09 | the project member (Git author Priyaaaanshu) | "Most-played first" | In the default walk, the opponent reply masters play most is walked first; catalog order where no count exists | Counts come from the masters explorer as of 2026-12-01 (cache) and 2026-12-09 (fetched splits) and change as its database grows; a split with no count anywhere still falls back to catalog order |
 | 2026-12-10 | the project member (Git author Priyaaaanshu) | "Own line" | A learned joining branch is reviewed in Repeating as its own short line, the moves up to the join | One more short line in daily reviews |
 | 2026-12-09 | the project member (Git author Priyaaaanshu) | "Teach the joining branch" | An opponent move that reaches a known or batched board by another move order is taught as a short joining branch: only the new own moves up to the join count | The team must build branches that are not catalog lines; W2's batch builder needs board matching |
 | 2026-12-09 | Priyaaaanshu (team member) | "Book, then masters" | Main-line rule of section 5 | References are Wikipedia and Lichess opening names, not MCO, NCO or ECO themselves; the book line can differ from what is played most today (Caro-Kann: book Classical, Advance most played); a book line can run past the catalog (Alekhine) |
-| 2026-12-16 | Bogdan (owner) | "in the default batching suggesting algotithm we are gonna go back to the previous one , so basic depth first search one , without the taking into account the popularity at grand master level.Also the optional setting with the 5% stays the same" | Revert the 2026-12-09 master-count sorting in the default walk back to basic depth-first search (catalog order after the main line); keep the 5%-threshold popularity option unchanged | Catalog order can still walk a rare sibling branch before a common one |
 
 ## 11. Open items
 
 Kept in the [plan, section 5](../../open/learning-repeating-redesign.md#5-not-agreed-yet):
 filling a batch (stop at the next candidate that goes over, or skip to a
-smaller one); what "catalog order" is where neither the cache nor a fetched
-explorer answer has a masters count (no split of the worked examples needs
-it); which catalog
-line's own move the walk keeps when several pass through a candidate
+smaller one); what "catalog order" is for sibling branches; which catalog
+line's own move the walk suggests when several pass through a candidate
 (section 6); how a joining branch is shown on the tree and in reviews; how an
 opening
 with hundreds of lines stays readable (R10); the daily review load of a batch
@@ -223,9 +217,8 @@ with hundreds of lines stays readable (R10); the daily review load of a batch
 ## 12. Worked examples
 
 Computed from the rebuilt catalog (`backend/tempo_demo.sqlite`, read only)
-with the rules of sections 3 to 6 (updated 2026-12-16 to basic depth-first
-search in catalog order, without master game counts), `BATCH_CAP` 15, main
-lines from [`main_lines.csv`](evidence/main-lines/main_lines.csv), and one
+with the rules of sections 3 to 6 (basic depth-first search in catalog order),
+`BATCH_CAP` 15, main lines from [`main_lines.csv`](evidence/main-lines/main_lines.csv), and one
 choice this record leaves open: stopping (not skipping) at the first candidate
 that goes over (section 11). The page's figures compute these numbers with
 [`learning_figures.py`](learning_figures.py) (`check_walks` asserts them).
