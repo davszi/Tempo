@@ -1,7 +1,9 @@
-import { BookOpen, Play } from "lucide-react";
+import { useState } from "react";
+import { BookOpen, ListTree, Play } from "lucide-react";
 import { useApp } from "../lib/app";
 import { dayDiff, dayStart, dueAt, isDue } from "../lib/memory";
 import type { RepertoireLine } from "../lib/practiceApi";
+import { FamilyTree } from "./FamilyTree";
 import { DueChip, LineTitle, Meter, SideDot, fmtDate, passText, plural, sideName } from "./common";
 
 /** Repeating mode: the review queue and what comes up next, as one timeline from now into the coming days. */
@@ -28,8 +30,8 @@ export function ReviewPage() {
   const shown = groups.slice(0, 6), later = groups.slice(6);
   const rest = later.reduce((sum, group) => sum + group.lines.length, 0);
   const when = (day: number) => { const days = dayDiff(day, now); return days <= 0 ? "Later today" : days === 1 ? "Tomorrow" : `In ${days} days`; };
-  // One row per opening, never per line: a review is of the whole opening (R19), and a line's name
-  // stays hidden until after it is answered (R28). The suggested opening comes first, then the most lines.
+  // One row per opening: a review is of the whole opening (R19). Its lines show in its tree (the Tree button).
+  // The suggested opening comes first, then the one with the most lines.
   const lineRows = (items: RepertoireLine[]) => {
     const openings: RepertoireLine[][] = [];
     items.forEach((line) => {
@@ -63,17 +65,25 @@ export function ReviewPage() {
   </section>}</>;
 }
 
-/** An opening in the review list: how many of its lines come up, the weakest one's chance to pass, and
- *  Review, which plays the opening's lines in turn (R19, R20). Line names are not shown here (R28). */
+/** An opening in the review list: how many of its lines come up, the weakest one's chance to pass,
+ *  Review, which plays the opening's lines in turn (R19, R20), and Tree, which shows them in the opening's tree. */
 function OpeningRow({ lines }: { lines: RepertoireLine[] }) {
   const { now, startReviewOpening } = useApp();
+  const [tree, setTree] = useState(false);
   const first = lines[0];
   const due = lines.some((line) => isDue(line, now));
-  const weakest = [...lines].sort((a, b) => (a.pass_chance ?? 0) - (b.pass_chance ?? 0))[0];
+  const order = [...lines].sort((a, b) => (a.pass_chance ?? 0) - (b.pass_chance ?? 0));
+  const weakest = order[0];
   const soonest = [...lines].sort((a, b) => dueAt(a) - dueAt(b))[0];
-  return <div className="mem-row"><SideDot side={first.family_side} />
+  return <div className="mem-row opening-row"><SideDot side={first.family_side} />
     <span><b>{first.opening_family}</b><small>{sideName(first.family_side)} · {plural(lines.length, "line")}{due ? " due" : ""}</small></span>
     <span className="mem-meter"><Meter line={weakest} /><small className="muted">{lines.length > 1 && weakest.pass_chance != null ? `Weakest line ${Math.round(weakest.pass_chance * 100)}% to pass` : passText(weakest)}</small></span>
     <DueChip line={soonest} />
-    <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button></div>;
+    <span className="or-actions">
+      <button className={`btn sm ${tree ? "primary" : "ghost"}`} aria-expanded={tree} onClick={() => setTree(!tree)}><ListTree size={14} /> Tree</button>
+      <button className={`btn sm ${due ? "primary" : "upcoming-review"}`} onClick={() => void startReviewOpening(first.family_id)}>{due ? "Review" : "Review early"}</button></span>
+    {tree && <div className="or-tree">
+      <div className="lb-legend"><span className="ot-batch"><i />{due ? "Due now" : "Up for review"}</span><span className="ot-learned"><i />Learned</span><span className="ot-relearn"><i />To relearn</span><span className="ot-study"><i />In study</span></div>
+      <FamilyTree familyId={first.family_id} mark={lines.map((line) => line.line_id)} markLabel={due ? "Due now" : "Up for review"} label={`The lines of the ${first.opening_family}, with the ones up for review marked`} />
+    </div>}</div>;
 }
