@@ -460,7 +460,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
         <button className="btn quiet full" onClick={() => onExit(`#/family/${encodeURIComponent(line?.opening_family ?? "")}`)}>Back to {line?.opening_family ?? "openings"}</button>
       </div></div>;
   } else if (finished && session.practice) {
-    panel = <div className="card"><p className="eyebrow">PRACTICE · NOT GRADED</p>
+    panel = <div className="card"><p className="eyebrow">Practice · Not graded</p>
       <h2>{endedEarly ? "Practice ended" : "Practice complete"}</h2>
       <p className="muted">{title}</p>
       {session.grading && <p className="muted" style={{ margin: "12px 0 0", fontSize: 14 }}>{gradeExplanation(session.grading)}</p>}
@@ -475,7 +475,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
     const grade = session.fsrs_rating ?? "Again";
     const after = reviewAfter;
     const passBefore = before.current?.pass_chance;
-    panel = <div className="card"><p className="eyebrow">REVIEW SAVED</p>
+    panel = <div className="card"><p className="eyebrow">Review saved</p>
       <h2>{endedEarly ? "Review ended" : after?.reviews.length === 1 ? "First test complete" : "Review complete"}</h2>
       <p className="muted">{title}</p>
       {session.route && <p className="muted small">Played in another move order: {session.route}</p>}
@@ -518,7 +518,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       <div className="progress-head"><span>Your progress</span><b>{Math.round(movesDone / movesTotal * 100)}%</b></div>
       <div className="bar"><i style={{ width: `${movesDone / movesTotal * 100}%` }} /></div>
       {!guided && <div className="next-move"><span className="icon">{hintMove ? <Lightbulb size={22} /> : <RotateCcw size={22} />}</span><div>
-          <span>{hintMove ? "HINT" : retrying ? "ONE MORE TRY" : "YOUR NEXT MOVE"}</span><h2>{hintMove ? nextSan : "Recall the move"}</h2>
+          <span>{hintMove ? "Hint" : retrying ? "One more try" : "Your next move"}</span><h2>{hintMove ? nextSan : "Recall the move"}</h2>
           <small className="muted">{mistakes ? `${plural(mistakes, "mistake")} so far` : "Mistakes: none yet"}</small></div></div>}
       {!learning && <button className="btn ghost full" style={{ marginBottom: 14 }} disabled={busy || !yourTurn} onClick={() => void giveUp()}>
         <CircleHelp size={16} /> I don't remember</button>}
@@ -587,7 +587,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   return <>
     <button className="back" onClick={() => void exit(learning ? `#/family/${encodeURIComponent(line?.opening_family ?? "")}` : "#/review")}>
       <ArrowLeft size={16} /> {learning ? line?.opening_family ?? "Openings" : "Repeating"}</button>
-    <div className="session-head"><div><p className="eyebrow">{guided ? "GUIDED LEARNING" : learning ? "LEARNING · RECALL PRACTICE" : session.practice ? "REPEATING · PRACTICE" : "REPEATING"} · {sideName(side)}</p><h1>{title}</h1></div>
+    <div className="session-head"><div><p className="eyebrow">{guided ? "Guided learning" : learning ? "Learning · Recall practice" : session.practice ? "Repeating · Practice" : "Repeating"} · {sideName(side)}</p><h1>{title}</h1></div>
       <span className="badge">{movesDone} / {plural(movesTotal, "move")}</span></div>
     <div className="session">
       <div className="board-col">
@@ -612,7 +612,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       </div>
       <div className="stack">{panel}
         {learning && line && family && <section className="card" aria-label={`Variations of ${family.name}`}>
-          <p className="eyebrow">VARIATIONS</p><h2>{family.name}</h2>
+          <p className="eyebrow">Variations</p><h2>{family.name}</h2>
           <p className="muted small" style={{ margin: "6px 0 14px" }}>Now learning: <b style={{ color: "var(--accent)" }}><LineTitle line={line} /></b> · {line.eco}</p>
           {closest.length ? <>
             <div className="section-title" style={{ marginTop: 0 }}>Closest to this line <span className="chip plain">{Math.min(8, closest.length)}</span></div>

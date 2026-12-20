@@ -68,7 +68,7 @@ export function LearnPage() {
     : [{ title: null, cards: visibleCards }];
 
   return <>
-    <header className="page-head"><p className="eyebrow">LEARNING MODE</p><h1>Build your repertoire.</h1>
+    <header className="page-head"><p className="eyebrow">Learning mode</p><h1>Build your repertoire</h1>
       <p className="lead">Pick an opening, then learn it a batch at a time: about 15 new moves of yours, studied on three days, then kept by Repeating.</p></header>
     <details className="loop-details"><summary>How Learning works</summary><LearningLoop /></details>
     <div className="controls">

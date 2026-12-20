@@ -12,23 +12,23 @@ export function DashboardPage() {
   const next = lines.filter((line) => !isDue(line, now)).sort((a, b) => dueAt(a) - dueAt(b))[0];
   const inProgress = Object.entries(progress).map(([id, saved]) => ({ line: lineById.get(Number(id)), saved }))
     .filter((item) => item.line).sort((a, b) => b.saved.at - a.saved.at);
-  const hour = new Date(now).getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  // The page names its context, the day, instead of greeting the player.
+  const today = new Date(now).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   const reviewCard = due.length
-    ? <div className="card hero"><p className="eyebrow" style={{ color: "inherit", opacity: 0.8 }}>REPEATING</p><h2>{plural(due.length, "line")} ready for review</h2>
+    ? <div className="card hero"><p className="eyebrow">Repeating</p><h2>{plural(due.length, "line")} ready for review</h2>
       <p>Recall them without hints. TEMPO grades each one and plans its next review.</p>
       <button className="btn" onClick={() => void startReview()}><Play size={16} /> Start review</button></div>
     : lines.length && next
-      ? <div className="card"><p className="eyebrow">REPEATING</p><h2>All caught up</h2>
+      ? <div className="card"><p className="eyebrow">Repeating</p><h2>All caught up</h2>
         <p className="muted">Next review: <b>{lineLabel(next)}</b>, {dueInfo(next, now, repertoire?.target_recall ?? 0.9).long.toLowerCase()}</p>
         <button className="btn ghost" onClick={() => go("#/review")}>Open the queue</button></div>
-      : <div className="card"><p className="eyebrow">REPEATING</p><h2>Nothing to review yet</h2>
+      : <div className="card"><p className="eyebrow">Repeating</p><h2>Nothing to review yet</h2>
         <p className="muted">Learn your first opening line. It joins your repertoire, and its first recall test is ready straight away.</p>
         <button className="btn primary" onClick={() => go("#/learn")}><BookOpen size={16} /> Browse openings</button></div>;
 
   return <>
-    <header className="page-head"><p className="eyebrow">YOUR LEARNING SPACE</p><h1>{greeting}.</h1>
+    <header className="page-head"><p className="eyebrow">Dashboard</p><h1>{today}</h1>
       <p className="lead">{due.length ? `You have ${plural(due.length, "line")} to review today.` : lines.length ? "Your repertoire is fresh. Learn something new?" : "Pick an opening, learn one line, and TEMPO will remind you before you forget it."}</p></header>
     <div className="grid2">
       <div className="card"><div className="row" style={{ marginBottom: 14 }}><h2>Continue learning</h2><span className="spacer" />
@@ -70,7 +70,7 @@ function MemoryTimeline() {
   })}</div></div>;
   const summary = lines.length > 0 && <div className="mem-sum"><span><b>{days[0].lines.length}</b> today</span><span><b>{week}</b> rest of the week</span>
     <span><b>{lines.length - days[0].lines.length - week - later}</b> later this month</span>{later > 0 && <span><b>{later}</b> after 30 days</span>}</div>;
-  const head = <div className="mem-head"><div><p className="eyebrow">MEMORY TIMELINE</p><h2>When each line starts to fade</h2>
+  const head = <div className="mem-head"><div><p className="eyebrow">Memory timeline</p><h2>When each line starts to fade</h2>
     <p>Each line sits on the day its chance to pass a review drops to 90%, which is when TEMPO brings it back.</p></div>{summary}</div>;
 
   if (!lines.length) {

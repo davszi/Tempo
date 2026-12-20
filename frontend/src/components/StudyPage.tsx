@@ -193,7 +193,7 @@ export function StudyPage({ arg }: { arg: string }) {
   const steps: Step[] = firstSession ? ["show", "fading", "recall"] : ["recall"];
   return <>
     <button className="back" onClick={() => go(backHash)}><ArrowLeft size={16} /> {family.name}</button>
-    <div className="session-head"><div><p className="eyebrow">{family.name.toUpperCase()} · {title.toUpperCase()}</p><h1>{task.name}</h1></div>
+    <div className="session-head"><div><p className="eyebrow">{family.name} · {title}</p><h1>{task.name}</h1></div>
       <span className="badge">Line {Math.min(index + 1, queue.length)} of {queue.length}</span></div>
     <div className="session">
       <div className="board-col">

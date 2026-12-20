@@ -46,7 +46,7 @@ function RepertoireOpenings({ batches }: { batches: StudyBatch[] }) {
   const [query, setQuery] = useState("");
   const [side, setSide] = useState<"all" | "white" | "black">("all");
   const [hovered, setHovered] = useState<string | null>(null);
-  const head = <header className="page-head"><p className="eyebrow">REPERTOIRE</p><h1>Your openings, at a glance.</h1>
+  const head = <header className="page-head"><p className="eyebrow">Repertoire</p><h1>Your openings at a glance</h1>
     <p className="lead">What you have learned, what needs reviewing and what needs relearning, one card per opening.</p></header>;
   if (!repertoire || !families.length) return <>{head}<LoadingCards label="Loading your repertoire" count={4} /></>;
 
@@ -147,7 +147,7 @@ function OpeningLines({ name, batches, walks }: { name: string; batches: StudyBa
 
   return <>
     <button className="back" onClick={() => go("#/repertoire")}><ArrowLeft size={16} /> Your repertoire</button>
-    <header className="page-head fam-head"><div><p className="eyebrow">REPERTOIRE · {family.eco}</p><h1>{family.name}</h1>
+    <header className="page-head fam-head"><div><p className="eyebrow">Repertoire · {family.eco}</p><h1>{family.name}</h1>
       <p className="lead">{learned.length} of {plural(family.lines.length, "line")} learned{due.length ? ` · ${due.length} due` : ""}{relearn.length ? ` · ${relearn.length} to relearn` : ""}{inStudy.length ? " · a batch in study" : ""}</p></div>
       <span className="side-badge"><SideDot side={family.side} />You play {sideName(family.side)}</span></header>
     <div className="row" style={{ marginBottom: 18 }}>
