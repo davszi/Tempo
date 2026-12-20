@@ -19,7 +19,7 @@ export function SettingsPage({ appearance, onChange, profile }: {
     onChange({ theme: nextTheme[Math.floor(Math.random() * nextTheme.length)].id, pieces: nextPieces[Math.floor(Math.random() * nextPieces.length)].id });
   }
   return <>
-    <header className="page-head"><p className="eyebrow">SETTINGS</p><h1>Make TEMPO yours.</h1>
+    <header className="page-head"><p className="eyebrow">Settings</p><h1>Make TEMPO yours</h1>
       <p className="lead">Your profile, your theme and your piece set.</p></header>
     {profile && <><h2 className="settings-heading">Profile</h2>{profile}</>}
     <h2 className="settings-heading">Theme and pieces</h2>
@@ -34,7 +34,7 @@ export function SettingsPage({ appearance, onChange, profile }: {
           <span className="theme-board">{(["wK", "bQ", "wN", "bN"] as const).map((code, k) =>
             <i key={code} style={{ background: item.board[k % 2] }}><img src={pieceImage(appearance.pieces, code, item.id)} alt="" /></i>)}</span>
           <b>{item.name}</b><small>{item.note}</small></button>)}</div>
-        <h2 className="ap-title" style={{ marginTop: 26 }}><Crown size={18} /> Pieces</h2><p className="ap-sub">Every set is recoloured to match the theme you pick.</p>
+        <h2 className="ap-title" style={{ marginTop: 28 }}><Crown size={18} /> Pieces</h2><p className="ap-sub">Every set is recoloured to match the theme you pick.</p>
         <div className="themes">{PIECE_SETS.map((item) => <button key={item.id} className={`theme ${appearance.pieces === item.id ? "on" : ""}`}
           aria-pressed={appearance.pieces === item.id} onClick={() => onChange({ ...appearance, pieces: item.id })}>
           <span className="pset-board">{sample(item.id)}</span><b>{item.name}</b><small>{item.note}</small></button>)}</div>

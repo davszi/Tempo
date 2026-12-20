@@ -12,7 +12,7 @@ export function ReviewPage() {
   // Lines under "To relearn" are never due: their reviews pause until they are relearned (R23).
   const lines = (repertoire?.lines ?? []).filter((line) => !line.to_relearn);
   const relearn = (repertoire?.lines ?? []).filter((line) => line.to_relearn);
-  const head = <header className="page-head"><p className="eyebrow">REPEATING MODE</p><h1>Recall without hints.</h1>
+  const head = <header className="page-head"><p className="eyebrow">Repeating mode</p><h1>Recall without hints</h1>
     <p className="lead">Reviews go by opening: every due line of one opening, the one you are most likely to fail first. A wrong move gets one more try, with no hint; missing it twice, pressing I don't remember, or more mistakes than the line allows ends the line as Again.</p></header>;
   if (!repertoire) return <>{head}<div className="empty">Loading your repertoire…</div></>;
   if (!lines.length && !relearn.length) return <>{head}<div className="empty"><h3>Nothing to review yet</h3>A batch's lines join Repeating after its last study session.<br />
@@ -57,7 +57,7 @@ export function ReviewPage() {
     {rest > 0 && <details className="more"><summary>Show {plural(rest, "more line")} scheduled later</summary>
       {later.map(groupRow)}</details>}
   </section>
-  {relearn.length > 0 && <section className="card relearn-list" aria-label="To relearn" style={{ marginTop: 18 }}>
+  {relearn.length > 0 && <section className="card relearn-list" aria-label="To relearn" style={{ marginTop: 20 }}>
     <h2>To relearn</h2>
     <p className="muted small">Failed in two reviews in a row: their reviews pause until you relearn them.</p>
     <ul>{relearn.map((line) => <li key={line.line_id}><span><LineTitle line={line} /></span>

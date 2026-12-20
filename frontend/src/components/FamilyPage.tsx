@@ -176,7 +176,7 @@ export function FamilyPage({ name }: { name: string }) {
   const studyCards = inStudy.map((batch) => {
     const number = batches.indexOf(batch) + 1;
     return <section key={batch.batch_id} className="card lb-study" aria-label={`Batch ${number} in study`}>
-      <p className="eyebrow">IN STUDY · BATCH {number}</p>
+      <p className="eyebrow">In study · batch {number}</p>
       <h2>{plural(batch.items.length, "line")} · {batch.total_new_own_moves} new moves</h2>
       <div className="lb-dots" aria-label={`${batch.sessions_done} of ${batch.sessions_total} study sessions done`}>{Array.from({ length: batch.sessions_total }, (_, index) =>
         <span key={index} className={index < batch.sessions_done ? "done" : index === batch.sessions_done ? "next" : ""}>{index < batch.sessions_done ? <Check size={13} /> : index + 1}</span>)}</div>
@@ -191,7 +191,7 @@ export function FamilyPage({ name }: { name: string }) {
   });
 
   const batchCard = draft ? <section className="card lb-batch" aria-label="Next batch">
-    <p className="eyebrow">NEXT BATCH · {batches.length + 1}</p>
+    <p className="eyebrow">Next batch · {batches.length + 1}</p>
     <h2>{batches.length ? "The suggested next batch" : "The suggested first batch"}</h2>
     <ol className="lb-list">{draft.items.map((item, index) => {
       const conflict = draft.check.conflicts.some((c) => c.index === index);
@@ -214,7 +214,7 @@ export function FamilyPage({ name }: { name: string }) {
     </div>
     <p className="muted small" style={{ margin: "12px 0 0" }}>{settings?.study_sessions ?? 3} short study sessions: the first today, then on two more days within {settings?.study_window_days ?? 4} days.</p>
   </section> : <section className="card lb-batch" aria-label="Next batch">
-    <p className="eyebrow">NEXT BATCH</p>
+    <p className="eyebrow">Next batch</p>
     <h2>{left ? (learnedCount || studyCount ? "Learn more of this opening" : "Start with the main line") : "Every line is learned"}</h2>
     <p className="muted small" style={{ margin: "6px 0 14px" }}>{left
       ? `The app suggests about ${cap} new moves of yours: ${learnedCount || studyCount ? "the next lines of the opening, depth first from the main line" : "the main line, then the lines that branch off it nearest its end"}. You can change it before you start.`
@@ -224,7 +224,7 @@ export function FamilyPage({ name }: { name: string }) {
 
   return <>
     <button className="back" onClick={() => go("#/learn")}><ArrowLeft size={16} /> All openings</button>
-    <header className="page-head fam-head"><div><p className="eyebrow">LEARNING · {family.eco}</p><h1>{family.name}</h1>
+    <header className="page-head fam-head"><div><p className="eyebrow">Learning · {family.eco}</p><h1>{family.name}</h1>
       <p className="lead">{plural(family.lines.length, "line")} · {learnedCount} learned{studyCount ? ` · ${studyCount} in study` : ""}{draft ? ` · ${draft.items.length} in the next batch` : ""}</p></div>
       <span className="side-badge"><SideDot side={family.side} />You play {sideName(family.side)}</span></header>
     <div className="fam-layout tree-page">
@@ -242,10 +242,10 @@ export function FamilyPage({ name }: { name: string }) {
     </div>
     {dialog && <div className="lb-dialog-back" role="presentation" onClick={() => setDialog(null)}>
       <div className="card lb-dialog" role="alertdialog" aria-modal="true" aria-labelledby="lb-dialog-title" onClick={(event) => event.stopPropagation()}>
-        <p className="eyebrow">A RECOMMENDATION, NOT A RULE</p>
+        <p className="eyebrow">A recommendation, not a rule</p>
         <h2 id="lb-dialog-title">Before a new batch</h2>
         {dialog.warnings.map((warning) => <p key={warning.code} className="muted">{warning.text}</p>)}
-        <div className="row" style={{ marginTop: 14 }}>
+        <div className="row" style={{ marginTop: 16 }}>
           <button className="btn primary" autoFocus onClick={() => setDialog(null)}>Follow the recommendation</button>
           <button className="btn ghost" onClick={dialog.onAnyway}>{dialog.anyway}</button></div>
       </div></div>}
