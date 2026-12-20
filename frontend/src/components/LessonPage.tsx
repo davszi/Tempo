@@ -508,7 +508,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       </div></div>;
   } else if (!started) {
     const recallNow = before.current?.recall;
-    panel = <div className="card reel-ready"><p className="eyebrow">READY WHEN YOU ARE</p>
+    panel = <div className="card reel-ready"><p className="eyebrow">Ready when you are</p>
       <h2>{plural(movesTotal, "move")} to recall</h2>
       <p className="muted">{recallNow == null ? "Your first recall test of this line." : `About ${Math.round(recallNow * 100)}% chance you still remember it.`} Nothing is timed until you start.</p>
       <button className="btn primary full" onClick={() => setStarted(true)}><Play size={16} /> Review now</button>
@@ -553,7 +553,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
               <button className="back" onClick={() => void exit("#/review")}><ArrowLeft size={16} /> Repeating</button>
               <span className="badge">{movesDone} / {plural(movesTotal, "move")}</span>
             </div>
-            <p className="eyebrow">REPEATING · {sideName(side)}</p>
+            <p className="eyebrow">Repeating · {sideName(side)}</p>
             <h1>{title}</h1>
             <div className="evaluated-board"><PositionBar fen={game.fen()} flipped={side === "black"} drawn={game.isDraw()} />
             <div className="board-frame">{board}</div></div>
@@ -685,11 +685,11 @@ function PastReelCard({ card, lines, className = "", onReview, onExit, hasEarlie
   const canReviewAgain = !canReview && !!now;
   const stillDue = canReview && isDue(now!, Date.now());
   const nextReview = card.nextReviewAt ?? now?.next_review_at ?? null;
-  const label = card.status === "reviewed" ? "REVIEWED" : reviewedSince ? "REVIEWED SINCE" : "SKIPPED";
+  const label = card.status === "reviewed" ? "Reviewed" : reviewedSince ? "Reviewed since" : "Skipped";
   return <section className={`reel-card reel-past ${className}`} aria-hidden={onReview ? undefined : true}>
     {onExit && <div className="reel-top"><button className="back" onClick={onExit}><ArrowLeft size={16} /> Repeating</button>
       <span className="badge">Earlier</span></div>}
-    <p className="eyebrow">EARLIER · {label} · {sideName(card.side)}</p>
+    <p className="eyebrow">Earlier · {label} · {sideName(card.side)}</p>
     <h1>{card.title}</h1>
     <div className="board-frame"><ChessBoard fen={card.fen} flipped={card.side === "black"} mini={!onReview} /></div>
     <div className="reel-past-result">
@@ -706,7 +706,7 @@ function PastReelCard({ card, lines, className = "", onReview, onExit, hasEarlie
 
 function PastPreview({ card }: { card: PastCard }) {
   return <>
-    <p className="eyebrow">EARLIER · {card.status === "reviewed" ? "REVIEWED" : "SKIPPED"} · {sideName(card.side)}</p>
+    <p className="eyebrow">Earlier · {card.status === "reviewed" ? "reviewed" : "skipped"} · {sideName(card.side)}</p>
     <h1>{card.title}</h1>
     <div className="board-frame"><ChessBoard fen={card.fen} flipped={card.side === "black"} mini /></div>
   </>;
