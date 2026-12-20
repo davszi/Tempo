@@ -101,7 +101,7 @@ export function AuthPage({ mode, googleClientId, onSignedIn, go }: {
     <button type="button" className="auth-brand" onClick={() => go("#/home")}>
       <span className="brand-mark" aria-hidden="true">♞</span><span><b>TEMPO</b><small>Chess openings</small></span></button>
     <section className="card auth-card" aria-labelledby="auth-title">
-      <h2 id="auth-title">{signup ? "Create your account" : "Welcome back"}</h2>
+      <h2 id="auth-title">{signup ? "Create your account" : "Sign in to TEMPO"}</h2>
       <p className="auth-sub">{signup ? "Save your repertoire and review on any device." : "Sign in to keep your openings fresh."}</p>
       {googleClientId
         ? <div ref={googleButton} className="auth-google-slot" />

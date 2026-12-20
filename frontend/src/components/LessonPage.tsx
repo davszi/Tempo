@@ -35,7 +35,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   const [busy, setBusy] = useState(false);
   const [pendingFinalMove, setPendingFinalMove] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ text: string; tone: "" | "ok" | "bad" }>(() =>
-    learning && initial.move_index > 0 && progress[initial.line_id] ? { text: "Welcome back. You're continuing where you left off.", tone: "ok" } : { text: "", tone: "" });
+    learning && initial.move_index > 0 && progress[initial.line_id] ? { text: "Continuing where you left off.", tone: "ok" } : { text: "", tone: "" });
   const [mistakes, setMistakes] = useState(0);
   const [hintMove, setHintMove] = useState<string | null>(null);   // Learning without hints: the move after a mistake
   const [retrying, setRetrying] = useState(false);   // Repeating: a wrong attempt waits for its one retry
