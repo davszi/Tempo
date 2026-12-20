@@ -17,7 +17,7 @@ export function LearningLoop({ compact = false }: { compact?: boolean }) {
   const narrow = useNarrow();
   if (compact || narrow) {
     return <section className="card loop-card" aria-label="How Learning works">
-      <p className="eyebrow">HOW LEARNING WORKS</p>
+      <p className="eyebrow">How learning works</p>
       <ol className="loop-list">{LOOP.map((step, index) => <li key={step.title} className={step.mode === "Repeating" ? "rep" : ""}>
         <span className="loop-n">{index + 1}</span><div><small>{step.mode}</small><b>{step.title}</b><p>{step.text}</p></div></li>)}</ol>
       <p className="loop-back"><span aria-hidden="true">↺</span> then back to 1 for the next batch</p>

@@ -23,7 +23,7 @@ export function Shell({ route, session, children }: { route: Route; session: Ses
   return <div className="shell">
     <aside className="side" aria-label="Main navigation">
       <div className="brand"><span className="brand-mark" aria-hidden="true">♞</span><div><b>TEMPO</b><small>Chess openings</small></div></div>
-      <div className="nav-label">PRACTICE</div>
+      <div className="nav-label">Practice</div>
       {NAV.map(({ id, label, icon: Icon }) => <button key={id} className={`nav ${active === id ? "on" : ""}`}
         aria-current={active === id ? "page" : undefined} onClick={() => go(`#/${id}`)}>
         <Icon size={18} />{label}{id === "review" && dueCount > 0 && <span className="count">{dueCount}</span>}</button>)}

@@ -19,7 +19,7 @@ export function SettingsPage({ appearance, onChange, profile }: {
     onChange({ theme: nextTheme[Math.floor(Math.random() * nextTheme.length)].id, pieces: nextPieces[Math.floor(Math.random() * nextPieces.length)].id });
   }
   return <>
-    <header className="page-head"><p className="eyebrow">SETTINGS</p><h1>Make TEMPO yours.</h1>
+    <header className="page-head"><p className="eyebrow">Settings</p><h1>Make TEMPO yours</h1>
       <p className="lead">Your profile, your theme and your piece set.</p></header>
     {profile && <><h2 className="settings-heading">Profile</h2>{profile}</>}
     <h2 className="settings-heading">Theme and pieces</h2>
