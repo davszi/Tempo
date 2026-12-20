@@ -1,6 +1,6 @@
 import { LearningLoop } from "./LearningCharts";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowDownWideNarrow, LockKeyhole, Search, SlidersHorizontal, ChevronDown } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDownWideNarrow, LockKeyhole, Search, SlidersHorizontal, ChevronDown, Check } from "lucide-react";
 import { learningSideKey, useApp, type LearningSide } from "../lib/app";
 import { allOpeningTypes, linesByType, openingTypes, playerMoveCount } from "../lib/catalog";
 import openingDifficulty from "../data/openingDifficulty.json";
@@ -82,11 +82,11 @@ export function LearnPage() {
               <span className="n">{cards.filter(({ family }) => value === "all" || family.side === value).length}</span></button>)}
         </div>
         {/* Phones: the same choice as a dropdown, so the three options never wrap. */}
-        <label className="side-select"><span className="sr">Which side do you play</span>
-          <select value={side} onChange={(event) => chooseSide(event.target.value as typeof side)}>
-            {([["all", "All openings"], ["white", "I play White"], ["black", "I play Black"]] as const).map(([value, label]) =>
-              <option key={value} value={value}>{label} ({cards.filter(({ family }) => value === "all" || family.side === value).length})</option>)}
-          </select><ChevronDown size={16} aria-hidden="true" /></label>
+        <SideMenu side={side} counts={{
+          all: cards.length,
+          white: cards.filter(({ family }) => family.side === "white").length,
+          black: cards.filter(({ family }) => family.side === "black").length,
+        }} onChoose={chooseSide} />
         <div className="learning-filter">
           <button type="button" className={`btn sm ${menu === "sort" ? "primary" : "ghost"}`}
             aria-expanded={menu === "sort"} aria-controls="learning-sort"
@@ -194,4 +194,44 @@ export function OpeningPreview({ line, flipped, playing }: { line: OpeningLine; 
   const shown = playing ? ply : Math.min(6, moves.length);
   const preview = useMemo(() => positionAt(moves, shown), [moves, shown]);
   return <ChessBoard fen={preview.fen()} mini flipped={flipped} lastMove={preview.history({ verbose: true }).at(-1)} />;
+}
+
+const sideOptions = [["all", "All openings"], ["white", "I play White"], ["black", "I play Black"]] as const;
+
+/** Phones: the side choice as a rounded dropdown menu, so the three options never wrap. */
+function SideMenu({ side, counts, onChoose }: { side: LearningSide; counts: Record<LearningSide, number>; onChoose: (value: LearningSide) => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const items = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    if (!open) return;
+    items.current[Math.max(0, sideOptions.findIndex(([value]) => value === side))]?.focus();
+    const close = (event: PointerEvent) => { if (!box.current?.contains(event.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open, side]);
+  const choose = (value: LearningSide) => { setOpen(false); onChoose(value); box.current?.querySelector<HTMLButtonElement>(".side-trigger")?.focus(); };
+  const onKey = (event: React.KeyboardEvent, index: number) => {
+    if (event.key === "Escape") { event.preventDefault(); setOpen(false); box.current?.querySelector<HTMLButtonElement>(".side-trigger")?.focus(); }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      items.current[(index + (event.key === "ArrowDown" ? 1 : -1) + sideOptions.length) % sideOptions.length]?.focus();
+    }
+  };
+  const label = sideOptions.find(([value]) => value === side)?.[1] ?? "All openings";
+  return <div className="side-select" ref={box}>
+    <button type="button" className="side-trigger" aria-haspopup="listbox" aria-expanded={open} aria-label={`Which side do you play: ${label}`}
+      onClick={() => setOpen((value) => !value)}>
+      {side !== "all" && <SideDot side={side} />}<span className="side-label">{label}</span><span className="n">{counts[side]}</span>
+      <ChevronDown size={16} aria-hidden="true" className={open ? "up" : ""} />
+    </button>
+    {open && <div className="side-list" role="listbox" aria-label="Which side do you play">
+      {sideOptions.map(([value, text], index) =>
+        <button key={value} type="button" role="option" aria-selected={side === value} className={side === value ? "on" : ""}
+          ref={(element) => { items.current[index] = element; }} onKeyDown={(event) => onKey(event, index)} onClick={() => choose(value)}>
+          {value !== "all" ? <SideDot side={value} /> : <span className="side-dot-gap" />}<span className="side-label">{text}</span><span className="n">{counts[value]}</span>
+          <Check size={16} aria-hidden="true" className="tick" />
+        </button>)}
+    </div>}
+  </div>;
 }
