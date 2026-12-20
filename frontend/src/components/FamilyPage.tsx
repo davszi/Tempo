@@ -245,7 +245,7 @@ export function FamilyPage({ name }: { name: string }) {
         <p className="eyebrow">A recommendation, not a rule</p>
         <h2 id="lb-dialog-title">Before a new batch</h2>
         {dialog.warnings.map((warning) => <p key={warning.code} className="muted">{warning.text}</p>)}
-        <div className="row" style={{ marginTop: 14 }}>
+        <div className="row" style={{ marginTop: 16 }}>
           <button className="btn primary" autoFocus onClick={() => setDialog(null)}>Follow the recommendation</button>
           <button className="btn ghost" onClick={dialog.onAnyway}>{dialog.anyway}</button></div>
       </div></div>}

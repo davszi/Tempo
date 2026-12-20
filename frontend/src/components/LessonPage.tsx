@@ -520,9 +520,9 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
       {!guided && <div className="next-move"><span className="icon">{hintMove ? <Lightbulb size={22} /> : <RotateCcw size={22} />}</span><div>
           <span>{hintMove ? "Hint" : retrying ? "One more try" : "Your next move"}</span><h2>{hintMove ? nextSan : "Recall the move"}</h2>
           <small className="muted">{mistakes ? `${plural(mistakes, "mistake")} so far` : "Mistakes: none yet"}</small></div></div>}
-      {!learning && <button className="btn ghost full" style={{ marginBottom: 14 }} disabled={busy || !yourTurn} onClick={() => void giveUp()}>
+      {!learning && <button className="btn ghost full" style={{ marginBottom: 16 }} disabled={busy || !yourTurn} onClick={() => void giveUp()}>
         <CircleHelp size={16} /> I don't remember</button>}
-      <h3 style={{ marginBottom: 10 }}>The line so far</h3>
+      <h3 style={{ marginBottom: 12 }}>The line so far</h3>
       <div className="moves line-strip" ref={(strip) => { if (strip) strip.scrollLeft = strip.scrollWidth; }}>{game.history().map((move, index) => <span key={index} className="mv">{index % 2 === 0 && <small>{index / 2 + 1}.</small>}{move}</span>)}
         {shown === 0 && <span className="muted small">No moves yet.</span>}</div>
       {learning && <><hr className="divider" /><span className="muted small">Progress is saved automatically.</span></>}
@@ -619,7 +619,7 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
             <ul className="list scroll">{closest.slice(0, 8).map(({ line: other, shared }) => <li key={other.line_id}>
               <VariationItem lineId={other.line_id} shared={shared} suggested={other === nextLine} /></li>)}</ul>
             {closest.length > 8 && <details className="more"><summary>Other variations <span className="chip plain">{closest.length - 8}</span></summary>
-              <ul className="list scroll" style={{ marginTop: 10 }}>{closest.slice(8).map(({ line: other }) => <li key={other.line_id}>
+              <ul className="list scroll" style={{ marginTop: 12 }}>{closest.slice(8).map(({ line: other }) => <li key={other.line_id}>
                 <VariationItem lineId={other.line_id} suggested={false} /></li>)}</ul></details>}
           </> : <p className="muted small" style={{ margin: 0 }}>This is the only line of this opening.</p>}
         </section>}
@@ -657,7 +657,7 @@ function CorrectionList({ corrections, side }: { corrections: Corrections; side:
   const rest = ended_at == null ? [] : moves.slice(ended_at + 1).map((_, offset) => ended_at + 1 + offset);
   const own = (ply: number) => side === "both" || ply % 2 === (side === "black" ? 1 : 0);
   if (!missed.length && !rest.length) return null;
-  return <div className="corrections" style={{ marginTop: 14 }}>
+  return <div className="corrections" style={{ marginTop: 16 }}>
     {missed.length > 0 && <>
       <h3 style={{ marginBottom: 8 }}>Moves to remember</h3>
       <ul className="list" style={{ margin: 0 }}>{missed.map((miss) => <li key={miss.move_index} className="small">
