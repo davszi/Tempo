@@ -4,6 +4,7 @@ import pieceData from "../assets/pieces.json";
 /* Themes colour the app, the board and the pieces. Each theme lists [dark, light] colours for White's
    pieces and for Black's; the CSS variables for the rest of the app live in styles.css. */
 export const THEMES = [
+  { id: "system", name: "System", note: "Clean and neutral; follows your light or dark setting", board: ["#e6ebf1", "#8aa0b6"], pieces: { w: ["#1c1c1e", "#ffffff"], b: ["#1c1c1e", "#b8c4d0"] } },
   { id: "forest", name: "Forest", note: "The calm TEMPO green", board: ["#ecf1e8", "#7e9c85"], pieces: { w: ["#1d3527", "#fbfaf1"], b: ["#1f3a2c", "#cfe3d6"] } },
   { id: "walnut", name: "Walnut", note: "Classic wooden board", board: ["#f0d9b5", "#b58863"], pieces: { w: ["#3b2a1c", "#fff8ec"], b: ["#3a2617", "#e8c9a4"] } },
   { id: "ocean", name: "Ocean", note: "Cool blue, warm arrows", board: ["#e2edf3", "#6f9cb4"], pieces: { w: ["#14304a", "#f7fbff"], b: ["#133049", "#bcd9ec"] } },
@@ -59,13 +60,13 @@ export function loadAppearance(): Appearance {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
     return {
-      theme: THEMES.some((t) => t.id === saved.theme) ? saved.theme : "forest",
+      theme: THEMES.some((t) => t.id === saved.theme) ? saved.theme : "system",
       pieces: PIECE_SETS.some((p) => p.id === saved.pieces) ? saved.pieces : "cburnett",
     };
-  } catch { return { theme: "forest", pieces: "cburnett" }; }
+  } catch { return { theme: "system", pieces: "cburnett" }; }
 }
 export function storeAppearance(value: Appearance) {
   try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* storage unavailable */ }
 }
-export const AppearanceContext = createContext<Appearance>({ theme: "forest", pieces: "cburnett" });
+export const AppearanceContext = createContext<Appearance>({ theme: "system", pieces: "cburnett" });
 export const useAppearance = () => useContext(AppearanceContext);
