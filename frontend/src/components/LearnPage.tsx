@@ -1,6 +1,6 @@
 import { LearningLoop } from "./LearningCharts";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownWideNarrow, LockKeyhole, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowDownWideNarrow, LockKeyhole, Search, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { learningSideKey, useApp, type LearningSide } from "../lib/app";
 import { allOpeningTypes, linesByType, openingTypes, playerMoveCount } from "../lib/catalog";
 import openingDifficulty from "../data/openingDifficulty.json";
@@ -81,6 +81,12 @@ export function LearnPage() {
               {value !== "all" && <SideDot side={value} />}{label}
               <span className="n">{cards.filter(({ family }) => value === "all" || family.side === value).length}</span></button>)}
         </div>
+        {/* Phones: the same choice as a dropdown, so the three options never wrap. */}
+        <label className="side-select"><span className="sr">Which side do you play</span>
+          <select value={side} onChange={(event) => chooseSide(event.target.value as typeof side)}>
+            {([["all", "All openings"], ["white", "I play White"], ["black", "I play Black"]] as const).map(([value, label]) =>
+              <option key={value} value={value}>{label} ({cards.filter(({ family }) => value === "all" || family.side === value).length})</option>)}
+          </select><ChevronDown size={16} aria-hidden="true" /></label>
         <div className="learning-filter">
           <button type="button" className={`btn sm ${menu === "sort" ? "primary" : "ghost"}`}
             aria-expanded={menu === "sort"} aria-controls="learning-sort"
