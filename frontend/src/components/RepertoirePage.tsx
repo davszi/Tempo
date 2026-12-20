@@ -70,7 +70,7 @@ function RepertoireOpenings({ batches }: { batches: StudyBatch[] }) {
       <div><span className="step-n">1</span><b>Learn a batch</b><small>Pick an opening in Learning and study its first batch on three days.</small></div>
       <div><span className="step-n">2</span><b>It lands here</b><small>Each learned line with its chance to pass a review today.</small></div>
       <div><span className="step-n">3</span><b>Review in time</b><small>A line comes back when that chance falls to 90%.</small></div></div>
-      <div style={{ textAlign: "center", marginTop: 18 }}><button className="btn primary" onClick={() => go("#/learn")}><BookOpen size={16} /> Start an opening</button></div></div></>;
+      <div style={{ textAlign: "center", marginTop: 20 }}><button className="btn primary" onClick={() => go("#/learn")}><BookOpen size={16} /> Start an opening</button></div></div></>;
   }
 
   return <>{head}
@@ -150,7 +150,7 @@ function OpeningLines({ name, batches, walks }: { name: string; batches: StudyBa
     <header className="page-head fam-head"><div><p className="eyebrow">Repertoire · {family.eco}</p><h1>{family.name}</h1>
       <p className="lead">{learned.length} of {plural(family.lines.length, "line")} learned{due.length ? ` · ${due.length} due` : ""}{relearn.length ? ` · ${relearn.length} to relearn` : ""}{inStudy.length ? " · a batch in study" : ""}</p></div>
       <span className="side-badge"><SideDot side={family.side} />You play {sideName(family.side)}</span></header>
-    <div className="row" style={{ marginBottom: 18 }}>
+    <div className="row" style={{ marginBottom: 20 }}>
       {due.length > 0 && <button className="btn primary" onClick={() => void startReviewOpening(state.id!)}><RotateCcw size={16} /> Review opening ({due.length} due)</button>}
       {studyDue.length > 0 && <button className={`btn ${due.length ? "ghost" : "primary"}`} onClick={() => go(`#/study/${studyDue[0].batch_id}`)}><Play size={16} /> Study session {studyDue[0].next_session}</button>}
       <button className="btn ghost" onClick={() => go(`#/family/${encodeURIComponent(family.name)}`)}><Layers size={16} /> Learn a new batch</button>
@@ -172,7 +172,7 @@ function OpeningLines({ name, batches, walks }: { name: string; batches: StudyBa
       </section>
       <div className="stack">{selected ? <LineMenu line={selected} onClose={() => setPicked(null)} onReview={() => void startReview(selected.line_id)}
         onRelearn={() => go(`#/study/relearn-${selected.line_id}`)} />
-        : <section className="card muted small" style={{ padding: 18 }}>Tap a learned line on the tree to review it, relearn it or see how its memory fades.</section>}</div>
+        : <section className="card muted small" style={{ padding: 20 }}>Tap a learned line on the tree to review it, relearn it or see how its memory fades.</section>}</div>
     </div>
   </>;
 }
@@ -193,7 +193,7 @@ function LineMenu({ line, onClose, onReview, onRelearn }: { line: RepertoireLine
       <button className={`btn ${line.to_relearn ? "primary" : "ghost"}`} onClick={onRelearn}><BookOpen size={16} /> Relearn</button></div>
     <p className="muted small">{line.to_relearn ? "Relearning takes it off “To relearn”; its next review then comes like a newly studied line's."
       : "Review is a normal review of this line alone. Relearn is one short session like study session 1; you choosing it is not recorded."}</p>
-    {!line.to_relearn && <><h3 style={{ marginTop: 14 }}>How its memory fades</h3><MemoryChart line={line} repertoire={repertoire} now={now} /></>}
+    {!line.to_relearn && <><h3 style={{ marginTop: 16 }}>How its memory fades</h3><MemoryChart line={line} repertoire={repertoire} now={now} /></>}
     <div className="facts">
       <div className="fact"><span>Learned</span><b>{fmtDate(line.learned_at, { day: "numeric", month: "short" })}</b></div>
       <div className="fact"><span>Next review</span><b>{line.to_relearn ? "Paused" : isDue(line, now) ? "Now" : fmtDate(line.next_review_at, { day: "numeric", month: "short" })}</b></div>

@@ -34,7 +34,7 @@ export function SettingsPage({ appearance, onChange, profile }: {
           <span className="theme-board">{(["wK", "bQ", "wN", "bN"] as const).map((code, k) =>
             <i key={code} style={{ background: item.board[k % 2] }}><img src={pieceImage(appearance.pieces, code, item.id)} alt="" /></i>)}</span>
           <b>{item.name}</b><small>{item.note}</small></button>)}</div>
-        <h2 className="ap-title" style={{ marginTop: 26 }}><Crown size={18} /> Pieces</h2><p className="ap-sub">Every set is recoloured to match the theme you pick.</p>
+        <h2 className="ap-title" style={{ marginTop: 28 }}><Crown size={18} /> Pieces</h2><p className="ap-sub">Every set is recoloured to match the theme you pick.</p>
         <div className="themes">{PIECE_SETS.map((item) => <button key={item.id} className={`theme ${appearance.pieces === item.id ? "on" : ""}`}
           aria-pressed={appearance.pieces === item.id} onClick={() => onChange({ ...appearance, pieces: item.id })}>
           <span className="pset-board">{sample(item.id)}</span><b>{item.name}</b><small>{item.note}</small></button>)}</div>

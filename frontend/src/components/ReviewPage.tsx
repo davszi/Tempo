@@ -57,7 +57,7 @@ export function ReviewPage() {
     {rest > 0 && <details className="more"><summary>Show {plural(rest, "more line")} scheduled later</summary>
       {later.map(groupRow)}</details>}
   </section>
-  {relearn.length > 0 && <section className="card relearn-list" aria-label="To relearn" style={{ marginTop: 18 }}>
+  {relearn.length > 0 && <section className="card relearn-list" aria-label="To relearn" style={{ marginTop: 20 }}>
     <h2>To relearn</h2>
     <p className="muted small">Failed in two reviews in a row: their reviews pause until you relearn them.</p>
     <ul>{relearn.map((line) => <li key={line.line_id}><span><LineTitle line={line} /></span>

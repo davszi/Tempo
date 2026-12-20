@@ -31,12 +31,12 @@ export function DashboardPage() {
     <header className="page-head"><p className="eyebrow">Dashboard</p><h1>{today}</h1>
       <p className="lead">{due.length ? `You have ${plural(due.length, "line")} to review today.` : lines.length ? "Your repertoire is fresh. Learn something new?" : "Pick an opening, learn one line, and TEMPO will remind you before you forget it."}</p></header>
     <div className="grid2">
-      <div className="card"><div className="row" style={{ marginBottom: 14 }}><h2>Continue learning</h2><span className="spacer" />
+      <div className="card"><div className="row" style={{ marginBottom: 16 }}><h2>Continue learning</h2><span className="spacer" />
         <button className="btn sm ghost" onClick={() => go("#/learn")}>All openings</button></div>
         {inProgress.length ? <ul className="list">{inProgress.slice(0, 4).map(({ line, saved }) => { const done = progressMoves(saved); return <li key={line!.line_id}>
           <button className="item" onClick={() => void startLearning(line!.line_id)}>
             <span className="grow"><b>{line!.opening_family} · {lineLabel(line!)}</b><small>Playing {saved.side === "black" ? "Black" : "White"} · {done.done} of {plural(done.total, "move")}</small>
-              <span className="bar" style={{ marginTop: 6 }}><i style={{ width: `${Math.round(done.done / done.total * 100)}%` }} /></span></span>
+              <span className="bar" style={{ marginTop: 8 }}><i style={{ width: `${Math.round(done.done / done.total * 100)}%` }} /></span></span>
             <ChevronRight size={18} /></button></li>; })}</ul>
           : <div className="empty">Nothing in progress. Leave a lesson at any time and it waits for you here.</div>}
       </div>
