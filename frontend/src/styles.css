@@ -149,6 +149,12 @@ svg.i { width: 18px; height: 18px; flex-shrink: 0; }
 .chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 11px; font-weight: 600; white-space: nowrap; }
 .chip.warn { background: color-mix(in srgb, var(--hard) 18%, transparent); color: var(--hard); }
 .chip.bad { background: color-mix(in srgb, var(--again) 16%, transparent); color: var(--again); }
+.extended-tag { justify-self: start; }
+.item .extended-tag { margin-top: 4px; }
+.extended-note { margin: 8px 0; }
+.extended-note > summary { cursor: pointer; list-style: none; }
+.extended-note > summary::-webkit-details-marker { display: none; }
+.extended-note > p { margin: 8px 0 0; }
 .chip.plain { background: var(--pale); color: var(--muted); border: 1px solid var(--line); }
 .bar { height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }

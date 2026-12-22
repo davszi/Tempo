@@ -5,7 +5,7 @@ import { lineLabel } from "../lib/catalog";
 import { checkBatch, refreshStudy, startBatch, suggestBatch, useStudy, type BatchCheck, type BatchItem, type Suggestion, type Warning } from "../lib/study";
 import { OpeningTree, lineKindLabel, numbered, type LineState } from "./OpeningTree";
 import { LearningLoop } from "./LearningCharts";
-import { SideDot, fmtDate, plural, sideName } from "./common";
+import { ExtendedTag, SideDot, fmtDate, plural, sideName } from "./common";
 
 /** The batch being prepared, kept while the player moves around the app (R9: prepared only on request). */
 type Draft = { suggestion: Suggestion; items: BatchItem[]; check: BatchCheck };
@@ -62,6 +62,7 @@ export function FamilyPage({ name }: { name: string }) {
   const byId = useMemo(() => new Map((family?.lines ?? []).map((line) => [line.line_id, line])), [family]);
   const itemName = (item: { line_id: number | null; moves: string[] }) => item.line_id != null && byId.get(item.line_id)
     ? lineLabel(byId.get(item.line_id)!) : `Own line: ${numbered(item.moves, Math.max(0, item.moves.length - 3), item.moves.length)}`;
+  const extendedTag = (lineId: number | null) => lineId != null && byId.has(lineId) ? <ExtendedTag line={byId.get(lineId)!} /> : null;
   const pickedLine = picked != null ? byId.get(picked) : undefined;
   // The line the player tapped, and what adding, dropping or swapping it would do to the batch.
   const [preview, setPreview] = useState<{ lineId: number; total: number; blocked: boolean; swapOut: string[]; items: BatchItem[] } | null>(null);
@@ -152,6 +153,7 @@ export function FamilyPage({ name }: { name: string }) {
       <div className="row" style={{ justifyContent: "space-between" }}><p className="eyebrow" style={{ margin: 0 }}>{pickedLine.eco} · {lineKindLabel[info.kind]}</p>
         <button className="btn sm quiet" aria-label="Close" onClick={() => setPicked(null)}><X size={14} /></button></div>
       <h3 style={{ margin: "6px 0 4px" }}>{lineLabel(pickedLine)}</h3>
+      <ExtendedTag line={pickedLine} explain />
       {info.kind !== "learned" && info.kind !== "relearn" && <p className="muted small mono" style={{ margin: "0 0 8px" }}>{numbered(moves, 0, moves.length)}</p>}
       {info.kind === "learned" || info.kind === "relearn" ? <>
         <p className="muted small">{info.kind === "relearn" ? "Failed twice in a row: reviews of it pause until you relearn it."
@@ -197,7 +199,7 @@ export function FamilyPage({ name }: { name: string }) {
       const conflict = draft.check.conflicts.some((c) => c.index === index);
       return <li key={itemKey(item)} className={conflict ? "conflict" : ""}>
         <button className="lb-item" onClick={() => item.line_id != null && setPicked(item.line_id)}>
-          <em>{index + 1}</em>{item.line_id == null ? <GitMerge size={14} /> : null}<span>{itemName(item)}</span>
+          <em>{index + 1}</em>{item.line_id == null ? <GitMerge size={14} /> : null}<span>{itemName(item)} {extendedTag(item.line_id)}</span>
           <small>{item.line_id === mainLineId ? "main line · " : ""}{plural(draft.check.costs[index] ?? 0, "new move")}</small></button>
         <button className="btn sm quiet" aria-label={`Drop ${itemName(item)}`} disabled={busy || draft.items.length < 2}
           onClick={() => void adjust(draft.items.filter((_, other) => other !== index))}><X size={13} /></button></li>;
@@ -233,7 +235,7 @@ export function FamilyPage({ name }: { name: string }) {
         <div className="lb-legend">
           <span className="ot-learned"><i />Learned</span><span className="ot-study"><i />In study</span>
           <span className="ot-batch"><i />This batch</span><span className="ot-greyed"><i />Your move not kept</span><span><i />A later batch</span></div>
-        {walk.length ? <OpeningTree lines={family.lines} walk={walk} side={family.side} state={state} picked={picked}
+        {walk.length ? <OpeningTree lines={family.lines} walk={walk} side={family.side} state={state} picked={picked} tag={extendedTag}
           onPick={(lineId) => { setPicked(lineId); if (window.innerWidth < 1400) requestAnimationFrame(() => document.querySelector(".lb-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }} label={`The ${family.lines.length} lines of the ${family.name} as a tree`} />
           : <div className="empty">Loading the tree…</div>}
         <p className="muted small" style={{ margin: "10px 0 0" }}>Main line first, then the lines in the order batches take them. Numbers are this batch's order; percentages are learned lines' chance to pass now.</p>

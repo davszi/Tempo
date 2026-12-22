@@ -223,7 +223,7 @@ scheduler and practice logic and is only worth it for per-move learning.
 that reach one position by different move orders share a parent, and a
 heading row stands where lines branch (CR10). The backend no longer
 recomputes every parent from move prefixes; `Store.add_line` links only the
-line it adds, by prefix, as described under [the schema](#opening_lines-10-fields).
+line it adds, by prefix, as described under [the schema](#opening_lines-12-fields).
 
 ### 8. Only subvariations can be learned
 
@@ -299,6 +299,15 @@ practice tables' references stay on `opening_lines`. This upgrade does not
 rebuild the catalog's content: only the committed demo database holds the
 rebuilt catalog.
 
+**Added on 2026-12-22.** A catalog without `own_moves_added` and
+`original_move_changed` gains both columns with 0 in every row, so it marks no
+line as extended. The hosted app then copies the values from the shipped
+`backend/tempo_demo.sqlite` at each start (`fill_extensions` in
+`backend/hosting.py`), only to a line with the same `line_id` and `moves_uci`
+and only where the values differ; every other column and table stays as it is.
+A local copy made before this change keeps 0, so its app shows no "Extended"
+tag, until the copy is replaced.
+
 ## Schema
 
 ## opening_families (3 fields)
@@ -309,7 +318,7 @@ rebuilt catalog.
 | `name` | Unique family name, such as Sicilian Defense. Accepted and Declined lines belong to their gambit's family, such as Queen's Gambit. |
 | `family_side` | Side the family belongs to: `white` or `black`. Required. |
 
-## opening_lines (10 fields)
+## opening_lines (12 fields)
 
 One row per opening line or heading. Each line contains moves for both colors.
 
@@ -325,6 +334,8 @@ One row per opening line or heading. Each line contains moves for both colors.
 | `master_games` | Games in the Lichess masters database that reach that position, from the counts the import used. Empty for most headings and in an upgraded older catalog. |
 | `online_games` | The same in the Lichess online database, without bullet. |
 | `learnable` | 1 for a line a player can learn, 0 for a heading. |
+| `own_moves_added` | How many of the player's own moves (the family side's) the rebuild added to a short line (CR13). 0 for a line it did not extend and for every heading. Set by the import tool; Learning shows it as "Extended +N moves". |
+| `original_move_changed` | 1 when an extended line no longer starts with its originally stored moves. Exactly one move differs then: the stored last move, the opponent's, which CR4 cut and CR13 replaced with the most-played one. |
 
 A line can be learned only when the catalog marks it `learnable`; `LEARNABLE` in `backend/store.py` holds the condition. Learning a heading is refused, and only learnable lines can join a repertoire. A line already in a player's repertoire stays reviewable if it later becomes a heading.
 
@@ -402,6 +413,8 @@ operations preserve existing line IDs.
 | `opening_lines.master_games` | `INTEGER` | nullable |
 | `opening_lines.online_games` | `INTEGER` | nullable |
 | `opening_lines.learnable` | `INTEGER` | required (NOT NULL), default 1, 0 or 1 |
+| `opening_lines.own_moves_added` | `INTEGER` | required (NOT NULL), default 0 |
+| `opening_lines.original_move_changed` | `INTEGER` | required (NOT NULL), default 0, 0 or 1 |
 | `opening_line_routes.family_id` | `INTEGER` | required (NOT NULL) |
 | `opening_line_routes.moves_uci` | `TEXT` | required (NOT NULL) |
 | `opening_line_routes.line_id` | `INTEGER` | required (NOT NULL) |
@@ -438,7 +451,7 @@ constraints are described under Storage operations and constraints.
 | `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings and its inputs: the catalog before the rebuild (`source_catalog.sqlite`) and the master and online counts |
 | `backend/practice_controller.py`, `backend/ml_controller.py` | Refuse heading lines in Learning and in a new repertoire entry |
 | `backend/demo.py` | Picks the first learnable line for the terminal demo |
-| `backend/tempo_demo.sqlite` | Since 2026-12-08 the rebuilt catalog: 72 families, 1,962 lines (1,243 learnable), 450 routes, no practice data; SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`. Until then: upgraded by decision 9, 82 families (43 white, 39 black), 2,719 lines |
+| `backend/tempo_demo.sqlite` | Since 2026-12-08 the rebuilt catalog: 72 families, 1,962 lines (1,243 learnable), 450 routes, no practice data; since 2026-12-22 with the two extension columns; SHA-256 `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836` (`5f24494e…` before them). Until then: upgraded by decision 9, 82 families (43 white, 39 black), 2,719 lines |
 | `frontend/src/lib/learning.ts` | `distinguishingMoves` labels same-name lines from the move where they first differ, for example "7…Be6 8.f3" (decision 5) |
 | `frontend/src/lib/catalog.ts`, `frontend/src/components/LearnPage.tsx`, `frontend/src/components/FamilyPage.tsx`, `frontend/src/lib/practiceApi.ts` | Group the API catalog into families and show learnable lines with distinguishing moves; related lessons use shared opening plies |
 
@@ -632,7 +645,9 @@ every user's modified database. No experimental result is changed.
 
 A read-only query on 2026-12-08 supplied the numbers and rows that the
 first group of chapters of the page shows. Input: `backend/tempo_demo.sqlite`,
-SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`,
+SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`
+until 2026-12-22 and `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836`
+since, when two columns were added and no other value changed;
 the catalog the import tool built ([implementation](#implementation)); the
 worktree was at `69964f8`. The connection used `mode=ro`; no backend code
 ran. These are counts over catalog data, not measurements, and they hold for
@@ -659,6 +674,7 @@ foreign-key check returns no rows.
 | Learnable length | 9 to 35 plies, median 12; 5 to 18 own moves, median 6 |
 | Heading length | 1 to 24 plies, median 8; 19 headings of 1 or 2 plies, such as English Opening: after 1.c4 |
 | Lines per family | median 10.5; 15 families have one line; the five largest hold 775 lines (39.5%) |
+| Extended lines (added 2026-12-22) | 231 learnable lines in 54 families have `own_moves_added` above 0: 103 lines 1, 42 lines 2, 21 lines 3, 18 lines 4, 13 lines 5, 31 lines 6 and 3 lines 7; 55 of the 231 have `original_move_changed` 1 |
 | Positions and counts | every row has a `position`; `master_games` is empty on 702 rows and `online_games` on 707, all of them headings; every learnable line has both |
 | IDs | 1,600 rows keep an ID of the catalog before the rebuild: all 1,243 learnable lines, 653 of them with unchanged moves, and 357 headings; 362 headings are new, IDs 3866 to 4227 |
 | Names shared by more than one line | 160 names, 493 lines |
@@ -904,7 +920,8 @@ These are implementation facts, not new runtime or migration test results.
   team's confirmation status under Open questions.
 - `list_lines` returns catalog metadata and a derived `learnable` boolean,
   ordered by family name, line name and line ID. `learning_catalog(player_id)`
-  also returns moves and whether that player's repertoire contains the line;
+  also returns moves, the two extension columns (since 2026-12-22) and whether
+  that player's repertoire contains the line;
   it returns headings too, so the consumer still filters learnability.
 - `repertoire_rows` selects that player's progress joined to catalog details,
   ordered by due date, first learned date and line ID. It attaches repeating

@@ -5,6 +5,7 @@ import { learningSideKey, useApp, type LearningSide } from "../lib/app";
 import { allOpeningTypes, linesByType, openingTypes, playerMoveCount } from "../lib/catalog";
 import openingDifficulty from "../data/openingDifficulty.json";
 import popularity from "../data/openingPopularity.json";
+import { isExtended } from "../lib/extension";
 import { positionAt } from "../lib/learning";
 import type { OpeningLine } from "../lib/practiceApi";
 import { ChessBoard } from "./ChessBoard";
@@ -44,8 +45,9 @@ export function LearnPage() {
     const lineHits = term ? lines.filter((line) => line.name.toLowerCase().includes(term) || line.eco.toLowerCase() === term).length : 0;
     const learned = lines.filter((line) => line.learned).length;
     const inProgress = lines.filter((line) => progress[line.line_id]).length;
+    const extended = lines.filter(isExtended).length;
     const moveCounts = lines.map(playerMoveCount);
-    return { family, lines, nameHit, lineHits, learned, inProgress,
+    return { family, lines, nameHit, lineHits, learned, inProgress, extended,
       studyRank: studyRankByFamily.get(family.name) ?? studyOrder.length,
       shortestLineMoves: Math.min(...moveCounts),
       averageMoves: moveCounts.reduce((sum, count) => sum + count, 0) / moveCounts.length,
@@ -155,7 +157,7 @@ export function LearnPage() {
       : visibleCards.length ? <div className="learning-sections">{sections.map(({ title, cards }) => (
         <section key={title ?? "popular"} aria-label={title ?? undefined}>
           {title && <h2 className="learning-tier-title">{title}</h2>}
-          <div className="fam-grid">{cards.map(({ family, lines, lineHits, learned, inProgress }) => {
+          <div className="fam-grid">{cards.map(({ family, lines, lineHits, learned, inProgress, extended }) => {
             return <button key={family.name} className="fam" onClick={() => go(`#/family/${encodeURIComponent(family.name)}`)}
               onPointerEnter={(event) => { if (event.pointerType !== "touch") setHoveredFamily(family.name); }}
               onPointerLeave={() => setHoveredFamily(null)}>
@@ -166,6 +168,7 @@ export function LearnPage() {
                 {lineHits > 0 && <span className="chip">{plural(lineHits, "matching line")}</span>}
                 <div className="fam-progress"><span className="bar"><i style={{ width: `${Math.round(learned / lines.length * 100)}%` }} /></span>
                   <span>{learned}/{lines.length}</span></div>
+                {extended > 0 && <span className="chip extended-tag" title="These named lines were short. We added the most-played moves from real games.">{plural(extended, "extended line")}</span>}
                 {inProgress > 0 && <span className="chip warn">{inProgress} in progress</span>}
               </div></button>;
           })}</div>

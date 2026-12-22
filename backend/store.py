@@ -33,6 +33,8 @@ CREATE TABLE IF NOT EXISTS opening_lines (
     master_games INTEGER,
     online_games INTEGER,
     learnable INTEGER NOT NULL DEFAULT 1 CHECK (learnable IN (0, 1)),
+    own_moves_added INTEGER NOT NULL DEFAULT 0,   -- the player's own moves the rebuild added (CR13)
+    original_move_changed INTEGER NOT NULL DEFAULT 0 CHECK (original_move_changed IN (0, 1)),
     UNIQUE (family_id, moves_uci)
 );
 
@@ -48,6 +50,12 @@ CREATE TABLE IF NOT EXISTS opening_line_routes (
     PRIMARY KEY (family_id, moves_uci)
 );
 """
+
+# The columns of CATALOG_SCHEMA that an existing opening_lines table gains when the backend opens it.
+EXTENSION_COLUMNS = {
+    "own_moves_added": "INTEGER NOT NULL DEFAULT 0",
+    "original_move_changed": "INTEGER NOT NULL DEFAULT 0 CHECK (original_move_changed IN (0, 1))",
+}
 
 PRACTICE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS practice_events (
@@ -227,6 +235,11 @@ class Store:
             elif columns and "learnable" not in columns:
                 self._add_rebuild_columns(db)
             run_statements(db, CATALOG_SCHEMA + PRACTICE_SCHEMA)
+            # Which lines the rebuild extended, on a catalog built before these columns existed: no line is marked.
+            catalog_columns = {row["name"] for row in db.execute("PRAGMA table_info(opening_lines)")}
+            for column, declaration in EXTENSION_COLUMNS.items():
+                if column not in catalog_columns:
+                    db.execute(f"ALTER TABLE opening_lines ADD COLUMN {column} {declaration}")
             # Repeating's fail count and "To relearn" (R23) on lines learned before these columns existed.
             line_columns = {row["name"] for row in db.execute("PRAGMA table_info(player_lines)")}
             if "fails_in_row" not in line_columns:
@@ -382,11 +395,13 @@ class Store:
     def learning_catalog(self, player_id):
         with self.transaction() as db:
             return [
-                {**dict(row), "learned": bool(row["learned"]), "learnable": bool(row["learnable"])}
+                {**dict(row), "learned": bool(row["learned"]), "learnable": bool(row["learnable"]),
+                 "original_move_changed": bool(row["original_move_changed"])}
                 for row in db.execute(
                     f"""SELECT o.line_id, f.family_id, f.name AS opening_family, f.family_side, o.name, o.eco,
                                o.moves_uci, o.parent_line_id, {LEARNABLE} AS learnable,
-                               o.master_games, p.line_id IS NOT NULL AS learned
+                               o.master_games, o.own_moves_added, o.original_move_changed,
+                               p.line_id IS NOT NULL AS learned
                         FROM opening_lines AS o
                         JOIN opening_families AS f USING (family_id)
                         LEFT JOIN player_lines AS p ON p.line_id = o.line_id AND p.player_id = ?

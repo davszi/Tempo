@@ -119,6 +119,31 @@ class FullBuild(unittest.TestCase):
         self.assertEqual(self.line("French Defense: Exchange Variation, Svenonius Variation")[0][0],
                          "e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4d5 e6d5 c1g5 f8e7")
 
+    def test_extended_lines_say_how_many_own_moves_were_added(self):  # CR13
+        def stored(line_id):
+            return self.q("SELECT own_moves_added, original_move_changed FROM opening_lines WHERE line_id = ?", line_id)
+        self.assertEqual(stored(1103), [(2, 1)])  # Hector Gambit, 3 to 5: CR4 cut 4.Ng5, CR13 went on with 4.Nxe4
+        self.assertEqual(stored(1117), [(6, 0)])  # Mindeno Variation, Retreat Line, 4 to 10
+        self.assertEqual(self.q("SELECT COUNT(*), SUM(original_move_changed), COUNT(DISTINCT family_id), "
+                                "SUM(own_moves_added = 1) FROM opening_lines WHERE own_moves_added > 0"),
+                         [(231, 55, 54, 103)])
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines WHERE learnable = 0 "
+                                "AND (own_moves_added OR original_move_changed)"), [(0,)])  # headings
+
+    def test_added_own_moves_match_the_source(self):  # CR13, against the stored moves before the rebuild
+        source = sqlite3.connect(SEED.as_uri() + "?mode=ro", uri=True)
+        before = {i: m.split() for i, m in source.execute("SELECT line_id, moves_uci FROM opening_lines")}
+        source.close()
+        for line_id, moves, side, added, changed in self.q(
+                "SELECT line_id, moves_uci, family_side, own_moves_added, original_move_changed "
+                "FROM opening_lines JOIN opening_families USING (family_id) WHERE learnable = 1"):
+            old, new, off = before[line_id], moves.split(), 0 if side == "white" else 1
+            self.assertEqual(added, cb.own_count(len(new), off) - cb.own_count(len(old), off), line_id)
+            differs = [i for i, move in enumerate(old) if i < len(new) and move != new[i]]
+            # One original move changed: the stored last move, the opponent's.
+            self.assertEqual(differs, [len(old) - 1] if changed else [], line_id)
+            self.assertFalse(changed and (len(old) - 1) % 2 == off, line_id)
+
     def test_case_3b_lines_stay_learnable_inside_the_tree(self):  # owner's decision of 2026-12-08
         self.assertGreater(self.summary["learnable_with_children"], 0)
         self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines h WHERE learnable = 1 AND EXISTS "

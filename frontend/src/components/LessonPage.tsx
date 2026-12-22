@@ -14,7 +14,7 @@ import { forgetSkip, markSkipped, nextDueLine, nextEarlyLine, otherDueCount, pas
 import { playSound, savedSound } from "../lib/sound";
 import { PositionBar } from "./PositionBar";
 import { ChessBoard } from "./ChessBoard";
-import { LineTitle, fmtDate, plural, sideName } from "./common";
+import { ExtendedTag, LineTitle, fmtDate, plural, sideName } from "./common";
 
 const promotions = { q: "Queen", r: "Rook", b: "Bishop", n: "Knight" } as const;
 const gradeClass: Record<Grade, string> = { Again: "g1", Hard: "g2", Good: "g3", Easy: "g4" };
@@ -587,7 +587,8 @@ export function LessonPage({ initial, withoutHints = false, onExit }: {
   return <>
     <button className="back" onClick={() => void exit(learning ? `#/family/${encodeURIComponent(line?.opening_family ?? "")}` : "#/review")}>
       <ArrowLeft size={16} /> {learning ? line?.opening_family ?? "Openings" : "Repeating"}</button>
-    <div className="session-head"><div><p className="eyebrow">{guided ? "Guided learning" : learning ? "Learning · Recall practice" : session.practice ? "Repeating · Practice" : "Repeating"} · {sideName(side)}</p><h1>{title}</h1></div>
+    <div className="session-head"><div><p className="eyebrow">{guided ? "Guided learning" : learning ? "Learning · Recall practice" : session.practice ? "Repeating · Practice" : "Repeating"} · {sideName(side)}</p><h1>{title}</h1>
+      {learning && line && <ExtendedTag line={line} explain />}</div>
       <span className="badge">{movesDone} / {plural(movesTotal, "move")}</span></div>
     <div className="session">
       <div className="board-col">
@@ -639,7 +640,7 @@ function VariationItem({ lineId, shared, suggested }: { lineId: number; shared?:
     detail = `branches at ${Math.floor(ply / 2) + 1}${ply % 2 ? "…" : "."} ${san[ply]}`;
   }
   return <button className="item" onClick={() => void startLearning(lineId)}>
-    <span className="grow"><b><LineTitle line={line} /></b><small>{line.eco} · {detail}</small></span>
+    <span className="grow"><b><LineTitle line={line} /></b><small>{line.eco} · {detail}</small><ExtendedTag line={line} /></span>
     {line.learned ? <span className="chip"><Check size={12} /> Learned</span> : progress[lineId] ? <span className="chip warn">In progress</span>
       : suggested ? <span className="chip warn">Suggested next</span> : null}
     <ChevronRight size={16} /></button>;

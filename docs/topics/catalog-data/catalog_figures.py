@@ -97,7 +97,7 @@ SAN = {
 
 # The database the app reads since 2026-12-08: the catalog the import tool built.
 NOW_DB = ROOT / "backend" / "tempo_demo.sqlite"
-NOW_SHA256 = "5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2"
+NOW_SHA256 = "a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836"
 # Numbers of the rebuilt catalog the page and its record state (catalog-data.md,
 # "Catalog shape after the rebuild"); the script fails when the data differ.
 EXPECT_NOW = {
@@ -834,7 +834,8 @@ def schema(_d):
 
     fam_lines = ["name (unique)", "family_side: white or black"]
     line_lines = ["family_id, name, eco", "moves_uci: unique within the family", "parent_line_id (optional, by position)",
-                  "position, master_games, online_games", "learnable: 1 for a line, 0 for a heading"]
+                  "position, master_games, online_games", "learnable: 1 for a line, 0 for a heading",
+                  "own_moves_added, original_move_changed"]
     route_lines = ["a merged line's moves, name, eco", "line_id: the row it merged into"]
     cap = dict(weight=600, mono=True, extra=' letter-spacing="1.5"')
     W, body = 1000, []
@@ -867,7 +868,8 @@ def schema(_d):
     nb += box(8, 26, 284, 108, "opening_families", "key: family_id", fam_lines, True, 14.5)
     nb += box(8, 170, 284, 196, "opening_lines", "key: line_id",
               ["family_id, name, eco", "moves_uci: unique per family", "parent_line_id (optional)",
-               "position, master_games,", "online_games, learnable"], True, 14.5)
+               "position, master_games, learnable", "online_games, own_moves_added,",
+               "original_move_changed"], True, 14.5)
     nb.append(arrow(60, 170, 60, 140, C.accent, 2))
     nb.append(text(70, 160, "family_id", 12.5, C.accent, mono=True))
     nb += box(8, 402, 284, 130, "opening_line_routes", "key: (family_id, moves_uci)",
@@ -1683,7 +1685,9 @@ def schema_additions(_d, _p):
     cols = [("line_id", "key", C.sub), ("family_id", "", C.sub), ("parent_line_id", "computed by position", C.warm),
             ("name, eco", "", C.sub), ("moves_uci", "unique per family", C.warm),
             ("+ position", "after the last move, as FEN", C.warm), ("+ master_games", "master games that reach it", C.warm),
-            ("+ online_games", "online games, no bullet", C.warm), ("+ learnable", "1 for a line, 0 for a heading", C.warm)]
+            ("+ online_games", "online games, no bullet", C.warm), ("+ learnable", "1 for a line, 0 for a heading", C.warm),
+            ("+ own_moves_added", "own moves an extension added", C.warm),
+            ("+ original_move_changed", "1 if one was replaced", C.warm)]
 
     def lines_box(x, y, w, fs, pitch):
         out = [rect(x, y, w, 46 + pitch * len(cols), C.panel, C.accent, 12),
@@ -1727,7 +1731,8 @@ def schema_additions(_d, _p):
     nb.append(text(8, y + 20, "opening_families, player_lines,", 12.5, C.sub, mono=True))
     nb.append(text(8, y + 38, "practice_events", 12.5, C.sub, mono=True))
     narrow = (NW, y + 48, "".join(nb))
-    return pair("Schema changes: columns position, master_games, online_games and learnable on opening_lines, moves_uci "
+    return pair("Schema changes: columns position, master_games, online_games, learnable, own_moves_added and "
+                "original_move_changed on opening_lines, moves_uci "
                 "unique within a family, parent_line_id computed by position, and a new table opening_line_routes keyed by "
                 "family and the merged line's moves; the other tables are unchanged", wide, narrow)
 

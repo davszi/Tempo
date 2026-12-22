@@ -327,7 +327,7 @@ Run the backend tests (session grading, accounts, first review timing and the ca
 python -m unittest discover -s backend/tests -t .
 ```
 
-Rebuild the catalog from the catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, into a new file ([import tool](open/catalog-rebuild.md#6-the-import-tool)); `backend/tempo_demo.sqlite` holds the catalog it built on 2026-12-08:
+Rebuild the catalog from the catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, into a new file ([import tool](open/catalog-rebuild.md#6-the-import-tool)); `backend/tempo_demo.sqlite` holds the catalog it built on 2026-12-08, with the two extension columns filled on 2026-12-22:
 
 ```powershell
 python -m backend.catalog_build --out new_catalog.sqlite

@@ -1,3 +1,5 @@
+import { CircleHelp } from "lucide-react";
+import { extensionLabel, extensionNote, isExtended } from "../lib/extension";
 import { positionAt } from "../lib/learning";
 import { lineLabel } from "../lib/catalog";
 import { dueInfo, isDue, passLevel } from "../lib/memory";
@@ -22,6 +24,17 @@ export function LineTitle({ line }: { line: { line_id: number; name: string; ope
   const { variants } = useApp();
   const extra = variants.get(line.line_id);
   return <>{lineLabel(line)}{extra && <span className="alt"> {extra}</span>}</>;
+}
+
+/** Learning only: the tag on a line the catalog rebuild extended, or nothing. The reason shows on hover; with
+ * `explain`, which cannot go inside a button, the tag also opens it by tap or keyboard. */
+export function ExtendedTag({ line, explain }: { line: OpeningLine; explain?: boolean }) {
+  if (!isExtended(line)) return null;
+  if (!explain) return <span className="chip extended-tag" title={extensionNote(line)}>{extensionLabel(line)}</span>;
+  return <details key={line.line_id} className="extended-note">
+    <summary className="chip" title={extensionNote(line)}>{extensionLabel(line)} <CircleHelp size={12} aria-hidden="true" /></summary>
+    <p className="muted small">{extensionNote(line)}</p>
+  </details>;
 }
 
 /** The moves of a line as numbered chips; `upTo` hides the moves not yet reached. */

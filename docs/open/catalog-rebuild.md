@@ -358,10 +358,12 @@ be another one. The Hector Gambit is named for White's 4.Ng5; the catalog
 stores it as 4.Nxe4 Nf6 5.Qe2 Nxe4. Of the 238 lines the tool grew to 5 or
 more own moves, 99 had lost a last opponent move to CR4, and 57 of those
 grew with a different move. The 238 are counted before CR14 and the last
-merge (7 and 3 lines). Computed on 2026-12-22 by running the functions of
+merge (7 and 3 lines); the built catalog holds 231 extended lines, 55 of
+them with a different move. Computed on 2026-12-22 by running the functions of
 `backend/catalog_build.py` on the source catalog and comparing each grown
 line with its stored moves; no output changed. No decision covers the
-names of these lines.
+names of these lines. Since 2026-12-22 Learning tags every extended line
+"Extended +N moves" ([section 5](#5-proposed-schema-additions)).
 
 **Changed by the owner on 2026-12-07:** where the masters position has too
 few games to continue, the extension follows the online moves (without
@@ -635,6 +637,15 @@ columns with CR16 on 2026-12-07.
 | `opening_lines.master_games` | Master games that reach that position, from the counts the import used. |
 | `opening_lines.learnable` | 1 for a line a player can learn, 0 for a heading; a case-3b line inside the tree is learnable although lines hang below it (owner's choice of 2026-12-08) |
 | `opening_lines.online_games` | Online games without bullet that reach that position, from the counts the import used (accepted by the owner on 2026-12-08) |
+| `opening_lines.own_moves_added` | The player's own moves CR13 added; 0 for a line that was not extended and for a heading (2026-12-22) |
+| `opening_lines.original_move_changed` | 1 when the stored last move, the opponent's, was replaced by another one (2026-12-22) |
+
+The last two serve a tag in Learning that a project member asked for on
+2026-12-22, choosing the wording "Extended +N moves", where N counts the
+player's own moves. The import tool writes them, because the catalog before
+the rebuild is not part of the app's database.
+[App & Practice](../topics/app-practice/app-practice.md#screens-and-practice)
+says where the tag shows.
 
 **Replaces `opening_line_names`** (proposed on 2026-12-03 after the owner's
 decision to keep alternative move sequences, accepted on 2026-12-07,
@@ -706,7 +717,10 @@ Built on 2026-12-08 at the owner's request ("build the import tool now"),
 as a tool that writes a new catalog file. The same day the owner asked to
 switch the app to it, "backing up first": `backend/tempo_demo.sqlite` now holds
 the tool's catalog (SHA-256
-`5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`), with
+`a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836`
+since the two extension columns of 2026-12-22,
+`5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`
+before), with
 empty practice tables (CR15). The
 [capability map](../CAPABILITY_MAP.md#capabilities) lists it as `exists`.
 

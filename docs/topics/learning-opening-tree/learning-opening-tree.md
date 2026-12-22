@@ -14,7 +14,7 @@ warning (section 3); acceptance, scope
 and the list of differences are in the
 [Learning overview, section 1](../learning-why/learning-why.md#1-status).
 The catalog facts below (lines, `position`, family side) are implemented. The
-tag for extended lines is decided and lands separately
+tag for extended lines is in the app's source since 2026-12-22
 ([section 9](#9-extended-lines-and-their-tag)).
 
 ## 2. The tree
@@ -69,7 +69,7 @@ orders that reach the same board are the same position:
 The board is compared as the catalog stores a position: FEN without the move
 counters, which includes the side to move, castling rights and the en passant
 square (`opening_lines.position`,
-[catalog schema](../catalog-data/catalog-data.md#opening_lines-10-fields)).
+[catalog schema](../catalog-data/catalog-data.md#opening_lines-12-fields)).
 This reading of "the board" is the record author's, consistent with the
 catalog; it was not put to the member separately. The rule applies inside one
 opening; boards shared between two openings are not covered
@@ -109,7 +109,7 @@ says, and stores no side.
 | 2026-12-07 | Bogdan (owner) | "option B use family side only" | R24 dropped: family side only; R25 step 2 dropped | The other side of an opening cannot be prepared (section 5) |
 | 2026-12-09 | Priyaaaanshu (team member) | "The board" | A position in rule 1 is the board, not the move order | The catalog stores a board only at line ends, so the batch builder must compute boards along every line (W2); boards shared between openings are not covered |
 | 2026-12-16 | Bogdan (owner) | "This hard enposed rule should be changed ,just like the one with the 4 day timeframe:It should be strong suggestion , not a set rule" | One own move per position (R2) is a strong suggestion with a warning, not a hard constraint | Learning two own moves in one position requires Repeating to handle ambiguous positions during review |
-| 2026-12-22 | Project member | "Extended +N moves" | Learning tags each extended line with the own moves the rebuild added, and an opening's card counts its extended lines ([section 9](#9-extended-lines-and-their-tag)) | The tag does not say when a line lost the move it is named after |
+| 2026-12-22 | Project member | "Extended +N moves" | Learning tags each extended line with the own moves the rebuild added, and an opening's card counts its extended lines ([section 9](#9-extended-lines-and-their-tag)) | The tag itself does not say when a line lost the move it is named after; only its explanation says that a move changed |
 
 ## 7. Open items
 
@@ -164,17 +164,21 @@ counts and examples from the two catalog files and stop when one differs.
 An **extended line** is a learnable line that the rebuild continued because its
 named line was short ([rebuild, section 3.6](../../open/catalog-rebuild.md#36-extend-short-lines-hybrid-rule)).
 
-**Status of the tag: wording decided on 2026-12-22, implementation landing
-separately.** At this record's commit the app does not show it.
+**Status of the tag: wording decided and implemented on 2026-12-22**
+(`ef8ea57`, `b1a09b3`). The built app has not been run with it yet. The
+[App & Practice record](../app-practice/app-practice.md#screens-and-practice)
+owns where each screen shows it.
 
 - Text: "Extended +N moves", and "Extended +1 move" for one. N is the number
   of own moves the rebuild added: own moves of the line now, minus own moves
   of the line with the same `line_id` before the rebuild.
 - Explanation: "The named line was short. We added the most-played moves from
-  real games."
+  real games." When the named line's last move was replaced, it adds: "One
+  original move also changed."
 - Learning shows it on each extended line; the opening's card shows a count,
   such as "23 extended lines", because lines were extended one by one, not
-  whole openings. Repeating does not show it.
+  whole openings. The opening page's tree leaves the tag out at 640 px or
+  narrower, where the line's panel shows it. Repeating does not show it.
 
 **Counts**, computed on 2026-12-22 by `catalog_counts` in
 [`learning_figures.py`](../learning-redesign/learning_figures.py), which

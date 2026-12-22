@@ -56,8 +56,21 @@ class OlderCatalog(Copy):
         Store(self.path)
         self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines"), [(2719,)])
 
+    def test_no_line_of_the_older_catalog_is_marked_extended(self):
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines WHERE own_moves_added OR original_move_changed"),
+                         [(0,)])
+
 
 class RebuiltCatalog(Copy):
+    def test_the_learning_catalog_says_which_lines_were_extended(self):  # CR13
+        lines = {line["line_id"]: line for line in self.store.learning_catalog("a player")}
+        shown = lambda line_id: (lines[line_id]["own_moves_added"], lines[line_id]["original_move_changed"])  # noqa: E731
+        self.assertEqual(shown(1103), (2, True))
+        self.assertEqual(shown(1117), (6, False))
+        self.assertEqual(shown(1163), (0, False))  # Panov Attack, Main Line: long enough before the rebuild
+        self.assertEqual(shown(3900), (0, False))  # the heading "Advance"
+        self.assertEqual(sum(line["own_moves_added"] > 0 for line in lines.values()), 231)
+
     def test_the_app_reads_the_rebuilt_catalog(self):
         self.assertEqual(self.q("SELECT COUNT(*) FROM opening_families"), [(72,)])
         self.assertEqual(self.q("SELECT COUNT(*) FROM player_lines"), [(0,)])  # CR15
