@@ -1159,12 +1159,13 @@ the paragraph that links section 7.
 | 1500 / 3500 / 8000 / 20000 ms; band conditions | Section 3.4 |
 | Decision procedure and end reasons | Section 3.5 |
 | Grade table, at most `L(M) + 1` mistakes | Section 3.6 |
+| Grades for 0 to 3 mistakes on an 8- and a 10-move line in the Normal band (Figure 6) | Sections 3.2, 3.5 and 3.6 |
 | Test vector values (Figures 1, 2 and 4, worked examples) | Section 3.7 |
 | Pass-chance formula, `r₂ = 0.5`, target 0.9, 0.96 to 0.99, intervals in units of `S` for targets 0.9 and 0.8 and, at 5 and 10 moves, for a sure retry (column "Current limits, no retries"), `w20 = 0.119761`, the refit's `w20 = 0.117834` | Section 3.8 |
 | Review behaviour, replays, leaving, part-way lines | Sections 4.1 to 4.3 |
 | Commit `6dd53f8`; 3,600,000 ms | Sections 5.3 and 10 |
 | Open items, weaknesses (8-move dip) | Sections 6.1 to 6.10 |
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
-| Again chances by length, with the retry chance and with a sure retry (Figure 3), averages 16.8% / 32.1% / 57.5% / 75.7% and 11.0%; second-miss and over-limit shares; Hard shares by Good rule (Figure 6); `R*(M)`, pass chance at 0.9 and days (table, Figure 7); 10% Again at `R*` | Section 8.6 |
+| Again chances by length, with the retry chance and with a sure retry (Figure 3), averages 16.8% / 32.1% / 57.5% / 75.7% and 11.0%; second-miss and over-limit shares; Hard shares by Good rule at 10 moves and recall 0.9 (24 and 5 of 100, chapter "Good with mistakes"); `R*(M)`, pass chance at 0.9 and days (table, Figure 7); 10% Again at `R*` | Section 8.6 |
 | Validation checks (Figure 8) | Section 9 |
 | Revision check of 2026-12-09 | Section 10 |

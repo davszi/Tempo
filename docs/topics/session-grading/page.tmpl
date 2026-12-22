@@ -405,30 +405,38 @@ These reviews are the record's [test vectors](session-grading-record.html#37-tes
 
 <!-- slide -->
 <p class="slide-eyebrow">Grading a review · Good with mistakes</p>
-<p class="slide-title">Letting Good allow mistakes below the limit keeps lines of 9 or more moves from collecting Hard grades</p>
-<div class="slide-main"><div class="slide-split is-wide-side"><figure class="sg-face">{{FACE_HARD_W}}{{FACE_HARD_N}}</figure>
-<div class="slide-stats">
-<div class="slide-stat is-plain"><b>24%</b><span>of 14-move reviews would be Hard from mistakes alone if any mistake capped the grade</span></div>
-<div class="slide-stat"><b>6%</b><span>under the rule, which allows Good with one mistake on these lines</span></div>
-<div class="slide-stat is-plain"><b>78.8%</b><span>of learnable lines have 8 moves or fewer, where the Good limit is 0 and one mistake is always Hard</span></div>
-</div></div></div>
-<p class="slide-scope">Design arithmetic at per-move recall 0.9, moves independent, retry right with chance 0.5 · counts only Hard caused by mistakes; slow reviews add more</p>
+<p class="slide-title">On a long line, one mistake can still be Good</p>
+<div class="slide-main"><figure class="sg-face">{{FACE_SLIPS_W}}{{FACE_SLIPS_N}}</figure></div>
+<p class="slide-scope">Normal pace, missed moves right on the retry · a slow review with a mistake is Hard</p>
 <!-- /slide -->
 
-## Good allows mistakes below the limit, so long lines do not collect Hard grades by chance
+## On a long line, one mistake can still be Good
 
-<p class="bs-lead">On lines of 9 or more moves, a review with one mistake can still be Good, so chance slips do not make a well-known long line Hard most of the time.</p>
+<p class="bs-lead">The more moves a line has, the easier it is to slip once, so a line of 9 or more moves allows one mistake before the grade drops to Hard.</p>
 
-<figure id="fig-hard-share">
+<figure id="fig-one-slip">
 <div>
-{{FIG_HARD}}
+{{FIG_SLIPS}}
 </div>
-<figcaption><strong>Figure 6.</strong> Share of reviews that are Hard because of mistakes, for two ways of setting the Good limit under the same mistake limits. Design arithmetic from <a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">record section 8.6</a>, with each move right independently at the recall shown and a retry right with chance 0.5; not a measurement. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+<figcaption><strong>Figure 6.</strong> The grade for 0 to 3 mistakes on an 8-move line and on a 10-move line. Every review is played at a normal pace, and each missed move is right on its retry until the mistakes pass the line's limit. Drawn from the rule in <a href="session-grading-record.html#32-mistake-limits-by-line-length">record section 3.2</a> and <a href="session-grading-record.html#36-full-grade-table">section 3.6</a>. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-Hard is still a pass. In FSRS, however, each Hard raises the card's difficulty and makes its interval grow less. A card is the item FSRS schedules, here one player's line. [Figure 6](#fig-hard-share) shows what would happen if any mistake capped the grade at Hard. At recall 0.9, lines of 9 or more moves would then be Hard 24% to 25% of the time from mistakes alone. Under the rule, the share is 4% to 6%. If any mistake capped the grade, long lines would gather difficulty only because they are long.
+Compare the two results under "1 mistake" in [Figure 6](#fig-one-slip). The player slips once in both reviews, but the grades differ:
 
-The rule allows Good with up to $L(M) - 1$ mistakes. Hard then marks a review that is at the limit or slow. On lines of 5–8 moves the choice makes no difference, because the Good limit there is 0: 16% of 5-move reviews and 19% of 8-move reviews are Hard from mistakes either way. Those lines are 78.8% of the learnable lines, so over all of them the share is 14.9% instead of 19.0% at recall 0.9, and 9.6% instead of 12.9% at 0.95. The figure counts only Hard grades caused by mistakes. Slow reviews add more Hard grades, equally in both cases ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
+- **Short line, 8 moves or fewer.** One mistake makes the review Hard. A second one ends it as Again.
+- **Long line, 9 moves or more.** One mistake still leaves the review Good. The second makes it Hard, and a third ends it as Again.
+
+The mistake is not free. A review with a mistake is never Easy, and if the player was also slow, it is Hard ([Figure 5](#fig-grade-matrix)).
+
+### Why long lines get this room
+
+Take a player who gets each move right 9 times out of 10. Over 10 moves, one slip is what you would expect from that player. It does not mean that they know the line badly.
+
+Hard would treat it as if they did. Each Hard tells the scheduler that the line is difficult, and the wait until its next review grows less. If every slip gave Hard, long lines would come back more often only because they are long.
+
+For this player, out of 100 reviews of a 10-move line, about 24 would be Hard because of mistakes if every mistake gave Hard. Under the rule it is about 5. These counts are calculated, not measured on people: they assume that a slip on one move does not affect the next, and that half of the retries are right ([record section 8.6](session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic)).
+
+Most lines are short, so most reviews do not get this room: 980 of the 1,243 learnable lines have 8 moves or fewer. In the rule's symbols, Good allows up to $L(M) - 1$ mistakes, which is 0 on a short line and 1 on a long one ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
 
 </section>
 

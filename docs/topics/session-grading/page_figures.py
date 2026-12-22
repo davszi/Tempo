@@ -399,67 +399,71 @@ def face_matrix_narrow():
     return svg(W, H, "".join(b), label, "sg-n")
 
 
-# ---------------------------------------------------------------- Figure 6 / face 6: Hard share from mistakes
-# Record section 8.6, part 4.
-HS_LEN = [5, 8, 9, 10, 12, 14]
-HS = {0.95: ([10, 14, 16, 18, 20, 21], [10, 14, 2, 2, 2, 3]),
-      0.9: ([16, 19, 24, 24, 25, 24], [16, 19, 4, 5, 6, 6])}
+# ---------------------------------------------------------------- Figure 6 / face 6: the same mistakes on a short and a long line
+# Record sections 3.2 (limits), 3.5 (the review ends over the limit) and 3.6 (grades, Normal band).
+# t: right at once, x: missed, then right on the retry (the last x of an Again review ends it), u: not played.
+SLIPS = [
+    ("Short line", 8, "8 moves or fewer", [("tttttttt", "Good"), ("ttxttttt", "Hard"), ("ttxttxuu", "Again"), None]),
+    ("Long line", 10, "9 moves or more", [("tttttttttt", "Good"), ("ttxttttttt", "Good"), ("ttxttxtttt", "Hard"), ("ttxttxtxuu", "Again")]),
+]
+SLIP_HEADS = ["No mistakes", "1 mistake", "2 mistakes", "3 mistakes"]
+SLIP_LABEL = ("Grades at a normal pace, with every missed move right on its retry until the limit is passed. An 8-move line: "
+              "no mistakes Good, 1 mistake Hard, 2 mistakes Again. A 10-move line: no mistakes Good, 1 mistake still Good, "
+              "2 mistakes Hard, 3 mistakes Again.")
 
 
-def hard_bars(x0, x1, y0, y1, fs, bw, gapin, r=0.9):
-    b = []
-    anyv, dec = HS[r]
-    Y = lambda v: y1 - (y1 - y0) * v / 30
-    step = (x1 - x0) / len(HS_LEN)
-    for v in (0, 10, 20, 30):
-        b.append(L(x0, Y(v), x1, Y(v), LINE, 1))
-        b.append(T(x0 - 6, Y(v) + fs * 0.35, f"{v}%", fs, DIM, "end"))
-    for i, (m, a, d) in enumerate(zip(HS_LEN, anyv, dec)):
-        c = x0 + step * (i + 0.5)
-        xa, xd = c - bw - gapin / 2, c + gapin / 2
-        b.append(R(xa, Y(a), bw, y1 - Y(a), fill=DIM, op=0.55))
-        b.append(T(xa + bw / 2, Y(a) - fs * 0.4, str(a), fs, SUB, "middle"))
-        b.append(R(xd, Y(d), bw, y1 - Y(d), fill=ACC, op=0.9))
-        b.append(T(xd + bw / 2, Y(d) - fs * 0.4, str(d), fs, ACC, "middle", 700))
-        b.append(T(c, y1 + fs * 1.3, str(m), fs, SUB, "middle"))
-    return b
+def slip_dots(cx, y, moves, pitch, r):
+    x0 = cx - pitch * (len(moves) - 1) / 2
+    return "".join(move_dot(x0 + i * pitch, y, r, k) for i, k in enumerate(moves))
 
 
-def face_hard_wide():
-    W, H = 780, 420
-    b = hard_bars(66, 770, 70, 352, 19, 44, 6)
-    b.append(T(418, 402, "player moves in the line", 19, DIM, "middle"))
-    b.append(R(66, 8, 18, 14, fill=DIM, op=0.55) + T(92, 21, "any mistake gives at most Hard", 19, SUB))
-    b.append(R(420, 8, 18, 14, fill=ACC, op=0.9) + T(446, 21, "the rule: Good up to L(M) − 1", 19, INK, weight=700))
-    label = ("Share of reviews that are Hard because of mistakes at per-move recall 0.9. Equal on 5 and 8 moves (16% and 19%); "
-             "from 9 moves the rule gives 4% to 6% where any mistake capped at Hard would give 24% to 25%.")
-    return svg(W, H, "".join(b), label, "sg-w")
+def fig_slips_wide(fid=None):
+    W, H = 1050, 400
+    x0, cw = 172, 219
+    b = [T(x0 + cw * (i + 0.5), 30, h, 20, INK, "middle", 700) for i, h in enumerate(SLIP_HEADS)]
+    for row, (name, m, band, cells) in enumerate(SLIPS):
+        y = 52 + row * 152
+        b.append(R(0, y, W, 136, fill=PANEL, stroke=LINE, rx=10))
+        b.append(T(18, y + 52, name, 22, INK, weight=700))
+        b.append(T(18, y + 78, band, 16, SUB))
+        b.append(T(18, y + 100, f"example: {m} moves", 16, DIM))
+        for i, cell in enumerate(cells):
+            cx = x0 + cw * (i + 0.5)
+            if cell is None:
+                b.append(T(cx, y + 74, "already ended", 16, DIM, "middle"))
+                continue
+            moves, grade = cell
+            if (row, i) == (1, 1):
+                b.append(R(cx - cw / 2 + 3, y + 7, cw - 6, 122, fill=ACC, op=0.1, stroke=ACC, sw=2.5, rx=9))
+            b.append(slip_dots(cx, y + 38, moves, 20, 7.5))
+            b.append(pill(cx - 62, y + 66, 124, 42, grade, 21))
+    y = 380
+    for x, k, t in ((178, "t", "right at once"), (372, "x", "a mistake"), (532, "u", "not played: the review has ended")):
+        b.append(move_dot(x, y - 6, 7.5, k) + T(x + 17, y, t, 17, SUB))
+    return svg(W, H, "".join(b), SLIP_LABEL, "" if fid else "sg-w", fid=fid,
+               title="Grades for 0 to 3 mistakes on a short and on a long line", desc=SLIP_LABEL, minw=716)
 
 
-def face_hard_narrow():
-    W, H = 340, 290
-    b = hard_bars(36, 336, 56, 226, 14, 18, 3)
-    b.append(T(186, 268, "player moves in the line", 14, DIM, "middle"))
-    b.append(R(0, 4, 12, 10, fill=DIM, op=0.55) + T(18, 14, "any mistake: at most Hard", 14, SUB))
-    b.append(R(0, 24, 12, 10, fill=ACC, op=0.9) + T(18, 34, "the rule: Good up to L(M) − 1", 14, INK, weight=700))
-    label = "Hard share from mistakes at recall 0.9: 24% against 6% on 14-move lines; equal on 5 and 8 moves."
-    return svg(W, H, "".join(b), label, "sg-n")
-
-
-def fig_hard_chapter(fid):
-    W, H = 1050, 420
-    b = []
-    for k, (r, x0, x1) in enumerate(((0.95, 66, 500), (0.9, 600, 1034))):
-        b.append(T(x0, 78, f"Per-move recall {r}", 19, INK, weight=700))
-        b += hard_bars(x0, x1, 104, 352, 17, 24, 4, r)
-        b.append(T((x0 + x1) / 2, 404, "player moves in the line", 17, DIM, "middle"))
-    b.append(R(66, 14, 18, 14, fill=DIM, op=0.55) + T(92, 27, "any mistake gives at most Hard (%)", 18, SUB))
-    b.append(R(600, 14, 18, 14, fill=ACC, op=0.9) + T(626, 27, "the rule: Good up to L(M) − 1 (%)", 18, INK, weight=700))
-    label = ("Two panels, per-move recall 0.95 and 0.9, retry right with chance 0.5. On 5- and 8-move lines both ways give the "
-             "same Hard share: 10% and 14% at 0.95, 16% and 19% at 0.9. From 9 moves, if any mistake capped the grade at Hard, "
-             "the share would be 16% to 21% at 0.95 and 24% to 25% at 0.9; with Good allowed below the limit it is 2% to 3% "
-             "and 4% to 6%. Design arithmetic from record section 8.6, not a measurement.")
-    return svg(W, H, "".join(b), label, fid=fid, title="Share of reviews that are Hard because of mistakes, for two Good limits", desc=label, minw=716)
+def fig_slips_narrow():
+    W, H = 340, 452
+    b, y = [], 0
+    for row, (name, m, band, cells) in enumerate(SLIPS):
+        b.append(T(0, y + 18, name, 18, INK, weight=700) + T(98, y + 18, band, 14, SUB))
+        y += 30
+        for i, cell in enumerate(cells):
+            if cell is None:
+                continue
+            moves, grade = cell
+            if (row, i) == (1, 1):
+                b.append(R(0, y, W, 44, fill=ACC, op=0.1, stroke=ACC, sw=2, rx=7))
+            b.append(T(8, y + 27, SLIP_HEADS[i], 14, SUB))
+            b.append(slip_dots(178, y + 22, moves, 14, 5.2))
+            b.append(pill(258, y + 7, 76, 30, grade, 15))
+            y += 50
+        y += 18
+    for x, k, t in ((8, "t", "right"), (74, "x", "a mistake"), (170, "u", "not played")):
+        b.append(move_dot(x, y + 5, 5.2, k) + T(x + 12, y + 10, t, 14, SUB))
+    return svg(W, H, "".join(b), SLIP_LABEL, "sg-n")
 
 
 # ---------------------------------------------------------------- Figure 2 / face 2: how a review ends
@@ -661,9 +665,9 @@ FIGS = {
     "FACE_BANDS_N": fig_bands_narrow,
     "FACE_MATRIX_W": face_matrix_wide,
     "FACE_MATRIX_N": face_matrix_narrow,
-    "FIG_HARD": lambda: fig_hard_chapter("fig-hard-svg"),
-    "FACE_HARD_W": face_hard_wide,
-    "FACE_HARD_N": face_hard_narrow,
+    "FIG_SLIPS": lambda: fig_slips_wide("fig-slips-svg"),
+    "FACE_SLIPS_W": fig_slips_wide,
+    "FACE_SLIPS_N": fig_slips_narrow,
     "FIG_DUE": lambda: fig_due_wide("fig-due-svg"),
     "FACE_DUE_W": fig_due_wide,
     "FACE_DUE_N": fig_due_narrow,
