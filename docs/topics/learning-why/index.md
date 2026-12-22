@@ -70,7 +70,7 @@ In <a href="#fig-mainline">Figure 2</a> the bright line is the main line, the Cl
 
 You do not learn all of this at once. Batch 1 is the main line, filled up with the branches nearest to it until it holds about 15 new moves of yours. Each later batch goes back to the nearest point where your opponent has another move and follows that branch: a variation is added as one more branch of what you know. [Batching](learning-redesign.html) shows how each batch is put together.
 
-The app recommends finishing one batch, all three study sessions, before you start the next batch of the same opening. It warns you if you start sooner, and lets you go ahead ([When you can start more](learning-more.html)).
+The app recommends finishing one batch, all three study sessions, before you start the next batch of the same opening. It warns you if you start sooner, and lets you go ahead ([Pacing of studying batches](learning-more.html)).
 
 </section>
 

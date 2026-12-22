@@ -1,90 +1,44 @@
 +++
-title = "When you can start more"
+title = "Pacing of studying batches"
 slug = "learning-more"
-description = "When to learn a new batch or start a new opening: three suggestions on how much you study at once, the one warning each shows, and Learning's starting values. Nothing is blocked. Accepted design, not built yet."
+description = "You can start a new batch or opening whenever you want: three pacing suggestions on how much you study at once, and the one warning each shows. Nothing is blocked. Accepted design, not built yet."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 +++
 
-# When you can start more
+# Pacing of studying batches
 
 <section class="card" id="you-decide">
 
-## You decide when to learn more; the app suggests, warns once, and never blocks
+## No imposed limits
 
-<p class="bs-lead">The app never asks you to start something new and never locks anything. When you ask for a new batch or a new opening, it checks three suggestions; if you are past one, it shows one warning with two choices.</p>
+<p class="bs-lead">You can start a new batch or opening whenever you want: the app never pushes new batches on you and never blocks you—it only checks three pacing suggestions when you ask, and warns you if any are exceeded.</p>
 
-**The app does not work this way yet.** This page explains an accepted design that is not built; its status is in the [starting-more record, section 1](../topics/learning-more/learning-more.md#1-status).
+**Design, not built yet** ([starting-more record, section 1](../topics/learning-more/learning-more.md#1-status)).
 
 <figure id="fig-check">
-<div class="bs-flow">
-<div class="bs-node"><span class="bs-label">You ask</span><b>Learn a new batch, or start an opening</b><small>Nothing is prepared before you tap; the Repertoire screen suggests nothing new.</small></div>
-<div class="bs-arrow"><span>checks</span></div>
-<div class="bs-node"><span class="bs-label">Three suggestions</span><b>One batch per opening, up to three openings, overdue reviews first</b><small>Each is checked for the opening you asked about.</small></div>
-<div class="bs-arrow"><span>if passed</span></div>
-<div class="bs-node"><span class="bs-label">One warning</span><b>What it costs, and two buttons</b><small>Follow the suggestion, or go ahead anyway. Either way, you decide.</small></div>
-</div>
-<figcaption><strong>Figure 1.</strong> What happens when you ask for more. When no suggestion is passed, the app prepares the batch at once and shows no warning. Source: the <a href="../topics/learning-more/learning-more.md#2-suggestions-not-gates">starting-more record, section 2</a>; diagram authored in this page.</figcaption>
+<!-- fig:more-pacing --><svg class="lx-svg lx-s1f lx-wide-only" viewBox="0 0 1000 280" role="img" aria-label="When you ask to learn a new batch or opening, the app checks three pacing suggestions: 1 batch per opening, up to 3 openings in study, and 0 overdue reviews in that opening. If all clear, it starts immediately. If past any suggestion, it shows one warning where you can follow the suggestion or go ahead anyway — nothing is ever blocked."><defs><marker id="lx-mp-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" class="lx-s1f-ah"/></marker><marker id="lx-mp-ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" class="lx-s1f-ah is-ok"/></marker><marker id="lx-mp-ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" class="lx-s1f-ah is-warn"/></marker></defs><rect class="lx-s1f-box is-s2" x="16" y="82" width="194" height="116" rx="12"/><text class="lx-s1f-k is-s2" x="32" y="108">YOU ASK</text><text class="lx-s1f-t" x="32" y="136">Learn more</text><text class="lx-s1f-s" x="32" y="162">• New batch or opening</text><text class="lx-s1f-s" x="32" y="184">• Whenever you want</text><line class="lx-s1f-arr" x1="210" y1="140" x2="248" y2="140" marker-end="url(#lx-mp-ah)"/><rect class="lx-mp-grp" x="254" y="16" width="366" height="248" rx="14"/><text class="lx-wf-ch" x="272" y="40">3 PACING SUGGESTIONS CHECKED</text><rect class="lx-mp-row" x="270" y="52" width="334" height="60" rx="10"/><rect class="lx-mp-num" x="282" y="64" width="44" height="36" rx="8"/><text class="lx-mp-nt" x="304" y="88" text-anchor="middle">1</text><text class="lx-mp-h" x="340" y="79">One batch per opening</text><text class="lx-mp-s" x="340" y="99">Finish current batch before the next</text><rect class="lx-mp-row" x="270" y="122" width="334" height="60" rx="10"/><rect class="lx-mp-num" x="282" y="134" width="44" height="36" rx="8"/><text class="lx-mp-nt" x="304" y="158" text-anchor="middle">≤ 3</text><text class="lx-mp-h" x="340" y="149">Up to 3 openings in study</text><text class="lx-mp-s" x="340" y="169">Openings in Repeating don't count</text><rect class="lx-mp-row" x="270" y="192" width="334" height="60" rx="10"/><rect class="lx-mp-num" x="282" y="204" width="44" height="36" rx="8"/><text class="lx-mp-nt" x="304" y="228" text-anchor="middle">0</text><text class="lx-mp-h" x="340" y="219">No overdue reviews</text><text class="lx-mp-s" x="340" y="239">In that opening (others unaffected)</text><path class="lx-s1f-arr is-ok" d="M620 104 C664 104 664 76 708 76" marker-end="url(#lx-mp-ah-g)"/><text class="lx-s1f-lbl" x="665" y="72" text-anchor="middle">all clear</text><rect class="lx-s1f-box is-done" x="714" y="32" width="270" height="88" rx="12"/><text class="lx-s1f-k is-done" x="730" y="56">NO WARNING</text><text class="lx-s1f-t" x="730" y="82">Starts immediately ✓</text><text class="lx-s1f-s" x="730" y="106">Prepares the batch right away</text><path class="lx-s1f-arr is-warn" d="M620 176 C664 176 664 202 708 202" marker-end="url(#lx-mp-ah-w)"/><text class="lx-s1f-warn" x="665" y="170" text-anchor="middle">exceeded</text><rect class="lx-s1f-box is-s3" x="714" y="148" width="270" height="106" rx="12"/><text class="lx-s1f-k is-s3" x="730" y="172">WARNING · NEVER BLOCKED</text><text class="lx-s1f-t" x="730" y="198">Your choice</text><text class="lx-s1f-s" x="730" y="222">Follow the suggestion, or</text><text class="lx-s1f-s" x="730" y="242">go ahead anyway</text></svg><ol class="lx-narrow-list"><li><b>You ask</b><span>start a new batch or opening whenever you want</span></li><li><b>3 checks</b><span>1 batch per opening · up to 3 openings in study · 0 overdue reviews in that opening</span></li><li><b>All clear</b><span>starts immediately with no warning</span></li><li><b>Suggestion exceeded</b><span>shows a warning with two choices: follow the suggestion, or go ahead anyway (never blocked)</span></li></ol><!-- /fig -->
+<figcaption><strong>Figure 1.</strong> What happens when you ask to learn more. All three checks are suggestions, not locks: you always get the final say. Source: the <a href="../topics/learning-more/learning-more.md#2-suggestions-not-gates">starting-more record, sections 2 to 5</a>; drawn by <a href="../topics/learning-redesign/learning_figures.py">the Learning figure script</a>.</figcaption>
 </figure>
 
-<a href="#fig-check">Figure 1</a> shows where the suggestions come in. They exist because every new move of yours comes back as reviews in the following days and weeks, and the suggestions keep that load manageable. How many reviews a day a batch creates is not measured yet; [the last chapter](#open) lists that work.
-
-<div class="bs-checks lx-rules3">
-<div class="bs-check"><span class="bs-badge bs-wait">Suggestion 1</span><h3>One batch at a time per opening</h3><p>Start an opening's next batch after its current batch has finished studying.</p></div>
-<div class="bs-check"><span class="bs-badge bs-wait">Suggestion 2</span><h3>Up to three openings in study</h3><p>An opening counts while one of its batches is in study. An opening whose learned lines are all in Repeating does not count, even if it has more lines to learn.</p></div>
-<div class="bs-check"><span class="bs-badge bs-wait">Suggestion 3</span><h3>Overdue reviews first</h3><p>While an opening has an overdue review, do it before that opening's next batch. Your other openings are not affected.</p></div>
-</div>
-
-The batch size works the same way: about 15 new moves of yours are recommended, and going past it brings one warning ([Batching](learning-redesign.html#rules)). The [starting-more record, sections 2 to 5](../topics/learning-more/learning-more.md#2-suggestions-not-gates) holds the suggestions.
+Every new move you learn comes back as reviews in the days and weeks ahead. These three suggestions—along with the ~15-move batch size in [Batching](learning-redesign.html#rules)—keep your daily review load manageable ([starting-more record, section 6](../topics/learning-more/learning-more.md#6-why-the-recommendations-exist)).
 
 </section>
 
 <section class="card" id="warnings">
 
-## Each suggestion has its own warning, shown when you ask for more
+## Warnings
 
-<p class="bs-lead">A warning names the suggestion you are past and what going ahead means, and offers two buttons: follow the suggestion, or go ahead anyway.</p>
+<p class="bs-lead">Each suggestion shows a warning when you ask to learn more: it explains the trade-off and offers two buttons—follow the suggestion, or go ahead anyway. Overdue warnings apply only to that opening.</p>
 
+<figure id="fig-warnings">
 <div class="bs-grid g3 lx-warns">
-<figure id="one-batch">
-<!-- fig:more-batch --><div class="lx-mock"><div class="lx-mock-bar"><span class="lx-mock-tag">Design · not in the app yet</span><b>Alekhine Defense · Learn a new batch</b></div><div class="lx-mock-body"><p class="lx-mock-q">Batch 1 is still in study</p><p>Batch 1 (4 lines, 15 new moves) has done 2 of its 3 study sessions. A new batch now puts two batches of this opening in study at once, with more reviews in the coming days.</p><div class="lx-adj-btns"><span class="lx-btn is-primary">Finish batch 1 first</span><span class="lx-btn is-warn">Learn a new batch anyway</span></div></div></div><!-- /fig -->
-<figcaption><strong>Figure 2.</strong> Design of the warning for suggestion 1: you tap "Learn a new batch" in the Alekhine Defense while its batch 1 is in study. Example: batch 1 is the one <a href="learning-redesign.html#fig-graph">Batching</a> suggests, 4 lines with 15 new moves, and 2 of its 3 study sessions are done. Source: the rebuilt catalog, counted by <a href="../topics/learning-redesign/learning_figures.py">the Learning figure script</a>.</figcaption>
-</figure>
-<figure id="three-openings">
-<!-- fig:more-openings --><div class="lx-mock"><div class="lx-mock-bar"><span class="lx-mock-tag">Design · not in the app yet</span><b>Start an opening · French Defense</b></div><div class="lx-mock-body"><p class="lx-mock-q">3 openings are already in study</p><p>Caro-Kann Defense, Alekhine Defense and Italian Game each have a batch in study. A fourth opening adds its study sessions to theirs.</p><div class="lx-adj-btns"><span class="lx-btn is-primary">Wait until one has finished</span><span class="lx-btn is-warn">Start it anyway</span></div></div></div><!-- /fig -->
-<figcaption><strong>Figure 3.</strong> Design of the warning for suggestion 2: you start the French Defense while three openings each have a batch in study. Example: the Caro-Kann Defense, the Alekhine Defense and the Italian Game. Source: openings of the rebuilt catalog; the starting value 3 from the <a href="../topics/learning-more/learning-more.md#4-openings-in-study">starting-more record, section 4</a>.</figcaption>
-</figure>
-<figure id="overdue">
-<!-- fig:more-overdue --><div class="lx-mock"><div class="lx-mock-bar"><span class="lx-mock-tag">Design · not in the app yet</span><b>Caro-Kann Defense · Learn a new batch</b></div><div class="lx-mock-body"><p class="lx-mock-q">2 reviews of this opening are overdue</p><p>Both lines of batch 1 are past their due date. We suggest reviewing them before a new batch; your other openings are not affected.</p><div class="lx-adj-btns"><span class="lx-btn is-primary">Review now</span><span class="lx-btn is-warn">Learn a new batch anyway</span></div></div></div><!-- /fig -->
-<figcaption><strong>Figure 4.</strong> Design of the warning for suggestion 3: you tap "Learn a new batch" in the Caro-Kann Defense while its reviews are overdue. Example: batch 1 is the one <a href="learning-redesign.html#fig-dfs">Batching</a> suggests, 2 lines, both past their due date. Source: the rebuilt catalog, counted by <a href="../topics/learning-redesign/learning_figures.py">the Learning figure script</a>.</figcaption>
-</figure>
+<div><span class="lx-tag is-warn">1 · One batch per opening</span><!-- fig:more-batch --><div class="lx-mock"><div class="lx-mock-bar"><span class="lx-mock-tag">Design · not in the app yet</span><b>Alekhine Defense · Learn a new batch</b></div><div class="lx-mock-body"><p class="lx-mock-q">Batch 1 is still in study</p><p>Batch 1 (4 lines, 15 new moves) has done 2 of its 3 study sessions. A new batch now puts two batches of this opening in study at once, with more reviews in the coming days.</p><div class="lx-adj-btns"><span class="lx-btn is-primary">Finish batch 1 first</span><span class="lx-btn is-warn">Learn a new batch anyway</span></div></div></div><!-- /fig --></div>
+<div><span class="lx-tag is-warn">≤ 3 · Up to 3 openings in study</span><!-- fig:more-openings --><div class="lx-mock"><div class="lx-mock-bar"><span class="lx-mock-tag">Design · not in the app yet</span><b>Start an opening · French Defense</b></div><div class="lx-mock-body"><p class="lx-mock-q">3 openings are already in study</p><p>Caro-Kann Defense, Alekhine Defense and Italian Game each have a batch in study. A fourth opening adds its study sessions to theirs.</p><div class="lx-adj-btns"><span class="lx-btn is-primary">Wait until one has finished</span><span class="lx-btn is-warn">Start it anyway</span></div></div></div><!-- /fig --></div>
+<div><span class="lx-tag is-warn">0 · Overdue reviews first</span><!-- fig:more-overdue --><div class="lx-mock"><div class="lx-mock-bar"><span class="lx-mock-tag">Design · not in the app yet</span><b>Caro-Kann Defense · Learn a new batch</b></div><div class="lx-mock-body"><p class="lx-mock-q">2 reviews of this opening are overdue</p><p>Both lines of batch 1 are past their due date. We suggest reviewing them before a new batch; your other openings are not affected.</p><div class="lx-adj-btns"><span class="lx-btn is-primary">Review now</span><span class="lx-btn is-warn">Learn a new batch anyway</span></div></div></div><!-- /fig --></div>
 </div>
-
-<a href="#one-batch">Figure 2</a>, <a href="#three-openings">Figure 3</a> and <a href="#overdue">Figure 4</a> show the three warnings. Each comes at the moment you ask: when you tap "Learn a new batch" in an opening, or when you start a new opening. The warning for overdue reviews is per opening: overdue reviews in the Caro-Kann say nothing about a new batch of the Italian Game. Whichever button you press, the app does what you chose.
-
-</section>
-
-<section class="card" id="open">
-
-## Learning's numbers are starting values, to be tuned with the simulator and real players
-
-<p class="bs-lead">Every number of Learning is a starting value or a recommendation, not a measured choice; how many reviews a day these values create is the open question that decides them.</p>
-
-<div class="bs-specs">
-<div><span class="bs-label">New moves per batch, recommended</span><b>15</b></div>
-<div><span class="bs-label">Openings in study, recommended</span><b>3</b></div>
-<div><span class="bs-label">Study sessions per batch</span><b>3</b></div>
-<div><span class="bs-label">Days to fit them in, strongly recommended</span><b>4</b></div>
-<div><span class="bs-label">Failed reviews in a row before relearning</span><b>2</b></div>
-<div><span class="bs-label">Main-branch threshold, popularity option</span><b>5%</b></div>
-</div>
-
-The table in the [starting-more record, section 7](../topics/learning-more/learning-more.md#7-starting-values) says where each value is used.
-
-<div class="bs-board lx-open">
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Daily reviews per batch</b><span>How many reviews a day the values above create, for example a batch of 15 new moves against smaller or larger ones. The simulator team checks it.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Study moves and first reviews</b><span>Whether the moves saved in study sessions can set better dates for a line's first reviews. For the machine-learning team.</span></div>
-</div>
+<figcaption><strong>Figure 2.</strong> The three pacing warnings, matching the three checks in <a href="#fig-check">Figure 1</a> (examples from the rebuilt catalog: Alekhine Defense batch 1, French Defense as a fourth opening, and Caro-Kann Defense with 2 overdue lines). Whichever button you tap, the app follows your choice. Source: the <a href="../topics/learning-more/learning-more.md#3-one-batch-at-a-time-per-opening">starting-more record, sections 3 to 5</a>; built by <a href="../topics/learning-redesign/learning_figures.py">the Learning figure script</a>.</figcaption>
+</figure>
 
 </section>

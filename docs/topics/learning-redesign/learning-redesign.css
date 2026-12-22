@@ -951,6 +951,53 @@
 .lx-sc-ot { font: 700 13px var(--mono); fill: var(--bright); }
 .lx-sc-ot.is-ok { fill: var(--accent); }
 .lx-sc-ot.is-warn { fill: var(--orange); }
+
+/* Pacing of studying batches, Slide 1 (No imposed limits) */
+.lx-mp-grp { fill: color-mix(in srgb, var(--bg2) 70%, transparent); stroke: var(--border); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.lx-mp-row { fill: var(--bg2); stroke: var(--border); stroke-width: 1.2; }
+.lx-mp-num { fill: color-mix(in srgb, var(--orange) 16%, var(--bg)); stroke: color-mix(in srgb, var(--orange) 55%, transparent); stroke-width: 1.2; }
+.lx-mp-nt { font: 700 17px var(--mono); fill: var(--orange); }
+.lx-mp-h { font: 700 14.5px var(--sans); fill: var(--bright); }
+.lx-mp-s { font: 400 12.5px var(--sans); fill: var(--muted); }
+
+/* Batching Slide 3 (Customizing a batch: panel + Show on tree side-by-side) */
+.lx-adj-pair { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+@media (max-width: 900px) { .lx-adj-pair { grid-template-columns: minmax(0, 1fr); } }
+.lx-btn.is-tree-on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg2)); }
+.lx-adj-tree { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+.lx-at-e { fill: none; stroke-linecap: round; }
+.lx-at-e.is-rep { stroke: var(--secondary); stroke-width: 4.5; }
+.lx-at-e.is-sug { stroke: var(--accent); stroke-width: 4.5; }
+.lx-at-e.is-lat { stroke: var(--muted); stroke-width: 2.5; opacity: .55; }
+.lx-at-d.is-rep { fill: var(--secondary); stroke: var(--bg2); stroke-width: 2; }
+.lx-at-d.is-sug { fill: var(--accent); stroke: var(--bg2); stroke-width: 2; }
+.lx-at-d.is-lat { fill: var(--muted); }
+.lx-at-t { font: 700 14px var(--sans); fill: var(--bright); }
+.lx-at-m { font: 600 12.5px var(--mono); fill: var(--muted); }
+.lx-at-l { font: 600 13.5px var(--sans); fill: var(--bright); }
+.lx-at-l.is-sug { fill: var(--accent); }
+.lx-at-l.is-lat { fill: var(--muted); font-weight: 400; }
+.lx-at-tag { font: 600 11.5px var(--mono); fill: var(--secondary); }
+.lx-at-tag.is-sug { fill: var(--accent); }
+
+/* Repertoire Slide 3 (restored 8811526 Caro-Kann Show lines tree + inline popover) */
+.lx-rp-old .lx-rp-e path { fill: none; stroke-linecap: round; }
+.lx-rp-old .lx-rp-e.is-r path, .lx-rp-old .lx-rp-e.is-r2 path { stroke: var(--blue); stroke-width: 7; }
+.lx-rp-old .lx-rp-e.is-r2 path { opacity: .75; }
+.lx-rp-old .lx-rp-e.is-l path { stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 2 6; }
+.lx-rp-old .lx-rp-dots circle { fill: var(--bg2); stroke: var(--bright); stroke-width: 2.5; }
+.lx-rp-old .lx-rp-pch { font: 600 13px var(--mono); fill: var(--muted); }
+.lx-rp-old .lx-rp-dd { fill: var(--muted); font-size: 12px; }
+.lx-rp-old .lx-rp-tn.is-on { text-decoration: underline; }
+.lx-rp-old .lx-rp-pc.is-low { fill: var(--orange); }
+.lx-rp-old .lx-rp-popbox { fill: var(--bg); stroke: var(--orange); stroke-width: 1.5; }
+.lx-rp-old .lx-rp-pt { font: 700 16px var(--sans); fill: var(--bright); }
+.lx-rp-old .lx-rp-pbig { font: 700 18px var(--mono); }
+.lx-rp-old .lx-rp-ps { font: 500 12px var(--sans); fill: var(--orange); }
+.lx-rp-old .lx-rp-pb { fill: none; stroke: var(--border); stroke-width: 1.5; }
+.lx-rp-old .lx-rp-pb.is-primary { fill: var(--accent); stroke: var(--accent); }
+.lx-rp-old .lx-rp-pbt { font: 600 14px var(--sans); fill: var(--bright); }
+.lx-rp-old .lx-rp-pbt.is-primary { fill: var(--bg); }
 .lx-boards3 { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lx-boards3 .lx-board { width: 100%; height: auto; }
 .lx-boards3 p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }

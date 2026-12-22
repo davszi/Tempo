@@ -2,6 +2,16 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Reorder Batching before Repertoire, refine Pacing and mockups
+
+At the owner's direction, reorganized the Learning navigation and refined the Batching, Repertoire, and Pacing pages:
+
+- **Reordered Batching before Your repertoire and moved batch customization:** swapped `Batching` ahead of `Your repertoire` in `docs/site/site.toml`, moved the `#adjust` slide out of [Batching](topics/learning-redesign/index.md) into [Your repertoire](topics/learning-repertoire/index.md) as Slide 4 (**Learn a new batch**) with a side-by-side panel + **Show on tree** mockup (`batch_adjust()`), and updated links in [Studying a batch](topics/learning-study/index.md).
+- **Cleaned up Batching rules and restored Repertoire Slide 3 mockup:** folded `"Any number of your opponent's moves"` into the **One move of yours per position** card on [Batching](topics/learning-redesign/index.md#rules) (leaving 3 cards), and restored the Caro-Kann `Show lines` tree mockup with inline `Classical 58%` popover from `8811526` in `rep_opening()`.
+- **Refactored Pacing of studying batches:** renamed [Pacing of studying batches](topics/learning-more/index.md) (formerly *When you can start more*), renamed its slides to **No imposed limits** and **Warnings**, removed the redundant starting-values slide (`#open`), replaced Slide 1's duplicated text blocks with the combined `more_pacing()` SVG diagram, and unified Slide 2's three warning dialogs under one Figure 2 caption.
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas). Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Redesign Studying a batch slides and figures
 
 At the owner's direction, shortened every slide title and redesigned the visual walkthroughs across [Studying a batch](topics/learning-study/index.md):

@@ -25,7 +25,7 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 <a href="#fig-start">Figure 1</a> shows the two steps:
 
 1. **Pick the opening.** You learn it from the side that chooses it: Black for the Caro-Kann, the French and the Sicilian, White for the Ruy Lopez and the Vienna Game. So there is no side to choose. The other side cannot be prepared yet: a player of White's pieces cannot learn the answers to the Caro-Kann ([Opening tree record, section 5](../topics/learning-opening-tree/learning-opening-tree.md#5-family-side-only)).
-2. **Check the first batch.** The app suggests batch 1, starting with the main line; [Batching](learning-redesign.html#batches) explains how. **Change on the tree** opens the opening's tree, where you can change the batch before you start: swap a move of yours, or add or drop your opponent's moves ([Batching](learning-redesign.html#adjust)). **Start session 1** begins the first study session, and the opening joins your [repertoire](learning-repertoire.html).
+2. **Check the first batch.** The app suggests batch 1, starting with the main line; [Batching](learning-redesign.html#batches) explains how. **Change on the tree** opens the opening's tree, where you can change the batch before you start: swap a move of yours, or add or drop your opponent's moves ([Learn a new batch](learning-repertoire.html#adjust)). **Start session 1** begins the first study session, and the opening joins your [repertoire](learning-repertoire.html).
 
 </section>
 

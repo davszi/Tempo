@@ -139,13 +139,13 @@ file = "learning-opening-tree.html"
 group = "Learning"
 
 [[nav]]
-label = "Your repertoire"
-file = "learning-repertoire.html"
+label = "Batching"
+file = "learning-redesign.html"
 group = "Learning"
 
 [[nav]]
-label = "Batching"
-file = "learning-redesign.html"
+label = "Your repertoire"
+file = "learning-repertoire.html"
 group = "Learning"
 
 [[nav]]
@@ -154,7 +154,7 @@ file = "learning-study.html"
 group = "Learning"
 
 [[nav]]
-label = "When you can start more"
+label = "Pacing of studying batches"
 file = "learning-more.html"
 group = "Learning"
 
