@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Remove outdated status slide from Repeating overview
+
+At the owner's direction, removed Slide 4 (`#built`, *What runs today*) from [How does Repeating mode work?](topics/repeating-redesign/index.md) because four of the five items it listed as unbuilt were already implemented in `9fae912` and `77bf766`, updated the status note in Slide 1, and renumbered the remaining figure to Figure 4.
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings). Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Reorder Batching before Repertoire, refine Pacing and mockups
 
 At the owner's direction, reorganized the Learning navigation and refined the Batching, Repertoire, and Pacing pages:
