@@ -18,6 +18,10 @@ export type OpeningLine = {
   learned: boolean;
   /** Master games reaching the line's end position (catalog rebuild data); used to pick a main line. */
   master_games?: number | null;
+  /** The player's own moves the catalog rebuild added to a short line (rule CR13); 0 for every other row. */
+  own_moves_added: number;
+  /** The rebuild replaced the last originally stored move, the opponent's, when it extended the line. */
+  original_move_changed: boolean;
 };
 
 /** How a finished Repeating review was graded (docs/topics/session-grading, section 3). */

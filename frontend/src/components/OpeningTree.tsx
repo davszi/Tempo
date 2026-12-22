@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { lineLabel } from "../lib/catalog";
 import { positionAt } from "../lib/learning";
 
@@ -91,18 +91,20 @@ export function useNarrow(query = "(max-width: 640px)") {
  * are dotted, and lines no batch has reached yet are faded. Leaves show the walk step of a line in the batch, or a
  * learned line's chance to pass now. Phones get the same graph, drawn tighter (R10, R26).
  */
-export function OpeningTree({ lines, walk, state, picked, onPick, label, hideMoves }: {
+export function OpeningTree({ lines, walk, state, picked, onPick, label, hideMoves, tag }: {
   lines: TreeLine[]; walk: number[]; side: "white" | "black";
   state: (lineId: number) => LineState;
   picked?: number | null; onPick?: (lineId: number) => void; label: string;
   /** Leave the moves out of the labels' tooltips, where they would give an answer away. */
   hideMoves?: boolean;
+  /** Something to show after a line's name; Learning marks extended lines here. */
+  tag?: (lineId: number) => ReactNode;
 }) {
   const narrow = useNarrow();
   if (!lines.length) return null;
 
   // Phones get the same graph, drawn tighter, with taller rows to tap; long names scroll sideways.
-  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} hideMoves={hideMoves} compact={narrow} />;
+  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} hideMoves={hideMoves} tag={tag} compact={narrow} />;
 }
 
 const ROW_WIDE = 30, PLY_WIDE = 11, RAIL_TOP = 18, RAIL_LABEL = 330;
@@ -111,9 +113,10 @@ const ROW_WIDE = 30, PLY_WIDE = 11, RAIL_TOP = 18, RAIL_LABEL = 330;
  * The opening drawn as rails, one row per line in walk order (main line first): each line leaves the row above it
  * that shares the most moves with it, at the move where they part, and runs to its last move.
  */
-function RailTree({ lines, walk, state, picked, onPick, label, hideMoves, compact }: {
+function RailTree({ lines, walk, state, picked, onPick, label, hideMoves, tag, compact }: {
   lines: TreeLine[]; walk: number[]; state: (lineId: number) => LineState;
-  picked?: number | null; onPick?: (lineId: number) => void; label: string; hideMoves?: boolean; compact?: boolean;
+  picked?: number | null; onPick?: (lineId: number) => void; label: string; hideMoves?: boolean;
+  tag?: (lineId: number) => ReactNode; compact?: boolean;
 }) {
   const ROW = compact ? 36 : ROW_WIDE, PLY = compact ? 6 : PLY_WIDE, LABEL = compact ? 250 : RAIL_LABEL;
   const rows = useMemo(() => {
@@ -156,7 +159,7 @@ function RailTree({ lines, walk, state, picked, onPick, label, hideMoves, compac
         title={`${row.line.name} · ${info.note ?? lineKindLabel[info.kind]}${row.split && !hideMoves ? ` · leaves the line above at ${row.split}` : ""}`}
         onClick={() => onPick?.(row.line.line_id)}>
         {info.step != null && <em>{info.step}</em>}
-        <span>{lineLabel(row.line)}</span>
+        <span>{lineLabel(row.line)}</span>{tag?.(row.line.line_id)}
         {info.pass != null && <b className={`p-${passTone(info.pass)}`}>{Math.round(info.pass * 100)}%</b>}
       </button>;
     })}

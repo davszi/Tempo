@@ -2,6 +2,17 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Tag extended lines in Learning
+
+At a project member's request, Learning now shows "Extended +N moves" on every line the catalog rebuild extended (CR13), where N counts the player's own moves that were added; the member chose the wording. [App & Practice](topics/app-practice/app-practice.md#screens-and-practice) says where the tag shows and what it explains. Opening cards show a count, such as "23 extended lines". Repeating, Repertoire and relearn sessions do not show it.
+
+- **Stored in the catalog:** `opening_lines` gains `own_moves_added` and `original_move_changed`, written by the import tool ([schema](topics/catalog-data/catalog-data.md#opening_lines-12-fields)). 231 learnable lines in 54 families were extended; in 55 of them one original move changed, always the opponent's stored last move. Headings are never marked.
+- **`backend/tempo_demo.sqlite`:** a fresh build equalled the shipped families, lines and routes in every existing column, so the two columns were added and filled in place; nothing else changed. SHA-256 `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836`, before `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`.
+- **Existing databases:** `Store` adds the columns with 0; the hosted app fills them from the shipped catalog where the line ID and moves match, without touching player data. A local copy keeps 0, and shows no tag, until it is replaced.
+- **Page:** Figures 6 and 27 of [The database and catalog](topics/catalog-data/index.md) list the new columns.
+
+Checks: 123 backend tests (7 new), the page generators, the documentation build and strict lint. `npm test` ran by file with a Node 24.17.0 found on the machine: 36 tests passed, 3 of them new, and `learning`, `memory` and `variations` could not load because `chess.js` is not installed here. `npm run build` and the real app in a browser were not run, because the frontend packages and npm are missing. In their place, TypeScript 5.9.3 with stand-in library types reported the same 50 errors before and after the change, and the real components, rendered to static HTML with stand-ins for React, icons and `chess.js` on data from the real API, were checked in Edge at 1600 and 390 pixels: no page overflow, tags at 11 px. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Correct the status of the Learning and Repeating designs
 
 At a project member's request, the records and pages that called Learning in batches and Repeating by opening "not built" now say what runs in the app since `9fae912` and `77bf766` (2026-12-15).

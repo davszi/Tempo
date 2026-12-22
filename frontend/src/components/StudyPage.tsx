@@ -8,7 +8,7 @@ import { completeRelearn, completeStudySession, isOwnPly, refreshStudy, relearnA
 import { ChessBoard } from "./ChessBoard";
 import { numbered } from "./OpeningTree";
 import { FamilyTree } from "./FamilyTree";
-import { fmtDate, plural } from "./common";
+import { ExtendedTag, fmtDate, plural } from "./common";
 
 const stepName: Record<Step, string> = { show: "Show", fading: "Fading help", recall: "Recall without help" };
 const stepHelp: Record<Step, string> = {
@@ -189,11 +189,14 @@ export function StudyPage({ arg }: { arg: string }) {
       </div></>;
   }
 
+  // A relearn belongs to Repeating, which does not show the tag.
+  const taggedLine = relearnId == null && task.line_id != null ? lineById.get(task.line_id) : undefined;
   const title = relearnId != null ? (forced ? "Relearn" : "Relearn · not recorded") : `Study session ${sessionNumber} of ${batch!.sessions_total}${counts ? "" : " · practice, not counted"}`;
   const steps: Step[] = firstSession ? ["show", "fading", "recall"] : ["recall"];
   return <>
     <button className="back" onClick={() => go(backHash)}><ArrowLeft size={16} /> {family.name}</button>
-    <div className="session-head"><div><p className="eyebrow">{family.name} · {title}</p><h1>{task.name}</h1></div>
+    <div className="session-head"><div><p className="eyebrow">{family.name} · {title}</p><h1>{task.name}</h1>
+      {taggedLine && <ExtendedTag line={taggedLine} explain />}</div>
       <span className="badge">Line {Math.min(index + 1, queue.length)} of {queue.length}</span></div>
     <div className="session">
       <div className="board-col">

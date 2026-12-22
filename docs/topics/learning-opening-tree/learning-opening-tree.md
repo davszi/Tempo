@@ -66,7 +66,7 @@ orders that reach the same board are the same position:
 The board is compared as the catalog stores a position: FEN without the move
 counters, which includes the side to move, castling rights and the en passant
 square (`opening_lines.position`,
-[catalog schema](../catalog-data/catalog-data.md#opening_lines-10-fields)).
+[catalog schema](../catalog-data/catalog-data.md#opening_lines-12-fields)).
 This reading of "the board" is the record author's, consistent with the
 catalog; it was not put to the member separately. The rule applies inside one
 opening; boards shared between two openings are not covered

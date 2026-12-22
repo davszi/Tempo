@@ -204,7 +204,7 @@ def trim_and_merge(fam, lines, routes):
     for it, end, cover in merged:
         routes.append(dict(line=it["src"], into_key=end, into=dict(id=cover["src"]["id"])))
     return [dict(id=it["src"]["id"], fam=fam["id"], name=it["src"]["name"], eco=it["src"]["eco"], src=it["src"]["mv"],
-                 raw=list(it["mv"]), own=own_count(len(it["mv"]), off)) for it in kept]
+                 raw=list(it["mv"]), own=own_count(len(it["mv"]), off), own_added=0) for it in kept]
 
 
 def typical(cards, key):
@@ -255,6 +255,7 @@ def extend(c, side, masters, online, tm, to):
         online_steps += src == "online"
     while raw and (len(raw) - 1) % 2 != off:  # a line ends on an own move
         raw.pop()
+    c["own_added"] = own - c["own"]
     c["raw"], c["own"], c["online_steps"] = raw, own, online_steps
 
 
@@ -429,12 +430,15 @@ def build(source, masters, online):
         for r in rows:
             keys, fen, _ = replay(r["mv"])
             out_lines.append(dict(id=r["id"], fam=fid, parent=pos_row.get((fid, r["parent_key"])), name=r["name"],
-                                  eco=r["eco"], mv=r["mv"], fen=fen, learnable=0,
+                                  eco=r["eco"], mv=r["mv"], fen=fen, learnable=0, own_added=0, changed=False,
                                   master_games=masters.data.get(",".join(r["mv"]), {}).get("n"),
                                   online_games=online.data.get(",".join(r["mv"]), {}).get("n")))
         for c in fl:
+            # CR4 cut the stored last opponent move and CR13 grew the line along another one.
+            changed = c["own_added"] > 0 and c["mv"][:len(c["src"])] != c["src"]
             out_lines.append(dict(id=c["id"], fam=fid, parent=pos_row.get((fid, parent_pos.get(c["id"]))),
                                   name=c["name"], eco=c["eco"], mv=c["mv"], fen=c["fen"], learnable=1,
+                                  own_added=c["own_added"], changed=changed,
                                   master_games=masters.get(c["raw"])["n"], online_games=online.get(c["raw"])["n"]))
     # CR8: every merged line's stored moves point at the row it merged into.
     alive = {l["id"] for l in out_lines}
@@ -473,9 +477,10 @@ def write(path, families, lines, routes):
     db.executescript(CATALOG_SCHEMA)
     db.executemany("INSERT INTO opening_families VALUES (?, ?, ?)",
                    [(f["id"], f["name"], f["side"]) for f in families])
-    db.executemany("INSERT INTO opening_lines VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    db.executemany("INSERT INTO opening_lines VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                    [(l["id"], l["fam"], l["parent"], l["name"], l["eco"], " ".join(l["mv"]), l["fen"],
-                     l["master_games"], l["online_games"], l["learnable"]) for l in sorted(lines, key=lambda l: l["id"])])
+                     l["master_games"], l["online_games"], l["learnable"], l["own_added"], int(l["changed"]))
+                    for l in sorted(lines, key=lambda l: l["id"])])
     db.executemany("INSERT INTO opening_line_routes VALUES (?, ?, ?, ?, ?)",
                    [(r["fam"], " ".join(r["mv"]), r["line_id"], r["name"], r["eco"])
                     for r in sorted(routes, key=lambda r: (r["fam"], r["mv"]))])

@@ -64,7 +64,7 @@ Workstream W1, owned by the data team:
 
 The catalog's `master_games` and `online_games` (Lichess online without
 bullet) count the games at a line's last position only
-([catalog schema](../catalog-data/catalog-data.md#opening_lines-10-fields)),
+([catalog schema](../catalog-data/catalog-data.md#opening_lines-12-fields)),
 so they do not give the share at every split; W1 is still needed. This is a
 reading of the schema, not a measurement.
 
