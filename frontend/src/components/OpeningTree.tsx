@@ -97,14 +97,14 @@ export function OpeningTree({ lines, walk, state, picked, onPick, label, hideMov
   picked?: number | null; onPick?: (lineId: number) => void; label: string;
   /** Leave the moves out of the labels' tooltips, where they would give an answer away. */
   hideMoves?: boolean;
-  /** Something to show after a line's name; Learning marks extended lines here. */
+  /** Something to show after a line's name; Learning marks extended lines here. Phones leave it out: it would be cut off. */
   tag?: (lineId: number) => ReactNode;
 }) {
   const narrow = useNarrow();
   if (!lines.length) return null;
 
   // Phones get the same graph, drawn tighter, with taller rows to tap; long names scroll sideways.
-  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} hideMoves={hideMoves} tag={tag} compact={narrow} />;
+  return <RailTree lines={lines} walk={walk} state={state} picked={picked} onPick={onPick} label={label} hideMoves={hideMoves} tag={narrow ? undefined : tag} compact={narrow} />;
 }
 
 const ROW_WIDE = 30, PLY_WIDE = 11, RAIL_TOP = 18, RAIL_LABEL = 330;

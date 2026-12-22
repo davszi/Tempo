@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Leave the extended tag out of the tree on phones
+
+At a project member's choice, the opening page's tree no longer shows "Extended +N moves" at 640 px or narrower: at 390 px, 13 of the 16 tags in the Caro-Kann tree were cut off until scrolled sideways. Tapping a line still shows its tag and the reason in the line's panel; the suggested batch keeps its tags. The change is in `frontend/src/components/OpeningTree.tsx`, and [App & Practice](topics/app-practice/app-practice.md#screens-and-practice) says where the tag shows.
+
+Checks: `docsite.py check --project .` (documentation build, strict lint, trial publish, page generators, backend tests). The frontend was not built, type-checked or run, because npm and its packages are not installed here. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Tag extended lines in Learning
 
 At a project member's request, Learning now shows "Extended +N moves" on every line the catalog rebuild extended (CR13), where N counts the player's own moves that were added; the member chose the wording. [App & Practice](topics/app-practice/app-practice.md#screens-and-practice) says where the tag shows and what it explains. Opening cards show a count, such as "23 extended lines". Repeating, Repertoire and relearn sessions do not show it.
