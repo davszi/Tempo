@@ -16,7 +16,8 @@ does to the intervals. The rule and its numbers are unchanged. The
 held every removed fact in sections 7.1, 7.10 and 8, or links its owner; its
 page-source table, the reading index and the review dataset record follow.
 The anchor `earlier-rule` stays, on the paragraph that links the record's
-decisions.
+decisions; the review data page's link to it now goes to the record's
+section 7.1, which states the earlier rule.
 
 Checked: `page_figures.py --check`, a look at every changed chapter at a wide
 and a narrow width, and `docsite.py check` on the committed state. Commit
