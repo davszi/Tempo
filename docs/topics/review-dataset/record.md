@@ -516,9 +516,10 @@ measured data.
 
 The page no longer explains the earlier grade rule, the synthetic timing
 model, the trait table or the boundary evidence (sections 3.2–3.5): the
-explanation of the earlier rule moved to the session grading page's
-`earlier-rule` chapter, and this record keeps those facts and numbers
-unchanged.
+explanation of the earlier rule is in the
+[session grading record, section 7.1](../session-grading/session-grading.md#71-earlier-rule-superseded)
+(until 2026-12-22 also in the session grading page's `earlier-rule`
+chapter), and this record keeps those facts and numbers unchanged.
 
 | Displayed numbers or construction | Canonical source |
 |---|---|

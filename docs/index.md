@@ -50,7 +50,8 @@ Review Data & Grading remains one output contract; its human-calibration
 specification is marked future. The decided grading rule has its own topic,
 Session Grading, because its implementation spans the simulator, training
 and the app; Review Data keeps the export's grading inputs and the earlier
-synthetic evidence; the Grading a review page explains the earlier rule.
+synthetic evidence. The Session Grading record keeps the earlier rules; the
+Grading a review page explains only the current one.
 Historical study protocols and results remain with their producing
 experiments; since 2026-11-26 each of the three studies has its own study
 page and study record, and Training keeps the method. FSRS memory has its

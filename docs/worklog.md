@@ -2,6 +2,26 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Explain only the current rule on the Grading a review page
+
+At a project member's request, "Grading a review" no longer compares the
+grading rule with earlier ones, because a new reader does not know that they
+existed. The chapter on the earlier rules and its figure are gone. The Again
+chance figure now sets the rule against a retry that is always right, and the
+days-until-due figure shows the rule alone with the recall each move needs.
+Reasons that stood in a comparison are stated directly: why the limit depends
+on line length, why no hand speed is subtracted, and what the retry chance
+does to the intervals. The rule and its numbers are unchanged. The
+[Session Grading record](topics/session-grading/session-grading.md) already
+held every removed fact in sections 7.1, 7.10 and 8, or links its owner; its
+page-source table, the reading index and the review dataset record follow.
+The anchor `earlier-rule` stays, on the paragraph that links the record's
+decisions.
+
+Checked: `page_figures.py --check`, a look at every changed chapter at a wide
+and a narrow width, and `docsite.py check` on the committed state. Commit
+hash assigned by the landing commit.
+
 ## 2026-12-16 Revert the default batch walk to basic depth-first search without master counts
 
 At the owner's direction, reverted the 2026-12-09 `"Most-played first"` master-count sorting in the default batching suggesting algorithm back to basic pre-order depth-first search in catalog order after the main line, leaving the optional 5%-threshold popularity setting unchanged:
