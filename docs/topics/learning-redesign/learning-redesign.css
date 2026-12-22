@@ -886,3 +886,74 @@
 .lx-fn-ov.is-hi { fill: var(--accent); }
 .lx-fn-ov.is-m3 { fill: var(--blue); }
 .lx-fn-ov.is-m2 { fill: var(--muted); }
+
+/* Studying a batch, Slide 3 (Session 1 flow + 3-board strip) */
+.lx-s1f-box { fill: var(--bg2); stroke: var(--border); stroke-width: 1.5; }
+.lx-s1f-box.is-s1 { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 8%, var(--bg2)); }
+.lx-s1f-box.is-s2 { stroke: var(--blue); fill: color-mix(in srgb, var(--blue) 8%, var(--bg2)); }
+.lx-s1f-box.is-s3 { stroke: var(--orange); fill: color-mix(in srgb, var(--orange) 8%, var(--bg2)); }
+.lx-s1f-box.is-done { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 16%, var(--bg2)); }
+.lx-s1f-k { font: 700 12px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+.lx-s1f-k.is-s1, .lx-s1f-k.is-done { fill: var(--accent); }
+.lx-s1f-k.is-s2 { fill: var(--blue); }
+.lx-s1f-k.is-s3 { fill: var(--orange); }
+.lx-s1f-t { font: 700 17px var(--sans); fill: var(--bright); }
+.lx-s1f-s { font: 400 13.5px var(--sans); fill: var(--text); }
+.lx-s1f-arr { stroke: var(--muted); stroke-width: 2.2; fill: none; }
+.lx-s1f-arr.is-ok { stroke: var(--accent); }
+.lx-s1f-arr.is-warn { stroke: var(--orange); }
+.lx-s1f-ah { fill: var(--muted); }
+.lx-s1f-ah.is-ok { fill: var(--accent); }
+.lx-s1f-ah.is-warn { fill: var(--orange); }
+.lx-s1f-lbl { font: 600 12px var(--mono); fill: var(--accent); }
+.lx-s1f-loop { fill: none; stroke: var(--orange); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.lx-s1f-warn { font: 600 13px var(--sans); fill: var(--orange); }
+.lx-st-steps { display: grid; gap: 10px; align-content: start; }
+.lx-st-step { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+.lx-st-step.is-retry { border-color: color-mix(in srgb, var(--orange) 50%, transparent); background: color-mix(in srgb, var(--orange) 7%, var(--bg2)); }
+.lx-st-step .lx-back-state { margin-bottom: 4px; }
+.lx-st-step p:last-child { margin-bottom: 0; }
+
+/* Studying a batch, Slide 5 (No replaying shared moves: staggered waterfall) */
+.lx-wf-ch { font: 700 11.5px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+.lx-wf-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+.lx-wf-ax { font: 600 12px var(--mono); fill: var(--muted); }
+.lx-wf-name { font: 600 14.5px var(--sans); fill: var(--bright); }
+.lx-wf-sub { font: 400 12px var(--mono); fill: var(--muted); }
+.lx-wf-skip { fill: color-mix(in srgb, var(--muted) 10%, transparent); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; stroke-opacity: .6; }
+.lx-wf-skt { font: 500 11.5px var(--sans); fill: var(--muted); }
+.lx-wf-play { fill: color-mix(in srgb, var(--accent) 26%, var(--bg2)); stroke: var(--accent); stroke-width: 1.6; }
+.lx-wf-bt { font: 600 12.5px var(--mono); fill: var(--bright); }
+.lx-wf-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.lx-wf-cnt { font: 700 14px var(--mono); fill: var(--accent); }
+.lx-wf-foot { fill: var(--bg2); stroke: var(--border); stroke-width: 1.2; }
+.lx-wf-ft { font: 500 14px var(--sans); fill: var(--text); }
+.lx-wf-ft .is-hi { font-weight: 700; fill: var(--accent); }
+.lx-wf-ft .is-dim { fill: var(--muted); }
+
+/* Studying a batch, Slide 6 (Pauses and extra practice: 3-track weekly calendar) */
+.lx-sc-win { fill: color-mix(in srgb, var(--accent) 5%, transparent); stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.lx-sc-wlab { font: 700 11px var(--mono); letter-spacing: .07em; fill: var(--accent); }
+.lx-sc-h { font: 700 15px var(--sans); fill: var(--bright); }
+.lx-sc-h.is-ok { fill: var(--accent); }
+.lx-sc-h.is-blue { fill: var(--blue); }
+.lx-sc-h.is-warn { fill: var(--orange); }
+.lx-sc-cell { fill: var(--bg2); stroke: var(--border); stroke-width: 1; opacity: .55; }
+.lx-sc-p.is-s { fill: color-mix(in srgb, var(--accent) 26%, var(--bg2)); stroke: var(--accent); stroke-width: 1.5; }
+.lx-sc-p.is-blue { fill: color-mix(in srgb, var(--blue) 26%, var(--bg2)); stroke: var(--blue); stroke-width: 1.5; }
+.lx-sc-p.is-warn { fill: color-mix(in srgb, var(--orange) 24%, var(--bg2)); stroke: var(--orange); stroke-width: 1.5; }
+.lx-sc-pt { font: 700 13.5px var(--mono); fill: var(--bright); }
+.lx-sc-pause { fill: color-mix(in srgb, var(--blue) 10%, var(--bg2)); stroke: var(--blue); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.lx-sc-paut { font: 600 12px var(--sans); fill: var(--blue); }
+.lx-sc-out { fill: var(--bg2); stroke: var(--border); stroke-width: 1.4; }
+.lx-sc-out.is-ok { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 12%, var(--bg2)); }
+.lx-sc-out.is-warn { stroke: var(--orange); fill: color-mix(in srgb, var(--orange) 12%, var(--bg2)); }
+.lx-sc-ot { font: 700 13px var(--mono); fill: var(--bright); }
+.lx-sc-ot.is-ok { fill: var(--accent); }
+.lx-sc-ot.is-warn { fill: var(--orange); }
+.lx-boards3 { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lx-boards3 .lx-board { width: 100%; height: auto; }
+.lx-boards3 p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
+.lx-tag.is-blue { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 50%, transparent); }
+.lx-tag.is-warn { color: var(--orange); border-color: color-mix(in srgb, var(--orange) 50%, transparent); }
+@media (max-width: 820px) { .lx-boards3 { grid-template-columns: minmax(0, 1fr); } }

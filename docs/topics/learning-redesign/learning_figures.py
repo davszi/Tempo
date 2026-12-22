@@ -1579,6 +1579,66 @@ def help_steps():
     return "".join(o).replace('class="lx-svg"', 'class="lx-svg lx-wide-only"', 1) + f'<ol class="lx-narrow-list">{narrow}</ol>'
 
 
+def study_s1_flow():
+    """Slide 3 of Studying a batch: concrete 3-step flow of study session 1 with its retry loop."""
+    o = [
+        '<svg class="lx-svg lx-s1f lx-wide-only" viewBox="0 0 1000 286" role="img" aria-label="Study session 1 has three steps for each line: Step 1 Show gives an arrow on every new move from the branch point and lets you step back; Step 2 Less help removes arrows unless you make a mistake or ask; Step 3 Alone gives no hints, corrects a wrong move at once, and loops the line back later in the session until every line is played clean once.">',
+        '<defs>'
+        '<marker id="lx-s1-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">'
+        '<path d="M0 1L9 5L0 9z" class="lx-s1f-ah"/></marker>'
+        '<marker id="lx-s1-ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">'
+        '<path d="M0 1L9 5L0 9z" class="lx-s1f-ah is-warn"/></marker>'
+        '</defs>',
+        # Step 1: Show
+        '<rect class="lx-s1f-box is-s1" x="16" y="16" width="232" height="162" rx="12"/>',
+        '<text class="lx-s1f-k is-s1" x="32" y="42">STEP 1 · SHOW</text>',
+        '<text class="lx-s1f-t" x="32" y="70">See each new move</text>',
+        '<text class="lx-s1f-s" x="32" y="100">• Arrow on every new move</text>',
+        '<text class="lx-s1f-s" x="32" y="124">• Starts at the branch point</text>',
+        '<text class="lx-s1f-s" x="32" y="148">• Step back anytime to look</text>',
+        # Arrow 1 -> 2
+        '<line class="lx-s1f-arr" x1="248" y1="97" x2="274" y2="97" marker-end="url(#lx-s1-ah)"/>',
+        # Step 2: Less help
+        '<rect class="lx-s1f-box is-s2" x="278" y="16" width="232" height="162" rx="12"/>',
+        '<text class="lx-s1f-k is-s2" x="294" y="42">STEP 2 · LESS HELP</text>',
+        '<text class="lx-s1f-t" x="294" y="70">Guided practice</text>',
+        '<text class="lx-s1f-s" x="294" y="100">• Board starts clean</text>',
+        '<text class="lx-s1f-s" x="294" y="124">• Tap to ask for a hint</text>',
+        '<text class="lx-s1f-s" x="294" y="148">• Arrow if wrong · no pass gate</text>',
+        # Arrow 2 -> 3
+        '<line class="lx-s1f-arr" x1="510" y1="97" x2="536" y2="97" marker-end="url(#lx-s1-ah)"/>',
+        # Step 3: Alone
+        '<rect class="lx-s1f-box is-s3" x="540" y="16" width="232" height="162" rx="12"/>',
+        '<text class="lx-s1f-k is-s3" x="556" y="42">STEP 3 · ALONE</text>',
+        '<text class="lx-s1f-t" x="556" y="70">Final memory check</text>',
+        '<text class="lx-s1f-s" x="556" y="100">• No hints allowed</text>',
+        '<text class="lx-s1f-s" x="556" y="124">• Right move shown immediately</text>',
+        '<text class="lx-s1f-s" x="556" y="148">• Must pass every line clean</text>',
+        # Arrow 3 -> Done
+        '<line class="lx-s1f-arr" x1="772" y1="97" x2="806" y2="97" marker-end="url(#lx-s1-ah)"/>',
+        '<text class="lx-s1f-lbl" x="789" y="86" text-anchor="middle">clean</text>',
+        # Done box
+        '<rect class="lx-s1f-box is-done" x="810" y="16" width="174" height="162" rx="12"/>',
+        '<text class="lx-s1f-k is-done" x="897" y="46" text-anchor="middle">SESSION 1 DONE</text>',
+        '<text class="lx-s1f-t" x="897" y="86" text-anchor="middle">Every line</text>',
+        '<text class="lx-s1f-t" x="897" y="112" text-anchor="middle">played clean</text>',
+        '<text class="lx-s1f-s" x="897" y="142" text-anchor="middle">once, start to end</text>',
+        # Retry loop under Step 3
+        '<path class="lx-s1f-loop" d="M712 178 V224 Q712 240 696 240 H616 Q600 240 600 224 V184" marker-end="url(#lx-s1-ah-w)"/>',
+        '<text class="lx-s1f-warn" x="656" y="268" text-anchor="middle">mistake on a line → comes back later in this session until clean once</text>',
+        '</svg>',
+    ]
+    narrow = (
+        '<ol class="lx-narrow-list">'
+        '<li><b>1 · Show</b><span>arrow on every new move from the branch point; step back anytime to look</span></li>'
+        '<li><b>2 · Less help</b><span>board starts clean; arrow appears only after a wrong move or when you ask</span></li>'
+        '<li><b>3 · Alone</b><span>no hints; wrong move fixed at once, mistakes shown at the end; a line with a mistake comes back later in the session</span></li>'
+        '<li><b>Done</b><span>every line of the batch played clean once, start to end</span></li>'
+        '</ol>'
+    )
+    return "".join(o) + narrow
+
+
 def board_show():
     ck, _, _ = caro_batch1()
     m = ck.lines[CK_MARTIAN]
@@ -1590,10 +1650,80 @@ def board_show():
 
 def board_fade():
     ck, _, _ = caro_batch1()
-    ml = ck.lines[CK_MAIN]
-    assert numbered(ml["san"], 10, 12) == "6.h4 h6"
-    return side_board(ml["uci"][:11], [], "Fading help on the main line, Black at the bottom: after 6.h4 no arrow is shown; "
-                      "you find h6 yourself", True)
+    m = ck.lines[CK_MARTIAN]
+    assert numbered(m["san"], 8, 10) == "5.Ng5 Bg6" and m["uci"][9] == "f5g6"
+    return side_board(m["uci"][:9], [],
+                      "Less-help step of the Martian Gambit, Black at the bottom: after 5.Ng5 no arrow is shown; "
+                      "you find Bg6 yourself, or ask for an arrow", True)
+
+
+def study_s23_flow():
+    """Slide 4 of Studying a batch: flow of study sessions 2 and 3 (recall only, clean vs mistake branch)."""
+    o = [
+        '<svg class="lx-svg lx-s1f lx-wide-only" viewBox="0 0 1000 278" role="img" aria-label="Flow of study sessions 2 and 3: play each line from memory with no hints. With zero mistakes the line passes; once all lines pass once the session is done and after session 3 the batch moves to Repeating. On a mistake the right move is shown and played immediately so the line goes on, mistakes are recapped at the end, and the line comes back later in the session until played clean once.">',
+        '<defs>'
+        '<marker id="lx-s23-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">'
+        '<path d="M0 1L9 5L0 9z" class="lx-s1f-ah"/></marker>'
+        '<marker id="lx-s23-ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">'
+        '<path d="M0 1L9 5L0 9z" class="lx-s1f-ah is-ok"/></marker>'
+        '<marker id="lx-s23-ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">'
+        '<path d="M0 1L9 5L0 9z" class="lx-s1f-ah is-warn"/></marker>'
+        '</defs>',
+        # Start box: Recall only
+        '<rect class="lx-s1f-box is-s2" x="16" y="56" width="214" height="142" rx="12"/>',
+        '<text class="lx-s1f-k is-s2" x="32" y="82">RECALL ONLY</text>',
+        '<text class="lx-s1f-t" x="32" y="110">Play from memory</text>',
+        '<text class="lx-s1f-s" x="32" y="138">• No arrows, no hints</text>',
+        '<text class="lx-s1f-s" x="32" y="162">• Same rules as Step 3</text>',
+        '<text class="lx-s1f-s" x="32" y="186">  of session 1</text>',
+        # Branch 1 (top, clean): start -> passed
+        '<path class="lx-s1f-arr is-ok" d="M230 96 C262 96 262 58 292 58" marker-end="url(#lx-s23-ah-g)"/>',
+        '<rect class="lx-s1f-box is-s1" x="298" y="16" width="262" height="86" rx="12"/>',
+        '<text class="lx-s1f-k is-s1" x="314" y="40">ZERO MISTAKES</text>',
+        '<text class="lx-s1f-t" x="314" y="66">Line passed ✓</text>',
+        '<text class="lx-s1f-s" x="314" y="89">Counts as done for this session</text>',
+        # Passed -> Done
+        '<line class="lx-s1f-arr is-ok" x1="560" y1="59" x2="778" y2="59" marker-end="url(#lx-s23-ah-g)"/>',
+        '<text class="lx-s1f-lbl" x="669" y="48" text-anchor="middle">every line passed once</text>',
+        '<rect class="lx-s1f-box is-done" x="784" y="16" width="200" height="86" rx="12"/>',
+        '<text class="lx-s1f-k is-done" x="884" y="40" text-anchor="middle">SESSION DONE</text>',
+        '<text class="lx-s1f-t" x="884" y="66" text-anchor="middle">Batch advances</text>',
+        '<text class="lx-s1f-s" x="884" y="89" text-anchor="middle">After session 3 → Repeating</text>',
+        # Branch 2 (bottom, mistake): start -> step 1 -> step 2
+        '<path class="lx-s1f-arr is-warn" d="M230 156 C262 156 262 172 292 172" marker-end="url(#lx-s23-ah-w)"/>',
+        '<rect class="lx-s1f-box is-s3" x="298" y="124" width="262" height="94" rx="12"/>',
+        '<text class="lx-s1f-k is-s3" x="314" y="148">1 · ON A MISTAKE</text>',
+        '<text class="lx-s1f-t" x="314" y="174">Corrected immediately</text>',
+        '<text class="lx-s1f-s" x="314" y="198">Right move played; line goes on</text>',
+        '<line class="lx-s1f-arr is-warn" x1="560" y1="171" x2="590" y2="171" marker-end="url(#lx-s23-ah-w)"/>',
+        '<rect class="lx-s1f-box is-s3" x="596" y="124" width="228" height="94" rx="12"/>',
+        '<text class="lx-s1f-k is-s3" x="612" y="148">2 · WHEN LINE ENDS</text>',
+        '<text class="lx-s1f-t" x="612" y="174">Mistake recap</text>',
+        '<text class="lx-s1f-s" x="612" y="198">Wrong → right shown again</text>',
+        # Retry loop from box 2 back to Start
+        '<path class="lx-s1f-loop" d="M710 218 V242 Q710 256 694 256 H139 Q123 256 123 242 V204" marker-end="url(#lx-s23-ah-w)"/>',
+        '<text class="lx-s1f-warn" x="416" y="272" text-anchor="middle">3 · line comes back later in this session until played clean once</text>',
+        '</svg>',
+    ]
+    narrow = (
+        '<ol class="lx-narrow-list">'
+        '<li><b>Play from memory</b><span>no arrows or hints (same rules as Step 3 of session 1)</span></li>'
+        '<li><b>Zero mistakes</b><span>line passes; once every line passes once, the session is done (after session 3, the batch moves to Repeating)</span></li>'
+        '<li><b>Made a mistake</b><span>right move is shown and played immediately so the line goes on, mistakes are recapped at the end, and the line comes back later in this session</span></li>'
+        '</ol>'
+    )
+    return "".join(o) + narrow
+
+
+def board_alone():
+    ck, _, _ = caro_batch1()
+    m = ck.lines[CK_MARTIAN]
+    assert numbered(m["san"], 8, 10) == "5.Ng5 Bg6" and m["uci"][9] == "f5g6"
+    pos = bf.position(m["uci"][:9])
+    assert pos["f5"] == "bB" and "d7" not in pos and "e6" not in pos  # 5...Bd7 is legal
+    return side_board(m["uci"][:9], [("f5", "d7", "is-wrong"), ("f5", "g6", "is-right")],
+                      "Alone step of the Martian Gambit, Black at the bottom: after 5.Ng5 you played Bd7 (red arrow); "
+                      "the right move, Bg6, is shown immediately (teal arrow) and the line returns later in the session", True)
 
 
 WRONG = ("g8", "f6")  # the example's wrong move in the main line after 7.Nf3: 7...Nf6 instead of 7...Nd7
@@ -1607,7 +1737,7 @@ def board_wrong():
     assert pos[WRONG[0]] == "bN" and WRONG[1] not in pos  # 7...Nf6 is a legal move there
     return side_board(ml["uci"][:13], [(*WRONG, "is-wrong"), ("b8", "d7", "is-right")],
                       "A mistake in a study session, Black at the bottom: after 7.Nf3 you played Nf6 (red arrow); "
-                      "the right move, Nd7, is shown at once (arrow in your colour) and the line goes on", True)
+                      "the right move, Nd7, is shown immediately (arrow in your colour) and the line goes on", True)
 
 
 def study_back():
@@ -1634,45 +1764,170 @@ def study_back():
 
 
 def study_wrong():
-    """Figure 6 of the Studying page: a wrong move in a study session, and the line's mistakes when it ends."""
+    """Figure 6 of the Studying page: a wrong move in a study session, and its 3-step lifecycle."""
     ck, _, _ = caro_batch1()
     ml = ck.lines[CK_MAIN]
     return (f'<div class="lx-mock"><div class="lx-mock-bar">{DESIGN_TAG}<b>Session 2 · {html.escape(ml["short"])}</b></div>'
-            f'<div class="lx-mock-body lx-back"><div class="lx-back-board">{board_wrong()}</div><div class="lx-back-side">'
-            '<p class="lx-back-state">During the line</p>'
-            '<p>You played <code>7...Nf6</code>. The right move, <code>7...Nd7</code>, is played for you at once, and the line goes on with <code>8.h5</code>.</p>'
-            '<div class="lx-st-end"><p class="lx-back-state">When the line ends</p>'
+            f'<div class="lx-mock-body lx-back"><div class="lx-back-board">{board_wrong()}</div>'
+            '<div class="lx-back-side lx-st-steps">'
+            '<div class="lx-st-step"><p class="lx-back-state">1 · During the line</p>'
+            '<p>You played <code>7...Nf6</code> (red). The right move, <code>7...Nd7</code> (teal), is shown and played immediately, and the line continues with <code>8.h5</code>.</p></div>'
+            '<div class="lx-st-step"><p class="lx-back-state">2 · When the line ends</p>'
             '<p class="lx-st-fix"><span class="lx-st-bad">7...Nf6</span> → <span class="lx-st-good">7...Nd7</span></p>'
-            '<p>1 mistake. This line comes back later in this session.</p></div></div></div></div>')
+            '<p>Every mistake in the line is recapped side by side.</p></div>'
+            '<div class="lx-st-step is-retry"><p class="lx-back-state">3 · Later in this session</p>'
+            '<p>Because of the mistake, this line comes back later in the session until you play it clean once from start to end.</p></div>'
+            '</div></div></div>')
 
 
 def line_order():
-    """Figure 7 of the Studying page: where each line of the Alekhine Defense's batch 1 starts in a session (R15)."""
+    """Figure 7 of the Studying page: staggered waterfall showing where each line of Alekhine Defense batch 1 starts (R15)."""
     al = opening("Alekhine Defense")
     b1, used, _, _ = al.batch1()
     ids = [s["id"] for s in b1]
     assert ids == [1005, 1008, 985, 986] and used == BATCH_CAP
-    rows, total = [], 0
+    W, X0, MW, Y0, RH = 1000, 286, 58, 62, 56  # 10 move columns: X0 .. X0 + 10*MW = 866
+    o = [
+        f'<svg class="lx-svg lx-wf lx-wide-only" viewBox="0 0 {W} 332" role="img" '
+        'aria-label="Four lines of Alekhine Defense batch 1 aligned by move number 1 to 10. Line 1 (Modern, Flohr) plays moves 1 to 5 (5 moves). '
+        'Line 2 (Vitolins Attack) skips moves 1 to 4 and plays move 5 (1 move). Line 3 (Exchange, Karpov) skips moves 1 to 3 and plays moves 4 to 10 (7 moves). '
+        'Line 4 (Exchange, Voronezh) skips moves 1 to 6 and plays moves 7 to 8 (2 moves). Total: 15 moves played instead of 28, with 13 repeated moves skipped.">',
+        f'<text class="lx-wf-ch" x="18" y="30">LINE (IN WALK ORDER)</text>',
+        f'<text class="lx-wf-ch" x="{X0}" y="30">MOVES PLAYED IN SESSION</text>',
+        f'<text class="lx-wf-ch" x="982" y="30" text-anchor="end">PLAYED</text>',
+    ]
+    # Vertical gridlines & move numbers 1..10
+    for m in range(1, 11):
+        mx = X0 + (m - 1) * MW
+        o.append(f'<line class="lx-wf-grid" x1="{mx}" x2="{mx}" y1="42" y2="{Y0 + 4 * RH - 12}"/>')
+        o.append(f'<text class="lx-wf-ax" x="{mx + MW / 2:.0f}" y="52" text-anchor="middle">{m}</text>')
+    o.append(f'<line class="lx-wf-grid" x1="{X0 + 10 * MW}" x2="{X0 + 10 * MW}" y1="42" y2="{Y0 + 4 * RH - 12}"/>')
+
+    total, total_full = 0, 0
+    narrow_items = []
     for k, lid in enumerate(ids):
         l = al.lines[lid]
         start = 0 if k == 0 else al.leaves_from(lid, ids[:k])
         own = sum(1 for i in range(start, len(l["uci"])) if al.own_turn(i))
-        assert own == b1[k]["cost"], (lid, own)  # every move of yours played once per session
+        full_own = sum(1 for i in range(len(l["uci"])) if al.own_turn(i))
+        assert own == b1[k]["cost"], (lid, own)
         total += own
-        cells = []
-        if start:
-            cells.append(f'<span class="lx-mvc is-setup">board set after {html.escape(numbered(l["san"], start - 1, start))}</span>')
-        for i in range(start, len(l["san"])):
-            cells.append(f'<span class="lx-mvc {"is-you" if al.own_turn(i) else "is-opp"}">{html.escape(numbered(l["san"], i, i + 1))}</span>')
-        name = l["short"] + (" (main line)" if lid == al.main else "")
-        where = "from move 1" if not start else f"from the board after {numbered(l['san'], start - 1, start)}"
-        rows.append(f'<div class="lx-count-row"><span class="lx-count-name">{k + 1} · {html.escape(name)}<small>{where}</small></span>'
-                    f'<div class="lx-moves">{"".join(cells)}</div><b class="lx-count-n">{own}</b></div>')
-    assert total == used == 15
-    return ('<div class="lx-count lx-order">' + "".join(rows)
-            + f'<div class="lx-count-total"><span>Moves of yours played in one session</span><b>{total}, each once</b></div></div>'
-            + legend([("is-you-c", "your move, played"), ("is-opp-c", "opponent's move, played by the app"),
-                      ("is-setup-c", "not replayed: the board is set where the line leaves the lines before")]))
+        total_full += full_own
+        skip_moves = full_own - own
+        y = Y0 + k * RH + 8
+        bar_h = 30
+        name = l["short"] + (" (main)" if lid == al.main else "")
+        where = "from move 1" if not start else f"jumps to after {numbered(l['san'], start - 1, start)}"
+        o.append(f'<text class="lx-wf-name" x="18" y="{y + 13}">{k + 1} · {html.escape(name)}</text>')
+        o.append(f'<text class="lx-wf-sub" x="18" y="{y + 31}">{html.escape(where)}</text>')
+        x_start = X0 + skip_moves * MW
+        x_end = X0 + full_own * MW
+        if skip_moves:
+            sw = x_start - X0 - 4
+            o.append(f'<rect class="lx-wf-skip" x="{X0}" y="{y + 3}" width="{sw}" height="{bar_h - 6}" rx="5"/>')
+            if skip_moves >= 3:
+                o.append(f'<text class="lx-wf-skt" x="{X0 + sw / 2:.0f}" y="{y + 19}" text-anchor="middle">skipped ({skip_moves})</text>')
+        pw = x_end - x_start
+        o.append(f'<rect class="lx-wf-play" x="{x_start}" y="{y}" width="{pw}" height="{bar_h}" rx="6"/>')
+        # Label inside played bar
+        own_moves = [numbered(l["san"], i, i + 1) for i in range(start, len(l["san"])) if al.own_turn(i)]
+        bar_lbl = own_moves[0] if len(own_moves) == 1 else f"{own_moves[0]} → {own_moves[-1]}"
+        if pw >= 110:
+            o.append(f'<text class="lx-wf-bt" x="{x_start + pw / 2:.0f}" y="{y + 20}" text-anchor="middle">{html.escape(bar_lbl)}</text>')
+        elif pw >= 50:
+            o.append(f'<text class="lx-wf-bt" x="{x_start + pw / 2:.0f}" y="{y + 20}" text-anchor="middle">{html.escape(own_moves[0])}</text>')
+        if skip_moves:
+            o.append(f'<circle class="lx-wf-dot" cx="{x_start}" cy="{y + bar_h / 2:.0f}" r="4.5"/>')
+        cnt = f"{own} moves" if k == 0 else (f"+{own} move" if own == 1 else f"+{own} moves")
+        o.append(f'<text class="lx-wf-cnt" x="982" y="{y + 20}" text-anchor="end">{cnt}</text>')
+        narrow_items.append(f'<li><b>{k + 1} · {html.escape(name)}</b><span>{html.escape(where)} — {cnt} ({html.escape(bar_lbl)})</span></li>')
+
+    assert total == used == 15 and total_full == 28
+    skipped_total = total_full - total
+    fy = Y0 + 4 * RH + 8
+    o.append(f'<rect class="lx-wf-foot" x="18" y="{fy}" width="964" height="36" rx="8"/>')
+    o.append(f'<text class="lx-wf-ft" x="34" y="{fy + 23}">Total played in one session: '
+             f'<tspan class="is-hi">{total} moves</tspan> instead of {total_full} '
+             f'<tspan class="is-dim">({skipped_total} repeated moves skipped)</tspan></text>')
+    o.append('</svg>')
+    narrow = '<ol class="lx-narrow-list">' + "".join(narrow_items) + f'<li><b>Total</b><span>{total} moves played instead of {total_full} ({skipped_total} repeated moves skipped)</span></li></ol>'
+    return "".join(o) + narrow
+
+
+def study_cases():
+    """Figure 8 of the Studying page: three concrete weekly schedules (on time, a pause, extra practice)."""
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon 2"]
+    W, X0, DW, Y0, RH = 1000, 210, 74, 58, 72  # 8 days: 210..802, right badge 814..986
+    o = [
+        f'<svg class="lx-svg lx-sc lx-wide-only" viewBox="0 0 {W} 288" role="img" '
+        'aria-label="Three study schedules across Monday to next Monday. On time: Session 1 Monday, Session 2 Tuesday, Session 3 Thursday inside the recommended 4-day window, batch moves to Repeating. '
+        'A pause: Session 1 Monday, Session 2 Wednesday, a four-day break, Session 3 next Monday — completed sessions still count and finish the batch. '
+        'Extra practice: Session 1 Monday plus extra evening practice (saved, but Monday counts once), then Session 2 Tuesday and Session 3 Wednesday.">',
+        # Shaded 4-day recommended window (Mon..Thu = 4 columns)
+        f'<rect class="lx-sc-win" x="{X0 - 4}" y="38" width="{4 * DW + 8}" height="{3 * RH + 10}" rx="10"/>',
+        f'<text class="lx-sc-wlab" x="{X0 + 2 * DW:.0f}" y="26" text-anchor="middle">RECOMMENDED 4-DAY WINDOW (NOT A HARD LIMIT)</text>',
+        f'<text class="lx-wf-ch" x="18" y="26">SCENARIO</text>',
+        f'<text class="lx-wf-ch" x="984" y="26" text-anchor="end">OUTCOME</text>',
+    ]
+    for i, d in enumerate(days):
+        cx = X0 + i * DW + DW / 2
+        o.append(f'<text class="lx-wf-ax" x="{cx:.0f}" y="54" text-anchor="middle">{d}</text>')
+
+    def pill(row_y, col, text, cls="is-s"):
+        x = X0 + col * DW + 6
+        o.append(f'<rect class="lx-sc-p {cls}" x="{x}" y="{row_y + 10}" width="{DW - 12}" height="34" rx="7"/>')
+        o.append(f'<text class="lx-sc-pt {cls}" x="{x + (DW - 12) / 2:.0f}" y="{row_y + 32}" text-anchor="middle">{text}</text>')
+
+    # Row 1: On time
+    y1 = Y0 + 12
+    o.append(f'<text class="lx-sc-h is-ok" x="18" y="{y1 + 24}">On time</text>')
+    o.append(f'<text class="lx-wf-sub" x="18" y="{y1 + 42}">3 sessions in 4 days</text>')
+    for c in range(8):
+        o.append(f'<rect class="lx-sc-cell" x="{X0 + c * DW + 6}" y="{y1 + 10}" width="{DW - 12}" height="34" rx="7"/>')
+    pill(y1, 0, "S1")
+    pill(y1, 1, "S2")
+    pill(y1, 3, "S3")
+    o.append(f'<rect class="lx-sc-out is-ok" x="814" y="{y1 + 8}" width="170" height="38" rx="8"/>')
+    o.append(f'<text class="lx-sc-ot is-ok" x="899" y="{y1 + 31}" text-anchor="middle">→ Repeating ✓</text>')
+
+    # Row 2: A pause
+    y2 = y1 + RH
+    o.append(f'<text class="lx-sc-h is-blue" x="18" y="{y2 + 24}">A pause</text>')
+    o.append(f'<text class="lx-wf-sub" x="18" y="{y2 + 42}">4-day break mid-batch</text>')
+    for c in range(8):
+        o.append(f'<rect class="lx-sc-cell" x="{X0 + c * DW + 6}" y="{y2 + 10}" width="{DW - 12}" height="34" rx="7"/>')
+    pill(y2, 0, "S1")
+    pill(y2, 2, "S2")
+    # Pause span across Thu..Sun (cols 3..6)
+    px = X0 + 3 * DW + 6
+    pw = 4 * DW - 12
+    o.append(f'<rect class="lx-sc-pause" x="{px}" y="{y2 + 13}" width="{pw}" height="28" rx="6"/>')
+    o.append(f'<text class="lx-sc-paut" x="{px + pw / 2:.0f}" y="{y2 + 31}" text-anchor="middle">pause · S1 &amp; S2 still count</text>')
+    pill(y2, 7, "S3", "is-blue")
+    o.append(f'<rect class="lx-sc-out is-ok" x="814" y="{y2 + 8}" width="170" height="38" rx="8"/>')
+    o.append(f'<text class="lx-sc-ot is-ok" x="899" y="{y2 + 31}" text-anchor="middle">→ Repeating ✓</text>')
+
+    # Row 3: Extra practice
+    y3 = y2 + RH
+    o.append(f'<text class="lx-sc-h is-warn" x="18" y="{y3 + 24}">Extra practice</text>')
+    o.append(f'<text class="lx-wf-sub" x="18" y="{y3 + 42}">2 runs on Monday</text>')
+    for c in range(8):
+        o.append(f'<rect class="lx-sc-cell" x="{X0 + c * DW + 6}" y="{y3 + 10}" width="{DW - 12}" height="34" rx="7"/>')
+    pill(y3, 0, "S1 +1", "is-warn")
+    pill(y3, 1, "S2")
+    pill(y3, 2, "S3")
+    o.append(f'<rect class="lx-sc-out is-warn" x="814" y="{y3 + 8}" width="170" height="38" rx="8"/>')
+    o.append(f'<text class="lx-sc-ot is-warn" x="899" y="{y3 + 31}" text-anchor="middle">Mon counts once</text>')
+
+    o.append('</svg>')
+    narrow = (
+        '<ol class="lx-narrow-list">'
+        '<li><b>On time</b><span>Session 1 Mon, Session 2 Tue, Session 3 Thu — inside the recommended 4 days, moves to Repeating</span></li>'
+        '<li><b>A pause</b><span>Session 1 Mon, Session 2 Wed, break Thu–Sun, Session 3 next Mon — S1 &amp; S2 still count, nothing is lost</span></li>'
+        '<li><b>Extra practice</b><span>Session 1 Mon + extra evening run — extra practice is saved, but Monday counts once; S2 &amp; S3 still need later days</span></li>'
+        '</ol>'
+    )
+    return "".join(o) + narrow
 
 
 def study_saved():
@@ -2638,8 +2893,8 @@ FIGS = {"alekhine-explorer": alekhine_explorer, "batch-count": batch_count, "mai
              "memory-chart": memory_chart, "mainline-tree": mainline_tree, "study-calendar": study_calendar, "help-steps": help_steps,
              "alekhine-tree": alekhine_tree, "board-white": board_white, "board-you": board_you, "join-board": join_board,
              "learning-loop": learning_loop, "student-timeline": student_timeline,
-             "study-start": study_start, "board-show": board_show, "board-fade": board_fade, "study-back": study_back,
-             "study-wrong": study_wrong, "line-order": line_order, "study-saved": study_saved,
+             "study-start": study_start, "study-s1-flow": study_s1_flow, "study-s23-flow": study_s23_flow, "board-show": board_show, "board-fade": board_fade, "board-alone": board_alone, "study-back": study_back,
+             "study-wrong": study_wrong, "line-order": line_order, "study-cases": study_cases, "study-saved": study_saved,
              "rep-home": rep_home, "rep-card": rep_card_parts, "rep-opening": rep_opening, "rep-relearn": rep_relearn,
              "rv-loop": rv_loop, "rv-length": rv_length, "rv-built": rv_built, "rv-values": rv_values,
              "rv-review": rv_review, "rv-attempt": rv_attempt, "rv-times": rv_times, "rv-grades": rv_grades,

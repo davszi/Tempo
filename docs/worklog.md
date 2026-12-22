@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Redesign Studying a batch slides and figures
+
+At the owner's direction, shortened every slide title and redesigned the visual walkthroughs across [Studying a batch](topics/learning-study/index.md):
+
+- **Shortened slide headings and trimmed overlap:** renamed all seven slides (`Starting an opening`, `A batch is studied in three sessions`, `Session 1 offers help`, `Sessions 2 and 3`, `No replaying shared moves`, `Pauses and extra practice`, `What gets saved`), removed the separate `#look-back` slide (folded into Step 1 of Slide 3), replaced `"at once"` with `"immediately"`, and merged the rationale on `#saved` above Figure 9.
+- **Added new Studying figures in `docs/topics/learning-redesign/learning_figures.py` and `learning-redesign.css`:** replaced `#fig-help` with `study_s1_flow()` (3-step pipeline + retry loop) and upgraded `#fig-steps` to a 3-board strip of the same move (`5...Bg6`) across Show, Less help, and Alone; added `study_s23_flow()` and split `study_wrong()` into 3 numbered steps; replaced `line_order()` with a staggered Move 1–10 waterfall chart (`15` moves played vs `28`); and added `study_cases()` (3-track weekly schedule for on time, pause, and extra practice).
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas). Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Refine Repertoire opening card and Batching diagrams
 
 At the owner's direction, updated the Repertoire opening card specification and several Batching slides and figures:
