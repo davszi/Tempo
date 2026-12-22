@@ -19,7 +19,8 @@ in the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
 
 ## 1. Status
 
-**Accepted future specification, partly implemented (2026-12-14).**
+**Accepted (2026-12-14), implemented since 2026-12-15 (`9fae912`) except the
+calendar.**
 
 - Accepted on 2026-12-14 by the project member (Git author Priyaaaanshu),
   asked whether the team had accepted Repeating or whether it was still a
@@ -35,10 +36,8 @@ in the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
   [Session Grading record](../session-grading/session-grading.md) and the
   decisions already recorded. Where they disagreed, the part's record gives
   the choice made.
-- What runs in the app today and what does not: section 5. Until the rest
-  lands, the review flow in the
-  [App & Practice record](../app-practice/app-practice.md#current-learning-and-review-flow)
-  describes the app. The plan's workstreams W2 and W3 own the work
+- What runs in the app today and what does not: section 5. The plan's
+  workstreams W2 and W3 own the work
   ([plan, section 3](../../open/learning-repeating-redesign.md#3-workstreams)).
 - On 2026-12-14 the project member chose ("5 topics") to specify Repeating in
   five records, each with its own page.
@@ -120,14 +119,15 @@ In the app (Session Grading record, sections 1 and 4): the pass chance of each
 line and its due date at 90%; the review without hints; the grade and the
 corrections after the review; "Play it again as practice".
 
-Accepted, not built: the suggested opening and the review session
-([Reviewing an opening](../repeating-session/repeating-session.md)); the
-hidden line name (R28, [One review](../repeating-review/repeating-review.md));
+Since 2026-12-15 (`9fae912`, `77bf766`) also: the suggested opening and the
+review session ([Reviewing an opening](../repeating-session/repeating-session.md));
+the hidden line name (R28, [One review](../repeating-review/repeating-review.md));
 the next line starting from shared moves (R20); "To relearn" and both
-relearns ([A line you keep forgetting](../repeating-relearn/repeating-relearn.md));
-the calendar ([The calendar](../repeating-calendar/repeating-calendar.md)).
-Today the review screen shows the line's name
-(`frontend/src/components/LessonPage.tsx`, the review title).
+relearns ([A line you keep forgetting](../repeating-relearn/repeating-relearn.md)).
+
+Accepted, not built: the calendar
+([The calendar](../repeating-calendar/repeating-calendar.md)). Each line's
+forgetting date is computed and shown in the line's own menu.
 
 ## 6. Starting values
 

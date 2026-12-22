@@ -1,7 +1,7 @@
 +++
 title = "How does Learning mode work?"
 slug = "learning-why"
-description = "How TEMPO's Learning mode teaches an opening: one batch at a time, starting with the main line, studied on three days, then kept by reviews in Repeating. Accepted design, not built yet."
+description = "How TEMPO's Learning mode teaches an opening: one batch at a time, starting with the main line, studied on three days, then kept by reviews in Repeating. Accepted design, mostly built."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
@@ -15,7 +15,7 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 
 <p class="bs-lead">TEMPO helps a chess player learn openings and keep them: Learning teaches the moves, a few lines at a time, on three different days, and Repeating then brings each line back for a short test whenever the app predicts it is starting to slip.</p>
 
-**The app does not work this way yet.** This page explains an accepted design that is not built; its status is in the [Learning overview record, section 1](../topics/learning-why/learning-why.md#1-status).
+**The app works this way since 2026-12-15, with a few differences.** They are listed in the [Learning overview record, section 1](../topics/learning-why/learning-why.md#1-status).
 
 <dl class="lx-terms" id="terms">
 <div><dt>Opening</dt><dd>A named way to start a game of chess, such as the Caro-Kann Defense. You learn it from the side that chooses it: Black for the Caro-Kann.</dd></div>

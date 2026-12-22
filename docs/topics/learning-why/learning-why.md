@@ -9,12 +9,24 @@ traceability.
 
 ## 1. Status
 
-**Accepted future specification, not implemented (2026-12-09).** The app does
-not work this way yet. The Learning flow that runs today is described in the
-[App & Practice record](../app-practice/app-practice.md#current-learning-and-review-flow)
-and the settled modes in
-[project context, section 4](../../PROJECT_CONTEXT.md#4-the-two-modes); they
-stay in force until the work lands.
+**Accepted on 2026-12-09 and mostly implemented since 2026-12-15**
+(`9fae912`). Batches, the three study sessions, the warnings, the opening
+tree, the Repertoire screen and relearning run in the app
+(`backend/batches.py`, `backend/learning.py`,
+`frontend/src/components/FamilyPage.tsx`, `StudyPage.tsx` and
+`RepertoirePage.tsx`). The settled modes stay in
+[project context, section 4](../../PROJECT_CONTEXT.md#4-the-two-modes).
+
+Where the app differs from these records, found by reading the source at
+`7808557` on 2026-12-22 (not a full audit; the app was not run):
+
+| Specified | In the app |
+|---|---|
+| A second own move at one position brings a warning, not a block ([Opening tree, section 3](../learning-opening-tree/learning-opening-tree.md#3-rule-1-one-own-move-per-position), changed 2026-12-16) | Blocked: `start_batch` refuses such a batch, and the tree offers a swap or nothing |
+| A learned joining branch gets its own review schedule ([Batching, section 3](../learning-redesign/learning-redesign.md#3-rules-every-batch-follows)) | It is studied, but only catalog lines enter Repeating (`complete_session`) |
+| Popularity batch order as a player setting ([Popularity, section 4](../learning-popularity/learning-popularity.md#4-the-popularity-option)) | Not built; it waits for the game counts of W1 |
+| No batch progress bar on an opening card ([Repertoire, section 3](../learning-repertoire/learning-repertoire.md#3-opening-card), changed 2026-12-22) | The card still draws the bar |
+| On narrow screens the tree gives way to a list ([Repertoire, section 4](../learning-repertoire/learning-repertoire.md#4-show-lines)) | A compact tree graph since `7b271df` (2026-12-17) |
 
 - Accepted on 2026-12-09 by Priyaaaanshu (team member), in his words: "now
   we have to make it official". Asked what official means, he chose to follow
@@ -30,10 +42,9 @@ stay in force until the work lands.
   five Repeating records starting at the [Repeating overview](../repeating-redesign/repeating-redesign.md); its grading rule is decided and implemented under the
   [Session Grading record](../session-grading/session-grading.md#1-scope-and-status).
 - Implementation is owned by the plan's workstreams
-  ([section 3](../../open/learning-repeating-redesign.md#3-workstreams)); none
-  has landed for Learning.
+  ([section 3](../../open/learning-repeating-redesign.md#3-workstreams)).
 
-Related behaviour that is implemented today, not part of this acceptance:
+Related behaviour that was implemented before, not part of this acceptance:
 each learned line's predicted pass chance is computed and shown
 (`pass_chance` in `/api/repertoire`, worklog 2026-12-07), and Repeating runs
 without hints (Session Grading record, section 4.1).

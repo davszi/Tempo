@@ -16,9 +16,9 @@ this record follows them and does not replace them.
 - **Built** (`6dd53f8`; Session Grading, section 4.1): no hints, one more
   try per move, the three ways to fail, the grade, the corrections after the
   review, "Play it again as practice".
-- **Accepted, not built:** the hidden line name (section 2, R28). Today the
-  review screen shows the line's name
-  (`frontend/src/components/LessonPage.tsx`, the review title).
+- **Built since 2026-12-15** (`9fae912`): the hidden line name (section 2,
+  R28). The backend sends the name only when the review has ended (`_view` in
+  `backend/practice_controller.py`).
 
 ## 2. During the review
 

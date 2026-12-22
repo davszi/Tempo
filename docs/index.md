@@ -7,8 +7,9 @@ site has a home page and fifteen pages; each page below has
 a canonical record in its topic folder. The sidebar groups them as Learning,
 The app, Memory and scheduling, Simulator and training, Studies,
 Lessons, Supporting and Direction. The Learning pages, which explain the
-accepted Learning design (not built yet; records in `topics/learning-*/`), and
-the Repeating proposal page are not listed below. Reference
+accepted Learning design (mostly built since 2026-12-15; records in
+`topics/learning-*/`), and the Repeating pages (`topics/repeating-*/`) are not
+listed below. Reference
 renders supporting records, setup, open work and dated experiment material.
 
 ## Reading order

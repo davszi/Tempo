@@ -18,7 +18,8 @@ that the rule assumes.
 | Pass label and fitting | [FSRS training record](../fsrs-training/fsrs-training.md) |
 
 **Status (2026-12-09): decided and implemented in the app, the simulator,
-training and evaluation, except part-way lines (section 4.3). This work
+training and evaluation; part-way lines (section 4.3) run in the app since
+2026-12-15 (`9fae912`), not in the simulator. This work
 regenerated no synthetic data and refitted no weights; since 2026-12-12 the
 app loads weights refitted under the rule (section 6.10).** Section 3 holds the
 rule and section 4 the review it grades. Bogdan (owner) accepted them on
@@ -229,8 +230,8 @@ Vector 4 shows the cap: 30000 counts as 20000, giving
 `(20000 + 6 × 1000) / 7 ≈ 3714`. Vectors 6 and 12 are Hard here and were
 Good under the 2026-11-16 rule, where an 8-move line had limit 2 and a
 13-move line limit 3 (section 7.10). Vector 15's first newly played move
-(3000) is not timed; part-way lines are accepted but not built (section
-4.3), so only the grading function plays vector 15. These vectors were
+(3000) is not timed; the app plays part-way lines since 2026-12-15 (section
+4.3), the simulator does not. These vectors were
 first checked on 2026-12-09 by an agent's scratch script, which was not
 kept; `backend/tests/test_session_grading.py`
 (`test_section_11_8_vectors`) checks all fifteen against
@@ -337,8 +338,8 @@ holds the endpoint contract and the owner's choices.
 
 ### 4.3 Part-way lines in a review session
 
-**Accepted, not built:** it needs the review sessions of several lines in
-the [redesign's](../../open/learning-repeating-redesign.md) workstream W2.
+**Built in the app since 2026-12-15** (`9fae912`, `next_in_opening` in
+`backend/practice_controller.py`); the simulator has no part-way lines.
 When a review session plays several lines that share a prefix, the next
 line may skip the shared moves
 ([redesign plan, R20](../../open/learning-repeating-redesign.md#23-repeating)):
@@ -372,7 +373,7 @@ file's sections 5.1 to 5.4.
 |---|---|---|
 | Grading and pass chance | `backend/ml_engine.py` (`mistake_limit`, `RETRY_CHANCE`, `p_pass`, `grade_details(attempts, moves, gave_up=False)` with `ended`, `grade_session`), `backend/tests/` | Done in `a82fe44`; `POST /api/repertoire` also sends `retry_chance`, and the browser's `passChance` (`frontend/src/lib/memory.ts`) uses it |
 | Simulator and evaluation | `ml/tempo_ml/simulator/grading.py`, `simulator/clients.py`, `ml/tempo_ml/pass_chance.py`, `ml/tests/` | Done in `069681b` (section 5.1 and 5.2) |
-| Review flow | `backend/practice_controller.py`, `backend/web.py`, `backend/tests/test_review_flow.py` | Done in `6dd53f8` except part-way lines (section 4.3) |
+| Review flow | `backend/practice_controller.py`, `backend/web.py`, `backend/tests/test_review_flow.py` | Done in `6dd53f8`; part-way lines (section 4.3) in `9fae912` |
 | Repeating screen | `frontend/src/components/LessonPage.tsx`, `frontend/src/lib/grading.ts`, `frontend/src/lib/practiceApi.ts` | Done in `6dd53f8` (section 4.1) |
 | Scheduler target | `TARGET_PASS` in `backend/ml_engine.py` | Kept at 0.9 (section 3.8) |
 | Retraining | Regenerated synthetic data and refitted weights | Not part of this work, by the owner's choice (section 7.11); refitted afterwards and loaded by the app since 2026-12-12 (section 6.10) |
@@ -515,9 +516,9 @@ Recorded with the decision on 2026-12-09 and not resolved:
 
 ### 6.9 Part-way lines
 
-Section 4.3 is accepted and not built; it waits for the review sessions of
-the [redesign's](../../open/learning-repeating-redesign.md) workstream W2,
-which waits for the team's confirmation.
+Section 4.3 is built in the app since 2026-12-15 (`9fae912`), with the review
+sessions of the [redesign's](../../open/learning-repeating-redesign.md)
+workstream W2. Open: the simulator has no part-way lines.
 
 ### 6.10 Retraining under the revision
 
@@ -1114,8 +1115,8 @@ this check.
 ## 11. Accepted revision: Repeating without hints (2026-12-09, not implemented)
 
 **Moved on 2026-12-09.** The heading keeps its original date and words so
-that links to it hold; the revision is implemented except part-way lines
-(section 1). Its content now lives in the body of this record:
+that links to it hold; the revision is implemented, part-way lines in the
+app only (section 1). Its content now lives in the body of this record:
 
 | Former section | Now |
 |---|---|

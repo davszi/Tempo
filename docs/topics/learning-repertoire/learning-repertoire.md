@@ -7,14 +7,16 @@ of the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
 
 ## 1. Status
 
-**Accepted future specification, not implemented (2026-12-09).** The app does
-not work this way yet; acceptance and scope are in the
+**Accepted (2026-12-09), implemented since 2026-12-15** (`9fae912`), except
+that the opening card still draws the batch bar removed from section 3 on
+2026-12-22, and narrow screens show a compact tree graph instead of the list
+of section 4; acceptance, scope
+and the list of differences are in the
 [Learning overview, section 1](../learning-why/learning-why.md#1-status).
 
-Implemented today, separately: the app computes each learned line's pass
+Implemented before that: the app computes each learned line's pass
 chance and shows it against 0.9 (`pass_chance` in `/api/repertoire`, worklog
 2026-12-07; [Session Grading, section 3.8](../session-grading/session-grading.md#38-pass-chance-and-scheduling)).
-The screens below are not built.
 
 ## 2. The Repertoire screen
 

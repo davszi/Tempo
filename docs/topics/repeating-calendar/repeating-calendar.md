@@ -9,9 +9,13 @@ people. Terms, status and the shared worked example are in the
 
 ## 1. Status
 
-**Accepted, not built.** The app computes each line's due date today, but
-has no calendar and no forgetting date
+**Accepted; the calendar is not built, both dates are** (`9fae912`,
+2026-12-15). The app computes each line's review date and forgetting date
+(`forget_at` in `/api/repertoire`) and shows them in the line's menu on the
+Repertoire screen, not on a calendar and not per opening
 ([plan, section 3](../../open/learning-repeating-redesign.md#3-workstreams)).
+Section 5 says the calendar is the only place for the forgetting date; the
+app differs there.
 
 ## 2. Two dates
 

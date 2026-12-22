@@ -66,6 +66,15 @@ implementation facts, not additional accepted product decisions:
   stored case-1 routes in turn, counted from completed reviews. The
   rules and the switch are in [opening catalog structure](topics/catalog-data/catalog-data.md)
   and the [catalog rebuild](open/catalog-rebuild.md).
+- Since 2026-12-15 (`9fae912`, `77bf766`) Learning teaches an opening in
+  batches: a suggested batch of about 15 new own moves that the player can
+  change, three study sessions saved on the server, then Repeating. Repeating
+  reviews go by opening, hide the line's name, start later lines from shared
+  moves, and pause a line that fails twice in a row until it is relearned. The
+  [Learning overview](topics/learning-why/learning-why.md#1-status) and the
+  [Repeating overview](topics/repeating-redesign/repeating-redesign.md#5-what-is-built)
+  list what the app does differently and what is not built. Read in the source
+  at `7808557` on 2026-12-22; not a full audit.
 - A newly learned line's first Repeating review is due at 04:00 on the
   player's next local day, and Learning sets no FSRS memory; until then the
   line can only be practised without hints, off the schedule

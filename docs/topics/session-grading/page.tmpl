@@ -72,7 +72,7 @@ The rule uses two signals and no third: recall, counted as mistakes, and fluency
 <p class="slide-eyebrow">Grading a review · how a review ends</p>
 <p class="slide-title">A review without hints ends early as Again on a second miss, on "I don't remember" or over the limit</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_REVIEW_W}}{{FACE_REVIEW_N}}</figure></div>
-<p class="slide-scope">Test vectors 8, 11, 13 and 14 of the record · the backend ends and grades the review · part-way lines are accepted but not built</p>
+<p class="slide-scope">Test vectors 8, 11, 13 and 14 of the record · the backend ends and grades the review · part-way lines run in the app, not in the simulator</p>
 <!-- /slide -->
 
 ## A review shows no hints, allows one retry per move, and ends early as Again
@@ -102,7 +102,7 @@ Because every mistake that survives has exactly one wrong attempt followed by a 
 <div class="bs-grid g3">
 <div class="bs-part bs-violet"><span class="bs-label">Replay of the same line</span><p>"Play it again as practice" on the result card saves the replay in the history but not in FSRS. Any other review is graded, also a second review of the line the same day.</p></div>
 <div class="bs-part bs-orange"><span class="bs-label">Leaving a review</span><p>A review left while a wrong attempt waits for its retry is Again. A review left with no such pending miss is discarded and not graded.</p></div>
-<div class="bs-part bs-teal"><span class="bs-label">Part-way lines: accepted, not built</span><p>When a review session plays several lines that share moves, the next line may skip the shared moves it played cleanly. Its limit still comes from the whole line. This waits for review sessions of several lines.</p></div>
+<div class="bs-part bs-teal"><span class="bs-label">Part-way lines</span><p>When a review session plays several lines that share moves, the next line may skip the shared moves it played cleanly. Its limit still comes from the whole line. The app does this since 2026-12-15.</p></div>
 </div>
 
 [Record section 4.2](session-grading-record.html#42-replays-and-leaving-a-review) holds the replay and leaving rules, and [section 4.3](session-grading-record.html#43-part-way-lines-in-a-review-session) the rules for part-way lines. The [App & Practice record](app-practice-record.html#review-replays-and-leaving) holds the endpoints and the owner's choices about them.
@@ -503,7 +503,7 @@ $$\frac{t}{S} = \frac{(R^*)^{-1/w_{20}} - 1}{0.9^{-1/w_{20}} - 1}$$
 <p class="slide-eyebrow">Grading a review · what remains open</p>
 <p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_CHECKS_W}}{{FACE_CHECKS_N}}</figure></div>
-<p class="slide-scope">Validation plan, not run · also open: the retry chance, part-way lines, grading of guided Learning, grading inputs in the export</p>
+<p class="slide-scope">Validation plan, not run · also open: the retry chance, part-way lines in the simulator, grading of guided Learning, grading inputs in the export</p>
 <!-- /slide -->
 
 ## The rule is in use, but its time values and its retry chance are not yet checked on people
@@ -514,7 +514,7 @@ $$\frac{t}{S} = \frac{(R^*)^{-1/w_{20}} - 1}{0.9^{-1/w_{20}} - 1}$$
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Retry chance</b><span>\(r_2 = 0.5\) is a starting value. It sets how soon every line is due. Once the app has real reviews, it can be measured (<a href="session-grading-record.html#66-calibration-of-the-retry-chance">record section 6.6</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Time values</b><span>1500, 3500, 8000 and 20000 ms await the checks below.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Weights trained under the rule</b><span>The app's per-move recall comes from weights fitted on simulated players graded by this rule (<a href="session-grading-record.html#610-retraining-under-the-revision">record section 6.10</a>). Why these weights ship is in the <a href="move-recall-record.html#74-which-weights-ship">move recall record, section 7.4</a>; no check against real players exists.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Part-way lines</b><span>Accepted, not built: they wait for review sessions of several lines in the Learning and Repeating redesign (<a href="session-grading-record.html#69-part-way-lines">record section 6.9</a>).</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Part-way lines</b><span>Built in the app; the simulator does not play them yet (<a href="session-grading-record.html#69-part-way-lines">record section 6.9</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Accuracy of a review that ended early</b><span>The simulator counts the accuracy of the moves played; how the accuracy training arm weights such a review is not decided (<a href="session-grading-record.html#67-accuracy-of-a-review-that-ended-early">record section 6.7</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Guided Learning sessions</b><span>It is not decided whether they use the time bands, a fixed grade or no grade. The app grades no Learning session.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Grading inputs in the export</b><span>The session CSV has neither \(M\), \(k\) nor \(\bar{T}\), so a dataset cannot be regraded from it. Adding them is recommended, not decided.</span></div>

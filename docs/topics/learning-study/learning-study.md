@@ -7,8 +7,8 @@ batch, the order of lines in a session, and what is saved. The page
 
 ## 1. Status
 
-**Accepted future specification, not implemented (2026-12-09).** The app does
-not work this way yet; acceptance and scope are in the
+**Accepted (2026-12-09), implemented since 2026-12-15** (`9fae912`); acceptance, scope
+and the list of differences are in the
 [Learning overview, section 1](../learning-why/learning-why.md#1-status).
 
 ## 2. Starting an opening

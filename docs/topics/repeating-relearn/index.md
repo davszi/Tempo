@@ -1,7 +1,7 @@
 +++
 title = "What happens to a line you keep forgetting?"
 slug = "repeating-relearn"
-description = "A line that fails two reviews in a row goes on To relearn: its reviews pause until one short study session brings it back to Repeating. Any learned line can also be relearned by choice, which records nothing. Accepted design, not built yet."
+description = "A line that fails two reviews in a row goes on To relearn: its reviews pause until one short study session brings it back to Repeating. Any learned line can also be relearned by choice, which records nothing. Accepted design, built."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
@@ -20,14 +20,14 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 <figcaption>The Exchange, Karpov, days 0 to 19, Figure 1</figcaption>
 </figure>
 </div>
-<p class="slide-scope">Design · not built · grades and stabilities from the app's scheduler with the shipped weights</p>
+<p class="slide-scope">Built · grades and stabilities from the app's scheduler with the shipped weights</p>
 <!-- /slide -->
 
 ## Two failed reviews in a row put a line on "To relearn"
 
 <p class="bs-lead">Failing a review once is normal and the line simply comes back soon; failing it twice in a row puts it on "To relearn": the app stops testing it until you have studied it again.</p>
 
-**Not built yet.** Today a failed review only brings the line back soon ([record, section 1](../topics/repeating-relearn/repeating-relearn.md#1-status)).
+**The app works this way since 2026-12-15** ([record, section 1](../topics/repeating-relearn/repeating-relearn.md#1-status)).
 
 <figure id="fig-karpov">
 <!-- fig:rv-karpov --><div class="lx-graph-wrap"><svg class="lx-chart lx-rv " viewBox="0 0 1000 370" role="img" aria-label="The Exchange, Karpov, 10 moves: reviews passed on days 0, 1, 2, 4 and 7, then failed on days 12 and 13, two in a row; from day 13 it is under To relearn and its reviews pause; its pass chance falls to 20.3% on day 19."><line class="lx-grid-l" x1="90" x2="960" y1="36" y2="36"/><text class="lx-ax" x="80" y="42" text-anchor="end">100%</text><line class="lx-grid-l" x1="90" x2="960" y1="163" y2="163"/><text class="lx-ax" x="80" y="169" text-anchor="end">50%</text><line class="lx-grid-l" x1="90" x2="960" y1="290" y2="290"/><text class="lx-ax" x="80" y="296" text-anchor="end">0%</text><line class="lx-mem-target" x1="90" x2="960" y1="61" y2="61"/><text class="lx-ax is-target" x="80" y="67" text-anchor="end">90%</text><rect class="rv-band is-relearn" x="685" y="36" width="275" height="254"/><text class="rv-b is-warn" x="950" y="92" text-anchor="end">To relearn:</text><text class="rv-b is-warn" x="950" y="116" text-anchor="end">reviews paused</text><polyline class="rv-curve" points="90.0,36.0 91.1,38.4 92.3,40.7 93.4,43.0 94.6,45.2 95.7,47.4 96.9,49.5 98.0,51.5 99.2,53.5 100.3,55.5 101.4,57.4 102.6,59.3 103.7,61.1 104.9,62.9 106.0,64.7 107.2,66.4 108.3,68.1 109.5,69.7 110.6,71.4 111.8,73.0 112.9,74.5 114.0,76.0 115.2,77.5 116.3,79.0 117.5,80.4 118.6,81.9 119.8,83.2 120.9,84.6 122.1,86.0 123.2,87.3 124.3,88.6 125.5,89.8 126.6,91.1 127.8,92.3 128.9,93.5 130.1,94.7 131.2,95.9 132.4,97.1 133.5,98.2 134.6,99.3 135.8,100.4 135.8,36.0 136.9,36.7 138.1,37.5 139.2,38.2 140.4,38.9 141.5,39.7 142.7,40.4 143.8,41.1 144.9,41.8 146.1,42.5 147.2,43.2 148.4,43.9 149.5,44.5 150.7,45.2 151.8,45.9 153.0,46.6 154.1,47.2 155.2,47.9 156.4,48.5 157.5,49.2 158.7,49.8 159.8,50.4 161.0,51.1 162.1,51.7 163.3,52.3 164.4,52.9 165.6,53.6 166.7,54.2 167.8,54.8 169.0,55.4 170.1,56.0 171.3,56.6 172.4,57.2 173.6,57.7 174.7,58.3 175.9,58.9 177.0,59.5 178.1,60.0 179.3,60.6 180.4,61.2 181.6,61.7 181.6,36.0 183.9,36.9 186.2,37.7 188.4,38.6 190.7,39.4 193.0,40.3 195.3,41.1 197.6,41.9 199.9,42.7 202.2,43.5 204.5,44.3 206.8,45.1 209.1,45.9 211.3,46.7 213.6,47.5 215.9,48.2 218.2,49.0 220.5,49.7 222.8,50.5 225.1,51.2 227.4,52.0 229.7,52.7 231.9,53.4 234.2,54.1 236.5,54.8 238.8,55.5 241.1,56.2 243.4,56.9 245.7,57.6 248.0,58.3 250.3,59.0 252.6,59.6 254.8,60.3 257.1,60.9 259.4,61.6 261.7,62.2 264.0,62.9 266.3,63.5 268.6,64.2 270.9,64.8 273.2,65.4 273.2,36.0 276.6,36.7 280.0,37.5 283.5,38.2 286.9,38.9 290.3,39.6 293.8,40.3 297.2,41.0 300.6,41.7 304.1,42.4 307.5,43.1 310.9,43.7 314.4,44.4 317.8,45.1 321.2,45.7 324.7,46.4 328.1,47.0 331.5,47.7 335.0,48.3 338.4,49.0 341.8,49.6 345.3,50.2 348.7,50.8 352.1,51.5 355.6,52.1 359.0,52.7 362.4,53.3 365.9,53.9 369.3,54.5 372.8,55.1 376.2,55.7 379.6,56.2 383.1,56.8 386.5,57.4 389.9,58.0 393.4,58.5 396.8,59.1 400.2,59.7 403.7,60.2 407.1,60.8 410.5,61.3 410.5,36.0 416.2,36.7 422.0,37.5 427.7,38.2 433.4,38.9 439.1,39.7 444.9,40.4 450.6,41.1 456.3,41.8 462.0,42.5 467.8,43.2 473.5,43.9 479.2,44.5 484.9,45.2 490.7,45.9 496.4,46.6 502.1,47.2 507.8,47.9 513.6,48.5 519.3,49.2 525.0,49.8 530.7,50.5 536.4,51.1 542.2,51.7 547.9,52.3 553.6,53.0 559.3,53.6 565.1,54.2 570.8,54.8 576.5,55.4 582.2,56.0 588.0,56.6 593.7,57.2 599.4,57.7 605.1,58.3 610.9,58.9 616.6,59.5 622.3,60.0 628.0,60.6 633.8,61.2 639.5,61.7 639.5,36.0 640.6,38.4 641.8,40.8 642.9,43.1 644.1,45.3 645.2,47.5 646.3,49.6 647.5,51.7 648.6,53.7 649.8,55.7 650.9,57.6 652.1,59.5 653.2,61.3 654.4,63.2 655.5,64.9 656.6,66.7 657.8,68.3 658.9,70.0 660.1,71.6 661.2,73.2 662.4,74.8 663.5,76.3 664.7,77.8 665.8,79.3 666.9,80.8 668.1,82.2 669.2,83.6 670.4,85.0 671.5,86.3 672.7,87.6 673.8,88.9 675.0,90.2 676.1,91.5 677.2,92.7 678.4,93.9 679.5,95.1 680.7,96.3 681.8,97.5 683.0,98.6 684.1,99.7 685.3,100.8 685.3,36.0 692.1,72.2 699.0,97.1 705.9,115.7 712.7,130.2 719.6,141.9 726.5,151.7 733.3,160.0 740.2,167.1 747.1,173.3 753.9,178.8 760.8,183.7 767.7,188.1 774.6,192.1 781.4,195.7 788.3,199.0 795.2,202.1 802.0,204.9 808.9,207.5 815.8,209.9 822.6,212.1 829.5,214.2 836.4,216.2 843.2,218.1 850.1,219.8 857.0,221.5 863.8,223.0 870.7,224.5 877.6,225.9 884.4,227.2 891.3,228.5 898.2,229.7 905.1,230.8 911.9,231.9 918.8,233.0 925.7,234.0 932.5,235.0 939.4,235.9 946.3,236.8 953.1,237.7 960.0,238.5"/><circle class="rv-dot is-rev" cx="90.0" cy="36.0" r="9"/><text class="lx-ax" x="90" y="318" text-anchor="middle">0</text><circle class="rv-dot is-rev" cx="135.8" cy="36.0" r="9"/><text class="lx-ax" x="136" y="318" text-anchor="middle">1</text><circle class="rv-dot is-rev" cx="181.6" cy="36.0" r="9"/><text class="lx-ax" x="182" y="318" text-anchor="middle">2</text><circle class="rv-dot is-rev" cx="273.2" cy="36.0" r="9"/><text class="lx-ax" x="273" y="318" text-anchor="middle">4</text><circle class="rv-dot is-rev" cx="410.5" cy="36.0" r="9"/><text class="lx-ax" x="411" y="318" text-anchor="middle">7</text><circle class="rv-dot is-again" cx="639.5" cy="36.0" r="9"/><text class="lx-ax" x="639" y="318" text-anchor="middle">12</text><circle class="rv-dot is-again" cx="685.3" cy="36.0" r="9"/><text class="lx-ax" x="685" y="318" text-anchor="middle">13</text><text class="lx-ax" x="960" y="318" text-anchor="middle">19</text><text class="lx-ax-title" x="525" y="350" text-anchor="middle">day</text><text class="rv-b is-warn" x="954" y="272" text-anchor="end">day 19: 20.3%</text><text class="rv-s is-rep" x="273" y="18" text-anchor="middle">5 reviews passed</text><text class="rv-s is-bad" x="662" y="18" text-anchor="middle">2 failed</text></svg></div><!-- /fig -->
@@ -62,7 +62,7 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 <figcaption>The two ways to relearn, Figure 2</figcaption>
 </figure>
 </div>
-<p class="slide-scope">Design · decided 2026-12-07 and 2026-12-09, not built · when the first review after a relearn comes is open</p>
+<p class="slide-scope">Decided 2026-12-07 and 2026-12-09, built · when the first review after a relearn comes is open</p>
 <!-- /slide -->
 
 ## Relearning is one short study session
@@ -111,7 +111,7 @@ The session is not graded. After a forced relearn, the line's next review is pla
 <span class="rr-f" role="rowheader">Next review</span><span class="rr-c is-key">Planned like a new line's<small>first-review timing still open</small></span><span class="rr-c is-held">Unchanged</span>
 </div>
 </div>
-<p class="slide-scope">Design · not built · whether a forced relearn keeps the line's memory or starts fresh is open</p>
+<p class="slide-scope">Built · whether a forced relearn keeps the line's memory or starts fresh is open</p>
 <!-- /slide -->
 
 ## The two relearns differ in what they record

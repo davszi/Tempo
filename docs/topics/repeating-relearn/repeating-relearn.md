@@ -13,11 +13,12 @@ status and the shared worked example are in the
 
 ## 1. Status
 
-**Accepted, not built.** Neither "To relearn" nor either relearn is in the
-app yet; workstream W3 owns them
-([plan, section 3](../../open/learning-repeating-redesign.md#3-workstreams)).
-Today a failed review only brings the line back soon, as the scheduler sets
-after Again.
+**Accepted, implemented since 2026-12-15** (`9fae912`): "To relearn", the
+pause of its reviews, the forced relearn and the relearn a player chooses
+(`complete_review` in `backend/ml_controller.py`; `relearn_attempt` and
+`complete_relearn` in `backend/learning.py`). For the open point on memory
+state (section 6) the app keeps the line's FSRS state after a forced relearn;
+that is what the code does, not a decision.
 
 ## 2. One failed review
 

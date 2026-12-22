@@ -16,6 +16,8 @@ awaits team feedback before adoption.
 
 The React application in `frontend/` uses the Python HTTP API in `backend/web.py`. It loads the SQLite opening catalog and browser player's repertoire, starts Learning and Repeating sessions, submits moves, and shows the saved schedule and review history. This describes source at `788e06039dd2869b23261dd80ea8fc49367ab33c`, inspected on 2026-11-15; it does not settle product choices left open in [project context](../../PROJECT_CONTEXT.md).
 
+Since 2026-12-15 (`9fae912`, `77bf766`) Learning works in batches with three study sessions, and Repeating reviews go by opening; the [Learning overview](../learning-why/learning-why.md#1-status) and the [Repeating overview](../repeating-redesign/repeating-redesign.md#5-what-is-built) hold that behaviour and its status. The flow, screen and HTTP sections below were not rewritten for it: they do not list the study, batch, relearn and opening-review endpoints.
+
 The browser currently lets the player choose a review line, which conflicts with the settled Repeating contract; [unresolved Repeating behavior](#unresolved-repeating-behavior) records the difference and the decision needed. Since 2026-12-09 a review shows no hints: a wrong move gets one unaided retry, and the missed moves are shown after the review ([Session Grading record, section 11]([Session Grading record, section 4.1](../session-grading/session-grading.md#41-review-behaviour)).
 
 ## Scope and ownership

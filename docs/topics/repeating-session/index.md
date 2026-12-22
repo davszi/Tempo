@@ -1,7 +1,7 @@
 +++
 title = "How is an opening reviewed?"
 slug = "repeating-session"
-description = "Repeating reviews the due lines of one opening in a row: which opening the app suggests, which line comes first, where each next line starts so shared moves are not replayed, and what reviewing early or twice on the same day does. Accepted design, not built yet."
+description = "Repeating reviews the due lines of one opening in a row: which opening the app suggests, which line comes first, where each next line starts so shared moves are not replayed, and what reviewing early or twice on the same day does. Accepted design, built."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
@@ -20,14 +20,14 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 <figcaption>Day 19 and day 21 of the example, Figure 1</figcaption>
 </figure>
 </div>
-<p class="slide-scope">Design · accepted 2026-12-14, not built; pass chances from the app's scheduler with the shipped weights</p>
+<p class="slide-scope">Accepted 2026-12-14, built; pass chances from the app's scheduler with the shipped weights</p>
 <!-- /slide -->
 
 ## The opening with most due lines comes first, and inside it the weakest line
 
 <p class="bs-lead">The app suggests the opening with the most due lines and reviews them one after another, starting with the line you are most likely to fail.</p>
 
-**Not built yet.** Today the app reviews one due line at a time; reviewing an opening is an accepted design; its order rules were chosen on 2026-12-14 ([record, section 1](../topics/repeating-session/repeating-session.md#1-status)).
+**The app works this way since 2026-12-15**; the order rules were chosen on 2026-12-14 ([record, section 1](../topics/repeating-session/repeating-session.md#1-status)).
 
 <figure id="fig-order">
 <!-- fig:rv-order --><div class="lx-graph-wrap"><svg class="lx-chart lx-rv " viewBox="0 0 1000 360" role="img" aria-label="Day 19: the Alekhine Defense has 2 due lines, Modern, Flohr and Modern, Vitolins Attack, both at 90.2%, so the walk order puts the Flohr first; the Ruy Lopez has nothing due. Day 21: the Ruy Lopez has 2 due lines, the Yugoslav System at 89.0% first and the Panov System at 89.8% second; the Alekhine Defense has nothing due; the Exchange, Karpov is to relearn on both days."><text class="rv-h" x="20" y="28" text-anchor="start">Day 19</text><rect class="rv-box is-rep" x="20" y="44" width="470" height="168" rx="12"/><text class="rv-b" x="38" y="72" text-anchor="start">Alekhine Defense</text><text class="rv-s is-rep" x="472" y="72" text-anchor="end">2 due lines</text><circle class="rv-dot is-due" cx="52" cy="98" r="12"/><text class="rv-n" x="52" y="104" text-anchor="middle">1</text><text class="rv-b" x="76" y="104" text-anchor="start">Modern, Flohr</text><text class="rv-b is-rep" x="472" y="104" text-anchor="end">90.2%</text><circle class="rv-dot is-due" cx="52" cy="130" r="12"/><text class="rv-n" x="52" y="136" text-anchor="middle">2</text><text class="rv-b" x="76" y="136" text-anchor="start">Vitolins Attack</text><text class="rv-b is-rep" x="472" y="136" text-anchor="end">90.2%</text><text class="rv-s" x="76" y="168" text-anchor="start">Exchange, Voronezh</text><text class="rv-s" x="472" y="168" text-anchor="end">96.3% · day 27</text><text class="rv-s" x="76" y="200" text-anchor="start">Exchange, Karpov</text><text class="rv-s is-warn" x="472" y="200" text-anchor="end">to relearn</text><rect class="rv-box" x="20" y="224" width="470" height="104" rx="12"/><text class="rv-b" x="38" y="252" text-anchor="start">Ruy Lopez</text><text class="rv-s" x="472" y="252" text-anchor="end">nothing due</text><text class="rv-s" x="76" y="284" text-anchor="start">Panov System</text><text class="rv-s" x="472" y="284" text-anchor="end">91.8% · day 21</text><text class="rv-s" x="76" y="316" text-anchor="start">Yugoslav System</text><text class="rv-s" x="472" y="316" text-anchor="end">91.2% · day 20</text><text class="rv-h" x="515" y="28" text-anchor="start">Day 21</text><rect class="rv-box is-rep" x="515" y="44" width="470" height="104" rx="12"/><text class="rv-b" x="533" y="72" text-anchor="start">Ruy Lopez</text><text class="rv-s is-rep" x="967" y="72" text-anchor="end">2 due lines</text><circle class="rv-dot is-due" cx="547" cy="98" r="12"/><text class="rv-n" x="547" y="104" text-anchor="middle">1</text><text class="rv-b" x="571" y="104" text-anchor="start">Yugoslav System</text><text class="rv-b is-rep" x="967" y="104" text-anchor="end">89.0%</text><circle class="rv-dot is-due" cx="547" cy="130" r="12"/><text class="rv-n" x="547" y="136" text-anchor="middle">2</text><text class="rv-b" x="571" y="136" text-anchor="start">Panov System</text><text class="rv-b is-rep" x="967" y="136" text-anchor="end">89.8%</text><rect class="rv-box" x="515" y="160" width="470" height="168" rx="12"/><text class="rv-b" x="533" y="188" text-anchor="start">Alekhine Defense</text><text class="rv-s" x="967" y="188" text-anchor="end">nothing due</text><text class="rv-s" x="571" y="220" text-anchor="start">Modern, Flohr</text><text class="rv-s" x="967" y="220" text-anchor="end">99.0% · day 44</text><text class="rv-s" x="571" y="252" text-anchor="start">Vitolins Attack</text><text class="rv-s" x="967" y="252" text-anchor="end">99.0% · day 44</text><text class="rv-s" x="571" y="284" text-anchor="start">Exchange, Voronezh</text><text class="rv-s" x="967" y="284" text-anchor="end">94.6% · day 27</text><text class="rv-s" x="571" y="316" text-anchor="start">Exchange, Karpov</text><text class="rv-s is-warn" x="967" y="316" text-anchor="end">to relearn</text></svg></div><!-- /fig -->
@@ -53,7 +53,7 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 <figcaption>Day 21, the Ruy Lopez, Figure 2</figcaption>
 </figure>
 </div>
-<p class="slide-scope">Design · accepted 2026-12-09, not built · the second line is graded on its newly played moves with the whole line's limit</p>
+<p class="slide-scope">Accepted 2026-12-09, built · the second line is graded on its newly played moves with the whole line's limit</p>
 <!-- /slide -->
 
 ## The next line skips the moves you just played right

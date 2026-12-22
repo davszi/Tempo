@@ -1,12 +1,18 @@
 # Plan: Learning in batches and Repeating by line
 
+**Implementation (source read at `7808557` on 2026-12-22):** most of W2 and W3
+landed on 2026-12-15 in `9fae912` and `77bf766`, before steps 2 to 4 of
+section 1 were done. What the app still does differently is listed in the
+[Learning overview, section 1](../topics/learning-why/learning-why.md#1-status)
+and the [Repeating overview, section 5](../topics/repeating-redesign/repeating-redesign.md#5-what-is-built);
+the calendar (R29) is not built. No landing of W1, W5 or W6 is recorded in this plan.
+
 **Status: Learning confirmed on 2026-12-09 by Priyaaaanshu** (team member):
-"now we have to make it official", as an accepted future specification, not
-implemented. R1 to R17 and R24 to R27 now live in seven topic records, starting
+"now we have to make it official", as an accepted future specification. R1 to R17 and R24 to R27 now live in seven topic records, starting
 at the [Learning overview](../topics/learning-why/learning-why.md); section 2
 keeps each R-number as a pointer. **Repeating confirmed on 2026-12-14 by
 Priyaaaanshu** (team member): "Accepted, like Learning", as an accepted future
-specification, partly implemented. R18 to R23 and the new R28 and R29 now live
+specification. R18 to R23 and the new R28 and R29 now live
 in five Repeating records, starting at the
 [Repeating overview](../topics/repeating-redesign/repeating-redesign.md),
 built from a teammate's description of 2026-12-10 (the

@@ -34,9 +34,8 @@ Open [Tempo](http://127.0.0.1:5173/). Install dependencies once, then start both
 
 From the repository root, run `.\backend\run-demo.cmd` in PowerShell. To demonstrate a wrong move and retry, run `.\backend\run-demo.cmd --side black --grade Again`. The demo prints the grade, stability, next review time in UTC, and player ID. Use that ID to find records in `practice_events` and `player_lines` in `backend/tempo_demo.sqlite`.
 
-The tracked SQLite seed contains 2,719 Lichess lines across 82 opening families;
-1,889 terminal variations can be learned. Each line reaches at least White's
-fourth move. The app loads 21 fitted FSRS weights from `backend/fitted_global.csv`.
+The tracked SQLite seed contains 1,962 lines across 72 opening families; 1,243
+of them can be learned, each at least 9 half-moves long. The app loads 21 fitted FSRS weights from `backend/fitted_global.csv`.
 Since 2026-12-12 they are the refit of the 2026-12-09 experiment (attempt 1,
 seed 20261111); a new fit never replaces them automatically. `backend/synthetic_reviews.csv` is presentation telemetry;
 current generated training data lives under ignored `ml/data/` paths named
@@ -46,8 +45,8 @@ The browser app and terminal demo write practice history to the database. To kee
 
 See the [project documentation](docs/PROJECT_CONTEXT.md) for architecture and documentation build instructions.
 
-The browser implementation currently exposes a review hint and selected-line
-reviews, contrary to the settled Repeating contract. The
+The browser app lets the player review a line of their choice, contrary to the
+settled Repeating contract. The
 [frontend record](docs/topics/app-practice/app-practice.md#unresolved-repeating-behavior)
-tracks that unresolved decision. This is a local demo with a browser-stored
-player ID, not an authenticated account system.
+tracks that unresolved decision. Guests play under a browser-stored player ID;
+a player can also create an account.

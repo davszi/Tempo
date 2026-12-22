@@ -7,8 +7,10 @@ of the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
 
 ## 1. Status
 
-**Accepted future specification, not implemented (2026-12-09).** The app does
-not work this way yet; acceptance and scope are in the
+**Accepted (2026-12-09), implemented since 2026-12-15** (`9fae912`): the
+warnings of sections 3 to 5 come from `Learning.warnings`
+(`backend/learning.py`); acceptance, scope
+and the list of differences are in the
 [Learning overview, section 1](../learning-why/learning-why.md#1-status).
 
 ## 2. Suggestions, not gates

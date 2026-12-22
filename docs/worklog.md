@@ -2,6 +2,17 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Correct the status of the Learning and Repeating designs
+
+At a project member's request, the records and pages that called Learning in batches and Repeating by opening "not built" now say what runs in the app since `9fae912` and `77bf766` (2026-12-15).
+
+- **Checked against the source at `7808557`, by reading; the app was not run.** The [Learning overview, section 1](topics/learning-why/learning-why.md#1-status) lists where the app differs: it still blocks a second own move at one position, joining branches get no reviews, the popularity order is not built, opening cards still draw the batch bar, and phones show a compact tree instead of a list. The Repeating calendar is not built, and the Repertoire screen breaks ties between openings by date.
+- **Also corrected:** the README's catalog counts (1,962 lines, 72 families, 1,243 learnable, counted in `backend/tempo_demo.sqlite`) and its statements on review hints and accounts; part-way lines in the Session Grading record and page; the project context, documentation index, open-work routes, plan and handoff.
+- **Mockup label:** the Learning pages' drawn screens said "Design · not in the app yet"; `learning_figures.py` now labels them "Mockup · sample content". The calendar drawing keeps the old label.
+- **Not done:** the App & Practice record's flow, screen and HTTP sections still describe the app before batches; the record now says so.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 116 backend tests). Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Remove outdated status slide from Repeating overview
 
 At the owner's direction, removed Slide 4 (`#built`, *What runs today*) from [How does Repeating mode work?](topics/repeating-redesign/index.md) because four of the five items it listed as unbuilt were already implemented in `9fae912` and `77bf766`, updated the status note in Slide 1, and renumbered the remaining figure to Figure 4.

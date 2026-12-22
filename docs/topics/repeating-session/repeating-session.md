@@ -12,12 +12,15 @@ and its grade are in [One review](../repeating-review/repeating-review.md).
 
 ## 1. Status
 
-**Accepted, not built.** The app reviews one due line at a time today. The
-suggested opening, the review session and part-way lines wait for workstream
-W2 ([plan, section 3](../../open/learning-repeating-redesign.md#3-workstreams);
-[Session Grading, section 4.3](../session-grading/session-grading.md#43-part-way-lines-in-a-review-session)).
-Early and same-day reviews (section 5) follow the scheduler the app already
-runs.
+**Accepted, implemented since 2026-12-15** (`9fae912`, `77bf766`): the
+suggested opening, the review session and part-way lines
+(`_suggested_opening`, `start_review_opening` and `next_in_opening` in
+`backend/practice_controller.py`). Early and same-day reviews (section 5)
+follow the app's scheduler.
+
+One difference, read in the source at `7808557` on 2026-12-22: the Repertoire
+screen orders cards with as many due lines by their next review date, not by
+the lowest pass chance of section 2 (`RepertoirePage.tsx`).
 
 ## 2. Which opening comes first
 
@@ -92,7 +95,7 @@ R20 and R28; graded as accepted on 2026-12-09
 
 | Date | Who | Words | Decision | Known weakness |
 |---|---|---|---|---|
-| 2026-12-09 | Bogdan (owner) | (Session Grading, section 4.3) | Part-way lines: limit from the whole line, fresh count, time from new moves | Not built |
+| 2026-12-09 | Bogdan (owner) | (Session Grading, section 4.3) | Part-way lines: limit from the whole line, fresh count, time from new moves | — |
 | 2026-12-10 | the project member (Git author Priyaaaanshu) | "Relearn, reviews, study" | Order of Repertoire cards that need the player the same day | — |
 | 2026-12-14 | the project member (Git author Priyaaaanshu) | "Lowest pass chance first" | Inside an opening the lowest pass chance comes first; replaces R20's "As R15" (walk order) | Neighbouring lines may share fewer moves, so a session replays a few more |
 | 2026-12-14 | the project member (Git author Priyaaaanshu) | "Batch's walk order" | Due lines with the same pass chance go in the batch's walk order | A second ordering rule to explain |
@@ -103,7 +106,6 @@ R20 and R28; graded as accepted on 2026-12-09
 - **Same-day reviews**: with the shipped weights they move no due date
   forward (section 5). Whether the next refit changes this is open
   ([Move recall, section 7.5](../move-recall/move-recall.md#75-same-day-reviews-and-w17--0)).
-- **Part-way lines** are accepted but not built (section 1).
 - **Reviewing one line chosen by the player** ("Review" in a line's menu,
   [Repertoire, section 9](../learning-repertoire/learning-repertoire.md#9-open-items)):
   this design lets the player choose any opening at any time; whether a

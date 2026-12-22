@@ -1,7 +1,7 @@
 +++
 title = "How does Repeating mode work?"
 slug = "repeating-redesign"
-description = "Repeating keeps every learned line by short tests without help, each one just before the line would start to slip: the loop every line goes round, when a line is due, why long lines come back sooner, what runs in the app and the starting values. The first of five Repeating pages. Accepted design, partly built."
+description = "Repeating keeps every learned line by short tests without help, each one just before the line would start to slip: the loop every line goes round, when a line is due, why long lines come back sooner, what runs in the app and the starting values. The first of five Repeating pages. Accepted design, built except the calendar."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
@@ -20,7 +20,7 @@ page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]
 <figcaption>The loop of Figure 1</figcaption>
 </figure>
 </div>
-<p class="slide-scope">Accepted design, partly built · each step has its own page</p>
+<p class="slide-scope">Accepted design, built except the calendar · each step has its own page</p>
 <!-- /slide -->
 
 ## Repeating tests each learned line just before you would start to forget it

@@ -1,5 +1,10 @@
 # Handoff: Learning and Repeating proposal pages
 
+Update (2026-12-22): most of both designs runs in the app since 2026-12-15
+(`9fae912`), and Repeating was accepted on 2026-12-14; the
+[plan's status](learning-repeating-redesign.md) says what is left. The rest of
+this handoff is as written earlier.
+
 Status (2026-12-09): **the Learning design is accepted as a future
 specification, not implemented.** Priyaaaanshu (team member) asked on
 2026-12-09: "now we have to make it official". The seven Learning topic

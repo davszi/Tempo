@@ -8,8 +8,9 @@ of the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
 
 ## 1. Status
 
-**Accepted future specification, not implemented (2026-12-09).** The app does
-not work this way yet; acceptance and scope are in the
+**Accepted future specification (2026-12-09), not implemented.** The app
+suggests batches in the default order only (checked in the source at `7808557`
+on 2026-12-22); acceptance and scope are in the
 [Learning overview, section 1](../learning-why/learning-why.md#1-status).
 The popularity option cannot be offered until the counts of section 5 exist.
 The default batch order needs none of this

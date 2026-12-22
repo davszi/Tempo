@@ -8,8 +8,11 @@ page [Batching](index.md) explains it for people. Terms are those of the
 
 ## 1. Status
 
-**Accepted future specification, not implemented (2026-12-09).** The app does
-not work this way yet; acceptance and scope are in the
+**Accepted (2026-12-09), mostly implemented since 2026-12-15** (`9fae912`):
+the default batches, the size warning and adjusting a batch on the tree. Not
+as specified: the app blocks a second own move at one position, a joining
+branch gets no reviews, and the popularity order is not built; acceptance, scope
+and the list of differences are in the
 [Learning overview, section 1](../learning-why/learning-why.md#1-status).
 The per-opening main-line list (section 5) is research evidence, not app
 behaviour.

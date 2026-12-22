@@ -645,7 +645,7 @@ def caro_walk():
 
 # ---------------------------------------------------------------- Batching, Figure 5: the batch on the tree (design)
 
-MOCK_TAG = '<span class="lx-mock-tag">Design · not in the app yet</span>'
+MOCK_TAG = '<span class="lx-mock-tag">Mockup · sample content</span>'
 
 
 def batch_adjust():
@@ -1559,7 +1559,7 @@ def join_board():
 # player's moves `accent`, a mistake `red`, Repeating `secondary`, study and batches neutral.
 
 CK_MAIN, CK_MARTIAN = 1193, 1191
-DESIGN_TAG = '<span class="lx-mock-tag">Design · not in the app yet</span>'
+DESIGN_TAG = '<span class="lx-mock-tag">Mockup · sample content</span>'
 
 
 def family_start(o):
