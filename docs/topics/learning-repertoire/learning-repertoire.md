@@ -36,9 +36,13 @@ R26.
 
 ## 3. Opening card
 
-Each card shows one opening from its family side: its state, how much of it is learned as a bar of batches
-(learned, in study, not learned), what to do next, "Review opening" and
-"Show lines".
+Each card shows one opening from its family side: its start-board thumbnail,
+its name and side, its state chip, a short status line (lines learned, due
+reviews, lines to relearn or current study session), "Review opening" (or
+"Start session") and "Show lines". No batch progress bar is shown on the card:
+for large openings (such as the Sicilian with 293+ lines) a "learned out of
+total opening" bar is impractical and clutters the small card (Bogdan,
+2026-12-22).
 
 - **State chips:** "In study" while a batch of the opening is in study, "In
   Repeating" for learned lines in Repeating.
@@ -119,6 +123,7 @@ It falls between reviews and rises after each passed review.
 | 2026-12-09 | the project member (Git author Priyaaaanshu) | "Pause reviews" | While a line is under "To relearn" its reviews pause; the recorded relearn plans its next review and reviews resume from there | A line never relearned stops being reviewed, so the app must keep it visible as a reminder |
 | 2026-12-10 | the project member (Git author Priyaaaanshu) | "Relearn, reviews, study" | Cards needing the player the same day: lines to relearn first, then reviews due, then a study session due | Relearning first can bury reviews about to become overdue |
 | 2026-12-09 | the project member (Git author Priyaaaanshu) | "Like a newly studied line" | After a forced relearn the next review follows the first-review rule of a newly studied line (R17): one rule instead of two | It inherits the open first-review timing |
+| 2026-12-22 | Bogdan (owner) | "i think for 1 we just remove the bar completely , its too much info for that small card" | Remove the batch progress bar from opening cards on the Repertoire screen | Cards no longer show a visual batch ratio; status stays in the text line and Show lines tree |
 
 ## 9. Open items
 

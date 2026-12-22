@@ -715,15 +715,91 @@ def pop_example():
     return rows
 
 
+def _share_board(moves, weighted_arrows, label):
+    """Big board (Black's view) with variable-girth arrows and a % pill beside each arrow."""
+    import math
+    S = bf.S
+    def xy(sq):
+        f, r = "abcdefgh".index(sq[0]), int(sq[1])
+        return ((7 - f) * S, (r - 1) * S)
+    def center(sq):
+        x, y = xy(sq)
+        return x + S / 2, y + S / 2
+
+    dark = "".join(f"M{c * S} {r * S}h{S}v{S}h-{S}z" for r in range(8) for c in range(8) if (r + c) % 2)
+    last = moves[-1]
+    marks = "".join(f'<rect x="{xy(s)[0]}" y="{xy(s)[1]}" width="{S}" height="{S}"/>' for s in (last[:2], last[2:4]))
+    pieces = "".join(f'<image href="{bf.PIECE_HREF}{p}.svg" x="{xy(s)[0] + 2}" y="{xy(s)[1] + 2}" width="46" height="46"/>'
+                     for s, p in sorted(bf.position(moves).items()))
+    ar_svg, lab_svg = [], []
+    for a, b, pct, (lx, ly) in weighted_arrows:
+        x1, y1 = center(a)
+        x2, y2 = center(b)
+        dx, dy = x2 - x1, y2 - y1
+        dist = math.hypot(dx, dy)
+        ux, uy = dx / dist, dy / dist
+        # Proportional girth: 4% -> ~4.5px, 30% -> ~11px, 79% -> ~19px
+        sw = round(3.6 + 15.5 * (pct / 80.0), 1)
+        head_l = round(max(13.0, sw * 1.45), 1)
+        head_w = round(max(11.0, sw * 1.25), 1)
+        sx, sy = x1 + ux * 16, y1 + uy * 16
+        ex, ey = x2 - ux * head_l, y2 - uy * head_l
+        # Perpendicular unit vector
+        px, py = -uy, ux
+        h1x, h1y = ex + px * (head_w / 2), ey + py * (head_w / 2)
+        h2x, h2y = ex - px * (head_w / 2), ey - py * (head_w / 2)
+        cls = "is-hi" if pct >= 25.0 else "is-lo"
+        ar_svg.append(
+            f'<g class="lx-sa {cls}">'
+            f'<line class="lx-sa-s" x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke-width="{sw}"/>'
+            f'<polygon class="lx-sa-h" points="{x2:.1f},{y2:.1f} {h1x:.1f},{h1y:.1f} {h2x:.1f},{h2y:.1f}"/></g>'
+        )
+        txt = f"{pct:.1f}%"
+        pw = 54 if len(txt) >= 5 else 46
+        lab_svg.append(
+            f'<g class="lx-sp {cls}">'
+            f'<rect x="{lx - pw / 2:.1f}" y="{ly - 12:.1f}" width="{pw}" height="24" rx="6"/>'
+            f'<text x="{lx:.1f}" y="{ly + 5:.1f}" text-anchor="middle">{txt}</text></g>'
+        )
+    return (
+        f'<svg class="lr-board lx-board lx-sh-big" viewBox="0 0 400 400" role="img" aria-label="{html.escape(label)}">'
+        f'<rect width="400" height="400" fill="{bf.LIGHT}"/><path fill="{bf.DARK}" d="{dark}"/>'
+        f'<g fill="#d8c66a" fill-opacity=".55">{marks}</g>{pieces}'
+        + "".join(ar_svg) + "".join(lab_svg) + "</svg>"
+    )
+
+
 def pop_shares():
     rows = pop_example()
-    out = ['<div class="lx-bars">']
-    for pos, (games, moves) in rows.items():
-        out.append(f'<p class="lx-bars-h">After <code>{pos}</code> · {games:,} games · White chooses</p>')
-        for m, p in moves:
-            out.append(f'<div class="lx-bar"><span><code>{m}</code></span><i style="width:{p}%"></i><b>{p}%</b></div>')
-    out.append("</div>")
-    return "".join(out)
+    g1, m1 = rows["1.e4 c6"]
+    g2, m2 = rows["2.d4 d5"]
+    d1, d2 = dict(m1), dict(m2)
+    rest1 = round(100.0 - sum(d1.values()), 1)
+    rest2 = round(100.0 - sum(d2.values()), 1)
+    b1 = _share_board(
+        ["e2e4", "c7c6"],
+        [("d2", "d4", d1["2.d4"], (175, 128)),
+         ("b1", "c3", d1["2.Nc3"], (340, 74)),
+         ("g1", "f3", d1["2.Nf3"], (62, 86)),
+         ("c2", "c4", d1["2.c4"], (275, 206))],
+        f"Black's view after 1.e4 c6 ({g1:,} games), White to move: 2.d4 ({d1['2.d4']}%), 2.Nc3 ({d1['2.Nc3']}%), 2.Nf3 ({d1['2.Nf3']}%) and 2.c4 ({d1['2.c4']}%), arrow thickness proportional to share.",
+    )
+    b2 = _share_board(
+        ["e2e4", "c7c6", "d2d4", "d7d5"],
+        [("e4", "e5", d2["3.e5"], (122, 204)),
+         ("b1", "c3", d2["3.Nc3"], (340, 76)),
+         ("e4", "d5", d2["3.exd5"], (260, 224)),
+         ("b1", "d2", d2["3.Nd2"], (242, 42))],
+        f"Black's view after 2.d4 d5 ({g2:,} games), White to move: 3.e5 ({d2['3.e5']}%), 3.Nc3 ({d2['3.Nc3']}%), 3.exd5 ({d2['3.exd5']}%) and 3.Nd2 ({d2['3.Nd2']}%), arrow thickness proportional to share.",
+    )
+    return (
+        '<div class="bs-grid g2 lx-boards2 lx-sh-boards">'
+        f'<div><span class="lx-tag is-white">After 1.e4 c6 · {g1:,} games</span>{b1}'
+        f'<p class="lx-sh-note"><strong>One move dominates:</strong> <code>2.d4</code> takes {d1["2.d4"]}% of games; {rest1}% go to rarer moves not shown.</p></div>'
+        f'<div><span class="lx-tag is-white">After 2.d4 d5 · {g2:,} games</span>{b2}'
+        f'<p class="lx-sh-note"><strong>Three-way split:</strong> <code>3.e5</code>, <code>3.Nc3</code> and <code>3.exd5</code> are nearly tied (~27–30% each), with <code>3.Nd2</code> at {d2["3.Nd2"]}% ({rest2}% rarer moves).</p></div>'
+        '</div>'
+    )
 
 
 def reach_table():
@@ -737,11 +813,80 @@ def reach_table():
 def pop_reach():
     rows = pop_example()
     d4, reach = reach_table()
-    e5 = dict(rows["2.d4 d5"][1])["3.e5"]
-    return ('<div class="lx-calc">'
-            f'<div><span>White plays <code>2.d4</code></span><b>{100 * d4:.1f}%</b></div>'
-            f'<div><span>× then White plays <code>3.e5</code></span><b>{e5}%</b></div>'
-            f'<div class="is-total"><span>= games in which you meet the Advance Variation</span><b>{dict(reach)["3.e5"]}%</b></div></div>')
+    r = dict(reach)
+    m3 = dict(rows["2.d4 d5"][1])
+    e5 = m3["3.e5"]
+    # Funnel SVG: 100% -> 2.d4 (79.2%) -> 2...d5 (your move, 100%) -> move-3 branches, vs 2.Nc3 (7.7%) on move 2
+    # Vertical scale: 100% = 220px (y=46..266)
+    def band(x1, y1a, y1b, x2, y2a, y2b, cls):
+        mx = (x1 + x2) / 2
+        return f'<path class="lx-fn-rib {cls}" d="M{x1} {y1a}C{mx} {y1a} {mx} {y2a} {x2} {y2a}V{y2b}C{mx} {y2b} {mx} {y1b} {x1} {y1b}Z"/>'
+
+    # Column geometry
+    # Col 1 (100%): x=20..140, y=50..270 (h=220)
+    # Col 2 (2.d4 = 79.2%): x=220..340, y=50..224 (h=174)
+    # Col 3 (2...d5 = your move, 100% kept): x=430..550, y=50..224 (h=174)
+    # Col 4 (move-3 outcomes): x=650..980, stacked at y=50..224; and 2.Nc3 (move 2, 7.7%) below at y=254..280
+    outcomes = [
+        ("3.e5", "Advance", m3["3.e5"], r["3.e5"], 50, 96, "is-hi"),
+        ("3.Nc3", "Classical", m3["3.Nc3"], r["3.Nc3"], 102, 147, "is-m3"),
+        ("3.exd5", "Exchange", m3["3.exd5"], r["3.exd5"], 153, 194, "is-m3"),
+        ("3.Nd2", "main line", m3["3.Nd2"], r["3.Nd2"], 200, 224, "is-m3"),
+    ]
+    svg = [
+        '<div class="lx-graph-wrap is-wide" role="region" aria-label="Game funnel showing how shares multiply into reach, scrolls sideways on narrow screens" tabindex="0">',
+        '<svg class="lx-chart lx-fn" viewBox="0 0 1000 326" role="img" aria-label="Game funnel for the Caro-Kann Defense. Out of 100% of games after 1.e4 c6, White plays 2.d4 in 79.2%. Your own move 2...d5 keeps 100% of that band. White then splits at move 3 into 3.e5 (29.9%, reach 23.7%), 3.Nc3 (29.3%, reach 23.2%), 3.exd5 (26.5%, reach 21.0%) and 3.Nd2 (12.6%, reach 10.0%). Below, White\'s move-2 reply 2.Nc3 has reach 7.7%, smaller than all four move-3 lines.">',
+        # Column headers
+        '<text class="lx-fn-ch" x="80" y="28" text-anchor="middle">START</text>',
+        '<text class="lx-fn-ch is-w" x="280" y="28" text-anchor="middle">WHITE\'S MOVE 2</text>',
+        '<text class="lx-fn-ch is-y" x="490" y="28" text-anchor="middle">YOUR MOVE (100%)</text>',
+        '<text class="lx-fn-ch is-w" x="815" y="28" text-anchor="middle">REACH IN YOUR GAMES</text>',
+        # Ribbons
+        band(140, 50, 224, 220, 50, 224, "is-w"),
+        band(340, 50, 224, 430, 50, 224, "is-y"),
+        band(140, 232, 250, 650, 258, 282, "is-m2"),
+    ]
+    # Ribbons from Col 3 (y=50..224) to each move-3 outcome
+    src_y = 50.0
+    for move, name, share, rch, ya, yb, cls in outcomes:
+        sh = 174.0 * (share / 100.0)
+        svg.append(band(550, round(src_y, 1), round(src_y + sh, 1), 650, ya, yb, cls))
+        src_y += sh
+    # Column 1 box
+    svg.append('<rect class="lx-fn-box is-start" x="20" y="50" width="120" height="220" rx="10"/>')
+    svg.append('<text class="lx-fn-big" x="80" y="150" text-anchor="middle">100%</text>')
+    svg.append('<text class="lx-fn-sub" x="80" y="174" text-anchor="middle">1.e4 c6</text>')
+    # Column 2 box (2.d4)
+    svg.append('<rect class="lx-fn-box is-w" x="220" y="50" width="120" height="174" rx="10"/>')
+    svg.append('<text class="lx-fn-big is-w" x="280" y="128" text-anchor="middle">79.2%</text>')
+    svg.append('<text class="lx-fn-sub" x="280" y="152" text-anchor="middle">2.d4</text>')
+    # Column 3 box (your move 2...d5)
+    svg.append('<rect class="lx-fn-box is-y" x="430" y="50" width="120" height="174" rx="10"/>')
+    svg.append('<text class="lx-fn-big is-y" x="490" y="124" text-anchor="middle">× 100%</text>')
+    svg.append('<text class="lx-fn-sub" x="490" y="148" text-anchor="middle">2...d5</text>')
+    svg.append('<text class="lx-fn-tiny" x="490" y="168" text-anchor="middle">you always play it</text>')
+    # Column 4 outcome bars
+    for move, name, share, rch, ya, yb, cls in outcomes:
+        h = yb - ya
+        ym = ya + h / 2 + 5
+        bw = round(330 * (rch / 25.0), 1)
+        svg.append(f'<rect class="lx-fn-bar {cls}" x="650" y="{ya}" width="{bw}" height="{h}" rx="6"/>')
+        svg.append(f'<text class="lx-fn-ol" x="662" y="{ym}">{move} <tspan class="lx-fn-on">{name}</tspan></text>')
+        svg.append(f'<text class="lx-fn-ov {cls}" x="{650 + bw + 10}" y="{ym}">{rch}%</text>')
+    # Move 2 comparison bar (2.Nc3)
+    bw2 = round(330 * (r["2.Nc3"] / 25.0), 1)
+    svg.append(f'<rect class="lx-fn-bar is-m2" x="650" y="258" width="{bw2}" height="24" rx="6"/>')
+    svg.append('<text class="lx-fn-ol" x="662" y="275">2.Nc3</text>')
+    svg.append(f'<text class="lx-fn-ov is-m2" x="{650 + bw2 + 10}" y="275">{r["2.Nc3"]}% <tspan class="lx-fn-on">· move 2, yet rarer than move 3</tspan></text>')
+    svg.append('</svg></div>')
+    calc = (
+        '<div class="lx-calc">'
+        f'<div><span>White plays <code>2.d4</code></span><b>{100 * d4:.1f}%</b></div>'
+        '<div><span>× you play <code>2...d5</code> (your choice)</span><b>100%</b></div>'
+        f'<div><span>× then White plays <code>3.e5</code></span><b>{e5}%</b></div>'
+        f'<div class="is-total"><span>= games in which you meet the Advance Variation</span><b>{r["3.e5"]}%</b></div></div>'
+    )
+    return "".join(svg) + calc
 
 
 POP_THRESHOLD = 5.0
@@ -1629,7 +1774,7 @@ def rep_cards():
 
 
 def rep_card(card, pins=False):
-    name, kind, chip, text, segs, barlabel, button, primary = card
+    name, kind, chip, text, _segs, _barlabel, button, primary = card
     o = opening(name)
     uci, san = family_start(o)
     pin = (lambda n, cls="": f'<span class="lx-rp-pin{cls}" aria-hidden="true">{n}</span>') if pins else (lambda n, cls="": "")
@@ -1638,9 +1783,8 @@ def rep_card(card, pins=False):
             f'<div class="lx-rp-ctop"><b>{html.escape(name)}</b><span class="lx-side is-{side_name(o).lower()}">{side_name(o)}</span>{pin(2)}</div>'
             f'<div class="lx-rp-row"><span class="lx-chip is-{kind}">{chip}</span>{pin(3)}</div>'
             f'<p class="lx-rp-cline">{text}</p>'
-            f'<div class="lx-rp-row">{rep_bar(segs, barlabel)}{pin(4)}</div>'
             f'<div class="lx-rp-row lx-rp-cfoot"><span class="lx-btn{" is-primary" if primary else ""}">{button}</span>'
-            f'<span class="lx-btn is-lines">Show lines</span>{pin(5)}</div></div></div>')
+            f'<span class="lx-btn is-lines">Show lines</span>{pin(4)}</div></div></div>')
 
 
 def rep_home():
@@ -1665,10 +1809,7 @@ def rep_card_parts():
             f'<li><b>Where the opening starts.</b> The board shows its first moves, <code>{san}</code>, turned so that your pieces are at the bottom.</li>'
             f'<li><b>Its name and the side you play.</b> You play an opening from the side that chooses it: {side_name(o)} for the {o.name}.</li>'
             '<li><b>What is happening now.</b> One label: <span class="lx-chip is-study">In study</span> or '
-            '<span class="lx-chip is-rep">In Repeating</span>.</li>'
-            '<li><b>How much you know.</b> One block for each batch: <span class="lx-rp-key is-r"></span> learned, kept by Repeating; '
-            '<span class="lx-rp-key is-s"></span> in study; and one grey block, <span class="lx-rp-key is-l"></span>, for the rest of the opening. '
-            'The blocks count batches, not moves.</li>'
+            '<span class="lx-chip is-rep">In Repeating</span>, followed by a short summary line.</li>'
             '<li><b>What you can do.</b> One main button: review the opening or start the next study session. Next to it, '
             '<span class="lx-btn is-lines">Show lines</span> opens the opening\'s lines, shown in the next figure.</li></ol></div>')
 

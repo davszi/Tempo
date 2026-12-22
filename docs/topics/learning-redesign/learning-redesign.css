@@ -847,3 +847,42 @@
 .lx-key.is-b2 { border-color: var(--blue); background: var(--blue); }
 .lx-key.is-b3 { border-color: var(--orange); background: var(--orange); }
 .lx-key.is-b4 { border-color: var(--muted); background: var(--muted); }
+
+/* Slide 6 (Move share): big boards with proportional-girth arrows and % pills */
+.lx-sh-boards .lx-sh-big { width: 100%; max-width: 440px; height: auto; }
+.lx-sh-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.lx-sa.is-hi .lx-sa-s { stroke: #3b82f6; stroke-linecap: round; opacity: .92; }
+.lx-sa.is-hi .lx-sa-h { fill: #3b82f6; opacity: .95; }
+.lx-sa.is-lo .lx-sa-s { stroke: #60a5fa; stroke-linecap: round; opacity: .78; }
+.lx-sa.is-lo .lx-sa-h { fill: #60a5fa; opacity: .85; }
+.lx-sp rect { fill: #0d141d; fill-opacity: .92; stroke: #3b82f6; stroke-width: 1.4; }
+.lx-sp.is-lo rect { stroke: #60a5fa; stroke-opacity: .75; }
+.lx-sp text { font: 700 13.5px var(--mono); fill: #f1f5f9; }
+
+/* Slide 7 (Position reach): game-funnel SVG */
+.lx-fn { width: 100%; height: auto; display: block; margin-bottom: 14px; }
+.lx-fn-ch { font: 700 12px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+.lx-fn-ch.is-w { fill: var(--blue); }
+.lx-fn-ch.is-y { fill: var(--accent); }
+.lx-fn-rib.is-w { fill: color-mix(in srgb, var(--blue) 18%, transparent); }
+.lx-fn-rib.is-y { fill: color-mix(in srgb, var(--accent) 20%, transparent); }
+.lx-fn-rib.is-hi { fill: color-mix(in srgb, var(--accent) 26%, transparent); }
+.lx-fn-rib.is-m3 { fill: color-mix(in srgb, var(--blue) 18%, transparent); }
+.lx-fn-rib.is-m2 { fill: color-mix(in srgb, var(--muted) 18%, transparent); }
+.lx-fn-box { fill: var(--bg2); stroke: var(--border); stroke-width: 1.5; }
+.lx-fn-box.is-w { stroke: var(--blue); fill: color-mix(in srgb, var(--blue) 12%, var(--bg2)); }
+.lx-fn-box.is-y { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 14%, var(--bg2)); }
+.lx-fn-big { font: 700 22px var(--mono); fill: var(--bright); }
+.lx-fn-big.is-w { fill: var(--blue); }
+.lx-fn-big.is-y { fill: var(--accent); }
+.lx-fn-sub { font: 600 15px var(--mono); fill: var(--bright); }
+.lx-fn-tiny { font: 500 12px var(--sans); fill: var(--muted); }
+.lx-fn-bar.is-hi { fill: color-mix(in srgb, var(--accent) 32%, var(--bg2)); stroke: var(--accent); stroke-width: 1.5; }
+.lx-fn-bar.is-m3 { fill: color-mix(in srgb, var(--blue) 22%, var(--bg2)); stroke: var(--blue); stroke-width: 1.2; }
+.lx-fn-bar.is-m2 { fill: color-mix(in srgb, var(--muted) 18%, var(--bg2)); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.lx-fn-ol { font: 600 14px var(--mono); fill: var(--bright); }
+.lx-fn-on { font: 400 13px var(--sans); fill: var(--muted); }
+.lx-fn-ov { font: 700 15px var(--mono); fill: var(--bright); }
+.lx-fn-ov.is-hi { fill: var(--accent); }
+.lx-fn-ov.is-m3 { fill: var(--blue); }
+.lx-fn-ov.is-m2 { fill: var(--muted); }

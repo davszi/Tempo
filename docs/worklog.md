@@ -2,6 +2,16 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Refine Repertoire opening card and Batching diagrams
+
+At the owner's direction, updated the Repertoire opening card specification and several Batching slides and figures:
+
+- **Removed batch progress bar from opening cards:** updated [Your repertoire record](topics/learning-repertoire/learning-repertoire.md) (sections 3 and 8), [Your repertoire](topics/learning-repertoire/index.md), and `rep_card()` / `rep_card_parts()` in `docs/topics/learning-redesign/learning_figures.py` so opening cards no longer display a total-batches progress bar.
+- **Aligned the default walk and popularity trees on Batching:** replaced `#fig-dfs` in [Batching](topics/learning-redesign/index.md) with an exact twin of the `#fig-pop-order` Caro-Kann tree (recoloured and numbered for the default depth-first walk, with the shaded `main branch after 2.d4` zone on both trees and the dark sub-labels removed from both).
+- **Redrew Move share and Position reach figures:** replaced the `pop_shares()` bar charts in `docs/topics/learning-redesign/learning_figures.py` (with CSS in `docs/topics/learning-redesign/learning-redesign.css`) with two larger side-by-side chessboards using proportional-thickness arrows and percentage badges; added a game-funnel SVG diagram to `pop_reach()`; and labelled the three dataset requirements and open items clearly on `#counts`.
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas). Commit hash assigned by the landing commit.
+
 ## 2026-12-16 Revert the default batch walk to basic depth-first search without master counts
 
 At the owner's direction, reverted the 2026-12-09 `"Most-played first"` master-count sorting in the default batching suggesting algorithm back to basic pre-order depth-first search in catalog order after the main line, leaving the optional 5%-threshold popularity setting unchanged:
