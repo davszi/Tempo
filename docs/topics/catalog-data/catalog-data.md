@@ -171,12 +171,12 @@ keeps, gives new headings new IDs above the source's, and stores each merged
 line's moves in `opening_line_routes` with the line it merged into, so that a
 later import can map them back instead of adding them.
 
-**That mapping is not built** (checked on 2026-12-22). `Store.add_line`
-matches only the moves in `opening_lines`; no import code reads
-`opening_line_routes`. On a scratch copy of the rebuilt catalog, adding the
-Bayonet Attack's moves, a stored route to row 3900, created line 4228. The
-[rebuild record](../../open/catalog-rebuild.md#8-open-questions) owns it as
-open work.
+**Built on 2026-12-22.** When `Store.add_line` gets a family and moves that
+are a stored route and not a line, it returns the line they merged into and
+changes nothing. On a copy of the rebuilt catalog, adding the Bayonet Attack's
+moves, a stored route to row 3900, returns 3900 and leaves 1,962 rows; before,
+it created line 4228. The [rebuild record](../../open/catalog-rebuild.md#38-identity-and-output)
+holds the rule (CR15) and its check.
 
 A kept line keeps its ID even when trimming or extension changed its moves,
 and a heading row at a branch point takes the ID and name of a stored
@@ -322,7 +322,7 @@ One row per opening line or heading. Each line contains moves for both colors.
 
 A line can be learned only when the catalog marks it `learnable`; `LEARNABLE` in `backend/store.py` holds the condition. Learning a heading is refused, and only learnable lines can join a repertoire. A line already in a player's repertoire stays reviewable if it later becomes a heading.
 
-`Store.add_line` takes moves in UCI; convert PGN first. It inserts a line or, when its family already has the moves, updates that line's name and ECO code and keeps its `line_id`. A new family needs a side. The new line hangs under the longest line of its family it extends and takes over the longer lines that extended that line; other parents stay as the import tool set them. The new line is learnable when nothing hangs under it, and its parent becomes a heading. The family side is separate from the side selected for a practice session.
+`Store.add_line` takes moves in UCI; convert PGN first. It inserts a line or, when its family already has the moves, updates that line's name and ECO code and keeps its `line_id`. Moves the family stores as a merged line's route add nothing: it returns the line they merged into. A new family needs a side. The new line hangs under the longest line of its family it extends and takes over the longer lines that extended that line; other parents stay as the import tool set them. The new line is learnable when nothing hangs under it, and its parent becomes a heading. The family side is separate from the side selected for a practice session.
 
 ## opening_line_routes (5 fields)
 
@@ -335,7 +335,7 @@ One row per line the rebuild merged into another (CR8). The primary key is `(fam
 | `line_id` | The line or heading it merged into. |
 | `name`, `eco` | The merged line's name and ECO code, for search and display. |
 
-Repeating reads this table: `review_orders` in `backend/practice_controller.py` plays a line's own moves and its case-1 routes in turn, counted from completed reviews (proposal, sections 5 and 7). Nothing else reads it yet.
+Repeating reads this table: `review_orders` in `backend/practice_controller.py` plays a line's own moves and its case-1 routes in turn, counted from completed reviews (proposal, sections 5 and 7). `Store.add_line` looks up a family's moves here, so that importing a merged line again returns the line it merged into (CR15, since 2026-12-22). `backend/hosting.py` copies the table; search does not read it.
 
 Startup migration is specified under [decision 9](#9-older-databases-are-upgraded-when-the-backend-starts).
 
@@ -428,7 +428,7 @@ constraints are described under Storage operations and constraints.
 
 | Path | What it does |
 |---|---|
-| `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7 for the oldest layouts and `link_new_line` for an added line; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` and `Store._add_rebuild_columns` are decision 9; `add_line` upserts on the family and its moves (decision 6) |
+| `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7 for the oldest layouts and `link_new_line` for an added line; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` and `Store._add_rebuild_columns` are decision 9; `add_line` returns the merged-into line for a stored route, else upserts on the family and its moves (decision 6) |
 | `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings and its inputs: the catalog before the rebuild (`source_catalog.sqlite`) and the master and online counts |
 | `backend/practice_controller.py`, `backend/ml_controller.py` | Refuse heading lines in Learning and in a new repertoire entry |
 | `backend/demo.py` | Picks the first learnable line for the terminal demo |
@@ -887,7 +887,9 @@ These are implementation facts, not new runtime or migration test results.
   before committing. `run_statements` avoids `executescript`'s implicit commit.
 - `Store.add_line` normalizes whitespace and rejects empty moves. It accepts
   UCI text without validating chess legality. It folds family suffixes, creates
-  a missing family using `family_side`, upserts on the family and its moves,
+  a missing family using `family_side`, returns the merged-into line without
+  a change when the moves are only a stored route of the family (since
+  2026-12-22), otherwise upserts on the family and its moves,
   and links only the added line (since 2026-12-08; before, it recomputed all
   parent links). For an existing
   family, a supplied side does not update the stored family side. This API

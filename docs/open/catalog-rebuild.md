@@ -1,9 +1,8 @@
 # Proposal: rebuild the opening catalog with fewer, fuller lines
 
 Status: implemented on 2026-12-08, including Repeating's turns among a
-line's stored routes (section 5), except the second half of CR15: a later
-import does not yet map a merged line's moves to the line it merged into
-([section 8](#8-open-questions), found on 2026-12-22). The import tool (section 6) builds the
+line's stored routes (section 5); the second half of CR15, mapping a merged
+line's moves on a later import, followed on 2026-12-22. The import tool (section 6) builds the
 catalog, and since 2026-12-08 the app reads it from `backend/tempo_demo.sqlite`;
 the catalog before the rebuild is kept as
 `backend/catalog_data/source_catalog.sqlite`. The owner asked on 2026-12-02
@@ -216,10 +215,10 @@ keep alternative move sequences; the table accepted on 2026-12-07).
 e4e5 c8f5 g2g4`, Caro-Kann Advance Variation, Bayonet Attack, pointing at
 the Advance heading. *Why:* search finds the old name, the app can show the
 other route or play it as the opponent in case 1, and a later import finds
-the moves (CR15). Of these uses only the play in Repeating is built: on
-2026-12-22 only `practice_controller.py` (route turns) and `hosting.py`
-(copying the table) read `opening_line_routes`; neither search nor an import
-does. The built catalog stores 450 routes; 43 merged lines have none
+the moves (CR15). The play in Repeating (`practice_controller.py`) and the
+import lookup (`Store.add_line`, since 2026-12-22) are built; `hosting.py`
+copies the table, and search does not read it. The built catalog
+stores 450 routes; 43 merged lines have none
 ([section 6](#6-the-import-tool)). In Repeating the app plays a line's own moves and its
 case-1 routes in turn, so each order is played over time (owner's decision
 of 2026-12-07).
@@ -436,14 +435,15 @@ and clears `player_lines` and `practice_events` (owner's decision of
 and moves are unchanged, and maps a family's moves found in
 `opening_line_routes` to the line they merged into instead of adding them
 again. *Check:* importing the seed's
-Bayonet Attack moves a second time adds no line. **Not met by the code**
-(checked on 2026-12-22): on a scratch copy of the built catalog,
-`Store.add_line` with those moves added line 4228, learnable, with parent
-3900, and the catalog went from 1,962 to 1,963 rows. `Store.add_line` does
-keep the ID of a line whose family and moves are unchanged, but no code
-looks up `opening_line_routes` on an import, and `backend/catalog_build.py`
-always builds a new file from its source. The catalog the app reads is not
-affected; the missing mapping is [open work](#8-open-questions). *Why:*
+Bayonet Attack moves a second time adds no line. Met since 2026-12-22: on a
+copy of the built catalog, `Store.add_line` with those moves returns 3900 and
+the catalog stays at 1,962 rows; before, it added line 4228. A route match
+changes nothing, the name and ECO code of row 3900 included. If a family has
+the same moves both as a line and as a route, the line wins; the built catalog
+has no such pair. Tests:
+[`backend/tests/test_catalog_switch.py`](../../backend/tests/test_catalog_switch.py).
+`backend/catalog_build.py` always builds a new file from its source and does
+not use `Store.add_line`. *Why:*
 [decision 6](../topics/catalog-data/catalog-data.md#6-moves_uci-is-a-lines-permanent-identity)
 keeps a player's history attached to a line.
 
@@ -935,10 +935,6 @@ details:
 - Repeating plays a line's case-1 routes in turn, counted from completed
   reviews (decided, section 7): built on 2026-12-08, and the owner
   accepted the agent's three readings of it the same day (section 7).
-- **Not built: mapping a merged line's moves on a later import** (second half
-  of CR15, accepted on 2026-12-07; found missing on 2026-12-22). An import
-  that meets a family and moves stored in `opening_line_routes` must return
-  the line they merged into and add nothing. `Store.add_line` is the one way
-  to add a line to an existing catalog and does not look there. Done when
-  adding the Bayonet Attack's moves to the built catalog adds no line and
-  returns 3900, with a test. It needs no new decision.
+- Mapping a merged line's moves on a later import (second half of CR15,
+  accepted on 2026-12-07) was found missing and built on 2026-12-22; CR15
+  in [section 3.8](#38-identity-and-output) holds the behavior and the check.

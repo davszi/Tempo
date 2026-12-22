@@ -83,11 +83,38 @@ class RebuiltCatalog(Copy):
                            WHERE line_id = ?""", leaf_id)[0][0]
         longer = moves + " h2h3 h7h6"
         new_id = self.store.add_line(family, f"{family}: test line", "A00", longer)
+        self.assertNotIn(new_id, dict(parents))
         self.assertEqual(self.q("SELECT parent_line_id, learnable FROM opening_lines WHERE line_id = ?", new_id),
                          [(leaf_id, 1)])
         self.assertEqual(self.q("SELECT learnable FROM opening_lines WHERE line_id = ?", leaf_id), [(0,)])
         after = dict(self.q("SELECT line_id, parent_line_id FROM opening_lines"))
         self.assertTrue(all(after[line_id] == parent for line_id, parent in parents))
+
+    def catalog(self):
+        return self.q("SELECT * FROM opening_lines ORDER BY line_id"), self.q("SELECT * FROM opening_line_routes")
+
+    def test_adding_a_merged_lines_moves_returns_the_line_it_merged_into(self):  # CR15
+        before = self.catalog()
+        line_id = self.store.add_line("Caro-Kann Defense", "Caro-Kann Defense: Advance Variation, Bayonet Attack",
+                                      "B12", " e2e4 c7c6 d2d4  d7d5 e4e5 c8f5 g2g4 ")
+        self.assertEqual(line_id, 3900)
+        self.assertEqual(self.catalog(), before)
+
+    def test_another_familys_route_does_not_catch_a_new_line(self):
+        lines = self.q("SELECT COUNT(*) FROM opening_lines")[0][0]
+        new_id = self.store.add_line("Alekhine Defense", "Alekhine Defense: test line", "A00",
+                                     "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g2g4")
+        self.assertNotEqual(new_id, 3900)
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines")[0][0], lines + 1)
+
+    def test_adding_an_existing_line_keeps_its_id_and_updates_its_name(self):  # CR15
+        lines = self.q("SELECT COUNT(*) FROM opening_lines")[0][0]
+        family, moves = self.q("""SELECT f.name, o.moves_uci FROM opening_lines AS o
+                                  JOIN opening_families AS f USING (family_id) WHERE line_id = 1163""")[0]
+        self.assertEqual(self.store.add_line(family, "renamed", "A00", moves), 1163)
+        self.assertEqual(self.q("SELECT name, eco, moves_uci FROM opening_lines WHERE line_id = 1163"),
+                         [("renamed", "A00", moves)])
+        self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines")[0][0], lines)
 
     def test_the_same_moves_may_belong_to_two_families(self):
         same = self.q("""SELECT moves_uci, COUNT(DISTINCT family_id) FROM opening_lines

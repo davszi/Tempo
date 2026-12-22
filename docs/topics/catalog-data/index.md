@@ -190,14 +190,14 @@ Names cannot do this job: 160 names are shared by 493 lines. For lines with the 
 <div class="bs-flow">
 <div class="bs-node"><b>Tidy the moves</b><small>Collapse spaces; refuse an empty list. Whether the moves are legal chess is not checked here.</small></div>
 <div class="bs-arrow"><span>write lock</span></div>
-<div class="bs-node"><b>Look up family and moves</b><small>Found: keep the <code>line_id</code>, update name and ECO code. Not found: insert a new line.</small></div>
+<div class="bs-node"><b>Look up family and moves</b><small>Found as a line: keep the <code>line_id</code>, update name and ECO code. Found only as a stored route: return the line it merged into and stop. Not found: insert a new line.</small></div>
 <div class="bs-arrow"><span>link</span></div>
 <div class="bs-node"><b>Hang it in the tree</b><small>Under the longest line of its family that it extends; lines that extend it move below it.</small></div>
 </div>
 <figcaption><strong>Figure 9.</strong> The steps of <code>Store.add_line</code>, in order, inside one write transaction that rolls back on an error. Source: <a href="catalog-data-record.html#storage-operations-and-constraints">store implementation</a>; diagram authored in this page.</figcaption>
 </figure>
 
-<a href="#catalog-write">Figure 9</a> shows how one line is added today. Only the new line is linked; every other parent stays as the import tool set it. A new line is learnable when nothing hangs under it, and its parent becomes a heading without changing its ID. This step does not look at the stored routes yet; [CR15](#id-rule) says what that means.
+<a href="#catalog-write">Figure 9</a> shows how one line is added today. Only the new line is linked; every other parent stays as the import tool set it. A new line is learnable when nothing hangs under it, and its parent becomes a heading without changing its ID. Moves that are a stored route add nothing, as [CR15](#id-rule) asks.
 
 <h3 id="constraints">What the database checks, and what it leaves to the code</h3>
 
@@ -296,7 +296,7 @@ Two more counts: 394 headings had exactly one child, and in 544 positions a fami
 | [CR15](#id-rule) | Line IDs started afresh once and stay the same from then on. |
 | [CR16](#schema-tool) | The result is one SQLite file with three catalog tables. |
 
-The owner accepted all sixteen by 2026-12-08, and the tool follows them, with one gap in CR15 that its [chapter](#id-rule) names.
+The owner accepted all sixteen by 2026-12-08, and the code follows them.
 
 <!-- fold: code The settings behind the rules -->
 The thresholds are named settings in `backend/catalog_rules.py`, so they can change without changing a rule.
@@ -645,14 +645,12 @@ Both lines in <a href="#grown-merge">Figure 26</a> were short and grew to 9 of y
 
 A player's history points at a line by its ID, so the ID must outlive changes. <a href="#line-ids">Figure 27</a> shows the four things that can happen: a line stays as it was, its moves change, it merges into another row, or a new heading appears. 1,600 of the 1,962 rows keep an ID from before the rebuild; 362 headings are new.
 
-What CR15 asks of every later import, and what the code does today:
+What CR15 asks of every later import, and how the code does it:
 
 <div class="bs-board">
 <div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Same family and moves, same ID</b><span><code>Store.add_line</code> finds the line by its family and moves and keeps its ID.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Not built</span><b>A merged line is recognised by its route</b><span>Importing the Bayonet Attack's moves again should add nothing, because they are a route to row 3900. Today nothing looks the routes up on import: on a copy of the catalog, adding those moves created line 4228, a new learnable line. The <a href="catalog-rebuild-proposal.html#8-open-questions">rebuild record, section 8</a>, keeps this as open work.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>A merged line is recognised by its route</b><span>The Bayonet Attack's moves are a route to row 3900. Importing them again returns 3900 and adds nothing: the catalog stays at 1,962 rows. Built on 2026-12-22.</span></div>
 </div>
-
-The gap has no effect on the catalog the app reads now, because the import tool always builds a new file from the same source.
 
 </section>
 
@@ -838,12 +836,12 @@ Merging leaves 27 lines, and <a href="#sc-after">Figure 35</a> shows the 25 that
 
 ## What the owner decided
 
-<p class="bs-lead">By 2026-12-08 the owner had accepted every rule, and no design choice is open. One accepted part is not built: recognising a merged line on import.</p>
+<p class="bs-lead">By 2026-12-08 the owner had accepted every rule, and no design choice is open.</p>
 
 <figure class="oc-figure" id="decision-board">
 <div class="bs-board">
 <div class="bs-row"><span class="bs-state bs-ok">Done</span><b>The import tool</b><span>Built on 2026-12-08. The app reads its catalog, and the one before it is kept.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Merged lines on a later import</b><span>Accepted with CR15 on 2026-12-07; the code does not look up routes yet.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Merged lines on a later import</b><span>Accepted with CR15 on 2026-12-07, built on 2026-12-22.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Rules CR1 to CR16</b><span>Accepted on 2026-12-07, except CR12, which followed in its present form on 2026-12-08.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Master and online games both count</b><span>Master games alone were enough on 2026-12-01; online games joined on 2026-12-07.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Joke lines need more games; no line is protected</b><span>The protection of four online traps, given on 2026-12-01, ended on 2026-12-08.</span></div>

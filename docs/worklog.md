@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Map a merged line's moves to the line it merged into on import
+
+Built the second half of CR15, found missing earlier the same day. `Store.add_line` in `backend/store.py` now looks up `opening_line_routes`: when a family's moves are stored only as a merged line's route, it returns the line they merged into and changes nothing. On a copy of `backend/tempo_demo.sqlite`, adding the Bayonet Attack's moves returns 3900 and leaves 1,962 rows; before, it added line 4228. New lines and existing lines behave as before. The tracked database is unchanged.
+
+- **Tests:** three new ones in `backend/tests/test_catalog_switch.py` (a stored route, the same moves in another family, an existing line's ID, name and ECO code), and the existing new-line test also checks that the ID is new. The route test fails on the earlier code (4228 instead of 3900).
+- **Records and page:** the [rebuild record, CR15](open/catalog-rebuild.md#38-identity-and-output), [Catalog & Data, decision 6](topics/catalog-data/catalog-data.md#6-moves_uci-is-a-lines-permanent-identity) and [The database and catalog](topics/catalog-data/index.md) state it as built; `OPEN.md` no longer lists it.
+
+Checks: 116 backend tests; `docsite.py check --project .` on the committed state. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Rewrite the database and catalog page around diagrams and real lines
 
 At the owner's direction ("too much text in places", "more like a presentation", with examples of the CR rules), rewrote [The database and catalog](topics/catalog-data/index.md). Rule meanings and results are unchanged:
