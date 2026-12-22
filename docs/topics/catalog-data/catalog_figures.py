@@ -542,8 +542,7 @@ def alekhine_tree(d, detail):
             if detail:
                 body.append(text(nx, y + 17, clip(moves, 15, room, True), 15, C.sub, mono=True))
         else:
-            new = i > 3865
-            body.append(circle(x, y, 8, C.bg, C.warm if new else C.sub, 2.5))
+            body.append(circle(x, y, 8, C.bg, C.sub, 2.5))
             label_room = (cols[pos[i][0] + 1] - x - 14) if pos[i][0] < len(cols) - 1 else 200
             if i == 982:
                 own = notation(d["san"][982], 0)
@@ -563,8 +562,6 @@ def alekhine_tree(d, detail):
     body.append(circle(cols[0] + 6, ly - 5, 7, C.accent) + text(cols[0] + 20, ly, "learnable line", 15, C.sub))
     body.append(circle(cols[0] + 166, ly - 5, 7, C.bg, C.sub, 2.5)
                 + text(cols[0] + 180, ly, "heading: cannot be learned", 15, C.sub))
-    body.append(circle(cols[0] + 416, ly - 5, 7, C.bg, C.warm, 2.5)
-                + text(cols[0] + 430, ly, "heading added by the rebuild", 15, C.sub))
     wide = (W, H, "".join(body))
 
     # narrow: indented list tree
@@ -583,7 +580,7 @@ def alekhine_tree(d, detail):
         if learnable(i):
             nb.append(circle(x, y, 6, C.accent))
         else:
-            nb.append(circle(x, y, 6, C.bg, C.warm if i > 3865 else C.sub, 2))
+            nb.append(circle(x, y, 6, C.bg, C.sub, 2))
         nb.append(text(nx, y + 5, clip(name, 14, NW - nx - 40), 14, C.ink, weight=600,
                        tail=(f"· {plies(i)}", 13, C.dim)))
         if detail:
@@ -591,9 +588,8 @@ def alekhine_tree(d, detail):
     ly = y0 + len(pre) * npitch + 4
     nb.append(circle(14, ly - 5, 6, C.accent) + text(26, ly, "learnable", 13, C.sub))
     nb.append(circle(110, ly - 5, 6, C.bg, C.sub, 2) + text(122, ly, "heading · number = plies", 13, C.sub))
-    nb.append(circle(14, ly + 17, 6, C.bg, C.warm, 2) + text(26, ly + 22, "heading added by the rebuild", 13, C.sub))
-    narrow = (NW, ly + 34, "".join(nb))
-    return pair(f"The {len(pre)} rows under Alekhine Defense, line 982, in the rebuilt catalog: {n_head} headings and "
+    narrow = (NW, ly + 12, "".join(nb))
+    return pair(f"The {len(pre)} rows of the Alekhine Defense: {n_head} headings and "
                 f"{len(pre) - n_head} learnable lines, each child continuing from its parent's position", wide, narrow)
 
 
@@ -683,7 +679,7 @@ def sides(d):
             out.append(rect(cx, y, cw, 34, "#d8dee6" if white else "#1b2430", C.line, 6))
             out.append(text(cx + cw / 2, y + 23, label, fs, "#0d1117" if white else C.ink, "middle", 600, True))
         if not compact:
-            out.append(text(x, y + 23, f"Line {i}", fs + 1, C.ink, weight=600))
+            out.append(text(x, y + 23, short, fs + 1, C.ink, weight=600))
         ry = y + 54
         for key, name, note in rows:
             if compact:
@@ -713,7 +709,7 @@ def sides(d):
     wide = (1000, y + 4, "".join(s))
 
     nb, ny = [], 8
-    nb.append(text(8, ny + 8, f"Line {i}, Alekhine Defense: {short}", 13, C.ink, weight=600))
+    nb.append(text(8, ny + 8, f"Alekhine Defense: {short}", 13, C.ink, weight=600))
     ny += 18
     s, ny = strip(8, ny, 25.6, 3, 12.5, 0, True)
     nb += s
@@ -722,7 +718,7 @@ def sides(d):
               + text(178, ny + 14, "app's move", 12.5, C.sub))
     ny += 22
     narrow = (300, ny + 2, "".join(nb))
-    return pair(f"Line {i}, {d['line'][i][2]}, {notation(d['san'][i], 0)}, with the moves the player plays for "
+    return pair(f"{d['line'][i][2]}, {notation(d['san'][i], 0)}, with the moves the player plays for "
                 "session side Black and White", wide, narrow)
 
 
@@ -794,7 +790,7 @@ def rows_982(d):
                   [("line_id", "982"), ("learned_at", f"2026-11-13 {hm(pl[2])} UTC"),
                    ("last_reviewed", f"{hm(pl[3])} UTC"), ("next_review_at", f"{hm(pl[4])} UTC"),
                    ("fsrs_state", "saved FSRS card (JSON)")])
-    body.append(text(410, 232, "practice_events · 21 rows for line 982", 15, C.dim, weight=600, mono=True))
+    body.append(text(410, 232, "practice_events · 21 rows for this line", 15, C.dim, weight=600, mono=True))
     body += timeline(410, 280, 580, 16, False)
     body.append(circle(418, 352, 5, C.sub) + text(430, 357, "move attempt", 14, C.dim))
     body.append(circle(548, 352, 6, C.bg, C.sub, 2.5) + text(562, 357, "completion", 14, C.dim))
@@ -819,7 +815,7 @@ def rows_982(d):
     nb.append(text(8, 448, "practice_events · 21 rows", 13, C.dim, weight=600, mono=True))
     nb += timeline(8, 486, 284, 14.5, True)
     narrow = (NW, 564, "".join(nb))
-    return pair("Rows for line 982 in the catalog before the rebuild: shared family and line rows, and one demo "
+    return pair("Rows for the line Alekhine Defense in the catalog before the rebuild: shared family and line rows, and one demo "
                 "player's progress row "
                 "and 21 practice events: a Learning session, a planner suggestion, a Repeating review graded Hard "
                 "and two more Learning sessions", wide, narrow)
@@ -850,19 +846,19 @@ def identity(old, now):
     cap = dict(weight=600, mono=True, extra=' letter-spacing="1.5"')
     W, body = 1000, []
     body.append(text(10, 24, "BEFORE THE REBUILD", 15, C.dim, **cap))
-    body += node(10, 40, 400, "982 · Alekhine Defense", n_old, "heading · 7 plies, ends on White's move", False)
+    body += node(10, 40, 400, "Alekhine Defense", n_old, "heading · 7 plies, ends on White's move", False)
     body.append(path("M40 124 V176 H58", C.line, 2))
-    body += node(58, 150, 352, "995 · Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on White's 5.c5", True)
+    body += node(58, 150, 352, "Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on White's 5.c5", True)
     body.append(arrow(424, 150, 500, 150, C.dim, 3))
     body.append(text(462, 136, "rebuild", 16, C.dim, "middle"))
     body.append(text(520, 24, "AFTER: THE SAME line_id", 15, C.dim, **cap))
-    body += node(520, 40, 470, "982 · Alekhine Defense", n_now, f"heading where its lines branch · "
+    body += node(520, 40, 470, "Alekhine Defense", n_now, f"heading where its lines branch · "
                  f"{below} learnable lines below", False, True)
     body += [rect(520, 150, 470, 112, "none", C.violet, 12, ' stroke-dasharray="6 4"'),
              text(536, 178, "opening_line_routes", 17, C.violet, weight=700, mono=True),
              text(536, 204, "Hunt Variation · B03", 16, C.ink, weight=600),
              text(536, 228, "e2e4 g8f6 … d5b6 c4c5", 15, C.sub, mono=True),
-             text(536, 250, "line_id 982: trimmed of 5.c5, it merged here", 15, C.dim)]
+             text(536, 250, "merged into Alekhine Defense once 5.c5 was trimmed", 15, C.dim)]
     body.append(arrow(560, 150, 560, 130, C.violet, 2))
     body.append(text(10, 300, "A kept line or heading keeps its line_id; a merged line's own moves, name and ECO code "
                      "stay as a route to the row it merged into.", 16, C.sub))
@@ -870,22 +866,22 @@ def identity(old, now):
 
     NW, nb = 300, []
     nb.append(text(8, 16, "BEFORE THE REBUILD", 12.5, C.dim, weight=600, mono=True))
-    nb += node(8, 26, 284, "982 · Alekhine Defense", "… 3.d4 d6 4.c4", "heading · 7 plies", False, fs=14.5)
-    nb += node(8, 112, 284, "995 · Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on 5.c5", True, fs=14.5)
+    nb += node(8, 26, 284, "Alekhine Defense", "… 3.d4 d6 4.c4", "heading · 7 plies", False, fs=14.5)
+    nb += node(8, 112, 284, "Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on 5.c5", True, fs=14.5)
     nb.append(arrow(30, 198, 30, 228, C.dim, 2.5))
     nb.append(text(44, 218, "rebuild", 12.5, C.dim))
     nb.append(text(8, 250, "AFTER: THE SAME line_id", 12.5, C.dim, weight=600, mono=True))
-    nb += node(8, 260, 284, "982 · Alekhine Defense", "… 4.c4 Nb6", f"heading · {below} learnable below", False,
+    nb += node(8, 260, 284, "Alekhine Defense", "… 4.c4 Nb6", f"heading · {below} learnable below", False,
                True, 14.5)
     nb += [rect(8, 350, 284, 92, "none", C.violet, 10, ' stroke-dasharray="6 4"'),
            text(20, 372, "opening_line_routes", 13.5, C.violet, weight=700, mono=True),
            text(20, 394, "Hunt Variation · B03", 13, C.ink, weight=600),
            text(20, 414, "… d5b6 c4c5", 12.5, C.sub, mono=True),
-           text(20, 432, "line_id 982", 12.5, C.dim)]
+           text(20, 432, "merged into Alekhine Defense", 12.5, C.dim)]
     narrow = (NW, 450, "".join(nb))
-    return pair("Line 982 and line 995, Hunt Variation, before and after the rebuild: 982 keeps its line_id as the "
+    return pair("The Alekhine Defense row and its Hunt Variation, before and after the rebuild: the first keeps its line_id as the "
                 "heading at 4…Nb6; the Hunt Variation, trimmed of 5.c5, merged into it and its moves are a route "
-                "pointing at 982", wide, narrow)
+                "pointing at it", wide, narrow)
 
 
 def _under(d, i, root):

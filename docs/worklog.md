@@ -2,6 +2,14 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Name lines instead of numbering them on the catalog page
+
+At a project member's request, [The database and catalog](topics/catalog-data/index.md) calls lines by their opening names, because a reader is never told what a number such as 982 stands for. Eight captions, the text and Figures 2, 5, 7, 8, 16 and 27 changed. A number stays only as the value of a `line_id` field in the table rows of Figures 7 and 16, and the text says what it is.
+
+Figure 5 no longer marks headings the rebuild added, and its chapter no longer mentions the rebuild, which the page explains later. The records keep the IDs, so every example can still be traced.
+
+Checked: `catalog_figures.py --check`; a search of the page's visible text for line IDs; the six figures at 1600 and 390 pixels in the dark theme. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Drop the Both session from the catalog page's session-side figure
 
 At a project member's request, Figure 2 of [The database and catalog](topics/catalog-data/index.md) shows line 996 played as Black and as White only; its "Session: Both" row is gone, and the caption and the paragraph below no longer mention playing both sides. The backend still accepts a Both session, and [Catalog & Data](topics/catalog-data/catalog-data.md#session-sides-on-line-996) still records it. No code outside the figure generator changed.

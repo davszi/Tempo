@@ -377,7 +377,7 @@ def merged_routes(D):
         b.append(path(f"M494 {y + 15}C560 {y + 15} 570 129 634 129", C.violet, 1.8))
     b.append(f'<path d="M644 129L634 124L634 134z" fill="{C.violet}"/>')
     b += [rect(648, 84, 338, 90, C.panel, C.accent, 12, ' stroke-dasharray="6 4"'),
-          text(666, 114, "Advance", 20, C.ink, weight=700, tail=("a heading, row 3900", 15, C.sub)),
+          text(666, 114, "Advance", 20, C.ink, weight=700, tail=("a heading", 15, C.sub)),
           text(666, 140, "ends on 3…Bf5, where the longer", 15, C.sub), text(666, 160, "Advance lines go on", 15, C.sub)]
     y = 262
     b += [caps(14, y, "One of them, as a row of opening_line_routes", 13, C.violet), rect(14, y + 12, 972, 66, C.panel, C.violet, 10)]
@@ -392,14 +392,14 @@ def merged_routes(D):
                chip(262, y, 60, m, "cut", 28, 13), line_(336, y + 14, 346, y + 14, C.violet, 1.8)]
     nb += [line_(346, 42, 346, 206, C.violet, 1.8), arrow(346, 200, 346, 222, C.violet),
            rect(8, 226, 344, 70, C.panel, C.accent, 10, ' stroke-dasharray="6 4"'),
-           text(20, 252, "Advance", 16, C.ink, weight=700, tail=("a heading, row 3900", 13, C.sub)),
+           text(20, 252, "Advance", 16, C.ink, weight=700, tail=("a heading", 13, C.sub)),
            text(20, 276, "ends on 3…Bf5; longer lines go on", 13, C.sub),
            caps(8, 328, "One row of opening_line_routes", 11.5, C.violet), rect(8, 338, 344, 134, C.panel, C.violet, 10)]
     for k, (h, v) in enumerate(cells):
         nb += [text(20, 362 + k * 24, h, 12, C.dim, mono=True),
                text(104, 362 + k * 24, v, 11.5 if h == "moves_uci" else 13, C.ink, mono=h in ("moves_uci", "line_id", "eco"))]
     return pair("Bayonet, Tal, Prins, Bronstein and Short, each without its last move, merge into the heading Advance; the Bayonet "
-                "Attack's moves, name and code are kept as a row of opening_line_routes that points at row 3900",
+                "Attack's moves, name and code are kept as a row of opening_line_routes that points at that heading",
                 wide, (360, 478, "".join(nb)))
 
 
@@ -643,10 +643,10 @@ def line_ids(D):
     kept = sum(1 for i in D.now if i in D.old)
     assert (kept, len(D.now) - kept) == (1600, 362)
     rows = [
-        ("Kept as it was", "Panov Attack, Main Line", f"line 1163, ends {last(o1[3])}", f"line 1163, ends {last(n1_[3])}", "same ID", C.accent),
-        ("Its moves changed", "Apocalypse Attack", f"line 1095, ends {last(o2[3])}", f"line 1095, ends {last(n2[3])}", "same ID", C.accent),
-        ("Merged away", "Bayonet Attack", f"line 1121, ends {last(o3[3])}", "a route that points at 3900", "ID gone, moves kept", C.violet),
-        ("A new heading", "Advance", "not stored", f"heading 3900, ends {last(h[3])}", "new ID", C.warm)]
+        ("Kept as it was", "Panov Attack, Main Line", f"ends {last(o1[3])}", f"ends {last(n1_[3])}", "same ID", C.accent),
+        ("Its moves changed", "Apocalypse Attack", f"ends {last(o2[3])}", f"ends {last(n2[3])}", "same ID", C.accent),
+        ("Merged away", "Bayonet Attack", f"ends {last(o3[3])}", "a route that points at Advance", "ID gone, moves kept", C.violet),
+        ("A new heading", "Advance", "not stored", f"heading, ends {last(h[3])}", "new ID", C.warm)]
     b = [caps(250, 18, "Before the rebuild"), caps(530, 18, "After the rebuild")]
     for k, (what, name, a, z, tag, col) in enumerate(rows):
         y = 30 + k * 62
@@ -663,7 +663,7 @@ def line_ids(D):
                rect(8, y + 76, 344, 34, C.panel, col, 8), text(20, y + 98, z, 13.5, C.ink),
                text(342, y + 98, tag.split(",")[0], 13, col, "end", 600)]
     return pair("What happened to line IDs: the Panov Main Line and the grown Apocalypse Attack keep theirs, the merged Bayonet Attack "
-                "becomes a route to row 3900, and the new heading Advance gets a new one", wide, (360, 6 + len(rows) * 128 - 8, "".join(nb)))
+                "becomes a route to the heading Advance, and that new heading gets a new one", wide, (360, 6 + len(rows) * 128 - 8, "".join(nb)))
 
 
 def rule_figures(old, now, p):
