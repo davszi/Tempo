@@ -2,6 +2,17 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Rewrite the database and catalog page around diagrams and real lines
+
+At the owner's direction ("too much text in places", "more like a presentation", with examples of the CR rules), rewrote [The database and catalog](topics/catalog-data/index.md). Rule meanings and results are unchanged:
+
+- **Page:** each chapter that explains a concept opens with a drawing and then says what the drawing shows. CR1 to CR16 are stated in plain words, each with a case from the catalog; the long tables and the analysis detail are in folds.
+- **Drawings:** the new `docs/topics/catalog-data/rule_figures.py` draws the rule examples and checks each one against the tracked catalog and analysis files. `catalog_figures.py` calls it and has clearer labels in the older drawings.
+- **Records:** the [rebuild record, section 3.9](open/catalog-rebuild.md#39-worked-examples-the-page-draws) lists the examples and their sources, and [Catalog & Data](topics/catalog-data/catalog-data.md) describes the page's chapters and generators.
+- **Found while checking the rules against the code:** the second half of CR15 is not built. `Store.add_line` does not look up `opening_line_routes`, so importing a merged line's moves again creates a new line. The page says so, and the [rebuild record, section 8](open/catalog-rebuild.md#8-open-questions) keeps it as open work. No backend code changed.
+
+Checks: `catalog_figures.py --check`; two catalog builds with different hash seeds, equal to each other and to `backend/tempo_demo.sqlite`; captures of every chapter at 1600 and 390 pixels in the dark theme; `docsite.py check --project .` on the committed state. Commit hash assigned by the landing commit.
+
 ## 2026-12-16 Revert the default batch walk to basic depth-first search without master counts
 
 At the owner's direction, reverted the 2026-12-09 `"Most-played first"` master-count sorting in the default batching suggesting algorithm back to basic pre-order depth-first search in catalog order after the main line, leaving the optional 5%-threshold popularity setting unchanged:

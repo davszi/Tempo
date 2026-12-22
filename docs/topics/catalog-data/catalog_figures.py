@@ -18,6 +18,9 @@ Three inputs:
   checks that they agree with each other and with the seed, and that every
   number it reads appears in the page's prose.
 
+The worked examples of the rules CR1 to CR16 are drawn by `rule_figures.py` beside this file, which this
+script calls.
+
 It writes inline SVG and HTML tables into the marked regions of `index.md`:
 
     <!-- figure-svg: NAME -->  ...generated...  <!-- /figure-svg: NAME -->
@@ -445,7 +448,7 @@ def provenance(d):
     nb, y = [], 18
     for i, s in enumerate(stages):
         nb.append(stage(8, y, 250, s, i == 3, True))
-        y += 272 if i == 0 else 262 if i < 3 else 236
+        y += 272 if i == 0 else 262 if i < 3 else 246
     for j, (title, line1) in enumerate((("Practice app", f"Learning offers {num(n_learn)} lines"),
                                         ("Simulator", f"reads all {num(n_lines)} lines"))):
         nb.append(rect(8, y, 284, 64, C.panel, C.line, 10))
@@ -543,12 +546,14 @@ def alekhine_tree(d, detail):
             body.append(circle(x, y, 8, C.bg, C.warm if new else C.sub, 2.5))
             label_room = (cols[pos[i][0] + 1] - x - 14) if pos[i][0] < len(cols) - 1 else 200
             if i == 982:
-                body.append(text(x - 6, y - 40, "Alekhine Defense", 19, C.ink, weight=700))
-                body.append(text(x - 6, y - 18, clip(notation(d["san"][982], 0), 15, label_room + 60, True),
-                                 15, C.sub, mono=True))
-                body.append(text(x - 6, y + 30, f"heading · {plies(982)} plies", 15, C.dim))
+                own = notation(d["san"][982], 0)
+                cut = own.index("3.")  # two rows, so the moves stay clear of the next column
+                body.append(text(x - 6, y - 58, "Alekhine Defense", 19, C.ink, weight=700, halo=True))
+                body.append(text(x - 6, y - 37, own[:cut].strip(), 15, C.sub, mono=True, halo=True))
+                body.append(text(x - 6, y - 18, own[cut:], 15, C.sub, mono=True, halo=True))
+                body.append(text(x - 6, y + 30, f"heading · {plies(982)} plies", 15, C.dim, halo=True))
             else:
-                body.append(text(x - 6, y - 16 if detail else y - 14, clip(name, 16.5, label_room + 10), 16.5,
+                body.append(text(x - 6, y - 16 if detail else y - 14, clip(name, 15.5, label_room + 16), 15.5,
                                  C.ink, weight=600, halo=True))
                 if detail:
                     body.append(text(x - 6, y + 26, clip(moves, 14, label_room + 10, True), 14, C.sub, mono=True,
@@ -631,10 +636,10 @@ def family_sizes(d):
         bx = left + k * bw + bw / 2
         ty = y(v) + 4 * k  # nudged apart where two bars are close
         out.append(line_(bx + bw / 2, y(v), lx - 8, ty, C.line, 1))
-        out.append(text(lx, ty + 6, name, 17, C.ink, weight=600))
-        out.append(text(lx + width_of(name, 17) + 12, ty + 6, num(v), 17, C.accent, weight=600))
+        out.append(text(lx, ty + 6, name, 17, C.ink, weight=600, halo=True))
+        out.append(text(lx + width_of(name, 17) + 12, ty + 6, num(v), 17, C.accent, weight=600, halo=True))
     out.append(text(lx + 330, y(215), num(top), 46, C.accent, weight=700))
-    out.append(text(lx + 330, y(215) + 30, f"of {num(n_lines)} lines are in these five", 17, C.sub))
+    out.append(text(lx + 330, y(215) + 30, f"of {num(n_lines)} lines are in these five", 17, C.sub, halo=True))
     out.append(text(lx + 330, y(215) + 54, f"families: {share}", 17, C.sub))
     out.append(text(W - 14, y(mid) - 10, f"median family: {mid_s} lines", 16, C.warm, "end"))
     x0 = left + (n_fams - single) * bw
@@ -702,7 +707,7 @@ def sides(d):
                     out.append(rect(cx + 3, ry + 6, cw - 6, 24, "none", HELD, 12, ' stroke-dasharray="3 3"'))
                     if not compact:
                         out.append(text(cx + cw / 2, ry + 23, "app", fs - 3, C.dim, "middle"))
-            ry += 50 if not compact else 42
+            ry += 50 if not compact else 48
         return out, ry
 
     s, y = strip(10, 10, 66, 5, 17, 262, False)
@@ -743,7 +748,7 @@ def rows_982(d):
     hm = lambda t: t[11:16]  # noqa: E731
 
     def table(x, y, w, title, cells, accent=False, fs=16):
-        out = [rect(x, y, w, 30 + 26 * len(cells), C.panel, C.accent if accent else C.line, 10)]
+        out = [rect(x, y, w, 38 + 26 * len(cells), C.panel, C.accent if accent else C.line, 10)]
         out.append(text(x + 14, y + 22, title, fs - 1, C.accent if accent else C.dim, weight=600, mono=True))
         for k, (a, b) in enumerate(cells):
             yy = y + 50 + 26 * k
@@ -798,23 +803,23 @@ def rows_982(d):
     # links by line_id
     body.append(arrow(404, 110, 346, 230, C.accent, 2))
     body.append(arrow(404, 280, 346, 250, C.accent, 2))
-    body.append(arrow(176, 180, 176, 142, C.sub, 2))
-    body.append(text(352, 300, "line_id", 14, C.accent, mono=True))
-    body.append(text(186, 166, "family_id", 14, C.sub, mono=True))
+    body.append(arrow(176, 180, 176, 157, C.sub, 2))
+    body.append(text(346, 300, "line_id", 14, C.accent, mono=True))
+    body.append(text(186, 171, "family_id", 14, C.sub, mono=True))
     wide = (W, 372, "".join(body))
 
     NW, nb = 300, []
     nb.append(text(8, 16, "SHARED CATALOG", 12.5, C.dim, weight=600, mono=True))
     nb += table(8, 26, 284, "opening_families", [("family_id", "1"), ("name", "Alekhine Defense"),
                                                 ("family_side", "black")], fs=14)
-    nb += table(8, 144, 284, "opening_lines", [("line_id", "982"), ("name", "Alekhine Defense"), ("eco", "B03")],
+    nb += table(8, 152, 284, "opening_lines", [("line_id", "982"), ("name", "Alekhine Defense"), ("eco", "B03")],
                 accent=True, fs=14)
-    nb.append(text(8, 282, "ONE PLAYER'S DATA", 12.5, C.dim, weight=600, mono=True))
-    nb += table(8, 292, 284, "player_lines", [("line_id", "982"), ("learned_at", f"{hm(pl[2])} UTC"),
+    nb.append(text(8, 294, "ONE PLAYER'S DATA", 12.5, C.dim, weight=600, mono=True))
+    nb += table(8, 304, 284, "player_lines", [("line_id", "982"), ("learned_at", f"{hm(pl[2])} UTC"),
                                              ("next_review", f"{hm(pl[4])} UTC")], fs=14)
-    nb.append(text(8, 436, "practice_events · 21 rows", 13, C.dim, weight=600, mono=True))
-    nb += timeline(8, 474, 284, 14.5, True)
-    narrow = (NW, 552, "".join(nb))
+    nb.append(text(8, 448, "practice_events · 21 rows", 13, C.dim, weight=600, mono=True))
+    nb += timeline(8, 486, 284, 14.5, True)
+    narrow = (NW, 564, "".join(nb))
     return pair("Rows for line 982 in the catalog before the rebuild: shared family and line rows, and one demo "
                 "player's progress row "
                 "and 21 practice events: a Learning session, a planner suggestion, a Repeating review graded Hard "
@@ -835,7 +840,7 @@ def identity(old, now):
     n_old, n_now = notation(SAN[982], 0), notation(now["san"][982], 0)
 
     def node(x, y, w, label, sub, sub2, learnable, accent=False, fs=17):
-        h = 84 if fs > 15 else 70
+        h = 84 if fs > 15 else 78
         out = [rect(x, y, w, h, C.panel, C.accent if accent else C.line, 10)]
         out.append(circle(x + 20, y + 26, 7, C.accent if learnable else C.bg, None if learnable else C.sub, 2.5))
         out.append(text(x + 36, y + 31, label, fs, C.ink, weight=600))
@@ -867,18 +872,18 @@ def identity(old, now):
     NW, nb = 300, []
     nb.append(text(8, 16, "BEFORE THE REBUILD", 12.5, C.dim, weight=600, mono=True))
     nb += node(8, 26, 284, "982 · Alekhine Defense", "… 3.d4 d6 4.c4", "heading · 7 plies", False, fs=14.5)
-    nb += node(8, 104, 284, "995 · Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on 5.c5", True, fs=14.5)
-    nb.append(arrow(30, 184, 30, 214, C.dim, 2.5))
-    nb.append(text(44, 204, "rebuild", 12.5, C.dim))
-    nb.append(text(8, 236, "AFTER: THE SAME line_id", 12.5, C.dim, weight=600, mono=True))
-    nb += node(8, 246, 284, "982 · Alekhine Defense", "… 4.c4 Nb6", f"heading · {below} learnable below", False,
+    nb += node(8, 112, 284, "995 · Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on 5.c5", True, fs=14.5)
+    nb.append(arrow(30, 198, 30, 228, C.dim, 2.5))
+    nb.append(text(44, 218, "rebuild", 12.5, C.dim))
+    nb.append(text(8, 250, "AFTER: THE SAME line_id", 12.5, C.dim, weight=600, mono=True))
+    nb += node(8, 260, 284, "982 · Alekhine Defense", "… 4.c4 Nb6", f"heading · {below} learnable below", False,
                True, 14.5)
-    nb += [rect(8, 328, 284, 92, "none", C.violet, 10, ' stroke-dasharray="6 4"'),
-           text(20, 350, "opening_line_routes", 13.5, C.violet, weight=700, mono=True),
-           text(20, 372, "Hunt Variation · B03", 13, C.ink, weight=600),
-           text(20, 392, "… d5b6 c4c5", 12.5, C.sub, mono=True),
-           text(20, 410, "line_id 982", 12.5, C.dim)]
-    narrow = (NW, 428, "".join(nb))
+    nb += [rect(8, 350, 284, 92, "none", C.violet, 10, ' stroke-dasharray="6 4"'),
+           text(20, 372, "opening_line_routes", 13.5, C.violet, weight=700, mono=True),
+           text(20, 394, "Hunt Variation · B03", 13, C.ink, weight=600),
+           text(20, 414, "… d5b6 c4c5", 12.5, C.sub, mono=True),
+           text(20, 432, "line_id 982", 12.5, C.dim)]
+    narrow = (NW, 450, "".join(nb))
     return pair("Line 982 and line 995, Hunt Variation, before and after the rebuild: 982 keeps its line_id as the "
                 "heading at 4…Nb6; the Hunt Variation, trimmed of 5.c5, merged into it and its moves are a route "
                 "pointing at 982", wide, narrow)
@@ -927,8 +932,8 @@ def schema(_d):
     body.append(text(340, 424, "line_id", 15, C.accent, mono=True))
     body.append(arrow(554, 120, 446, 260, C.violet, 2))
     body.append(arrow(554, 300, 446, 300, C.violet, 2))
-    body.append(text(500, 172, "line_id", 15, C.violet, mono=True))
-    body.append(text(500, 322, "line_id", 15, C.violet, mono=True))
+    body.append(text(460, 150, "line_id", 15, C.violet, mono=True))
+    body.append(text(468, 322, "line_id", 15, C.violet, mono=True))
     body.append(text(560, 392, "A signed-in player's player_id is the account's user_id;", 15, C.dim))
     body.append(text(560, 414, "no foreign key ties it to the users table.", 15, C.dim))
     wide = (W, 576, "".join(body))
@@ -1042,7 +1047,7 @@ LEGEND = {
     HEADING: "heading: groups the lines below it",
     NEW: "new heading where lines branch",
     KEPT: "learnable line",
-    SHORT: "short: master games decide (CR12)",
+    SHORT: "short: game counts decide (CR12)",
     MERGED: "merged into another line",
     DROPPED: "dropped",
 }
@@ -1438,7 +1443,7 @@ def findings_bars(_d, p):
          F["leaves_with_transposed_end"]),
     ]
     assert F["short_leaves"] == lob["3"] + lob["4"]
-    W, body = 1000, [text(10, 20, f"OF THE {num(total)} LEARNABLE LINES TODAY", 14, C.dim, weight=600, mono=True,
+    W, body = 1000, [text(10, 20, f"OF THE {num(total)} LEARNABLE LINES BEFORE THE REBUILD", 14, C.dim, weight=600, mono=True,
                           extra=' letter-spacing="1.5"')]
     x0, bw = 470, 420
     for k, (lab, sub, v) in enumerate(items):
@@ -1473,7 +1478,7 @@ def masters_rules(_d, p):
     share, joke = round(PLAYED_SHARE * 100), round(JOKE_SHARE * 100)
     steps = [
         (("Joke or novelty name", f"and under {joke}% of the typical count in both"), "drop", c["drop_joke"], C.alert),
-        (("Fewer than 5 own moves", f"and {share}% of the typical count in either"), "extend", c["extend"], C.warm),
+        (("Fewer than 5 own moves", f"and {share}% of the typical count in either"), "extend: grow by CR13", c["extend"], C.warm),
         (("Fewer than 5 own moves", "and under that in both"), "drop", c["drop_short"], C.alert),
         (("5 or more own moves", f"and {share}% of the typical count in either"), "keep", c["keep"], C.accent),
         (("Every other line", "under that in both"), "drop", c["drop_rare"], C.alert),
@@ -1552,7 +1557,10 @@ def typical_counts(_d, p):
                 for k in (xs[0], 7, xs[-1]):
                     v = vals[k]
                     lab = num(int(v)) if v == int(v) else f"{v:,.1f}"
-                    out.append(text(x(k), y(v) - 10, lab, fs - 2.5, C.ink, "middle"))
+                    if k == xs[0]:  # beside its point: above it, a long number would run into the axis labels
+                        out.append(text(x(k) + 10, y(v) - 5, lab, fs - 2.5, C.ink))
+                    else:
+                        out.append(text(x(k), y(v) - 10, lab, fs - 2.5, C.ink, "middle"))
         return out
 
     W, H = 1000, 448
@@ -1728,10 +1736,10 @@ def own_moves(_d, p):
 
     W, H = 1000, 340
     body = chart(W, H, 46, 48, 40, 16, True)
-    body.append(rect(560, 10, 16, 16, C.sub) + text(584, 23, f"before: {num(sum(before.values()))} learnable lines",
+    body.append(rect(530, 10, 16, 16, C.sub) + text(554, 23, f"before: {num(sum(before.values()))} learnable lines",
                                                      15, C.ink))
-    body.append(rect(560, 34, 16, 16, C.accent)
-                + text(584, 47, f"after the rebuild: {num(sum(after.values()))}", 15, C.ink))
+    body.append(rect(790, 10, 16, 16, C.accent)
+                + text(814, 23, f"after the rebuild: {num(sum(after.values()))}", 15, C.ink))
     body.append(text(46, H - 6, "own moves in the line", 15, C.dim))
     wide = (W, H, "".join(body))
     NW, NH = 360, 290
@@ -1885,6 +1893,8 @@ def prose_of(page):
 # ---------------------------------------------------------------- write
 
 def figures(d, now, p):
+    from rule_figures import rule_figures  # it imports this module's drawing helpers
+
     ck_b, ck_a = family_trees(p, "Caro-Kann Defense")
     sc_b, sc_a = family_trees(p, "Scotch Game")
     return {
@@ -1909,6 +1919,7 @@ def figures(d, now, p):
         "sc-before": sc_b,
         "sc-after": sc_a,
         "schema-additions": schema_additions(d, p),
+        **rule_figures(d, now, p),
     }
 
 

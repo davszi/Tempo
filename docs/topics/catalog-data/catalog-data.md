@@ -168,8 +168,15 @@ trimming inside each family gives four pairs of lines in different families
 the same moves (owner's decision). The rebuild wrote the catalog afresh once
 (CR15); the import tool keeps the source line's `line_id` for every line it
 keeps, gives new headings new IDs above the source's, and stores each merged
-line's moves in `opening_line_routes` with the line it merged into, so a
-later import maps them back instead of adding them.
+line's moves in `opening_line_routes` with the line it merged into, so that a
+later import can map them back instead of adding them.
+
+**That mapping is not built** (checked on 2026-12-22). `Store.add_line`
+matches only the moves in `opening_lines`; no import code reads
+`opening_line_routes`. On a scratch copy of the rebuilt catalog, adding the
+Bayonet Attack's moves, a stored route to row 3900, created line 4228. The
+[rebuild record](../../open/catalog-rebuild.md#8-open-questions) owns it as
+open work.
 
 A kept line keeps its ID even when trimming or extension changed its moves,
 and a heading row at a branch point takes the ID and name of a stored
@@ -523,13 +530,26 @@ db.close()
 `opening-catalog.html`, titled "The database and the catalog rebuild" since
 2026-12-02 at the owner's request, explains the whole database to a reader
 new to the project, then the [catalog rebuild](../../open/catalog-rebuild.md).
-Since 2026-12-08 its first group of chapters describes the database the app
-reads, `backend/tempo_demo.sqlite` with the rebuilt catalog: chess terms and
-session sides, where the lines come from, the line tree and learnability, the
-five tables and the account tables, and how a line keeps its identity. Its
-second group explains how the import tool rebuilt the catalog on 2026-12-08:
-the analysis findings, the rules CR1 to CR16, the results, the Caro-Kann and
-Scotch trees, the schema changes and the tool, and the owner's decisions. This
+Since 2026-12-22, at the user's request, each chapter leads with a diagram
+and a short text explains what the diagram shows. After an opening chapter
+the page has four groups:
+
+- **The database:** what the app reads from `backend/tempo_demo.sqlite`:
+  chess terms and session sides, where the lines come from, the line tree and
+  learnability, the five tables, one learned line as rows, and how a line
+  keeps its identity.
+- **Why the catalog was rebuilt:** the analysis findings, then the build
+  stages with each of the sixteen rules in one sentence.
+- **The sixteen rules, on real lines:** CR1 to CR3 in one chapter, CR7 and
+  CR8 in one, CR12 in two, and every other rule in a chapter of its own, each
+  with a worked example. The examples are listed in the
+  [rebuild record, section 3.9](../../open/catalog-rebuild.md#39-worked-examples-the-page-draws).
+- **The result:** the counts, the Caro-Kann and Scotch trees and the owner's
+  decisions in short; their words and weaknesses stay in the rebuild record,
+  section 7.
+
+Settings, constraints, case counts, tested alternatives, the full results
+table and the analysis scripts are in folds. This
 record owns catalog rationale, field mappings, storage operations and
 migration; the proposal record owns the proposal. `provenance.md` retains the
 historical classifier and side evidence inside the same topic. That is retired
@@ -551,11 +571,19 @@ rebuild chapters it reads the outputs of the
 (`findings.json`, `rebuild.json`, `classify.json`, `extend.json`,
 `trees.json`, `final.csv`), asserts that they agree with each other and with
 the seed, and fails when a number it reads does not appear in the page's
-prose. Its `--check` option compares the page with fresh drawings without
-writing. Three figures are source-authored HTML in `index.md` and are their own
+prose, folds included. The worked examples of the rules are drawn by
+`docs/topics/catalog-data/rule_figures.py`, which `catalog_figures.py` calls
+and which is not run on its own. It reads the same two databases, the counts
+files `masters.json` and `online.json` in `backend/catalog_data/` and the
+analysis outputs; it takes the case of CR6 from `case()` of the import tool
+and the thresholds from `backend/catalog_rules.py`, and it stops when an
+example no longer behaves as drawn. The `--check` option of
+`catalog_figures.py` compares the page with fresh drawings without
+writing. Four figures are source-authored HTML in `index.md` and are their own
 generators: the `add_line` steps, which follow
-[storage operations](#storage-operations-and-constraints), and the import
-tool and the decision board, which follow the rebuild record. Since
+[storage operations](#storage-operations-and-constraints), and the build
+stages, the import tool and the decision board, which follow the rebuild
+record. Since
 2026-12-08 the generator converts moves to the usual notation with the
 `chess` package of `backend/requirements.txt`, so it runs in the
 application environment. The
