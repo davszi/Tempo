@@ -1,4 +1,4 @@
-/* What the simulator records: local drawings for the slide faces and chapter figures.
+/* Simulated review dataset: local drawings for the slide faces and chapter figures.
    Face sizes are container units of the face (rules: slide faces and decks); every
    declaration inside a face is !important so page-wide rules cannot change the layout.
    Tones: accent = observable, held (dashed grey) = hidden or not built, alert = missing. */

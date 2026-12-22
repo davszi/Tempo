@@ -329,7 +329,7 @@ early). Session counts per band from `results/scores.json`,
 `sets.test.exact.<weights>.days.bands.*.sessions`, the same for every
 weight set: 57,800 sessions in all.
 
-| Weights | All sessions | < 7 d | 7–30 d | ≥ 30 d | Share too early |
+| Weights | All sessions | < 7 <span class="keep-case">d</span> | 7–30 <span class="keep-case">d</span> | ≥ 30 <span class="keep-case">d</span> | Share too early |
 |---|---:|---:|---:|---:|---:|
 | Sessions in band | 57,800 | 55,973 | 1,154 | 673 | |
 | FSRS-6 defaults | +0.01 | −0.01 | +54.2 | +236.4 | 49.3% |

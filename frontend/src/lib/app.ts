@@ -7,7 +7,7 @@ import type { Account } from "./auth";
 export type LearningSide = "all" | "white" | "black";
 export const learningSideKey = "tempo-learning-side";
 
-export type Route = { view: "home" | "learn" | "family" | "lesson" | "review" | "repertoire" | "settings" | "login" | "signup" | "forgot-password" | "reset-password"; arg?: string };
+export type Route = { view: "home" | "learn" | "family" | "study" | "lesson" | "review" | "repertoire" | "settings" | "login" | "signup" | "forgot-password" | "reset-password"; arg?: string };
 
 /** Everything the pages share: the catalog, the player's repertoire and the actions that start practice. */
 export type AppData = {
@@ -30,6 +30,10 @@ export type AppData = {
   showToast: (text: string) => void;
   startLearning: (lineId: number, options?: { restart?: boolean; replayFrom?: number; withoutHints?: boolean }) => Promise<void>;
   startReview: (lineId?: number) => Promise<void>;
+  /** Review every due line of one opening in turn (R19, R20). */
+  startReviewOpening: (familyId: number) => Promise<void>;
+  /** Go on to the next line of the running review session. */
+  nextInOpening: () => Promise<void>;
   refreshRepertoire: () => Promise<Repertoire | undefined>;
   markLearned: (lineId: number) => void;
   /** The signed-in account, or null for a guest. */

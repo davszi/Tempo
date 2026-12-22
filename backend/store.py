@@ -28,11 +28,25 @@ CREATE TABLE IF NOT EXISTS opening_lines (
     parent_line_id INTEGER REFERENCES opening_lines,
     name TEXT NOT NULL,
     eco TEXT NOT NULL,
-    moves_uci TEXT NOT NULL UNIQUE
+    moves_uci TEXT NOT NULL,
+    position TEXT,
+    master_games INTEGER,
+    online_games INTEGER,
+    learnable INTEGER NOT NULL DEFAULT 1 CHECK (learnable IN (0, 1)),
+    UNIQUE (family_id, moves_uci)
 );
 
 CREATE INDEX IF NOT EXISTS opening_lines_family ON opening_lines (family_id);
 CREATE INDEX IF NOT EXISTS opening_lines_parent ON opening_lines (parent_line_id);
+
+CREATE TABLE IF NOT EXISTS opening_line_routes (
+    family_id INTEGER NOT NULL REFERENCES opening_families,
+    moves_uci TEXT NOT NULL,
+    line_id INTEGER NOT NULL REFERENCES opening_lines,
+    name TEXT NOT NULL,
+    eco TEXT NOT NULL,
+    PRIMARY KEY (family_id, moves_uci)
+);
 """
 
 PRACTICE_SCHEMA = """
@@ -60,15 +74,59 @@ CREATE TABLE IF NOT EXISTS player_lines (
     last_reviewed_at TEXT,
     next_review_at TEXT NOT NULL,
     fsrs_state TEXT NOT NULL,
+    fails_in_row INTEGER NOT NULL DEFAULT 0,   -- failed reviews (Again) in a row (R23)
+    to_relearn INTEGER NOT NULL DEFAULT 0,     -- listed under "To relearn": reviews pause (R23)
     PRIMARY KEY (player_id, line_id)
 );
 
+-- Learning in batches (Batching and Studying records): a batch of one opening, studied in study sessions.
+CREATE TABLE IF NOT EXISTS study_batches (
+    batch_id INTEGER PRIMARY KEY,
+    player_id TEXT NOT NULL,
+    family_id INTEGER NOT NULL REFERENCES opening_families,
+    status TEXT NOT NULL CHECK (status IN ('in_study', 'finished')),
+    created_at TEXT NOT NULL,
+    sessions_done INTEGER NOT NULL DEFAULT 0,
+    window_start_day TEXT,      -- the player's day the current study window started (R14)
+    last_session_day TEXT,      -- the player's day of the last study session that counted
+    finished_at TEXT
+);
+
+-- A batch's lines in walk order: a catalog line, or a joining branch (line_id NULL, its moves up to the join).
+CREATE TABLE IF NOT EXISTS study_batch_items (
+    batch_id INTEGER NOT NULL REFERENCES study_batches,
+    position INTEGER NOT NULL,
+    line_id INTEGER REFERENCES opening_lines,
+    moves_uci TEXT NOT NULL,
+    new_own_moves INTEGER NOT NULL,
+    PRIMARY KEY (batch_id, position)
+);
+
+-- Every study and relearn attempt (R16): its batch, study session number and step, each move with its time.
+CREATE TABLE IF NOT EXISTS study_attempts (
+    attempt_id INTEGER PRIMARY KEY,
+    player_id TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('study', 'relearn')),
+    batch_id INTEGER REFERENCES study_batches,
+    session_number INTEGER,
+    step TEXT NOT NULL CHECK (step IN ('show', 'fading', 'recall')),
+    line_id INTEGER REFERENCES opening_lines,
+    moves_uci TEXT NOT NULL,
+    move_index INTEGER NOT NULL,
+    move_uci TEXT NOT NULL,
+    is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
+    response_time_ms INTEGER CHECK (response_time_ms >= 0),
+    occurred_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS study_batches_player ON study_batches (player_id, family_id);
 CREATE INDEX IF NOT EXISTS practice_events_player ON practice_events (player_id, event_id);
 CREATE INDEX IF NOT EXISTS player_lines_due ON player_lines (player_id, next_review_at);
 """
 
-# A line can be learned when no other line extends it.
-LEARNABLE = "NOT EXISTS (SELECT 1 FROM opening_lines AS c WHERE c.parent_line_id = o.line_id)"
+# A line can be learned when the catalog marks it learnable: the import tool (catalog_build.py) sets the flag,
+# and an older catalog gets it from "no other line extends it" when it is upgraded.
+LEARNABLE = "o.learnable = 1"
 
 
 def timestamp(value):
@@ -120,6 +178,31 @@ def link_parents(db):
     db.executemany("UPDATE opening_lines SET parent_line_id = ? WHERE line_id = ?", updates)
 
 
+def link_new_line(db, family_id, line_id, moves):
+    """Hang one line under the longest line of its family it extends; adopt the longer lines it starts."""
+    rows = db.execute("SELECT line_id, moves_uci, parent_line_id FROM opening_lines WHERE family_id = ?",
+                      (family_id,)).fetchall()
+    by_moves = {row["moves_uci"]: row for row in rows}
+    parent = next((by_moves[prefix]["line_id"] for prefix in
+                   (" ".join(moves[:size]) for size in range(len(moves) - 1, 0, -1)) if prefix in by_moves), None)
+    db.execute("UPDATE opening_lines SET parent_line_id = ? WHERE line_id = ?", (parent, line_id))
+    for row in rows:
+        longer = row["moves_uci"].split()
+        if len(longer) > len(moves) and longer[:len(moves)] == moves and row["parent_line_id"] == parent:
+            db.execute("UPDATE opening_lines SET parent_line_id = ? WHERE line_id = ?", (line_id, row["line_id"]))
+    for changed in (line_id, parent):
+        if changed is not None:
+            db.execute("""UPDATE opening_lines SET learnable = NOT EXISTS
+                          (SELECT 1 FROM opening_lines AS c WHERE c.parent_line_id = ?) WHERE line_id = ?""",
+                       (changed, changed))
+
+
+def mark_learnable_by_children(db):
+    """The rule before the rebuild: a line is learnable when no other line hangs under it."""
+    db.execute("""UPDATE opening_lines SET learnable = NOT EXISTS
+                  (SELECT 1 FROM opening_lines AS c WHERE c.parent_line_id = opening_lines.line_id)""")
+
+
 def is_learnable(db, line_id):
     row = db.execute(
         f"SELECT {LEARNABLE} AS learnable FROM opening_lines AS o WHERE o.line_id = ?", (line_id,)
@@ -141,7 +224,15 @@ class Store:
             if columns and ("parent_line_id" not in columns
                             or columns & {"opening_family", "side_in_games"}):
                 self._rebuild_catalog(db, columns)
+            elif columns and "learnable" not in columns:
+                self._add_rebuild_columns(db)
             run_statements(db, CATALOG_SCHEMA + PRACTICE_SCHEMA)
+            # Repeating's fail count and "To relearn" (R23) on lines learned before these columns existed.
+            line_columns = {row["name"] for row in db.execute("PRAGMA table_info(player_lines)")}
+            if "fails_in_row" not in line_columns:
+                db.execute("ALTER TABLE player_lines ADD COLUMN fails_in_row INTEGER NOT NULL DEFAULT 0")
+            if "to_relearn" not in line_columns:
+                db.execute("ALTER TABLE player_lines ADD COLUMN to_relearn INTEGER NOT NULL DEFAULT 0")
 
     @staticmethod
     def _rebuild_catalog(db, columns):
@@ -194,6 +285,27 @@ class Store:
             ],
         )
         link_parents(db)
+        mark_learnable_by_children(db)
+        if db.execute("PRAGMA foreign_key_check").fetchone():
+            raise ValueError("Opening catalog migration would leave invalid references")
+
+    @staticmethod
+    def _add_rebuild_columns(db):
+        """Move a catalog from before the rebuild to the rebuilt layout, keeping every row and line ID.
+
+        Its lines keep their parents; the new counts and positions stay empty and learnable
+        comes from the rule before the rebuild. Moves become unique per family.
+        """
+        # Build the new table under another name and rename it last: renaming the old table instead
+        # would make SQLite point the practice tables' references at the renamed, dropped table.
+        start = CATALOG_SCHEMA.index("CREATE TABLE IF NOT EXISTS opening_lines (")
+        table = CATALOG_SCHEMA[start:CATALOG_SCHEMA.index(");", start) + 1]
+        db.execute(table.replace("IF NOT EXISTS opening_lines (", "opening_lines_rebuilt ("))
+        db.execute("""INSERT INTO opening_lines_rebuilt (line_id, family_id, parent_line_id, name, eco, moves_uci)
+                      SELECT line_id, family_id, parent_line_id, name, eco, moves_uci FROM opening_lines""")
+        db.execute("DROP TABLE opening_lines")
+        db.execute("ALTER TABLE opening_lines_rebuilt RENAME TO opening_lines")
+        mark_learnable_by_children(db)
         if db.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("Opening catalog migration would leave invalid references")
 
@@ -211,7 +323,13 @@ class Store:
             db.close()
 
     def add_line(self, opening_family, name, eco, moves_uci, *, side=None):
-        """Insert a line, or update the line with the same moves, and return its ID."""
+        """Insert a line, or update the family's line with the same moves, and return its ID.
+
+        The new line hangs under the longest line of its family that it extends, and takes over
+        the longer lines that extend it; other parents, which the import tool sets by position,
+        stay. A line with nothing below it is learnable, and a learnable line that gains a line
+        below it this way becomes a heading.
+        """
         moves = " ".join(moves_uci.split())
         if not moves:
             raise ValueError("An opening line must contain at least one move")
@@ -229,14 +347,14 @@ class Store:
                 family_id = row["family_id"]
             db.execute(
                 """INSERT INTO opening_lines (family_id, name, eco, moves_uci) VALUES (?, ?, ?, ?)
-                   ON CONFLICT(moves_uci) DO UPDATE SET
-                       family_id = excluded.family_id, name = excluded.name, eco = excluded.eco""",
+                   ON CONFLICT(family_id, moves_uci) DO UPDATE SET name = excluded.name, eco = excluded.eco""",
                 (family_id, name, eco, moves),
             )
-            link_parents(db)
-            return db.execute(
-                "SELECT line_id FROM opening_lines WHERE moves_uci = ?", (moves,)
+            line_id = db.execute(
+                "SELECT line_id FROM opening_lines WHERE family_id = ? AND moves_uci = ?", (family_id, moves)
             ).fetchone()["line_id"]
+            link_new_line(db, family_id, line_id, moves.split())
+            return line_id
 
     def list_lines(self):
         with self.transaction() as db:
@@ -256,9 +374,9 @@ class Store:
             return [
                 {**dict(row), "learned": bool(row["learned"]), "learnable": bool(row["learnable"])}
                 for row in db.execute(
-                    f"""SELECT o.line_id, f.name AS opening_family, f.family_side, o.name, o.eco,
+                    f"""SELECT o.line_id, f.family_id, f.name AS opening_family, f.family_side, o.name, o.eco,
                                o.moves_uci, o.parent_line_id, {LEARNABLE} AS learnable,
-                               p.line_id IS NOT NULL AS learned
+                               o.master_games, p.line_id IS NOT NULL AS learned
                         FROM opening_lines AS o
                         JOIN opening_families AS f USING (family_id)
                         LEFT JOIN player_lines AS p ON p.line_id = o.line_id AND p.player_id = ?
@@ -271,8 +389,9 @@ class Store:
 def repertoire_rows(db, player_id):
     """A player's repertoire with catalog details, plus each line's completed reviews."""
     lines = db.execute(
-        """SELECT p.line_id, f.name AS opening_family, f.family_side, o.name, o.eco, o.moves_uci,
-                  p.learned_at, p.last_reviewed_at, p.next_review_at, p.fsrs_state
+        """SELECT p.line_id, f.family_id, f.name AS opening_family, f.family_side, o.name, o.eco, o.moves_uci,
+                  p.learned_at, p.last_reviewed_at, p.next_review_at, p.fsrs_state,
+                  p.fails_in_row, p.to_relearn
            FROM player_lines AS p
            JOIN opening_lines AS o USING (line_id)
            JOIN opening_families AS f USING (family_id)
@@ -282,12 +401,15 @@ def repertoire_rows(db, player_id):
     ).fetchall()
     reviews = {}
     for row in db.execute(
-        """SELECT line_id, occurred_at, fsrs_rating FROM practice_events
+        """SELECT line_id, occurred_at, fsrs_rating, side FROM practice_events
            WHERE player_id = ? AND event_type = 'session_completed' AND mode = 'repeating'
+             AND fsrs_rating IS NOT NULL   -- a practice replay has no grade and is not a review
            ORDER BY event_id""",
         (player_id,),
     ):
-        reviews.setdefault(row["line_id"], []).append({"at": row["occurred_at"], "grade": row["fsrs_rating"]})
+        reviews.setdefault(row["line_id"], []).append(
+            {"at": row["occurred_at"], "grade": row["fsrs_rating"], "side": row["side"]}
+        )
     return [{**dict(row), "reviews": reviews.get(row["line_id"], [])} for row in lines]
 
 

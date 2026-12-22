@@ -1,0 +1,18 @@
+{
+  "sessions": 123586,
+  "learning_mode": 8007,
+  "repeating_mode": 115579,
+  "clients": 300,
+  "review_status": {
+    "new": 8007,
+    "relearning": 40481,
+    "review": 75098
+  },
+  "grade": {
+    "1": 40860,
+    "2": 13230,
+    "3": 25266,
+    "4": 44230
+  }
+}
+wrote data/retrain-revised-rule/seed-20261121/train in 5.6 s

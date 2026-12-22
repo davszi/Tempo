@@ -1,0 +1,1380 @@
+family,line_id,name,decision,own_moves,plies_from_root,master_games,master_share,online_games,online_share
+Alekhine Defense,993,"Alekhine Defense: Four Pawns Attack, Tartakower Variation",review (rare at master level),11,20,4,0.6503,2923,0.5946
+Alekhine Defense,990,"Alekhine Defense: Four Pawns Attack, Ilyin-Zhenevsky Variation",review (rare at master level),8,14,3,0.5298,2504,0.4707
+Alekhine Defense,991,"Alekhine Defense: Four Pawns Attack, Korchnoi Variation",review (rare at master level),10,18,7,0.6395,1275,0.536
+Alekhine Defense,994,"Alekhine Defense: Four Pawns Attack, Trifunovic Variation",keep,5,8,213,0.5605,,
+Alekhine Defense,988,"Alekhine Defense: Four Pawns Attack, Cambridge Gambit",keep,5,8,17,0.4086,,
+Alekhine Defense,989,"Alekhine Defense: Four Pawns Attack, Fianchetto Variation",keep,5,8,184,0.5503,,
+Alekhine Defense,986,"Alekhine Defense: Exchange Variation, Voronezh Variation",keep,8,14,979,0.801,,
+Alekhine Defense,985,"Alekhine Defense: Exchange Variation, Karpov Variation",keep,10,18,334,0.7927,,
+Alekhine Defense,996,"Alekhine Defense: Modern Variation, Alekhine Gambit",keep,5,8,108,0.5149,,
+Alekhine Defense,1002,"Alekhine Defense: Modern Variation, Larsen-Haakert Variation",extend,7,12,55,0.6073,,
+Alekhine Defense,1005,"Alekhine Defense: Modern Variation, Flohr Variation",keep,5,8,1122,0.6899,,
+Alekhine Defense,1003,"Alekhine Defense: Modern Variation, Schmid Variation",extend,6,10,125,0.5966,,
+Alekhine Defense,1001,"Alekhine Defense: Modern Variation, Larsen Variation",extend,10,18,113,0.7464,,
+Alekhine Defense,1000,"Alekhine Defense: Modern Variation, Keres Variation",keep,6,10,1232,0.75,,
+Alekhine Defense,958,"Alekhine Defense: Hunt Variation, Matsukevich Gambit",keep,6,10,14,0.4793,,
+Alekhine Defense,959,"Alekhine Defense: Hunt Variation, Mikenas Gambit",review (rare at master level),7,12,3,0.4766,5821,0.4453
+Alekhine Defense,960,Alekhine Defense: Kmoch Variation,drop (rare),4,6,28,0.3295,160723,0.3448
+Alekhine Defense,970,"Alekhine Defense: Scandinavian Variation, Myers Gambit",drop (rare),3,4,6,0.1287,871391,0.3089
+Alekhine Defense,971,Alekhine Defense: Spielmann Gambit,extend,5,8,55,0.4732,,
+Amar Opening,3,"Amar Opening: Paris Gambit, Gent Gambit",drop (joke line),6,0,0,,322,
+Amsterdam Attack,4,Amsterdam Attack,drop (rare),4,-1,0,,16755,
+Barnes Opening,9,Barnes Opening: Gedult Gambit,drop (joke line),4,0,0,,4773,
+Benko Gambit,709,Benko Gambit,keep,8,10,1858,0.8008,,
+Benko Gambit,710,Benko Gambit Accepted: King Walk Variation,keep,10,14,944,0.813,,
+Benko Gambit,705,Benko Gambit Accepted: Fianchetto Variation,keep,8,10,1318,0.7737,,
+Benko Gambit,711,Benko Gambit Accepted: Yugoslav,keep,6,6,1118,0.6345,,
+Benko Gambit,701,Benko Gambit: Nescafe Frappe Attack,keep,7,8,364,0.6179,,
+Benoni Defense,739,"Benoni Defense: Four Pawns Attack, Main Line",keep,10,19,37,0.5824,,
+Benoni Defense,738,"Benoni Defense: Four Pawns Attack, Main Line",keep,10,19,107,0.6158,,
+Benoni Defense,736,"Benoni Defense: Four Pawns Attack, Main Line",keep,9,17,624,0.6453,,
+Benoni Defense,751,"Benoni Defense: Classical Variation, Czerniak Defense",keep,10,19,569,0.6724,,
+Benoni Defense,750,"Benoni Defense: Classical Variation, Czerniak Defense, Tal Line",keep,10,19,1008,0.693,,
+Benoni Defense,747,"Benoni Defense: Classical Variation, Argentine Counterattack",keep,10,19,368,0.6572,,
+Benoni Defense,725,"Benoni Defense: King's Pawn Line, with Be3",keep,7,13,494,0.5539,,
+Benoni Defense,714,"Benoni Defense: Modern Variation, Snake Variation",keep,5,9,646,0.4388,,
+Benoni Defense,685,Benoni Defense: King's Indian System,keep,5,9,466,0.4232,,
+Benoni Defense,728,"Benoni Defense: King's Pawn Line, with Bg5",keep,8,15,845,0.6211,,
+Benoni Defense,730,"Benoni Defense: King's Pawn Line, with Nge2",keep,8,15,846,0.6211,,
+Benoni Defense,724,Benoni Defense: King's Pawn Line,keep,8,15,249,0.5725,,
+Benoni Defense,721,"Benoni Defense: Fianchetto Variation, Hastings Defense, Main Line",keep,11,21,1668,0.735,,
+Benoni Defense,720,"Benoni Defense: Fianchetto Variation, Hastings Defense",keep,9,17,452,0.6331,,
+Benoni Defense,492,Benoni Defense: Franco-Sicilian Hybrid,keep,7,13,20,0.4328,,
+Bird Opening,185,Bird Opening: Williams Gambit,drop (rare),4,6,0,0.2042,164205,0.3575
+Bird Opening,186,Bird Opening: Williams-Zilbermints Gambit,drop (rare),4,6,0,0.2042,120137,0.3393
+Bird Opening,183,Bird Opening: Thomas Gambit,review (rare at master level),5,8,2,0.3612,6164,0.3067
+Bird Opening,176,Bird Opening: Siegener Gambit,drop (rare),4,6,0,0.2042,1469,0.1629
+Bird Opening,167,"Bird Opening: From's Gambit, Lipke Variation",review (rare at master level),5,8,1,0.3312,2704,0.2767
+Bird Opening,177,Bird Opening: Swiss Gambit,drop (rare),4,6,0,0.2042,850,0.1487
+Bishop's Opening,1890,"Bishop's Opening: McDonnell Gambit, La Bourdonnais-Denker Gambit",drop (rare),4,5,1,0.0786,26644,0.1065
+Bishop's Opening,1879,Bishop's Opening: Four Pawns Gambit,review (rare at master level),9,15,0,0.4091,20,0.2934
+Bishop's Opening,1883,"Bishop's Opening: Lewis Countergambit, Walker Variation",review (rare at master level),5,7,1,0.1626,252,0.1038
+Bishop's Opening,1894,Bishop's Opening: Pratt Variation,review (rare at master level),7,11,0,0.2956,118,0.2207
+Bishop's Opening,1886,Bishop's Opening: Lopez Gambit,review (rare at master level),5,7,0,0.1473,3888,0.1534
+Bishop's Opening,1888,"Bishop's Opening: Lopez Variation, Lopez Gambit",drop (rare),4,5,0,0.0685,1628,0.0609
+Bishop's Opening,1905,"Bishop's Opening: Urusov Gambit, Panov Variation",keep,6,9,16,0.3313,,
+Bishop's Opening,2286,"Bishop's Opening: Urusov Gambit, Keidansky Gambit",keep,5,7,90,0.3093,,
+Bishop's Opening,1907,Bishop's Opening: Warsaw Gambit,drop (rare),4,5,0,0.0685,320022,0.1751
+Bishop's Opening,1900,Bishop's Opening: Kitchener Folly,drop (joke line),4,5,90,0.1934,405073,0.1835
+Bishop's Opening,1901,Bishop's Opening: Krejcik Gambit,review (rare at master level),5,7,0,0.1473,407,0.1111
+Bishop's Opening,1902,Bishop's Opening: Pachman Gambit,drop (rare),4,5,0,0.0685,829,0.0532
+Bishop's Opening,1885,Bishop's Opening: Lisitsyn Variation,review (rare at master level),8,13,0,0.3565,1790,0.3433
+Bishop's Opening,1956,"Bishop's Opening: Vienna Hybrid, Hromádka Variation",keep,5,7,373,0.3789,,
+Bishop's Opening,1940,"Bishop's Opening: Vienna Hybrid, Spielmann Attack",extend,5,7,127,0.3249,,
+Bishop's Opening,1950,"Bishop's Opening: Boden-Kieseritzky Gambit, Lichtenhein Defense",extend,5,7,52,0.286,,
+Blackmar-Diemer Gambit,2863,"Blackmar-Diemer Gambit Accepted: Bogoljubow Defense, Studier Attack",keep,8,10,28,0.8105,,
+Blackmar-Diemer Gambit,2860,"Blackmar-Diemer Gambit Accepted: Bogoljubow Defense, Kloss Attack",review (rare at master level),8,10,1,0.5808,3185,0.4287
+Blackmar-Diemer Gambit,2862,"Blackmar-Diemer Gambit Accepted: Bogoljubow Defense, Nimzowitsch Attack",review (rare at master level),7,8,2,0.5529,11487,0.4073
+Blackmar-Diemer Gambit,2861,"Blackmar-Diemer Gambit Accepted: Bogoljubow Defense, Mad Dog Attack",drop (joke line),7,8,1,0.507,2308,0.3332
+Blackmar-Diemer Gambit,2877,"Blackmar-Diemer Gambit Accepted: Teichmann Defense, Classical Variation",keep,8,10,12,0.7446,,
+Blackmar-Diemer Gambit,2876,"Blackmar-Diemer Gambit Accepted: Teichmann Defense, Ciesielski Variation",review (rare at master level),8,10,7,0.7055,24412,0.5256
+Blackmar-Diemer Gambit,2878,"Blackmar-Diemer Gambit Accepted: Teichmann Defense, Seidel-Hall Attack",keep,8,10,13,0.7506,,
+Blackmar-Diemer Gambit,2866,"Blackmar-Diemer Gambit Accepted: Euwe Defense, Zilbermints Gambit",review (rare at master level),9,12,1,0.6358,925,0.4454
+Blackmar-Diemer Gambit,2865,"Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit",keep,6,6,11,0.6029,,
+Blackmar-Diemer Gambit,2868,"Blackmar-Diemer Gambit Accepted: Gunderam Defense, Stader Variation",keep,7,8,10,0.6761,,
+Blackmar-Diemer Gambit,2873,Blackmar-Diemer Gambit Accepted: Ryder Gambit,review (rare at master level),5,4,4,0.3635,2578439,0.642
+Blackmar-Diemer Gambit,2888,"Blackmar-Diemer Gambit Declined: Weinsbach Defense, Pfrang Gambit",review (rare at master level),5,4,3,0.3383,732629,0.4687
+Blackmar-Diemer Gambit,2899,Blackmar-Diemer Gambit: Rasa-Studier Gambit,drop (rare),4,2,1,0.0661,472446,0.1764
+Blackmar-Diemer Gambit,2904,"Blackmar-Diemer Gambit: von Popiel Gambit, Zilbermints Variation",review (rare at master level),8,10,0,0.5419,227,0.3292
+Blackmar-Diemer Gambit,2897,"Blackmar-Diemer Gambit: Lemberger Countergambit, Soller Attack",drop (rare),4,2,2,0.0935,48221,0.0564
+Blackmar-Diemer Gambit,2894,"Blackmar-Diemer Gambit: Lemberger Countergambit, Lange Gambit",drop (rare),4,2,8,0.1869,207664,0.117
+Blackmar-Diemer Gambit,2896,"Blackmar-Diemer Gambit: Lemberger Countergambit, Sneiders Attack",drop (rare),4,2,10,0.209,29836,0.0443
+Blackmar-Diemer Gambit,2893,"Blackmar-Diemer Gambit: Lemberger Countergambit, Endgame Variation",drop (rare),4,2,7,0.1748,220556,0.1206
+Blackmar-Diemer Gambit,2895,"Blackmar-Diemer Gambit: Lemberger Countergambit, Rasmussen Attack",drop (rare),4,2,3,0.1145,16475,0.0329
+Blackmar-Diemer Gambit,2902,"Blackmar-Diemer Gambit: Zeller Defense, Soller Attack",review (rare at master level),5,4,2,0.3057,114661,0.2948
+Blumenfeld Countergambit,3537,Blumenfeld Countergambit: Spielmann Variation,keep,6,4,226,0.5599,,
+Blumenfeld Countergambit,3535,Blumenfeld Countergambit Accepted,keep,6,4,612,0.7182,,
+Bogo-Indian Defense,3561,Bogo-Indian Defense: Wade-Smyslov Variation,extend,9,14,98,0.5683,,
+Bogo-Indian Defense,3542,Bogo-Indian Defense: Exchange Variation,extend,10,16,61,0.5921,,
+Bogo-Indian Defense,3548,Bogo-Indian Defense: Retreat Variation,extend,6,8,11345,0.6738,,
+Bogo-Indian Defense,3544,Bogo-Indian Defense: Haiti Variation,drop (rare),4,4,0,0.037,45255,0.1643
+Bogo-Indian Defense,3560,Bogo-Indian Defense: Vitolins Variation,extend,7,10,822,0.5608,,
+Bogo-Indian Defense,3547,Bogo-Indian Defense: Nimzowitsch Variation,extend,10,16,290,0.6527,,
+Bogo-Indian Defense,3545,Bogo-Indian Defense: Monticelli Trap,keep,9,14,56,0.5461,,
+Bogo-Indian Defense,3559,Bogo-Indian Defense: Retreat Variation,keep,10,16,241,0.6452,,
+Bogo-Indian Defense,3557,Bogo-Indian Defense: Retreat Variation,keep,9,14,36,0.5291,,
+Bogo-Indian Defense,3552,Bogo-Indian Defense: Retreat Variation,keep,7,10,1863,0.6086,,
+Caro-Kann Defense,1182,"Caro-Kann Defense: Karpov Variation, Modern Variation, Ivanchuk Defense",keep,5,8,134,0.4314,,
+Caro-Kann Defense,1180,"Caro-Kann Defense: Karpov Variation, Modern Main Line",keep,9,16,1764,0.7717,,
+Caro-Kann Defense,1186,"Caro-Kann Defense: Karpov Variation, Tiviakov-Fischer Attack",keep,6,10,347,0.5614,,
+Caro-Kann Defense,1185,"Caro-Kann Defense: Karpov Variation, Smyslov Variation, Main Line",keep,7,12,1238,0.6872,,
+Caro-Kann Defense,1183,"Caro-Kann Defense: Karpov Variation, Modern Variation, Kasparov Attack",keep,5,8,2293,0.6153,,
+Caro-Kann Defense,1175,"Caro-Kann Defense: Tartakower Variation, Perlis Line",keep,8,14,96,0.604,,
+Caro-Kann Defense,1177,Caro-Kann Defense: Bronstein-Larsen Variation,keep,5,8,1916,0.6016,,
+Caro-Kann Defense,1167,Caro-Kann Defense: Alien Gambit,drop (joke line),5,8,28,0.3548,782696,0.4651
+Caro-Kann Defense,1193,"Caro-Kann Defense: Classical Variation, Lobron System",keep,12,22,2947,0.8477,,
+Caro-Kann Defense,1194,"Caro-Kann Defense: Classical Variation, Seirawan Variation",keep,12,22,172,0.745,,
+Caro-Kann Defense,1191,Caro-Kann Defense: Martian Gambit,drop (joke line),6,10,0,0.2918,61010,0.42
+Caro-Kann Defense,1178,Caro-Kann Defense: Finnish Variation,drop (rare),4,6,88,0.3039,96289,0.2541
+Caro-Kann Defense,1156,"Caro-Kann Defense: Panov-Botvinnik, Herzog Defense",keep,7,12,48,0.5242,,
+Caro-Kann Defense,1153,"Caro-Kann Defense: Panov Attack, Modern Defense, Czerniak Line",keep,6,10,223,0.5371,,
+Caro-Kann Defense,1155,"Caro-Kann Defense: Panov Attack, Modern Defense, Reifir-Spielmann Line",keep,6,10,22,0.4261,,
+Caro-Kann Defense,1152,"Caro-Kann Defense: Panov Attack, Modern Defense, Carlsbad Line",keep,6,10,406,0.5703,,
+Caro-Kann Defense,1158,Caro-Kann Defense: Panov Attack,review (rare at master level),8,14,0,0.4149,74906,0.5461
+Caro-Kann Defense,1159,Caro-Kann Defense: Panov Attack,review (rare at master level),9,16,3,0.518,7802,0.5113
+Caro-Kann Defense,1154,"Caro-Kann Defense: Panov Attack, Modern Defense, Mieses Line",keep,6,10,1469,0.6485,,
+Caro-Kann Defense,1163,"Caro-Kann Defense: Panov Attack, Main Line",keep,6,10,3774,0.7127,,
+Caro-Kann Defense,1162,"Caro-Kann Defense: Panov Attack, Fianchetto Defense, Fianchetto Gambit",keep,6,10,639,0.5967,,
+Caro-Kann Defense,1147,"Caro-Kann Defense: Exchange Variation, Rubinstein Variation",keep,5,8,3118,0.6394,,
+Caro-Kann Defense,1145,Caro-Kann Defense: Exchange Variation,extend,5,8,225,0.4603,,
+Caro-Kann Defense,1129,"Caro-Kann Defense: Advance Variation, Van der Wiel Attack, Dreyev Defense",extend,6,10,49,0.4616,,
+Caro-Kann Defense,1128,"Caro-Kann Defense: Advance Variation, Van der Wiel Attack",keep,6,10,1047,0.6269,,
+Caro-Kann Defense,1130,"Caro-Kann Defense: Advance, Short Variation",extend,5,8,192,0.4513,,
+Caro-Kann Defense,1138,"Caro-Kann Defense: Mieses Attack, Landau Gambit",drop (rare),4,6,0,0.1284,43684,0.2228
+Caro-Kann Defense,1135,"Caro-Kann Defense: Maróczy Variation, Maróczy Gambit",keep,5,8,73,0.3999,,
+Caro-Kann Defense,1141,Caro-Kann Defense: Ulysses Gambit,drop (rare),3,4,7,0.089,2636822,0.2931
+Caro-Kann Defense,1116,"Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line",extend,5,8,3184,0.6411,,
+Caro-Kann Defense,1117,"Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Retreat Line",extend,10,18,142,0.6905,,
+Caro-Kann Defense,1103,Caro-Kann Defense: Hector Gambit,extend,5,8,1355,0.5761,,
+Caro-Kann Defense,1109,Caro-Kann Defense: Scorpion-Horus Gambit,drop (joke line),3,4,35,0.1331,1658770,0.261
+Caro-Kann Defense,1093,"Caro-Kann Defense: Accelerated Panov Attack, Pseudo-Scandinavian",extend,10,18,479,0.7387,,
+Caro-Kann Defense,1094,"Caro-Kann Defense: Accelerated Panov Attack, Van Weersel Attack",extend,9,16,301,0.6909,,
+Caro-Kann Defense,1100,Caro-Kann Defense: Endgame Variation,extend,6,10,150,0.5162,,
+Caro-Kann Defense,1095,Caro-Kann Defense: Apocalypse Attack,extend,8,14,46,0.5731,,
+Caro-Kann Defense,1097,"Caro-Kann Defense: Breyer Variation, Stein Attack",keep,7,12,421,0.6281,,
+Caro-Kann Defense,1105,"Caro-Kann Defense: Hillbilly Attack, Schaeffer Gambit",drop (joke line),3,4,17,0.1111,619266,0.204
+Caro-Kann Defense,1111,"Caro-Kann Defense: Spike Variation, Scorpion-Grob Gambit",drop (joke line),3,4,0,0.046,1658,0.0464
+Catalan Opening,3527,"Catalan Opening: Closed, Zagoryansky Variation",review (rare at master level),9,17,8,0.47,652,0.3821
+Catalan Opening,3524,Catalan Opening: Closed,keep,9,17,3817,0.6756,,
+Catalan Opening,3532,"Catalan Opening: Closed, Main Line",keep,12,23,74,0.6305,,
+Catalan Opening,3533,"Catalan Opening: Closed, Sokolsky Variation",keep,10,19,14,0.5241,,
+Catalan Opening,3526,"Catalan Opening: Closed, Spassky Gambit",keep,10,19,797,0.6484,,
+Catalan Opening,3520,"Catalan Opening: Closed, Botvinnik Variation",keep,8,15,436,0.5549,,
+Catalan Opening,3518,Catalan Opening: Closed,keep,9,17,619,0.6071,,
+Catalan Opening,3509,"Catalan Opening: Open Defense, Alekhine Variation",keep,7,13,54,0.4316,,
+Catalan Opening,3512,"Catalan Opening: Open Defense, Modern Sharp Variation",keep,6,11,2336,0.5217,,
+Catalan Opening,3506,Catalan Opening: Tarrasch Defense,keep,5,9,555,0.3848,,
+Catalan Opening,3511,Catalan Opening: Open Defense,keep,5,9,1410,0.4268,,
+Catalan Opening,3517,Catalan Opening: Closed,keep,8,15,727,0.5741,,
+Center Game,1868,Center Game: Charousek Variation,review (rare at master level),5,5,7,0.3271,258189,0.3198
+Center Game,1870,Center Game: Kupreichik Variation,review (rare at master level),9,13,9,0.6633,1207,0.4269
+Center Game,1869,Center Game: Hall Variation,drop (rare),4,3,79,0.3483,1202244,0.2498
+Center Game,1854,Center Game: Kieseritzky Variation,drop (rare),4,3,2,0.1023,1266963,0.2542
+Center Game,1856,"Center Game: Lanc-Arnold Gambit, Schippler Gambit",review (rare at master level),5,5,1,0.2216,270887,0.3229
+Center Game,1851,"Center Game: Halasz-McDonnell Gambit, Crocodile Variation",review (rare at master level),5,5,0,0.1929,19940,0.1916
+Colle System,495,Colle System: Siroccopteryx Variation,drop (joke line),5,9,0,0.1766,20458,0.2383
+Colle System,187,Colle System: Rhamphorhynchus Variation,drop (joke line),4,7,41,0.2019,81084,0.1926
+Dresden Opening,2297,Dresden Opening: The Goblin,drop (joke line),4,0,0,,4176,
+Dutch Defense,818,"Dutch Defense: Classical Variation, Buenos Aires Variation",keep,7,12,465,0.7086,,
+Dutch Defense,821,"Dutch Defense: Classical Variation, Ilyin-Zhenevsky Variation, Winter Variation",keep,7,12,618,0.7256,,
+Dutch Defense,819,"Dutch Defense: Classical Variation, Huisl Variation",keep,7,12,586,0.7224,,
+Dutch Defense,816,"Dutch Defense: Stonewall Variation, Chekhover Variation",review (rare at master level),8,14,7,0.5516,995,0.4706
+Dutch Defense,814,Dutch Defense: Stonewall Variation,keep,7,12,286,0.6805,,
+Dutch Defense,809,Dutch Defense: Alekhine Variation,keep,6,10,281,0.6289,,
+Dutch Defense,803,Dutch Defense: Classical Variation,extend,8,14,643,0.7618,,
+Dutch Defense,805,"Dutch Defense: Nimzo-Dutch Variation, Alekhine Variation",keep,5,8,69,0.4699,,
+Dutch Defense,797,Dutch Defense: Hort-Antoshin System,keep,5,8,11,0.3735,,
+Dutch Defense,799,Dutch Defense: Leningrad Variation,extend,6,10,3012,0.7973,,
+Dutch Defense,792,Dutch Defense: Krause Variation,drop (rare),4,6,3,0.2166,43736,0.3236
+Dutch Defense,806,"Dutch Defense: Stonewall Variation, Modern Variation",keep,6,10,3397,0.8069,,
+Dutch Defense,801,"Dutch Defense: Leningrad Variation, Matulovic Variation",keep,7,12,1912,0.7972,,
+Dutch Defense,800,"Dutch Defense: Leningrad Variation, Warsaw Variation",keep,7,12,4167,0.8507,,
+Dutch Defense,775,"Dutch Defense: Leningrad, Basman System",review (rare at master level),5,8,7,0.353,290,0.2292
+Dutch Defense,787,"Dutch Defense: Staunton Gambit, Nimzowitsch Variation",drop (rare),4,6,14,0.2801,10475,0.255
+Dutch Defense,785,"Dutch Defense: Staunton Gambit, Chigorin Variation",extend,5,8,24,0.4118,,
+Dutch Defense,784,"Dutch Defense: Staunton Gambit, Alekhine Variation",extend,5,8,24,0.4118,,
+Dutch Defense,762,"Dutch Defense: Krejcik Gambit, Tate Gambit",drop (rare),3,4,24,0.1696,13617,0.1375
+Elephant Gambit,2164,Elephant Gambit: Wasp Variation,drop (joke line),4,0,1,,69232,
+English Defense,501,English Defense: Perrin Variation,extend,6,12,143,0.4364,,
+English Defense,502,English Defense: Poli Gambit,keep,5,10,14,0.293,,
+English Defense,499,English Defense: Hartlaub Gambit Accepted,review (rare at master level),5,10,0,0.21,2824,0.2256
+English Opening,451,"English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with Bc5",keep,6,11,4393,0.5525,,
+English Opening,441,"English Opening: King's English Variation, Four Knights Variation, Fianchetto Line",keep,7,13,26,0.408,,
+English Opening,447,"English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with .. d6",keep,7,13,531,0.5145,,
+English Opening,435,"English Opening: King's English Variation, Four Knights Variation, Korchnoi Line",extend,7,13,253,0.486,,
+English Opening,434,"English Opening: King's English Variation, Four Knights Variation, Flexible Line",extend,5,9,468,0.3776,,
+English Opening,432,"English Opening: King's English Variation, Four Knights Variation",keep,8,15,173,0.5217,,
+English Opening,438,"English Opening: King's English Variation, Four Knights Variation, Quiet Line",keep,7,13,335,0.4966,,
+English Opening,430,"English Opening: Four Knights System, Nimzowitsch Variation",extend,10,19,231,0.6075,,
+English Opening,406,"English Opening: King's English Variation, Adhiban Gambit",extend,10,19,45,0.5574,,
+English Opening,425,"English Opening: King's English Variation, Reversed Closed Sicilian",keep,6,11,77,0.3826,,
+English Opening,445,"English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, Delayed .. Nc6",keep,7,13,343,0.4975,,
+English Opening,414,"English Opening: King's English Variation, Two Knights Variation, Keres Variation",extend,7,13,89,0.4485,,
+English Opening,420,"English Opening: King's English Variation, Hungarian Attack",keep,5,9,989,0.4104,,
+English Opening,427,"English Opening: King's English Variation, Botvinnik System",keep,6,11,708,0.4681,,
+English Opening,417,"English Opening: Closed, Taimanov Variation",keep,6,11,1115,0.4878,,
+English Opening,416,"English Opening: Closed, Taimanov Variation",review (rare at master level),5,9,1,0.1907,1,0.0791
+English Opening,404,"English Opening: King's English Variation, Troger Defense",extend,5,9,410,0.3721,,
+English Opening,422,"English Opening: King's English Variation, Reversed Closed Sicilian",keep,5,9,703,0.3951,,
+English Opening,424,"English Opening: King's English Variation, Reversed Closed Sicilian",keep,6,11,70,0.3793,,
+English Opening,448,"English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with .. d6, Be7",review (rare at master level),6,11,8,0.3114,168847,0.3747
+English Opening,444,"English Opening: King's English Variation, Four Knights Variation, Fianchetto Line",keep,7,13,88,0.4481,,
+English Opening,396,"English Opening: King's English Variation, Kahiko-Hula Gambit",drop (joke line),4,7,0,0.1076,570,0.0948
+English Opening,462,"English Opening: Symmetrical Variation, Anti-Benoni Variation, Geller Variation",keep,6,11,1636,0.5051,,
+English Opening,463,"English Opening: Symmetrical Variation, Anti-Benoni Variation, Spielmann Defense",keep,5,9,2657,0.458,,
+English Opening,457,"English Opening: Symmetrical, Hedgehog, Flexible Formation",keep,10,19,645,0.6412,,
+English Opening,387,"English Opening: Anglo-Indian Defense, Queen's Indian Variation",keep,5,9,196,0.3428,,
+English Opening,388,"English Opening: Anglo-Indian Defense, Zvjaginsev-Krasenkow Attack",extend,5,9,112,0.3221,,
+English Opening,392,"English Opening: Anglo-Indian Defense, Flohr-Mikenas-Carls Variation, Nei Gambit",extend,10,19,287,0.6144,,
+English Opening,391,English Opening: Mikenas-Carls Variation,extend,10,19,37,0.5516,,
+English Opening,344,"English Opening: Agincourt Defense, Tarrasch Defense",keep,6,11,565,0.4586,,
+English Opening,357,"English Opening: Agincourt Defense, Neo-Catalan Declined, Early b3",keep,5,9,1462,0.4286,,
+English Opening,339,"English Opening: Agincourt Defense, Catalan Defense",keep,5,9,26,0.2739,,
+English Opening,337,English Opening: Agincourt Defense,keep,6,11,401,0.4445,,
+English Opening,345,"English Opening: Agincourt Defense, Wimpy System",keep,5,9,1174,0.4182,,
+English Opening,369,"English Opening: Anglo-Indian Defense, Queen's Indian Formation",extend,5,9,6109,0.5024,,
+English Opening,348,English Opening: Romanishin Gambit,extend,6,11,355,0.4396,,
+English Opening,487,"English Opening: Symmetrical Variation, Double Fianchetto",keep,7,13,36,0.4183,,
+English Opening,490,"English Opening: Symmetrical Variation, Mecking Variation",keep,7,13,2006,0.5699,,
+English Opening,488,"English Opening: Symmetrical Variation, Duchamp Variation",keep,7,13,602,0.5195,,
+English Opening,481,"English Opening: Symmetrical Variation, Botvinnik System Reversed, with Nf3",keep,7,13,743,0.528,,
+English Opening,483,"English Opening: Symmetrical Variation, Botvinnik System Reversed, with Nf3",keep,7,13,1035,0.5416,,
+English Opening,475,"English Opening: Symmetrical Variation, Botvinnik System Reversed, with e3",keep,5,9,1766,0.4377,,
+English Opening,468,"English Opening: Symmetrical Variation, Rubinstein Variation",keep,6,11,2721,0.529,,
+English Opening,383,English Opening: Anglo-Indian Defense,keep,5,9,832,0.4025,,
+English Opening,464,English Opening: Symmetrical Variation,keep,5,9,978,0.4098,,
+English Opening,485,"English Opening: Symmetrical Variation, Three Knights, Fianchetto Variation",keep,6,11,2717,0.5289,,
+English Opening,486,"English Opening: Symmetrical Variation, Three Knights, Fianchetto Variation",keep,6,11,1607,0.5043,,
+English Opening,474,"English Opening: Symmetrical Variation, Botvinnik System",keep,5,9,1301,0.4231,,
+English Opening,377,"English Opening: Anglo-Grünfeld Defense, Korchnoi Variation",keep,6,11,595,0.4607,,
+English Opening,380,"English Opening: Anglo-Indian Defense, Anglo-Grünfeld Variation",keep,5,9,1650,0.4344,,
+English Opening,467,"English Opening: Symmetrical Variation, Rubinstein Variation",keep,5,9,1588,0.4325,,
+English Opening,362,"English Opening: Anglo-Indian Defense, Anti-Anti-Grünfeld",extend,8,15,19287,0.7143,,
+English Opening,365,"English Opening: Anglo-Indian Defense, King's Indian Formation, Double Fianchetto",drop (rare),4,7,47,0.2059,3490,0.1229
+English Opening,297,English Opening: Porcupine Variation,drop (rare),4,7,13,0.1714,2018,0.1136
+English Opening,294,"English Opening: King's English Variation, Botvinnik System, Prickly Pawn Pass System",keep,8,15,252,0.5349,,
+English Opening,349,"English Opening: Agincourt Defense, Keres Defense",keep,7,13,115,0.4574,,
+English Opening,354,"English Opening: Agincourt Defense, Neo-Catalan Declined",keep,7,13,573,0.5176,,
+English Opening,460,"English Opening: Symmetrical Variation, Anti-Benoni Variation, Kasparov-Vaganian Gambit",keep,5,9,1120,0.4161,,
+Englund Gambit,517,Englund Gambit: Stockholm Variation,keep (protected: online trap),3,-1,60,,,
+Formation,15,Formation: Hippopotamus Attack,review (rare at master level),7,11,0,0.588,4259,0.5601
+Formation,16,Formation: Shy Attack,review (rare at master level),7,11,0,0.588,1268,0.5017
+Four Knights Game,2426,"Four Knights Game: Spanish Variation, Symmetrical Variation",keep,10,16,561,0.6743,,
+Four Knights Game,2429,"Four Knights Game: Spanish Variation, Symmetrical Variation, Blake Variation",keep,10,16,51,0.5804,,
+Four Knights Game,2428,"Four Knights Game: Spanish Variation, Symmetrical Variation",keep,7,10,367,0.5102,,
+Four Knights Game,2422,"Four Knights Game: Spanish Variation, Janowski Variation",keep,8,12,130,0.5235,,
+Four Knights Game,2418,"Four Knights Game: Spanish Variation, Alatortsev Variation",review (rare at master level),7,10,0,0.2637,54,0.1845
+Four Knights Game,2423,"Four Knights Game: Spanish Variation, Nimzowitsch Variation",keep,6,8,389,0.4343,,
+Four Knights Game,2421,"Four Knights Game: Spanish Variation, Gunsberg Counterattack",keep,7,10,32,0.3997,,
+Four Knights Game,2414,"Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Variation",keep,6,8,20,0.2997,,
+Four Knights Game,2410,"Four Knights Game: Spanish Variation, Rubinstein Variation",keep,6,8,41,0.3278,,
+Four Knights Game,2413,"Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Gambit",keep,6,8,249,0.4108,,
+Four Knights Game,2415,"Four Knights Game: Spanish Variation, Rubinstein Variation, Maróczy Variation",review (rare at master level),9,14,0,0.386,90,0.3102
+Four Knights Game,2411,"Four Knights Game: Spanish Variation, Rubinstein Variation Accepted",keep,5,6,703,0.363,,
+Four Knights Game,2412,"Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation",keep,5,6,464,0.3387,,
+Four Knights Game,2416,"Four Knights Game: Spanish Variation, Spielmann Variation",review (rare at master level),10,16,5,0.502,6799,0.4705
+Four Knights Game,2405,"Four Knights Game: Spanish Variation, Bardeleben Variation",keep,9,14,57,0.5413,,
+Four Knights Game,2399,"Four Knights Game: Scotch Variation, Belgrade Gambit, Modern Defense",keep,6,8,27,0.3112,,
+Four Knights Game,2397,"Four Knights Game: Scotch Variation Accepted, Main Line",keep,9,14,2345,0.7059,,
+Four Knights Game,2402,"Four Knights Game: Scotch Variation, Oxford Gambit",keep,5,6,125,0.2722,,
+Four Knights Game,2401,"Four Knights Game: Scotch Variation, Krause Gambit, Leonhardt Defense",keep,5,6,431,0.3346,,
+Four Knights Game,2391,"Four Knights Game: Halloween Gambit, Plasma Variation",drop (joke line),11,18,1,0.4956,31459,0.557
+Four Knights Game,2390,"Four Knights Game: Halloween Gambit, Oldtimer Variation",review (rare at master level),8,12,0,0.3293,111254,0.4619
+Four Knights Game,2388,"Four Knights Game: Gunsberg Variation, Provincial Opening",keep,5,6,12,0.1842,,
+Four Knights Game,2394,Four Knights Game: Naroditsky Variation,extend,5,6,22,0.2038,,
+Four Knights Game,2386,Four Knights Game: Glek System,keep,7,10,781,0.5502,,
+Four Knights Game,2432,Four Knights Game: Italian Variation,extend,5,6,2001,0.4322,,
+Four Knights Game,2393,"Four Knights Game: Italian Variation, Noa Gambit",keep,5,6,28,0.2121,,
+French Defense,1811,"French Defense: Winawer Variation, Positional Variation",keep,9,16,32,0.5876,,
+French Defense,1810,"French Defense: Winawer Variation, Positional Variation",keep,9,16,659,0.7099,,
+French Defense,1808,"French Defense: Winawer Variation, Positional Variation",keep,9,16,222,0.6632,,
+French Defense,1805,"French Defense: Winawer Variation, Advance Variation, Smyslov Variation",keep,7,12,147,0.5589,,
+French Defense,1798,"French Defense: Winawer Variation, Poisoned Pawn Variation",keep,9,16,51,0.605,,
+French Defense,1800,"French Defense: Winawer Variation, Poisoned Pawn Variation, Main Line",keep,9,16,2664,0.7747,,
+French Defense,1795,"French Defense: Winawer Variation, Eingorn Variation",keep,7,12,705,0.6369,,
+French Defense,1803,"French Defense: Winawer Variation, Warsaw Variation",keep,7,12,3076,0.7201,,
+French Defense,1816,"French Defense: Winawer Variation, Positional Variation",keep,7,12,26,0.4837,,
+French Defense,1791,"French Defense: Winawer Variation, Advance Variation, with Bd3",keep,7,12,10,0.4467,,
+French Defense,1815,"French Defense: Winawer Variation, Positional Variation",keep,7,12,577,0.6263,,
+French Defense,1793,"French Defense: Winawer Variation, Advance Variation, with h4",keep,7,12,582,0.6268,,
+French Defense,1817,"French Defense: Winawer Variation, Positional Variation",keep,8,14,296,0.6384,,
+French Defense,1813,"French Defense: Winawer Variation, Positional Variation",keep,7,12,446,0.613,,
+French Defense,1802,"French Defense: Winawer Variation, Portisch-Hook Variation",keep,6,10,2322,0.6556,,
+French Defense,1794,"French Defense: Winawer Variation, Classical Variation",keep,6,10,1890,0.6422,,
+French Defense,1787,"French Defense: Winawer Variation, Retreat Variation, Armenian Line",keep,6,10,1426,0.6244,,
+French Defense,1781,"French Defense: Winawer Variation, Advance Variation",keep,6,10,101,0.4792,,
+French Defense,1784,"French Defense: Winawer Variation, Bogoljubow Variation, Icelandic Defense",keep,5,8,1257,0.5463,,
+French Defense,1778,"French Defense: Winawer Variation, Petrosian Variation",extend,9,16,211,0.6611,,
+French Defense,1772,"French Defense: Winawer Variation, Fingerslip Variation, Kunin Double Gambit",drop (joke line),5,8,82,0.3884,3666,0.2286
+French Defense,1773,"French Defense: Winawer Variation, Fingerslip Variation, Main Line",drop (joke line),6,10,64,0.4578,14301,0.3518
+French Defense,1774,"French Defense: Winawer Variation, Fingerslip Variation, Schwarz's Line",drop (joke line),4,6,45,0.2564,49007,0.2153
+French Defense,1767,"French Defense: Winawer Variation, Alekhine Gambit, Kan Variation",keep,6,10,679,0.5797,,
+French Defense,1766,"French Defense: Winawer Variation, Alekhine Gambit, Alatortsev Variation",review (rare at master level),8,14,9,0.4975,35,0.3086
+French Defense,1763,"French Defense: McCutcheon Variation, Wolf Gambit",extend,6,10,76,0.4657,,
+French Defense,1776,"French Defense: Winawer Variation, Winckelmann-Reimer Gambit",keep,5,8,670,0.505,,
+French Defense,1770,"French Defense: Winawer Variation, Exchange Variation, Canal Attack",keep,5,8,313,0.4592,,
+French Defense,1775,"French Defense: Winawer Variation, Kondratiyev Variation",keep,5,8,56,0.3703,,
+French Defense,1742,"French Defense: Alekhine-Chatard Attack, Maróczy Variation",keep,6,10,181,0.5079,,
+French Defense,1741,"French Defense: Alekhine-Chatard Attack, Breyer Variation",keep,6,10,226,0.5193,,
+French Defense,1740,"French Defense: Alekhine-Chatard Attack, Albin-Chatard Gambit",keep,7,12,374,0.6041,,
+French Defense,1743,"French Defense: Alekhine-Chatard Attack, Spielmann Variation",keep,6,10,110,0.4833,,
+French Defense,1744,"French Defense: Alekhine-Chatard Attack, Teichmann Variation",keep,6,10,13,0.3903,,
+French Defense,1760,"French Defense: Classical Variation, Stahlberg Variation",keep,10,18,32,0.6234,,
+French Defense,1753,"French Defense: Classical Variation, Tartakower Variation",keep,5,8,157,0.4213,,
+French Defense,1749,"French Defense: Classical Variation, Frankfurt Variation",keep,6,10,49,0.4457,,
+French Defense,1752,"French Defense: Classical Variation, Richter Attack",keep,6,10,22,0.4114,,
+French Defense,1732,"French Defense: McCutcheon Variation, Duras Variation",keep,8,14,686,0.6779,,
+French Defense,1737,"French Defense: McCutcheon Variation, Lasker Variation",keep,8,14,1142,0.7031,,
+French Defense,1738,"French Defense: McCutcheon Variation, Tartakower Variation",keep,6,10,22,0.4114,,
+French Defense,1734,"French Defense: McCutcheon Variation, Grigoriev Variation",keep,8,14,89,0.5859,,
+French Defense,1729,"French Defense: McCutcheon Variation, Bogoljubow Variation",keep,7,12,24,0.4805,,
+French Defense,1747,"French Defense: Classical Variation, Burn Variation, Main Line",keep,7,12,645,0.6322,,
+French Defense,1748,"French Defense: Classical Variation, Burn Variation, Morozevich Line",keep,6,10,2662,0.6646,,
+French Defense,1723,"French Defense: Steinitz Variation, Brodsky-Jones Variation",review (rare at master level),9,16,1,0.4732,87,0.3784
+French Defense,1722,"French Defense: Steinitz Variation, Bradford Attack Variation",keep,6,10,33,0.4284,,
+French Defense,1721,"French Defense: Steinitz Variation, Boleslavsky Variation",keep,6,10,13891,0.784,,
+French Defense,1705,"French Defense: Rubinstein Variation, Capablanca Line",keep,6,10,3099,0.6748,,
+French Defense,1707,"French Defense: Rubinstein Variation, Fort Knox Variation",keep,5,8,2891,0.6063,,
+French Defense,1709,"French Defense: Rubinstein Variation, Maric Variation",extend,6,10,66,0.4592,,
+French Defense,1706,"French Defense: Rubinstein Variation, Ellis Gambit",drop (rare),4,6,1,0.136,87719,0.2372
+French Defense,1717,French Defense: Steinitz Variation,keep,5,8,55,0.3695,,
+French Defense,1690,"French Defense: Tarrasch Variation, Chistyakov Defense, Modern Line",keep,10,18,2091,0.7863,,
+French Defense,1691,"French Defense: Tarrasch Variation, Eliskases Variation",keep,6,10,466,0.5583,,
+French Defense,1699,"French Defense: Tarrasch Variation, Open System, Main Line",keep,8,14,1490,0.7166,,
+French Defense,1697,"French Defense: Tarrasch Variation, Open System, Advance Line",keep,5,8,97,0.3966,,
+French Defense,1694,"French Defense: Tarrasch Variation, Open System, Shaposhnikov Gambit",drop (rare),4,6,1,0.136,3020,0.1353
+French Defense,1678,"French Defense: Tarrasch Variation, Guimard Defense, Thunderbunny Variation",drop (joke line),5,8,1,0.2239,13651,0.2694
+French Defense,1682,"French Defense: Tarrasch Variation, Guimard Defense, Main Line",extend,10,18,161,0.6819,,
+French Defense,1683,"French Defense: Tarrasch Variation, Botvinnik Variation",keep,6,10,640,0.5763,,
+French Defense,1688,"French Defense: Tarrasch Variation, Leningrad Variation",keep,8,14,242,0.6293,,
+French Defense,1668,"French Defense: Advance Variation, Milner-Barry Gambit, Sørensen Variation",keep,8,14,403,0.6527,,
+French Defense,1666,"French Defense: Advance Variation, Milner-Barry Gambit, Hector Variation",keep,7,12,484,0.6172,,
+French Defense,1662,"French Defense: Advance Variation, Lputian Variation",keep,6,10,1536,0.629,,
+French Defense,1658,"French Defense: Advance Variation, Euwe Variation",keep,5,8,5664,0.6595,,
+French Defense,1675,"French Defense: Advance Variation, Wade Variation",keep,5,8,1827,0.5725,,
+French Defense,1670,"French Defense: Advance Variation, Nimzowitsch Gambit",drop (rare),4,6,65,0.2726,282160,0.2882
+French Defense,1673,"French Defense: Advance Variation, Ruisdonk Gambit",extend,5,8,274,0.4516,,
+French Defense,1619,French Defense: Hoffmann Gambit,drop (rare),4,6,1,0.136,81,0.074
+French Defense,1651,"French Defense: Exchange Variation, Bogoljubow Variation",review (rare at master level),5,8,0,0.2053,53572,0.3196
+French Defense,1612,French Defense: Carlson Gambit,drop (rare),3,4,6,0.0785,2438588,0.2653
+French Defense,1640,"French Defense: St. George Defense, St. George Gambit",drop (rare),4,6,12,0.2057,33288,0.2018
+French Defense,1642,"French Defense: St. George Defense, Traditional Line",keep,6,10,103,0.4801,,
+French Defense,1631,French Defense: Orthoschnapp Gambit,extend,6,10,78,0.4669,,
+French Defense,1635,French Defense: Reversed Philidor Formation,extend,5,8,275,0.4518,,
+French Defense,1646,French Defense: Wing Gambit,extend,7,12,106,0.5438,,
+Grob Opening,28,"Grob Opening: Grob Gambit, Richter-Grob Gambit",drop (joke line),4,5,0,0.3299,12713,0.2733
+Grob Opening,26,"Grob Opening: Grob Gambit, Fritz Gambit, Romford Countergambit",drop (joke line),5,7,2,0.552,18718,0.4184
+Grob Opening,27,"Grob Opening: Grob Gambit, Keres Gambit",drop (joke line),4,5,0,0.3299,298,0.129
+Grob Opening,37,"Grob Opening: Zilbermints Gambit, Zilbermints-Hartlaub Gambit",drop (joke line),4,5,0,0.3299,835,0.1585
+Grob Opening,30,"Grob Opening: Keene Defense, Main Line",drop (joke line),6,9,12,0.7687,4659,0.4351
+Grünfeld Defense,3498,"Grünfeld Defense: Russian Variation, Yugoslav Variation",keep,9,17,38,0.5473,,
+Grünfeld Defense,3495,"Grünfeld Defense: Russian Variation, Keres Variation",keep,10,19,34,0.5798,,
+Grünfeld Defense,3491,"Grünfeld Defense: Russian Variation, Hungarian Variation",keep,7,13,2498,0.6274,,
+Grünfeld Defense,3492,"Grünfeld Defense: Russian Variation, Levenfish Variation",keep,7,13,20,0.4328,,
+Grünfeld Defense,3493,"Grünfeld Defense: Russian Variation, Prins Variation",keep,7,13,833,0.5766,,
+Grünfeld Defense,3490,"Grünfeld Defense: Russian Variation, Byrne Variation",keep,7,13,796,0.5746,,
+Grünfeld Defense,3494,"Grünfeld Defense: Russian Variation, Szabo Variation",keep,7,13,203,0.5172,,
+Grünfeld Defense,3478,"Grünfeld Defense: Three Knights Variation, Hungarian Variation",keep,5,9,1767,0.4907,,
+Grünfeld Defense,3485,Grünfeld Defense: Botvinnik Variation,keep,6,11,309,0.4767,,
+Grünfeld Defense,3467,"Grünfeld Defense: Exchange Variation, Simagin's Lesser Variation",keep,8,15,124,0.5465,,
+Grünfeld Defense,3466,"Grünfeld Defense: Exchange Variation, Simagin's Improved Variation",keep,8,15,390,0.5899,,
+Grünfeld Defense,3465,"Grünfeld Defense: Exchange Variation, Larsen Variation",keep,9,17,67,0.5659,,
+Grünfeld Defense,3470,"Grünfeld Defense: Exchange Variation, Spassky Variation",keep,10,19,266,0.6461,,
+Grünfeld Defense,3472,"Grünfeld Defense: Exchange Variation, Spassky Variation",keep,13,25,592,0.7408,,
+Grünfeld Defense,3461,"Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Pawn Grab Line",keep,10,19,188,0.6344,,
+Grünfeld Defense,3454,"Grünfeld Defense: Brinckmann Attack, Reshevsky Gambit",keep,7,13,93,0.4871,,
+Grünfeld Defense,3452,"Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit, Botvinnik Variation",keep,7,13,167,0.5095,,
+Grünfeld Defense,3455,"Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit Accepted",keep,7,13,308,0.5341,,
+Grünfeld Defense,3444,Grünfeld Defense: Lundin Variation,review (rare at master level),6,11,2,0.3015,1780,0.2809
+Grünfeld Defense,3486,Grünfeld Defense: Pachman Variation,review (rare at master level),7,13,4,0.3824,4890,0.3691
+Grünfeld Defense,3446,"Grünfeld Defense: Lutikov Variation, Murrey Attack",review (rare at master level),5,9,9,0.2729,3197,0.2261
+Grünfeld Defense,3739,Grünfeld Defense: Counterthrust Variation,extend,10,19,248,0.6437,,
+Grünfeld Defense,687,"Grünfeld Defense: Three Knights Variation, Burille Variation, Reversed Tarrasch",keep,8,15,865,0.6221,,
+Grünfeld Defense,3479,Grünfeld Defense: Flohr Defense,keep,7,13,83,0.4828,,
+Grünfeld Defense,3482,Grünfeld Defense: Smyslov Defense,keep,7,13,687,0.5681,,
+Hungarian Opening,40,Hungarian Opening: Burk Gambit,review (rare at master level),5,8,0,0.2647,291,0.1945
+Hungarian Opening,49,"Hungarian Opening: Reversed Brooklyn Defense, Brooklyn Benko Gambit",drop (rare),4,6,0,0.1699,7,0.0606
+Hungarian Opening,47,Hungarian Opening: Paris Gambit,review (rare at master level),5,8,0,0.2647,1058,0.2286
+Hungarian Opening,39,Hungarian Opening: Asten Gambit,review (rare at master level),5,8,0,0.2647,809,0.221
+Hungarian Opening,56,Hungarian Opening: Winterberg Gambit,drop (rare),4,6,0,0.1699,4551,0.1782
+Indian Defense,667,"Indian Defense: Budapest Gambit Accepted, Main Line, Alekhine Variation, Tartakower Defense",drop (rare),4,6,1,0.1074,41391,0.2177
+Indian Defense,666,"Indian Defense: Budapest Gambit Accepted, Main Line, Alekhine Variation, Abonyi Variation",extend,6,10,39,0.3783,,
+Indian Defense,661,"Indian Defense: Budapest Gambit Accepted, Fajarowicz Defense, Bonsdorf Variation",extend,6,10,26,0.3633,,
+Indian Defense,592,"Indian Defense: Gibbins-Weidenhagen Gambit, Stummer Gambit",drop (rare),4,6,8,0.152,6042,0.1579
+Indian Defense,590,"Indian Defense: Gibbins-Weidenhagen Gambit, Maltese Falcon",drop (rare),3,4,0,0.0296,8524,0.0684
+Indian Defense,596,"Indian Defense: Omega Gambit, Arafat Gambit",drop (rare),3,4,1,0.0352,460879,0.1855
+Indian Defense,635,"Indian Defense: Colle System, King's Indian Variation",drop (rare),4,6,28,0.1872,2100259,0.4188
+Italian Game,2558,"Italian Game: Giuoco Piano, Therkatz-Herzog Variation",keep,14,23,19,0.6605,,
+Italian Game,2546,"Italian Game: Classical Variation, Greco Gambit, Moeller-Bayonet Attack",review (rare at master level),12,19,7,0.5742,2603,0.516
+Italian Game,2557,"Italian Game: Giuoco Piano, Steinitz Variation",review (rare at master level),10,15,3,0.4681,10307,0.4741
+Italian Game,2550,"Italian Game: Giuoco Piano, Aitken Variation",review (rare at master level),10,15,1,0.435,133451,0.5623
+Italian Game,2551,"Italian Game: Giuoco Piano, Bernstein Variation",review (rare at master level),10,15,1,0.435,171231,0.5717
+Italian Game,2555,"Italian Game: Giuoco Piano, Krause Variation",review (rare at master level),12,19,1,0.5183,307,0.4611
+Italian Game,2552,"Italian Game: Giuoco Piano, Cracow Variation",review (rare at master level),7,9,9,0.3188,33430,0.3285
+Italian Game,2540,"Italian Game: Classical Variation, Greco Gambit, Anderssen Variation",keep,8,11,1667,0.6309,,
+Italian Game,2515,"Italian Game: Classical Variation, Ghulam-Kassim Variation",review (rare at master level),9,13,1,0.3827,9815,0.421
+Italian Game,2541,"Italian Game: Classical Variation, Greco Gambit, Dubov Italian",keep,6,7,225,0.3643,,
+Italian Game,2577,"Italian Game: Scotch Gambit, Walbrodt-Baird Gambit",keep,6,7,135,0.3386,,
+Italian Game,2518,"Italian Game: Classical Variation, Giuoco Pianissimo",keep,7,9,1183,0.5482,,
+Italian Game,2533,"Italian Game: Classical Variation, Giuoco Pianissimo, Albin Variation",keep,6,7,367,0.3906,,
+Italian Game,2505,Italian Game: Bird's Attack,keep,5,5,375,0.2694,,
+Italian Game,2511,"Italian Game: Classical Variation, Mestel Variation",keep,6,7,28,0.2705,,
+Italian Game,2509,"Italian Game: Classical Variation, Eisinger Variation",review (rare at master level),7,9,4,0.2913,1023,0.223
+Italian Game,2512,"Italian Game: Classical Variation, Tarrasch Variation",keep,9,13,17,0.4759,,
+Italian Game,2510,"Italian Game: Classical Variation, La Bourdonnais Variation",keep,6,7,105,0.3267,,
+Italian Game,2488,"Italian Game: Evans Gambit, Compromised Defense, Main Line",review (rare at master level),11,17,6,0.5331,6425,0.5034
+Italian Game,2489,"Italian Game: Evans Gambit, Compromised Defense, Potter Variation",review (rare at master level),11,17,0,0.4606,100,0.394
+Italian Game,2504,"Italian Game: Evans Gambit, Waller Attack",keep,8,11,12,0.4029,,
+Italian Game,2502,"Italian Game: Evans Gambit, Sokolsky Variation",review (rare at master level),7,9,0,0.2312,648,0.2119
+Italian Game,2495,"Italian Game: Evans Gambit, Levenfish Variation",review (rare at master level),11,17,0,0.4606,49,0.3779
+Italian Game,2484,"Italian Game: Evans Gambit, Alapin-Steinitz Variation",keep,7,9,33,0.3683,,
+Italian Game,2499,"Italian Game: Evans Gambit, Richardson Attack",review (rare at master level),8,11,4,0.3646,489,0.2739
+Italian Game,2480,"Italian Game: Evans Gambit, Steinitz Variation",review (rare at master level),11,17,0,0.4606,3,0.3206
+Italian Game,2478,"Italian Game: Evans Gambit, Mortimer-Evans Gambit",review (rare at master level),13,21,0,0.5339,1,0.3779
+Italian Game,2479,"Italian Game: Evans Gambit, Paulsen Variation",review (rare at master level),10,15,1,0.435,181,0.3621
+Italian Game,2472,"Italian Game: Evans Gambit, Harding Variation",review (rare at master level),8,11,0,0.3018,503514,0.5146
+Italian Game,2467,"Italian Game: Evans Gambit, Anderssen Variation, Cordel Line",keep,6,7,420,0.3982,,
+Italian Game,2465,"Italian Game: Evans Gambit Declined, Vasquez Variation",review (rare at master level),8,11,0,0.3018,14,0.1983
+Italian Game,2460,"Italian Game: Evans Gambit Declined, Hicken Variation",review (rare at master level),9,13,0,0.3629,13,0.2529
+Italian Game,2463,"Italian Game: Evans Gambit Declined, Pavlov Variation",review (rare at master level),12,19,1,0.5183,14,0.3919
+Italian Game,2464,"Italian Game: Evans Gambit Declined, Showalter Variation",keep,6,7,78,0.3131,,
+Italian Game,2459,"Italian Game: Evans Gambit Declined, Cordel Variation",review (rare at master level),5,5,1,0.0823,21879,0.1238
+Italian Game,2535,"Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5",keep,7,9,466,0.4943,,
+Italian Game,2534,"Italian Game: Classical Variation, Giuoco Pianissimo, Main Line",keep,9,13,690,0.6328,,
+Italian Game,2526,"Italian Game: Classical Variation, Giuoco Pianissimo",keep,7,9,2301,0.5903,,
+Italian Game,2529,"Italian Game: Classical Variation, Giuoco Pianissimo",keep,7,9,379,0.4831,,
+Italian Game,2531,"Italian Game: Classical Variation, Giuoco Pianissimo",keep,7,9,239,0.459,,
+Italian Game,2530,"Italian Game: Classical Variation, Giuoco Pianissimo",keep,7,9,611,0.5094,,
+Italian Game,2536,"Italian Game: Classical Variation, Giuoco Pianissimo, with a5",keep,6,7,349,0.3878,,
+Italian Game,2532,"Italian Game: Classical Variation, Giuoco Pianissimo",keep,6,7,2497,0.5137,,
+Italian Game,2519,"Italian Game: Classical Variation, Giuoco Pianissimo",keep,6,7,313,0.3818,,
+Italian Game,2554,"Italian Game: Giuoco Piano, Holzhausen Attack",review (rare at master level),10,15,2,0.4556,9342,0.471
+Italian Game,2556,"Italian Game: Giuoco Piano, Rosentreter Variation",keep,9,13,10,0.4569,,
+Italian Game,2436,"Italian Game: Classical Variation, Albin Gambit",keep,5,5,53,0.1821,,
+Italian Game,2441,Italian Game: Giuoco Pianissimo,keep,6,7,132,0.3375,,
+Italian Game,2439,Italian Game: Giuoco Pianissimo,keep,6,7,103,0.3258,,
+Italian Game,2443,"Italian Game: Giuoco Pianissimo, Dubois Variation",review (rare at master level),5,5,0,0.0717,130684,0.177
+Italian Game,2442,"Italian Game: Giuoco Pianissimo, Canal Variation",keep,6,7,457,0.4031,,
+Italian Game,2450,Italian Game: Jerome Gambit,keep (protected: online trap),4,3,0,0.0124,,
+Italian Game,2452,Italian Game: Rosentreter Gambit,extend,5,5,27,0.1592,,
+Italian Game,2588,"Italian Game: Two Knights Defense, Yurdansky Attack",review (rare at master level),13,21,2,0.5703,714,0.5167
+Italian Game,2567,"Italian Game: Scotch Gambit, Anderssen Attack, Main Line",keep,11,17,41,0.5969,,
+Italian Game,2568,"Italian Game: Scotch Gambit, Canal Variation",keep,7,9,44,0.3803,,
+Italian Game,2576,"Italian Game: Scotch Gambit, Nakhmanson Gambit",review (rare at master level),6,7,7,0.2219,176163,0.303
+Italian Game,2574,"Italian Game: Scotch Gambit, Max Lange Attack, Long Variation",keep,11,17,50,0.6039,,
+Italian Game,2582,"Italian Game: Two Knights Defense, Max Lange Attack, Berger Variation",review (rare at master level),13,21,4,0.5895,2674,0.5502
+Italian Game,2573,"Italian Game: Scotch Gambit, Max Lange Attack Accepted",keep,9,13,16,0.4737,,
+Italian Game,2583,"Italian Game: Two Knights Defense, Max Lange Attack, Krause Variation",review (rare at master level),7,9,1,0.2498,118281,0.378
+Italian Game,2580,"Italian Game: Two Knights Defense, Keidansky Variation",review (rare at master level),9,13,1,0.3827,26534,0.4545
+Italian Game,2587,"Italian Game: Two Knights Defense, Perreux Variation",keep,5,5,121,0.2148,,
+Italian Game,2616,"Italian Game: Two Knights Defense, Knorre Variation",review (rare at master level),12,19,2,0.5376,619,0.4784
+Italian Game,2619,"Italian Game: Two Knights Defense, Steinitz Variation",keep,9,13,371,0.6033,,
+Italian Game,2610,"Italian Game: Two Knights Defense, Paoli Variation",keep,9,13,15,0.4714,,
+Italian Game,2615,"Italian Game: Two Knights Defense, Polerio Defense, Yankovich Variation",keep,10,15,22,0.5346,,
+Italian Game,2597,"Italian Game: Two Knights Defense, Pincus Variation",keep,6,7,10,0.2335,,
+Italian Game,2589,"Italian Game: Two Knights Defense, Fegatello Attack, Leonhardt Variation",review (rare at master level),11,17,0,0.4606,18344,0.5354
+Italian Game,2605,"Italian Game: Two Knights Defense, Ulvestad Variation, Kurkin Gambit",keep,7,9,23,0.3539,,
+Italian Game,2592,"Italian Game: Two Knights Defense, Fritz, Gruber Variation",keep,8,11,60,0.4663,,
+Italian Game,2603,"Italian Game: Two Knights Defense, Traxler Variation, Trencianske-Teplice Gambit",review (rare at master level),6,7,1,0.168,5896,0.1865
+Italian Game,2601,"Italian Game: Two Knights Defense, Traxler Counterattack, King March Line",review (rare at master level),7,9,1,0.2498,366441,0.4286
+Italian Game,2561,Italian Game: Two Knights Defense,keep,5,5,174,0.231,,
+Italian Game,2564,"Italian Game: Two Knights Defense, Modern Bishop's Opening",keep,5,5,1577,0.359,,
+Italian Game,2449,"Italian Game: Hungarian Defense, Tartakower Variation",keep,6,7,27,0.2691,,
+King's Indian Attack,249,"King's Indian Attack, with Bf5",keep,6,11,699,0.4675,,
+King's Indian Attack,250,"King's Indian Attack, with Bf5",keep,6,11,195,0.4163,,
+King's Indian Attack,248,"King's Indian Attack, with Bf5",keep,6,11,376,0.4419,,
+King's Indian Attack,252,"King's Indian Attack, with e6",extend,5,9,10302,0.5324,,
+King's Indian Attack,222,King's Indian Attack: Wahls Defense,keep,5,9,1640,0.4341,,
+King's Indian Attack,266,King's Indian Attack: Sicilian Variation,keep,5,9,807,0.4012,,
+King's Indian Attack,257,King's Indian Attack: Keres Variation,keep,8,15,43,0.4755,,
+King's Indian Attack,259,King's Indian Attack: Pachman System,keep,5,9,1237,0.4207,,
+King's Indian Attack,262,King's Indian Attack: Yugoslav Variation,keep,5,9,96,0.3167,,
+King's Indian Attack,264,King's Indian Attack: Sicilian Variation,keep,8,15,2171,0.6175,,
+King's Indian Defense,3833,"King's Indian Defense: Sämisch Variation, Closed Variation",keep,7,12,696,0.5656,,
+King's Indian Defense,3832,"King's Indian Defense: Sämisch Variation, Orthodox Variation, Bronstein Variation",keep,12,22,35,0.6397,,
+King's Indian Defense,3834,"King's Indian Defense: Sämisch Variation, Closed Variation, Main Line",keep,8,14,90,0.5301,,
+King's Indian Defense,3827,"King's Indian Defense: Sämisch Variation, Panno Main Line",keep,8,14,1933,0.66,,
+King's Indian Defense,3825,"King's Indian Defense: Sämisch Variation, Ruban Variation",keep,7,12,185,0.5064,,
+King's Indian Defense,3823,"King's Indian Defense: Sämisch Variation, Double Fianchetto",keep,6,10,519,0.49,,
+King's Indian Defense,3822,"King's Indian Defense: Sämisch Variation, Sämisch Gambit Accepted",keep,8,14,693,0.6133,,
+King's Indian Defense,3819,"King's Indian Defense: Sämisch Variation, Byrne Defense",keep,7,12,159,0.5001,,
+King's Indian Defense,3816,King's Indian Defense: Steiner Attack,keep,8,14,845,0.6221,,
+King's Indian Defense,3817,King's Indian Defense: Steiner Attack,keep,8,14,93,0.5314,,
+King's Indian Defense,3815,King's Indian Defense: Steiner Attack,keep,7,12,414,0.5416,,
+King's Indian Defense,3862,"King's Indian Defense: Orthodox Variation, Classical System, Kozul Gambit",keep,13,24,751,0.7544,,
+King's Indian Defense,3864,"King's Indian Defense: Orthodox Variation, Classical System, Benko Attack",keep,10,18,1204,0.705,,
+King's Indian Defense,3857,"King's Indian Defense: Orthodox Variation, Bayonet Attack, Sokolov's Line",keep,9,16,4862,0.7364,,
+King's Indian Defense,3852,"King's Indian Defense: Orthodox Variation, Ukrainian Defense",keep,7,12,74,0.4692,,
+King's Indian Defense,3849,"King's Indian Defense: Orthodox Variation, Glek Defense",keep,7,12,5604,0.6729,,
+King's Indian Defense,3854,"King's Indian Defense: Orthodox Variation, Positional Defense, Main Line",keep,9,16,361,0.626,,
+King's Indian Defense,3848,"King's Indian Defense: Orthodox Variation, Donner Defense",keep,7,12,720,0.5672,,
+King's Indian Defense,3844,"King's Indian Defense: Petrosian Variation, Stein Defense",keep,7,12,3770,0.6511,,
+King's Indian Defense,3845,"King's Indian Defense: Petrosian Variation, Keres Defense",keep,10,18,145,0.6268,,
+King's Indian Defense,3838,King's Indian Defense: Kazakh Variation,keep,6,10,3307,0.5897,,
+King's Indian Defense,3797,"King's Indian Defense: Averbakh Variation, Spanish Defense",keep,6,10,164,0.4367,,
+King's Indian Defense,3795,"King's Indian Defense: Averbakh Variation, Modern Defense, Burgess Line",keep,7,12,102,0.4819,,
+King's Indian Defense,3796,"King's Indian Defense: Averbakh Variation, Nc6 Defense",keep,6,10,81,0.407,,
+King's Indian Defense,3793,"King's Indian Defense: Averbakh Variation, Geller Defense",keep,6,10,678,0.5033,,
+King's Indian Defense,3803,"King's Indian Defense: Averbakh Variation, Main Line",keep,7,12,469,0.5473,,
+King's Indian Defense,3792,"King's Indian Defense: Averbakh Variation, Flexible Defense",keep,6,10,1046,0.5256,,
+King's Indian Defense,3808,"King's Indian Defense: Four Pawns Attack, Florentine Gambit",keep,8,14,1759,0.6555,,
+King's Indian Defense,3812,"King's Indian Defense: Four Pawns Attack, Exchange Variation",keep,8,14,112,0.5385,,
+King's Indian Defense,3810,King's Indian Defense: Six Pawns Attack,review (rare at master level),9,16,1,0.4332,371,0.4204
+King's Indian Defense,3806,"King's Indian Defense: Four Pawns Attack, Modern Defense",keep,5,8,12,0.256,,
+King's Indian Defense,3790,King's Indian Defense: Pomar System,keep,6,10,121,0.4236,,
+King's Indian Defense,3787,King's Indian Defense: Karpov System,keep,5,8,6000,0.5568,,
+King's Indian Defense,3762,"King's Indian Defense: Fianchetto Variation, Larsen Defense",keep,7,12,1739,0.6104,,
+King's Indian Defense,3754,"King's Indian Defense: Fianchetto Variation, Benjamin Defense",keep,7,12,678,0.5643,,
+King's Indian Defense,3761,"King's Indian Defense: Fianchetto Variation, Kavalek Defense",keep,7,12,2817,0.6354,,
+King's Indian Defense,3774,"King's Indian Defense: Fianchetto Variation, Yugoslav Variation, Rare Line",keep,6,10,1383,0.5405,,
+King's Indian Defense,3756,"King's Indian Defense: Semi-Classical Variation, Exchange Variation",keep,8,14,16,0.4686,,
+King's Indian Defense,3750,"King's Indian Defense: Semi-Classical Variation, Benoni Variation",keep,6,10,44,0.3829,,
+King's Indian Defense,3751,"King's Indian Defense: Semi-Classical Variation, Hollywood Variation",drop (joke line),6,10,31,0.3697,495505,0.5134
+King's Indian Defense,3768,"King's Indian Defense: Fianchetto Variation, Panno Variation, Donner Line",keep,13,24,245,0.72,,
+King's Indian Defense,3767,"King's Indian Defense: Fianchetto Variation, Panno Variation, Blockade Line",keep,10,18,52,0.5921,,
+King's Indian Defense,3769,"King's Indian Defense: Fianchetto Variation, Panno Variation, Korchnoi Line",keep,9,16,203,0.6038,,
+King's Indian Defense,3764,"King's Indian Defense: Fianchetto Variation, Simagin Variation",keep,7,12,829,0.5739,,
+King's Indian Defense,3765,"King's Indian Defense: Fianchetto Variation, Uhlmann-Szabo System",keep,7,12,2266,0.624,,
+King's Indian Defense,3763,"King's Indian Defense: Fianchetto Variation, Lesser Simagin (Spassky)",keep,7,12,1690,0.609,,
+King's Indian Defense,3781,"King's Indian Defense: Fianchetto Variation, Long Variation",keep,11,20,793,0.715,,
+King's Indian Defense,3782,"King's Indian Defense: Fianchetto Variation, Classical Main Line",keep,8,14,4236,0.698,,
+King's Indian Defense,3771,"King's Indian Defense: Fianchetto Variation, Hungarian Variation",keep,7,12,167,0.5021,,
+King's Indian Defense,3776,"King's Indian Defense: Fianchetto Variation, Yugoslav Variation, Exchange Line",keep,8,14,1161,0.6364,,
+King's Indian Defense,3772,"King's Indian Defense: Fianchetto Variation, Pterodactyl Variation",keep,5,8,369,0.3929,,
+King's Pawn Game,2307,"King's Pawn Game: Tayler Opening, Inverted Hanham",keep,5,7,377,0.3795,,
+King's Pawn Game,2306,"King's Pawn Game: Tayler Opening, Basman Gambit",review (rare at master level),5,7,4,0.1982,6059,0.1634
+King's Pawn Game,2303,King's Pawn Game: Schulze-Müller Gambit,drop (rare),4,5,1,0.0786,371777,0.1804
+King's Pawn Game,2171,"King's Pawn Game: Damiano Defense, Damiano Gambit, Chigorin Gambit",drop (rare),4,5,3,0.098,56083,0.1236
+King's Pawn Game,2170,"King's Pawn Game: Damiano Defense, Damiano Gambit",review (rare at master level),6,9,1,0.2435,315387,0.3792
+King's Pawn Game,2174,King's Pawn Game: La Bourdonnais Gambit,drop (rare),4,5,0,0.0685,61078,0.1257
+King's Pawn Game,1840,"King's Pawn Game: Wayward Queen Attack, Mellon Gambit",drop (joke line),6,9,0,0.2254,2051,0.2167
+King's Pawn Game,1841,King's Pawn Game: Weber Gambit,drop (rare),4,5,0,0.0685,143482,0.1491
+King's Pawn Opening,1844,King's Pawn Opening: Van Hooydoon Gambit,review (rare at master level),6,-1,0,,40300,
+Kádas Opening,61,Kádas Opening: Kádas Gambit,drop (joke line),4,0,3,,1966,
+Latvian Gambit,2196,"Latvian Gambit: Mayet Attack, Poisoned Pawn Variation",review (rare at master level),5,7,0,0.149,15627,0.201
+Latvian Gambit,2186,Latvian Gambit: Behting Variation,review (rare at master level),7,11,0,0.2977,5186,0.3258
+Latvian Gambit,2197,"Latvian Gambit: Mayet Attack, Polerio-Svedenborg Variation",drop (rare),4,5,5,0.1102,167244,0.1699
+Latvian Gambit,2180,Latvian Gambit Accepted: Bronstein Gambit,review (rare at master level),6,9,1,0.2456,4048,0.247
+Latvian Gambit,2181,Latvian Gambit Accepted: Foltys Variation,keep (protected: online trap),4,5,40,0.1671,,
+Latvian Gambit,2188,Latvian Gambit: Corkscrew Gambit,review (rare at master level),6,9,0,0.2274,40950,0.3195
+Latvian Gambit,2308,Latvian Gambit: Clam Gambit,extend,5,7,39,0.2776,,
+Lion Defense,1059,"Lion Defense: Anti-Philidor, Lion's Cave, Lion Claw Gambit",drop (joke line),7,8,15,0.5202,9618,0.475
+London System,639,"London System, with Bd3",keep,5,6,14,0.2139,,
+London System,641,"London System, with Be2",keep,5,6,409,0.3754,,
+London System,642,"London System, with Be2",keep,6,8,16,0.3198,,
+London System,2939,London System: Poisoned Pawn Variation,keep,5,6,142,0.3147,,
+Marienbad System,631,Marienbad System: Berg Variation,keep,5,2,105,0.5574,,
+Mexican Defense,655,Mexican Defense: Horsefly Gambit,drop (joke line),3,-1,48,,268965,
+Mikenas Defense,526,Mikenas Defense: Pozarek Gambit,drop (rare),4,0,1,,50514,
+Modern Defense,1011,Modern Defense: Anti-Modern,extend,5,10,557,0.4236,,
+Modern Defense,1017,Modern Defense: Gurgenidze Defense,keep,5,10,736,0.4355,,
+Modern Defense,1032,"Modern Defense: Two Knights Variation, Suttles Variation, Tal Gambit",review (rare at master level),6,12,7,0.3394,2603,0.2872
+Modern Defense,555,"Modern Defense: Averbakh Variation, Pseudo-Sämisch",drop (rare),4,8,15,0.2175,189680,0.2631
+Modern Defense,1015,Modern Defense: Dunworthy Variation,drop (joke line),5,10,0,0.21,356,0.1834
+Modern Defense,1024,"Modern Defense: Norwegian Defense, Norwegian Gambit",drop (rare),4,8,55,0.2558,35994,0.2137
+Modern Defense,1019,Modern Defense: Masur Gambit,review (rare at master level),5,10,0,0.21,211,0.1741
+Modern Defense,1014,"Modern Defense: Bishop Attack, Monkey's Bum",drop (joke line),4,8,6,0.1939,34719,0.2128
+Modern Defense,1304,Modern Defense: Pterodactyl Variation,extend,6,12,47,0.3978,,
+Modern Defense,1026,"Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation Declined",review (rare at master level),5,10,4,0.2585,48,0.1501
+Modern Defense,190,"Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation Accepted",keep,5,10,16,0.297,,
+Modern Defense,189,"Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation",extend,7,14,43,0.4509,,
+Modern Defense,188,"Modern Defense: Semi-Averbakh Variation, Polish Variation",extend,7,14,72,0.4678,,
+Modern Defense,556,Modern Defense: Kotov Variation,extend,9,18,48,0.5415,,
+Modern Defense,557,Modern Defense: Randspringer Variation,drop (rare),4,8,53,0.2546,138877,0.253
+Modern Defense,527,Modern Defense: Beefeater Variation,keep,5,10,594,0.4263,,
+Neo-Grünfeld Defense,3436,Neo-Grünfeld Defense: Ultra-Delayed Exchange Variation,keep,8,16,201,0.5485,,
+Neo-Grünfeld Defense,3440,Neo-Grünfeld Defense: Ultra-Delayed Exchange Variation,keep,8,16,56,0.5064,,
+Neo-Grünfeld Defense,3438,Neo-Grünfeld Defense: Ultra-Delayed Exchange Variation,keep,8,16,368,0.5696,,
+Neo-Grünfeld Defense,3441,Neo-Grünfeld Defense: Ultra-Delayed Exchange Variation,keep,8,16,281,0.5601,,
+Neo-Grünfeld Defense,3434,Neo-Grünfeld Defense: Ultra-Delayed Exchange Variation,keep,8,16,925,0.6034,,
+Neo-Grünfeld Defense,3435,Neo-Grünfeld Defense: Ultra-Delayed Exchange Variation,keep,8,16,1068,0.6088,,
+Neo-Grünfeld Defense,3427,Neo-Grünfeld Defense: Delayed Exchange Variation,keep,7,14,1984,0.5928,,
+Neo-Grünfeld Defense,3426,Neo-Grünfeld Defense: Delayed Exchange Variation,keep,7,14,276,0.5149,,
+Neo-Grünfeld Defense,3430,"Neo-Grünfeld Defense: Classical Variation, Polgar Variation",keep,6,12,438,0.4791,,
+Neo-Grünfeld Defense,3429,"Neo-Grünfeld Defense: Classical Variation, Modern Defense",keep,6,12,2546,0.5547,,
+Neo-Grünfeld Defense,3422,Neo-Grünfeld Defense: with g3,keep,6,12,1095,0.5171,,
+Neo-Grünfeld Defense,3425,Neo-Grünfeld Defense: Delayed Exchange Variation,keep,7,14,182,0.4998,,
+Nimzo-Indian Defense,3733,"Nimzo-Indian Defense: Normal Variation, Gligoric System, Bronstein Variation",keep,8,12,1137,0.6345,,
+Nimzo-Indian Defense,3731,"Nimzo-Indian Defense: Normal Variation, Gligoric System, Exchange Variation",keep,8,12,1443,0.6472,,
+Nimzo-Indian Defense,3732,"Nimzo-Indian Defense: Normal Variation, Gligoric System, Smyslov Variation",keep,8,12,60,0.4965,,
+Nimzo-Indian Defense,3737,"Nimzo-Indian Defense: Normal Variation, Bernstein Defense",keep,9,14,1087,0.6749,,
+Nimzo-Indian Defense,3735,"Nimzo-Indian Defense: Normal Variation, Gligoric System, Bernstein Defense",keep,9,14,12,0.4892,,
+Nimzo-Indian Defense,3729,"Nimzo-Indian Defense: Normal Variation, Gligoric System, Keres Variation",keep,7,10,307,0.5082,,
+Nimzo-Indian Defense,3728,"Nimzo-Indian Defense: Normal Variation, Gligoric System",keep,7,10,62,0.4331,,
+Nimzo-Indian Defense,3725,"Nimzo-Indian Defense: Normal Variation, Schlechter Defense",keep,6,8,1400,0.5187,,
+Nimzo-Indian Defense,3724,Nimzo-Indian Defense: Ragozin Variation,keep,7,10,54,0.4271,,
+Nimzo-Indian Defense,3738,"Nimzo-Indian Defense: Normal Variation, Bernstein Defense",keep,10,16,1205,0.7135,,
+Nimzo-Indian Defense,3659,Nimzo-Indian Defense: Sämisch Variation,keep,5,6,592,0.3611,,
+Nimzo-Indian Defense,3714,Nimzo-Indian Defense: Simagin Variation,keep,6,8,766,0.481,,
+Nimzo-Indian Defense,3722,"Nimzo-Indian Defense: Normal Variation, Ragozin Variation",keep,6,8,24,0.312,,
+Nimzo-Indian Defense,3701,Nimzo-Indian Defense: St. Petersburg Variation,keep,9,14,130,0.5799,,
+Nimzo-Indian Defense,3703,Nimzo-Indian Defense: St. Petersburg Variation,keep,8,12,42,0.482,,
+Nimzo-Indian Defense,3726,"Nimzo-Indian Defense: Normal Variation, Schlechter Defense",keep,7,10,1256,0.5851,,
+Nimzo-Indian Defense,3707,"Nimzo-Indian Defense: St. Petersburg Variation, with Ne4",keep,6,8,696,0.4753,,
+Nimzo-Indian Defense,3710,"Nimzo-Indian Defense: St. Petersburg Variation, Romanishin-Psakhis Variation",keep,6,8,1248,0.5113,,
+Nimzo-Indian Defense,3711,"Nimzo-Indian Defense: St. Petersburg Variation, Fischer Variation",keep,5,6,1172,0.4046,,
+Nimzo-Indian Defense,3709,"Nimzo-Indian Defense: St. Petersburg Variation, American Variation",keep,5,6,744,0.3751,,
+Nimzo-Indian Defense,3661,"Nimzo-Indian Defense: Sämisch Variation, Capablanca Variation",keep,9,14,321,0.6186,,
+Nimzo-Indian Defense,3692,"Nimzo-Indian Defense: Rubinstein System, Hübner Variation",keep,8,12,315,0.5701,,
+Nimzo-Indian Defense,3694,"Nimzo-Indian Defense: Rubinstein System, Rubinstein Variation, Main Line",keep,6,8,756,0.4803,,
+Nimzo-Indian Defense,3689,"Nimzo-Indian Defense: Rubinstein System, Taimanov Variation",extend,6,8,53,0.3445,,
+Nimzo-Indian Defense,3702,Nimzo-Indian Defense: St. Petersburg Variation,keep,7,10,305,0.5079,,
+Nimzo-Indian Defense,3682,"Nimzo-Indian Defense: Classical Variation, Noa Variation, San Remo Variation",keep,8,12,63,0.4986,,
+Nimzo-Indian Defense,3680,"Nimzo-Indian Defense: Classical Variation, Modern Variation",keep,7,10,549,0.5386,,
+Nimzo-Indian Defense,3677,"Nimzo-Indian Defense: Classical Variation, Noa Variation, Botvinnik Variation",keep,6,8,22,0.3086,,
+Nimzo-Indian Defense,3679,"Nimzo-Indian Defense: Classical Variation, Romanishin Gambit",keep,6,8,197,0.4059,,
+Nimzo-Indian Defense,3673,"Nimzo-Indian Defense: Classical Variation, Belyavsky Gambit",keep,7,10,12,0.3675,,
+Nimzo-Indian Defense,3675,"Nimzo-Indian Defense: Classical Variation, Noa Variation",keep,5,6,2200,0.4494,,
+Nimzo-Indian Defense,3667,"Nimzo-Indian Defense: Classical Variation, Vitolins-Adorjan Gambit",keep,6,8,522,0.4585,,
+Nimzo-Indian Defense,3666,"Nimzo-Indian Defense: Classical Variation, Keres Defense",keep,6,8,7029,0.6346,,
+Nimzo-Indian Defense,3684,"Nimzo-Indian Defense: Classical Variation, Berlin Variation",keep,6,8,103,0.3743,,
+Nimzo-Indian Defense,3672,"Nimzo-Indian Defense: Classical Variation, Zurich Variation",keep,5,6,1172,0.4046,,
+Nimzo-Indian Defense,3671,"Nimzo-Indian Defense: Classical Variation, Zurich Variation",keep,5,6,169,0.293,,
+Nimzo-Indian Defense,3685,"Nimzo-Indian Defense: Classical Variation, Berlin Variation, Steiner Variation",keep,5,6,17,0.1998,,
+Nimzo-Indian Defense,3686,"Nimzo-Indian Defense: Classical Variation, Berlin Variation, Macieja System",keep,7,10,897,0.5657,,
+Nimzo-Indian Defense,3643,"Nimzo-Indian Defense: Three Knights Variation, Euwe Variation",review (rare at master level),5,6,9,0.1797,7610,0.2228
+Nimzo-Indian Defense,3645,"Nimzo-Indian Defense: Three Knights Variation, Shocron Gambit",review (rare at master level),5,6,4,0.157,3948,0.1998
+Nimzo-Indian Defense,3641,"Nimzo-Indian Defense: Romanishin Variation, English Hybrid",keep,8,12,725,0.6111,,
+Nimzo-Indian Defense,3640,Nimzo-Indian Defense: Romanishin Variation,keep,5,6,386,0.3362,,
+Nimzo-Indian Defense,3704,Nimzo-Indian Defense: St. Petersburg Variation,keep,7,10,49,0.423,,
+Nimzo-Indian Defense,3706,Nimzo-Indian Defense: St. Petersburg Variation,keep,8,12,81,0.5091,,
+Nimzo-Indian Defense,3657,"Nimzo-Indian Defense: Sämisch Variation, O'Kelly Variation",keep,6,8,149,0.392,,
+Nimzo-Indian Defense,3658,Nimzo-Indian Defense: Sämisch Variation,keep,5,6,272,0.3172,,
+Nimzo-Indian Defense,3663,"Nimzo-Indian Defense: Leningrad Variation, Averbakh Gambit",keep,6,8,124,0.3831,,
+Nimzo-Indian Defense,3664,"Nimzo-Indian Defense: Leningrad Variation, Benoni Defense",keep,6,8,464,0.4518,,
+Nimzo-Indian Defense,3650,"Nimzo-Indian Defense: Spielmann Variation, Stahlberg Variation",review (rare at master level),8,12,3,0.3868,104,0.3301
+Nimzo-Indian Defense,3647,"Nimzo-Indian Defense: Spielmann Variation, Carlsbad Variation",keep,7,10,105,0.4565,,
+Nimzo-Indian Defense,3655,"Nimzo-Indian Defense: Sämisch Variation, Romanovsky Variation",keep,8,12,416,0.5835,,
+Nimzo-Indian Defense,3652,"Nimzo-Indian Defense: Sämisch Variation, Botvinnik Variation",keep,8,12,68,0.5017,,
+Nimzo-Larsen Attack,233,Nimzo-Larsen Attack: Norfolk Gambit,drop (rare),4,0,0,,1923,
+Nimzowitsch Defense,876,"Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Richter Gambit",drop (rare),4,6,48,0.4411,60924,0.3072
+Nimzowitsch Defense,875,"Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Nimzowitsch Gambit",extend,5,8,87,0.5831,,
+Nimzowitsch Defense,879,"Nimzowitsch Defense: Scandinavian Variation, Exchange Variation, Marshall Gambit",extend,10,18,38,0.7514,,
+Nimzowitsch Defense,861,"Nimzowitsch Defense: Kennedy Variation, Riemann Defense",drop (rare),4,6,38,0.4243,694565,0.4608
+Nimzowitsch Defense,859,"Nimzowitsch Defense: Kennedy Variation, Main Line",drop (rare),4,6,34,0.4165,385400,0.4177
+Nimzowitsch Defense,847,"Nimzowitsch Defense: El Columpio Defense, El Columpio Gambit",keep,5,8,62,0.5589,,
+Old Indian Defense,681,Old Indian Defense: Normal Variation,extend,10,15,68,0.7311,,
+Old Indian Defense,674,"Old Indian Defense: Janowski Variation, Fianchetto Variation",extend,8,11,33,0.6109,,
+Old Indian Defense,677,Old Indian Defense: Duz-Khotimirsky Variation,drop (rare),4,3,95,0.2335,158005,0.2229
+Owen Defense,886,Owen Defense: Matovinsky Gambit,review (rare at master level),5,0,5,,42824,
+Petrov's Defense,2253,"Petrov's Defense: Classical Attack, Chigorin Variation, Browne Attack",keep,8,12,3390,0.8209,,
+Petrov's Defense,2261,"Petrov's Defense: Classical Attack, Maróczy Variation",review (rare at master level),10,16,0,0.4969,3,0.3314
+Petrov's Defense,2260,"Petrov's Defense: Classical Attack, Marshall Variation, Chinese Gambit",keep,9,14,51,0.6257,,
+Petrov's Defense,2258,"Petrov's Defense: Classical Attack, Marshall Trap",review (rare at master level),10,16,0,0.4969,1186,0.4816
+Petrov's Defense,2262,"Petrov's Defense: Classical Attack, Mason Variation",keep,7,10,328,0.6248,,
+Petrov's Defense,2255,"Petrov's Defense: Classical Attack, Closed Variation",keep,5,6,33,0.3114,,
+Petrov's Defense,2267,"Petrov's Defense: Cochrane Gambit, Bishop Check Line",extend,5,6,69,0.3521,,
+Petrov's Defense,2282,Petrov's Defense: Stafford Gambit Accepted,review (rare at master level),5,6,3,0.2088,4120671,0.5547
+Petrov's Defense,2283,Petrov's Defense: Stafford Gambit Accepted,review (rare at master level),5,6,6,0.2344,4915540,0.5712
+Petrov's Defense,2271,"Petrov's Defense: Damiano Variation, Kholmov Gambit",extend,10,16,103,0.6932,,
+Petrov's Defense,2292,"Petrov's Defense: Modern Attack, Murrey Variation",extend,8,12,59,0.5857,,
+Petrov's Defense,2296,"Petrov's Defense: Modern Attack, Trifunovic Variation",keep,7,10,150,0.5778,,
+Petrov's Defense,2289,"Petrov's Defense: Modern Attack, Bardeleben Variation",review (rare at master level),6,8,1,0.2693,651,0.2152
+Petrov's Defense,2277,Petrov's Defense: Moody Gambit,drop (rare),3,2,32,0.0297,399242,0.0531
+Philidor Defense,2227,"Philidor Defense: Lion Variation, Sozin Variation",keep,8,15,163,0.5475,,
+Philidor Defense,2224,"Philidor Defense: Lion Variation, Lion's Claw, with Bc4 and h6",keep,6,11,107,0.4233,,
+Philidor Defense,2222,"Philidor Defense: Lion Variation, Delayed Bishop Sacrifice",keep,6,11,92,0.4175,,
+Philidor Defense,2223,"Philidor Defense: Lion Variation, Forcing Line",keep,7,13,65,0.465,,
+Philidor Defense,2225,"Philidor Defense: Lion Variation, Lion's Claw, with Be2 and c6",keep,6,11,60,0.4016,,
+Philidor Defense,2234,"Philidor Defense: Nimzowitsch Variation, Rellstab Variation",extend,8,15,39,0.4977,,
+Philidor Defense,2238,Philidor Defense: Paulsen Attack,drop (rare),4,7,4,0.162,160176,0.2291
+Philidor Defense,2219,Philidor Defense: Larsen Variation,extend,9,17,126,0.5789,,
+Philidor Defense,2206,Philidor Defense: Berger Variation,review (rare at master level),9,17,0,0.4182,3057,0.4319
+Philidor Defense,2208,Philidor Defense: Boden Variation,drop (rare),4,7,15,0.1956,120318,0.2199
+Philidor Defense,2217,"Philidor Defense: Hanham Variation, Steiner Variation",keep,5,9,260,0.386,,
+Philidor Defense,2216,"Philidor Defense: Hanham Variation, Sharp Variation",drop (rare),4,7,8,0.1788,13894,0.1616
+Philidor Defense,2240,"Philidor Defense: Philidor Countergambit, Berger Variation",review (rare at master level),6,11,0,0.2599,5948,0.2902
+Philidor Defense,2229,"Philidor Defense: Lopez Countergambit, Jaenisch Variation",review (rare at master level),5,9,4,0.2427,2239,0.1978
+Philidor Defense,2205,Philidor Defense: Albin-Blackburne Gambit,drop (rare),4,7,35,0.2208,154780,0.228
+Philidor Defense,2244,Philidor Defense: Steinitz Variation,extend,6,11,454,0.4827,,
+Pirc Defense,1074,"Pirc Defense: Classical Variation, Quiet System, Chigorin Line",keep,6,6,870,0.5901,,
+Pirc Defense,1075,"Pirc Defense: Classical Variation, Quiet System, Czech Defense",keep,6,6,2968,0.724,,
+Pirc Defense,1076,"Pirc Defense: Classical Variation, Quiet System, Parma Defense",keep,6,6,1685,0.6588,,
+Pirc Defense,1080,"Pirc Defense: Austrian Attack, Dragon Formation",keep,5,4,2126,0.5668,,
+Pirc Defense,1084,"Pirc Defense: Austrian Attack, Unzicker Attack, Bronstein Variation",keep,6,6,290,0.4914,,
+Pirc Defense,1064,"Pirc Defense: 150 Attack, Inner Doll Defense",drop (joke line),5,4,0,0.0702,191,0.0536
+Pirc Defense,1066,Pirc Defense: Bayonet Attack,extend,7,8,54,0.4757,,
+Polish Opening,91,Polish Opening: Rooks Swap Line,keep,6,10,17,0.613,,
+Polish Opening,92,Polish Opening: Schiffler-Sokolsky Variation,drop (rare),4,6,68,0.5573,774403,0.5293
+Polish Opening,93,Polish Opening: Schuehler Gambit,drop (rare),4,6,15,0.4332,1617,0.1892
+Polish Opening,85,"Polish Opening: King's Indian Variation, Sokolsky Attack",keep,6,10,269,0.808,,
+Ponziani Opening,2314,Ponziani Opening: Jaenisch Counterattack,keep,5,4,242,0.6242,,
+Ponziani Opening,2324,Ponziani Opening: Vukovic Gambit,keep,5,4,415,0.7143,,
+Ponziani Opening,2316,Ponziani Opening: Neumann Gambit,drop (rare),4,2,6,0.0614,5155326,0.4336
+Ponziani Opening,2310,Ponziani Opening: Caro Gambit,extend,5,4,98,0.4979,,
+Ponziani Opening,2322,"Ponziani Opening: Spanish Variation, Harrwitz Attack, Nikitin Gambit",keep,6,6,30,0.5157,,
+Ponziani Opening,2318,"Ponziani Opening: Ponziani Countergambit, Schmidt Attack",review (rare at master level),5,4,1,0.1583,39028,0.1942
+Pseudo Queen's Indian Defense,633,Pseudo Queen's Indian Defense,keep,6,0,20,,8656,
+Pterodactyl Defense,1044,"Pterodactyl Defense: Eastern, Benoni Pterodactyl",drop (rare),4,8,2,0.1691,17567,0.1954
+Pterodactyl Defense,1043,"Pterodactyl Defense: Eastern, Benoni Pteranodon",drop (joke line),5,10,2,0.2412,7912,0.2501
+Pterodactyl Defense,1046,"Pterodactyl Defense: Eastern, Rhamphorhynchus",extend,7,14,51,0.4564,,
+Pterodactyl Defense,1045,"Pterodactyl Defense: Eastern, Pteranodon",keep,5,10,114,0.3614,,
+Pterodactyl Defense,1049,"Pterodactyl Defense: Sicilian, Quetzalcoatlus",drop (joke line),5,10,2,0.2412,225,0.1752
+Pterodactyl Defense,559,"Pterodactyl Defense: Central, Bogolubovia",drop (joke line),5,10,7,0.2734,279,0.179
+Pterodactyl Defense,1038,"Pterodactyl Defense: Central, Anhanguera",review (rare at master level),5,10,3,0.2512,1331,0.2093
+Pterodactyl Defense,1040,"Pterodactyl Defense: Central, Quetzalcoatlus Gambit",drop (joke line),5,10,0,0.21,4612,0.237
+Pterodactyl Defense,533,"Pterodactyl Defense: Central, Benoni Pterodactyl",drop (rare),4,8,6,0.1939,19230,0.1976
+Pterodactyl Defense,1307,"Pterodactyl Defense: Sicilian, Pteranodon",drop (joke line),5,10,84,0.3506,76043,0.3136
+Pterodactyl Defense,1051,"Pterodactyl Defense: Western, Anhanguera",drop (rare),4,8,0,0.1422,19135,0.1975
+Pterodactyl Defense,1052,"Pterodactyl Defense: Western, Siroccopteryx",drop (joke line),5,10,4,0.2585,8594,0.2522
+Pterodactyl Defense,1037,"Pterodactyl Defense: Austrian, Pteranodon",drop (joke line),4,8,1,0.155,6357,0.1721
+Pterodactyl Defense,1035,"Pterodactyl Defense: Austrian, Austriadactylus Western",drop (joke line),4,8,0,0.1422,2047,0.1494
+Pterodactyl Defense,1048,"Pterodactyl Defense: Fianchetto, Rhamphorhynchus",drop (joke line),4,8,11,0.2092,1486,0.1435
+Pterodactyl Defense,1047,"Pterodactyl Defense: Fianchetto, King Pterodactyl",drop (rare),4,8,0,0.1422,99,0.1023
+Pterodactyl Defense,1036,"Pterodactyl Defense: Austrian, Grand Prix Pterodactyl",drop (rare),4,8,0,0.1422,2152,0.1503
+Pterodactyl Defense,1310,"Pterodactyl Defense: Western, Pterodactyl",drop (rare),4,8,46,0.2502,45306,0.22
+Pterodactyl Defense,532,"Pterodactyl Defense: Central, Benoni Beefeater Pterodactyl",keep,6,12,27,0.3798,,
+Pterodactyl Defense,1039,"Pterodactyl Defense: Central, Benoni Quetzalcoatlus",drop (joke line),5,10,0,0.21,21568,0.2765
+Pterodactyl Defense,534,"Pterodactyl Defense: Fianchetto, Queen Benoni Pterodactyl",drop (rare),4,8,0,0.1422,35285,0.2132
+Pterodactyl Defense,535,"Pterodactyl Defense: Fianchetto, Queen Pteranodon",drop (joke line),5,10,34,0.3202,62835,0.3077
+Pterodactyl Defense,536,"Pterodactyl Defense: Fianchetto, Queen Pterodactyl",drop (rare),4,8,0,0.1422,1800,0.147
+Pterodactyl Defense,558,Pterodactyl Defense,keep,5,10,187,0.3798,,
+Queen's Indian Defense,3631,"Queen's Indian Defense: Classical Variation, Tiviakov Defense",keep,7,14,453,0.5335,,
+Queen's Indian Defense,3633,"Queen's Indian Defense: Classical Variation, Traditional Variation, Nimzowitsch Line",keep,7,14,937,0.5619,,
+Queen's Indian Defense,3634,"Queen's Indian Defense: Classical Variation, Traditional Variation, Main Line",keep,8,16,1991,0.633,,
+Queen's Indian Defense,3625,"Queen's Indian Defense: Classical Variation, Polugaevsky Gambit",keep,7,14,782,0.5547,,
+Queen's Indian Defense,3629,Queen's Indian Defense: Opocensky Variation,keep,6,12,1467,0.5298,,
+Queen's Indian Defense,3618,Queen's Indian Defense: Capablanca Variation,keep,7,14,150,0.493,,
+Queen's Indian Defense,3617,Queen's Indian Defense: Capablanca Variation,keep,7,14,1415,0.5787,,
+Queen's Indian Defense,3621,Queen's Indian Defense: Riumin Variation,keep,8,16,195,0.5474,,
+Queen's Indian Defense,3603,Queen's Indian Defense: Buerger Variation,keep,6,12,595,0.4915,,
+Queen's Indian Defense,3606,"Queen's Indian Defense: Fianchetto Variation, Check Variation, Intermezzo Line",keep,6,12,9261,0.6178,,
+Queen's Indian Defense,3607,"Queen's Indian Defense: Fianchetto Variation, Check Variation, Modern Line",keep,6,12,30,0.3831,,
+Queen's Indian Defense,3567,"Queen's Indian Defense: Kasparov-Petrosian Variation, Classical Variation",keep,6,12,1225,0.5219,,
+Queen's Indian Defense,3569,"Queen's Indian Defense: Kasparov-Petrosian Variation, Kasparov Attack",keep,6,12,4243,0.5789,,
+Queen's Indian Defense,3566,"Queen's Indian Defense: Kasparov-Petrosian Variation, Andersson Variation",keep,5,10,690,0.4327,,
+Queen's Indian Defense,3571,"Queen's Indian Defense: Kasparov-Petrosian Variation, Marco Defense",keep,5,10,531,0.4215,,
+Queen's Indian Defense,3568,"Queen's Indian Defense: Kasparov-Petrosian Variation, Hedgehog Variation",keep,5,10,795,0.4389,,
+Queen's Indian Defense,3579,"Queen's Indian Defense: Petrosian Variation, Farago Defense",keep,5,10,1848,0.4775,,
+Queen's Indian Defense,3596,Queen's Indian Defense: Averbakh Variation,keep,8,16,188,0.5462,,
+Queen's Indian Defense,3583,"Queen's Indian Defense, with e3",keep,6,12,210,0.4506,,
+Queen's Indian Defense,3602,Queen's Indian Defense: Spassky System3,keep,9,18,471,0.6147,,
+Queen's Indian Defense,3600,Queen's Indian Defense: Spassky System,keep,5,10,1295,0.4608,,
+Queen's Indian Defense,3564,"Queen's Indian Defense: Kasparov Variation, Botvinnik Attack",keep,7,14,121,0.4855,,
+Queen's Indian Defense,3580,Queen's Indian Defense: Kasparov Variation,keep,6,12,580,0.4904,,
+Queen's Indian Defense,3586,"Queen's Indian Defense, with e3",keep,5,10,487,0.4179,,
+Queen's Indian Defense,3588,"Queen's Indian Defense, with e3",keep,7,14,342,0.5229,,
+Queen's Indian Defense,3594,"Queen's Indian Defense, with e3",keep,8,16,524,0.5823,,
+Queen's Indian Defense,3591,"Queen's Indian Defense, with e3",keep,7,14,48,0.4544,,
+Queen's Indian Defense,3590,"Queen's Indian Defense, with e3",keep,6,12,122,0.4307,,
+Queen's Indian Defense,3592,"Queen's Indian Defense, with e3",keep,6,12,1393,0.5276,,
+Queen's Indian Defense,3595,"Queen's Indian Defense, with e3, Bb4+ Line",keep,5,10,565,0.4242,,
+Queen's Indian Defense,3622,Queen's Indian Defense: Yates Variation,keep,6,12,1177,0.5202,,
+Queen's Indian Defense,3585,"Queen's Indian Defense, with e3",keep,8,16,230,0.5531,,
+Queen's Indian Defense,3584,"Queen's Indian Defense, with e3",keep,6,12,693,0.4977,,
+Queen's Indian Defense,3593,"Queen's Indian Defense, with e3",keep,8,16,140,0.5362,,
+Queen's Pawn Game,2967,Queen's Pawn Game: Torre Attack,keep,6,11,26,0.3466,,
+Queen's Pawn Game,2964,Queen's Pawn Game: Torre Attack,keep,6,11,288,0.4313,,
+Queen's Pawn Game,2961,Queen's Pawn Game: Torre Attack,keep,6,11,323,0.4358,,
+Queen's Pawn Game,2968,Queen's Pawn Game: Torre Attack,keep,5,9,57,0.2989,,
+Queen's Pawn Game,2969,Queen's Pawn Game: Torre Attack,keep,6,11,86,0.3864,,
+Queen's Pawn Game,2972,"Queen's Pawn Game: Torre Attack, Grünfeld Variation",drop (rare),4,7,45,0.2046,151889,0.2106
+Queen's Pawn Game,2981,Queen's Pawn Game: Colle System,keep,6,11,149,0.4062,,
+Queen's Pawn Game,2980,Queen's Pawn Game: Colle System,keep,6,11,403,0.4447,,
+Queen's Pawn Game,2977,Queen's Pawn Game: Colle System,extend,8,15,309,0.5423,,
+Queen's Pawn Game,2975,"Queen's Pawn Game: Colle System, Grünfeld Formation",drop (rare),4,7,99,0.229,770221,0.2656
+Queen's Pawn Game,2949,Queen's Pawn Game: London System,keep,6,11,4401,0.5526,,
+Queen's Pawn Game,2955,"Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan",extend,6,11,694,0.4672,,
+Queen's Pawn Game,2984,Queen's Pawn Game: Zukertort Variation,keep,5,9,112,0.3221,,
+Queen's Pawn Game,2942,Queen's Pawn Game: Chandler Gambit,drop (rare),4,7,52,0.2089,112783,0.2019
+Queen's Pawn Game,2945,"Queen's Pawn Game: Levitsky Attack, Euwe Variation, Modern Line",extend,10,19,38,0.5524,,
+Queen's Pawn Game,2982,Queen's Pawn Game: Colle System,keep,8,15,506,0.5604,,
+Queen's Pawn Game,2983,"Queen's Pawn Game: Colle System, Traditional Colle",keep,5,9,707,0.3953,,
+Queen's Pawn Game,623,"Queen's Pawn Game: Veresov Attack, Classical Defense",extend,5,9,30,0.2783,,
+Queen's Pawn Game,646,"Queen's Pawn Game: Barry Attack, Tarzan Attack",keep,5,9,346,0.3652,,
+Queen's Pawn Game,645,"Queen's Pawn Game: Barry Attack, Grünfeld Variation",keep,6,11,1155,0.4894,,
+Queen's Pawn Game,647,"Queen's Pawn Game: Torre Attack, Grünfeld Variation, Main Line",keep,5,9,1779,0.438,,
+Queen's Pawn Game,2950,"Queen's Pawn Game: London System, Pterodactyl Variation",keep,5,9,13,0.2536,,
+Queen's Pawn Game,2956,"Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan",keep,5,9,1099,0.4152,,
+Richter-Veresov Attack,2935,Richter-Veresov Attack: Richter Variation,extend,7,8,48,0.5733,,
+Richter-Veresov Attack,2938,Richter-Veresov Attack: Veresov Variation,extend,6,6,111,0.5476,,
+Richter-Veresov Attack,2937,"Richter-Veresov Attack: Two Knights System, Grünfeld Defense",extend,9,12,48,0.6901,,
+Richter-Veresov Attack,2934,Richter-Veresov Attack: Malich Gambit,keep,6,6,12,0.378,,
+Robatsch Defense,551,Robatsch Defense: Rossolimo Variation,extend,10,12,53,0.823,,
+Rubinstein Opening,2986,Rubinstein Opening: Bogoljubow Defense,keep,7,12,555,0.5324,,
+Rubinstein Opening,2987,Rubinstein Opening: Classical Defense,keep,7,12,247,0.4977,,
+Rubinstein Opening,2990,Rubinstein Opening: Semi-Slav Defense,review (rare at master level),8,14,9,0.434,74785,0.4815
+Ruy Lopez,2853,"Ruy Lopez: Closed, Chigorin Defense",keep,13,20,51,0.6661,,
+Ruy Lopez,2854,"Ruy Lopez: Closed, Chigorin Defense, Panov System",keep,13,20,3686,0.825,,
+Ruy Lopez,2851,"Ruy Lopez: Closed, Chigorin, Yugoslav System",keep,14,22,12,0.6471,,
+Ruy Lopez,2848,"Ruy Lopez: Closed, Rossolimo Defense",review (rare at master level),11,16,7,0.5315,2311,0.4974
+Ruy Lopez,2840,"Ruy Lopez: Closed, Breyer Defense",keep,12,18,6423,0.8329,,
+Ruy Lopez,2841,"Ruy Lopez: Closed, Breyer Defense",keep,11,16,26,0.5769,,
+Ruy Lopez,2838,"Ruy Lopez: Closed, Breyer Defense, Quiet Variation",keep,10,14,364,0.6439,,
+Ruy Lopez,2834,"Ruy Lopez: Closed, Smyslov-Breyer-Zaitsev Hybrid",keep,12,18,1958,0.7797,,
+Ruy Lopez,2826,"Ruy Lopez: Closed, Suetin Variation",keep,9,12,140,0.5526,,
+Ruy Lopez,2824,"Ruy Lopez: Closed, Lutikov Variation",keep,9,12,11,0.447,,
+Ruy Lopez,2829,"Ruy Lopez: Closed, Yates Variation, Short Attack",keep,10,14,53,0.5611,,
+Ruy Lopez,2809,"Ruy Lopez: Closed, Balla Variation",keep,11,16,34,0.5867,,
+Ruy Lopez,2807,"Ruy Lopez: Closed, Alekhine Gambit",review (rare at master level),14,22,0,0.5601,24,0.4889
+Ruy Lopez,2810,"Ruy Lopez: Closed, Leonhardt Variation",review (rare at master level),13,20,0,0.5286,502,0.5299
+Ruy Lopez,2813,Ruy Lopez: Noah's Ark Trap,review (rare at master level),10,14,0,0.4022,21220,0.5274
+Ruy Lopez,2821,"Ruy Lopez: Marshall Attack, Re3 Variation",keep,14,22,113,0.7166,,
+Ruy Lopez,2817,"Ruy Lopez: Marshall Attack, Main Line, Spassky Variation",keep,18,30,563,0.8262,,
+Ruy Lopez,2815,Ruy Lopez: Marshall Attack,keep,10,14,38,0.548,,
+Ruy Lopez,2808,"Ruy Lopez: Closed, Anti-Marshall",keep,8,10,5231,0.7049,,
+Ruy Lopez,2825,"Ruy Lopez: Closed, Pilnik Variation",keep,9,12,1824,0.6844,,
+Ruy Lopez,2799,"Ruy Lopez: Closed, Delayed Exchange",keep,6,6,2476,0.4929,,
+Ruy Lopez,2798,"Ruy Lopez: Closed, Morphy Attack",keep,6,6,199,0.3238,,
+Ruy Lopez,2797,"Ruy Lopez: Closed, Martinez Variation",keep,6,6,5774,0.5676,,
+Ruy Lopez,2796,"Ruy Lopez: Closed, Center Attack, Basque Gambit",review (rare at master level),8,10,4,0.3439,1322,0.3094
+Ruy Lopez,2782,"Ruy Lopez: Open, Dilworth Variation",keep,11,16,763,0.7126,,
+Ruy Lopez,2785,"Ruy Lopez: Open, Motzko Attack, Nenarokov Variation",keep,10,14,185,0.6136,,
+Ruy Lopez,2791,"Ruy Lopez: Open, Malkin Variation",keep,11,16,39,0.5917,,
+Ruy Lopez,2792,"Ruy Lopez: Open, Tarrasch Trap",review (rare at master level),13,20,0,0.5286,8,0.4309
+Ruy Lopez,2769,"Ruy Lopez: Open, Karpov Gambit",keep,11,16,102,0.6284,,
+Ruy Lopez,2766,"Ruy Lopez: Open, Bernstein Variation, Luther Line",keep,10,14,16,0.5151,,
+Ruy Lopez,2778,"Ruy Lopez: Open, Howell Attack",review (rare at master level),10,14,3,0.4571,89,0.3567
+Ruy Lopez,2779,"Ruy Lopez: Open, Howell Attack, Ekstrom Variation",keep,12,18,341,0.7075,,
+Ruy Lopez,2764,"Ruy Lopez: Open, Berger Variation",review (rare at master level),10,14,1,0.4226,3,0.28
+Ruy Lopez,2768,"Ruy Lopez: Open, Harksen Gambit",review (rare at master level),8,10,3,0.3342,54,0.2247
+Ruy Lopez,2772,"Ruy Lopez: Open, Richter Variation",review (rare at master level),7,8,7,0.2825,2049,0.2437
+Ruy Lopez,2767,"Ruy Lopez: Open, Friess Attack",review (rare at master level),7,8,5,0.2708,358,0.196
+Ruy Lopez,2770,"Ruy Lopez: Open, Knorre Variation",review (rare at master level),6,6,0,0.1194,1440,0.1435
+Ruy Lopez,2759,"Ruy Lopez: Morphy Defense, Tartakower Variation",keep,6,6,11,0.1998,,
+Ruy Lopez,2775,"Ruy Lopez: Open, Skipworth Gambit",keep,6,6,262,0.339,,
+Ruy Lopez,2754,Ruy Lopez: Rabinovich Variation,review (rare at master level),10,14,1,0.4226,37,0.3351
+Ruy Lopez,2753,"Ruy Lopez: Morphy Defense, Wing Attack",keep,7,8,92,0.3898,,
+Ruy Lopez,2757,"Ruy Lopez: Steinitz Defense Deferred, Boleslavsky Variation",review (rare at master level),10,14,0,0.4022,17,0.317
+Ruy Lopez,2745,"Ruy Lopez: Wormald Attack, Grünfeld Variation",keep,8,10,27,0.4163,,
+Ruy Lopez,2802,"Ruy Lopez: Closed, Worrall Attack, Castling Line",keep,9,12,551,0.6194,,
+Ruy Lopez,2739,"Ruy Lopez: Morphy Defense, Bayreuth Variation",keep,5,4,644,0.2471,,
+Ruy Lopez,2743,"Ruy Lopez: Morphy Defense, Tarrasch Variation",keep,5,4,1050,0.2793,,
+Ruy Lopez,2741,"Ruy Lopez: Morphy Defense, Jaffe Gambit",review (rare at master level),5,4,3,0.0646,303806,0.2073
+Ruy Lopez,2740,"Ruy Lopez: Morphy Defense, Duras Variation",keep,6,6,435,0.3689,,
+Ruy Lopez,2742,"Ruy Lopez: Morphy Defense, Mackenzie Variation",keep,5,4,1649,0.3126,,
+Ruy Lopez,2736,"Ruy Lopez: Morphy Defense, Modern Steinitz Defense",keep,6,6,817,0.4097,,
+Ruy Lopez,2733,"Ruy Lopez: Morphy Defense, Modern Steinitz Defense",keep,7,8,378,0.4651,,
+Ruy Lopez,2731,"Ruy Lopez: Morphy Defense, Modern Steinitz Defense",keep,6,6,851,0.4125,,
+Ruy Lopez,2725,"Ruy Lopez: Morphy Defense, Modern Steinitz Defense",keep,5,4,40,0.1234,,
+Ruy Lopez,2726,"Ruy Lopez: Morphy Defense, Modern Steinitz Defense",keep,5,4,288,0.2021,,
+Ruy Lopez,2728,"Ruy Lopez: Closed, Kecskemet Variation",keep,9,12,146,0.5545,,
+Ruy Lopez,2721,"Ruy Lopez: Morphy Defense, Norwegian Variation, Nightingale Gambit",keep,6,6,19,0.2189,,
+Ruy Lopez,2727,Ruy Lopez: Noah's Ark Trap,review (rare at master level),8,10,9,0.373,177163,0.5049
+Ruy Lopez,2723,"Ruy Lopez: Morphy Defense, Schliemann Defense Deferred, Jaenisch Gambit Deferred",review (rare at master level),5,4,5,0.0734,32632,0.1187
+Ruy Lopez,2705,"Ruy Lopez: Exchange Variation, Romanovsky Variation",keep,6,6,20,0.2208,,
+Ruy Lopez,2702,"Ruy Lopez: Exchange Variation, Alekhine Variation",keep,7,8,557,0.4882,,
+Ruy Lopez,2707,"Ruy Lopez: Exchange Variation, Alapin Gambit",keep,6,6,2007,0.4759,,
+Ruy Lopez,2691,"Ruy Lopez: Berlin Defense, Rio de Janeiro Variation",keep,13,20,12,0.6196,,
+Ruy Lopez,2688,"Ruy Lopez: Berlin Defense, Pillsbury Variation",keep,9,12,25,0.4787,,
+Ruy Lopez,2695,"Ruy Lopez: Berlin Defense, Zukertort Variation",keep,9,12,41,0.4988,,
+Ruy Lopez,2694,"Ruy Lopez: Berlin Defense, Winawer Attack",keep,9,12,50,0.5072,,
+Ruy Lopez,2687,"Ruy Lopez: Berlin Defense, Minckwitz Variation",keep,6,6,119,0.2972,,
+Ruy Lopez,2699,"Ruy Lopez: Open Berlin Defense, Showalter Variation",keep,6,6,135,0.3035,,
+Ruy Lopez,2685,"Ruy Lopez: Berlin Defense, Berlin Wall",keep,9,12,6237,0.7583,,
+Ruy Lopez,2700,"Ruy Lopez: Open Berlin Defense, l'Hermet Variation",keep,6,6,1614,0.459,,
+Ruy Lopez,2683,"Ruy Lopez: Berlin Defense, Tarrasch Trap",keep,7,8,204,0.4306,,
+Ruy Lopez,2679,"Ruy Lopez: Berlin Defense, Closed Showalter Variation",keep,7,8,62,0.371,,
+Ruy Lopez,2678,"Ruy Lopez: Berlin Defense, Closed Bernstein Variation",review (rare at master level),7,8,7,0.2825,27246,0.3368
+Ruy Lopez,2663,"Ruy Lopez: Classical Variation, Modern Main Line",keep,7,8,450,0.4753,,
+Ruy Lopez,2668,"Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Anderssen Variation",review (rare at master level),5,4,4,0.0694,154571,0.175
+Ruy Lopez,2669,"Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Duras Variation",keep,5,4,98,0.1543,,
+Ruy Lopez,2671,"Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Mortimer Trap",review (rare at master level),5,4,0,0.0413,52135,0.1334
+Ruy Lopez,2670,"Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation",keep,5,4,31,0.1158,,
+Ruy Lopez,2675,"Ruy Lopez: Berlin Defense, Nyholm Attack",keep,5,4,154,0.1728,,
+Ruy Lopez,2677,Ruy Lopez: Halloween Attack,keep (protected: online trap),4,2,0,0.0017,,
+Ruy Lopez,2647,"Ruy Lopez: Schliemann Defense, Classical Variation",keep,7,8,580,0.4907,,
+Ruy Lopez,2649,"Ruy Lopez: Schliemann Defense, Exchange Variation",extend,6,6,106,0.2915,,
+Ruy Lopez,2653,"Ruy Lopez: Schliemann Defense, Schönemann Attack",extend,9,12,54,0.5104,,
+Ruy Lopez,2650,"Ruy Lopez: Schliemann Defense, Jaenisch Gambit Accepted",drop (rare),4,2,40,0.0152,819499,0.0706
+Ruy Lopez,2644,"Ruy Lopez: Steinitz Defense, Nimzowitsch Attack",keep,6,6,45,0.2527,,
+Ruy Lopez,2645,"Ruy Lopez: Steinitz Defense, Semi-Duras Variation",review (rare at master level),5,4,4,0.0694,21252,0.1066
+Ruy Lopez,2643,"Ruy Lopez: Steinitz Defense, Center Gambit",review (rare at master level),5,4,1,0.0491,43271,0.1273
+Ruy Lopez,2664,"Ruy Lopez: Classical Variation, Spanish Wing Gambit",drop (rare),4,2,2,0.0034,48922,0.0172
+Ruy Lopez,2656,"Ruy Lopez: Classical Defense, Boden Variation",extend,7,8,34,0.3442,,
+Ruy Lopez,2657,"Ruy Lopez: Classical Defense, Zaitsev Variation",keep,5,4,21,0.105,,
+Ruy Lopez,2636,"Ruy Lopez: Spanish Countergambit, Harding Countergambit, Fricke Gambit",review (rare at master level),5,4,0,0.0413,66,0.0252
+Ruy Lopez,2637,"Ruy Lopez: Spanish Countergambit, Harding Gambit",review (rare at master level),5,4,0,0.0413,3912,0.0698
+Ruy Lopez,2737,"Ruy Lopez: Morphy Defense, Modern Steinitz Defense, Fianchetto Variation",keep,6,6,674,0.3968,,
+Ruy Lopez,2627,"Ruy Lopez: Cozio Defense, Tartakower Gambit",keep,8,10,16,0.3951,,
+Ruy Lopez,2640,"Ruy Lopez: Bird Variation, Paulsen Variation",keep,5,4,797,0.2607,,
+Ruy Lopez,2622,"Ruy Lopez: Alapin Defense, Alapin Gambit",review (rare at master level),5,4,1,0.0491,10062,0.0884
+Ruy Lopez,2626,"Ruy Lopez: Cozio Defense, Paulsen Variation",extend,10,14,87,0.5814,,
+Réti Opening,324,"Réti Opening: Anglo-Slav Variation, London Defensive System",keep,5,9,347,0.3653,,
+Réti Opening,323,"Réti Opening: Anglo-Slav Variation, London Defensive System",keep,6,11,547,0.4572,,
+Réti Opening,331,"Réti Opening: Anglo-Slav Variation, Torre System",keep,5,9,83,0.3116,,
+Réti Opening,330,"Réti Opening: Anglo-Slav Variation, Torre System",keep,6,11,179,0.4131,,
+Réti Opening,310,"Réti Opening: Anglo-Slav Variation, with g3",keep,6,11,530,0.4559,,
+Réti Opening,359,Réti Opening: Anglo-Slav Variation,keep,6,11,98,0.391,,
+Réti Opening,320,"Réti Opening: Anglo-Slav Variation, Capablanca Variation",keep,5,9,29,0.2772,,
+Réti Opening,319,"Réti Opening: Anglo-Slav Variation, Capablanca Variation",keep,5,9,560,0.3852,,
+Réti Opening,327,"Réti Opening: Anglo-Slav Variation, New York System",keep,5,9,89,0.314,,
+Réti Opening,326,"Réti Opening: Anglo-Slav Variation, New York System",keep,5,9,250,0.3522,,
+Réti Opening,304,"Réti Opening: Anglo-Slav Variation, Gurevich System",keep,5,9,11,0.2489,,
+Réti Opening,303,"Réti Opening: Anglo-Slav Variation, Gurevich System",keep,5,9,122,0.3252,,
+Réti Opening,305,"Réti Opening: Anglo-Slav Variation, Gurevich System",keep,5,9,2067,0.4454,,
+Réti Opening,302,"Réti Opening: Anglo-Slav Variation, Gurevich System",extend,7,13,97,0.4515,,
+Réti Opening,317,"Réti Opening: Anglo-Slav Variation, Bogoljubow Variation",extend,9,17,310,0.5829,,
+Réti Opening,276,Réti Opening: Reversed Blumenfeld Gambit,extend,6,11,52,0.3692,,
+Réti Opening,360,"Réti Opening: Anglo-Slav Variation, Bogoljubow Variation, Stonewall Line",keep,7,13,463,0.5091,,
+Réti Opening,313,"Réti Opening: Anglo-Slav Variation, Bled Variation",extend,10,19,71,0.5709,,
+Réti Opening,311,"Réti Opening: Anglo-Slav Variation, with g3",keep,6,11,376,0.4419,,
+Scandinavian Defense,912,"Scandinavian Defense: Anderssen Counterattack, Orthodox Attack",review (rare at master level),6,9,4,0.3801,13686,0.3254
+Scandinavian Defense,910,"Scandinavian Defense: Anderssen Counterattack, Collijn Variation",keep,5,7,13,0.3412,,
+Scandinavian Defense,918,Scandinavian Defense: Grünfeld Variation,keep,6,9,486,0.6479,,
+Scandinavian Defense,924,Scandinavian Defense: Lasker Variation,keep,5,7,678,0.6002,,
+Scandinavian Defense,947,"Scandinavian Defense: Schiller-Pytel Variation, Modern Variation",keep,7,11,34,0.5505,,
+Scandinavian Defense,916,Scandinavian Defense: Bronstein Variation,keep,5,7,1464,0.67,,
+Scandinavian Defense,946,Scandinavian Defense: Schiller-Pytel Variation,extend,7,11,36,0.5534,,
+Scandinavian Defense,949,"Scandinavian Defense: Valencian Variation, Ilundain Variation",keep,5,7,127,0.4725,,
+Scandinavian Defense,950,"Scandinavian Defense: Valencian Variation, Main Line",keep,5,7,342,0.5443,,
+Scandinavian Defense,941,"Scandinavian Defense: Portuguese Gambit, Lusophobe Variation",extend,8,13,62,0.632,,
+Scandinavian Defense,939,"Scandinavian Defense: Portuguese Gambit, Elbow Variation",drop (rare),4,5,18,0.2368,27371,0.1522
+Scandinavian Defense,940,"Scandinavian Defense: Portuguese Gambit, Jadoul Variation",keep,5,7,259,0.5231,,
+Scandinavian Defense,932,"Scandinavian Defense: Modern Variation, Gipslis Variation",extend,5,7,267,0.5254,,
+Scandinavian Defense,944,Scandinavian Defense: Richter Variation,extend,9,15,81,0.6839,,
+Scandinavian Defense,921,Scandinavian Defense: Kiel Variation,drop (rare),4,5,19,0.2394,413499,0.262
+Scandinavian Defense,923,Scandinavian Defense: Kádas Gambit,drop (joke line),4,5,0,0.1157,84761,0.1908
+Scandinavian Defense,933,"Scandinavian Defense: Modern Variation, Wing Gambit",drop (rare),4,5,2,0.1526,1737,0.0877
+Scotch Game,2373,Scotch Game: Rosenthal Variation,review (rare at master level),9,13,5,0.4332,197,0.3117
+Scotch Game,2363,"Scotch Game: Horwitz Attack, Blackburne Variation",review (rare at master level),9,13,3,0.4165,155,0.306
+Scotch Game,2367,Scotch Game: Modern Defense,keep,5,5,155,0.2257,,
+Scotch Game,2354,Scotch Game: Braune Variation,review (rare at master level),5,5,5,0.1136,31023,0.1328
+Scotch Game,2359,Scotch Game: Fraser Variation,review (rare at master level),5,5,6,0.1178,45944,0.1436
+Scotch Game,2369,Scotch Game: Paulsen Variation,review (rare at master level),5,5,0,0.0717,6931,0.0984
+Scotch Game,2361,Scotch Game: Gottschall Variation,review (rare at master level),12,19,1,0.5183,591,0.4772
+Scotch Game,2365,Scotch Game: Meitner Variation,keep,7,9,99,0.4162,,
+Scotch Game,2370,"Scotch Game: Paulsen, Gunsberg Defense",keep,7,9,107,0.4198,,
+Scotch Game,2353,Scotch Game: Blumenfeld Attack,keep,6,7,142,0.3411,,
+Scotch Game,2372,Scotch Game: Romanishin Variation,keep,5,5,2154,0.3821,,
+Scotch Game,2357,"Scotch Game: Classical Variation, Intermezzo Variation",keep,5,5,2497,0.3936,,
+Scotch Game,2377,Scotch Game: Tartakower Variation,keep,6,7,259,0.3717,,
+Scotch Game,2366,Scotch Game: Mieses Variation,keep,6,7,6130,0.584,,
+Scotch Game,2352,Scotch Game: Alekhine Gambit,review (rare at master level),5,5,2,0.0946,222591,0.1969
+Scotch Game,2360,Scotch Game: Ghulam-Kassim Variation,review (rare at master level),6,7,0,0.1522,456270,0.3471
+Scotch Game,2349,Scotch Game: Vitzthum Attack,review (rare at master level),6,7,1,0.168,224230,0.3136
+Scotch Game,2329,Scotch Game: Cochrane-Shumov Defense,keep,9,13,105,0.5475,,
+Scotch Game,2342,"Scotch Game: Scotch Gambit, Cochrane-Anderssen Variation",keep,6,7,77,0.3125,,
+Scotch Game,2328,Scotch Game: Cochrane Variation,review (rare at master level),7,9,1,0.2498,7243,0.2771
+Scotch Game,2334,Scotch Game: Hanneken Variation,review (rare at master level),9,13,0,0.3629,3227,0.3865
+Scotch Game,2341,"Scotch Game: Scotch Gambit, Advance Variation",keep,5,5,2822,0.4033,,
+Scotch Game,2348,Scotch Game: Sea-Cadet Mate,review (rare at master level),10,15,0,0.4154,0,0.2445
+Scotch Game,2331,"Scotch Game: Göring Gambit, Bardeleben Variation",keep,6,7,25,0.2661,,
+Scotch Game,2339,Scotch Game: Relfsson Gambit,drop (rare),4,3,34,0.0505,567788,0.0911
+Scotch Game,2338,Scotch Game: Napoleon Gambit,review (rare at master level),5,5,0,0.0717,32718,0.1342
+Scotch Game,2327,Scotch Game: Benima Defense,extend,7,9,64,0.3965,,
+Semi-Slav Defense,3324,"Semi-Slav Defense: Meran Variation, Rabinovich Variation",keep,11,22,124,0.6321,,
+Semi-Slav Defense,3325,"Semi-Slav Defense: Meran Variation, Rellstab Attack",keep,14,28,31,0.6637,,
+Semi-Slav Defense,3321,"Semi-Slav Defense: Meran Variation, Pirc Variation",keep,9,18,23,0.5198,,
+Semi-Slav Defense,3305,Semi-Slav Defense: Chigorin Defense,keep,10,20,361,0.6369,,
+Semi-Slav Defense,3304,Semi-Slav Defense: Chigorin Defense,keep,9,18,890,0.6368,,
+Semi-Slav Defense,3312,"Semi-Slav Defense: Meran Variation, Wade Variation, Kaidanov Gambit",keep,12,24,709,0.7062,,
+Semi-Slav Defense,3310,"Semi-Slav Defense: Meran Variation, Lundin Variation",keep,8,16,600,0.5873,,
+Semi-Slav Defense,3308,Semi-Slav Defense: Romih Variation,keep,6,12,138,0.4351,,
+Semi-Slav Defense,3299,Semi-Slav Defense: Chigorin Defense,keep,6,12,1401,0.5278,,
+Semi-Slav Defense,3297,Semi-Slav Defense: Bogoljubow Variation,keep,6,12,332,0.4681,,
+Semi-Slav Defense,3303,Semi-Slav Defense: Chigorin Defense,keep,8,16,194,0.5473,,
+Semi-Slav Defense,3302,Semi-Slav Defense: Chigorin Defense,keep,8,16,84,0.5194,,
+Semi-Slav Defense,3294,"Semi-Slav Defense: Stoltz Variation, Center Variation, Mikhalchishin Line",keep,9,18,67,0.5516,,
+Semi-Slav Defense,3307,Semi-Slav Defense: Main Line,keep,9,18,223,0.5897,,
+Semi-Slav Defense,3285,Semi-Slav Defense: Normal Variation,keep,7,14,489,0.5364,,
+Semi-Slav Defense,3318,Semi-Slav Defense: Meran Variation,keep,10,20,310,0.632,,
+Semi-Slav Defense,3296,Semi-Slav Defense: Stonewall Defense,keep,6,12,49,0.3991,,
+Semi-Slav Defense,3280,"Semi-Slav Defense: Botvinnik Variation, Lilienthal Variation",keep,10,20,3290,0.7113,,
+Semi-Slav Defense,3278,"Semi-Slav Defense: Botvinnik Variation, Alatortsev System",keep,9,18,84,0.5586,,
+Semi-Slav Defense,3279,"Semi-Slav Defense: Botvinnik Variation, Ekstrom Variation",keep,9,18,328,0.6025,,
+Semi-Slav Defense,3273,Semi-Slav Defense: Hastings Variation,keep,6,12,6991,0.6035,,
+Semi-Slav Defense,3158,Semi-Slav Defense: Quiet Variation,keep,5,10,1718,0.4741,,
+Semi-Slav Defense,3176,"Semi-Slav Defense: Noteboom Variation, Abrahams Variation",review (rare at master level),8,16,1,0.3937,47047,0.4701
+Semi-Slav Defense,3179,"Semi-Slav Defense: Noteboom Variation, Anti-Noteboom Variation, Belyavsky Line",keep,5,10,59,0.3384,,
+Semi-Slav Defense,3169,"Semi-Slav Defense: Anti-Noteboom, Stonewall Variation, Portisch Gambit",extend,7,14,165,0.4963,,
+Semi-Slav Defense,3174,"Semi-Slav Defense: Marshall Gambit, Tolush Variation",keep,9,18,61,0.5487,,
+Sicilian Defense,1601,"Sicilian Defense: Najdorf Variation, Browne Variation",keep,9,16,380,0.6294,,
+Sicilian Defense,1602,"Sicilian Defense: Najdorf Variation, Goteborg Variation",keep,9,16,100,0.579,,
+Sicilian Defense,1604,"Sicilian Defense: Najdorf Variation, Main Line",keep,9,16,2877,0.7142,,
+Sicilian Defense,1597,"Sicilian Defense: Najdorf Variation, Polugaevsky Variation, Simagin Line",keep,9,16,405,0.6319,,
+Sicilian Defense,1595,"Sicilian Defense: Najdorf Variation, Neo-Classical Defense",keep,7,12,427,0.5446,,
+Sicilian Defense,1598,"Sicilian Defense: Najdorf Variation, Poisoned Pawn Accepted",keep,9,16,5837,0.7465,,
+Sicilian Defense,1592,"Sicilian Defense: Najdorf Variation, Ivkov Variation",review (rare at master level),11,20,4,0.5498,14,0.4084
+Sicilian Defense,1588,"Sicilian Defense: Najdorf Variation, Opocensky Variation, Modern Line",keep,8,14,926,0.6278,,
+Sicilian Defense,1589,"Sicilian Defense: Najdorf Variation, Opocensky Variation, Traditional Line",keep,8,14,6033,0.7177,,
+Sicilian Defense,1587,"Sicilian Defense: Najdorf Variation, Opocensky Variation",keep,7,12,631,0.5626,,
+Sicilian Defense,1556,"Sicilian Defense: Najdorf Variation, Scheveningen Variation",keep,7,12,322,0.5319,,
+Sicilian Defense,1558,"Sicilian Defense: Scheveningen Variation, Classical Variation",keep,7,12,924,0.5808,,
+Sicilian Defense,1574,"Sicilian Defense: Najdorf Variation, English Attack",keep,7,12,24007,0.7619,,
+Sicilian Defense,1575,"Sicilian Defense: Najdorf Variation, English Attack",keep,7,12,4155,0.6583,,
+Sicilian Defense,1583,"Sicilian Defense: Scheveningen Variation, Delayed Keres Attack, Perenyi Gambit",keep,8,14,365,0.5874,,
+Sicilian Defense,1578,"Sicilian Defense: Najdorf Variation, English Attack, Anti-English",keep,6,10,4458,0.6098,,
+Sicilian Defense,1564,"Sicilian Defense: Sozin Attack, Flank Variation",keep,7,12,2753,0.6361,,
+Sicilian Defense,1560,"Sicilian Defense: Scheveningen Variation, Classical Variation, Paulsen Variation",keep,8,14,124,0.5438,,
+Sicilian Defense,1540,"Sicilian Defense: Dragon Variation, Yugoslav Attack, Chinese Dragon",keep,10,18,640,0.6821,,
+Sicilian Defense,1542,"Sicilian Defense: Dragon Variation, Yugoslav Attack, Topalov Variation",keep,11,20,615,0.7072,,
+Sicilian Defense,1544,"Sicilian Defense: Dragon Variation, Yugoslav Attack, Soltis Variation",keep,12,22,20,0.6246,,
+Sicilian Defense,1534,"Sicilian Defense: Dragon Variation, Yugoslav Attack, Czerniak Variation",keep,11,20,332,0.6858,,
+Sicilian Defense,1538,"Sicilian Defense: Dragon Variation, Yugoslav Attack, Sosonko Variation",keep,9,16,260,0.6146,,
+Sicilian Defense,1532,"Sicilian Defense: Dragon Variation, Yugoslav Attack, Byrne Variation",keep,9,16,37,0.5441,,
+Sicilian Defense,1527,"Sicilian Defense: Dragon Variation, Yugoslav Attack, Hungarian Dragon",keep,7,12,275,0.525,,
+Sicilian Defense,1515,"Sicilian Defense: Dragon Variation, Classical Variation",keep,7,12,1071,0.588,,
+Sicilian Defense,1508,"Sicilian Defense: Dragon Variation, Levenfish Variation, Main Line",keep,6,10,70,0.4025,,
+Sicilian Defense,1472,Sicilian Defense: Kupreichik Variation,keep,5,8,1343,0.4638,,
+Sicilian Defense,1474,Sicilian Defense: Venice Attack,keep,5,8,415,0.4005,,
+Sicilian Defense,1469,"Sicilian Defense: Prins Variation, Venice Attack",keep,5,8,1997,0.4874,,
+Sicilian Defense,1465,"Sicilian Defense: Dragon Variation, Accelerated Dragon",drop (rare),4,6,70,0.2194,1784895,0.3585
+Sicilian Defense,1464,"Sicilian Defense: Chekhover Variation, Zaitsev Defense",keep,5,8,118,0.3422,,
+Sicilian Defense,1454,"Sicilian Defense: Modern Variations, Anti-Qxd4 Move Order Accepted",extend,5,8,186,0.3622,,
+Sicilian Defense,1459,"Sicilian Defense: Moscow Variation, Moscow Gambit",keep,8,14,388,0.5899,,
+Sicilian Defense,1458,"Sicilian Defense: Moscow Variation, Dorfman Gambit",review (rare at master level),5,8,1,0.1885,4810,0.2212
+Sicilian Defense,1460,"Sicilian Defense: Moscow Variation, Haag Gambit",keep,6,10,1637,0.5516,,
+Sicilian Defense,1447,"Sicilian Defense: Delayed Alapin Variation, Basman-Palatnik Double Gambit",keep,8,14,175,0.5573,,
+Sicilian Defense,1496,"Sicilian Defense: Richter-Rauzer Variation, Classical Variation",keep,9,16,16,0.5163,,
+Sicilian Defense,1498,"Sicilian Defense: Richter-Rauzer Variation, Classical Variation",keep,9,16,1010,0.669,,
+Sicilian Defense,1493,"Sicilian Defense: Richter-Rauzer Variation, Classical Variation, Kantscher Line",keep,10,18,592,0.6791,,
+Sicilian Defense,1503,"Sicilian Defense: Richter-Rauzer Variation, Neo-Modern Variation, Nyezhmetdinov Attack",keep,10,18,1458,0.714,,
+Sicilian Defense,1494,"Sicilian Defense: Richter-Rauzer Variation, Ivanov Variation",keep,7,12,689,0.5668,,
+Sicilian Defense,1485,"Sicilian Defense: Richter-Rauzer Variation, Modern Variation",keep,6,10,3103,0.5881,,
+Sicilian Defense,1484,"Sicilian Defense: Richter-Rauzer Variation, Dragon Variation",keep,6,10,274,0.4613,,
+Sicilian Defense,1475,"Sicilian Defense: Classical Variation, Anti-Sozin Variation",keep,6,10,3352,0.5926,,
+Sicilian Defense,1477,Sicilian Defense: Magnus Smith Trap,keep,7,12,47,0.4531,,
+Sicilian Defense,1568,"Sicilian Defense: Sozin Attack, Main Line, Sherbakov Variation",keep,10,18,25,0.5696,,
+Sicilian Defense,1478,Sicilian Defense: Boleslavsky Variation,keep,6,10,2636,0.5786,,
+Sicilian Defense,1514,"Sicilian Defense: Dragon Variation, Classical Variation, Grigoriev Variation",keep,8,14,301,0.5793,,
+Sicilian Defense,1481,"Sicilian Defense: Classical Variation, Dragon Transfer",keep,7,12,72,0.4695,,
+Sicilian Defense,1386,"Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation, Peresypkin's Sacrifice",keep,10,18,8089,0.7853,,
+Sicilian Defense,1385,"Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation, Novosibirsk Variation",keep,10,18,3132,0.745,,
+Sicilian Defense,1378,"Sicilian Defense: Lasker-Pelikan Variation, Bird Variation",keep,8,14,898,0.6264,,
+Sicilian Defense,1523,"Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack",keep,13,24,27,0.6578,,
+Sicilian Defense,1519,"Sicilian Defense: Dragon Variation, Classical Variation, Bernard Defense",keep,13,24,10,0.6311,,
+Sicilian Defense,1524,"Sicilian Defense: Dragon Variation, Classical Variation, Tartakower Line",keep,10,18,324,0.6567,,
+Sicilian Defense,1518,"Sicilian Defense: Dragon Variation, Classical Variation, Alekhine Line",keep,9,16,78,0.5701,,
+Sicilian Defense,1517,"Sicilian Defense: Dragon Variation, Classical Variation, Zollner Gambit",keep,9,16,115,0.5841,,
+Sicilian Defense,1391,"Sicilian Defense: Dragon Variation, Modern Bc4 Variation",keep,7,12,596,0.5599,,
+Sicilian Defense,1397,"Sicilian Defense: Accelerated Dragon, Maróczy Bind, Breyer Variation",keep,7,12,2063,0.621,,
+Sicilian Defense,1395,"Sicilian Defense: Accelerated Dragon, Simagin Variation",keep,7,12,25,0.4299,,
+Sicilian Defense,1393,"Sicilian Defense: Accelerated Dragon, Maróczy Bind, Gurgenidze Variation",keep,7,12,1777,0.6133,,
+Sicilian Defense,1373,"Sicilian Defense: O'Kelly Variation, Maróczy Bind, Geller Line",keep,5,8,292,0.3833,,
+Sicilian Defense,1372,Sicilian Defense: Nimzo-American Variation,extend,10,18,54,0.5945,,
+Sicilian Defense,1369,Sicilian Defense: Godiva Variation,extend,6,10,3440,0.5942,,
+Sicilian Defense,1367,Sicilian Defense: Flohr Variation,extend,10,18,966,0.6978,,
+Sicilian Defense,1370,Sicilian Defense: Kalashnikov Variation,keep,5,8,8006,0.5798,,
+Sicilian Defense,1362,"Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation, Gufeld Gambit",keep,5,8,728,0.4296,,
+Sicilian Defense,1363,"Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation, Lutikov Gambit",keep,5,8,3315,0.5193,,
+Sicilian Defense,1365,"Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Gurgenidze Variation",keep,5,8,2042,0.4887,,
+Sicilian Defense,1358,"Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, San Francisco Gambit",extend,5,8,61,0.3151,,
+Sicilian Defense,1353,"Sicilian Defense: Closed, Anti-Sveshnikov Variation, Kharlov-Kramnik Line",keep,6,10,310,0.4671,,
+Sicilian Defense,1354,"Sicilian Defense: Closed, Anti-Sveshnikov Variation, with Nf6",keep,5,8,941,0.4436,,
+Sicilian Defense,1561,"Sicilian Defense: Scheveningen Variation, Classical Variation, Paulsen Variation",keep,8,14,414,0.5927,,
+Sicilian Defense,1559,"Sicilian Defense: Scheveningen Variation, Classical Main Line",keep,10,18,1161,0.705,,
+Sicilian Defense,1562,"Sicilian Defense: Scheveningen Variation, Classical Variation, Paulsen Variation",keep,9,16,856,0.6621,,
+Sicilian Defense,1444,"Sicilian Defense: Taimanov Variation, Bastrikov Variation",keep,6,10,11859,0.6724,,
+Sicilian Defense,1442,"Sicilian Defense: Taimanov Variation, Bastrikov Variation, Ponomariov Gambit",keep,7,12,139,0.496,,
+Sicilian Defense,1438,"Sicilian Defense: Four Knights Variation, Sveshnikov Transfer",keep,6,10,3861,0.6011,,
+Sicilian Defense,1435,"Sicilian Defense: Four Knights Variation, American Attack",keep,6,10,2121,0.5661,,
+Sicilian Defense,1436,"Sicilian Defense: Four Knights Variation, Cobra Variation",keep,6,10,948,0.5223,,
+Sicilian Defense,1440,Sicilian Defense: Taimanov Variation,keep,5,8,6895,0.569,,
+Sicilian Defense,1553,"Sicilian Defense: Scheveningen Variation, Modern Variation",keep,6,10,1902,0.56,,
+Sicilian Defense,1431,"Sicilian Defense: Taimanov Variation, Gary Gambit",keep,8,14,42,0.5033,,
+Sicilian Defense,1432,"Sicilian Defense: Taimanov Variation, Modern Line",keep,10,18,856,0.6932,,
+Sicilian Defense,1423,"Sicilian Defense: Kan Variation, Polugaevsky Variation",keep,5,8,5880,0.5578,,
+Sicilian Defense,1424,"Sicilian Defense: Kan Variation, Swiss Cheese Variation",keep,5,8,1030,0.4487,,
+Sicilian Defense,1421,"Sicilian Defense: Kan Variation, Gipslis Variation",keep,7,12,281,0.5259,,
+Sicilian Defense,1428,"Sicilian Defense: Kan Variation, Wing Attack, Christiansen's Dream",keep,7,12,255,0.5217,,
+Sicilian Defense,1426,"Sicilian Defense: Kan Variation, Knight Variation",keep,6,10,418,0.4813,,
+Sicilian Defense,1419,"Sicilian Defense: Kan Variation, Maróczy Bind, Hedgehog Variation",keep,5,8,12,0.2572,,
+Sicilian Defense,1418,"Sicilian Defense: Kan Variation, Maróczy Bind, Bronstein Variation",keep,7,12,327,0.5326,,
+Sicilian Defense,1555,"Sicilian Defense: Scheveningen Variation, Modern Variation",keep,9,16,712,0.6545,,
+Sicilian Defense,1551,"Sicilian Defense: Scheveningen Variation, Tal Variation",keep,7,12,487,0.5506,,
+Sicilian Defense,1405,Sicilian Defense: Gaw-Paw Variation,keep,5,8,110,0.3392,,
+Sicilian Defense,1412,"Sicilian Defense: Pin Variation, Jaffe Variation",keep,6,10,19,0.3533,,
+Sicilian Defense,1408,Sicilian Defense: Kveinis Variation,extend,6,10,170,0.4398,,
+Sicilian Defense,1410,Sicilian Defense: Paulsen-Basman Defense,extend,7,12,51,0.4562,,
+Sicilian Defense,1277,Sicilian Defense: Delayed Alapin Variation,keep,5,8,5887,0.5579,,
+Sicilian Defense,1278,Sicilian Defense: Delayed Alapin Variation,keep,6,10,32,0.3722,,
+Sicilian Defense,1398,"Sicilian Defense: Alapin Variation, Sherzer Variation",keep,5,8,20,0.2741,,
+Sicilian Defense,1406,"Sicilian Defense: Kan Variation, Wing Attack, Fianchetto Variation",keep,5,8,146,0.3514,,
+Sicilian Defense,1342,"Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line",extend,5,8,69,0.32,,
+Sicilian Defense,1336,"Sicilian Defense: O'Kelly Variation, Normal System, Taimanov Line",drop (rare),4,6,59,0.2133,774157,0.3119
+Sicilian Defense,1350,"Sicilian Defense: Nimzowitsch Variation, Exchange Variation",extend,5,8,515,0.4114,,
+Sicilian Defense,1351,"Sicilian Defense: Nimzowitsch Variation, Main Line",keep,6,10,486,0.4886,,
+Sicilian Defense,1321,"Sicilian Defense: Hyperaccelerated Pterodactyl, Exchange Variation",keep,6,10,77,0.4064,,
+Sicilian Defense,1249,"Sicilian Defense: Smith-Morra Gambit Accepted, Larsen Defense",review (rare at master level),8,14,9,0.4509,15530,0.4591
+Sicilian Defense,1256,"Sicilian Defense: Smith-Morra Gambit Accepted, Siberian Variation, Siberian Trap",keep,8,14,29,0.4902,,
+Sicilian Defense,1239,"Sicilian Defense: Smith-Morra Gambit Accepted, Chicago Defense",keep,9,16,32,0.5392,,
+Sicilian Defense,1251,"Sicilian Defense: Smith-Morra Gambit Accepted, Morphy Defense Deferred",review (rare at master level),8,14,2,0.4049,19600,0.4668
+Sicilian Defense,1253,"Sicilian Defense: Smith-Morra Gambit Accepted, Pin Defense",keep,6,10,94,0.4145,,
+Sicilian Defense,1250,"Sicilian Defense: Smith-Morra Gambit Accepted, Morphy Defense",keep,6,10,15,0.345,,
+Sicilian Defense,1241,"Sicilian Defense: Smith-Morra Gambit Accepted, Classical Formation",keep,7,12,218,0.5149,,
+Sicilian Defense,1245,"Sicilian Defense: Smith-Morra Gambit Accepted, Fianchetto Defense",review (rare at master level),6,10,7,0.3197,264675,0.4465
+Sicilian Defense,1244,"Sicilian Defense: Smith-Morra Gambit Accepted, Fianchetto Defense",keep,5,8,34,0.2929,,
+Sicilian Defense,1240,"Sicilian Defense: Smith-Morra Gambit Accepted, Chicago Defense",keep,7,12,11,0.4015,,
+Sicilian Defense,1247,"Sicilian Defense: Smith-Morra Gambit Accepted, Finegold Defense",keep,8,14,12,0.4602,,
+Sicilian Defense,1246,"Sicilian Defense: Smith-Morra Gambit Accepted, Fianchetto Defense",review (rare at master level),5,8,3,0.2163,163047,0.3435
+Sicilian Defense,1258,"Sicilian Defense: Smith-Morra Gambit Accepted, Taimanov Formation",keep,6,10,28,0.3673,,
+Sicilian Defense,1248,"Sicilian Defense: Smith-Morra Gambit Accepted, Kan Formation",keep,5,8,155,0.3541,,
+Sicilian Defense,1243,"Sicilian Defense: Smith-Morra Gambit Accepted, Fianchetto Defense",drop (rare),4,6,3,0.1298,879894,0.3186
+Sicilian Defense,1261,"Sicilian Defense: Smith-Morra Gambit Declined, Dubois Variation",extend,10,18,50,0.592,,
+Sicilian Defense,1224,Sicilian Defense: Coles Sicilian Gambit,drop (rare),4,6,5,0.1413,1876010,0.3615
+Sicilian Defense,1235,"Sicilian Defense: Morphy Gambit, Andreaschek Gambit",drop (rare),3,4,51,0.095,629808,0.1654
+Sicilian Defense,1300,"Sicilian Defense: Closed, Botvinnik Defense, Edge Variation",keep,7,12,179,0.5065,,
+Sicilian Defense,1301,"Sicilian Defense: Closed, Botvinnik Defense, with Nge2",keep,6,10,189,0.4445,,
+Sicilian Defense,1297,"Sicilian Defense: Closed, Smyslov Variation",keep,6,10,280,0.4623,,
+Sicilian Defense,1290,"Sicilian Defense: Closed, Portland Attack",extend,5,8,33,0.2918,,
+Sicilian Defense,1293,"Sicilian Defense: Grand Prix Attack, Schofman Variation",keep,5,8,907,0.4416,,
+Sicilian Defense,1284,Sicilian Defense: Closed,extend,6,10,129,0.4279,,
+Sicilian Defense,1285,Sicilian Defense: Closed,extend,5,8,513,0.4112,,
+Sicilian Defense,1286,"Sicilian Defense: Closed, Carlsen Variation",extend,10,18,115,0.62,,
+Sicilian Defense,1272,"Sicilian Defense: Alapin Variation, Barmen Defense, Milner-Barry Attack",keep,7,12,508,0.5525,,
+Sicilian Defense,1271,"Sicilian Defense: Alapin Variation, Barmen Defense, Endgame Variation",keep,9,16,30,0.537,,
+Sicilian Defense,1268,"Sicilian Defense: Alapin Variation, Barmen Defense",extend,10,18,60,0.598,,
+Sicilian Defense,1273,"Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line",keep,5,8,2508,0.5015,,
+Sicilian Defense,1274,"Sicilian Defense: Alapin Variation, Smith-Morra Declined",extend,10,18,1236,0.7075,,
+Sicilian Defense,1276,"Sicilian Defense: Alapin Variation, Stoltz Attack, Ivanchuk Line",keep,8,14,492,0.6,,
+Sicilian Defense,1231,Sicilian Defense: McDonnell Attack,keep,7,12,15,0.412,,
+Sicilian Defense,1230,Sicilian Defense: McDonnell Attack,keep,5,8,13,0.2598,,
+Sicilian Defense,1228,Sicilian Defense: McDonnell Attack,extend,6,10,43,0.3834,,
+Sicilian Defense,1221,"Sicilian Defense: Wing Gambit, Romanian Defense",keep,7,12,25,0.4299,,
+Sicilian Defense,1220,"Sicilian Defense: Wing Gambit, Nanu Gambit",keep,6,10,46,0.3859,,
+Sicilian Defense,1209,"Sicilian Defense: Kronberger Variation, Nemeth Gambit",drop (rare),3,4,0,0.0299,1268,0.035
+Sicilian Defense,1204,Sicilian Defense: Gloria Variation,drop (rare),4,6,3,0.1298,2091,0.1164
+Sicilian Defense,1198,Sicilian Defense: Big Clamp Formation,drop (rare),3,4,3,0.0468,394278,0.1472
+Slav Defense,3074,"Slav Defense: Czech Variation, Krause Attack, Fazekas Gambit",keep,6,10,357,0.5135,,
+Slav Defense,3072,"Slav Defense: Czech Variation, Carlsbad Variation, Morozevich Variation",keep,11,20,1193,0.7611,,
+Slav Defense,3076,"Slav Defense: Czech Variation, Wiesbaden Variation, Sharp Line",keep,7,12,1173,0.6336,,
+Slav Defense,3078,"Slav Defense: Czech Variation, Lasker Variation",keep,6,10,27,0.3966,,
+Slav Defense,3081,"Slav Defense: Czech Variation, Dutch Variation, Sämisch Variation",keep,9,16,177,0.631,,
+Slav Defense,3066,Slav Defense: Smyslov Variation,keep,5,8,514,0.4549,,
+Slav Defense,3068,Slav Defense: Steiner Variation,keep,5,8,831,0.4831,,
+Slav Defense,3067,Slav Defense: Soultanbeieff Variation,keep,5,8,1449,0.5179,,
+Slav Defense,3060,Slav Defense: Geller Gambit,keep,5,8,899,0.4879,,
+Slav Defense,3057,Slav Defense: Chebanenko Variation,keep,5,8,1536,0.5217,,
+Slav Defense,3062,Slav Defense: Süchting Variation,extend,5,8,58,0.3464,,
+Slav Defense,3061,Slav Defense: Schlechter Variation,extend,5,8,545,0.4583,,
+Slav Defense,3047,"Slav Defense: Quiet Variation, Amsterdam Variation",keep,7,12,83,0.5081,,
+Slav Defense,3048,"Slav Defense: Quiet Variation, Landau Variation",keep,7,12,10,0.426,,
+Slav Defense,3050,"Slav Defense: Quiet Variation, Schallopp Defense",keep,5,8,9215,0.6526,,
+Slav Defense,3046,"Slav Defense: Quiet Variation, Pin Defense",extend,10,18,111,0.6471,,
+Slav Defense,3043,Slav Defense: Modern Line,keep,5,8,161,0.3935,,
+Slav Defense,3042,Slav Defense: Modern Line,keep,5,8,297,0.4248,,
+Slav Defense,3054,"Slav Defense: Exchange Variation, Trifunovic Variation",keep,8,14,710,0.6525,,
+Slav Defense,3036,"Slav Defense: Slav Gambit, Alekhine Attack",extend,10,18,74,0.6327,,
+Slav Defense,3038,"Slav Defense: Winawer Countergambit, Anti-Winawer Gambit",extend,9,16,49,0.5823,,
+Slav Defense,3035,"Slav Defense: Exchange Variation, Boor Attack",extend,5,8,4662,0.5993,,
+Slav Defense,3044,Slav Defense: Modern Line,keep,5,8,879,0.4865,,
+Sodium Attack,99,Sodium Attack: Celadon Variation,drop (joke line),5,0,0,,12,
+St. George Defense,902,St. George Defense: San Jorge Variation,review (rare at master level),6,5,2,0.3763,39954,0.5154
+St. George Defense,901,St. George Defense: Polish Variation,extend,6,5,103,0.8278,,
+Tarrasch Defense,3210,"Tarrasch Defense: Classical Variation, Spassky Variation",keep,11,22,195,0.6452,,
+Tarrasch Defense,3204,"Tarrasch Defense: Classical Variation, Chandler Variation",keep,12,24,31,0.6198,,
+Tarrasch Defense,3208,"Tarrasch Defense: Classical Variation, Petursson Variation",keep,10,20,127,0.6044,,
+Tarrasch Defense,3201,"Tarrasch Defense: Classical Variation, Advance Variation",keep,9,18,1263,0.6494,,
+Tarrasch Defense,3202,"Tarrasch Defense: Classical Variation, Bogoljubow Variation",keep,10,20,33,0.5651,,
+Tarrasch Defense,3205,"Tarrasch Defense: Classical Variation, Classical Tarrasch Gambit",keep,9,18,174,0.5816,,
+Tarrasch Defense,3209,"Tarrasch Defense: Classical Variation, Réti Variation",keep,9,18,2015,0.6664,,
+Tarrasch Defense,3193,Tarrasch Defense: Dubov Tarrasch,keep,8,16,570,0.5854,,
+Tarrasch Defense,3198,Tarrasch Defense: Wagner Variation,keep,7,14,46,0.453,,
+Tarrasch Defense,3197,"Tarrasch Defense: Swedish Variation, Central Break",keep,6,12,302,0.4644,,
+Tarrasch Defense,3185,Tarrasch Defense: Grünfeld Gambit,keep,7,14,33,0.4424,,
+Tarrasch Defense,3190,Tarrasch Defense: Tarrasch Gambit,keep,6,12,24,0.3761,,
+Tarrasch Defense,3192,Tarrasch Defense: von Hennig Gambit,keep,7,14,19,0.4253,,
+Tarrasch Defense,3189,Tarrasch Defense: Symmetrical Variation,keep,6,12,1508,0.5311,,
+Three Knights Opening,2380,Three Knights Opening: Schlechter Variation,drop (rare),4,2,77,0.0703,950968,0.0924
+Three Knights Opening,2382,Three Knights Opening: Steinitz-Rosenthal Variation,keep,5,4,121,0.2969,,
+Torre Attack,626,"Torre Attack: Classical Defense, Petrosian Gambit",keep,5,6,149,0.3172,,
+Torre Attack,627,Torre Attack: Wagner Gambit,drop (rare),4,4,31,0.1207,86728,0.1778
+Torre Attack,649,"Torre Attack: Fianchetto Defense, Euwe Variation",extend,9,14,248,0.634,,
+Trompowsky Attack,609,"Trompowsky Attack: Edge Variation, Hergert Gambit",review (rare at master level),7,10,0,0.3405,9,0.2371
+Trompowsky Attack,610,"Trompowsky Attack: Edge Variation, Hergert Gambit",review (rare at master level),6,8,1,0.2837,435,0.2687
+Trompowsky Attack,613,"Trompowsky Attack: Raptor Variation, Hergert Gambit",drop (joke line),4,4,19,0.168,141904,0.3068
+Trompowsky Attack,611,Trompowsky Attack: Poisoned Pawn Variation,extend,8,12,48,0.5961,,
+Van Geet Opening,121,Van Geet Opening: Novosibirsk Variation,drop (rare),4,7,27,0.1902,233072,0.2239
+Van Geet Opening,127,Van Geet Opening: Sicilian Two Knights,extend,5,9,57,0.2989,,
+Van Geet Opening,124,"Van Geet Opening: Pfeiffer Gambit, Sleipnir Countergambit",drop (rare),4,7,0,0.1076,172,0.0799
+Van Geet Opening,114,Van Geet Opening: Jendrossek Gambit,review (rare at master level),6,11,0,0.242,4,0.1423
+Van Geet Opening,110,Van Geet Opening: Gladbacher Gambit,drop (rare),4,7,0,0.1076,1003,0.1028
+Van Geet Opening,126,Van Geet Opening: Reversed Scandinavian,drop (rare),4,7,4,0.1448,224252,0.2227
+Van Geet Opening,904,Van Geet Opening: Berlin Gambit,extend,6,11,45,0.3643,,
+Van Geet Opening,2015,"Van Geet Opening: Grünfeld Defense, Steiner Gambit",drop (rare),4,7,1,0.1188,154608,0.2112
+Van't Kruijs Opening,136,"Van't Kruijs Opening: Keoni-Hiva Gambit, Alua Variation",drop (joke line),4,4,0,0.8409,2971,0.1753
+Van't Kruijs Opening,137,"Van't Kruijs Opening: Keoni-Hiva Gambit, Ekolu Variation",drop (joke line),4,4,0,0.8409,3025,0.1761
+Van't Kruijs Opening,135,"Van't Kruijs Opening: Keoni-Hiva Gambit, Akahi Variation",drop (joke line),4,4,0,0.8409,2835,0.1733
+Vienna Gambit,1915,"Vienna Gambit, with Max Lange Defense: Pierce Gambit",keep,5,7,42,0.2774,,
+Vienna Gambit,1913,"Vienna Gambit, with Max Lange Defense: Hamppe-Muzio Gambit",review (rare at master level),6,9,8,0.3068,46940,0.3068
+Vienna Gambit,1912,"Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Thorold Variation",keep,8,13,10,0.4489,,
+Vienna Gambit,1918,"Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Fraser-Minckwitz Defense",keep,5,7,84,0.3062,,
+Vienna Gambit,1916,"Vienna Gambit, with Max Lange Defense: Quelle Gambit",drop (rare),4,5,13,0.1313,185611,0.157
+Vienna Game,1954,"Vienna Game: Stanley Variation, Frankenstein-Dracula Variation",keep,10,16,62,0.735,,
+Vienna Game,1951,Vienna Game: Adams' Gambit,review (rare at master level),6,8,8,0.4183,178,0.1834
+Vienna Game,1953,"Vienna Game: Stanley Variation, Alekhine Variation",keep,7,10,83,0.6292,,
+Vienna Game,1947,"Vienna Game: Stanley Variation, Eifel Gambit",drop (rare),4,4,16,0.2081,195422,0.1937
+Vienna Game,1959,Vienna Game: Heyde Variation,review (rare at master level),6,8,0,0.2958,10687,0.306
+Vienna Game,1968,"Vienna Game: Vienna Gambit, Wurzburger Trap",review (rare at master level),8,12,6,0.5461,25028,0.4875
+Vienna Game,1963,"Vienna Game: Vienna Gambit, Kaufmann Variation",keep,6,8,28,0.4892,,
+Vienna Game,1967,"Vienna Game: Vienna Gambit, Steinitz Variation",drop (rare),4,4,6,0.1628,133805,0.1762
+Vienna Game,1944,"Vienna Game: Mieses Variation, Erben Gambit",extend,8,12,238,0.7421,,
+Vienna Game,1945,"Vienna Game: Paulsen Variation, Pollock Gambit",review (rare at master level),6,8,0,0.2958,3416,0.2654
+Vienna Game,1937,"Vienna Game: Stanley Variation, Meitner-Mieses Gambit",review (rare at master level),5,6,5,0.2892,863190,0.4288
+Vienna Game,1957,"Vienna Game: Stanley Variation, Bronstein Gambit",keep,5,6,15,0.3474,,
+Vienna Game,1936,"Vienna Game: Pierce Gambit, Rushmere Attack",review (rare at master level),9,14,0,0.4985,6,0.2978
+Vienna Game,1929,"Vienna Game: Hamppe-Muzio, Dubois Variation",review (rare at master level),8,12,2,0.4983,2154,0.3974
+Vienna Game,1934,"Vienna Game: Paulsen Variation, Mariotti Gambit",keep,5,6,13,0.3392,,
+Ware Opening,143,Ware Opening: Ware Gambit,drop (joke line),4,0,0,,803,
+Zaire Defense,542,Zaire Defense,drop (joke line),4,0,0,,25482,
+Zukertort Opening,270,Zukertort Opening: Reversed Grünfeld,keep,5,9,874,0.4048,,
+Zukertort Opening,269,Zukertort Opening: Reversed Grünfeld,keep,5,9,1868,0.4404,,
+Zukertort Opening,238,Zukertort Opening: Regina-Nu Gambit,drop (joke line),4,7,0,0.1076,157,0.0789
+Zukertort Opening,237,Zukertort Opening: Pachman Gambit,drop (rare),4,7,0,0.1076,190,0.0811
+Zukertort Opening,209,Zukertort Opening: Shabalov Gambit,drop (rare),4,7,14,0.1732,94914,0.1969
+Zukertort Opening,226,Zukertort Opening: Double Fianchetto Attack,keep,6,11,157,0.4082,,
+Zukertort Opening,553,"Zukertort Opening: Wade Defense, Chigorin Plan",extend,6,11,71,0.3798,,
+Zukertort Opening,242,"Zukertort Opening: Tennison Gambit, Brigg's Trap",review (rare at master level),5,9,0,0.1766,1734889,0.3903
+Danish Gambit,1861,Danish Gambit Accepted: Chigorin Defense,keep,5,0,20,,6407601,
+King's Gambit,2093,King's Gambit Accepted: Double Muzio Gambit,keep,8,13,10,0.4489,,
+King's Gambit,2096,"King's Gambit Accepted: Double Muzio Gambit, Paulsen Defense",review (rare at master level),11,19,7,0.5673,1525,0.4771
+King's Gambit,2094,"King's Gambit Accepted: Double Muzio Gambit, Baldwin Gambit",review (rare at master level),9,15,0,0.4091,1008,0.381
+King's Gambit,2101,King's Gambit Accepted: Kotov Gambit,review (rare at master level),6,9,0,0.2254,934,0.1986
+King's Gambit,2099,King's Gambit Accepted: Ghulam-Kassim Gambit,review (rare at master level),6,9,2,0.263,93665,0.3313
+King's Gambit,2104,King's Gambit Accepted: McDonnell Gambit,review (rare at master level),5,7,0,0.1473,11991,0.1802
+King's Gambit,2103,"King's Gambit Accepted: Lolli Gambit, Young Variation",review (rare at master level),10,17,0,0.4544,95,0.3715
+King's Gambit,2118,"King's Gambit Accepted: Salvio Gambit, Anderssen Counterattack",review (rare at master level),7,11,2,0.3353,126997,0.4164
+King's Gambit,2091,King's Gambit Accepted: Australian Gambit,review (rare at master level),5,7,0,0.1473,457,0.113
+King's Gambit,2125,King's Gambit Accepted: Greco Gambit,review (rare at master level),10,17,0,0.4544,83,0.3685
+King's Gambit,2129,"King's Gambit Accepted: Philidor Gambit, Schultz Variation",review (rare at master level),7,11,1,0.3148,1140,0.2713
+King's Gambit,2127,King's Gambit Accepted: Mayet Gambit,review (rare at master level),6,9,3,0.2751,80155,0.3256
+King's Gambit,2126,King's Gambit Accepted: Hanstein Gambit,keep,5,7,39,0.2744,,
+King's Gambit,2105,King's Gambit Accepted: Middleton Countergambit,review (rare at master level),7,11,0,0.2956,303,0.2405
+King's Gambit,2141,"King's Gambit Accepted: Kieseritzky Gambit, Anderssen-Cordel Gambit",review (rare at master level),9,15,0,0.4091,93,0.325
+King's Gambit,2154,"King's Gambit Accepted: Kieseritzky Gambit, Rice Gambit",review (rare at master level),8,13,3,0.4092,206,0.2907
+King's Gambit,2143,"King's Gambit Accepted: Kieseritzky Gambit, Berlin Defense, Rubinstein Variation",keep,6,9,82,0.3973,,
+King's Gambit,2144,"King's Gambit Accepted: Kieseritzky Gambit, Berlin Defense, de Riviere Variation",keep,6,9,49,0.3752,,
+King's Gambit,2147,"King's Gambit Accepted: Kieseritzky Gambit, Brentano Defense, Caro Variation",review (rare at master level),8,13,0,0.3565,69,0.2672
+King's Gambit,2159,"King's Gambit Accepted: Kieseritzky, Salvio Defense, Cozio Variation",review (rare at master level),7,11,0,0.2956,92,0.2158
+King's Gambit,2156,"King's Gambit Accepted: Kieseritzky, Long Whip Defense, Jaenisch Variation",drop (joke line),8,13,0,0.3565,2020,0.3465
+King's Gambit,2134,"King's Gambit Accepted: Allgaier, Blackburne Gambit",review (rare at master level),7,11,5,0.3644,2163,0.2875
+King's Gambit,2136,"King's Gambit Accepted: Allgaier, Horny Defense",drop (joke line),8,13,0,0.3565,28985,0.4253
+King's Gambit,2135,"King's Gambit Accepted: Allgaier, Cook Variation",review (rare at master level),10,17,0,0.4544,391,0.4037
+King's Gambit,2138,"King's Gambit Accepted: Allgaier, Urusov Attack",review (rare at master level),9,15,1,0.4284,3772,0.4161
+King's Gambit,2115,"King's Gambit Accepted: Rosentreter Gambit, Sörensen Gambit",review (rare at master level),5,7,0,0.1473,4879,0.1584
+King's Gambit,2116,"King's Gambit Accepted: Rosentreter Gambit, Testa Variation",keep,5,7,27,0.2604,,
+King's Gambit,2114,"King's Gambit Accepted: Rosentreter Gambit, Bird Gambit",keep,6,9,26,0.3497,,
+King's Gambit,2112,King's Gambit Accepted: Quaade Gambit,extend,5,7,76,0.3019,,
+King's Gambit,2073,"King's Gambit Accepted: Fischer Defense, Schulder Gambit",drop (rare),4,5,0,0.0685,421,0.0465
+King's Gambit,2074,"King's Gambit Accepted: Fischer Defense, Spanish Variation",review (rare at master level),5,7,0,0.1473,155995,0.2599
+King's Gambit,2092,King's Gambit Accepted: Blachly Gambit,drop (rare),4,5,40,0.1644,7822220,0.3317
+King's Gambit,2088,"King's Gambit Accepted: Abbazia Defense, Main Line",keep,7,11,33,0.4326,,
+King's Gambit,2085,"King's Gambit Accepted: Cunningham Defense, Bertin Gambit",review (rare at master level),7,11,0,0.2956,306018,0.451
+King's Gambit,2081,"King's Gambit Accepted: Schallopp Defense, Tashkent Attack",review (rare at master level),5,7,0,0.1473,1156,0.129
+King's Gambit,2045,"King's Gambit Accepted: Bishop's Gambit, Grimm Attack",review (rare at master level),7,11,0,0.2956,3,0.1581
+King's Gambit,2050,"King's Gambit Accepted: Bishop's Gambit, McDonnell Attack",review (rare at master level),7,11,0,0.2956,24,0.191
+King's Gambit,2042,"King's Gambit Accepted: Bishop's Gambit, Fraser Variation",review (rare at master level),7,11,0,0.2956,2,0.1524
+King's Gambit,2038,"King's Gambit Accepted: Bishop's Gambit, Classical Defense, Cozio Attack",review (rare at master level),5,7,0,0.1473,90,0.0896
+King's Gambit,2036,"King's Gambit Accepted: Bishop's Gambit, Chigorin's Attack",review (rare at master level),6,9,1,0.2435,4,0.1083
+King's Gambit,2037,"King's Gambit Accepted: Bishop's Gambit, Classical Defense",review (rare at master level),6,9,0,0.2254,54,0.1447
+King's Gambit,2028,"King's Gambit Accepted: Bishop's Gambit, Anderssen Variation",drop (rare),4,5,99,0.1971,77055,0.1317
+King's Gambit,2059,"King's Gambit Accepted: Lopez-Gianutio Countergambit, Hein Variation",review (rare at master level),6,9,0,0.2254,3,0.1049
+King's Gambit,2052,"King's Gambit Accepted: Bishop's Gambit, Paulsen Attack",keep,5,7,19,0.2476,,
+King's Gambit,2067,"King's Gambit Accepted: Tartakower Gambit, Weiss Defense",drop (rare),4,5,2,0.0903,389,0.0457
+King's Gambit,2016,"King's Gambit Declined: Falkbeer Countergambit, Alapin Variation",review (rare at master level),9,15,7,0.4878,2965,0.4094
+King's Gambit,2023,"King's Gambit Declined: Falkbeer Countergambit, Tarrasch Variation",review (rare at master level),8,13,1,0.376,631,0.3168
+King's Gambit,2022,"King's Gambit Declined: Falkbeer Countergambit, Charousek Variation",review (rare at master level),8,13,0,0.3565,171,0.2866
+King's Gambit,2019,"King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit, Keres Variation",review (rare at master level),5,7,2,0.1795,11589,0.1793
+King's Gambit,2021,"King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit, Old Line",keep,5,7,13,0.2346,,
+King's Gambit,2003,"King's Gambit Declined: Falkbeer Countergambit, Anderssen Attack",drop (rare),4,5,1,0.0786,66710,0.1279
+King's Gambit,2012,"King's Gambit Declined: Falkbeer Countergambit, Pickler Gambit",drop (joke line),4,5,18,0.1402,198817,0.1592
+King's Gambit,1972,"King's Gambit Declined: Classical Variation, Euwe Attack",review (rare at master level),6,9,6,0.2971,2062,0.2168
+King's Gambit,1977,"King's Gambit Declined: Classical, Réti Variation",review (rare at master level),7,11,2,0.3353,11,0.1779
+King's Gambit,1976,"King's Gambit Declined: Classical, Hanham Variation",extend,8,13,45,0.504,,
+King's Gambit,1973,"King's Gambit Declined: Classical Variation, Rotlewi Countergambit",drop (rare),4,5,12,0.1293,15684,0.0958
+King's Gambit,1978,"King's Gambit Declined: Classical, Soldatenkov Variation",drop (rare),4,5,7,0.116,254382,0.1672
+King's Gambit,1988,"King's Gambit Declined: Norwalde Variation, Schubert Variation",drop (rare),4,5,4,0.1038,4878,0.0758
+King's Gambit,1987,"King's Gambit Declined: Norwalde Variation, Bücker Gambit",review (rare at master level),5,7,3,0.1902,3047,0.1481
+King's Gambit,1991,"King's Gambit Declined: Panteldakis Countergambit, Pawn Sacrifice Line",review (rare at master level),6,9,0,0.2254,540,0.1868
+King's Gambit,1994,"King's Gambit Declined: Panteldakis Countergambit, Symmetrical Variation",review (rare at master level),6,9,2,0.263,2142,0.2177
+King's Gambit,1980,King's Gambit Declined: Hobbs-Zilbermints Gambit,drop (rare),4,5,0,0.0685,3344,0.0703
+King's Gambit,2006,"King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit, Morphy Defense",keep,6,9,33,0.3591,,
+King's Gambit,2013,"King's Gambit Declined: Falkbeer Countergambit, Rubinstein Variation",review (rare at master level),5,7,8,0.2189,109191,0.247
+King's Gambit,1979,"King's Gambit Declined: Classical, Svenonius Variation",keep,8,13,26,0.4831,,
+Queen's Gambit,3349,"Queen's Gambit Declined: Cambridge Springs Defense, Yugoslav Variation",keep,7,13,1286,0.5508,,
+Queen's Gambit,3345,"Queen's Gambit Declined: Cambridge Springs Defense, Argentine Variation",keep,9,17,30,0.508,,
+Queen's Gambit,3347,"Queen's Gambit Declined: Cambridge Springs Defense, Capablanca Variation",keep,7,13,119,0.4586,,
+Queen's Gambit,3336,"Queen's Gambit Declined: Capablanca Variation, Anti-Cambridge Springs Variation",keep,6,11,63,0.3756,,
+Queen's Gambit,3341,Queen's Gambit Declined: Rochlin Variation,review (rare at master level),7,13,0,0.301,668,0.2847
+Queen's Gambit,3335,Queen's Gambit Declined: Alekhine Variation,keep,6,11,11,0.3205,,
+Queen's Gambit,3244,"Queen's Gambit Declined: Knight Defense, Alekhine Gambit",keep,6,11,453,0.4494,,
+Queen's Gambit,3333,"Queen's Gambit Declined: Pseudo-Tarrasch Variation, Primitive Pillsbury Variation",keep,6,11,10,0.3178,,
+Queen's Gambit,3334,"Queen's Gambit Declined: Semi-Tarrasch Defense, Krause Variation",review (rare at master level),8,15,4,0.4058,299,0.3191
+Queen's Gambit,3332,"Queen's Gambit Declined: Pseudo-Tarrasch Variation, Canal Variation",keep,5,9,124,0.3258,,
+Queen's Gambit,3359,Queen's Gambit Declined: Neo-Orthodox Variation,keep,6,11,259,0.4272,,
+Queen's Gambit,3357,"Queen's Gambit Declined: Modern Variation, Heral Variation",review (rare at master level),5,9,3,0.2155,719384,0.3539
+Queen's Gambit,3233,"Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",keep,10,19,1871,0.6782,,
+Queen's Gambit,3234,"Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",keep,11,21,871,0.6786,,
+Queen's Gambit,3226,"Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",keep,8,15,3626,0.639,,
+Queen's Gambit,3228,"Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",keep,9,17,1246,0.6326,,
+Queen's Gambit,3217,"Queen's Gambit Declined: Exchange Variation, Chameleon Variation",keep,10,19,27,0.5426,,
+Queen's Gambit,3216,"Queen's Gambit Declined: Exchange Variation, Carlsen Variation",keep,7,13,868,0.5344,,
+Queen's Gambit,3223,Queen's Gambit Declined: Harrwitz Attack,extend,5,9,510,0.3812,,
+Queen's Gambit,3214,Queen's Gambit Declined: Exchange Variation,keep,7,13,38,0.4201,,
+Queen's Gambit,3182,Queen's Gambit Declined: Tarrasch Defense,keep,7,13,207,0.4786,,
+Queen's Gambit,3164,"Queen's Gambit Declined: Semi-Slav, Abrahams Variation",keep,7,13,1654,0.5615,,
+Queen's Gambit,3161,"Queen's Gambit Declined: Charousek Variation, Miladinovic Gambit",review (rare at master level),5,9,0,0.1766,5699,0.2067
+Queen's Gambit,3153,"Queen's Gambit Declined: Tarrasch Defense, Pseudo-Tarrasch Bishop Attack",keep,5,9,329,0.3631,,
+Queen's Gambit,3199,"Queen's Gambit Declined: Tarrasch Defense, Stoltz Variation",keep,10,19,50,0.5605,,
+Queen's Gambit,3143,"Queen's Gambit Accepted: Classical Defense, Alekhine System, Main Line",keep,9,17,402,0.5918,,
+Queen's Gambit,3144,"Queen's Gambit Accepted: Classical Defense, Alekhine System, Smyslov Variation",keep,10,19,663,0.6421,,
+Queen's Gambit,3141,"Queen's Gambit Accepted: Classical, Flohr Variation",review (rare at master level),13,25,3,0.5755,15,0.4471
+Queen's Gambit,3137,"Queen's Gambit Accepted: Classical Defense, Russian Gambit",keep,7,13,263,0.4875,,
+Queen's Gambit,3135,"Queen's Gambit Accepted: Classical Defense, Rubinstein Variation",keep,7,13,2214,0.5743,,
+Queen's Gambit,3133,"Queen's Gambit Accepted: Classical Defense, Main Line",keep,7,13,790,0.5305,,
+Queen's Gambit,3138,Queen's Gambit Accepted: Furman Variation,keep,7,13,2542,0.5804,,
+Queen's Gambit,3125,"Queen's Gambit Accepted: Classical, Furman Variation",keep,10,19,14,0.5241,,
+Queen's Gambit,3136,"Queen's Gambit Accepted: Classical Defense, Rubinstein Variation",review (rare at master level),8,15,8,0.425,57351,0.453
+Queen's Gambit,3134,"Queen's Gambit Accepted: Classical Defense, Main Line",keep,8,15,359,0.5477,,
+Queen's Gambit,3114,Queen's Gambit Accepted: Bogoljubow Defense,keep,5,9,707,0.3953,,
+Queen's Gambit,3115,"Queen's Gambit Accepted: Gunsberg Defense, Prianishenmo Gambit",keep,7,13,316,0.4944,,
+Queen's Gambit,3111,Queen's Gambit Accepted: Mannheim Variation,keep,6,11,28,0.349,,
+Queen's Gambit,3146,Queen's Gambit Declined,keep,6,11,906,0.4787,,
+Queen's Gambit,3106,"Queen's Gambit Accepted: Alekhine Defense, Alatortsev Variation",review (rare at master level),6,11,6,0.3034,44,0.177
+Queen's Gambit,3099,"Queen's Gambit Accepted: Alekhine Defense, Borisenko-Furman Variation",extend,6,11,49,0.3672,,
+Queen's Gambit,3093,"Queen's Gambit Accepted: Old Variation, Billinger Gambit",review (rare at master level),6,11,3,0.2848,3389,0.2626
+Queen's Gambit,3096,"Queen's Gambit Accepted: Old Variation, Novikov Gambit",review (rare at master level),6,11,0,0.242,142,0.1968
+Queen's Gambit,3095,"Queen's Gambit Accepted: Old Variation, Korchnoi Gambit",review (rare at master level),6,11,0,0.242,89,0.1887
+Queen's Gambit,3094,"Queen's Gambit Accepted: Old Variation, Christensen Gambit",review (rare at master level),6,11,1,0.2578,22655,0.3122
+Queen's Gambit,3091,Queen's Gambit Accepted: Linares Variation,keep,5,9,284,0.3572,,
+Queen's Gambit,3087,"Queen's Gambit Accepted: Central Variation, McDonnell Defense, Somov Gambit",drop (rare),4,7,3,0.139,224126,0.2227
+Queen's Gambit,3020,"Queen's Gambit Declined: Albin Countergambit, Krenosz Variation",review (rare at master level),8,15,7,0.4213,5206,0.386
+Queen's Gambit,3027,"Queen's Gambit Declined: Albin Countergambit, Fianchetto Variation, Be6 Line",keep,5,9,624,0.3899,,
+Queen's Gambit,3021,"Queen's Gambit Declined: Albin Countergambit, Lasker Trap",review (rare at master level),5,9,2,0.206,355850,0.3273
+Queen's Gambit,3024,"Queen's Gambit Declined: Albin Countergambit, Spassky Variation",drop (rare),4,7,30,0.1931,146064,0.2094
+Queen's Gambit,3015,"Queen's Gambit Declined: Chigorin Defense, Modern Gambit",extend,10,19,38,0.5524,,
+Queen's Gambit,3010,"Queen's Gambit Declined: Chigorin Defense, Exchange Variation, Costa's Line",keep,8,15,320,0.5435,,
+Queen's Gambit,3014,"Queen's Gambit Declined: Chigorin Defense, Main Line, Alekhine Variation",drop (rare),4,7,71,0.2184,6015,0.1328
+Queen's Gambit,3000,"Queen's Gambit Declined: Baltic Defense, Queen Attack Deferred",drop (rare),4,7,12,0.1694,196462,0.2185
+Queen's Gambit,2940,"Queen's Gambit Declined: Baltic Defense, Pseudo-Slav",extend,8,15,101,0.5033,,
+Queen's Gambit,2997,"Queen's Gambit Declined: Baltic Defense, Argentinian Gambit",keep,5,9,126,0.3264,,
+Queen's Gambit,3149,Queen's Gambit Declined: Semmering Variation,keep,6,11,1431,0.499,,
+Queen's Gambit,3151,Queen's Gambit Declined: Stonewall Variation,keep,6,11,20,0.3384,,
+Queen's Gambit,2995,"Queen's Gambit Declined: Austrian Defense, Haberditz Variation",keep,5,9,30,0.2783,,
+Queen's Gambit,3416,"Queen's Gambit Declined: Orthodox Defense, Classical Variation",keep,14,27,100,0.6826,,
+Queen's Gambit,3414,"Queen's Gambit Declined: Orthodox Defense, Classical Variation",keep,13,25,18,0.6182,,
+Queen's Gambit,3415,"Queen's Gambit Declined: Orthodox Defense, Classical Variation",keep,13,25,98,0.6616,,
+Queen's Gambit,3408,"Queen's Gambit Declined: Orthodox Defense, Alekhine Variation",keep,11,21,223,0.6359,,
+Queen's Gambit,3411,"Queen's Gambit Declined: Orthodox Defense, Janowski Variation",keep,10,19,11,0.5175,,
+Queen's Gambit,3406,"Queen's Gambit Declined: Orthodox Defense, Bd3 Line",keep,9,17,532,0.6017,,
+Queen's Gambit,3404,"Queen's Gambit Declined: Orthodox Defense, Rubinstein Attack",keep,10,19,127,0.5886,,
+Queen's Gambit,3399,"Queen's Gambit Declined: Orthodox Defense, Rubinstein Attack",keep,9,17,37,0.5144,,
+Queen's Gambit,3397,"Queen's Gambit Declined: Orthodox Defense, Pillsbury Variation",keep,9,17,35,0.5127,,
+Queen's Gambit,3389,"Queen's Gambit Declined: Orthodox Defense, Capablanca Variation",keep,9,17,17,0.4914,,
+Queen's Gambit,3393,"Queen's Gambit Declined: Orthodox Defense, Henneberger Variation",keep,9,17,129,0.5536,,
+Queen's Gambit,3398,"Queen's Gambit Declined: Orthodox Defense, Swiss, Carlsbad Variation",keep,8,15,330,0.5447,,
+Queen's Gambit,3396,"Queen's Gambit Declined: Orthodox Defense, Main Line",keep,8,15,972,0.5853,,
+Queen's Gambit,3387,"Queen's Gambit Declined: Orthodox Defense, Rubinstein Variation",keep,8,15,511,0.5608,,
+Queen's Gambit,3385,"Queen's Gambit Declined: Orthodox Defense, Rubinstein Variation",keep,8,15,217,0.5296,,
+Queen's Gambit,3386,"Queen's Gambit Declined: Orthodox Defense, Rubinstein Variation",keep,9,17,119,0.5509,,
+Queen's Gambit,3388,"Queen's Gambit Declined: Orthodox Defense, Rubinstein Variation, Flohr Line",keep,8,15,264,0.5366,,
+Queen's Gambit,3381,"Queen's Gambit Declined: Orthodox Defense, Rauzer Variation",keep,7,13,18,0.3966,,
+Queen's Gambit,3380,"Queen's Gambit Declined: Orthodox Defense, Botvinnik Variation",keep,7,13,336,0.4967,,
+Queen's Gambit,3372,"Queen's Gambit Declined: Lasker Defense, Bernstein Variation, Mar del Plata Gambit",keep,12,23,86,0.6346,,
+Queen's Gambit,3369,"Queen's Gambit Declined: Lasker Defense, Russian Variation",review (rare at master level),13,25,0,0.5357,20,0.4522
+Queen's Gambit,3376,Queen's Gambit Declined: Tartakower Defense,keep,11,21,364,0.6509,,
+Queen's Gambit,3360,Queen's Gambit Declined: Anti-Tartakower Variation,keep,7,13,1021,0.5411,,
+Queen's Gambit,3245,Queen's Gambit Declined: Miles Variation,keep,6,11,553,0.4577,,
+Queen's Gambit,3358,Queen's Gambit Declined: Uhlmann Variation,keep,7,13,241,0.4842,,
+Queen's Gambit,3361,"Queen's Gambit Declined: Anti-Tartakower Variation, Petrosian Variation",keep,11,21,793,0.6755,,
+Queen's Gambit,3352,Queen's Gambit Declined,review (rare at master level),7,13,3,0.3455,261357,0.4507
+Queen's Gambit,3237,Queen's Gambit Declined: Harrwitz Attack,keep,10,19,937,0.6539,,
+Queen's Gambit,3238,Queen's Gambit Declined: Harrwitz Attack,keep,10,19,393,0.6247,,
+Queen's Gambit,3243,"Queen's Gambit Declined: Harrwitz Attack, Two Knights Defense, Blockade Line",keep,7,13,2089,0.5717,,
+Queen's Gambit,3247,Queen's Gambit Declined: Three Knights Variation,keep,5,9,1289,0.4226,,
+Queen's Gambit,3267,"Queen's Gambit Declined: Semi-Tarrasch Defense, Kmoch Variation",keep,11,21,17,0.5626,,
+Queen's Gambit,3270,"Queen's Gambit Declined: Semi-Tarrasch Defense, Main Line",keep,7,13,603,0.5196,,
+Queen's Gambit,3263,Queen's Gambit Declined: Semi-Tarrasch Defense,keep,7,13,604,0.5197,,
+Queen's Gambit,3264,"Queen's Gambit Declined: Semi-Tarrasch Defense, Endgame Variation",keep,8,15,608,0.5673,,
+Queen's Gambit,3255,Queen's Gambit Declined: Semi-Tarrasch Defense,keep,7,13,644,0.5222,,
+Queen's Gambit,3256,"Queen's Gambit Declined: Semi-Tarrasch Defense, Levenfish Variation",review (rare at master level),10,19,0,0.4398,10,0.3394
+Queen's Gambit,3231,"Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",keep,9,17,414,0.5929,,
+Queen's Gambit,3230,"Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",keep,9,17,4312,0.6805,,
+Queen's Gambit,3229,"Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",keep,8,15,1497,0.6024,,
+Queen's Gambit,3222,"Queen's Gambit Declined: Exchange Variation, Sämisch Variation",keep,6,11,783,0.4724,,
+Queen's Gambit,3008,Queen's Gambit Declined: Chigorin Defense,keep,5,9,139,0.33,,
+Queen's Gambit,3368,Queen's Gambit Declined: Lasker Defense,keep,8,15,34,0.4681,,
+Queen's Gambit,3215,Queen's Gambit Declined: Exchange Variation,keep,7,13,14,0.389,,
+Queen's Gambit,3354,Queen's Gambit Declined,keep,6,11,18,0.3352,,
+Queen's Gambit,3112,Queen's Gambit Accepted,keep,5,9,3767,0.4761,,
+Queen's Gambit,3249,"Queen's Gambit Declined: Vienna Variation, Quiet Variation",keep,5,9,2469,0.4543,,
+Queen's Gambit,3252,Queen's Gambit Declined: Westphalian Variation,keep,6,11,623,0.4626,,
+Queen's Gambit,3251,"Queen's Gambit Declined: Ragozin Defense, Alekhine Variation",keep,5,9,3727,0.4755,,
+Queen's Gambit,3155,Queen's Gambit Declined: Traditional Variation,keep,6,11,383,0.4426,,
+Queen's Gambit,3148,Queen's Gambit Declined: Capablanca Variation,keep,6,11,94,0.3896,,
+Queen's Gambit,3213,Queen's Gambit Declined: Exchange Variation,keep,6,11,24,0.3441,,
+Queen's Gambit,3183,Queen's Gambit Declined: Tarrasch Defense,keep,7,13,435,0.5067,,
+Queen's Gambit,3365,Queen's Gambit Declined: Pillsbury Attack,review (rare at master level),9,17,5,0.4572,10391,0.4497
+Queen's Gambit,3260,Queen's Gambit Declined: Semi-Tarrasch Defense,keep,5,9,978,0.4098,,

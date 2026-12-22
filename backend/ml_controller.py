@@ -15,6 +15,8 @@ class MLController:
             repertoire = db.execute(
                 "SELECT * FROM player_lines WHERE player_id = ?", (player_id,)
             ).fetchall()
+            # A line under "To relearn" is never due: its reviews pause until it is relearned (R23).
+            repertoire = [line for line in repertoire if not line["to_relearn"]]
             if not repertoire:
                 return "learn_first", None
             line_id = self.engine.select_line(repertoire, now)
@@ -39,25 +41,48 @@ class MLController:
             (player_id, line_id, timestamp(now), timestamp(due), state),
         )
 
-    def complete_review(self, db, player_id, line_id, session_id, now, forced_grade=None):
-        """Schedule a finished review. Returns (grade, grading details); details are None when the grade is forced."""
-        progress = db.execute(
-            "SELECT fsrs_state FROM player_lines WHERE player_id = ? AND line_id = ?",
-            (player_id, line_id),
-        ).fetchone()
-        attempts = db.execute(
+    @staticmethod
+    def _attempts(db, player_id, line_id, session_id):
+        return db.execute(
             """SELECT move_index, is_correct, response_time_ms FROM practice_events
                WHERE player_id = ? AND line_id = ? AND session_id = ?
                  AND event_type = 'move_attempted' ORDER BY event_id""",
             (player_id, line_id, session_id),
         ).fetchall()
+
+    def grade_review(self, db, player_id, line_id, session_id, *, moves, gave_up=False):
+        """Grade a review's attempts without scheduling it, as a practice replay is (grading record, 11.6)."""
+        return self.engine.grade_details(self._attempts(db, player_id, line_id, session_id), moves,
+                                         gave_up=gave_up)
+
+    def complete_review(self, db, player_id, line_id, session_id, now, *, moves, forced_grade=None,
+                        gave_up=False):
+        """Schedule a finished review of a line with `moves` player moves.
+
+        `gave_up` is True when the player pressed "I don't remember". Returns (grade, grading details);
+        details are None when the grade is forced.
+        """
+        progress = db.execute(
+            "SELECT fsrs_state FROM player_lines WHERE player_id = ? AND line_id = ?",
+            (player_id, line_id),
+        ).fetchone()
+        attempts = self._attempts(db, player_id, line_id, session_id)
+        grading = None if forced_grade else self.engine.grade_details(attempts, moves, gave_up=gave_up)
         grade, due, state = self.engine.schedule_review(
-            progress["fsrs_state"], attempts, now, grade=forced_grade
+            progress["fsrs_state"], attempts, now, moves=moves,
+            grade=forced_grade or grading["grade"],
         )
+        # Failed reviews in a row: FAILS_TO_RESTUDY of them put the line under "To relearn"; a pass resets the
+        # count (R23, Repertoire record section 7).
+        from .learning import FAILS_TO_RESTUDY
+
+        fails = db.execute("SELECT fails_in_row FROM player_lines WHERE player_id = ? AND line_id = ?",
+                           (player_id, line_id)).fetchone()["fails_in_row"]
+        fails = fails + 1 if grade == "Again" else 0
         db.execute(
-            """UPDATE player_lines SET last_reviewed_at = ?, next_review_at = ?, fsrs_state = ?
+            """UPDATE player_lines SET last_reviewed_at = ?, next_review_at = ?, fsrs_state = ?,
+                   fails_in_row = ?, to_relearn = ?
                WHERE player_id = ? AND line_id = ?""",
-            (timestamp(now), timestamp(due), state, player_id, line_id),
+            (timestamp(now), timestamp(due), state, fails, int(fails >= FAILS_TO_RESTUDY), player_id, line_id),
         )
-        grading = None if forced_grade else self.engine.grade_details(attempts)
         return grade, grading

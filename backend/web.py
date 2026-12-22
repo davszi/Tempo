@@ -89,8 +89,23 @@ class Handler:
             "/api/review/side": (self.controller.choose_review_side, ("session_id", "side"), ()),
             "/api/review/line": (self.controller.start_review_line, ("line_id",), ()),
             "/api/review/abandon": (self.controller.abandon_review, ("session_id",), ()),
+            "/api/review/give-up": (self.controller.give_up_review, ("session_id",), ()),
+            "/api/review/replay": (self.controller.replay_review, ("session_id",), ()),
             "/api/move": (self.controller.submit_move, ("session_id", "move_index", "move_uci"), ("response_time_ms",)),
             "/api/repertoire": (self.controller.repertoire, (), ()),
+            "/api/review/opening": (self.controller.start_review_opening, ("family_id",), ()),
+            "/api/review/next": (self.controller.next_in_opening, (), ()),
+            "/api/batch/suggest": (self.controller.suggest_batch, ("family_id",), ()),
+            "/api/batch/check": (self.controller.check_batch, ("family_id", "items"), ()),
+            "/api/batch/start": (self.controller.start_batch, ("family_id", "items"), ()),
+            "/api/study": (self.controller.learning_state, (), ("time_zone",)),
+            "/api/study/attempt": (self.controller.study_attempt,
+                                   ("batch_id", "session_number", "step", "position", "move_index", "move_uci"),
+                                   ("response_time_ms",)),
+            "/api/study/complete": (self.controller.complete_study_session, ("batch_id",), ("time_zone",)),
+            "/api/relearn/attempt": (self.controller.relearn_attempt, ("line_id", "step", "move_index", "move_uci"),
+                                     ("response_time_ms",)),
+            "/api/relearn/complete": (self.controller.complete_relearn, ("line_id",), ("time_zone",)),
         }
         if request.path not in routes:
             return self.respond(404, {"error": "Unknown API endpoint"})

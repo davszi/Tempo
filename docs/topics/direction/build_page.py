@@ -2,25 +2,40 @@
 
 The page source is index.md.tmpl in this folder. Its {{name}} placeholders take
 the inline SVG drawings defined here and the links of the open-work records.
-The pass-chance plot takes its numbers from evidence/pass_chance_at_due.py,
-which uses the project's reference ml/tempo_ml/pass_chance.py; the other
-drawings hold text from the records named in direction.md, section 7.
+The pass-chance plot takes its numbers from the section 5 table of
+direction.md, the output of evidence/pass_chance_at_due.py as run on
+2026-11-26 at 54c6d0c. That script cannot be rerun on the current tree: the
+catalog was rebuilt on 2026-12-07 and the mistake limits were revised on
+2026-12-09, so the table is a historical record and is read, not recomputed.
+The other drawings hold text from the records named in direction.md, section 7.
 
-Run from the repository root with the app Python (it needs numpy):
+Run from the repository root:
 
     python -I docs/topics/direction/build_page.py          # write index.md
     python -I docs/topics/direction/build_page.py --check  # fail if index.md differs
 """
 import argparse
-import importlib.util
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("pass_chance_at_due", HERE / "evidence" / "pass_chance_at_due.py")
-evidence = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(evidence)
+
+
+def section_5_rows():
+    """(moves, mistake limit, pass chance, learnable leaves, all lines) from direction.md, section 5."""
+    text = (HERE / "direction.md").read_text(encoding="utf-8")
+    body = text[text.index("## 5. Pass chance when"):text.index("## 6. ")]
+    rows = []
+    for line in body.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("| ") and len(cells) == 5 and cells[0].isdigit():
+            m, lim, p, leaf, n = cells
+            rows.append((int(m), int(lim), float(p), int(leaf.replace(",", "")), int(n.replace(",", ""))))
+    assert [r[0] for r in rows] == [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18], rows
+    assert (sum(r[3] for r in rows), sum(r[4] for r in rows)) == (1889, 2719)
+    return rows
+
 
 # Literal colours, as the kit asks of generated SVG; text colours are classes in direction.css.
 LINE, ACC, ALT, WARM, HELD, TILE, TILE2 = "#2f3b4a", "#39d2c0", "#bc8cff", "#ffa657", "#5b6b80", "#121a24", "#162130"
@@ -28,8 +43,8 @@ INK, SUB, DIM = "ink", "", "dim"
 INKC, SUBC = "#e6edf3", "#a9b4c2"
 TEXT_CLASS = {ACC: "acc", ALT: "alt", WARM: "warm"}
 
-# (moves, pass chance when due today rounded to 3 places, learnable leaves of that length)
-DATA = [(m, round(p, 3), leaf) for m, _lim, p, leaf, _all in evidence.rows]
+# (moves, pass chance when due under the scheduler used until 2026-12-07, rounded to 3 places, learnable leaves of that length)
+DATA = [(m, round(p, 3), leaf) for m, _lim, p, leaf, _all in section_5_rows()]
 MAX_LEAVES = max(n for _m, _p, n in DATA)
 
 LINKS = {"FRT": "docs.open.first-review-timing.md.html", "RTM": "docs.open.recall-target-mismatch.md.html",
@@ -76,10 +91,10 @@ def t(x, y, s, size=13, fill=SUB, anchor="start", weight=400, mono=False, extra=
 
 LOW, HIGH = min(DATA, key=lambda r: r[1]), max(DATA, key=lambda r: r[1])
 assert (LOW[0], LOW[1], HIGH[0], HIGH[1]) == (3, 0.729, 13, 0.966)
-PLOT_LABEL = ("Pass chance of a line at the moment today's scheduler makes it due, by line length. "
-              "The decided target is 0.9 for every length. Values: "
+PLOT_LABEL = ("Pass chance of a line at the moment the app's scheduler made it due until 2026-12-07, by line length. "
+              "The decided target, used by the app since 2026-12-07, is 0.9 for every length. Values: "
               + ", ".join(f"{m} moves {p:.3f}" for m, p, _ in DATA) + ". Lengths "
-              + ", ".join(str(m) for m, p, _ in DATA if p < 0.9) + " fall below 0.9 before they are due.")
+              + ", ".join(str(m) for m, p, _ in DATA if p < 0.9) + " fell below 0.9 before they were due.")
 
 
 def plot_wide(values: bool):
@@ -92,6 +107,8 @@ def plot_wide(values: bool):
     b.append(t(x0 + 18, 21, "due below 0.9: reviewed late", 13, SUB))
     b.append(f'<circle cx="{x0 + 250}" cy="16" r="6" fill="{ALT}"/>')
     b.append(t(x0 + 262, 21, "due above 0.9: reviewed early", 13, SUB))
+    b.append(f'<line x1="{x0 + 478}" x2="{x0 + 506}" y1="16" y2="16" stroke="{ACC}" stroke-width="2.5" stroke-dasharray="8 5"/>')
+    b.append(t(x0 + 514, 21, "app since 2026-12-07", 13, SUB))
     for p in (0.7, 0.8, 1.0):
         b.append(f'<line x1="{x0}" x2="{x1}" y1="{y(p):.1f}" y2="{y(p):.1f}" stroke="{LINE}" stroke-width="1"/>')
         b.append(t(x0 - 10, y(p) + 4.5, f"{p:.1f}", 13, DIM, "end", mono=True))

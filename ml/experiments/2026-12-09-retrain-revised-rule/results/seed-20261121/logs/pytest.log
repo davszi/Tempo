@@ -1,0 +1,11 @@
+........................................................................ [ 71%]
+.............................                                            [100%]
+=============================== warnings summary ===============================
+tests/test_trainers.py::test_pyfsrs_trainer_writes_the_shared_trainers_keys
+tests/test_trainers.py::test_pyfsrs_trainer_writes_the_shared_trainers_keys
+tests/test_trainers.py::test_pyfsrs_trainer_is_deterministic
+  /Users/macbook/Projects/Tempo-site/ml/tempo_ml/evaluate/metrics.py:44: RuntimeWarning: invalid value encountered in scalar divide
+    return float((ranks[pos].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+101 passed, 3 warnings in 16.00s

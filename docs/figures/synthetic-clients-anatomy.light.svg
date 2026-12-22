@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="IBM Plex Sans,system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
-<title>A synthetic player: the collection policy chooses the day and the line; the player holds fixed traits and a hidden memory per line; each session writes an observable row that FSRS fitting reads, and hidden truth that only scores the fit.</title>
+<title>A synthetic player: the collection policy chooses the day and the line; the player holds fixed traits and a hidden memory per line; each session writes an observable row that FSRS fitting reads, and hidden truth that scores the fit and never enters ordinary training.</title>
 <rect x="10" y="120" width="290" height="300" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="30" y="156" font-size="16" fill="#656d76" font-weight="600" font-family="IBM Plex Mono,monospace">COLLECTION POLICY</text>
 <text x="30" y="192" font-size="22" fill="#1f2328" font-weight="600">Decides when</text>
@@ -55,5 +55,5 @@
 <text x="890" y="398" font-size="18" fill="#59636e">S before and after</text>
 <text x="890" y="426" font-size="18" fill="#59636e">familiarity n</text>
 <text x="890" y="454" font-size="18" fill="#59636e">each player&#x27;s FSRS weights</text>
-<text x="890" y="500" font-size="17" fill="#59636e">only scores the fit</text>
+<text x="890" y="500" font-size="17" fill="#59636e">scores the fit</text>
 </svg>

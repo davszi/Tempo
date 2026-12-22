@@ -1,5 +1,14 @@
 +++
-toc = []
+toc = [
+  ["The forgetting curve", "#forgetting-curve"],
+  ["The first review", "#first-review"],
+  ["Stability after a review", "#stability-growth"],
+  ["Difficulty", "#difficulty"],
+  ["The review date", "#review-date"],
+  ["One line over six reviews", "#sequence"],
+  ["Whole and fractional days", "#elapsed-days"],
+  ["The 21 weights", "#weights"],
+]
 title = "How FSRS models memory"
 slug = "fsrs-memory"
 description = "Learn how FSRS-6 describes the memory of a line with stability, difficulty and recall, how each grade updates them, and how a due date follows."
@@ -44,18 +53,18 @@ math = true
 <text x="680" y="457" font-size="19" class="fd fc fmo">60</text>
 <text x="680" y="486" font-size="19" class="fs fe">days since the review</text>
 <path d="M100 118L680 118" stroke="#e6edf3" stroke-width="1.6" stroke-dasharray="7 6"/>
-<path d="M100 40L106 75L113 100L119 118L126 133L132 145L139 156L145 165L152 173L158 180L164 187L171 193L177 198L184 203L190 208L197 212L203 217L210 220L216 224L222 227L229 231L235 234L242 237L248 240L255 242L261 245L268 247L274 250L280 252L287 254L293 257L300 259L306 261L313 262L319 264L326 266L332 268L338 270L345 271L351 273L358 275L364 276L371 278L377 279L384 280L390 282L396 283L403 284L409 286L416 287L422 288L429 289L435 291L442 292L448 293L454 294L461 295L467 296L474 297L480 298L487 299L493 300L500 301L506 302L512 303L519 304L525 305L532 306L538 307L545 308L551 309L558 309L564 310L570 311L577 312L583 313L590 313L596 314L603 315L609 316L616 316L622 317L628 318L635 319L641 319L648 320L654 321L661 321L667 322L674 323L680 323" fill="none" stroke="#a9b4c2" stroke-width="4" stroke-linejoin="round"/>
-<path d="M100 40L106 48L113 56L119 63L126 69L132 75L139 81L145 86L152 91L158 95L164 100L171 104L177 107L184 111L190 115L197 118L203 121L210 124L216 127L222 130L229 133L235 135L242 138L248 140L255 143L261 145L268 147L274 150L280 152L287 154L293 156L300 158L306 159L313 161L319 163L326 165L332 167L338 168L345 170L351 171L358 173L364 174L371 176L377 177L384 179L390 180L396 182L403 183L409 184L416 186L422 187L429 188L435 189L442 190L448 192L454 193L461 194L467 195L474 196L480 197L487 198L493 199L500 200L506 201L512 202L519 203L525 204L532 205L538 206L545 207L551 208L558 209L564 210L570 211L577 212L583 212L590 213L596 214L603 215L609 216L616 217L622 217L628 218L635 219L641 220L648 220L654 221L661 222L667 223L674 223L680 224" fill="none" stroke="#39d2c0" stroke-width="4" stroke-linejoin="round"/>
-<path d="M100 40L106 43L113 46L119 48L126 51L132 53L139 56L145 58L152 61L158 63L164 65L171 67L177 69L184 71L190 73L197 75L203 77L210 79L216 81L222 82L229 84L235 86L242 87L248 89L255 91L261 92L268 94L274 95L280 97L287 98L293 100L300 101L306 102L313 104L319 105L326 106L332 107L338 109L345 110L351 111L358 112L364 113L371 115L377 116L384 117L390 118L396 119L403 120L409 121L416 122L422 123L429 124L435 125L442 126L448 127L454 128L461 129L467 130L474 131L480 132L487 133L493 134L500 135L506 135L512 136L519 137L525 138L532 139L538 140L545 140L551 141L558 142L564 143L570 144L577 144L583 145L590 146L596 147L603 147L609 148L616 149L622 150L628 150L635 151L641 152L648 152L654 153L661 154L667 154L674 155L680 156" fill="none" stroke="#79c0ff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M100 40L106 75L113 100L119 118L126 133L132 145L139 155L145 164L152 172L158 180L164 186L171 192L177 197L184 203L190 207L197 212L203 216L210 219L216 223L222 226L229 230L235 233L242 236L248 238L255 241L261 244L268 246L274 249L280 251L287 253L293 255L300 257L306 259L313 261L319 263L326 265L332 266L338 268L345 270L351 271L358 273L364 274L371 276L377 277L384 279L390 280L396 281L403 283L409 284L416 285L422 286L429 288L435 289L442 290L448 291L454 292L461 293L467 294L474 295L480 296L487 297L493 298L500 299L506 300L512 301L519 302L525 303L532 304L538 305L545 306L551 306L558 307L564 308L570 309L577 310L583 311L590 311L596 312L603 313L609 314L616 314L622 315L628 316L635 316L641 317L648 318L654 318L661 319L667 320L674 320L680 321" fill="none" stroke="#a9b4c2" stroke-width="4" stroke-linejoin="round"/>
+<path d="M100 40L106 48L113 56L119 63L126 69L132 75L139 81L145 86L152 91L158 95L164 100L171 104L177 108L184 111L190 115L197 118L203 121L210 124L216 127L222 130L229 133L235 135L242 138L248 140L255 143L261 145L268 147L274 149L280 151L287 153L293 155L300 157L306 159L313 161L319 163L326 164L332 166L338 168L345 169L351 171L358 172L364 174L371 175L377 177L384 178L390 180L396 181L403 182L409 184L416 185L422 186L429 187L435 189L442 190L448 191L454 192L461 193L467 194L474 195L480 196L487 197L493 199L500 200L506 201L512 202L519 203L525 203L532 204L538 205L545 206L551 207L558 208L564 209L570 210L577 211L583 212L590 212L596 213L603 214L609 215L616 216L622 216L628 217L635 218L641 219L648 219L654 220L661 221L667 222L674 222L680 223" fill="none" stroke="#39d2c0" stroke-width="4" stroke-linejoin="round"/>
+<path d="M100 40L106 43L113 46L119 48L126 51L132 54L139 56L145 58L152 61L158 63L164 65L171 67L177 69L184 71L190 73L197 75L203 77L210 79L216 81L222 83L229 84L235 86L242 88L248 89L255 91L261 92L268 94L274 95L280 97L287 98L293 100L300 101L306 102L313 104L319 105L326 106L332 108L338 109L345 110L351 111L358 112L364 114L371 115L377 116L384 117L390 118L396 119L403 120L409 121L416 122L422 123L429 124L435 125L442 126L448 127L454 128L461 129L467 130L474 131L480 132L487 133L493 134L500 134L506 135L512 136L519 137L525 138L532 139L538 139L545 140L551 141L558 142L564 143L570 143L577 144L583 145L590 146L596 146L603 147L609 148L616 149L622 149L628 150L635 151L641 151L648 152L654 153L661 153L667 154L674 155L680 155" fill="none" stroke="#79c0ff" stroke-width="4" stroke-linejoin="round"/>
 <path d="M119 118L119 430" class="fh" stroke-dasharray="3 5"/>
 <circle cx="119" cy="118" r="6.5" fill="#a9b4c2" stroke="#e6edf3" stroke-width="2"/>
-<text x="690" y="330" font-size="20" class="fs fb">S = 2 days</text>
+<text x="690" y="328" font-size="20" class="fs fb">S = 2 days</text>
 <path d="M197 118L197 430" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
 <circle cx="197" cy="118" r="6.5" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="690" y="231" font-size="20" class="fa fb">S = 10 days</text>
+<text x="690" y="230" font-size="20" class="fa fb">S = 10 days</text>
 <path d="M390 118L390 430" stroke="#79c0ff" stroke-width="1.4" stroke-dasharray="3 5"/>
 <circle cx="390" cy="118" r="6.5" fill="#79c0ff" stroke="#e6edf3" stroke-width="2"/>
-<text x="690" y="163" font-size="20" class="fu fb">S = 30 days</text>
+<text x="690" y="162" font-size="20" class="fu fb">S = 30 days</text>
 <text x="860" y="66" font-size="18" class="fd fb fmo fk">SAME SHAPE AT EVERY S</text>
 <path d="M860 88L1170 88" class="fg"/>
 <text x="860" y="150" font-size="22" class="fb">after S days</text>
@@ -90,12 +99,12 @@ math = true
 <text x="272" y="303" font-size="15" class="fd fc fmo">60</text>
 <text x="272" y="328" font-size="15" class="fs fe">days since the review</text>
 <path d="M62 80L272 80" stroke="#e6edf3" stroke-width="1.6" stroke-dasharray="7 6"/>
-<path d="M62 30L64 53L67 68L69 80L71 90L74 97L76 104L78 110L81 115L83 120L85 124L88 128L90 131L92 135L95 138L97 141L99 143L102 146L104 148L106 150L109 152L111 154L113 156L116 158L118 160L120 161L123 163L125 165L127 166L130 167L132 169L134 170L137 171L139 173L141 174L144 175L146 176L148 177L151 178L153 179L155 180L158 181L160 182L162 183L165 184L167 185L169 186L172 187L174 188L176 188L179 189L181 190L183 191L186 191L188 192L190 193L193 194L195 194L197 195L200 196L202 196L204 197L207 197L209 198L211 199L214 199L216 200L218 200L221 201L223 202L225 202L228 203L230 203L232 204L235 204L237 205L239 205L242 206L244 206L246 207L249 207L251 208L253 208L256 209L258 209L260 209L263 210L265 210L267 211L270 211L272 212" fill="none" stroke="#a9b4c2" stroke-width="3" stroke-linejoin="round"/>
-<path d="M62 30L64 35L67 40L69 45L71 49L74 53L76 56L78 59L81 62L83 65L85 68L88 71L90 73L92 76L95 78L97 80L99 82L102 84L104 86L106 88L109 90L111 91L113 93L116 94L118 96L120 97L123 99L125 100L127 102L130 103L132 104L134 105L137 107L139 108L141 109L144 110L146 111L148 112L151 113L153 114L155 115L158 116L160 117L162 118L165 119L167 120L169 121L172 122L174 122L176 123L179 124L181 125L183 126L186 126L188 127L190 128L193 129L195 129L197 130L200 131L202 131L204 132L207 133L209 133L211 134L214 135L216 135L218 136L221 137L223 137L225 138L228 138L230 139L232 139L235 140L237 141L239 141L242 142L244 142L246 143L249 143L251 144L253 144L256 145L258 145L260 146L263 146L265 147L267 147L270 148L272 148" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M62 30L64 32L67 34L69 35L71 37L74 39L76 40L78 42L81 43L83 45L85 46L88 47L90 49L92 50L95 51L97 53L99 54L102 55L104 56L106 57L109 58L111 59L113 60L116 61L118 62L120 63L123 64L125 65L127 66L130 67L132 68L134 69L137 70L139 71L141 72L144 72L146 73L148 74L151 75L153 76L155 76L158 77L160 78L162 79L165 79L167 80L169 81L172 81L174 82L176 83L179 83L181 84L183 85L186 85L188 86L190 87L193 87L195 88L197 88L200 89L202 90L204 90L207 91L209 91L211 92L214 92L216 93L218 93L221 94L223 94L225 95L228 95L230 96L232 96L235 97L237 97L239 98L242 98L244 99L246 99L249 100L251 100L253 101L256 101L258 102L260 102L263 102L265 103L267 103L270 104L272 104" fill="none" stroke="#79c0ff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 30L64 53L67 68L69 80L71 89L74 97L76 104L78 110L81 115L83 120L85 124L88 127L90 131L92 134L95 137L97 140L99 143L102 145L104 147L106 149L109 152L111 154L113 155L116 157L118 159L120 161L123 162L125 164L127 165L130 167L132 168L134 169L137 170L139 172L141 173L144 174L146 175L148 176L151 177L153 178L155 179L158 180L160 181L162 182L165 183L167 184L169 185L172 186L174 186L176 187L179 188L181 189L183 189L186 190L188 191L190 192L193 192L195 193L197 194L200 194L202 195L204 196L207 196L209 197L211 197L214 198L216 199L218 199L221 200L223 200L225 201L228 201L230 202L232 202L235 203L237 203L239 204L242 204L244 205L246 205L249 206L251 206L253 207L256 207L258 208L260 208L263 209L265 209L267 209L270 210L272 210" fill="none" stroke="#a9b4c2" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 30L64 35L67 40L69 45L71 49L74 53L76 56L78 59L81 63L83 65L85 68L88 71L90 73L92 76L95 78L97 80L99 82L102 84L104 86L106 88L109 89L111 91L113 93L116 94L118 96L120 97L123 99L125 100L127 101L130 103L132 104L134 105L137 106L139 108L141 109L144 110L146 111L148 112L151 113L153 114L155 115L158 116L160 117L162 118L165 119L167 120L169 120L172 121L174 122L176 123L179 124L181 124L183 125L186 126L188 127L190 127L193 128L195 129L197 130L200 130L202 131L204 132L207 132L209 133L211 134L214 134L216 135L218 135L221 136L223 137L225 137L228 138L230 138L232 139L235 139L237 140L239 140L242 141L244 142L246 142L249 143L251 143L253 144L256 144L258 145L260 145L263 145L265 146L267 146L270 147L272 147" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 30L64 32L67 34L69 35L71 37L74 39L76 40L78 42L81 43L83 45L85 46L88 48L90 49L92 50L95 51L97 53L99 54L102 55L104 56L106 57L109 58L111 59L113 61L116 62L118 63L120 64L123 65L125 65L127 66L130 67L132 68L134 69L137 70L139 71L141 72L144 72L146 73L148 74L151 75L153 76L155 76L158 77L160 78L162 79L165 79L167 80L169 81L172 81L174 82L176 83L179 83L181 84L183 85L186 85L188 86L190 86L193 87L195 88L197 88L200 89L202 89L204 90L207 91L209 91L211 92L214 92L216 93L218 93L221 94L223 94L225 95L228 95L230 96L232 96L235 97L237 97L239 98L242 98L244 99L246 99L249 100L251 100L253 101L256 101L258 101L260 102L263 102L265 103L267 103L270 104L272 104" fill="none" stroke="#79c0ff" stroke-width="3" stroke-linejoin="round"/>
 <path d="M69 80L69 280" class="fh" stroke-dasharray="3 5"/>
 <circle cx="69" cy="80" r="6.5" fill="#a9b4c2" stroke="#e6edf3" stroke-width="2"/>
-<text x="282" y="217" font-size="15" class="fs fb">S = 2 d</text>
+<text x="282" y="215" font-size="15" class="fs fb">S = 2 d</text>
 <path d="M97 80L97 280" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
 <circle cx="97" cy="80" r="6.5" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
 <text x="282" y="153" font-size="15" class="fa fb">S = 10 d</text>
@@ -123,15 +132,28 @@ math = true
 
 ## Recall falls along one curve, and stability is the day it reaches 90%
 
-<p class="bs-lead">FSRS describes the memory of a line with one number, its stability S: the predicted chance of recalling the line falls after each review and reaches 90% exactly S days later.</p>
+<p class="bs-lead">Predicted recall falls along one curve after a review, and stability S is the number of days until it reaches 90%.</p>
 
-Tempo decides which line a player should repeat with FSRS-6, version 6 of the Free Spaced Repetition Scheduler, an open-source algorithm. FSRS keeps three quantities for every line a player has learned:
+A line is one sequence of moves in a chess opening. Consider one line that the player passes with Good at its first three reviews, each on its due date. Tempo shows it again after about 2 days, then about 11, then about 52. At the fourth review the player has forgotten the line, and Tempo shows it again after about 3 days. A few formulas set each of these intervals. This page explains the formulas one at a time, and the chapter [one line over six reviews](#sequence) combines them again.
 
-- **Stability** S, in days: how long the memory lasts, defined as the number of days after a review at which predicted recall falls to 90%.
-- **Difficulty** D, from 1 to 10: how hard the line is for this player. It slows every later gain in stability ([difficulty](#difficulty)).
-- **Retrievability** R: the predicted chance of recalling the line now. It is not stored; it follows from S and the time since the last review.
+Tempo schedules reviews with FSRS-6, version 6 of the open-source Free Spaced Repetition Scheduler. For each line a player has learned, FSRS describes the memory with three numbers: the stability S, the difficulty D from 1 to 10, and the predicted recall R. FSRS computes R from S and the days t since the last review. The grade G of each review (Again, Hard, Good or Easy) updates S and D. Every number on this page uses the weights the app loads, unless it is marked as an FSRS-6 default.
 
-[Figure 1](#fig-curve) shows the forgetting curve for three stabilities. Right after a review the predicted recall is 100%; it falls quickly at first and then more and more slowly. Each curve crosses the dashed 90% line at the day equal to its stability: 2, 10 or 30 days.
+<!-- fold: detail Symbols used on this page -->
+
+| Symbol | Name | Meaning |
+|---|---|---|
+| S | stability | days after a review until predicted recall falls to 90% |
+| D | difficulty | how hard the line is for this player, from 1 to 10; a harder line gains less from each review ([difficulty](#difficulty)) |
+| R | retrievability | predicted chance of recall now; not stored, but computed from S and t |
+| t | elapsed time | days since the last review |
+| G | grade | the result of a review: 1 Again, 2 Hard, 3 Good, 4 Easy |
+| w0 … w20 | weights | the 21 numbers that set every formula on this page ([the weights](#weights)) |
+
+<!-- /fold -->
+
+**In Tempo.** With the weights the app loads, R is the recall of one move of the line. The chance of passing the whole line follows from R and the line's length ([per-move recall](move-recall.html)).
+
+[Figure 1](#fig-curve) shows the curve for three stabilities. Right after a review, predicted recall is 100%. Recall falls fast at first, then more and more slowly. Each curve crosses the dashed 90% line at the line's stability: on day 2, 10 or 30.
 
 <!-- gen:fig-curve -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -171,30 +193,36 @@ Tempo decides which line a player should repeat with FSRS-6, version 6 of the Fr
 <text x="810" y="394" font-size="15" class="fs fe">days since the review</text>
 <text x="90" y="32" font-size="15" class="fs">predicted recall</text>
 <path d="M90 106L810 106" stroke="#e6edf3" stroke-width="1.6" stroke-dasharray="7 6"/>
-<path d="M90 46L98 73L106 92L114 106L122 117L130 127L138 135L146 142L154 148L162 154L170 159L178 164L186 168L194 172L202 175L210 179L218 182L226 185L234 188L242 190L250 193L258 195L266 197L274 200L282 202L290 204L298 206L306 207L314 209L322 211L330 213L338 214L346 216L354 217L362 219L370 220L378 221L386 223L394 224L402 225L410 226L418 228L426 229L434 230L442 231L450 232L458 233L466 234L474 235L482 236L490 237L498 238L506 239L514 240L522 241L530 241L538 242L546 243L554 244L562 245L570 245L578 246L586 247L594 248L602 248L610 249L618 250L626 251L634 251L642 252L650 253L658 253L666 254L674 254L682 255L690 256L698 256L706 257L714 257L722 258L730 259L738 259L746 260L754 260L762 261L770 261L778 262L786 262L794 263L802 263L810 264" fill="none" stroke="#a9b4c2" stroke-width="3.2" stroke-linejoin="round"/>
-<path d="M90 46L98 52L106 58L114 64L122 69L130 73L138 77L146 81L154 85L162 88L170 92L178 95L186 98L194 101L202 103L210 106L218 108L226 111L234 113L242 115L250 117L258 119L266 121L274 123L282 125L290 127L298 129L306 130L314 132L322 133L330 135L338 136L346 138L354 139L362 141L370 142L378 143L386 145L394 146L402 147L410 148L418 149L426 151L434 152L442 153L450 154L458 155L466 156L474 157L482 158L490 159L498 160L506 161L514 162L522 163L530 164L538 164L546 165L554 166L562 167L570 168L578 169L586 169L594 170L602 171L610 172L618 172L626 173L634 174L642 175L650 175L658 176L666 177L674 177L682 178L690 179L698 179L706 180L714 181L722 181L730 182L738 182L746 183L754 184L762 184L770 185L778 185L786 186L794 186L802 187L810 188" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
-<path d="M90 46L98 48L106 50L114 52L122 54L130 56L138 58L146 60L154 62L162 64L170 65L178 67L186 69L194 70L202 72L210 73L218 75L226 76L234 77L242 79L250 80L258 81L266 83L274 84L282 85L290 86L298 87L306 88L314 90L322 91L330 92L338 93L346 94L354 95L362 96L370 97L378 98L386 99L394 100L402 101L410 102L418 103L426 103L434 104L442 105L450 106L458 107L466 108L474 108L482 109L490 110L498 111L506 112L514 112L522 113L530 114L538 115L546 115L554 116L562 117L570 117L578 118L586 119L594 119L602 120L610 121L618 121L626 122L634 123L642 123L650 124L658 125L666 125L674 126L682 126L690 127L698 127L706 128L714 129L722 129L730 130L738 130L746 131L754 131L762 132L770 132L778 133L786 133L794 134L802 134L810 135" fill="none" stroke="#79c0ff" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M90 46L98 73L106 92L114 106L122 117L130 127L138 135L146 142L154 148L162 153L170 158L178 163L186 167L194 171L202 175L210 178L218 181L226 184L234 187L242 189L250 192L258 194L266 197L274 199L282 201L290 203L298 205L306 206L314 208L322 210L330 211L338 213L346 215L354 216L362 217L370 219L378 220L386 221L394 223L402 224L410 225L418 226L426 227L434 229L442 230L450 231L458 232L466 233L474 234L482 235L490 236L498 236L506 237L514 238L522 239L530 240L538 241L546 242L554 242L562 243L570 244L578 245L586 245L594 246L602 247L610 248L618 248L626 249L634 250L642 250L650 251L658 252L666 252L674 253L682 253L690 254L698 255L706 255L714 256L722 256L730 257L738 258L746 258L754 259L762 259L770 260L778 260L786 261L794 261L802 262L810 262" fill="none" stroke="#a9b4c2" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M90 46L98 52L106 58L114 64L122 69L130 73L138 77L146 81L154 85L162 89L170 92L178 95L186 98L194 101L202 103L210 106L218 108L226 111L234 113L242 115L250 117L258 119L266 121L274 123L282 125L290 127L298 128L306 130L314 132L322 133L330 135L338 136L346 138L354 139L362 140L370 142L378 143L386 144L394 146L402 147L410 148L418 149L426 150L434 151L442 152L450 153L458 154L466 155L474 156L482 157L490 158L498 159L506 160L514 161L522 162L530 163L538 164L546 165L554 166L562 166L570 167L578 168L586 169L594 170L602 170L610 171L618 172L626 172L634 173L642 174L650 175L658 175L666 176L674 177L682 177L690 178L698 179L706 179L714 180L722 180L730 181L738 182L746 182L754 183L762 183L770 184L778 185L786 185L794 186L802 186L810 187" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M90 46L98 48L106 50L114 52L122 54L130 56L138 58L146 60L154 62L162 64L170 65L178 67L186 69L194 70L202 72L210 73L218 75L226 76L234 77L242 79L250 80L258 81L266 83L274 84L282 85L290 86L298 87L306 89L314 90L322 91L330 92L338 93L346 94L354 95L362 96L370 97L378 98L386 99L394 100L402 101L410 102L418 103L426 103L434 104L442 105L450 106L458 107L466 108L474 108L482 109L490 110L498 111L506 112L514 112L522 113L530 114L538 115L546 115L554 116L562 117L570 117L578 118L586 119L594 119L602 120L610 121L618 121L626 122L634 123L642 123L650 124L658 124L666 125L674 126L682 126L690 127L698 127L706 128L714 128L722 129L730 130L738 130L746 131L754 131L762 132L770 132L778 133L786 133L794 134L802 134L810 135" fill="none" stroke="#79c0ff" stroke-width="3.2" stroke-linejoin="round"/>
 <path d="M114 106L114 346" class="fh" stroke-dasharray="3 5"/>
 <circle cx="114" cy="106" r="6.5" fill="#a9b4c2" stroke="#e6edf3" stroke-width="2"/>
-<text x="820" y="270" font-size="16" class="fs fb">S = 2 days</text>
+<text x="820" y="268" font-size="16" class="fs fb">S = 2 days</text>
 <path d="M210 106L210 346" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
 <circle cx="210" cy="106" r="6.5" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="820" y="193" font-size="16" class="fa fb">S = 10 days</text>
+<text x="820" y="192" font-size="16" class="fa fb">S = 10 days</text>
 <path d="M450 106L450 346" stroke="#79c0ff" stroke-width="1.4" stroke-dasharray="3 5"/>
 <circle cx="450" cy="106" r="6.5" fill="#79c0ff" stroke="#e6edf3" stroke-width="2"/>
-<text x="820" y="141" font-size="16" class="fu fb">S = 30 days</text>
+<text x="820" y="140" font-size="16" class="fu fb">S = 30 days</text>
 <text x="810" y="96" font-size="15" class="fe fb">90% target</text>
 </svg>
 </div>
-<figcaption><b>Figure 1.</b> Predicted recall after a review for three stabilities, with the weights the app loads (<code>backend/fitted_global.csv</code>, w20 = 0.119761). Each curve crosses the dashed 90% line exactly S days after the review. Computed with <code>forgetting_curve</code> in <code>ml/tempo_ml/fsrs/model.py</code> by <code>fsrs_memory_figures.py</code>.</figcaption>
+<figcaption><b>Figure 1.</b> Predicted recall after a review for lines with stability 2, 10 and 30 days. Each curve crosses the dashed 90% line exactly S days after the review. Weights the app loads (w20 = 0.117834), with which R is the recall of one move.</figcaption>
 </figure>
 <!-- /gen:fig-curve -->
 
-The curve is a power law in the elapsed time t:
+The curve is a power law in t. Its tail is therefore long: recall keeps falling, but more and more slowly.
 
-$$R(t, S) = \left(1 + F\,\frac{t}{S}\right)^{-w_{20}}, \qquad F = 0.9^{-1/w_{20}} - 1.$$
+$$R(t, S) = \left(1 + F\,\frac{t}{S}\right)^{-w_{20}}, \qquad F = 0.9^{-1/w_{20}} - 1. \tag{1}$$
 
-The constant F is chosen so that R is exactly 90% at t = S. Because t enters only as t/S, a larger stability stretches the same curve in time without changing its shape. In units of stability, recall with the weights the app loads is:
+<!-- fold: math Why F has this value -->
+At t = S, Equation (1) gives $R = (1 + F)^{-w_{20}}$. Setting this value to 0.9 and solving gives $F = 0.9^{-1/w_{20}} - 1$, which holds for every S and every $w_{20}$. F is 1.45 with the app's weights and 0.98 with the defaults.
+<!-- /fold -->
+
+Time enters the formula only as the ratio t/S. A line with twice the stability therefore forgets along the same curve, only twice as slowly. Every line keeps 85% recall at twice its stability and 72% at ten times it.
+
+<!-- fold: detail Predicted recall at multiples of S -->
 
 | Days since the review | Predicted recall, weights the app loads | Predicted recall, FSRS-6 defaults |
 |---|---|---|
@@ -203,7 +231,9 @@ The constant F is chosen so that R is exactly 90% at t = S. Because t enters onl
 | 5S | 78% | 76% |
 | 10S | 72% | 69% |
 
-The shape is set by one weight, w20, the decay. [Figure 2](#fig-shape) compares the default decay with the decay of the weights the app loads (`backend/fitted_global.csv`): the app's curve has a slightly flatter tail. [The weights](#weights) chapter lists all 21 weights.
+<!-- /fold -->
+
+One weight, the decay w20, sets the shape of the curve. [Figure 2](#fig-shape) draws the curve against time in units of S, once with the default decay and once with the app's. The app's curve has a slightly flatter tail: after ten stabilities it gives 72% instead of 69%. [The weights](#weights) chapter lists all 21 weights.
 
 <!-- gen:fig-shape -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -250,32 +280,36 @@ The shape is set by one weight, w20, the decay. [Figure 2](#fig-shape) compares 
 <text x="90" y="26" font-size="15" class="fs">predicted recall</text>
 <path d="M90 107L690 107" stroke="#e6edf3" stroke-width="1.4" stroke-dasharray="7 6"/>
 <path d="M90 40L97 51L103 60L110 69L117 77L123 84L130 90L137 96L143 102L150 107L157 112L163 117L170 122L177 126L183 130L190 134L197 137L203 141L210 144L217 147L223 150L230 153L237 156L243 159L250 161L257 164L263 166L270 169L277 171L283 173L290 175L297 177L303 179L310 181L317 183L323 185L330 187L337 189L343 191L350 192L357 194L363 196L370 197L377 199L383 200L390 202L397 203L403 205L410 206L417 207L423 209L430 210L437 211L443 212L450 214L457 215L463 216L470 217L477 218L483 220L490 221L497 222L503 223L510 224L517 225L523 226L530 227L537 228L543 229L550 230L557 231L563 232L570 233L577 234L583 234L590 235L597 236L603 237L610 238L617 239L623 240L630 240L637 241L643 242L650 243L657 244L663 244L670 245L677 246L683 247L690 247" fill="none" stroke="#a9b4c2" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 6"/>
-<path d="M90 40L97 52L103 62L110 70L117 78L123 85L130 92L137 97L143 103L150 107L157 112L163 116L170 120L177 124L183 128L190 131L197 134L203 137L210 140L217 143L223 146L230 148L237 150L243 153L250 155L257 157L263 159L270 161L277 163L283 165L290 167L297 169L303 171L310 172L317 174L323 175L330 177L337 178L343 180L350 181L357 183L363 184L370 185L377 187L383 188L390 189L397 190L403 192L410 193L417 194L423 195L430 196L437 197L443 198L450 199L457 200L463 201L470 202L477 203L483 204L490 205L497 206L503 207L510 208L517 209L523 210L530 210L537 211L543 212L550 213L557 214L563 214L570 215L577 216L583 217L590 217L597 218L603 219L610 220L617 220L623 221L630 222L637 222L643 223L650 224L657 224L663 225L670 226L677 226L683 227L690 227" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
-<circle cx="690" cy="227" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M90 40L97 52L103 62L110 71L117 78L123 85L130 92L137 97L143 103L150 107L157 112L163 116L170 120L177 124L183 127L190 131L197 134L203 137L210 140L217 143L223 145L230 148L237 150L243 152L250 155L257 157L263 159L270 161L277 163L283 165L290 166L297 168L303 170L310 172L317 173L323 175L330 176L337 178L343 179L350 181L357 182L363 183L370 185L377 186L383 187L390 188L397 190L403 191L410 192L417 193L423 194L430 195L437 196L443 197L450 198L457 199L463 200L470 201L477 202L483 203L490 204L497 205L503 206L510 207L517 208L523 208L530 209L537 210L543 211L550 212L557 213L563 213L570 214L577 215L583 216L590 216L597 217L603 218L610 218L617 219L623 220L630 220L637 221L643 222L650 222L657 223L663 224L670 224L677 225L683 226L690 226" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="690" cy="226" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
 <circle cx="690" cy="247" r="6" fill="#a9b4c2" stroke="#e6edf3" stroke-width="2"/>
-<text x="706" y="207" font-size="15" class="fa fb">weights the app loads</text>
-<text x="706" y="229" font-size="15" class="fa fmo">w20 = 0.119761: 72% at 10S</text>
+<text x="706" y="206" font-size="15" class="fa fb">weights the app loads</text>
+<text x="706" y="228" font-size="15" class="fa fmo">w20 = 0.117834: 72% at 10S</text>
 <text x="706" y="269" font-size="15" class="fs fb">FSRS-6 defaults</text>
 <text x="706" y="291" font-size="15" class="fs fmo">w20 = 0.1542: 69% at 10S</text>
 </svg>
 </div>
-<figcaption><b>Figure 2.</b> The same curve with time measured in stabilities. Every stability gives this one shape, so a single weight, w20, sets how fast recall falls after the 90% point. Dashed grey: FSRS-6 default w20 = 0.1542; teal: the app's w20 = 0.119761, a slightly flatter tail.</figcaption>
+<figcaption><b>Figure 2.</b> The curves of Figure 1 with time counted in stabilities: they become one curve, whose shape is set by the decay w20 alone. Grey dashed: FSRS-6 default, w20 = 0.1542. Teal: the app's weights, w20 = 0.117834, which forget a little more slowly after the 90% point.</figcaption>
 </figure>
 <!-- /gen:fig-shape -->
 
-The same formula runs in the app's scheduler (py-fsrs), in the browser that shows each line's recall, in the fitter and in the simulated players' memory; the [record](fsrs-memory-record.html#3-memory-state-and-the-forgetting-curve) cites each place. The weights the app loads were fitted on [synthetic players](synthetic-clients.html) only, so these curves are the app's prediction, not a measured description of real players.
+The weights the app loads were fitted on [synthetic players](synthetic-clients.html) only. These curves are the app's prediction, not a measurement of real players.
+
+<!-- fold: code Where the formula runs -->
+The same formula runs in four places: the app's scheduler (py-fsrs), the browser that shows each line's recall, the fitter that chooses the weights, and the memory of the simulated players. The app loads its weights from `backend/fitted_global.csv`. The [record](fsrs-memory-record.html#3-memory-state-and-the-forgetting-curve) cites the code for each.
+<!-- /fold -->
 
 </section>
 
 <section class="card" id="first-review">
 <!-- slide -->
 <p class="slide-eyebrow">How FSRS models memory · the first review</p>
-<p class="slide-title">The first graded review sets the starting memory: a better grade starts longer and easier</p>
+<p class="slide-title">The grade of the first review sets the starting memory: a better grade gives a higher stability, and difficulty starts near its minimum</p>
 <div class="slide-main">
 <!-- gen:face-first -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
 <figure class="fm-face">
-<svg viewBox="0 0 1200 520" role="img" aria-label="Starting stability 0.21, 1.29, 2.01 and 9.68 days and starting difficulty 6.18, 5.05, 2.65 and 1.00 for Again, Hard, Good and Easy." class="fm-s fm-wide">
+<svg viewBox="0 0 1200 520" role="img" aria-label="Starting stability 0.21, 1.29, 2.23 and 14.56 days and starting difficulty 1.35, 1.19, 1.00 and 1.00 for Again, Hard, Good and Easy." class="fm-s fm-wide">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <text x="40" y="52" font-size="21" class="fs">starting stability, days</text>
 <text x="682" y="52" font-size="21" class="fs">starting difficulty, 1 to 10</text>
@@ -288,26 +322,26 @@ The same formula runs in the app's scheduler (py-fsrs), in the browser that show
 <path d="M1160 70L1160 470" class="fg"/>
 <text x="1160" y="497" font-size="21" class="fd fc fmo">10</text>
 <text x="40" y="127" font-size="22" class="fr fb">Again</text>
-<rect x="128" y="108" width="8" height="25" rx="3" fill="#ff7b72"/>
-<text x="144" y="129" font-size="26" class="fb fmo">0.21</text>
+<rect x="128" y="108" width="6" height="25" rx="3" fill="#ff7b72"/>
+<text x="142" y="129" font-size="26" class="fb fmo">0.21</text>
 <path d="M682 120L1160 120" class="fg" stroke-dasharray="2 5"/>
-<circle cx="957" cy="120" r="10.92" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<text x="975" y="129" font-size="26" class="fb fmo">6.18</text>
+<circle cx="701" cy="120" r="10.92" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<text x="719" y="129" font-size="26" class="fb fmo">1.35</text>
 <text x="40" y="227" font-size="22" class="fw fb">Hard</text>
-<rect x="128" y="208" width="49" height="25" rx="3" fill="#ffa657"/>
-<text x="185" y="229" font-size="26" class="fb fmo">1.29</text>
+<rect x="128" y="208" width="36" height="25" rx="3" fill="#ffa657"/>
+<text x="172" y="229" font-size="26" class="fb fmo">1.29</text>
 <path d="M682 220L1160 220" class="fg" stroke-dasharray="2 5"/>
-<circle cx="897" cy="220" r="10.92" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="915" y="229" font-size="26" class="fb fmo">5.05</text>
+<circle cx="692" cy="220" r="10.92" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
+<text x="711" y="229" font-size="26" class="fb fmo">1.19</text>
 <text x="40" y="327" font-size="22" class="fa fb">Good</text>
-<rect x="128" y="308" width="77" height="25" rx="3" fill="#39d2c0"/>
-<text x="213" y="329" font-size="26" class="fb fmo">2.01</text>
+<rect x="128" y="308" width="61" height="25" rx="3" fill="#39d2c0"/>
+<text x="197" y="329" font-size="26" class="fb fmo">2.23</text>
 <path d="M682 320L1160 320" class="fg" stroke-dasharray="2 5"/>
-<circle cx="770" cy="320" r="10.92" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="788" y="329" font-size="26" class="fb fmo">2.65</text>
+<circle cx="682" cy="320" r="10.92" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="701" y="329" font-size="26" class="fb fmo">1.00</text>
 <text x="40" y="427" font-size="22" class="fv fb">Easy</text>
-<rect x="128" y="408" width="368" height="25" rx="3" fill="#bc8cff"/>
-<text x="504" y="429" font-size="26" class="fb fmo">9.68</text>
+<rect x="128" y="408" width="400" height="25" rx="3" fill="#bc8cff"/>
+<text x="536" y="429" font-size="26" class="fb fmo">14.56</text>
 <path d="M682 420L1160 420" class="fg" stroke-dasharray="2 5"/>
 <circle cx="682" cy="420" r="10.92" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
 <text x="701" y="429" font-size="26" class="fb fmo">1.00</text>
@@ -316,17 +350,17 @@ The same formula runs in the app's scheduler (py-fsrs), in the browser that show
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <text x="14" y="24" font-size="16" class="fs">starting stability, days</text>
 <text x="14" y="76" font-size="17" class="fr fb">Again</text>
-<rect x="92" y="57" width="3" height="26" rx="3" fill="#ff7b72"/>
-<text x="101" y="77" font-size="18" class="fb fmo">0.21</text>
+<rect x="92" y="57" width="2" height="26" rx="3" fill="#ff7b72"/>
+<text x="100" y="77" font-size="18" class="fb fmo">0.21</text>
 <text x="14" y="136" font-size="17" class="fw fb">Hard</text>
-<rect x="92" y="117" width="20" height="26" rx="3" fill="#ffa657"/>
-<text x="118" y="137" font-size="18" class="fb fmo">1.29</text>
+<rect x="92" y="117" width="14" height="26" rx="3" fill="#ffa657"/>
+<text x="112" y="137" font-size="18" class="fb fmo">1.29</text>
 <text x="14" y="196" font-size="17" class="fa fb">Good</text>
-<rect x="92" y="177" width="31" height="26" rx="3" fill="#39d2c0"/>
-<text x="129" y="197" font-size="18" class="fb fmo">2.01</text>
+<rect x="92" y="177" width="25" height="26" rx="3" fill="#39d2c0"/>
+<text x="123" y="197" font-size="18" class="fb fmo">2.23</text>
 <text x="14" y="256" font-size="17" class="fv fb">Easy</text>
-<rect x="92" y="237" width="149" height="26" rx="3" fill="#bc8cff"/>
-<text x="247" y="257" font-size="18" class="fb fmo">9.68</text>
+<rect x="92" y="237" width="162" height="26" rx="3" fill="#bc8cff"/>
+<text x="260" y="257" font-size="18" class="fb fmo">14.56</text>
 <text x="14" y="340" font-size="16" class="fs">starting difficulty, 1 to 10</text>
 <path d="M92 356L92 596" class="fg"/>
 <text x="92" y="618" font-size="15" class="fd fc fmo">1</text>
@@ -337,14 +371,14 @@ The same formula runs in the app's scheduler (py-fsrs), in the browser that show
 <path d="M332 356L332 596" class="fg"/>
 <text x="332" y="618" font-size="15" class="fd fc fmo">10</text>
 <text x="14" y="392" font-size="17" class="fr fb">Again</text>
-<circle cx="230" cy="386" r="10" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<text x="248" y="392" font-size="18" class="fb fmo">6.18</text>
+<circle cx="101" cy="386" r="10" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<text x="119" y="392" font-size="18" class="fb fmo">1.35</text>
 <text x="14" y="452" font-size="17" class="fw fb">Hard</text>
-<circle cx="200" cy="446" r="10" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="218" y="452" font-size="18" class="fb fmo">5.05</text>
+<circle cx="97" cy="446" r="10" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
+<text x="115" y="452" font-size="18" class="fb fmo">1.19</text>
 <text x="14" y="512" font-size="17" class="fa fb">Good</text>
-<circle cx="136" cy="506" r="10" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="154" y="512" font-size="18" class="fb fmo">2.65</text>
+<circle cx="92" cy="506" r="10" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="110" y="512" font-size="18" class="fb fmo">1.00</text>
 <text x="14" y="572" font-size="17" class="fv fb">Easy</text>
 <circle cx="92" cy="566" r="10" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
 <text x="110" y="572" font-size="18" class="fb fmo">1.00</text>
@@ -355,15 +389,15 @@ The same formula runs in the app's scheduler (py-fsrs), in the browser that show
 <p class="slide-scope">Weights the app loads · Learning sets no memory: the first Repeating review is the first graded one</p>
 <!-- /slide -->
 
-## The first graded review sets the starting stability and difficulty
+## The grade of the first review sets the starting memory: a better grade gives a higher stability, and difficulty starts near its minimum
 
-<p class="bs-lead">The grade of a line's first review picks its starting stability directly from one of four weights and its starting difficulty from a falling exponential.</p>
+<p class="bs-lead">A better grade at a line's first review gives a higher stability, so the line comes back about 2 days after Good and about 15 after Easy; with the app's weights every first grade starts difficulty between 1 and 1.35, and Good and Easy at the minimum, 1.</p>
 
-Every review of a line ends with one of four grades: Again, Hard, Good or Easy. Again means the line was not recalled; the other three mean it was, more or less fluently. How Tempo turns the moves of a review into a grade is explained in [grading a review](session-grading.html). Writing the grade as a number G from 1 (Again) to 4 (Easy), the first review sets
+Every review ends with one of four grades. Again means the review failed. Hard, Good and Easy mean it passed, with increasing ease. [Grading a review](session-grading.html) explains how Tempo turns the moves of a review into a grade. For the first review, with grade G:
 
-$$S_0 = w_{G-1}, \qquad D_0 = \operatorname{clamp}_{[1,10]}\left(w_4 - e^{\,w_5 (G-1)} + 1\right).$$
+$$S_0 = w_{G-1}, \qquad D_0 = \operatorname{clamp}_{[1,10]}\left(w_4 - e^{\,w_5 (G-1)} + 1\right). \tag{2}$$
 
-So the weights w0 to w3 are the starting stabilities themselves, and w4 and w5 set the starting difficulty. [Figure 3](#fig-first) shows both for the FSRS-6 defaults and for the weights the app loads.
+The grade picks the starting stability from the four weights w0 to w3. The starting difficulty is w4 after Again. For better grades it falls, at a rate set by w5. With the app's weights w4 is 1.35 and w5 is 0.15, so difficulty starts low after every grade. [Figure 3](#fig-first) shows both starting values, for the FSRS-6 defaults and for the app's weights.
 
 <!-- gen:fig-first -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -371,7 +405,7 @@ So the weights w0 to w3 are the starting stabilities themselves, and w4 and w5 s
 <div class="figure-scroll">
 <svg viewBox="0 0 960 420" role="img" aria-labelledby="fig-first-title fig-first-desc" class="network-figure fm-s fm-chart">
 <title id="fig-first-title">Starting stability and difficulty by first grade</title>
-<desc id="fig-first-desc">Bars show the starting stability for Again, Hard, Good and Easy; dots show the starting difficulty. A better first grade gives a longer stability and a lower difficulty.</desc>
+<desc id="fig-first-desc">Bars show the starting stability for Again, Hard, Good and Easy; dots show the starting difficulty. A better first grade gives a longer stability. With the app&#x27;s weights every starting difficulty lies between 1 and 1.35, and Good and Easy both start at the minimum, 1.</desc>
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <text x="30" y="42" font-size="15" class="fs">starting stability, days</text>
 <text x="558" y="42" font-size="15" class="fs">starting difficulty, 1 to 10</text>
@@ -384,43 +418,43 @@ So the weights w0 to w3 are the starting stabilities themselves, and w4 and w5 s
 <path d="M930 60L930 350" class="fg"/>
 <text x="930" y="371" font-size="15" class="fd fc fmo">10</text>
 <text x="30" y="102" font-size="16" class="fr fb">Again</text>
-<rect x="93" y="81" width="7" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
-<text x="108" y="93" font-size="15" class="fs fmo">0.21</text>
-<rect x="93" y="98" width="7" height="14" rx="3" fill="#ff7b72"/>
-<text x="108" y="111" font-size="16" class="fb fmo">0.21</text>
+<rect x="93" y="81" width="5" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
+<text x="106" y="93" font-size="15" class="fs fmo">0.21</text>
+<rect x="93" y="98" width="5" height="14" rx="3" fill="#ff7b72"/>
+<text x="106" y="111" font-size="16" class="fb fmo">0.21</text>
 <path d="M558 87L930 87" class="fg" stroke-dasharray="2 5"/>
 <circle cx="782" cy="87" r="5.7" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <text x="794" y="93" font-size="15" class="fs fmo">6.41</text>
 <path d="M558 105L930 105" class="fg" stroke-dasharray="2 5"/>
-<circle cx="772" cy="105" r="6.72" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<text x="783" y="111" font-size="16" class="fb fmo">6.18</text>
+<circle cx="572" cy="105" r="6.72" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<text x="584" y="111" font-size="16" class="fb fmo">1.35</text>
 <text x="30" y="174" font-size="16" class="fw fb">Hard</text>
-<rect x="93" y="153" width="40" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
-<text x="141" y="166" font-size="15" class="fs fmo">1.29</text>
-<rect x="93" y="171" width="40" height="14" rx="3" fill="#ffa657"/>
-<text x="141" y="183" font-size="16" class="fb fmo">1.29</text>
+<rect x="93" y="153" width="29" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
+<text x="130" y="166" font-size="15" class="fs fmo">1.29</text>
+<rect x="93" y="171" width="29" height="14" rx="3" fill="#ffa657"/>
+<text x="130" y="183" font-size="16" class="fb fmo">1.29</text>
 <path d="M558 160L930 160" class="fg" stroke-dasharray="2 5"/>
 <circle cx="728" cy="160" r="5.7" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <text x="740" y="165" font-size="15" class="fs fmo">5.11</text>
 <path d="M558 178L930 178" class="fg" stroke-dasharray="2 5"/>
-<circle cx="725" cy="178" r="6.72" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="737" y="183" font-size="16" class="fb fmo">5.05</text>
+<circle cx="566" cy="178" r="6.72" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
+<text x="577" y="183" font-size="16" class="fb fmo">1.19</text>
 <text x="30" y="246" font-size="16" class="fa fb">Good</text>
-<rect x="93" y="226" width="72" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
-<text x="173" y="238" font-size="15" class="fs fmo">2.31</text>
-<rect x="93" y="243" width="63" height="14" rx="3" fill="#39d2c0"/>
-<text x="164" y="256" font-size="16" class="fb fmo">2.01</text>
+<rect x="93" y="226" width="52" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
+<text x="153" y="238" font-size="15" class="fs fmo">2.31</text>
+<rect x="93" y="243" width="50" height="14" rx="3" fill="#39d2c0"/>
+<text x="151" y="256" font-size="16" class="fb fmo">2.23</text>
 <path d="M558 232L930 232" class="fg" stroke-dasharray="2 5"/>
 <circle cx="604" cy="232" r="5.7" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <text x="616" y="238" font-size="15" class="fs fmo">2.12</text>
 <path d="M558 250L930 250" class="fg" stroke-dasharray="2 5"/>
-<circle cx="626" cy="250" r="6.72" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="637" y="256" font-size="16" class="fb fmo">2.65</text>
+<circle cx="558" cy="250" r="6.72" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="569" y="256" font-size="16" class="fb fmo">1.00</text>
 <text x="30" y="319" font-size="16" class="fv fb">Easy</text>
-<rect x="93" y="298" width="258" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
-<text x="359" y="311" font-size="15" class="fs fmo">8.30</text>
-<rect x="93" y="316" width="302" height="14" rx="3" fill="#bc8cff"/>
-<text x="403" y="328" font-size="16" class="fb fmo">9.68</text>
+<rect x="93" y="298" width="187" height="14" rx="3" fill="#a9b4c2" fill-opacity="0.55"/>
+<text x="288" y="311" font-size="15" class="fs fmo">8.30</text>
+<rect x="93" y="316" width="328" height="14" rx="3" fill="#bc8cff"/>
+<text x="429" y="328" font-size="16" class="fb fmo">14.56</text>
 <path d="M558 305L930 305" class="fg" stroke-dasharray="2 5"/>
 <circle cx="558" cy="305" r="5.7" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <text x="570" y="310" font-size="15" class="fs fmo">1.00</text>
@@ -429,45 +463,53 @@ So the weights w0 to w3 are the starting stabilities themselves, and w4 and w5 s
 <text x="569" y="328" font-size="16" class="fb fmo">1.00</text>
 <rect x="30" y="395" width="22" height="12" rx="2" fill="#a9b4c2" fill-opacity="0.55"/>
 <text x="60" y="406" font-size="15" class="fs">FSRS-6 defaults</text>
-<rect x="220" y="395" width="22" height="12" rx="2" fill="#39d2c0"/>
-<text x="250" y="406" font-size="15">weights the app loads (bar colour by grade)</text>
+<rect x="220" y="395" width="22" height="12" rx="2" fill="#e6edf3"/>
+<text x="250" y="406" font-size="15">weights the app loads (bars coloured by grade)</text>
 </svg>
 </div>
-<figcaption><b>Figure 3.</b> Starting stability (w0 to w3) and starting difficulty (from w4 and w5) for each grade of the first review. Upper bar or hollow dot in each row: FSRS-6 defaults; lower bar or filled dot: the weights the app loads. Easy's difficulty is clamped up to the minimum of 1.</figcaption>
+<figcaption><b>Figure 3.</b> What the first grade sets. Left: starting stability, the weights w0 to w3. Right: starting difficulty, from w4 and w5. In each row the upper bar or hollow dot is the FSRS-6 default and the lower one the app's weights. With the app's weights Good gives 1.00 and Easy's would fall below 1 and is raised to 1, the minimum.</figcaption>
 </figure>
 <!-- /gen:fig-first -->
 
+<!-- fold: detail First-review values, app weights and defaults -->
+
 | First grade | Stability, app weights | Difficulty, app weights | Stability, defaults | Difficulty, defaults |
 |---|---|---|---|---|
-| Again | 0.21 days | 6.18 | 0.21 days | 6.41 |
-| Hard | 1.29 days | 5.05 | 1.29 days | 5.11 |
-| Good | 2.01 days | 2.65 | 2.31 days | 2.12 |
-| Easy | 9.68 days | 1.00 | 8.30 days | 1.00 |
+| Again | 0.21 days | 1.35 | 0.21 days | 6.41 |
+| Hard | 1.29 days | 1.19 | 1.29 days | 5.11 |
+| Good | 2.23 days | 1.00 | 2.31 days | 2.12 |
+| Easy | 14.56 days | 1.00 | 8.30 days | 1.00 |
 
-A line first reviewed as Easy starts with almost five times the stability of a Good one. Its difficulty formula gives a value below 1, which is clamped to the minimum of 1.
+<!-- /fold -->
 
-In the app, finishing a lesson in Learning Mode creates an empty card and stores no stability. The line's first review in Repeating Mode is due at 04:00 on the player's next local day, and that review sets the starting memory ([record, section 4](fsrs-memory-record.html#4-the-first-review)).
+A line first graded Easy starts with more than six times the stability of a line first graded Good: 14.56 days against 2.23. Difficulty, by contrast, hardly depends on the first grade: 1.35 after Again, 1.19 after Hard and 1.00 after Good and Easy. For Good the formula gives just above 1; for Easy it gives a value below 1, and FSRS raises it to the minimum, 1. A line first graded Good or Easy therefore starts as easy as FSRS allows, and only a later Hard or Again raises its difficulty. The FSRS-6 defaults spread the four grades from 6.41 to 1. The two fits of the latest refit experiment disagree on w4 and w5, so the simulated players do not pin the starting difficulty down ([record, section 4](fsrs-memory-record.html#4-the-first-review)).
+
+In the app, a player first studies a line in Learning, where an arrow shows each move. Finishing Learning sets no memory. The line's first review takes place in Repeating, where the player plays the line from memory. That review is due at 04:00 on the player's next local day, and it sets the starting memory ([record, section 4](fsrs-memory-record.html#4-the-first-review)).
 
 </section>
 
 <section class="card" id="stability-growth">
 <!-- slide -->
 <p class="slide-eyebrow">How FSRS models memory · stability after a review</p>
-<p class="slide-title">A passed review multiplies stability, and more so when recall had fallen further</p>
+<p class="slide-title">A passed review multiplies stability, more so when it is late, while Again shrinks it</p>
 <div class="slide-main">
 <!-- gen:face-growth -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
 <figure class="fm-face">
-<svg viewBox="0 0 1200 520" role="img" aria-label="Growth factors at 90% recall: Hard 2.25, Good 3.33, Easy 5.41; at 70%: 5.19, 8.83 and 15.81. Again turns 10 days into 1.51 days." class="fm-s fm-wide">
+<svg viewBox="0 0 1200 520" role="img" aria-label="Growth factors at 90% recall: Hard 2.72, Good 3.25, Easy 5.26; at 70%: 8.61, 10.99 and 19.90. Again turns 10 days into 1.85 days." class="fm-s fm-wide">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M110 430L750 430" class="fg"/>
 <text x="100" y="437" font-size="19" class="fd fe fmo">×0</text>
-<path d="M110 300L750 300" class="fg"/>
-<text x="100" y="307" font-size="19" class="fd fe fmo">×10</text>
-<path d="M110 170L750 170" class="fg"/>
-<text x="100" y="177" font-size="19" class="fd fe fmo">×20</text>
+<path d="M110 352L750 352" class="fg"/>
+<text x="100" y="359" font-size="19" class="fd fe fmo">×10</text>
+<path d="M110 274L750 274" class="fg"/>
+<text x="100" y="281" font-size="19" class="fd fe fmo">×20</text>
+<path d="M110 196L750 196" class="fg"/>
+<text x="100" y="203" font-size="19" class="fd fe fmo">×30</text>
+<path d="M110 118L750 118" class="fg"/>
+<text x="100" y="125" font-size="19" class="fd fe fmo">×40</text>
 <path d="M110 40L750 40" class="fg"/>
-<text x="100" y="47" font-size="19" class="fd fe fmo">×30</text>
+<text x="100" y="47" font-size="19" class="fd fe fmo">×50</text>
 <path d="M110 430L750 430" class="fh"/>
 <path d="M110 430L110 436" class="fh"/>
 <text x="110" y="457" font-size="19" class="fd fc fmo">100%</text>
@@ -486,42 +528,46 @@ In the app, finishing a lesson in Learning Mode creates an empty card and stores
 <text x="230" y="61" font-size="21" class="fs fe">on time</text>
 <path d="M494 40L494 430" stroke="#a9b4c2" stroke-width="1.3" stroke-dasharray="6 6"/>
 <text x="502" y="61" font-size="21" class="fs">late</text>
-<path d="M110 417L117 416L124 415L131 414L138 414L146 413L153 412L160 411L167 410L174 409L181 408L188 407L195 406L202 405L210 405L217 404L224 403L231 402L238 401L245 400L252 399L259 398L266 397L274 396L281 395L288 394L295 393L302 392L309 391L316 390L323 389L330 388L338 387L345 386L352 385L359 384L366 383L373 382L380 381L387 379L394 378L402 377L409 376L416 375L423 374L430 373L437 372L444 371L451 369L458 368L466 367L473 366L480 365L487 364L494 363L501 361L508 360L515 359L522 358L530 357L537 355L544 354L551 353L558 352L565 350L572 349L579 348L586 347L594 345L601 344L608 343L615 341L622 340L629 339L636 337L643 336L650 335L658 333L665 332L672 331L679 329L686 328L693 326L700 325L707 324L714 322L722 321L729 319L736 318L743 316L750 315" fill="none" stroke="#ffa657" stroke-width="4.2" stroke-linejoin="round"/>
-<text x="760" y="322" font-size="21" class="fw fb">Hard</text>
-<path d="M110 417L117 415L124 414L131 412L138 411L146 409L153 407L160 406L167 404L174 402L181 401L188 399L195 397L202 395L210 394L217 392L224 390L231 388L238 387L245 385L252 383L259 381L266 379L274 378L281 376L288 374L295 372L302 370L309 368L316 366L323 365L330 363L338 361L345 359L352 357L359 355L366 353L373 351L380 349L387 347L394 345L402 343L409 341L416 339L423 337L430 335L437 332L444 330L451 328L458 326L466 324L473 322L480 320L487 317L494 315L501 313L508 311L515 308L522 306L530 304L537 302L544 299L551 297L558 295L565 292L572 290L579 288L586 285L594 283L601 281L608 278L615 276L622 273L629 271L636 268L643 266L650 263L658 261L665 258L672 256L679 253L686 250L693 248L700 245L707 243L714 240L722 237L729 235L736 232L743 229L750 226" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<text x="760" y="234" font-size="21" class="fa fb">Good</text>
-<path d="M110 417L117 414L124 411L131 408L138 405L146 402L153 399L160 395L167 392L174 389L181 386L188 383L195 379L202 376L210 373L217 370L224 366L231 363L238 360L245 356L252 353L259 349L266 346L274 343L281 339L288 336L295 332L302 329L309 325L316 321L323 318L330 314L338 310L345 307L352 303L359 299L366 296L373 292L380 288L387 284L394 280L402 277L409 273L416 269L423 265L430 261L437 257L444 253L451 249L458 245L466 241L473 237L480 233L487 229L494 224L501 220L508 216L515 212L522 207L530 203L537 199L544 195L551 190L558 186L565 181L572 177L579 172L586 168L594 163L601 159L608 154L615 150L622 145L629 140L636 136L643 131L650 126L658 121L665 117L672 112L679 107L686 102L693 97L700 92L707 87L714 82L722 77L729 72L736 67L743 62L750 56" fill="none" stroke="#bc8cff" stroke-width="4.2" stroke-linejoin="round"/>
-<text x="760" y="64" font-size="21" class="fv fb">Easy</text>
-<text x="230" y="268" font-size="21" class="fw fe fb fmo">×2.25</text>
-<circle cx="238" cy="401" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="230" y="210" font-size="21" class="fa fe fb fmo">×3.33</text>
-<circle cx="238" cy="387" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="230" y="151" font-size="21" class="fv fe fb fmo">×5.41</text>
-<circle cx="238" cy="360" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
-<text x="504" y="388" font-size="21" class="fw fb fmo">×5.19</text>
+<path d="M110 422L117 422L124 421L131 420L138 420L146 419L153 418L160 418L167 417L174 416L181 415L188 415L195 414L202 413L210 412L217 411L224 411L231 410L238 409L245 408L252 407L259 406L266 405L274 404L281 403L288 402L295 401L302 400L309 399L316 398L323 397L330 396L338 395L345 393L352 392L359 391L366 390L373 389L380 387L387 386L394 385L402 383L409 382L416 380L423 379L430 378L437 376L444 374L451 373L458 371L466 370L473 368L480 366L487 365L494 363L501 361L508 359L515 357L522 355L530 354L537 352L544 350L551 347L558 345L565 343L572 341L579 339L586 337L594 334L601 332L608 330L615 327L622 325L629 322L636 319L643 317L650 314L658 311L665 309L672 306L679 303L686 300L693 297L700 294L707 291L714 287L722 284L729 281L736 277L743 274L750 270" fill="none" stroke="#ffa657" stroke-width="4.2" stroke-linejoin="round"/>
+<text x="760" y="278" font-size="21" class="fw fb">Hard</text>
+<path d="M110 422L117 421L124 421L131 420L138 419L146 418L153 417L160 416L167 415L174 414L181 413L188 412L195 411L202 410L210 409L217 408L224 407L231 406L238 405L245 403L252 402L259 401L266 400L274 399L281 397L288 396L295 395L302 393L309 392L316 390L323 389L330 387L338 386L345 384L352 383L359 381L366 380L373 378L380 376L387 375L394 373L402 371L409 369L416 367L423 365L430 364L437 362L444 360L451 357L458 355L466 353L473 351L480 349L487 347L494 344L501 342L508 339L515 337L522 335L530 332L537 329L544 327L551 324L558 321L565 319L572 316L579 313L586 310L594 307L601 304L608 300L615 297L622 294L629 291L636 287L643 284L650 280L658 277L665 273L672 269L679 265L686 261L693 257L700 253L707 249L714 245L722 241L729 236L736 232L743 227L750 223" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<text x="760" y="230" font-size="21" class="fa fb">Good</text>
+<path d="M110 422L117 421L124 419L131 417L138 416L146 414L153 412L160 411L167 409L174 407L181 405L188 403L195 401L202 399L210 397L217 395L224 393L231 391L238 389L245 387L252 384L259 382L266 380L274 377L281 375L288 373L295 370L302 367L309 365L316 362L323 359L330 357L338 354L345 351L352 348L359 345L366 342L373 339L380 335L387 332L394 329L402 325L409 322L416 318L423 315L430 311L437 307L444 304L451 300L458 296L466 292L473 288L480 283L487 279L494 275L501 270L508 266L515 261L522 256L530 252L537 247L544 242L551 237L558 231L565 226L572 221L579 215L586 210L594 204L601 198L608 192L615 186L622 180L629 173L636 167L643 160L650 154L658 147L665 140L672 133L679 126L686 118L693 111L700 103L707 95L714 87L722 79L729 71L736 62L743 54L750 45" fill="none" stroke="#bc8cff" stroke-width="4.2" stroke-linejoin="round"/>
+<text x="760" y="52" font-size="21" class="fv fb">Easy</text>
+<text x="230" y="320" font-size="21" class="fw fe fb fmo">Hard ×2.72</text>
+<circle cx="238" cy="409" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
+<text x="230" y="242" font-size="21" class="fa fe fb fmo">Good ×3.25</text>
+<circle cx="238" cy="405" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="230" y="164" font-size="21" class="fv fe fb fmo">Easy ×5.26</text>
+<circle cx="238" cy="389" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
+<text x="504" y="391" font-size="21" class="fw fb fmo">×8.61</text>
 <circle cx="494" cy="363" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="504" y="340" font-size="21" class="fa fb fmo">×8.83</text>
-<circle cx="494" cy="315" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="504" y="249" font-size="21" class="fv fb fmo">×15.81</text>
-<circle cx="494" cy="224" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
+<text x="504" y="368" font-size="21" class="fa fb fmo">×10.99</text>
+<circle cx="494" cy="344" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="504" y="298" font-size="21" class="fv fb fmo">×19.90</text>
+<circle cx="494" cy="275" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
 <text x="860" y="66" font-size="18" class="fd fb fmo fk">AFTER AGAIN</text>
 <text x="860" y="150" font-size="54" class="fs fb">10 d</text>
 <path d="M870.0 186.0L870.0 236.0" stroke="#ff7b72" stroke-width="3" fill="none"/><path d="M870.0 250.0L876.3 236.0L863.7 236.0Z" fill="#ff7b72"/>
-<text x="860" y="316" font-size="54" class="fr fb">1.51 d</text>
+<text x="860" y="316" font-size="54" class="fr fb">1.85 d</text>
 <text x="860" y="362" font-size="20" class="fs">stability after an Again</text>
 <text x="860" y="390" font-size="20" class="fs">at 90% recall</text>
 <text x="860" y="470" font-size="18" class="fd">S = 10 d, D = 5, app weights</text>
 </svg>
-<svg viewBox="0 0 360 600" role="img" aria-label="Growth factors for Hard, Good and Easy against recall at the review; Again turns 10 days into 1.51 days." class="fm-s fm-tall">
+<svg viewBox="0 0 360 600" role="img" aria-label="Growth factors for Hard, Good and Easy against recall at the review; Again turns 10 days into 1.85 days." class="fm-s fm-tall">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M60 330L290 330" class="fg"/>
 <text x="50" y="335" font-size="15" class="fd fe fmo">×0</text>
-<path d="M60 230L290 230" class="fg"/>
-<text x="50" y="235" font-size="15" class="fd fe fmo">×10</text>
-<path d="M60 130L290 130" class="fg"/>
-<text x="50" y="135" font-size="15" class="fd fe fmo">×20</text>
+<path d="M60 270L290 270" class="fg"/>
+<text x="50" y="275" font-size="15" class="fd fe fmo">×10</text>
+<path d="M60 210L290 210" class="fg"/>
+<text x="50" y="215" font-size="15" class="fd fe fmo">×20</text>
+<path d="M60 150L290 150" class="fg"/>
+<text x="50" y="155" font-size="15" class="fd fe fmo">×30</text>
+<path d="M60 90L290 90" class="fg"/>
+<text x="50" y="95" font-size="15" class="fd fe fmo">×40</text>
 <path d="M60 30L290 30" class="fg"/>
-<text x="50" y="35" font-size="15" class="fd fe fmo">×30</text>
+<text x="50" y="35" font-size="15" class="fd fe fmo">×50</text>
 <path d="M60 330L290 330" class="fh"/>
 <path d="M60 330L60 336" class="fh"/>
 <text x="60" y="353" font-size="15" class="fd fc fmo">100%</text>
@@ -532,23 +578,23 @@ In the app, finishing a lesson in Learning Mode creates an empty card and stores
 <text x="290" y="378" font-size="15" class="fs fe">recall at the review</text>
 <path d="M106 30L106 330" stroke="#e6edf3" stroke-width="1.3" stroke-dasharray="6 6"/>
 <text x="98" y="45" font-size="15" class="fs fe">on time</text>
-<path d="M60 320L63 319L65 319L68 318L70 317L73 317L75 316L78 315L80 315L83 314L86 313L88 313L91 312L93 311L96 310L98 310L101 309L103 308L106 308L109 307L111 306L114 305L116 305L119 304L121 303L124 302L126 302L129 301L132 300L134 299L137 298L139 298L142 297L144 296L147 295L149 294L152 294L155 293L157 292L160 291L162 290L165 289L167 289L170 288L172 287L175 286L178 285L180 284L183 283L185 283L188 282L190 281L193 280L195 279L198 278L201 277L203 276L206 275L208 274L211 273L213 273L216 272L218 271L221 270L224 269L226 268L229 267L231 266L234 265L236 264L239 263L241 262L244 261L247 260L249 259L252 258L254 257L257 256L259 255L262 254L264 252L267 251L270 250L272 249L275 248L277 247L280 246L282 245L285 244L287 243L290 242" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
-<text x="300" y="247" font-size="15" class="fw fb">Hard</text>
-<path d="M60 320L63 319L65 318L68 316L70 315L73 314L75 313L78 311L80 310L83 309L86 307L88 306L91 305L93 303L96 302L98 301L101 299L103 298L106 297L109 295L111 294L114 293L116 291L119 290L121 288L124 287L126 285L129 284L132 283L134 281L137 280L139 278L142 277L144 275L147 274L149 272L152 271L155 269L157 268L160 266L162 264L165 263L167 261L170 260L172 258L175 257L178 255L180 253L183 252L185 250L188 248L190 247L193 245L195 243L198 242L201 240L203 238L206 237L208 235L211 233L213 231L216 230L218 228L221 226L224 224L226 222L229 221L231 219L234 217L236 215L239 213L241 211L244 209L247 207L249 206L252 204L254 202L257 200L259 198L262 196L264 194L267 192L270 190L272 188L275 186L277 184L280 182L282 180L285 178L287 175L290 173" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<text x="300" y="179" font-size="15" class="fa fb">Good</text>
-<path d="M60 320L63 318L65 315L68 313L70 311L73 308L75 306L78 303L80 301L83 299L86 296L88 294L91 291L93 289L96 286L98 284L101 281L103 278L106 276L109 273L111 271L114 268L116 265L119 263L121 260L124 257L126 255L129 252L132 249L134 246L137 244L139 241L142 238L144 235L147 232L149 230L152 227L155 224L157 221L160 218L162 215L165 212L167 209L170 206L172 203L175 200L178 197L180 194L183 191L185 188L188 185L190 181L193 178L195 175L198 172L201 169L203 165L206 162L208 159L211 156L213 152L216 149L218 146L221 142L224 139L226 135L229 132L231 128L234 125L236 121L239 118L241 114L244 111L247 107L249 104L252 100L254 96L257 93L259 89L262 85L264 81L267 78L270 74L272 70L275 66L277 62L280 58L282 55L285 51L287 47L290 43" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
-<text x="300" y="48" font-size="15" class="fv fb">Easy</text>
-<text x="98" y="205" font-size="15" class="fw fe fb fmo">×2.25</text>
-<circle cx="106" cy="308" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="98" y="160" font-size="15" class="fa fe fb fmo">×3.33</text>
-<circle cx="106" cy="297" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="98" y="115" font-size="15" class="fv fe fb fmo">×5.41</text>
-<circle cx="106" cy="276" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
+<path d="M60 324L63 324L65 323L68 323L70 322L73 321L75 321L78 320L80 320L83 319L86 319L88 318L91 318L93 317L96 316L98 316L101 315L103 314L106 314L109 313L111 312L114 312L116 311L119 310L121 309L124 309L126 308L129 307L132 306L134 305L137 305L139 304L142 303L144 302L147 301L149 300L152 299L155 298L157 297L160 296L162 295L165 294L167 293L170 292L172 291L175 290L178 288L180 287L183 286L185 285L188 284L190 282L193 281L195 280L198 278L201 277L203 276L206 274L208 273L211 271L213 270L216 268L218 267L221 265L224 263L226 262L229 260L231 258L234 256L236 255L239 253L241 251L244 249L247 247L249 245L252 243L254 241L257 239L259 237L262 234L264 232L267 230L270 228L272 225L275 223L277 220L280 218L282 215L285 213L287 210L290 207" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="212" font-size="15" class="fw fb">Hard</text>
+<path d="M60 324L63 323L65 323L68 322L70 321L73 321L75 320L78 319L80 319L83 318L86 317L88 316L91 316L93 315L96 314L98 313L101 312L103 311L106 310L109 310L111 309L114 308L116 307L119 306L121 305L124 304L126 303L129 302L132 301L134 300L137 298L139 297L142 296L144 295L147 294L149 293L152 291L155 290L157 289L160 287L162 286L165 285L167 283L170 282L172 280L175 279L178 277L180 276L183 274L185 273L188 271L190 269L193 268L195 266L198 264L201 262L203 260L206 258L208 257L211 255L213 253L216 251L218 249L221 246L224 244L226 242L229 240L231 238L234 235L236 233L239 230L241 228L244 225L247 223L249 220L252 218L254 215L257 212L259 209L262 206L264 203L267 200L270 197L272 194L275 191L277 188L280 184L282 181L285 178L287 174L290 171" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="176" font-size="15" class="fa fb">Good</text>
+<path d="M60 324L63 323L65 322L68 320L70 319L73 318L75 316L78 315L80 314L83 312L86 311L88 309L91 308L93 306L96 305L98 303L101 302L103 300L106 298L109 297L111 295L114 293L116 291L119 290L121 288L124 286L126 284L129 282L132 280L134 278L137 276L139 274L142 271L144 269L147 267L149 264L152 262L155 260L157 257L160 255L162 252L165 250L167 247L170 244L172 241L175 239L178 236L180 233L183 230L185 227L188 224L190 220L193 217L195 214L198 211L201 207L203 204L206 200L208 196L211 193L213 189L216 185L218 181L221 177L224 173L226 169L229 165L231 160L234 156L236 152L239 147L241 142L244 137L247 133L249 128L252 123L254 117L257 112L259 107L262 101L264 96L267 90L270 84L272 78L275 72L277 66L280 60L282 54L285 47L287 41L290 34" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="39" font-size="15" class="fv fb">Easy</text>
+<text x="98" y="245" font-size="15" class="fw fe fb fmo">Hard ×2.72</text>
+<circle cx="106" cy="314" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
+<text x="98" y="185" font-size="15" class="fa fe fb fmo">Good ×3.25</text>
+<circle cx="106" cy="310" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="98" y="125" font-size="15" class="fv fe fb fmo">Easy ×5.26</text>
+<circle cx="106" cy="298" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
 <path d="M14 420L346 420" class="fg"/>
 <text x="14" y="452" font-size="15" class="fd fb fmo fk">AFTER AGAIN</text>
 <text x="14" y="510" font-size="36" class="fs fb">10 d</text>
 <path d="M110.0 498.0L168.0 498.0" stroke="#ff7b72" stroke-width="3" fill="none"/><path d="M180.0 498.0L168.0 492.6L168.0 503.4Z" fill="#ff7b72"/>
-<text x="196" y="510" font-size="36" class="fr fb">1.51 d</text>
+<text x="196" y="510" font-size="36" class="fr fb">1.85 d</text>
 <text x="14" y="552" font-size="15" class="fs">at 90% recall, S = 10 d, D = 5</text>
 </svg>
 </figure>
@@ -557,11 +603,15 @@ In the app, finishing a lesson in Learning Mode creates an empty card and stores
 <p class="slide-scope">One line with S = 10 d and D = 5, weights the app loads · factors change with stability and difficulty</p>
 <!-- /slide -->
 
-## A passed review multiplies stability; Again shrinks it
+## A passed review multiplies stability, more so when it is late, while Again shrinks it
 
-<p class="bs-lead">After Hard, Good or Easy, FSRS multiplies stability by a factor that grows the lower recall had fallen; after Again it replaces stability with a much smaller value.</p>
+<p class="bs-lead">A passed review lengthens a line's next interval, and more so when the review came late, while a line forgotten at its due date comes back within a few days.</p>
 
-A later review first computes the line's predicted recall R at the moment of the review, then updates stability from the grade. [Figure 4](#fig-growth) shows the result for one line with stability 10 days and difficulty 5. Reviewed on time, at 90% recall, Hard multiplies its stability by 2.25, Good by 3.33 and Easy by 5.41. Reviewed late, at 70% recall, the same grades multiply it by 5.19, 8.83 and 15.81. Again turns the 10 days into 1.51 days.
+At each later review, FSRS first computes R at the moment of the review, then updates stability from the grade. After Hard, Good or Easy, FSRS multiplies stability by a factor. The further recall had fallen, the larger the factor. After Again, it replaces stability with a much smaller value. [Figure 4](#fig-growth) follows one line with stability 10 days and difficulty 5:
+
+- **On time**, at 90% recall: Hard multiplies its stability by 2.72, Good by 3.25 and Easy by 5.26.
+- **Late**, at 70% recall: the same grades multiply it by 8.61, 10.99 and 19.90.
+- **Again** cuts the 10 days to 1.85 days.
 
 <!-- gen:fig-growth -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -569,16 +619,20 @@ A later review first computes the line's predicted recall R at the moment of the
 <div class="figure-scroll">
 <svg viewBox="0 0 960 420" role="img" aria-labelledby="fig-growth-title fig-growth-desc" class="network-figure fm-s fm-chart">
 <title id="fig-growth-title">Stability growth after a review</title>
-<desc id="fig-growth-desc">Left: new stability divided by old stability against the recall at the review, for Hard, Good and Easy. At 90% the factors are 2.25, 3.33 and 5.41; at 70% they are 5.19, 8.83 and 15.81. Right: after Again the new stability is 1.51 days at 90% recall and 6.70 days at 50%.</desc>
+<desc id="fig-growth-desc">Left: new stability divided by old stability against the recall at the review, for Hard, Good and Easy. At 90% the factors are 2.72, 3.25 and 5.26; at 70% they are 8.61, 10.99 and 19.90. Right: after Again the new stability is 1.85 days at 90% recall and 8.24 days at 50%.</desc>
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M90 340L610 340" class="fg"/>
 <text x="80" y="345" font-size="15" class="fd fe fmo">×0</text>
-<path d="M90 243L610 243" class="fg"/>
-<text x="80" y="249" font-size="15" class="fd fe fmo">×10</text>
-<path d="M90 147L610 147" class="fg"/>
-<text x="80" y="152" font-size="15" class="fd fe fmo">×20</text>
+<path d="M90 282L610 282" class="fg"/>
+<text x="80" y="287" font-size="15" class="fd fe fmo">×10</text>
+<path d="M90 224L610 224" class="fg"/>
+<text x="80" y="229" font-size="15" class="fd fe fmo">×20</text>
+<path d="M90 166L610 166" class="fg"/>
+<text x="80" y="171" font-size="15" class="fd fe fmo">×30</text>
+<path d="M90 108L610 108" class="fg"/>
+<text x="80" y="113" font-size="15" class="fd fe fmo">×40</text>
 <path d="M90 50L610 50" class="fg"/>
-<text x="80" y="55" font-size="15" class="fd fe fmo">×30</text>
+<text x="80" y="55" font-size="15" class="fd fe fmo">×50</text>
 <path d="M90 340L610 340" class="fh"/>
 <path d="M90 340L90 346" class="fh"/>
 <text x="90" y="363" font-size="15" class="fd fc fmo">100%</text>
@@ -598,24 +652,24 @@ A later review first computes the line's predicted recall R at the moment of the
 <text x="186" y="65" font-size="15" class="fs fe">on time</text>
 <path d="M402 50L402 340" stroke="#a9b4c2" stroke-width="1.3" stroke-dasharray="6 6"/>
 <text x="410" y="65" font-size="15" class="fs">late</text>
-<path d="M90 330L96 330L102 329L107 328L113 328L119 327L125 326L130 326L136 325L142 324L148 324L154 323L159 322L165 322L171 321L177 320L182 320L188 319L194 318L200 318L206 317L211 316L217 315L223 315L229 314L234 313L240 312L246 312L252 311L258 310L263 309L269 309L275 308L281 307L286 306L292 306L298 305L304 304L310 303L315 302L321 302L327 301L333 300L338 299L344 298L350 298L356 297L362 296L367 295L373 294L379 293L385 292L390 292L396 291L402 290L408 289L414 288L419 287L425 286L431 285L437 284L442 284L448 283L454 282L460 281L466 280L471 279L477 278L483 277L489 276L494 275L500 274L506 273L512 272L518 271L523 270L529 269L535 268L541 267L546 266L552 265L558 264L564 263L570 262L575 261L581 260L587 259L593 258L598 257L604 256L610 254" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
-<text x="620" y="260" font-size="15" class="fw fb">Hard</text>
-<path d="M90 330L96 329L102 328L107 327L113 326L119 324L125 323L130 322L136 321L142 319L148 318L154 317L159 316L165 314L171 313L177 312L182 310L188 309L194 308L200 306L206 305L211 304L217 302L223 301L229 300L234 298L240 297L246 296L252 294L258 293L263 291L269 290L275 288L281 287L286 286L292 284L298 283L304 281L310 280L315 278L321 277L327 275L333 274L338 272L344 271L350 269L356 267L362 266L367 264L373 263L379 261L385 260L390 258L396 256L402 255L408 253L414 251L419 250L425 248L431 246L437 245L442 243L448 241L454 239L460 238L466 236L471 234L477 232L483 231L489 229L494 227L500 225L506 223L512 222L518 220L523 218L529 216L535 214L541 212L546 210L552 208L558 206L564 205L570 203L575 201L581 199L587 197L593 195L598 193L604 191L610 189" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<text x="620" y="194" font-size="15" class="fa fb">Good</text>
-<path d="M90 330L96 328L102 326L107 324L113 321L119 319L125 317L130 314L136 312L142 310L148 307L154 305L159 302L165 300L171 298L177 295L182 293L188 290L194 288L200 285L206 283L211 280L217 278L223 275L229 272L234 270L240 267L246 265L252 262L258 259L263 257L269 254L275 251L281 248L286 246L292 243L298 240L304 237L310 235L315 232L321 229L327 226L333 223L338 220L344 217L350 214L356 211L362 208L367 205L373 202L379 199L385 196L390 193L396 190L402 187L408 184L414 181L419 178L425 175L431 171L437 168L442 165L448 162L454 158L460 155L466 152L471 148L477 145L483 142L489 138L494 135L500 132L506 128L512 125L518 121L523 118L529 114L535 110L541 107L546 103L552 100L558 96L564 92L570 89L575 85L581 81L587 77L593 74L598 70L604 66L610 62" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
-<text x="620" y="67" font-size="15" class="fv fb">Easy</text>
-<text x="186" y="220" font-size="15" class="fw fe fb fmo">×2.25</text>
-<circle cx="194" cy="318" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="186" y="176" font-size="15" class="fa fe fb fmo">×3.33</text>
-<circle cx="194" cy="308" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="186" y="133" font-size="15" class="fv fe fb fmo">×5.41</text>
-<circle cx="194" cy="288" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
-<text x="412" y="309" font-size="15" class="fw fb fmo">×5.19</text>
+<path d="M90 334L96 334L102 333L107 333L113 332L119 332L125 331L130 331L136 330L142 330L148 329L154 329L159 328L165 327L171 327L177 326L182 326L188 325L194 324L200 324L206 323L211 322L217 322L223 321L229 320L234 319L240 319L246 318L252 317L258 316L263 315L269 315L275 314L281 313L286 312L292 311L298 310L304 309L310 308L315 307L321 306L327 305L333 304L338 303L344 302L350 301L356 300L362 299L367 298L373 296L379 295L385 294L390 293L396 291L402 290L408 289L414 287L419 286L425 285L431 283L437 282L442 280L448 279L454 277L460 276L466 274L471 272L477 271L483 269L489 267L494 265L500 263L506 262L512 260L518 258L523 256L529 254L535 252L541 250L546 248L552 245L558 243L564 241L570 239L575 236L581 234L587 231L593 229L598 226L604 224L610 221" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
+<text x="620" y="227" font-size="15" class="fw fb">Hard</text>
+<path d="M90 334L96 334L102 333L107 332L113 332L119 331L125 330L130 330L136 329L142 328L148 328L154 327L159 326L165 325L171 324L177 324L182 323L188 322L194 321L200 320L206 319L211 318L217 318L223 317L229 316L234 315L240 314L246 313L252 312L258 311L263 309L269 308L275 307L281 306L286 305L292 304L298 303L304 301L310 300L315 299L321 297L327 296L333 295L338 293L344 292L350 291L356 289L362 288L367 286L373 284L379 283L385 281L390 280L396 278L402 276L408 274L414 273L419 271L425 269L431 267L437 265L442 263L448 261L454 259L460 257L466 255L471 253L477 251L483 248L489 246L494 244L500 241L506 239L512 236L518 234L523 231L529 229L535 226L541 223L546 220L552 218L558 215L564 212L570 209L575 206L581 202L587 199L593 196L598 193L604 189L610 186" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<text x="620" y="191" font-size="15" class="fa fb">Good</text>
+<path d="M90 334L96 333L102 332L107 331L113 329L119 328L125 327L130 326L136 324L142 323L148 322L154 320L159 319L165 317L171 316L177 314L182 313L188 311L194 309L200 308L206 306L211 304L217 303L223 301L229 299L234 297L240 295L246 293L252 291L258 289L263 287L269 285L275 283L281 281L286 279L292 277L298 274L304 272L310 270L315 267L321 265L327 262L333 260L338 257L344 254L350 252L356 249L362 246L367 243L373 240L379 237L385 234L390 231L396 228L402 225L408 221L414 218L419 214L425 211L431 207L437 204L442 200L448 196L454 192L460 188L466 184L471 180L477 176L483 172L489 167L494 163L500 159L506 154L512 149L518 144L523 140L529 135L535 129L541 124L546 119L552 114L558 108L564 103L570 97L575 91L581 85L587 79L593 73L598 67L604 60L610 54" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
+<text x="620" y="59" font-size="15" class="fv fb">Easy</text>
+<text x="186" y="258" font-size="15" class="fw fe fb fmo">Hard ×2.72</text>
+<circle cx="194" cy="324" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
+<text x="186" y="200" font-size="15" class="fa fe fb fmo">Good ×3.25</text>
+<circle cx="194" cy="321" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="186" y="142" font-size="15" class="fv fe fb fmo">Easy ×5.26</text>
+<circle cx="194" cy="309" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
+<text x="412" y="311" font-size="15" class="fw fb fmo">×8.61</text>
 <circle cx="402" cy="290" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="412" y="274" font-size="15" class="fa fb fmo">×8.83</text>
-<circle cx="402" cy="255" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="412" y="206" font-size="15" class="fv fb fmo">×15.81</text>
-<circle cx="402" cy="187" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
+<text x="412" y="294" font-size="15" class="fa fb fmo">×10.99</text>
+<circle cx="402" cy="276" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="412" y="243" font-size="15" class="fv fb fmo">×19.90</text>
+<circle cx="402" cy="225" r="6" fill="#bc8cff" stroke="#e6edf3" stroke-width="2"/>
 <path d="M760 340L930 340" class="fg"/>
 <text x="750" y="345" font-size="15" class="fd fe fmo">0 d</text>
 <path d="M760 195L930 195" class="fg"/>
@@ -630,37 +684,52 @@ A later review first computes the line's predicted recall R at the moment of the
 <path d="M930 340L930 346" class="fh"/>
 <text x="930" y="363" font-size="15" class="fd fc fmo">50%</text>
 <text x="760" y="36" font-size="15" class="fs">Again: new stability</text>
-<path d="M760 310L762 309L764 308L766 308L768 307L769 306L771 306L773 305L775 304L777 304L779 303L781 302L783 301L785 300L786 300L788 299L790 298L792 297L794 296L796 295L798 294L800 293L802 292L803 291L805 290L807 289L809 288L811 287L813 286L815 285L817 284L819 283L820 281L822 280L824 279L826 278L828 276L830 275L832 274L834 272L836 271L837 269L839 268L841 266L843 265L845 263L847 262L849 260L851 258L853 257L854 255L856 253L858 251L860 250L862 248L864 246L866 244L868 242L870 240L871 238L873 236L875 233L877 231L879 229L881 226L883 224L885 222L887 219L888 217L890 214L892 212L894 209L896 206L898 203L900 200L902 198L904 195L905 192L907 188L909 185L911 182L913 179L915 175L917 172L919 168L921 165L922 161L924 157L926 154L928 150L930 146" fill="none" stroke="#ff7b72" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="794" cy="296" r="6" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<text x="804" y="284" font-size="15" class="fb fmo">1.51 d</text>
-<circle cx="930" cy="146" r="6" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<text x="920" y="134" font-size="15" class="fe fb fmo">6.70 d</text>
+<path d="M760 303L762 302L764 302L766 301L768 300L769 299L771 298L773 297L775 296L777 296L779 295L781 294L783 293L785 292L786 291L788 290L790 289L792 287L794 286L796 285L798 284L800 283L802 282L803 281L805 279L807 278L809 277L811 275L813 274L815 273L817 271L819 270L820 268L822 267L824 265L826 264L828 262L830 260L832 259L834 257L836 255L837 254L839 252L841 250L843 248L845 246L847 244L849 242L851 240L853 238L854 236L856 234L858 231L860 229L862 227L864 224L866 222L868 220L870 217L871 214L873 212L875 209L877 206L879 204L881 201L883 198L885 195L887 192L888 189L890 185L892 182L894 179L896 175L898 172L900 169L902 165L904 161L905 157L907 154L909 150L911 146L913 142L915 138L917 133L919 129L921 125L922 120L924 115L926 111L928 106L930 101" fill="none" stroke="#ff7b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="794" cy="286" r="6" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<text x="804" y="310" font-size="15" class="fb fmo">1.85 d</text>
+<circle cx="930" cy="101" r="6" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<text x="920" y="89" font-size="15" class="fe fb fmo">8.24 d</text>
 </svg>
 </div>
-<figcaption><b>Figure 4.</b> Stability after one review of a line with stability 10 days and difficulty 5, weights the app loads. Left: the growth factor for a passed review, against the predicted recall when the review happens; markers at 90% (on time) and 70% (late). Right: the new stability after Again, in days, from the same 10 days.</figcaption>
+<figcaption><b>Figure 4.</b> One line with stability 10 days and difficulty 5, app weights. Left: how many times longer its stability becomes after Hard, Good or Easy, by the recall at the moment of the review; marked at 90% (on time) and 70% (late). Right: its new stability after Again, in days.</figcaption>
 </figure>
 <!-- /gen:fig-growth -->
 
+<!-- fold: detail Growth at five levels of recall -->
+
 | Recall at the review | Hard | Good | Easy | Again: new stability |
 |---|---|---|---|---|
-| 95% | ×1.61 | ×2.14 | ×3.15 | 1.26 days |
-| 90% | ×2.25 | ×3.33 | ×5.41 | 1.51 days |
-| 80% | ×3.64 | ×5.93 | ×10.33 | 2.19 days |
-| 70% | ×5.19 | ×8.83 | ×15.81 | 3.18 days |
-| 50% | ×8.85 | ×15.66 | ×28.73 | 6.70 days |
+| 95% | ×1.78 | ×2.03 | ×2.95 | 1.53 days |
+| 90% | ×2.72 | ×3.25 | ×5.26 | 1.85 days |
+| 80% | ×5.15 | ×6.45 | ×11.31 | 2.69 days |
+| 70% | ×8.61 | ×10.99 | ×19.90 | 3.90 days |
+| 50% | ×20.47 | ×26.58 | ×49.38 | 8.24 days |
 
-The factor after a passed review comes from one formula, with h = w15 for Hard and b = w16 for Easy (otherwise 1):
+<!-- /fold -->
 
-$$S' = S\left(1 + e^{w_8}\,(11 - D)\,S^{-w_9}\left(e^{w_{10}(1-R)} - 1\right) h\, b\right).$$
+After Hard, Good or Easy, the new stability is
 
-Each term has one job. $e^{w_8}$ sets the overall size of the gain. $11 - D$ makes a harder line gain less ([difficulty](#difficulty)). $S^{-w_9}$ makes an already stable line gain relatively less: for an on-time Good review the factor is ×4.04 at 2 days, ×3.33 at 10 days and ×2.79 at 50 days. $e^{w_{10}(1-R)} - 1$ rewards waiting: a review that comes when the memory has faded more strengthens it more, and a review at 100% recall adds nothing. The bounds of FSRS-6 keep w15 at most 1 and w16 at least 1, so Hard always gains least and Easy most.
+$$S' = S\left(1 + e^{w_8}\,(11 - D)\,S^{-w_9}\left(e^{w_{10}(1-R)} - 1\right) h\, b\right), \tag{3}$$
+
+where h is w15 for Hard and 1 otherwise, and b is w16 for Easy and 1 otherwise. Each factor has one effect:
+
+| Factor | Effect |
+|---|---|
+| $e^{w_8}$ | sets the overall size of the gain |
+| $11 - D$ | a harder line gains less ([difficulty](#difficulty)) |
+| $S^{-w_9}$ | a line that is already stable gains relatively less: an on-time Good review gives ×3.57 at 2 days, ×3.25 at 10 days and ×2.97 at 50 days |
+| $e^{w_{10}(1-R)} - 1$ | a later review gains more; a review at 100% recall gains nothing |
+| $h$, $b$ | the bounds keep w15 at most 1 and w16 at least 1, so Hard always gains least and Easy most |
 
 <!-- fold: math The update after Again -->
-After Again, FSRS-6 computes a new stability that grows with the old stability and with lower recall at the review, and never exceeds the old stability divided by $e^{w_{17} w_{18}}$:
+After Again, a larger old stability and a lower recall at the review both give a larger new stability. The new stability always stays below the old stability divided by $e^{w_{17} w_{18}}$; with the app's w17 = 0 that cap is the old stability itself:
 
-$$S' = \min\left(w_{11}\,D^{-w_{12}}\left((S+1)^{w_{13}} - 1\right)e^{w_{14}(1-R)},\; \frac{S}{e^{w_{17} w_{18}}}\right).$$
+$$S' = \min\left(w_{11}\,D^{-w_{12}}\left((S+1)^{w_{13}} - 1\right)e^{w_{14}(1-R)},\; \frac{S}{e^{w_{17} w_{18}}}\right). \tag{4}$$
 
-Tempo's simulated players add a floor that FSRS-6 does not have: after Again their stability never falls below 1 day unless it was already lower. The app and the fitter do not use that floor ([record, section 5](fsrs-memory-record.html#5-later-reviews)).
+<!-- /fold -->
+
+<!-- fold: code The simulated players' floor after Again -->
+Tempo's simulated players add one rule that FSRS-6 does not have: after Again, their stability never drops below 1 day, unless it was already lower. The app and the fitter do not apply this rule ([record, section 5](fsrs-memory-record.html#5-later-reviews)). The fit imitates it by setting w17 to 0: in the app a second pass on the same day then leaves a stability above 1 day where it was and raises one below 1 day toward 1 day. With the rule added to the fitted model, w17 comes back to about 0.53 ([move recall record, section 7.5](move-recall-record.html#75-same-day-reviews-and-w17--0)).
 <!-- /fold -->
 
 </section>
@@ -673,7 +742,7 @@ Tempo's simulated players add a floor that FSRS-6 does not have: after Again the
 <!-- gen:face-difficulty -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
 <figure class="fm-face">
-<svg viewBox="0 0 1200 520" role="img" aria-label="Again lifts difficulty from 5 to 8.67 and on toward 10; Easy drops it to 1. A Good review at 90% recall grows stability ×4.89 at difficulty 1, ×3.33 at 5 and ×1.78 at 9." class="fm-s fm-wide">
+<svg viewBox="0 0 1200 520" role="img" aria-label="Again lifts difficulty from 5 to 8.32 and on toward 10; Easy drops it to 1. A Good review at 90% recall grows stability ×4.76 at difficulty 1, ×3.25 at 5 and ×1.75 at 9." class="fm-s fm-wide">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M70 440L475 440" class="fg"/>
 <text x="60" y="447" font-size="19" class="fd fe fmo">1</text>
@@ -700,43 +769,43 @@ Tempo's simulated players add a floor that FSRS-6 does not have: after Again the
 <text x="475" y="467" font-size="19" class="fd fc fmo">6</text>
 <text x="475" y="496" font-size="19" class="fs fe">reviews with the same grade</text>
 <text x="70" y="26" font-size="19" class="fs">difficulty D</text>
-<path d="M70 262L138 99L205 56L272 45L340 42L408 41L475 41" fill="none" stroke="#ff7b72" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M70 262L138 115L205 65L272 49L340 43L408 42L475 41" fill="none" stroke="#ff7b72" stroke-width="4.2" stroke-linejoin="round"/>
 <circle cx="70" cy="262" r="4" fill="#ff7b72"/>
-<circle cx="138" cy="99" r="4" fill="#ff7b72"/>
-<circle cx="205" cy="56" r="4" fill="#ff7b72"/>
-<circle cx="272" cy="45" r="4" fill="#ff7b72"/>
-<circle cx="340" cy="42" r="4" fill="#ff7b72"/>
-<circle cx="408" cy="41" r="4" fill="#ff7b72"/>
+<circle cx="138" cy="115" r="4" fill="#ff7b72"/>
+<circle cx="205" cy="65" r="4" fill="#ff7b72"/>
+<circle cx="272" cy="49" r="4" fill="#ff7b72"/>
+<circle cx="340" cy="43" r="4" fill="#ff7b72"/>
+<circle cx="408" cy="42" r="4" fill="#ff7b72"/>
 <circle cx="475" cy="41" r="4" fill="#ff7b72"/>
 <text x="487" y="42" font-size="21" class="fr fb">Again</text>
-<path d="M70 262L138 181L205 129L272 97L340 76L408 64L475 55" fill="none" stroke="#ffa657" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M70 262L138 189L205 139L272 107L340 85L408 70L475 61" fill="none" stroke="#ffa657" stroke-width="4.2" stroke-linejoin="round"/>
 <circle cx="70" cy="262" r="4" fill="#ffa657"/>
-<circle cx="138" cy="181" r="4" fill="#ffa657"/>
-<circle cx="205" cy="129" r="4" fill="#ffa657"/>
-<circle cx="272" cy="97" r="4" fill="#ffa657"/>
-<circle cx="340" cy="76" r="4" fill="#ffa657"/>
-<circle cx="408" cy="64" r="4" fill="#ffa657"/>
-<circle cx="475" cy="55" r="4" fill="#ffa657"/>
-<text x="487" y="71" font-size="21" class="fw fb">Hard</text>
-<path d="M70 262L138 263L205 263L272 263L340 264L408 264L475 264" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<circle cx="138" cy="189" r="4" fill="#ffa657"/>
+<circle cx="205" cy="139" r="4" fill="#ffa657"/>
+<circle cx="272" cy="107" r="4" fill="#ffa657"/>
+<circle cx="340" cy="85" r="4" fill="#ffa657"/>
+<circle cx="408" cy="70" r="4" fill="#ffa657"/>
+<circle cx="475" cy="61" r="4" fill="#ffa657"/>
+<text x="487" y="76" font-size="21" class="fw fb">Hard</text>
+<path d="M70 262L138 262L205 263L272 263L340 263L408 263L475 263" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
 <circle cx="70" cy="262" r="4" fill="#39d2c0"/>
-<circle cx="138" cy="263" r="4" fill="#39d2c0"/>
+<circle cx="138" cy="262" r="4" fill="#39d2c0"/>
 <circle cx="205" cy="263" r="4" fill="#39d2c0"/>
 <circle cx="272" cy="263" r="4" fill="#39d2c0"/>
-<circle cx="340" cy="264" r="4" fill="#39d2c0"/>
-<circle cx="408" cy="264" r="4" fill="#39d2c0"/>
-<circle cx="475" cy="264" r="4" fill="#39d2c0"/>
-<text x="487" y="272" font-size="21" class="fa fb">Good</text>
-<path d="M70 262L138 344L205 440L272 440L340 440L408 440L475 440" fill="none" stroke="#bc8cff" stroke-width="4.2" stroke-linejoin="round"/>
+<circle cx="340" cy="263" r="4" fill="#39d2c0"/>
+<circle cx="408" cy="263" r="4" fill="#39d2c0"/>
+<circle cx="475" cy="263" r="4" fill="#39d2c0"/>
+<text x="487" y="271" font-size="21" class="fa fb">Good</text>
+<path d="M70 262L138 336L205 435L272 440L340 440L408 440L475 440" fill="none" stroke="#bc8cff" stroke-width="4.2" stroke-linejoin="round"/>
 <circle cx="70" cy="262" r="4" fill="#bc8cff"/>
-<circle cx="138" cy="344" r="4" fill="#bc8cff"/>
-<circle cx="205" cy="440" r="4" fill="#bc8cff"/>
+<circle cx="138" cy="336" r="4" fill="#bc8cff"/>
+<circle cx="205" cy="435" r="4" fill="#bc8cff"/>
 <circle cx="272" cy="440" r="4" fill="#bc8cff"/>
 <circle cx="340" cy="440" r="4" fill="#bc8cff"/>
 <circle cx="408" cy="440" r="4" fill="#bc8cff"/>
 <circle cx="475" cy="440" r="4" fill="#bc8cff"/>
 <text x="487" y="447" font-size="21" class="fv fb">Easy</text>
-<text x="148" y="126" font-size="21" class="fb fmo">8.67</text>
+<text x="128" y="122" font-size="21" class="fr fe fb fmo">8.32</text>
 <path d="M695 440L1160 440" class="fg"/>
 <text x="685" y="447" font-size="19" class="fd fe fmo">×0</text>
 <path d="M695 369L1160 369" class="fg"/>
@@ -772,19 +841,19 @@ Tempo's simulated players add a floor that FSRS-6 does not have: after Again the
 <text x="1137" y="467" font-size="19" class="fd fc fmo">10</text>
 <text x="1160" y="496" font-size="19" class="fs fe">difficulty D</text>
 <text x="695" y="26" font-size="19" class="fs">Good at 90%: growth factor</text>
-<rect x="704" y="91" width="29" height="349" rx="2" fill="#39d2c0"/>
-<text x="718" y="81" font-size="21" class="fc fb fmo">×4.89</text>
-<rect x="750" y="119" width="29" height="321" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="797" y="146" width="29" height="294" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="843" y="174" width="29" height="266" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="890" y="202" width="29" height="238" rx="2" fill="#39d2c0"/>
-<text x="904" y="192" font-size="21" class="fc fb fmo">×3.33</text>
-<rect x="936" y="230" width="29" height="210" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="983" y="257" width="29" height="183" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="1029" y="285" width="29" height="155" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="1076" y="313" width="29" height="127" rx="2" fill="#39d2c0"/>
-<text x="1090" y="303" font-size="21" class="fc fb fmo">×1.78</text>
-<rect x="1122" y="341" width="29" height="99" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="704" y="100" width="29" height="340" rx="2" fill="#39d2c0"/>
+<text x="718" y="90" font-size="21" class="fc fb fmo">×4.76</text>
+<rect x="750" y="127" width="29" height="313" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="797" y="154" width="29" height="286" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="843" y="181" width="29" height="259" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="890" y="208" width="29" height="232" rx="2" fill="#39d2c0"/>
+<text x="904" y="198" font-size="21" class="fc fb fmo">×3.25</text>
+<rect x="936" y="234" width="29" height="206" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="983" y="261" width="29" height="179" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="1029" y="288" width="29" height="152" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="1076" y="315" width="29" height="125" rx="2" fill="#39d2c0"/>
+<text x="1090" y="305" font-size="21" class="fc fb fmo">×1.75</text>
+<rect x="1122" y="342" width="29" height="98" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
 </svg>
 <svg viewBox="0 0 360 760" role="img" aria-label="Difficulty under repeated grades and the growth factor of an on-time Good review by difficulty." class="fm-s fm-tall">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
@@ -807,13 +876,13 @@ Tempo's simulated players add a floor that FSRS-6 does not have: after Again the
 <text x="266" y="317" font-size="15" class="fd fc fmo">6</text>
 <text x="266" y="342" font-size="15" class="fs fe">reviews, same grade</text>
 <text x="46" y="20" font-size="15" class="fs">difficulty D</text>
-<path d="M46 178L83 72L119 44L156 37L193 35L229 35L266 35" fill="none" stroke="#ff7b72" stroke-width="3" stroke-linejoin="round"/>
+<path d="M46 178L83 83L119 51L156 40L193 36L229 35L266 35" fill="none" stroke="#ff7b72" stroke-width="3" stroke-linejoin="round"/>
 <text x="274" y="34" font-size="15" class="fr fb">Again</text>
-<path d="M46 178L83 125L119 92L156 71L193 58L229 49L266 44" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
-<text x="274" y="59" font-size="15" class="fw fb">Hard</text>
-<path d="M46 178L83 179L119 179L156 179L193 179L229 180L266 180" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<text x="274" y="185" font-size="15" class="fa fb">Good</text>
-<path d="M46 178L83 232L119 294L156 294L193 294L229 294L266 294" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M46 178L83 131L119 99L156 77L193 63L229 54L266 47" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
+<text x="274" y="62" font-size="15" class="fw fb">Hard</text>
+<path d="M46 178L83 179L119 179L156 179L193 179L229 179L266 179" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<text x="274" y="184" font-size="15" class="fa fb">Good</text>
+<path d="M46 178L83 227L119 291L156 294L193 294L229 294L266 294" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
 <text x="274" y="299" font-size="15" class="fv fb">Easy</text>
 <path d="M46 670L336 670" class="fg"/>
 <text x="36" y="675" font-size="15" class="fd fe fmo">×0</text>
@@ -840,19 +909,19 @@ Tempo's simulated players add a floor that FSRS-6 does not have: after Again the
 <text x="292" y="693" font-size="15" class="fd fc fmo">9</text>
 <text x="336" y="718" font-size="15" class="fs fe">difficulty D</text>
 <text x="46" y="406" font-size="15" class="fs">Good at 90%: growth factor</text>
-<rect x="52" y="452" width="18" height="218" rx="2" fill="#39d2c0"/>
-<text x="60" y="444" font-size="15" class="fc fb fmo">×4.89</text>
-<rect x="80" y="469" width="18" height="201" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="110" y="486" width="18" height="184" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="138" y="504" width="18" height="166" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="168" y="521" width="18" height="149" rx="2" fill="#39d2c0"/>
-<text x="176" y="513" font-size="15" class="fc fb fmo">×3.33</text>
-<rect x="196" y="539" width="18" height="131" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="226" y="556" width="18" height="114" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="254" y="573" width="18" height="97" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="284" y="591" width="18" height="79" rx="2" fill="#39d2c0"/>
-<text x="292" y="583" font-size="15" class="fc fb fmo">×1.78</text>
-<rect x="312" y="608" width="18" height="62" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="52" y="458" width="18" height="212" rx="2" fill="#39d2c0"/>
+<text x="60" y="450" font-size="15" class="fc fb fmo">×4.76</text>
+<rect x="80" y="474" width="18" height="196" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="110" y="491" width="18" height="179" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="138" y="508" width="18" height="162" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="168" y="525" width="18" height="145" rx="2" fill="#39d2c0"/>
+<text x="176" y="517" font-size="15" class="fc fb fmo">×3.25</text>
+<rect x="196" y="541" width="18" height="129" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="226" y="558" width="18" height="112" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="254" y="575" width="18" height="95" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="284" y="592" width="18" height="78" rx="2" fill="#39d2c0"/>
+<text x="292" y="584" font-size="15" class="fc fb fmo">×1.75</text>
+<rect x="312" y="609" width="18" height="61" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
 </svg>
 </figure>
 <!-- /gen:face-difficulty -->
@@ -860,17 +929,21 @@ Tempo's simulated players add a floor that FSRS-6 does not have: after Again the
 <p class="slide-scope">Starting difficulty 5, weights the app loads · right: on-time Good review of a line with S = 10 d</p>
 <!-- /slide -->
 
-## Each grade moves difficulty, and difficulty scales every later gain
+## Each grade moves difficulty, and a harder line grows its stability less
 
-<p class="bs-lead">Again and Hard push difficulty up toward 10, Easy pulls it down toward 1, Good leaves it almost unchanged; every later gain in stability shrinks in proportion to 11 − D.</p>
+<p class="bs-lead">Again and Hard raise difficulty toward 10, Easy lowers it toward 1 and Good leaves it almost unchanged; a single Again makes a line much harder, and a hard line's intervals then grow more slowly, even once it passes again.</p>
 
-Difficulty is FSRS's memory of how a line has gone so far. After every review it moves by a step that depends on the grade:
+Difficulty D records how much trouble the player has had with the line so far. After every review, D moves by a step that the grade sets:
 
-$$\Delta = -w_6\,(G - 3), \qquad D' = D + (10 - D)\,\frac{\Delta}{9}.$$
+$$\Delta = -w_6\,(G - 3), \qquad D' = D + (10 - D)\,\frac{\Delta}{9}. \tag{5}$$
 
-Good (G = 3) gives no step, Hard and Again step up, Easy steps down. The factor (10 − D)/9 makes the steps smaller as difficulty approaches 10, so it never overshoots. A last mean-reversion step pulls D slightly toward the starting difficulty of an Easy line; with the app's w7 = 0.001 that pull is negligible, and the result is clamped to the range 1 to 10.
+Good (G = 3) gives no step. Hard and Again step D up, and Easy steps it down. The factor (10 − D)/9 shrinks the steps as D nears 10, so D never overshoots 10.
 
-[Figure 5](#fig-difficulty), left, starts a line at difficulty 5 and repeats one grade six times. One Again lifts it to 8.67 and further Agains bring it close to 10; Hard climbs more slowly; Good stays near 5; two Easy reviews bring it to 1.
+<!-- fold: math Mean reversion and the range of D -->
+Next, FSRS pulls D slightly back toward the starting difficulty of an Easy line, by the fraction w7 of the gap. This step is called mean reversion. With the app's w7 = 0.001, the pull is too small to see. Finally, FSRS keeps D between 1 and 10.
+<!-- /fold -->
+
+In the left panel of [Figure 5](#fig-difficulty), a line starts at difficulty 5 and receives the same grade six times. One Again lifts D to 8.32, and further Agains take it close to 10. Under Hard, D climbs more slowly. Under Good, it stays near 5, and three Easy reviews bring it down to 1.
 
 <!-- gen:fig-difficulty -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -878,7 +951,7 @@ Good (G = 3) gives no step, Hard and Again step up, Easy steps down. The factor 
 <div class="figure-scroll">
 <svg viewBox="0 0 960 420" role="img" aria-labelledby="fig-difficulty-title fig-difficulty-desc" class="network-figure fm-s fm-chart">
 <title id="fig-difficulty-title">Difficulty under repeated grades and its effect on growth</title>
-<desc id="fig-difficulty-desc">Left: difficulty starting at 5 under six reviews of the same grade; Again climbs toward 10, Hard climbs more slowly, Good stays near 5 and Easy falls to 1. Right: the Good growth factor at 90% recall falls from 4.89 at difficulty 1 to 1.39 at difficulty 10.</desc>
+<desc id="fig-difficulty-desc">Left: difficulty starting at 5 under six reviews of the same grade; Again climbs toward 10, Hard climbs more slowly, Good stays near 5 and Easy falls to 1. Right: the Good growth factor at 90% recall falls from 4.76 at difficulty 1 to 1.38 at difficulty 10.</desc>
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M80 340L360 340" class="fg"/>
 <text x="70" y="345" font-size="15" class="fd fe fmo">1</text>
@@ -905,43 +978,43 @@ Good (G = 3) gives no step, Hard and Again step up, Easy steps down. The factor 
 <text x="360" y="363" font-size="15" class="fd fc fmo">6</text>
 <text x="360" y="388" font-size="15" class="fs fe">reviews with the same grade</text>
 <text x="80" y="36" font-size="15" class="fs">difficulty D</text>
-<path d="M80 211L127 93L173 62L220 53L267 51L313 51L360 51" fill="none" stroke="#ff7b72" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 211L127 104L173 68L220 56L267 52L313 51L360 51" fill="none" stroke="#ff7b72" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="80" cy="211" r="4" fill="#ff7b72"/>
-<circle cx="127" cy="93" r="4" fill="#ff7b72"/>
-<circle cx="173" cy="62" r="4" fill="#ff7b72"/>
-<circle cx="220" cy="53" r="4" fill="#ff7b72"/>
-<circle cx="267" cy="51" r="4" fill="#ff7b72"/>
+<circle cx="127" cy="104" r="4" fill="#ff7b72"/>
+<circle cx="173" cy="68" r="4" fill="#ff7b72"/>
+<circle cx="220" cy="56" r="4" fill="#ff7b72"/>
+<circle cx="267" cy="52" r="4" fill="#ff7b72"/>
 <circle cx="313" cy="51" r="4" fill="#ff7b72"/>
 <circle cx="360" cy="51" r="4" fill="#ff7b72"/>
 <text x="372" y="50" font-size="15" class="fr fb">Again</text>
-<path d="M80 211L127 152L173 115L220 91L267 76L313 67L360 61" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 211L127 158L173 122L220 98L267 83L313 72L360 65" fill="none" stroke="#ffa657" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="80" cy="211" r="4" fill="#ffa657"/>
-<circle cx="127" cy="152" r="4" fill="#ffa657"/>
-<circle cx="173" cy="115" r="4" fill="#ffa657"/>
-<circle cx="220" cy="91" r="4" fill="#ffa657"/>
-<circle cx="267" cy="76" r="4" fill="#ffa657"/>
-<circle cx="313" cy="67" r="4" fill="#ffa657"/>
-<circle cx="360" cy="61" r="4" fill="#ffa657"/>
-<text x="372" y="74" font-size="15" class="fw fb">Hard</text>
-<path d="M80 211L127 211L173 212L220 212L267 212L313 212L360 213" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="127" cy="158" r="4" fill="#ffa657"/>
+<circle cx="173" cy="122" r="4" fill="#ffa657"/>
+<circle cx="220" cy="98" r="4" fill="#ffa657"/>
+<circle cx="267" cy="83" r="4" fill="#ffa657"/>
+<circle cx="313" cy="72" r="4" fill="#ffa657"/>
+<circle cx="360" cy="65" r="4" fill="#ffa657"/>
+<text x="372" y="78" font-size="15" class="fw fb">Hard</text>
+<path d="M80 211L127 211L173 211L220 212L267 212L313 212L360 212" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="80" cy="211" r="4" fill="#39d2c0"/>
 <circle cx="127" cy="211" r="4" fill="#39d2c0"/>
-<circle cx="173" cy="212" r="4" fill="#39d2c0"/>
+<circle cx="173" cy="211" r="4" fill="#39d2c0"/>
 <circle cx="220" cy="212" r="4" fill="#39d2c0"/>
 <circle cx="267" cy="212" r="4" fill="#39d2c0"/>
 <circle cx="313" cy="212" r="4" fill="#39d2c0"/>
-<circle cx="360" cy="213" r="4" fill="#39d2c0"/>
-<text x="372" y="218" font-size="15" class="fa fb">Good</text>
-<path d="M80 211L127 271L173 340L220 340L267 340L313 340L360 340" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="360" cy="212" r="4" fill="#39d2c0"/>
+<text x="372" y="217" font-size="15" class="fa fb">Good</text>
+<path d="M80 211L127 265L173 336L220 340L267 340L313 340L360 340" fill="none" stroke="#bc8cff" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="80" cy="211" r="4" fill="#bc8cff"/>
-<circle cx="127" cy="271" r="4" fill="#bc8cff"/>
-<circle cx="173" cy="340" r="4" fill="#bc8cff"/>
+<circle cx="127" cy="265" r="4" fill="#bc8cff"/>
+<circle cx="173" cy="336" r="4" fill="#bc8cff"/>
 <circle cx="220" cy="340" r="4" fill="#bc8cff"/>
 <circle cx="267" cy="340" r="4" fill="#bc8cff"/>
 <circle cx="313" cy="340" r="4" fill="#bc8cff"/>
 <circle cx="360" cy="340" r="4" fill="#bc8cff"/>
 <text x="372" y="345" font-size="15" class="fv fb">Easy</text>
-<text x="137" y="114" font-size="15" class="fb fmo">8.67</text>
+<text x="117" y="109" font-size="15" class="fr fe fb fmo">8.32</text>
 <path d="M570 340L910 340" class="fg"/>
 <text x="560" y="345" font-size="15" class="fd fe fmo">×0</text>
 <path d="M570 288L910 288" class="fg"/>
@@ -977,45 +1050,49 @@ Good (G = 3) gives no step, Hard and Again step up, Easy steps down. The factor 
 <text x="893" y="363" font-size="15" class="fd fc fmo">10</text>
 <text x="910" y="388" font-size="15" class="fs fe">difficulty D</text>
 <text x="570" y="36" font-size="15" class="fs">Good at 90%: growth factor</text>
-<rect x="576" y="87" width="21" height="253" rx="2" fill="#39d2c0"/>
-<text x="587" y="77" font-size="15" class="fc fb fmo">×4.89</text>
-<rect x="610" y="107" width="21" height="233" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="644" y="127" width="21" height="213" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="678" y="147" width="21" height="193" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="712" y="167" width="21" height="173" rx="2" fill="#39d2c0"/>
-<text x="723" y="157" font-size="15" class="fc fb fmo">×3.33</text>
-<rect x="746" y="188" width="21" height="152" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="780" y="208" width="21" height="132" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="814" y="228" width="21" height="112" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
-<rect x="848" y="248" width="21" height="92" rx="2" fill="#39d2c0"/>
-<text x="859" y="238" font-size="15" class="fc fb fmo">×1.78</text>
-<rect x="882" y="268" width="21" height="72" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="576" y="94" width="21" height="246" rx="2" fill="#39d2c0"/>
+<text x="587" y="84" font-size="15" class="fc fb fmo">×4.76</text>
+<rect x="610" y="113" width="21" height="227" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="644" y="133" width="21" height="207" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="678" y="152" width="21" height="188" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="712" y="171" width="21" height="169" rx="2" fill="#39d2c0"/>
+<text x="723" y="161" font-size="15" class="fc fb fmo">×3.25</text>
+<rect x="746" y="191" width="21" height="149" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="780" y="210" width="21" height="130" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="814" y="230" width="21" height="110" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
+<rect x="848" y="249" width="21" height="91" rx="2" fill="#39d2c0"/>
+<text x="859" y="239" font-size="15" class="fc fb fmo">×1.75</text>
+<rect x="882" y="269" width="21" height="71" rx="2" fill="#39d2c0" fill-opacity="0.45"/>
 </svg>
 </div>
-<figcaption><b>Figure 5.</b> Left: difficulty after each of six reviews with the same grade, from D = 5, weights the app loads. Right: the growth factor of an on-time Good review (90% recall, S = 10 days) for each difficulty; it falls in equal steps because the formula multiplies by 11 − D.</figcaption>
+<figcaption><b>Figure 5.</b> Left: a line starting at difficulty 5, given the same grade six times, app weights. Right: how many times longer an on-time Good review (90% recall, S = 10 days) makes stability, at each difficulty. The bars fall in equal steps because the growth contains the factor 11 − D.</figcaption>
 </figure>
 <!-- /gen:fig-difficulty -->
 
-The right panel shows why difficulty matters. The gain after a passed review contains the factor 11 − D, so an on-time Good review multiplies stability by ×4.89 at difficulty 1, ×3.33 at difficulty 5 and ×1.78 at difficulty 9, in equal steps. One lapse therefore costs more than its own drop in stability: the raised difficulty slows the regrowth after it, as the [example line](#sequence) shows.
+The right panel shows why difficulty matters. Because Equation (3) contains the factor 11 − D, an on-time Good review multiplies stability by ×4.76 at difficulty 1, ×3.25 at 5 and ×1.75 at 9, and the multiplier falls in equal steps. A lapse (a review graded Again) therefore costs more than its own drop in stability. The higher difficulty slows every regrowth after the lapse, as the [example line](#sequence) shows.
+
+<!-- fold: detail Difficulty after six equal grades -->
 
 | Grade repeated from D = 5 | after 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
-| Again | 8.67 | 9.64 | 9.89 | 9.96 | 9.98 | 9.98 |
-| Hard | 6.83 | 7.99 | 8.72 | 9.18 | 9.47 | 9.65 |
-| Good | 4.99 | 4.99 | 4.98 | 4.97 | 4.96 | 4.96 |
-| Easy | 3.15 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Again | 8.32 | 9.43 | 9.80 | 9.92 | 9.97 | 9.98 |
+| Hard | 6.66 | 7.76 | 8.50 | 8.99 | 9.32 | 9.54 |
+| Good | 5.00 | 4.99 | 4.99 | 4.98 | 4.98 | 4.97 |
+| Easy | 3.33 | 1.12 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+<!-- /fold -->
 
 </section>
 
 <section class="card" id="review-date">
 <!-- slide -->
 <p class="slide-eyebrow">How FSRS models memory · the review date</p>
-<p class="slide-title">A line is due on the day its predicted recall falls to 90%, rounded and fuzzed</p>
+<p class="slide-title">A line is due on the day its predicted recall reaches the target, rounded and shifted by a small random amount</p>
 <div class="slide-main">
 <!-- gen:face-date -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
 <figure class="fm-face">
-<svg viewBox="0 0 1200 520" role="img" aria-label="Recall reaches 90% at 10.47 days; the scheduler rounds to day 10 and fuzzing draws a due day from 8 to 12, where recall is 91.6% to 89.1%." class="fm-s fm-wide">
+<svg viewBox="0 0 1200 520" role="img" aria-label="Recall reaches 90% at 10.97 days; the scheduler rounds to day 11 and fuzzing draws a due day from 9 to 13, where recall is 91.2% to 88.9%." class="fm-s fm-wide">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M100 430L760 430" class="fg"/>
 <text x="90" y="437" font-size="19" class="fd fe fmo">84%</text>
@@ -1037,31 +1114,31 @@ The right panel shows why difficulty matters. The gain after a passed review con
 <path d="M760 430L760 436" class="fh"/>
 <text x="760" y="457" font-size="19" class="fd fc fmo">20</text>
 <text x="760" y="486" font-size="19" class="fs fe">days since the review</text>
-<rect x="364" y="40" width="132" height="390" fill="#bc8cff" fill-opacity="0.13"/>
+<rect x="397" y="40" width="132" height="390" fill="#bc8cff" fill-opacity="0.13"/>
 <path d="M100 284L760 284" stroke="#e6edf3" stroke-width="1.5" stroke-dasharray="7 6"/>
-<path d="M100 40L107 49L115 57L122 65L129 73L137 80L144 88L151 95L159 102L166 109L173 115L181 122L188 128L195 134L203 140L210 146L217 152L225 157L232 163L239 168L247 173L254 178L261 183L269 188L276 193L283 198L291 202L298 207L305 211L313 216L320 220L327 224L335 228L342 232L349 237L357 240L364 244L371 248L379 252L386 256L393 259L401 263L408 266L415 270L423 273L430 277L437 280L445 283L452 287L459 290L467 293L474 296L481 299L489 302L496 305L503 308L511 311L518 314L525 317L533 320L540 322L547 325L555 328L562 330L569 333L577 336L584 338L591 341L599 343L606 346L613 348L621 351L628 353L635 356L643 358L650 360L657 363L665 365L672 367L679 370L687 372L694 374L701 376L709 378L716 381L723 383L731 385L738 387L745 389L753 391L760 393" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M446 284L446 430" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
-<circle cx="446" cy="284" r="7" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<path d="M430 40L430 430" stroke="#ffa657" stroke-width="2.6"/>
-<circle cx="364" cy="244" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
-<text x="354" y="270" font-size="21" class="fv fe fb fmo">91.6%</text>
-<circle cx="496" cy="305" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
-<text x="508" y="351" font-size="21" class="fv fb fmo">89.1%</text>
-<text x="456" y="272" font-size="21" class="fa fb">S = 10.47 days</text>
-<text x="422" y="62" font-size="21" class="fw fe fb">due: day 10</text>
-<text x="430" y="418" font-size="20" class="fv fc fb">fuzz: days 8 to 12</text>
+<path d="M100 40L107 48L115 56L122 64L129 72L137 79L144 86L151 93L159 100L166 106L173 113L181 119L188 125L195 131L203 137L210 142L217 148L225 153L232 159L239 164L247 169L254 174L261 179L269 183L276 188L283 193L291 197L298 202L305 206L313 210L320 215L327 219L335 223L342 227L349 231L357 234L364 238L371 242L379 246L386 249L393 253L401 256L408 260L415 263L423 267L430 270L437 273L445 276L452 280L459 283L467 286L474 289L481 292L489 295L496 298L503 301L511 303L518 306L525 309L533 312L540 315L547 317L555 320L562 323L569 325L577 328L584 330L591 333L599 335L606 338L613 340L621 343L628 345L635 347L643 350L650 352L657 354L665 356L672 359L679 361L687 363L694 365L701 367L709 370L716 372L723 374L731 376L738 378L745 380L753 382L760 384" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M462 284L462 430" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
+<circle cx="462" cy="284" r="7" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M463 40L463 430" stroke="#ffa657" stroke-width="2.6"/>
+<circle cx="397" cy="255" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="387" y="280" font-size="21" class="fv fe fb fmo">91.2%</text>
+<circle cx="529" cy="310" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="541" y="357" font-size="21" class="fv fb fmo">88.9%</text>
+<text x="472" y="272" font-size="21" class="fa fb">S = 10.97 days</text>
+<text x="455" y="62" font-size="21" class="fw fe fb">due: day 11</text>
+<text x="463" y="418" font-size="20" class="fv fc fb">fuzz: days 9 to 13</text>
 <path d="M840 44L1170 44" class="fg"/>
 <text x="840" y="80" font-size="22" class="fb">Solve recall = 90%</text>
-<text x="840" y="120" font-size="26" class="fa fb fmo">t = S = 10.47 days</text>
+<text x="840" y="120" font-size="26" class="fa fb fmo">t = S = 10.97 days</text>
 <path d="M840 174L1170 174" class="fg"/>
 <text x="840" y="210" font-size="22" class="fb">Round to whole days</text>
-<text x="840" y="250" font-size="26" class="fw fb fmo">day 10</text>
+<text x="840" y="250" font-size="26" class="fw fb fmo">day 11</text>
 <path d="M840 304L1170 304" class="fg"/>
 <text x="840" y="340" font-size="22" class="fb">Fuzz the date</text>
-<text x="840" y="380" font-size="26" class="fv fb fmo">days 8 to 12</text>
+<text x="840" y="380" font-size="26" class="fv fb fmo">days 9 to 13</text>
 <text x="840" y="478" font-size="18" class="fd">target recall 90%, app weights</text>
 </svg>
-<svg viewBox="0 0 360 560" role="img" aria-label="Recall reaches 90% at 10.47 days; rounded to day 10; fuzz draws days 8 to 12." class="fm-s fm-tall">
+<svg viewBox="0 0 360 560" role="img" aria-label="Recall reaches 90% at 10.97 days; rounded to day 11; fuzz draws days 9 to 13." class="fm-s fm-tall">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M62 300L342 300" class="fg"/>
 <text x="52" y="305" font-size="15" class="fd fe fmo">84%</text>
@@ -1083,46 +1160,50 @@ The right panel shows why difficulty matters. The gain after a passed review con
 <path d="M342 300L342 306" class="fh"/>
 <text x="342" y="323" font-size="15" class="fd fc fmo">20</text>
 <text x="342" y="348" font-size="15" class="fs fe">days since the review</text>
-<rect x="174" y="30" width="56" height="270" fill="#bc8cff" fill-opacity="0.13"/>
+<rect x="188" y="30" width="56" height="270" fill="#bc8cff" fill-opacity="0.13"/>
 <path d="M62 199L342 199" stroke="#e6edf3" stroke-width="1.5" stroke-dasharray="7 6"/>
-<path d="M62 30L65 36L68 42L71 47L74 53L78 58L81 63L84 68L87 73L90 78L93 82L96 87L99 91L102 95L106 99L109 103L112 107L115 111L118 115L121 119L124 122L127 126L130 129L134 133L137 136L140 139L143 142L146 146L149 149L152 152L155 155L158 158L162 160L165 163L168 166L171 169L174 171L177 174L180 177L183 179L186 182L190 184L193 187L196 189L199 192L202 194L205 196L208 198L211 201L214 203L218 205L221 207L224 209L227 211L230 214L233 216L236 218L239 220L242 222L246 224L249 225L252 227L255 229L258 231L261 233L264 235L267 237L270 238L274 240L277 242L280 244L283 245L286 247L289 249L292 250L295 252L298 253L302 255L305 257L308 258L311 260L314 261L317 263L320 264L323 266L326 267L330 269L333 270L336 272L339 273L342 274" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M209 199L209 300" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
-<circle cx="209" cy="199" r="7" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<path d="M202 30L202 300" stroke="#ffa657" stroke-width="2.6"/>
-<circle cx="174" cy="171" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
-<text x="164" y="189" font-size="15" class="fv fe fb fmo">91.6%</text>
-<circle cx="230" cy="214" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
-<text x="242" y="262" font-size="15" class="fv fb fmo">89.1%</text>
+<path d="M62 30L65 36L68 41L71 47L74 52L78 57L81 62L84 67L87 71L90 76L93 80L96 85L99 89L102 93L106 97L109 101L112 105L115 108L118 112L121 116L124 119L127 123L130 126L134 129L137 133L140 136L143 139L146 142L149 145L152 148L155 151L158 154L162 156L165 159L168 162L171 165L174 167L177 170L180 172L183 175L186 177L190 180L193 182L196 185L199 187L202 189L205 191L208 194L211 196L214 198L218 200L221 202L224 204L227 206L230 208L233 210L236 212L239 214L242 216L246 218L249 220L252 222L255 224L258 226L261 227L264 229L267 231L270 233L274 234L277 236L280 238L283 239L286 241L289 243L292 244L295 246L298 248L302 249L305 251L308 252L311 254L314 255L317 257L320 258L323 260L326 261L330 262L333 264L336 265L339 267L342 268" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M216 199L216 300" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
+<circle cx="216" cy="199" r="7" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M216 30L216 300" stroke="#ffa657" stroke-width="2.6"/>
+<circle cx="188" cy="179" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="178" y="197" font-size="15" class="fv fe fb fmo">91.2%</text>
+<circle cx="244" cy="217" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="256" y="265" font-size="15" class="fv fb fmo">88.9%</text>
 <path d="M14 380L346 380" class="fg"/>
 <text x="14" y="410" font-size="16" class="fb">Solve recall = 90%</text>
-<text x="346" y="410" font-size="17" class="fa fe fb fmo">t = S = 10.47 days</text>
+<text x="346" y="410" font-size="17" class="fa fe fb fmo">t = S = 10.97 days</text>
 <path d="M14 430L346 430" class="fg"/>
 <text x="14" y="460" font-size="16" class="fb">Round to whole days</text>
-<text x="346" y="460" font-size="17" class="fw fe fb fmo">day 10</text>
+<text x="346" y="460" font-size="17" class="fw fe fb fmo">day 11</text>
 <path d="M14 480L346 480" class="fg"/>
 <text x="14" y="510" font-size="16" class="fb">Fuzz the date</text>
-<text x="346" y="510" font-size="17" class="fv fe fb fmo">days 8 to 12</text>
+<text x="346" y="510" font-size="17" class="fv fe fb fmo">days 9 to 13</text>
 </svg>
 </figure>
 <!-- /gen:face-date -->
 </div>
-<p class="slide-scope">Example line after its second review, weights the app loads · the app's target is 90%; a pass-chance target is decided, not implemented</p>
+<p class="slide-scope">Example line after its second review at a 90% target, weights the app loads · since 2026-12-07 the app's target depends on the line's length</p>
 <!-- /slide -->
 
-## A line is due on the day its predicted recall falls to the 90% target
+## A line is due on the day its predicted recall reaches the target, rounded and shifted by a small random amount
 
-<p class="bs-lead">The scheduler solves the forgetting curve for the day recall reaches the target of 90%, which is the stability itself, then rounds it to whole days and moves it by a small random amount.</p>
+<p class="bs-lead">A line comes back on the day its predicted recall falls to the scheduler's target, rounded to whole days and moved by a small random amount; at a 90% target that is about S days after its review.</p>
 
-The app asks for one target recall, 90%: a line should come back just as its predicted recall falls to that level. Solving the forgetting curve for that moment gives the interval I in days, with target r:
+The scheduler asks for a target recall r: a line should come back just as its predicted recall falls to r. Solving Equation (1) for that moment gives the interval I in days:
 
-$$I = \frac{S}{F}\left(r^{-1/w_{20}} - 1\right) = S \quad\text{for } r = 0.9.$$
+$$I = \frac{S}{F}\left(r^{-1/w_{20}} - 1\right) = S \quad\text{for } r = 0.9. \tag{6}$$
 
-The app's scheduler is py-fsrs's `Scheduler` with Tempo's weights and no learning or relearning steps, so every review, including the first one and an Again, schedules the next one this way. It then makes two changes ([record, section 6](fsrs-memory-record.html#6-from-the-target-recall-to-a-due-date)):
+Every review, including the first review and a review graded Again, schedules the next one this way. The scheduler then adjusts the interval in two ways ([record, section 6](fsrs-memory-record.html#6-from-the-target-recall-to-a-due-date)):
 
-- **Whole days.** The interval is rounded to whole days, at least 1 day. The due time is the review time plus that many days.
-- **Fuzz.** py-fsrs's default fuzzing is on in the app. An interval of 2.5 days or more is replaced by a whole number of days drawn at random from a range around it, a little over a day wide on each side for short intervals and growing by 5% of the interval for long ones.
+- **Whole days.** The scheduler rounds the interval to whole days, with a minimum of 1. The line is then due that many days after the review, at the same time of day.
+- **Random shift (fuzz).** For an interval of 2.5 days or more, the scheduler moves the due day by a small random amount. The shift is about a day either way for short intervals, and its range widens by 5% of the interval for long ones.
 
-[Figure 6](#fig-date) shows the example line of the [next chapter](#sequence) after its second review. Its stability is 10.47 days, so recall reaches 90% at 10.47 days; rounding gives day 10, and fuzzing draws the due day from days 8 to 12, where predicted recall is between 91.6% and 89.1%.
+<!-- fold: code The scheduler's settings -->
+The app's scheduler is py-fsrs's `Scheduler` with Tempo's weights and with no learning or relearning steps. These steps are short fixed intervals that py-fsrs can otherwise use after a new line or an Again. Fuzzing is on, as in py-fsrs's default. Since 2026-12-07 each review is scheduled by a copy of this scheduler with the review's own target, as *In Tempo* below explains.
+<!-- /fold -->
+
+[Figure 6](#fig-date) shows the example line of the [next chapter](#sequence) after its second review. Its stability is 10.97 days, so predicted recall reaches 90% after 10.97 days. Rounding gives day 11. The random shift then picks a day from 9 to 13. On those days, predicted recall lies between 91.2% and 88.9%.
 
 <!-- gen:fig-date -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -1130,7 +1211,7 @@ The app's scheduler is py-fsrs's `Scheduler` with Tempo's weights and no learnin
 <div class="figure-scroll">
 <svg viewBox="0 0 960 410" role="img" aria-labelledby="fig-date-title fig-date-desc" class="network-figure fm-s fm-chart">
 <title id="fig-date-title">From the forgetting curve to a due date</title>
-<desc id="fig-date-desc">A line with stability 10.47 days crosses 90% recall at 10.47 days; the scheduler rounds that to 10 whole days. With fuzzing the due day is drawn from days 8 to 12, where recall is 91.6% and 89.1%.</desc>
+<desc id="fig-date-desc">A line with stability 10.97 days crosses 90% recall at 10.97 days; the scheduler rounds that to 11 whole days. With fuzzing the due day is drawn from days 9 to 13, where recall is 91.2% and 88.9%.</desc>
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M90 336L910 336" class="fg"/>
 <text x="80" y="341" font-size="15" class="fd fe fmo">84%</text>
@@ -1167,41 +1248,41 @@ The app's scheduler is py-fsrs's `Scheduler` with Tempo's weights and no learnin
 <text x="910" y="359" font-size="15" class="fd fc fmo">20</text>
 <text x="910" y="384" font-size="15" class="fs fe">days since the review</text>
 <text x="90" y="32" font-size="15" class="fs">predicted recall</text>
-<rect x="418" y="46" width="164" height="290" fill="#bc8cff" fill-opacity="0.13"/>
+<rect x="459" y="46" width="164" height="290" fill="#bc8cff" fill-opacity="0.13"/>
 <path d="M90 227L910 227" stroke="#e6edf3" stroke-width="1.5" stroke-dasharray="7 6"/>
-<path d="M90 46L99 52L108 59L117 65L126 70L136 76L145 81L154 87L163 92L172 97L181 102L190 107L199 111L208 116L218 120L227 125L236 129L245 133L254 137L263 141L272 145L281 149L290 153L300 156L309 160L318 163L327 167L336 170L345 173L354 177L363 180L372 183L382 186L391 189L400 192L409 195L418 198L427 201L436 204L445 206L454 209L464 212L473 214L482 217L491 219L500 222L509 224L518 227L527 229L536 232L546 234L555 236L564 239L573 241L582 243L591 245L600 248L609 250L618 252L628 254L637 256L646 258L655 260L664 262L673 264L682 266L691 268L700 270L710 272L719 274L728 275L737 277L746 279L755 281L764 283L773 284L782 286L792 288L801 289L810 291L819 293L828 294L837 296L846 298L855 299L864 301L874 302L883 304L892 305L901 307L910 309" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
-<path d="M519 227L519 336" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
-<circle cx="519" cy="227" r="7" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<path d="M500 46L500 336" stroke="#ffa657" stroke-width="2.6"/>
-<circle cx="418" cy="198" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
-<text x="408" y="216" font-size="15" class="fv fe fb fmo">91.6%</text>
-<circle cx="582" cy="243" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
-<text x="594" y="276" font-size="15" class="fv fb fmo">89.1%</text>
-<text x="529" y="215" font-size="15" class="fa fb">S = 10.47 days</text>
-<text x="492" y="68" font-size="15" class="fw fe fb">due: day 10</text>
-<text x="500" y="324" font-size="15" class="fv fc fb">fuzz: days 8 to 12</text>
+<path d="M90 46L99 52L108 58L117 64L126 70L136 75L145 80L154 85L163 90L172 95L181 100L190 105L199 109L208 114L218 118L227 122L236 126L245 130L254 134L263 138L272 142L281 146L290 149L300 153L309 156L318 160L327 163L336 166L345 169L354 173L363 176L372 179L382 182L391 185L400 188L409 191L418 193L427 196L436 199L445 202L454 204L464 207L473 209L482 212L491 214L500 217L509 219L518 222L527 224L536 226L546 229L555 231L564 233L573 235L582 238L591 240L600 242L609 244L618 246L628 248L637 250L646 252L655 254L664 256L673 258L682 260L691 262L700 264L710 266L719 267L728 269L737 271L746 273L755 274L764 276L773 278L782 280L792 281L801 283L810 285L819 286L828 288L837 289L846 291L855 293L864 294L874 296L883 297L892 299L901 300L910 302" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M540 227L540 336" stroke="#39d2c0" stroke-width="1.4" stroke-dasharray="3 5"/>
+<circle cx="540" cy="227" r="7" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M541 46L541 336" stroke="#ffa657" stroke-width="2.6"/>
+<circle cx="459" cy="206" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="449" y="224" font-size="15" class="fv fe fb fmo">91.2%</text>
+<circle cx="623" cy="247" r="5" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="635" y="280" font-size="15" class="fv fb fmo">88.9%</text>
+<text x="550" y="215" font-size="15" class="fa fb">S = 10.97 days</text>
+<text x="533" y="68" font-size="15" class="fw fe fb">due: day 11</text>
+<text x="541" y="324" font-size="15" class="fv fc fb">fuzz: days 9 to 13</text>
 <text x="910" y="217" font-size="15" class="fe fb">90% target</text>
 </svg>
 </div>
-<figcaption><b>Figure 6.</b> The review date of the example line after its second review (stability 10.47 days, weights the app loads). The curve crosses the 90% target at t = S; py-fsrs rounds to 10 whole days; with fuzzing on, as in the app, the due day is drawn from the shaded days 8 to 12.</figcaption>
+<figcaption><b>Figure 6.</b> The example line after its second review: stability 10.97 days, app weights, so R is the recall of one move. Recall reaches the 90% target at day 10.97. The scheduler rounds this to day 11, then, as in the app, picks the due day at random from the shaded days 9 to 13.</figcaption>
 </figure>
 <!-- /gen:fig-date -->
 
-A due date is therefore close to the 90% crossing, not exactly on it. Line selection then picks the earliest due line ([how the app is built](system-architecture.html)).
+A due date therefore lies near the point where recall reaches the target, not exactly on it. Among the lines that are due, the app picks the one with the earliest due date ([how the app is built](system-architecture.html)).
 
-The 90% target is currently applied to the recall of the whole line. The project decided on 2026-11-16 that a line should instead be due when its chance of passing the review falls to 90%, computed from per-move recall; that scheduler is not implemented yet ([from one move to a line](move-recall.html)).
+**In Tempo.** With the weights the app loads, R is the recall of one move. On 2026-11-16 the project decided that a line should be due when its chance of passing the review falls to 90%. That chance is computed from R and the line's length ([per-move recall and line pass chance](move-recall.html)). Since 2026-12-07 the app does this: each review sets r to the recall of one move at which a line of that review's length has a 90% chance to pass, so a short line comes back at a higher R and a long line at a lower one. Only the due date depends on r; stability and difficulty follow the same updates ([record, section 6](fsrs-memory-record.html#6-from-the-target-recall-to-a-due-date)). Until 2026-12-07 the app applied r = 0.9 to R for every line, as in the example above, so a line's due date did not depend on its length.
 
 </section>
 
 <section class="card" id="sequence">
 <!-- slide -->
 <p class="slide-eyebrow">How FSRS models memory · one line over time</p>
-<p class="slide-title">Stability climbs with each on-time review; one Again resets it and leaves the line harder</p>
+<p class="slide-title">Each on-time review raises stability, and one Again resets it and leaves the line harder</p>
 <div class="slide-main">
 <!-- gen:face-sequence -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
 <figure class="fm-face">
-<svg viewBox="0 0 1200 520" role="img" aria-label="Stability climbs 2.01, 10.47, 43.22 days; the Again on day 55 drops it to 2.58 and raises difficulty from 2.64 to 8.05, so it regrows to 6.66 and 15.12." class="fm-s fm-wide">
+<svg viewBox="0 0 1200 520" role="img" aria-label="Stability climbs 2.23, 10.97, 51.96 days; the Again on day 65 drops it to 3.32 and raises difficulty from 1.00 to 6.98, so it regrows to 8.40 and 20.84." class="fm-s fm-wide">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M100 260L1150 260" class="fg"/>
 <text x="90" y="267" font-size="19" class="fd fe fmo">90%</text>
@@ -1211,44 +1292,44 @@ The 90% target is currently applied to the recall of the whole line. The project
 <path d="M100 400L1150 400" class="fg"/>
 <text x="90" y="437" font-size="19" class="fw fe fb">D</text>
 <text x="100" y="496" font-size="19" class="fd fc fmo">day 0</text>
-<text x="258" y="496" font-size="19" class="fd fc fmo">12</text>
-<text x="822" y="496" font-size="19" class="fd fc fmo">55</text>
-<text x="953" y="496" font-size="19" class="fd fc fmo">65</text>
+<text x="252" y="496" font-size="19" class="fd fc fmo">13</text>
+<text x="858" y="496" font-size="19" class="fd fc fmo">65</text>
+<text x="987" y="496" font-size="19" class="fd fc fmo">76</text>
 <path d="M100 260L1150 260" stroke="#e6edf3" stroke-width="1.4" stroke-dasharray="7 6"/>
-<path d="M100 60L101 68L101 76L102 84L103 91L103 98L104 105L105 112L105 118L106 125L107 131L107 137L108 142L109 148L109 153L110 159L110 164L111 169L112 174L112 178L113 183L114 188L114 192L115 197L116 201L116 205L117 209L118 213L118 217L119 221L120 225L120 228L121 232L122 236L122 239L123 243L124 246L124 249L125 253L126 256L126 259" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M126 259L126 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M126 60L130 68L133 76L136 83L139 90L143 97L146 104L149 110L152 116L156 122L159 128L162 134L166 140L169 145L172 150L175 156L179 161L182 166L185 170L189 175L192 180L195 184L198 188L202 193L205 197L208 201L212 205L215 209L218 213L221 217L225 220L228 224L231 228L235 231L238 235L241 238L244 241L248 245L251 248L254 251L258 254" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M258 254L258 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M258 60L272 68L286 76L300 84L314 91L328 98L342 105L356 112L370 118L384 125L399 131L413 137L427 142L441 148L455 153L469 159L483 164L497 169L511 174L526 179L540 183L554 188L568 192L582 197L596 201L610 205L624 209L638 213L653 217L667 221L681 225L695 229L709 232L723 236L737 239L751 243L765 246L780 250L794 253L808 256L822 259" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M822 259L822 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M822 60L823 70L824 79L825 88L826 96L827 104L828 112L829 119L830 127L831 134L832 141L833 147L834 153L835 160L836 166L837 171L838 177L839 183L840 188L841 193L842 198L843 203L844 208L845 213L846 217L846 222L847 226L848 231L849 235L850 239L851 243L852 247L853 251L854 255L855 258L856 262L857 266L858 269L859 273L860 276L861 279" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M861 279L861 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M861 60L864 69L866 77L868 85L870 93L873 100L875 108L877 115L880 121L882 128L884 134L887 140L889 146L891 152L893 158L896 163L898 168L900 174L903 179L905 184L907 189L909 193L912 198L914 202L916 207L919 211L921 215L923 219L926 223L928 227L930 231L932 235L935 239L937 243L939 246L942 250L944 253L946 257L949 260L951 263L953 266" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M953 266L953 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M953 60L958 68L963 76L968 84L973 91L978 98L983 105L988 112L992 118L997 125L1002 131L1007 136L1012 142L1017 148L1022 153L1027 159L1032 164L1037 169L1042 174L1047 178L1052 183L1056 188L1061 192L1066 197L1071 201L1076 205L1081 209L1086 213L1091 217L1096 221L1101 225L1106 228L1111 232L1116 236L1120 239L1125 243L1130 246L1135 249L1140 253L1145 256L1150 259" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M100 60L101 67L101 75L102 82L102 89L103 95L104 101L104 108L105 114L105 119L106 125L106 131L107 136L108 141L108 146L109 151L109 156L110 161L110 165L111 170L112 174L112 179L113 183L113 187L114 191L115 195L115 199L116 203L116 206L117 210L118 214L118 217L119 221L119 224L120 228L120 231L121 234L122 237L122 240L123 243L123 247" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M123 247L123 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M123 60L127 68L130 76L133 84L136 92L139 99L143 106L146 113L149 119L152 125L155 132L159 138L162 143L165 149L168 154L171 160L175 165L178 170L181 175L184 180L188 184L191 189L194 193L197 198L200 202L204 206L207 210L210 214L213 218L216 222L220 226L223 230L226 233L229 237L232 241L236 244L239 247L242 251L245 254L248 257L252 260" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M252 260L252 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M252 60L267 68L282 76L297 84L312 92L328 99L343 106L358 112L373 119L388 125L403 131L418 137L434 143L449 149L464 154L479 160L494 165L510 170L525 175L540 180L555 184L570 189L585 193L600 198L616 202L631 206L646 210L661 214L676 218L692 222L707 226L722 230L737 233L752 237L767 240L782 244L798 247L813 250L828 254L843 257L858 260" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M858 260L858 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M858 60L859 68L860 75L861 82L862 89L863 95L864 102L864 108L865 114L866 120L867 126L868 131L869 136L870 142L871 147L871 152L872 157L873 161L874 166L875 171L876 175L877 179L878 184L878 188L879 192L880 196L881 200L882 204L883 207L884 211L885 215L885 218L886 222L887 225L888 229L889 232L890 235L891 238L892 242L892 245L893 248" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M893 248L893 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M893 60L896 68L898 76L900 83L903 90L905 97L907 104L910 110L912 116L914 123L917 128L919 134L921 140L924 145L926 151L928 156L931 161L933 166L935 170L938 175L940 180L942 184L945 188L947 193L949 197L952 201L954 205L956 209L959 213L961 217L963 220L966 224L968 227L970 231L973 234L975 238L977 241L980 244L982 248L984 251L987 254" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M987 254L987 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M987 60L991 66L995 71L999 76L1003 82L1007 87L1011 92L1015 97L1019 101L1023 106L1028 111L1032 115L1036 119L1040 124L1044 128L1048 132L1052 136L1056 140L1060 144L1064 147L1068 151L1072 155L1076 158L1081 162L1085 165L1089 169L1093 172L1097 175L1101 179L1105 182L1109 185L1113 188L1117 191L1121 194L1126 197L1130 200L1134 203L1138 205L1142 208L1146 211L1150 214" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
 <circle cx="100" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
 <text x="100" y="48" font-size="20" class="fa fc fb">Good</text>
-<text x="102" y="309" font-size="21" class="fb fmo">2.01 d</text>
-<circle cx="126" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="126" y="22" font-size="20" class="fa fc fb">Good</text>
-<text x="192" y="340" font-size="21" class="fc fb fmo">10.47 d</text>
-<circle cx="258" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="258" y="48" font-size="20" class="fa fc fb">Good</text>
-<text x="540" y="309" font-size="21" class="fc fb fmo">43.22 d</text>
-<circle cx="822" cy="60" r="8" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<text x="822" y="48" font-size="20" class="fr fc fb">Again</text>
-<text x="842" y="309" font-size="21" class="fr fc fb fmo">2.58 d</text>
-<circle cx="861" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="861" y="22" font-size="20" class="fa fc fb">Good</text>
-<text x="907" y="340" font-size="21" class="fc fb fmo">6.66 d</text>
-<circle cx="953" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="953" y="48" font-size="20" class="fa fc fb">Good</text>
-<text x="1052" y="309" font-size="21" class="fc fb fmo">15.12 d</text>
-<path d="M100 449L126 449L258 449L822 449L822 413L861 413L953 413L1150 413" fill="none" stroke="#ffa657" stroke-width="3.78" stroke-linejoin="round"/>
-<text x="108" y="439" font-size="21" class="fw fb fmo">2.65</text>
-<text x="830" y="403" font-size="21" class="fw fb fmo">8.05</text>
+<text x="102" y="309" font-size="21" class="fb fmo">2.23 d</text>
+<circle cx="123" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="123" y="22" font-size="20" class="fa fc fb">Good</text>
+<text x="188" y="340" font-size="21" class="fc fb fmo">10.97 d</text>
+<circle cx="252" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="252" y="48" font-size="20" class="fa fc fb">Good</text>
+<text x="555" y="309" font-size="21" class="fc fb fmo">51.96 d</text>
+<circle cx="858" cy="60" r="8" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<text x="858" y="48" font-size="20" class="fr fc fb">Again</text>
+<text x="876" y="309" font-size="21" class="fr fc fb fmo">3.32 d</text>
+<circle cx="893" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="893" y="22" font-size="20" class="fa fc fb">Good</text>
+<text x="940" y="340" font-size="21" class="fc fb fmo">8.40 d</text>
+<circle cx="987" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="987" y="48" font-size="20" class="fa fc fb">Good</text>
+<text x="1068" y="309" font-size="21" class="fc fb fmo">20.84 d</text>
+<path d="M100 460L123 460L252 460L858 460L858 420L893 420L987 420L1150 420" fill="none" stroke="#ffa657" stroke-width="3.78" stroke-linejoin="round"/>
+<text x="108" y="450" font-size="21" class="fw fb fmo">1.00</text>
+<text x="866" y="410" font-size="21" class="fw fb fmo">6.98</text>
 </svg>
-<svg viewBox="0 0 360 600" role="img" aria-label="Stability after each review and the lapse on day 55." class="fm-s fm-tall">
+<svg viewBox="0 0 360 600" role="img" aria-label="Stability after each review and the lapse on day 65." class="fm-s fm-tall">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M56 176L342 176" class="fg"/>
 <text x="46" y="181" font-size="15" class="fd fe fmo">90%</text>
@@ -1256,24 +1337,24 @@ The 90% target is currently applied to the recall of the whole line. The project
 <text x="46" y="45" font-size="15" class="fd fe fmo">100%</text>
 <path d="M56 230L342 230" class="fh"/>
 <path d="M56 176L342 176" stroke="#e6edf3" stroke-width="1.4" stroke-dasharray="7 6"/>
-<path d="M56 40L56 46L56 51L57 56L57 61L57 66L57 71L57 75L57 80L58 84L58 88L58 92L58 96L58 100L59 103L59 107L59 110L59 114L59 117L59 120L60 124L60 127L60 130L60 133L60 136L60 138L61 141L61 144L61 147L61 149L61 152L62 154L62 157L62 159L62 162L62 164L62 166L63 169L63 171L63 173L63 175" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M63 175L63 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M63 40L64 45L65 51L66 56L67 60L68 65L69 70L69 74L70 78L71 82L72 86L73 90L74 94L75 98L76 101L77 105L77 108L78 112L79 115L80 118L81 121L82 124L83 127L84 130L85 133L85 136L86 138L87 141L88 144L89 146L90 149L91 151L92 154L93 156L94 159L94 161L95 163L96 165L97 168L98 170L99 172" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M99 172L99 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M99 40L103 46L107 51L110 56L114 61L118 66L122 71L126 75L130 80L133 84L137 88L141 92L145 96L149 100L153 103L157 107L160 111L164 114L168 117L172 121L176 124L180 127L183 130L187 133L191 136L195 139L199 141L203 144L207 147L210 149L214 152L218 155L222 157L226 159L230 162L233 164L237 166L241 169L245 171L249 173L253 175" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M253 175L253 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M253 40L253 47L253 53L253 59L254 64L254 70L254 75L255 80L255 85L255 90L255 95L256 99L256 103L256 108L256 112L257 116L257 119L257 123L257 127L258 130L258 134L258 137L259 140L259 144L259 147L259 150L260 153L260 156L260 159L260 161L261 164L261 167L261 169L261 172L262 175L262 177L262 179L263 182L263 184L263 187L263 189" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M263 189L263 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M263 40L264 46L265 52L265 57L266 62L266 67L267 72L268 77L268 82L269 86L270 90L270 94L271 99L271 102L272 106L273 110L273 114L274 117L275 121L275 124L276 127L276 130L277 134L278 137L278 140L279 143L280 145L280 148L281 151L281 154L282 156L283 159L283 161L284 164L285 166L285 169L286 171L286 173L287 176L288 178L288 180" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M288 180L288 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M288 40L290 46L291 51L292 56L294 61L295 66L296 71L298 75L299 80L300 84L302 88L303 92L304 96L306 100L307 103L308 107L310 110L311 114L313 117L314 120L315 124L317 127L318 130L319 133L321 136L322 138L323 141L325 144L326 147L327 149L329 152L330 154L331 157L333 159L334 162L335 164L337 166L338 168L339 171L341 173L342 175" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M56 40L56 45L56 50L56 55L57 59L57 64L57 68L57 72L57 76L57 80L58 84L58 88L58 91L58 95L58 98L58 102L59 105L59 108L59 111L59 115L59 118L59 120L59 123L60 126L60 129L60 132L60 134L60 137L60 139L61 142L61 144L61 147L61 149L61 151L61 154L62 156L62 158L62 160L62 162L62 165L62 167" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M62 167L62 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M62 40L63 46L64 51L65 56L66 61L67 66L68 71L68 76L69 80L70 84L71 89L72 93L73 97L74 100L75 104L75 108L76 111L77 115L78 118L79 121L80 124L81 128L82 131L82 134L83 136L84 139L85 142L86 145L87 148L88 150L89 153L89 155L90 158L91 160L92 163L93 165L94 167L95 169L96 172L96 174L97 176" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M97 176L97 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M97 40L101 46L106 51L110 56L114 61L118 66L122 71L126 76L130 80L134 84L139 88L143 93L147 96L151 100L155 104L159 108L163 111L168 115L172 118L176 121L180 124L184 127L188 130L192 133L196 136L201 139L205 142L209 145L213 147L217 150L221 153L225 155L230 158L234 160L238 162L242 165L246 167L250 169L254 171L258 174L263 176" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M263 176L263 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M263 40L263 45L263 50L263 55L264 60L264 64L264 68L264 73L264 77L265 81L265 84L265 88L265 92L266 95L266 99L266 102L266 106L267 109L267 112L267 115L267 118L268 121L268 124L268 127L268 130L269 132L269 135L269 137L269 140L269 143L270 145L270 147L270 150L270 152L271 154L271 157L271 159L271 161L272 163L272 165L272 167" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M272 167L272 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M272 40L273 45L273 51L274 56L275 60L275 65L276 70L277 74L277 78L278 82L278 86L279 90L280 94L280 98L281 101L282 105L282 108L283 112L284 115L284 118L285 121L285 124L286 127L287 130L287 133L288 136L289 138L289 141L290 144L291 146L291 149L292 151L292 154L293 156L294 158L294 161L295 163L296 165L296 167L297 169L298 172" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M298 172L298 40" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M298 40L299 44L300 48L301 51L302 55L303 58L304 62L305 65L306 68L308 71L309 74L310 77L311 80L312 83L313 86L314 89L315 91L316 94L318 97L319 99L320 102L321 104L322 107L323 109L324 111L325 114L326 116L328 118L329 120L330 123L331 125L332 127L333 129L334 131L335 133L336 135L338 137L339 139L340 141L341 142L342 144" fill="none" stroke="#39d2c0" stroke-width="2.6" stroke-linejoin="round"/>
 <circle cx="56" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<circle cx="63" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<circle cx="99" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<circle cx="253" cy="40" r="8" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<circle cx="263" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<circle cx="288" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<path d="M56 311L63 311L99 311L253 311L253 281L263 281L288 281L342 281" fill="none" stroke="#ffa657" stroke-width="2.34" stroke-linejoin="round"/>
+<circle cx="62" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<circle cx="97" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<circle cx="263" cy="40" r="8" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<circle cx="272" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<circle cx="298" cy="40" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M56 320L62 320L97 320L263 320L263 287L272 287L298 287L342 287" fill="none" stroke="#ffa657" stroke-width="2.34" stroke-linejoin="round"/>
 <text x="56" y="350" font-size="15" class="fw fb">D</text>
 <text x="14" y="392" font-size="15" class="fd fmo">day</text>
 <text x="92" y="392" font-size="15" class="fd">grade</text>
@@ -1281,40 +1362,40 @@ The 90% target is currently applied to the recall of the whole line. The project
 <text x="346" y="392" font-size="15" class="fd fe fmo">D after</text>
 <text x="14" y="424" font-size="16" class="fb fmo">0</text>
 <text x="92" y="424" font-size="16" class="fb">Good</text>
-<text x="250" y="424" font-size="16" class="fe fb fmo">2.01</text>
-<text x="346" y="424" font-size="16" class="fe fb fmo">2.65</text>
+<text x="250" y="424" font-size="16" class="fe fb fmo">2.23</text>
+<text x="346" y="424" font-size="16" class="fe fb fmo">1.00</text>
 <text x="14" y="456" font-size="16" class="fb fmo">2</text>
 <text x="92" y="456" font-size="16" class="fb">Good</text>
-<text x="250" y="456" font-size="16" class="fe fb fmo">10.47</text>
-<text x="346" y="456" font-size="16" class="fe fb fmo">2.65</text>
-<text x="14" y="488" font-size="16" class="fb fmo">12</text>
+<text x="250" y="456" font-size="16" class="fe fb fmo">10.97</text>
+<text x="346" y="456" font-size="16" class="fe fb fmo">1.00</text>
+<text x="14" y="488" font-size="16" class="fb fmo">13</text>
 <text x="92" y="488" font-size="16" class="fb">Good</text>
-<text x="250" y="488" font-size="16" class="fe fb fmo">43.22</text>
-<text x="346" y="488" font-size="16" class="fe fb fmo">2.64</text>
-<text x="14" y="520" font-size="16" class="fr fb fmo">55</text>
+<text x="250" y="488" font-size="16" class="fe fb fmo">51.96</text>
+<text x="346" y="488" font-size="16" class="fe fb fmo">1.00</text>
+<text x="14" y="520" font-size="16" class="fr fb fmo">65</text>
 <text x="92" y="520" font-size="16" class="fr fb">Again</text>
-<text x="250" y="520" font-size="16" class="fr fe fb fmo">2.58</text>
-<text x="346" y="520" font-size="16" class="fr fe fb fmo">8.05</text>
-<text x="14" y="552" font-size="16" class="fb fmo">58</text>
+<text x="250" y="520" font-size="16" class="fr fe fb fmo">3.32</text>
+<text x="346" y="520" font-size="16" class="fr fe fb fmo">6.98</text>
+<text x="14" y="552" font-size="16" class="fb fmo">68</text>
 <text x="92" y="552" font-size="16" class="fb">Good</text>
-<text x="250" y="552" font-size="16" class="fe fb fmo">6.66</text>
-<text x="346" y="552" font-size="16" class="fe fb fmo">8.04</text>
-<text x="14" y="584" font-size="16" class="fb fmo">65</text>
+<text x="250" y="552" font-size="16" class="fe fb fmo">8.40</text>
+<text x="346" y="552" font-size="16" class="fe fb fmo">6.97</text>
+<text x="14" y="584" font-size="16" class="fb fmo">76</text>
 <text x="92" y="584" font-size="16" class="fb">Good</text>
-<text x="250" y="584" font-size="16" class="fe fb fmo">15.12</text>
-<text x="346" y="584" font-size="16" class="fe fb fmo">8.03</text>
+<text x="250" y="584" font-size="16" class="fe fb fmo">20.84</text>
+<text x="346" y="584" font-size="16" class="fe fb fmo">6.97</text>
 </svg>
 </figure>
 <!-- /gen:face-sequence -->
 </div>
-<p class="slide-scope">Arithmetic from the formulas, not a recorded player · weights the app loads, reviews on each due date, fuzzing off</p>
+<p class="slide-scope">Arithmetic from the formulas, not a recorded player · weights the app loads, reviews on each due date at a 90% target, no random shift</p>
 <!-- /slide -->
 
-## One line through six reviews: growth, a lapse and slower regrowth
+## Each on-time review raises stability, and one Again resets it and leaves the line harder
 
-<p class="bs-lead">Reviewed on each due date, a line's stability grows from 2 to 43 days in three Good reviews; one Again drops it to 2.58 days and raises its difficulty, so the next Good reviews grow it about half as fast.</p>
+<p class="bs-lead">A first Good review sets a line's stability at 2 days and two more Good reviews on the due dates raise it to 52 days, and one Again drops it to 3.32 days and raises its difficulty, so the next Good reviews grow it about half as fast.</p>
 
-[Figure 7](#fig-sequence) puts the previous chapters together. One line is reviewed six times with the grades Good, Good, Good, Again, Good, Good, each time on its due date. The numbers come from the FSRS-6 formulas with the weights the app loads and with fuzzing off; py-fsrs's own scheduler gives the same stabilities, difficulties and intervals.
+[Figure 7](#fig-sequence) combines the previous chapters. The player reviews one line six times, each time on its due date at a 90% target, with the grades Good, Good, Good, Again, Good, Good. The numbers use no random shift. py-fsrs's own scheduler gives the same stabilities, difficulties and intervals.
 
 <!-- gen:fig-sequence -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -1322,7 +1403,7 @@ The 90% target is currently applied to the recall of the whole line. The project
 <div class="figure-scroll">
 <svg viewBox="0 0 960 470" role="img" aria-labelledby="fig-sequence-title fig-sequence-desc" class="network-figure fm-s fm-chart">
 <title id="fig-sequence-title">One line through six reviews</title>
-<desc id="fig-sequence-desc">Predicted recall of one line over 80 days with reviews on days 0, 2, 12, 55, 58 and 65. Stability after each review: 2.01, 10.47, 43.22, 2.58, 6.66 and 15.12 days. The Again on day 55 raises difficulty from 2.64 to 8.05.</desc>
+<desc id="fig-sequence-desc">Predicted recall of one line over 90 days with reviews on days 0, 2, 13, 65, 68 and 76. Stability after each review: 2.23, 10.97, 51.96, 3.32, 8.40 and 20.84 days. The Again on day 65 raises difficulty from 1.00 to 6.98.</desc>
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M90 224L910 224" class="fg"/>
 <text x="80" y="230" font-size="15" class="fd fe fmo">90%</text>
@@ -1337,74 +1418,81 @@ The 90% target is currently applied to the recall of the whole line. The project
 <text x="90" y="338" font-size="15" class="fs">difficulty</text>
 <text x="910" y="450" font-size="15" class="fs fe">day</text>
 <text x="90" y="450" font-size="15" class="fd fc fmo">0</text>
-<text x="192" y="450" font-size="15" class="fd fc fmo">10</text>
-<text x="295" y="450" font-size="15" class="fd fc fmo">20</text>
-<text x="398" y="450" font-size="15" class="fd fc fmo">30</text>
-<text x="500" y="450" font-size="15" class="fd fc fmo">40</text>
-<text x="602" y="450" font-size="15" class="fd fc fmo">50</text>
-<text x="705" y="450" font-size="15" class="fd fc fmo">60</text>
-<text x="808" y="450" font-size="15" class="fd fc fmo">70</text>
+<text x="181" y="450" font-size="15" class="fd fc fmo">10</text>
+<text x="272" y="450" font-size="15" class="fd fc fmo">20</text>
+<text x="363" y="450" font-size="15" class="fd fc fmo">30</text>
+<text x="454" y="450" font-size="15" class="fd fc fmo">40</text>
+<text x="546" y="450" font-size="15" class="fd fc fmo">50</text>
+<text x="637" y="450" font-size="15" class="fd fc fmo">60</text>
+<text x="728" y="450" font-size="15" class="fd fc fmo">70</text>
+<text x="819" y="450" font-size="15" class="fd fc fmo">80</text>
 <path d="M90 224L910 224" stroke="#e6edf3" stroke-width="1.4" stroke-dasharray="7 6"/>
-<path d="M90 60L91 67L91 73L92 80L92 86L93 91L93 97L94 103L94 108L95 113L95 118L96 123L96 128L97 132L97 137L98 141L98 145L99 149L99 153L100 157L100 161L101 165L101 169L102 172L102 176L103 179L103 183L104 186L104 189L105 192L105 195L106 198L106 201L107 204L107 207L108 210L108 213L109 216L109 218L110 221L110 224" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M110 224L110 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M110 60L113 67L116 73L118 79L121 85L123 90L126 96L128 101L131 106L134 111L136 116L139 121L141 125L144 130L146 134L149 138L152 143L154 147L157 151L159 154L162 158L164 162L167 166L169 169L172 172L175 176L177 179L180 182L182 186L185 189L187 192L190 195L192 198L195 201L198 203L200 206L203 209L205 212L208 214L210 217L213 220" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M213 220L213 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M213 60L224 67L235 73L246 80L257 86L268 91L279 97L290 103L301 108L312 113L323 118L334 123L345 128L356 132L367 137L378 141L389 145L400 149L411 154L422 157L433 161L444 165L455 169L466 172L477 176L488 179L499 183L511 186L522 189L533 192L544 196L555 199L566 202L577 205L588 207L599 210L610 213L621 216L632 219L643 221L654 224" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M654 224L654 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M654 60L655 68L655 75L656 83L657 90L658 96L658 103L659 109L660 115L661 121L661 126L662 132L663 137L664 142L665 147L665 152L666 156L667 161L668 165L668 169L669 174L670 178L671 182L671 185L672 189L673 193L674 197L675 200L675 204L676 207L677 210L678 214L678 217L679 220L680 223L681 226L681 229L682 232L683 235L684 237L684 240" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M684 240L684 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M684 60L686 67L688 74L690 81L692 87L693 93L695 99L697 105L699 110L701 116L702 121L704 126L706 131L708 136L710 140L711 145L713 149L715 153L717 158L719 162L720 166L722 169L724 173L726 177L728 181L729 184L731 188L733 191L735 194L737 198L738 201L740 204L742 207L744 210L745 213L747 216L749 219L751 221L753 224L754 227L756 230" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M756 230L756 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
-<path d="M756 60L760 67L764 73L768 80L772 86L775 91L779 97L783 103L787 108L791 113L795 118L799 123L802 128L806 132L810 137L814 141L818 145L822 149L825 153L829 157L833 161L837 165L841 169L845 172L848 176L852 179L856 182L860 186L864 189L868 192L872 195L875 198L879 201L883 204L887 207L891 210L895 213L898 216L902 218L906 221L910 223" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M90 60L90 66L91 72L91 78L92 83L92 89L93 94L93 99L94 104L94 109L95 113L95 118L95 122L96 127L96 131L97 135L97 139L98 143L98 147L99 150L99 154L100 157L100 161L100 164L101 168L101 171L102 174L102 177L103 180L103 183L104 186L104 189L105 192L105 195L105 198L106 200L106 203L107 206L107 208L108 211L108 213" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M108 213L108 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M108 60L111 67L113 73L116 80L118 86L121 92L123 98L126 103L128 109L131 114L133 119L136 124L138 128L141 133L143 138L146 142L148 146L151 150L153 154L156 158L158 162L161 166L163 170L166 173L168 177L171 180L173 184L176 187L178 190L181 193L183 196L186 199L188 202L191 205L193 208L196 211L198 214L201 217L203 219L206 222L208 225" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M208 225L208 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M208 60L220 67L232 73L244 80L256 86L268 92L280 98L291 103L303 108L315 114L327 119L339 124L351 128L362 133L374 137L386 142L398 146L410 150L422 154L433 158L445 162L457 166L469 169L481 173L493 177L505 180L516 183L528 187L540 190L552 193L564 196L576 199L587 202L599 205L611 208L623 211L635 214L647 216L659 219L670 222L682 224" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M682 224L682 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M682 60L683 66L684 72L684 78L685 84L686 89L686 94L687 99L688 104L688 109L689 114L690 118L690 123L691 127L692 131L692 135L693 139L694 143L695 147L695 151L696 155L697 158L697 162L698 165L699 168L699 172L700 175L701 178L701 181L702 184L703 187L703 190L704 193L705 196L705 198L706 201L707 204L708 207L708 209L709 212L710 214" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M710 214L710 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M710 60L711 67L713 73L715 79L717 85L719 90L720 96L722 101L724 106L726 111L728 116L730 121L731 126L733 130L735 134L737 139L739 143L741 147L742 151L744 155L746 158L748 162L750 166L751 169L753 172L755 176L757 179L759 182L761 186L762 189L764 192L766 195L768 198L770 200L772 203L773 206L775 209L777 211L779 214L781 217L782 219" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M782 219L782 60" stroke="#39d2c0" stroke-width="1.2" stroke-dasharray="2 4"/>
+<path d="M782 60L786 65L789 69L792 74L795 78L798 82L802 86L805 90L808 94L811 98L814 102L818 105L821 109L824 112L827 116L830 119L833 122L837 126L840 129L843 132L846 135L849 138L853 141L856 144L859 147L862 149L865 152L869 155L872 157L875 160L878 163L881 165L884 168L888 170L891 172L894 175L897 177L900 180L904 182L907 184L910 186" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="90" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
 <text x="90" y="48" font-size="15" class="fa fc fb">Good</text>
-<text x="92" y="267" font-size="15" class="fb fmo">2.01 d</text>
-<circle cx="110" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="110" y="27" font-size="15" class="fa fc fb">Good</text>
-<text x="162" y="292" font-size="15" class="fc fb fmo">10.47 d</text>
-<circle cx="213" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="213" y="48" font-size="15" class="fa fc fb">Good</text>
-<text x="433" y="267" font-size="15" class="fc fb fmo">43.22 d</text>
-<circle cx="654" cy="60" r="8" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
-<text x="654" y="48" font-size="15" class="fr fc fb">Again</text>
-<text x="669" y="267" font-size="15" class="fr fc fb fmo">2.58 d</text>
-<circle cx="684" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="684" y="27" font-size="15" class="fa fc fb">Good</text>
-<text x="720" y="292" font-size="15" class="fc fb fmo">6.66 d</text>
-<circle cx="756" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
-<text x="756" y="48" font-size="15" class="fa fc fb">Good</text>
-<text x="833" y="267" font-size="15" class="fc fb fmo">15.12 d</text>
-<path d="M90 407L110 407L213 407L654 407L654 365L684 365L756 365L910 365" fill="none" stroke="#ffa657" stroke-width="2.7" stroke-linejoin="round"/>
-<text x="98" y="397" font-size="15" class="fw fb fmo">2.65</text>
-<text x="662" y="355" font-size="15" class="fw fb fmo">8.05</text>
+<text x="92" y="267" font-size="15" class="fb fmo">2.23 d</text>
+<circle cx="108" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="108" y="27" font-size="15" class="fa fc fb">Good</text>
+<text x="158" y="292" font-size="15" class="fc fb fmo">10.97 d</text>
+<circle cx="208" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="208" y="48" font-size="15" class="fa fc fb">Good</text>
+<text x="445" y="267" font-size="15" class="fc fb fmo">51.96 d</text>
+<circle cx="682" cy="60" r="8" fill="#ff7b72" stroke="#e6edf3" stroke-width="2"/>
+<text x="682" y="48" font-size="15" class="fr fc fb">Again</text>
+<text x="696" y="267" font-size="15" class="fr fc fb fmo">3.32 d</text>
+<circle cx="710" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="710" y="27" font-size="15" class="fa fc fb">Good</text>
+<text x="746" y="292" font-size="15" class="fc fb fmo">8.40 d</text>
+<circle cx="782" cy="60" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<text x="782" y="48" font-size="15" class="fa fc fb">Good</text>
+<text x="846" y="267" font-size="15" class="fc fb fmo">20.84 d</text>
+<path d="M90 420L108 420L208 420L682 420L682 373L710 373L710 374L782 374L910 374" fill="none" stroke="#ffa657" stroke-width="2.7" stroke-linejoin="round"/>
+<text x="98" y="410" font-size="15" class="fw fb fmo">1.00</text>
+<text x="690" y="363" font-size="15" class="fw fb fmo">6.98</text>
 </svg>
 </div>
-<figcaption><b>Figure 7.</b> One line reviewed on each due date with grades Good, Good, Good, Again, Good, Good, computed with the weights the app loads and fuzzing off. Teal: predicted recall; labels: stability after each review; orange strip: difficulty. Arithmetic from the formulas, not a recorded player.</figcaption>
+<figcaption><b>Figure 7.</b> One line reviewed on each due date with the grades Good, Good, Good, Again, Good, Good, app weights, no random shift. Teal: predicted recall; labels: stability after each review; orange: difficulty. Computed from the formulas; no player was recorded.</figcaption>
 </figure>
 <!-- /gen:fig-sequence -->
 
 | Day | Grade | Recall before the review | Stability after | Difficulty after | Next review in |
 |---|---|---|---|---|---|
-| 0 | Good | first review | 2.01 days | 2.65 | 2 days |
-| 2 | Good | 90.05% | 10.47 days | 2.65 | 10 days |
-| 12 | Good | 90.29% | 43.22 days | 2.64 | 43 days |
-| 55 | Again | 90.03% | 2.58 days | 8.05 | 3 days |
-| 58 | Good | 89.04% | 6.66 days | 8.04 | 7 days |
-| 65 | Good | 89.68% | 15.12 days | 8.03 | 15 days |
+| 0 | Good | first review | 2.23 days | 1.00 | 2 days |
+| 2 | Good | 90.67% | 10.97 days | 1.00 | 11 days |
+| 13 | Good | 89.98% | 51.96 days | 1.00 | 52 days |
+| 65 | Again | 89.99% | 3.32 days | 6.98 | 3 days |
+| 68 | Good | 90.62% | 8.40 days | 6.97 | 8 days |
+| 76 | Good | 90.31% | 20.84 days | 6.97 | 21 days |
 
-Before the lapse, each on-time Good review multiplies stability by about 5.2 and then 4.1. The Again on day 55 comes at 90% predicted recall, so it is a forgotten line the model expected to be remembered: stability falls from 43.22 to 2.58 days and difficulty jumps from 2.64 to 8.05. The next two Good reviews multiply stability by only 2.58 and 2.27, because the factor 11 − D is now about 3 instead of about 8. Recall before each review is near 90%, not exactly on it, because intervals are whole days.
+Before the lapse, the line sits at the minimum difficulty 1, and the on-time Good reviews multiply stability by about 4.9 and then by about 4.7.
+
+On day 65, predicted recall is still 90%, but the player has forgotten the line. Stability drops from 51.96 to 3.32 days, and difficulty jumps from 1.00 to 6.98.
+
+After the lapse, the next two Good reviews multiply stability by only 2.53 and 2.48. The reason is that the factor 11 − D in Equation (3) is now about 4 instead of 10.
+
+Recall before each review is near 90% rather than exactly on it, because intervals are whole days.
 
 </section>
 
 <section class="card" id="elapsed-days">
 <!-- slide -->
 <p class="slide-eyebrow">How FSRS models memory · counting elapsed time</p>
-<p class="slide-title">The app shows recall from fractional days; the scheduler updates with whole days</p>
+<p class="slide-title">The app shows recall from fractional days, but the scheduler updates memory in whole days</p>
 <div class="slide-main">
 <!-- gen:face-elapsed -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
 <figure class="fm-face">
-<svg viewBox="0 0 1200 520" role="img" aria-label="0.99 days after a Good first review the app shows 93.9% recall; py-fsrs counts 0 whole days, uses 100% and treats a review then as same-day." class="fm-s fm-wide">
+<svg viewBox="0 0 1200 520" role="img" aria-label="0.99 days after a Good first review the app shows 94.3% recall; py-fsrs counts 0 whole days, uses 100% and treats a review then as same-day." class="fm-s fm-wide">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M100 430L1150 430" class="fg"/>
 <text x="90" y="437" font-size="19" class="fd fe fmo">84%</text>
@@ -1425,17 +1513,17 @@ Before the lapse, each on-time Good review multiplies stability by about 5.2 and
 <text x="1150" y="457" font-size="19" class="fd fc fmo">4</text>
 <text x="1150" y="486" font-size="19" class="fs fe">days since the review</text>
 <rect x="100" y="40" width="262" height="390" fill="#ffa657" fill-opacity="0.1"/>
-<path d="M100 40L112 49L123 58L135 66L147 74L158 82L170 89L182 97L193 104L205 111L217 118L228 124L240 131L252 137L263 143L275 149L287 155L298 161L310 166L322 172L333 177L345 182L357 188L368 193L380 197L392 202L403 207L415 212L427 216L438 221L450 225L462 229L473 234L485 238L497 242L508 246L520 250L532 254L543 257L555 261L567 265L578 269L590 272L602 276L613 279L625 283L637 286L648 289L660 293L672 296L683 299L695 302L707 305L718 308L730 311L742 314L753 317L765 320L777 323L788 326L800 329L812 332L823 334L835 337L847 340L858 342L870 345L882 348L893 350L905 353L917 355L928 358L940 360L952 363L963 365L975 367L987 370L998 372L1010 374L1022 377L1033 379L1045 381L1057 383L1068 385L1080 388L1092 390L1103 392L1115 394L1127 396L1138 398L1150 400" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M100 40L362 40L362 190L625 190L625 283L888 283L888 349L1150 349" fill="none" stroke="#ffa657" stroke-width="3.36" stroke-linejoin="round" stroke-dasharray="10 6"/>
-<circle cx="360" cy="189" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M100 40L112 48L123 56L135 64L147 71L158 78L170 85L182 92L193 99L205 105L217 112L228 118L240 124L252 130L263 135L275 141L287 146L298 152L310 157L322 162L333 167L345 172L357 177L368 182L380 186L392 191L403 195L415 200L427 204L438 208L450 212L462 216L473 221L485 224L497 228L508 232L520 236L532 240L543 243L555 247L567 250L578 254L590 257L602 261L613 264L625 267L637 271L648 274L660 277L672 280L683 283L695 286L707 289L718 292L730 295L742 298L753 301L765 304L777 306L788 309L800 312L812 314L823 317L835 320L847 322L858 325L870 327L882 330L893 332L905 335L917 337L928 340L940 342L952 344L963 347L975 349L987 351L998 353L1010 356L1022 358L1033 360L1045 362L1057 364L1068 367L1080 369L1092 371L1103 373L1115 375L1127 377L1138 379L1150 381" fill="none" stroke="#39d2c0" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M100 40L362 40L362 179L625 179L625 267L888 267L888 331L1150 331" fill="none" stroke="#ffa657" stroke-width="3.36" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<circle cx="360" cy="178" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
 <circle cx="360" cy="40" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="350" y="219" font-size="22" class="fa fe fb fmo">93.9%</text>
+<text x="350" y="208" font-size="22" class="fa fe fb fmo">94.3%</text>
 <text x="372" y="68" font-size="22" class="fw fb fmo">100.0%</text>
 <text x="231" y="416" font-size="20" class="fw fc fb">same-day zone</text>
 <text x="664" y="125" font-size="22" class="fa fb">shown in the app: fractional days</text>
 <text x="664" y="157" font-size="22" class="fw fb">used by py-fsrs: whole days</text>
 </svg>
-<svg viewBox="0 0 360 470" role="img" aria-label="Fractional recall 93.9% against whole-day recall 100% after 0.99 days." class="fm-s fm-tall">
+<svg viewBox="0 0 360 470" role="img" aria-label="Fractional recall 94.3% against whole-day recall 100% after 0.99 days." class="fm-s fm-tall">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M62 330L342 330" class="fg"/>
 <text x="52" y="335" font-size="15" class="fd fe fmo">84%</text>
@@ -1456,11 +1544,11 @@ Before the lapse, each on-time Good review multiplies stability by about 5.2 and
 <text x="342" y="353" font-size="15" class="fd fc fmo">4</text>
 <text x="342" y="378" font-size="15" class="fs fe">days since the review</text>
 <rect x="62" y="30" width="70" height="300" fill="#ffa657" fill-opacity="0.1"/>
-<path d="M62 30L65 37L68 44L71 50L74 56L78 62L81 68L84 74L87 79L90 85L93 90L96 95L99 100L102 105L106 109L109 114L112 119L115 123L118 127L121 131L124 136L127 140L130 144L134 147L137 151L140 155L143 158L146 162L149 166L152 169L155 172L158 176L162 179L165 182L168 185L171 188L174 191L177 194L180 197L183 200L186 203L190 206L193 209L196 211L199 214L202 217L205 219L208 222L211 224L214 227L218 229L221 232L224 234L227 236L230 239L233 241L236 243L239 246L242 248L246 250L249 252L252 254L255 256L258 259L261 261L264 263L267 265L270 267L274 269L277 271L280 272L283 274L286 276L289 278L292 280L295 282L298 284L302 285L305 287L308 289L311 291L314 292L317 294L320 296L323 297L326 299L330 301L333 302L336 304L339 305L342 307" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
-<path d="M62 30L132 30L132 145L202 145L202 217L272 217L272 268L342 268" fill="none" stroke="#ffa657" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 6"/>
-<circle cx="131" cy="145" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M62 30L65 36L68 42L71 48L74 54L78 59L81 65L84 70L87 75L90 80L93 85L96 90L99 94L102 99L106 103L109 108L112 112L115 116L118 120L121 124L124 128L127 132L130 135L134 139L137 143L140 146L143 149L146 153L149 156L152 159L155 163L158 166L162 169L165 172L168 175L171 178L174 181L177 184L180 186L183 189L186 192L190 195L193 197L196 200L199 202L202 205L205 207L208 210L211 212L214 215L218 217L221 219L224 222L227 224L230 226L233 228L236 231L239 233L242 235L246 237L249 239L252 241L255 243L258 245L261 247L264 249L267 251L270 253L274 255L277 257L280 259L283 260L286 262L289 264L292 266L295 268L298 269L302 271L305 273L308 275L311 276L314 278L317 280L320 281L323 283L326 284L330 286L333 288L336 289L339 291L342 292" fill="none" stroke="#39d2c0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 30L132 30L132 137L202 137L202 205L272 205L272 254L342 254" fill="none" stroke="#ffa657" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<circle cx="131" cy="136" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
 <circle cx="131" cy="30" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="121" y="168" font-size="15" class="fa fe fb fmo">93.9%</text>
+<text x="121" y="159" font-size="15" class="fa fe fb fmo">94.3%</text>
 <text x="143" y="51" font-size="15" class="fw fb fmo">100.0%</text>
 <path d="M14 395L40 395" stroke="#39d2c0" stroke-width="3.2"/>
 <text x="50" y="401" font-size="16" class="fa fb">shown: fractional days</text>
@@ -1470,19 +1558,23 @@ Before the lapse, each on-time Good review multiplies stability by about 5.2 and
 </figure>
 <!-- /gen:face-elapsed -->
 </div>
-<p class="slide-scope">After a Good first review, S = 2.01 d, weights the app loads · the fitter also counts whole days</p>
+<p class="slide-scope">After a Good first review, S = 2.23 d, weights the app loads · the fitter also counts whole days</p>
 <!-- /slide -->
 
-## The app shows recall from fractional days but updates memory with whole days
+## The app shows recall from fractional days, but the scheduler updates memory in whole days
 
-<p class="bs-lead">py-fsrs counts the time since a review in whole days, so a review within 24 hours takes the same-day update and recall stays at 100% for a day; the recall the app shows uses fractional days instead.</p>
+<p class="bs-lead">For the first 24 hours after a review, the scheduler treats the line as fully remembered while the app already shows its recall falling, because the scheduler counts whole days and the display counts the exact time.</p>
 
-Elapsed time is counted in two ways in the app ([record, section 7](fsrs-memory-record.html#7-elapsed-time-whole-and-fractional-days)):
+The app counts elapsed time in two ways ([record, section 7](fsrs-memory-record.html#7-elapsed-time-whole-and-fractional-days)):
 
-- **Updating memory: whole days.** py-fsrs measures the time since the last review in whole days, rounded down. The recall it puts into the update uses that count, and a count of zero selects the same-day update. A review 23 hours after the previous one is therefore a same-day review, even on a different calendar day.
-- **Showing recall: fractional days.** The app's repertoire screens show recall from the exact time since the last review in fractional days, and the browser recomputes it every minute. With whole days the display would show 100% for the first 24 hours after every review.
+- **Updating memory: whole days, rounded down.** A count of zero selects the same-day update. This separate formula applies to a review less than one whole day after the previous one. A review 23 hours after the previous one therefore counts as a same-day review, even when it falls on a different calendar day.
+- **Showing recall: the exact time.** The repertoire screens compute recall from fractional days. With whole days, they would show 100% for the first 24 hours after every review.
 
-[Figure 8](#fig-elapsed) shows the difference after a Good first review, stability 2.01 days. After 0.5 days the app shows 96.5% and after 0.99 days 93.9%, while py-fsrs still counts zero days and uses 100.0%. After 1.5 days the app shows 91.8% and py-fsrs uses one whole day, 93.8%. At whole days the two agree.
+<!-- fold: code Where each count happens -->
+The scheduler is py-fsrs, which counts whole days since the last review. The app's server computes recall from the exact seconds, and the browser recomputes it every minute. Since 2026-12-07 the screens show the line's pass chance, computed from that recall; the percentages in this chapter are the per-move recall.
+<!-- /fold -->
+
+[Figure 8](#fig-elapsed) shows the gap after a Good first review, which gives a stability of 2.23 days. After 0.5 days the app shows 96.7%, and after 0.99 days it shows 94.3%. At both moments the scheduler still counts zero days and uses 100.0%. After 1.5 days the app shows 92.3%, while the scheduler counts one whole day and uses 94.3%. At whole days the two agree.
 
 <!-- gen:fig-elapsed -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -1490,7 +1582,7 @@ Elapsed time is counted in two ways in the app ([record, section 7](fsrs-memory-
 <div class="figure-scroll">
 <svg viewBox="0 0 960 410" role="img" aria-labelledby="fig-elapsed-title fig-elapsed-desc" class="network-figure fm-s fm-chart">
 <title id="fig-elapsed-title">Fractional and whole elapsed days</title>
-<desc id="fig-elapsed-desc">After a Good first review (stability 2.01 days) the app shows recall falling smoothly, 93.9% after 0.99 days, while py-fsrs counts zero whole days and treats recall as 100% until a full day has passed.</desc>
+<desc id="fig-elapsed-desc">After a Good first review (stability 2.23 days) the app shows recall falling smoothly, 94.3% after 0.99 days, while py-fsrs counts zero whole days and treats recall as 100% until a full day has passed.</desc>
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M90 336L910 336" class="fg"/>
 <text x="80" y="341" font-size="15" class="fd fe fmo">84%</text>
@@ -1522,42 +1614,45 @@ Elapsed time is counted in two ways in the app ([record, section 7](fsrs-memory-
 <text x="910" y="384" font-size="15" class="fs fe">days since the review</text>
 <text x="90" y="32" font-size="15" class="fs">predicted recall</text>
 <rect x="90" y="46" width="205" height="290" fill="#ffa657" fill-opacity="0.1"/>
-<path d="M90 46L99 53L108 59L117 65L126 71L136 77L145 83L154 88L163 94L172 99L181 104L190 109L199 114L208 118L218 123L227 127L236 132L245 136L254 140L263 144L272 148L281 152L290 156L300 159L309 163L318 167L327 170L336 174L345 177L354 180L363 184L372 187L382 190L391 193L400 196L409 199L418 202L427 205L436 208L445 211L454 213L464 216L473 219L482 221L491 224L500 226L509 229L518 231L527 234L536 236L546 239L555 241L564 243L573 246L582 248L591 250L600 252L609 254L618 257L628 259L637 261L646 263L655 265L664 267L673 269L682 271L691 273L700 275L710 277L719 279L728 280L737 282L746 284L755 286L764 288L773 289L782 291L792 293L801 295L810 296L819 298L828 300L837 301L846 303L855 304L864 306L874 308L883 309L892 311L901 312L910 314" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
-<path d="M90 46L295 46L295 158L500 158L500 226L705 226L705 276L910 276" fill="none" stroke="#ffa657" stroke-width="2.56" stroke-linejoin="round" stroke-dasharray="10 6"/>
-<circle cx="293" cy="157" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
+<path d="M90 46L99 52L108 58L117 64L126 69L136 74L145 80L154 85L163 90L172 95L181 99L190 104L199 108L208 113L218 117L227 121L236 125L245 129L254 133L263 137L272 141L281 144L290 148L300 151L309 155L318 158L327 161L336 165L345 168L354 171L363 174L372 177L382 180L391 183L400 186L409 189L418 192L427 194L436 197L445 200L454 202L464 205L473 208L482 210L491 213L500 215L509 217L518 220L527 222L536 224L546 227L555 229L564 231L573 233L582 236L591 238L600 240L609 242L618 244L628 246L637 248L646 250L655 252L664 254L673 256L682 258L691 260L700 262L710 263L719 265L728 267L737 269L746 271L755 272L764 274L773 276L782 277L792 279L801 281L810 282L819 284L828 286L837 287L846 289L855 290L864 292L874 293L883 295L892 296L901 298L910 299" fill="none" stroke="#39d2c0" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M90 46L295 46L295 150L500 150L500 215L705 215L705 262L910 262" fill="none" stroke="#ffa657" stroke-width="2.56" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<circle cx="293" cy="149" r="6" fill="#39d2c0" stroke="#e6edf3" stroke-width="2"/>
 <circle cx="293" cy="46" r="6" fill="#ffa657" stroke="#e6edf3" stroke-width="2"/>
-<text x="283" y="180" font-size="15" class="fa fe fb fmo">93.9%</text>
+<text x="283" y="172" font-size="15" class="fa fe fb fmo">94.3%</text>
 <text x="305" y="67" font-size="15" class="fw fb fmo">100.0%</text>
 <text x="192" y="322" font-size="15" class="fw fc fb">same-day zone</text>
 <text x="531" y="109" font-size="15" class="fa fb">shown in the app: fractional days</text>
 <text x="531" y="134" font-size="15" class="fw fb">used by py-fsrs: whole days</text>
 </svg>
 </div>
-<figcaption><b>Figure 8.</b> The first four days after a Good first review (stability 2.01 days, weights the app loads). Teal: the recall the app shows, from fractional days. Dashed orange: the recall py-fsrs uses when it updates the card, from whole days. Shaded: less than one whole day, where a review takes the same-day update.</figcaption>
+<figcaption><b>Figure 8.</b> The first four days after a Good first review (stability 2.23 days, app weights). Teal: the recall the app shows, from the exact time. Orange dashed: the recall the scheduler uses for its update, from whole days. Shaded: the first 24 hours, where a review uses the same-day formula.</figcaption>
 </figure>
 <!-- /gen:fig-elapsed -->
 
-The same-day update changes stability by a factor that depends on the grade and on the stability (weights w17 to w19), and it is never below 1 for Hard, Good and Easy. For this line a same-day review would give 0.95 days after Again, keep 2.01 days after Hard or Good, and give 2.93 days after Easy.
+<!-- fold: math The same-day update -->
+A review within the first 24 hours multiplies stability by a factor that depends on the grade and on the stability (weights w17 to w19). For Hard, Good and Easy, the factor is never below 1. With the app's weights w17 is 0, so the grade drops out and the factor is below 1 for any stability above 1 day: Again shrinks stability, and Hard, Good and Easy keep it. For this line, a same-day review would give 1.34 days after Again and keep 2.23 days after Hard, Good or Easy.
+<!-- /fold -->
 
-The fitter counts time the same way as the app's scheduler: by default it rounds the exported elapsed time down to whole days, and only reviews at least one whole day after the previous one count toward its loss ([fitting FSRS weights](fsrs-training.html)).
+The fitter counts time as the scheduler does, in whole days rounded down. Its loss is the error score that fitting makes as small as possible. Only reviews at least one whole day after the previous one count toward this loss ([fitting FSRS weights](fsrs-training.html)).
 
 </section>
 
 <section class="card" id="weights">
 <!-- slide -->
 <p class="slide-eyebrow">How FSRS models memory · the 21 weights</p>
-<p class="slide-title">Twenty-one weights set every curve on this page; fitting moves each within fixed bounds</p>
+<p class="slide-title">Twenty-one weights set every curve on this page, and fitting chooses them from review outcomes</p>
 <div class="slide-main">
 <!-- gen:face-weights -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
 <figure class="fm-face">
-<svg viewBox="0 0 1200 520" role="img" aria-label="21 weights grouped by role, each between its bounds; the fit on synthetic players moved the lapse weights w11 and w14 furthest." class="fm-s fm-wide">
+<svg viewBox="0 0 1200 520" role="img" aria-label="21 weights grouped by role, each between its bounds; the fit on synthetic players moved w18, w10, w19 and w11 furthest." class="fm-s fm-wide">
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M130 350L1180 350" class="fg"/>
 <path d="M130 30L1180 30" class="fg"/>
 <text x="118" y="37" font-size="19" class="fd fe">upper</text>
-<text x="118" y="357" font-size="19" class="fd fe">lower</text>
-<text x="118" y="197" font-size="19" class="fd fe">bound</text>
+<text x="118" y="58" font-size="19" class="fd fe">bound</text>
+<text x="118" y="336" font-size="19" class="fd fe">lower</text>
+<text x="118" y="357" font-size="19" class="fd fe">bound</text>
 <path d="M134 394L291 394" class="fh"/>
 <text x="212" y="416" font-size="18" class="fs fc">first stability</text>
 <path d="M325 394L400 394" class="fh"/>
@@ -1588,90 +1683,94 @@ The fitter counts time the same way as the app's scheduler: by default it rounds
 <text x="192" y="376" font-size="19" class="fd fc fmo">w1</text>
 <path d="M233 350L233 30" class="fg" stroke-dasharray="2 4"/>
 <circle cx="233" cy="343" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="233" cy="344" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="233" cy="343" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="233" y="376" font-size="19" class="fd fc fmo">w2</text>
 <path d="M274 350L274 30" class="fg" stroke-dasharray="2 4"/>
+<path d="M274.4 323.5L274.4 318.6" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M274.4 311.4L271.1 318.6L277.6 318.6Z" fill="#39d2c0"/>
 <circle cx="274" cy="323" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="274" cy="319" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="274" cy="303" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="274" y="376" font-size="19" class="fd fc fmo">w3</text>
 <path d="M342 350L342 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M341.9 157.5L341.9 157.7" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M341.9 158.0L342.0 157.7L341.7 157.7Z" fill="#39d2c0"/>
+<path d="M341.9 157.5L341.9 320.5" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M341.9 329.5L345.9 320.5L337.8 320.5Z" fill="#39d2c0"/>
 <circle cx="342" cy="158" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="342" cy="166" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="342" cy="338" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="342" y="376" font-size="19" class="fd fc fmo">w4</text>
 <path d="M383 350L383 30" class="fg" stroke-dasharray="2 4"/>
+<path d="M383.1 283.4L383.1 321.1" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M383.1 330.1L387.2 321.1L379.1 321.1Z" fill="#39d2c0"/>
 <circle cx="383" cy="283" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="383" cy="290" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="383" cy="338" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="383" y="376" font-size="19" class="fd fc fmo">w5</text>
 <path d="M451 350L451 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M450.6 108.5L450.6 101.7" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M450.6 92.7L446.6 101.7L454.7 101.7Z" fill="#39d2c0"/>
 <circle cx="451" cy="108" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="451" cy="85" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="451" cy="111" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="451" y="376" font-size="19" class="fd fc fmo">w6</text>
 <path d="M492 350L492 30" class="fg" stroke-dasharray="2 4"/>
 <circle cx="492" cy="350" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <circle cx="492" cy="350" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="492" y="376" font-size="19" class="fd fc fmo">w7</text>
 <path d="M559 350L559 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M559.4 216.9L559.4 221.4" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M559.4 228.3L562.5 221.4L556.3 221.4Z" fill="#39d2c0"/>
+<path d="M559.4 216.9L559.4 327.3" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M559.4 336.3L563.4 327.3L555.3 327.3Z" fill="#39d2c0"/>
 <circle cx="559" cy="217" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="559" cy="236" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="559" cy="344" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="559" y="376" font-size="19" class="fd fc fmo">w8</text>
 <path d="M601 350L601 30" class="fg" stroke-dasharray="2 4"/>
+<path d="M600.6 283.4L600.6 300.1" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M600.6 309.1L604.7 300.1L596.6 300.1Z" fill="#39d2c0"/>
 <circle cx="601" cy="283" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="601" cy="285" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="601" cy="317" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="601" y="376" font-size="19" class="fd fc fmo">w9</text>
 <path d="M642 350L642 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M641.9 277.3L641.9 267.9" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M641.9 258.9L637.8 267.9L645.9 267.9Z" fill="#39d2c0"/>
+<path d="M641.9 277.3L641.9 47.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M641.9 38.0L637.8 47.0L645.9 47.0Z" fill="#39d2c0"/>
 <circle cx="642" cy="277" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="642" cy="251" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="642" cy="30" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="642" y="376" font-size="19" class="fd fc fmo">w10</text>
 <path d="M709 350L709 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M709.4 255.1L709.4 77.4" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M709.4 68.4L705.3 77.4L713.4 77.4Z" fill="#39d2c0"/>
+<path d="M709.4 255.1L709.4 47.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M709.4 38.0L705.3 47.0L713.4 47.0Z" fill="#39d2c0"/>
 <circle cx="709" cy="255" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="709" cy="60" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="709" cy="30" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="709" y="376" font-size="19" class="fd fc fmo">w11</text>
 <path d="M751 350L751 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M750.6 272.4L750.6 305.3" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M750.6 314.3L754.7 305.3L746.6 305.3Z" fill="#39d2c0"/>
+<path d="M750.6 272.4L750.6 333.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M750.6 342.0L754.7 333.0L746.6 333.0Z" fill="#39d2c0"/>
 <circle cx="751" cy="272" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="751" cy="322" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="751" cy="350" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="751" y="376" font-size="19" class="fd fc fmo">w12</text>
 <path d="M792 350L792 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M791.9 256.8L791.9 301.6" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M791.9 310.6L795.9 301.6L787.8 301.6Z" fill="#39d2c0"/>
+<path d="M791.9 256.8L791.9 299.6" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M791.9 308.6L795.9 299.6L787.8 299.6Z" fill="#39d2c0"/>
 <circle cx="792" cy="257" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="792" cy="319" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="792" cy="317" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="792" y="376" font-size="19" class="fd fc fmo">w13</text>
 <path d="M833 350L833 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M833.1 218.1L833.1 69.3" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M833.1 60.3L829.1 69.3L837.2 69.3Z" fill="#39d2c0"/>
+<path d="M833.1 218.1L833.1 68.1" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M833.1 59.1L829.1 68.1L837.2 68.1Z" fill="#39d2c0"/>
 <circle cx="833" cy="218" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="833" cy="52" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="833" cy="51" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="833" y="376" font-size="19" class="fd fc fmo">w14</text>
 <path d="M901 350L901 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M900.6 157.6L900.6 162.8" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M900.6 170.8L904.2 162.8L897.1 162.8Z" fill="#39d2c0"/>
+<path d="M900.6 157.6L900.6 123.4" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M900.6 114.4L896.6 123.4L904.7 123.4Z" fill="#39d2c0"/>
 <circle cx="901" cy="158" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="901" cy="179" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="901" cy="106" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="901" y="376" font-size="19" class="fd fc fmo">w15</text>
 <path d="M942 350L942 30" class="fg" stroke-dasharray="2 4"/>
 <circle cx="942" cy="294" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <circle cx="942" cy="293" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="942" y="376" font-size="19" class="fd fc fmo">w16</text>
 <path d="M1009 350L1009 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M1009.4 263.2L1009.4 273.1" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M1009.4 282.1L1013.4 273.1L1005.3 273.1Z" fill="#39d2c0"/>
+<path d="M1009.4 263.2L1009.4 333.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M1009.4 342.0L1013.4 333.0L1005.3 333.0Z" fill="#39d2c0"/>
 <circle cx="1009" cy="263" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="1009" cy="290" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="1009" cy="350" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="1009" y="376" font-size="19" class="fd fc fmo">w17</text>
 <path d="M1051 350L1051 30" class="fg" stroke-dasharray="2 4"/>
+<path d="M1050.6 335.4L1050.6 47.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M1050.6 38.0L1046.6 47.0L1054.7 47.0Z" fill="#39d2c0"/>
 <circle cx="1051" cy="335" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="1051" cy="332" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="1051" cy="30" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="1051" y="376" font-size="19" class="fd fc fmo">w18</text>
 <path d="M1092 350L1092 30" class="fg" stroke-dasharray="2 4"/>
+<path d="M1091.9 323.7L1091.9 111.9" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M1091.9 102.9L1087.8 111.9L1095.9 111.9Z" fill="#39d2c0"/>
 <circle cx="1092" cy="324" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="1092" cy="325" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="1092" cy="95" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="1092" y="376" font-size="19" class="fd fc fmo">w19</text>
 <path d="M1159 350L1159 30" class="fg" stroke-dasharray="2 4"/>
-<path d="M1159.4 325.2L1159.4 328.3" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M1159.4 333.0L1161.5 328.3L1157.3 328.3Z" fill="#39d2c0"/>
+<path d="M1159.4 325.2L1159.4 328.7" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M1159.4 333.8L1161.7 328.7L1157.0 328.7Z" fill="#39d2c0"/>
 <circle cx="1159" cy="325" r="6.08" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="1159" cy="341" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="1159" cy="342" r="6.08" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="1159" y="376" font-size="19" class="fd fc fmo">w20</text>
 <circle cx="140" cy="503" r="7" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <text x="156" y="510" font-size="19" class="fs">FSRS-6 default</text>
@@ -1691,79 +1790,83 @@ The fitter counts time the same way as the app's scheduler: by default it rounds
 <circle cx="178" cy="80" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 101L340 101" class="fg"/>
 <circle cx="180" cy="101" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="179" cy="101" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="180" cy="101" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 122L340 122" class="fg"/>
+<path d="M190 122L200 122" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="190" cy="122" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="192" cy="122" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="200" cy="122" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <text x="14" y="160" font-size="15" class="fs fb">first difficulty</text>
 <path d="M176 155L340 155" class="fg"/>
-<path d="M275 155L270 155" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M275 155L182 155" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="275" cy="155" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="270" cy="155" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="182" cy="155" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 176L340 176" class="fg"/>
+<path d="M210 176L182 176" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="210" cy="176" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="207" cy="176" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="182" cy="176" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <text x="14" y="214" font-size="15" class="fs fb">difficulty update</text>
 <path d="M176 209L340 209" class="fg"/>
-<path d="M300 209L312 209" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="300" cy="209" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="312" cy="209" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="299" cy="209" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 230L340 230" class="fg"/>
 <circle cx="176" cy="230" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <circle cx="176" cy="230" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <text x="14" y="268" font-size="15" class="fs fb">growth after a pass</text>
 <path d="M176 263L340 263" class="fg"/>
-<path d="M244 263L234 263" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M244 263L179 263" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="244" cy="263" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="234" cy="263" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="179" cy="263" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 284L340 284" class="fg"/>
+<path d="M210 284L193 284" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="210" cy="284" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="210" cy="284" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="193" cy="284" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 305L340 305" class="fg"/>
-<path d="M213 305L227 305" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M213 305L340 305" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="213" cy="305" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="227" cy="305" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="340" cy="305" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <text x="14" y="343" font-size="15" class="fs fb">after Again</text>
 <path d="M176 338L340 338" class="fg"/>
-<path d="M225 338L324 338" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M225 338L340 338" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="225" cy="338" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="324" cy="338" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="340" cy="338" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 359L340 359" class="fg"/>
-<path d="M216 359L190 359" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M216 359L176 359" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="216" cy="359" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="190" cy="359" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="176" cy="359" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 380L340 380" class="fg"/>
-<path d="M224 380L192 380" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M224 380L193 380" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="224" cy="380" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="192" cy="380" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="193" cy="380" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 401L340 401" class="fg"/>
 <path d="M244 401L329 401" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="244" cy="401" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <circle cx="329" cy="401" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <text x="14" y="439" font-size="15" class="fs fb">Hard and Easy</text>
 <path d="M176 434L340 434" class="fg"/>
-<path d="M275 434L264 434" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M275 434L301 434" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="275" cy="434" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="264" cy="434" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="301" cy="434" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 455L340 455" class="fg"/>
 <circle cx="205" cy="455" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <circle cx="205" cy="455" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <text x="14" y="493" font-size="15" class="fs fb">same-day review</text>
 <path d="M176 488L340 488" class="fg"/>
-<path d="M220 488L207 488" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M220 488L176 488" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="220" cy="488" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="207" cy="488" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="176" cy="488" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 509L340 509" class="fg"/>
+<path d="M183 509L340 509" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="183" cy="509" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="185" cy="509" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="340" cy="509" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M176 530L340 530" class="fg"/>
+<path d="M189 530L307 530" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="189" cy="530" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="189" cy="530" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="307" cy="530" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <text x="14" y="568" font-size="15" class="fs fb">curve shape</text>
 <path d="M176 563L340 563" class="fg"/>
-<path d="M189 563L181 563" stroke="#39d2c0" stroke-width="2.4"/>
+<path d="M189 563L180 563" stroke="#39d2c0" stroke-width="2.4"/>
 <circle cx="189" cy="563" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="181" cy="563" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
+<circle cx="180" cy="563" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
 <circle cx="20" cy="601" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <text x="32" y="606" font-size="15" class="fs">default</text>
 <circle cx="120" cy="601" r="5" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.2"/>
@@ -1772,16 +1875,29 @@ The fitter counts time the same way as the app's scheduler: by default it rounds
 </figure>
 <!-- /gen:face-weights -->
 </div>
-<p class="slide-scope">Fitted on synthetic players only, for per-move recall · the app's scheduler still uses them as recall of the whole line</p>
+<p class="slide-scope">Fitted on synthetic players only, for per-move recall · since 2026-12-07 the app's scheduler applies the 90% target to the line's pass chance</p>
 <!-- /slide -->
 
-## Twenty-one weights set every curve, and fitting chooses them from review outcomes
+## Twenty-one weights set every curve on this page, and fitting chooses them from review outcomes
 
-<p class="bs-lead">Every number on this page comes from 21 weights; fitting chooses the weights, within bounds, that make predicted recall before each review match whether the review passed.</p>
+<p class="bs-lead">Every number on this page comes from 21 weights, and fitting chooses them within fixed bounds so that their predictions best match whether past reviews passed.</p>
 
-FSRS-6 has 21 weights, w0 to w20. The previous chapters used each group: the starting stabilities (w0 to w3), the starting difficulty (w4, w5), the difficulty update (w6, w7), the gain after a pass (w8 to w10), the update after Again (w11 to w14), the Hard penalty and Easy bonus (w15, w16), the same-day update (w17 to w19) and the curve's decay (w20). Each weight must stay between fixed bounds; py-fsrs refuses weights outside them.
+FSRS-6 has 21 weights, w0 to w20. Each group of weights sets one part of the model:
 
-[Figure 9](#fig-weights) places each weight between its bounds, for the FSRS-6 defaults and for the weights the app loads. Most weights moved little. The two that moved furthest are w11 and w14, both of the update after Again: w11 rose from 1.4835 to 4.525247 and w14 from 1.6483 to 3.72068. Why the fit moved them is not analysed.
+| Weights | Set | Where on this page |
+|---|---|---|
+| w0–w3 | starting stability | Equation (2) |
+| w4, w5 | starting difficulty | Equation (2) |
+| w6, w7 | difficulty update | Equation (5) |
+| w8–w10 | gain after a pass | Equation (3) |
+| w11–w14 | stability after Again | Equation (4) |
+| w15, w16 | Hard penalty and Easy bonus | Equation (3) |
+| w17–w19 | same-day update | [elapsed days](#elapsed-days) |
+| w20 | decay: the shape of the curve | Equation (1) |
+
+Each weight must stay between fixed bounds, and py-fsrs refuses weights outside them.
+
+[Figure 9](#fig-weights) shows where each weight lies between its bounds, for the FSRS-6 defaults and for the app's weights. Measured against its allowed range, the weight furthest from its default is the same-day offset w18, from 0.0912 to 2.0. Next come w10, the larger gain at lower recall, from 0.796 to 3.5; the same-day weight w19, from 0.0658 to 0.637647; and w11, the scale of stability after Again, from 1.4835 to 5.0. Six of the 21 weights sit at a bound: w7, w10, w11, w12, w17 and w18. For w17 and w19 the cause is the simulated players' floor after Again (section 5 of the record), and w18 has no effect while w17 is 0, so its value is not a fitted result; why the fit moved the others has not been analysed yet, and the two fits of the latest refit experiment differ widely in some of them ([record, section 8](fsrs-memory-record.html#8-the-21-weights-and-what-fitting-means)).
 
 <!-- gen:fig-weights -->
 <!-- Generated by docs/topics/fsrs-memory/fsrs_memory_figures.py from ml/tempo_ml/fsrs/model.py with backend/fitted_global.csv and the FSRS-6 defaults; do not edit. -->
@@ -1789,13 +1905,14 @@ FSRS-6 has 21 weights, w0 to w20. The previous chapters used each group: the sta
 <div class="figure-scroll">
 <svg viewBox="0 0 960 480" role="img" aria-labelledby="fig-weights-title fig-weights-desc" class="network-figure fm-s fm-chart">
 <title id="fig-weights-title">The 21 weights inside their bounds</title>
-<desc id="fig-weights-desc">Each of the 21 weights drawn between its lower and upper bound, default as a hollow dot and the app&#x27;s weight as a filled dot, grouped by the part of the model it sets. The lapse weights w11 and w14 moved furthest.</desc>
+<desc id="fig-weights-desc">Each of the 21 weights drawn between its lower and upper bound, default as a hollow dot and the app&#x27;s weight as a filled dot, grouped by the part of the model it sets. w18, w10, w19 and w11 lie furthest from their defaults.</desc>
 <style>.fm-s text{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:#e6edf3}.fm-s .fmo{font-family:'IBM Plex Mono',ui-monospace,monospace}.fm-s .fb{font-weight:bold}.fm-s .fg{stroke:#2f3b4a;stroke-width:1}.fm-s .fh{stroke:#a9b4c2;stroke-width:1.4}.fm-s .fe{text-anchor:end}.fm-s .fc{text-anchor:middle}.fm-s .fk{letter-spacing:.12em}.fm-s .fs{fill:#a9b4c2}.fm-s .fd{fill:#7d8896}.fm-s .fa{fill:#39d2c0}.fm-s .fw{fill:#ffa657}.fm-s .fv{fill:#bc8cff}.fm-s .fu{fill:#79c0ff}.fm-s .fr{fill:#ff7b72}</style>
 <path d="M110 330L940 330" class="fg"/>
 <path d="M110 40L940 40" class="fg"/>
 <text x="98" y="45" font-size="15" class="fd fe">upper</text>
-<text x="98" y="335" font-size="15" class="fd fe">lower</text>
-<text x="98" y="190" font-size="15" class="fd fe">bound</text>
+<text x="98" y="62" font-size="15" class="fd fe">bound</text>
+<text x="98" y="319" font-size="15" class="fd fe">lower</text>
+<text x="98" y="335" font-size="15" class="fd fe">bound</text>
 <path d="M114 374L236 374" class="fh"/>
 <text x="175" y="393" font-size="15" class="fs fc">first stability</text>
 <path d="M265 374L322 374" class="fh"/>
@@ -1829,87 +1946,91 @@ FSRS-6 has 21 weights, w0 to w20. The previous chapters used each group: the sta
 <circle cx="192" cy="324" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="192" y="356" font-size="15" class="fd fc fmo">w2</text>
 <path d="M224 330L224 40" class="fg" stroke-dasharray="2 4"/>
+<path d="M224.1 305.9L224.1 301.9" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M224.1 295.8L221.4 301.9L226.9 301.9Z" fill="#39d2c0"/>
 <circle cx="224" cy="306" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="224" cy="302" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="224" cy="288" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="224" y="356" font-size="15" class="fd fc fmo">w3</text>
 <path d="M277 330L277 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M277.5 155.6L277.5 155.4" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M277.5 155.2L277.4 155.4L277.6 155.4Z" fill="#39d2c0"/>
+<path d="M277.5 155.6L277.5 301.7" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M277.5 310.7L281.5 301.7L273.4 301.7Z" fill="#39d2c0"/>
 <circle cx="277" cy="156" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="277" cy="163" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="277" cy="319" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="277" y="356" font-size="15" class="fd fc fmo">w4</text>
 <path d="M310 330L310 40" class="fg" stroke-dasharray="2 4"/>
+<path d="M310.1 269.6L310.1 302.2" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M310.1 311.2L314.1 302.2L306.0 302.2Z" fill="#39d2c0"/>
 <circle cx="310" cy="270" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="310" cy="275" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="310" cy="319" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="310" y="356" font-size="15" class="fd fc fmo">w5</text>
 <path d="M363 330L363 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M363.4 111.1L363.4 105.7" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M363.4 97.6L359.8 105.7L367.1 105.7Z" fill="#39d2c0"/>
 <circle cx="363" cy="111" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="363" cy="90" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="363" cy="113" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="363" y="356" font-size="15" class="fd fc fmo">w6</text>
 <path d="M396 330L396 40" class="fg" stroke-dasharray="2 4"/>
 <circle cx="396" cy="330" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <circle cx="396" cy="330" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="396" y="356" font-size="15" class="fd fc fmo">w7</text>
 <path d="M449 330L449 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M449.4 209.3L449.4 213.2" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M449.4 219.0L452.0 213.2L446.8 213.2Z" fill="#39d2c0"/>
+<path d="M449.4 209.3L449.4 307.8" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M449.4 316.8L453.5 307.8L445.4 307.8Z" fill="#39d2c0"/>
 <circle cx="449" cy="209" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="449" cy="227" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="449" cy="325" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="449" y="356" font-size="15" class="fd fc fmo">w8</text>
 <path d="M482 330L482 40" class="fg" stroke-dasharray="2 4"/>
+<path d="M482.0 269.6L482.0 283.2" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M482.0 292.2L486.1 283.2L478.0 283.2Z" fill="#39d2c0"/>
 <circle cx="482" cy="270" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="482" cy="271" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="482" cy="300" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="482" y="356" font-size="15" class="fd fc fmo">w9</text>
 <path d="M515 330L515 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M514.6 264.1L514.6 257.2" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M514.6 248.2L510.6 257.2L518.7 257.2Z" fill="#39d2c0"/>
+<path d="M514.6 264.1L514.6 57.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M514.6 48.0L510.6 57.0L518.7 57.0Z" fill="#39d2c0"/>
 <circle cx="515" cy="264" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="515" cy="240" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="515" cy="40" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="515" y="356" font-size="15" class="fd fc fmo">w10</text>
 <path d="M568 330L568 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M568.0 244.0L568.0 84.5" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M568.0 75.5L563.9 84.5L572.0 84.5Z" fill="#39d2c0"/>
+<path d="M568.0 244.0L568.0 57.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M568.0 48.0L563.9 57.0L572.0 57.0Z" fill="#39d2c0"/>
 <circle cx="568" cy="244" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="568" cy="68" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="568" cy="40" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="568" y="356" font-size="15" class="fd fc fmo">w11</text>
 <path d="M601 330L601 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M600.6 259.7L600.6 287.9" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M600.6 296.9L604.6 287.9L596.5 287.9Z" fill="#39d2c0"/>
+<path d="M600.6 259.7L600.6 313.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M600.6 322.0L604.6 313.0L596.5 313.0Z" fill="#39d2c0"/>
 <circle cx="601" cy="260" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="601" cy="305" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="601" cy="330" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="601" y="356" font-size="15" class="fd fc fmo">w12</text>
 <path d="M633 330L633 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M633.2 245.5L633.2 284.5" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M633.2 293.5L637.2 284.5L629.1 284.5Z" fill="#39d2c0"/>
+<path d="M633.2 245.5L633.2 282.8" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M633.2 291.8L637.2 282.8L629.1 282.8Z" fill="#39d2c0"/>
 <circle cx="633" cy="246" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="633" cy="302" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="633" cy="300" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="633" y="356" font-size="15" class="fd fc fmo">w13</text>
 <path d="M666 330L666 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M665.8 210.5L665.8 77.3" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M665.8 68.3L661.8 77.3L669.9 77.3Z" fill="#39d2c0"/>
+<path d="M665.8 210.5L665.8 76.1" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M665.8 67.1L661.8 76.1L669.9 76.1Z" fill="#39d2c0"/>
 <circle cx="666" cy="210" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="666" cy="60" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="666" cy="59" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="666" y="356" font-size="15" class="fd fc fmo">w14</text>
 <path d="M719 330L719 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M719.2 155.6L719.2 160.1" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M719.2 166.8L722.2 160.1L716.1 160.1Z" fill="#39d2c0"/>
+<path d="M719.2 155.6L719.2 126.2" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M719.2 117.2L715.1 126.2L723.2 126.2Z" fill="#39d2c0"/>
 <circle cx="719" cy="156" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="719" cy="175" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="719" cy="109" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="719" y="356" font-size="15" class="fd fc fmo">w15</text>
 <path d="M752 330L752 40" class="fg" stroke-dasharray="2 4"/>
 <circle cx="752" cy="279" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <circle cx="752" cy="278" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="752" y="356" font-size="15" class="fd fc fmo">w16</text>
 <path d="M805 330L805 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M805.1 251.3L805.1 258.7" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M805.1 267.7L809.2 258.7L801.1 258.7Z" fill="#39d2c0"/>
+<path d="M805.1 251.3L805.1 313.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M805.1 322.0L809.2 313.0L801.1 313.0Z" fill="#39d2c0"/>
 <circle cx="805" cy="251" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="805" cy="276" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="805" cy="330" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="805" y="356" font-size="15" class="fd fc fmo">w17</text>
 <path d="M838 330L838 40" class="fg" stroke-dasharray="2 4"/>
+<path d="M837.7 316.8L837.7 57.0" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M837.7 48.0L833.7 57.0L841.8 57.0Z" fill="#39d2c0"/>
 <circle cx="838" cy="317" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="838" cy="313" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="838" cy="40" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="838" y="356" font-size="15" class="fd fc fmo">w18</text>
 <path d="M870 330L870 40" class="fg" stroke-dasharray="2 4"/>
+<path d="M870.3 306.1L870.3 115.9" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M870.3 106.9L866.3 115.9L874.4 115.9Z" fill="#39d2c0"/>
 <circle cx="870" cy="306" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="870" cy="308" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="870" cy="99" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="870" y="356" font-size="15" class="fd fc fmo">w19</text>
 <path d="M924 330L924 40" class="fg" stroke-dasharray="2 4"/>
-<path d="M923.7 307.5L923.7 310.1" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M923.7 313.8L925.4 310.1L922.0 310.1Z" fill="#39d2c0"/>
+<path d="M923.7 307.5L923.7 310.4" stroke="#39d2c0" stroke-width="2.4" fill="none"/><path d="M923.7 314.6L925.6 310.4L921.8 310.4Z" fill="#39d2c0"/>
 <circle cx="924" cy="308" r="4.8" fill="none" stroke="#a9b4c2" stroke-width="2"/>
-<circle cx="924" cy="322" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
+<circle cx="924" cy="323" r="4.8" fill="#39d2c0" stroke="#e6edf3" stroke-width="1.5"/>
 <text x="924" y="356" font-size="15" class="fd fc fmo">w20</text>
 <circle cx="90" cy="452" r="5" fill="none" stroke="#a9b4c2" stroke-width="2"/>
 <text x="104" y="457" font-size="15" class="fs">FSRS-6 default</text>
@@ -1917,14 +2038,15 @@ FSRS-6 has 21 weights, w0 to w20. The previous chapters used each group: the sta
 <text x="284" y="457" font-size="15">weights the app loads (fitted on synthetic players)</text>
 </svg>
 </div>
-<figcaption><b>Figure 9.</b> Each weight's place between the lower and upper bound that FSRS-6 allows (bounds from <code>LOWER_BOUNDS</code> and <code>UPPER_BOUNDS</code> in <code>ml/tempo_ml/fsrs/model.py</code>). Hollow: FSRS-6 default; filled: the weights the app loads; arrows mark moves larger than 2% of the allowed range. Exact values are in the table below.</figcaption>
+<figcaption><b>Figure 9.</b> Each weight drawn between the lowest and highest value FSRS-6 allows for it. Hollow: FSRS-6 default; filled: the app's weights; an arrow marks a move of more than 2% of the allowed range. Exact values are in the table below.</figcaption>
 </figure>
 <!-- /gen:fig-weights -->
 
-**What fitting means.** For every review in a set of practice histories, FSRS can predict recall before the review from the line's earlier grades and elapsed times. The review's grade says whether the line was recalled: anything but Again. Fitting searches for the 21 weights, within their bounds, that make these predictions agree best with what happened, scored by log-loss (binary cross-entropy). How Tempo fits, which variants it compares and how well they do is the subject of [fitting FSRS weights](fsrs-training.html).
+**What fitting means.** For each review in a set of practice histories, FSRS predicts R before the review from the line's earlier grades and elapsed times. The grade then says whether the review passed: any grade but Again is a pass. For the app's weights, the fit compared that outcome with the line's pass chance, which is computed from R and the line's length. The earlier line-level fits treated R as the recall of the whole line and compared the outcome with R itself. Fitting searches for the 21 weights, within their bounds, whose predictions agree best with what happened. It scores them by log-loss (binary cross-entropy), which punishes a confident wrong prediction most ([record, section 8](fsrs-memory-record.html#8-the-21-weights-and-what-fitting-means)). [Fitting FSRS weights](fsrs-training.html) describes how Tempo fits, which variants it compares and how well they do.
 
-**Where the app's weights come from.** The file `backend/fitted_global.csv` holds one fit from the 2026-11-16 move-recall experiment (A1c-pass, seed 20261111). It was fitted on simulated players whose hidden memory itself follows FSRS-6; no weights have been fitted to or checked against real players. That fit treats the curve as the recall of one move and computes a line's pass chance from it, while the app's current scheduler still treats the curve as the recall of the whole line. The project's [move recall decisions](move-recall.html) say that these weights and a pass-chance scheduler should ship together; until then the pairing is an unresolved difference.
+**Where the app's weights come from.** Since 2026-12-12 the file `backend/fitted_global.csv` holds the refit of the 2026-12-09 experiment, attempt 1 (seed 20261111). It was fitted on simulated players graded by the rule of 2026-12-09, which the app uses. Until then the file held the A1c-pass fit of seed 20261111 from the 2026-11-16 move-recall experiment, fitted under the earlier rule; this page's numbers before 2026-12-12 came from that fit. Each simulated player has a hidden memory that itself follows FSRS-6. The simulator keeps this memory, and the fitter does not see it. No weights have been fitted to or checked against real players. Both fits read R as the recall of one move and compute a line's pass chance from it. The project's [move recall decisions](move-recall.html) say that such weights and a pass-chance scheduler ship together. Since 2026-12-07 the app's scheduler applies the 90% target to the line's pass chance, so the two match; until then it applied the target to R directly. The team agreed in its chat on 2026-12-11 and 12 to load this refit; the reasons and the caveats are in the [move recall decisions](move-recall.html).
 
+<!-- fold: detail All 21 weights -->
 <div class="scroll" role="region" aria-label="The 21 FSRS-6 weights; scroll horizontally on narrow screens" tabindex="0" data-reader-horizontal style="overflow-x:auto">
 <div style="min-width:640px">
 
@@ -1932,28 +2054,29 @@ FSRS-6 has 21 weights, w0 to w20. The previous chapters used each group: the sta
 |---|---|---|---|---|
 | w0 | starting stability after Again | 0.212 | 0.212 | 0.001–100 |
 | w1 | starting stability after Hard | 1.2931 | 1.2931 | 0.001–100 |
-| w2 | starting stability after Good | 2.3065 | 2.01454 | 0.001–100 |
-| w3 | starting stability after Easy | 8.2956 | 9.681611 | 0.001–100 |
-| w4 | starting difficulty after Again | 6.4133 | 6.175234 | 1–10 |
-| w5 | fall of starting difficulty with the grade | 0.8334 | 0.754793 | 0.001–4 |
-| w6 | difficulty step per grade | 3.0194 | 3.315901 | 0.001–4 |
-| w7 | pull toward the starting difficulty | 0.001 | 0.001 | 0.001–0.75 |
-| w8 | size of the gain after a pass | 1.8722 | 1.598997 | 0–4.5 |
-| w9 | smaller gain for stable lines | 0.1666 | 0.163431 | 0–0.8 |
-| w10 | larger gain at lower recall | 0.796 | 1.084093 | 0.001–3.5 |
-| w11 | scale of stability after Again | 1.4835 | 4.525247 | 0.001–5 |
-| w12 | difficulty effect after Again | 0.0614 | 0.022574 | 0.001–0.25 |
-| w13 | stability effect after Again | 0.2629 | 0.089338 | 0.001–0.9 |
-| w14 | recall effect after Again | 1.6483 | 3.72068 | 0–4 |
-| w15 | Hard penalty | 0.6014 | 0.535142 | 0–1 |
-| w16 | Easy bonus | 1.8729 | 1.89156 | 1–6 |
-| w17 | same-day update size | 0.5425 | 0.37429 | 0–2 |
-| w18 | same-day update offset | 0.0912 | 0.115077 | 0–2 |
-| w19 | same-day dependence on stability | 0.0658 | 0.061497 | 0–0.8 |
-| w20 | decay of the forgetting curve | 0.1542 | 0.119761 | 0.1–0.8 |
+| w2 | starting stability after Good | 2.3065 | 2.231371 | 0.001–100 |
+| w3 | starting stability after Easy | 8.2956 | 14.557158 | 0.001–100 |
+| w4 | starting difficulty after Again | 6.4133 | 1.350391 | 1–10 |
+| w5 | fall of starting difficulty with the grade | 0.8334 | 0.150116 | 0.001–4 |
+| w6 | difficulty step per grade | 3.0194 | 2.993027 | 0.001–4 |
+| w7 | pull toward the starting difficulty | 0.001 | 0.001 (lower bound) | 0.001–0.75 |
+| w8 | size of the gain after a pass | 1.8722 | 0.080296 | 0–4.5 |
+| w9 | smaller gain for stable lines | 0.1666 | 0.082268 | 0–0.8 |
+| w10 | larger gain at lower recall | 0.796 | 3.5 (upper bound) | 0.001–3.5 |
+| w11 | scale of stability after Again | 1.4835 | 5.0 (upper bound) | 0.001–5 |
+| w12 | difficulty effect after Again | 0.0614 | 0.001 (lower bound) | 0.001–0.25 |
+| w13 | stability effect after Again | 0.2629 | 0.094695 | 0.001–0.9 |
+| w14 | recall effect after Again | 1.6483 | 3.736694 | 0–4 |
+| w15 | Hard penalty | 0.6014 | 0.761342 | 0–1 |
+| w16 | Easy bonus | 1.8729 | 1.891284 | 1–6 |
+| w17 | same-day update size | 0.5425 | 0.0 (lower bound) | 0–2 |
+| w18 | same-day update offset | 0.0912 | 2.0 (upper bound) | 0–2 |
+| w19 | same-day dependence on stability | 0.0658 | 0.637647 | 0–0.8 |
+| w20 | decay of the forgetting curve | 0.1542 | 0.117834 | 0.1–0.8 |
 
 </div>
 </div>
+<!-- /fold -->
 
 The [record](fsrs-memory-record.html#9-worked-numbers) holds every formula with its file and line, the script that computes this page's figures and numbers, and the limits of what was checked.
 

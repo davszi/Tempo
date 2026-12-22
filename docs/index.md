@@ -3,23 +3,27 @@
 [Project context](PROJECT_CONTEXT.md) owns purpose, accepted decisions,
 repository orientation and run/build commands. [Task routes](../AGENTS.md)
 identify the adopted shared guides. Since the 2026-11-26 site refactor the
-site has a home page and fifteen pages in five groups; each page below has
-a canonical record in its topic folder. Reference
+site has a home page and fifteen pages; each page below has
+a canonical record in its topic folder. The sidebar groups them as Learning,
+The app, Memory and scheduling, Simulator and training, Studies,
+Lessons, Supporting and Direction. The Learning pages, which explain the
+accepted Learning design (not built yet; records in `topics/learning-*/`), and
+the Repeating proposal page are not listed below. Reference
 renders supporting records, setup, open work and dated experiment material.
 
 ## Reading order
 
 | Order | Group | Page | Canonical record and responsibility |
 |---|---|---|---|
-| 1 | Explanation and setup | [Learning and Repeating](https://davszi.github.io/Tempo/html/learning-and-repeating.html) | [App & Practice](topics/app-practice/app-practice.md): player journey, screens, board input, identity, saved lessons, HTTP contract and display semantics |
-| 2 | Explanation and setup | [The database and the catalog rebuild](https://davszi.github.io/Tempo/html/opening-catalog.html) | [Catalog & Data](topics/catalog-data/catalog-data.md): line identity, catalog decisions, all four tables, store operations, constraints and migration; [catalog rebuild proposal](open/catalog-rebuild.md) |
-| 3 | Explanation and setup | [How FSRS models memory](https://davszi.github.io/Tempo/html/fsrs-memory.html) | [FSRS memory](topics/fsrs-memory/fsrs-memory.md): stability, difficulty and recall, grade updates, the review date and the 21 weights, computed from the repository model with the shipped weights |
-| 4 | Explanation and setup | [From one move to a line](https://davszi.github.io/Tempo/html/move-recall.html) | [Move Recall Model](topics/move-recall/move-recall.md) and [Training approaches](topics/move-recall/approaches.md): FSRS recall as one move, the pass chance and its 0.9 scheduling target, the training arms and the accuracy and pass-chance targets compared with the earlier arms |
-| 5 | Explanation and setup | [Grading a review](https://davszi.github.io/Tempo/html/session-grading.html) | [Session Grading](topics/session-grading/session-grading.md): the decided grading rule (mistake limits, time bands), its rationale, test vectors, implementation targets, open items and validation plan; the earlier rule since 2026-11-26 |
-| 6 | Explanation and setup | [Synthetic players](https://davszi.github.io/Tempo/html/synthetic-clients.html) | [Synthetic Players](topics/synthetic-clients/record.md): traits, memory models, recall/retry/timing/session generation and separate demo producer |
-| 7 | Explanation and setup | [What the simulator records](https://davszi.github.io/Tempo/html/review-dataset.html) | [Review Dataset](topics/review-dataset/record.md): observable export, grading inputs, the earlier grade rule, hidden-truth boundary and future human calibration |
-| 8 | Explanation and setup | [How the app is built](https://davszi.github.io/Tempo/html/system-architecture.html) | [System Architecture](topics/system-architecture/system-architecture.md): components, process/session/transaction boundaries, due-line selection, runtime FSRS and demo |
-| 9 | Explanation and setup | [Fitting FSRS weights](https://davszi.github.io/Tempo/html/fsrs-training.html) | [FSRS Training](topics/fsrs-training/fsrs-training.md): fitting inputs/objectives, optimizer, evaluation/clock/metric contracts, artifacts, dated results and limits |
+| 1 | The app (hidden) | [Learning and Repeating](https://davszi.github.io/Tempo/html/learning-and-repeating.html) | [App & Practice](topics/app-practice/app-practice.md): player journey, screens, board input, identity, saved lessons, HTTP contract and display semantics |
+| 2 | The app | [How the app is built](https://davszi.github.io/Tempo/html/system-architecture.html) | [System Architecture](topics/system-architecture/system-architecture.md): components, process/session/transaction boundaries, due-line selection, runtime FSRS and demo |
+| 3 | The app | [The database and the catalog rebuild](https://davszi.github.io/Tempo/html/opening-catalog.html) | [Catalog & Data](topics/catalog-data/catalog-data.md): the rebuilt catalog the app reads since 2026-12-08, line identity, catalog decisions, all five tables, store operations, constraints and migration; [catalog rebuild](open/catalog-rebuild.md) and how the import tool built it |
+| 4 | Memory and scheduling | [How FSRS models memory](https://davszi.github.io/Tempo/html/fsrs-memory.html) | [FSRS memory](topics/fsrs-memory/fsrs-memory.md): stability, difficulty and recall, grade updates, the review date and the 21 weights, computed from the repository model with the shipped weights |
+| 5 | Memory and scheduling | [Per-move recall and line pass chance](https://davszi.github.io/Tempo/html/move-recall.html) | [Move Recall Model](topics/move-recall/move-recall.md) and [Training approaches](topics/move-recall/approaches.md): FSRS recall as one move, the pass chance and its 0.9 scheduling target, the training arms and the accuracy and pass-chance targets compared with the earlier arms |
+| 6 | Memory and scheduling | [Grading a review](https://davszi.github.io/Tempo/html/session-grading.html) | [Session Grading](topics/session-grading/session-grading.md): the grading rule for Repeating without hints of 2026-12-09 (one retry per move, mistake limits, time bands, pass chance), the review on the Repeating screen, its rationale, test vectors, implementation targets, open items and validation plan; the first rule of 2026-11-16 and the rule before it as history |
+| 7 | Simulator and training | [Synthetic players](https://davszi.github.io/Tempo/html/synthetic-clients.html) | [Synthetic Players](topics/synthetic-clients/record.md): traits, memory models, recall/retry/timing/session generation and separate demo producer |
+| 8 | Simulator and training | [Simulated review dataset](https://davszi.github.io/Tempo/html/review-dataset.html) | [Review Dataset](topics/review-dataset/record.md): observable export, grading inputs, the earlier grade rule, hidden-truth boundary and future human calibration |
+| 9 | Simulator and training | [Fitting FSRS weights](https://davszi.github.io/Tempo/html/fsrs-training.html) | [FSRS Training](topics/fsrs-training/fsrs-training.md): fitting inputs/objectives, optimizer, evaluation/clock/metric contracts, artifacts, dated results and limits |
 | 10 | Studies | [Fitting on multiplicative memory](https://davszi.github.io/Tempo/html/study-multiplicative-memory.html) | Experiment record [2026-11-13-fsrs-synthetic-v2](../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md) |
 | 11 | Studies | [Fitting on FSRS memory](https://davszi.github.io/Tempo/html/study-fsrs-memory.html) | Experiment record [2026-11-14-fsrs-memory](../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md) |
 | 12 | Studies | [Line-level or per-move recall](https://davszi.github.io/Tempo/html/study-move-recall.html) | Experiment record [2026-11-16-move-recall](../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md) |
@@ -66,6 +70,9 @@ inspection; a successful HTML build is not a completeness or app-acceptance test
   [Open work](open/OPEN.md) routes unresolved questions to their owners.
 - [ML setup and reproducibility](development/ml.md) owns package installation,
   CLI commands and configuration/artifact use.
+- [Development conventions](development/conventions.md) owns conventions
+  that hold across pages, such as the colour meanings of the Learning
+  figures.
 - [Multiplicative-memory study](../ml/experiments/2026-11-13-fsrs-synthetic-v2/2026-11-13-fsrs-synthetic-v2.md)
   and [FSRS-memory study](../ml/experiments/2026-11-14-fsrs-memory/2026-11-14-fsrs-memory.md)
   retain their separate historical inputs, protocols, results and reproduction.
@@ -74,7 +81,7 @@ inspection; a successful HTML build is not a completeness or app-acceptance test
   target and the training arms; [training approaches](topics/move-recall/approaches.md)
   describes the accuracy and pass-chance targets. Decided 2026-11-16; the
   simulator, training and evaluation implement it, the app's scheduler does
-  not yet. Explained on the "From one move to a line" page.
+  not yet. Explained on the "Per-move recall and line pass chance" page.
 - [Capability map](CAPABILITY_MAP.md) identifies supporting tooling.
 - [Worklog](worklog.md) records dated changes and verification, including the
   code-to-documentation audit's scope and limits.

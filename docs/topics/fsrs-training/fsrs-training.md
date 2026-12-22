@@ -318,21 +318,26 @@ Learning sessions so that w0–w3 can be learned.
 - The size of the gain depends on how far the synthetic population sits from
   the defaults.
 
-Runtime weights: since `fd3fe89` (2026-11-17) `backend/fitted_global.csv`
-holds the A1c-pass weights of seed 20261111 from the 2026-11-16 run; its 21
-values equal `parameters` in
+Runtime weights: since 2026-12-12 `backend/fitted_global.csv` holds the
+refit of the [2026-12-09 experiment](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+attempt 1 (seed 20261111, `--arm pass`, fitted on simulated players graded
+by the rule of 2026-12-09); its 21 values equal `parameters` in
+`ml/experiments/2026-12-09-retrain-revised-rule/results/refit/fsrs6_general_parameters.json`
+(compared 2026-12-12). From `fd3fe89` (2026-11-17) to 2026-12-12 it held the
+A1c-pass weights of seed 20261111 from the 2026-11-16 run, equal to
 `ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`
 (compared 2026-11-25). The app is not trained: the web app reads that
 file by default (`backend/web.py` `--weights`, `backend/hosting.py`), and
 `MLEngine.from_weights_file` (`backend/ml_engine.py`) gives its 21 values
 unchanged to a py-fsrs `Scheduler`; the terminal demo takes a file through
-`--weights`. Copying a fit into the app is a manual commit. Those weights were fitted with R as one move's
-recall, while the runtime scheduler still uses R as the line's recall; the
-[move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship)
-says the per-move weights and the scheduler change should ship together.
+`--weights`. Copying a fit into the app is a manual commit. Both sets were fitted with R as one move's
+recall, and since 2026-12-07 the runtime scheduler reads R the same way
+([move recall record, 6.1](../move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
 
-Not accepted by the team: which weights the app ships, and the pairing of
-the current per-move weights with the line-level scheduler.
+Which weights the app ships: the team agreed on 2026-12-11 and 12 to load
+the refit, on evidence from simulated players only; six of its 21 weights
+sit at a py-fsrs bound
+([move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship)).
 
 ## Historical evidence gaps
 
@@ -374,7 +379,7 @@ sources below.
 | Number on the page | Source and scope |
 |---|---|
 | 21 weights; py-fsrs 6.3.2 defaults and bounds | Fitting and state replay |
-| Current runtime weights: A1c-pass, seed 20261111, since `fd3fe89` | Limits |
+| Current runtime weights: refit of 2026-12-09, attempt 1, seed 20261111, since 2026-12-12 (A1c-pass, seed 20261111, from `fd3fe89`) | Limits |
 | Split 210 / 30 / 60 of 300 players; 100 per archetype; hold-out 60 (20 per archetype, seed 20261112); split seed 7; 20% test, 10% validation | Fitting and state replay |
 | Loss mask: at least one elapsed day, review/relearning, not the first row | Fitting and state replay |
 | Optimizer: `maxiter=2000`, `ftol=1e-12`, `gtol=1e-7`; earlier 300 iterations, finite differences | Fitting and state replay |
@@ -469,10 +474,11 @@ the first run's global fit against the hidden truth.
 
 ## Open research and implementation choices
 
-- Which weights should the demo load? Since `fd3fe89` it loads the
-  per-move A1c-pass fit of seed 20261111 with the line-level scheduler
-  (see [Limits](#limits)); the team has not accepted that pairing. B-arm
-  diagnostic weights remain excluded.
+- Which weights should the demo load? From `fd3fe89` to 2026-12-12 it
+  loaded the per-move A1c-pass fit of seed 20261111; since 2026-12-12 it
+  loads the refit of the 2026-12-09 experiment, attempt 1, by team
+  agreement, scheduled at `R*(M)` (see [Limits](#limits)). Whether these
+  weights fit people is open. B-arm diagnostic weights remain excluded.
 - Whether to rerun historical `agent_curve.py` and per-player experiments
   on the cleaned catalog remains undecided; neither A/B study required it.
   Source support for personalization is not a real-player rollout decision.

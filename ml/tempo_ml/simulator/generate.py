@@ -39,8 +39,9 @@ import numpy as np
 
 from ..catalog import DEFAULT_CATALOG_DB, OpeningLine, load_opening_lines
 from ..pass_chance import p_pass
-from .grading import CSV_COLUMNS, SessionRecord
+from .grading import CSV_COLUMNS, RETRY_CHANCE, SessionRecord
 from .practice import GenerationConfig, build_plans, simulate_client
+from .recall import ATTEMPTS_PER_MOVE
 
 GROUND_TRUTH_COLUMNS = (
     "agent_name", "archetype", "side", "line_id", "opening_name", "num_moves",
@@ -149,7 +150,8 @@ def generate(out_dir: Path, cfg: GenerationConfig, catalog_db: Path = DEFAULT_CA
         "config": asdict(cfg),
         "memory_model": {"model": "fsrs", "min_days": plans[0].client.memory_model.min_days,
                          "weight_noise": cfg.fsrs_weight_noise, "weights": "memory_weights.csv"},
-        "max_attempts_per_move": plans[0].client.max_attempts_per_move,
+        "max_attempts_per_move": ATTEMPTS_PER_MOVE,
+        "retry_chance": RETRY_CHANCE,
         "counts": {**counts, "clients": len(plans),
                    "review_status": dict(sorted(status_counts.items())),
                    "grade": {str(k): v for k, v in sorted(grade_counts.items())}},

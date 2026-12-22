@@ -1,0 +1,73 @@
+{
+ "families": 72,
+ "families_dropped": [
+  "Amar Opening",
+  "Barnes Opening",
+  "Dresden Opening",
+  "Hungarian Opening",
+  "Kádas Opening",
+  "Mexican Defense",
+  "Nimzo-Larsen Attack",
+  "Sodium Attack",
+  "Van't Kruijs Opening",
+  "Ware Opening"
+ ],
+ "learnable_before": 1889,
+ "after_trim_and_merge": 1406,
+ "outcomes": {
+  "drop: cannot reach the floor": 7,
+  "drop: joke name": 28,
+  "drop: not played enough": 96,
+  "drop: short, not played enough": 22,
+  "extend": 231,
+  "keep": 1012,
+  "merge: covered after extension": 3,
+  "merge: extension reaches another line": 7
+ },
+ "extended_using_online": 75,
+ "learnable": 1243,
+ "headings": 719,
+ "new_headings": 362,
+ "learnable_with_children": 16,
+ "median_own_moves": 6,
+ "under_floor": 0,
+ "learnable_by_own_moves": {
+  "5": 355,
+  "6": 276,
+  "7": 210,
+  "8": 139,
+  "9": 108,
+  "10": 92,
+  "11": 27,
+  "12": 16,
+  "13": 14,
+  "14": 5,
+  "18": 1
+ },
+ "routes": 450,
+ "merged_lines_without_route": 43,
+ "typical_master_games": {
+  "3": 177,
+  "4": 71,
+  "5": 124,
+  "6": 195,
+  "7": 283.5,
+  "8": 191.0,
+  "9": 81.0,
+  "10": 80,
+  "11": 45.5,
+  "12": 31
+ },
+ "typical_online_games": {
+  "3": 433893,
+  "4": 106796,
+  "5": 74197,
+  "6": 46821,
+  "7": 24590.5,
+  "8": 17743.5,
+  "9": 6777.0,
+  "10": 5091,
+  "11": 4250.5,
+  "12": 760
+ }
+}

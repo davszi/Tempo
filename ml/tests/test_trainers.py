@@ -9,6 +9,7 @@ import torch
 
 from tempo_ml.fsrs.train import Objective, fit, split_clients
 from tempo_ml.pass_chance import mistake_limit
+from tempo_ml.simulator.grading import RETRY_CHANCE
 
 CPU = torch.device("cpu")
 
@@ -89,7 +90,8 @@ def test_predict_first_step_and_padding():
 
 def simulate_cards(w_true, n, steps, rng, per_move=False):
     """Cards drawn from FSRS itself. ``per_move``: R is per move, lines of 3-14 moves are
-    graded pass (Good) when mistakes are within L(M), as in the simulator."""
+    graded pass (Good) when mistakes are within L(M) and every missed move's retry is right, as in
+    the simulator."""
     t = np.floor(rng.uniform(1, 20, (n, steps))); t[:, 0] = 0
     valid = np.ones((n, steps), bool)
     g = np.zeros((n, steps), int)
@@ -100,7 +102,8 @@ def simulate_cards(w_true, n, steps, rng, per_move=False):
     for k in range(1, steps):
         r = M.forgetting_curve(w_true, t[:, k], s)
         mistakes = rng.binomial(m, 1 - r)
-        g[:, k] = np.where(mistakes <= mistake_limit(m), 3, 1)
+        retries_right = rng.binomial(mistakes, RETRY_CHANCE)
+        g[:, k] = np.where((mistakes <= mistake_limit(m)) & (retries_right == mistakes), 3, 1)
         acc[:, k] = (m - mistakes) / m
         s, d = M.next_stability(w_true, d, s, r, g[:, k]), M.next_difficulty(w_true, d, g[:, k])
     return M.Cards(agent=np.array(["x"] * n), t=t, g=g, valid=valid, y=(g > 1).astype(float),

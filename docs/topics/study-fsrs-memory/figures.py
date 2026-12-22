@@ -187,7 +187,7 @@ def design_face(W, tall=False):
         # one tick per weight: a count of 21, not values
         for j in range(21):
             b.append(rc(x + 18 + j * 10.5, 238, 7, 30, VIO, r=2, op=0.6))
-        b.append(t(x + 18, 284, "21 weights per player", 13, DIM, "start", 400, True))
+        b.append(t(x + 18, 284, "21 weights per player", 14, DIM, "start", 400, True))
         x, w = cols[1]
         b.append(rc(x, 44, w, 250, PANEL, LINE, 1.5, 12))
         b.append(t(x + 18, 84, "each move recalled", 18, INK, "start", 600))

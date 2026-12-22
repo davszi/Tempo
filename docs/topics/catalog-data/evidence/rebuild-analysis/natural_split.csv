@@ -1,0 +1,139 @@
+family,line_id,name,own_before,own_natural,stop,master_games,natural_extension
+Alekhine Defense,1002,"Alekhine Defense: Modern Variation, Larsen-Haakert Variation",4,7,rare position,410,5.c4 Nb6 6.e6 fxe6 7.Nc3 g6
+Alekhine Defense,1003,"Alekhine Defense: Modern Variation, Schmid Variation",4,6,no main move,706,5.a4 a5 6.Bb5+ c6
+Alekhine Defense,1001,"Alekhine Defense: Modern Variation, Larsen Variation",4,12,cap,2717,5.Nxe5 c6 6.Be2 Bf5 7.O-O Nd7 8.Nf3 e6 9.c4 N5f6 10.Nc3 Bd6 11.Nh4 Bg6 12.g3 O-O
+Alekhine Defense,971,Alekhine Defense: Spielmann Gambit,3,5,rare position,559,4.d4 c5 5.f4 cxd4
+Bishop's Opening,1940,"Bishop's Opening: Vienna Hybrid, Spielmann Attack",4,5,no main move,691,4…c6 5.Nf3
+Bishop's Opening,1950,"Bishop's Opening: Boden-Kieseritzky Gambit, Lichtenhein Defense",4,5,rare position,116,4…Nxc3 5.dxc3
+Bogo-Indian Defense,3561,Bogo-Indian Defense: Wade-Smyslov Variation,4,4,no main move,3493,
+Bogo-Indian Defense,3542,Bogo-Indian Defense: Exchange Variation,4,4,no main move,1439,
+Bogo-Indian Defense,3548,Bogo-Indian Defense: Retreat Variation,4,6,no main move,288,5.Nc3 d5 6.Bf4 O-O
+Bogo-Indian Defense,3560,Bogo-Indian Defense: Vitolins Variation,4,7,no main move,2394,5.Bxb4 cxb4 6.g3 O-O 7.Bg2 d6
+Bogo-Indian Defense,3547,Bogo-Indian Defense: Nimzowitsch Variation,4,12,cap,6484,5.g3 Nc6 6.Nc3 Bxc3 7.Bxc3 Ne4 8.Rc1 O-O 9.Bg2 d6 10.d5 Nxc3 11.Rxc3 Nb8 12.dxe6 fxe6
+Caro-Kann Defense,1145,Caro-Kann Defense: Exchange Variation,4,4,no main move,503,
+Caro-Kann Defense,1129,"Caro-Kann Defense: Advance Variation, Van der Wiel Attack, Dreyev Defense",4,6,rare position,338,5.Nf3 e6 6.Be2 Nd7
+Caro-Kann Defense,1130,"Caro-Kann Defense: Advance, Short Variation",4,5,no main move,426,5.Be3 Nd7
+Caro-Kann Defense,1116,"Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line",4,5,no main move,4301,5.Qxf3 e6
+Caro-Kann Defense,1117,"Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Retreat Line",4,12,cap,555,5.exd5 cxd5 6.Bb5+ Nc6 7.g4 Bg6 8.Ne5 Rc8 9.d4 e6 10.h4 f6 11.Nxg6 hxg6 12.Qd3 Kf7
+Caro-Kann Defense,1103,Caro-Kann Defense: Hector Gambit,3,5,no main move,2823,4.Nxe4 Nf6 5.Qe2 Nxe4
+Caro-Kann Defense,1093,"Caro-Kann Defense: Accelerated Panov Attack, Pseudo-Scandinavian",4,4,no main move,252,
+Caro-Kann Defense,1091,"Caro-Kann Defense: Accelerated Panov Attack, Modern Variation",4,9,no main move,4250,5.Nc3 Nxd5 6.Nf3 Nc6 7.Bb5 e6 8.O-O Be7 9.d4 O-O
+Caro-Kann Defense,1094,"Caro-Kann Defense: Accelerated Panov Attack, Van Weersel Attack",3,9,no main move,1836,4.exd5 Nf6 5.Nc3 Nxd5 6.Nf3 Nc6 7.Bb5 e6 8.O-O Be7 9.d4 O-O
+Caro-Kann Defense,1100,Caro-Kann Defense: Endgame Variation,4,6,no main move,716,5.Kxd1 Nf6 6.Nbd2 g6
+Caro-Kann Defense,1095,Caro-Kann Defense: Apocalypse Attack,3,3,no main move,717,
+Dutch Defense,803,Dutch Defense: Classical Variation,4,8,no main move,1654,5.Nf3 c6 6.O-O Bd6 7.b3 Qe7 8.Bb2 O-O
+Dutch Defense,799,Dutch Defense: Leningrad Variation,4,6,no main move,2653,5.Nc3 O-O 6.Nf3 d6
+Dutch Defense,772,Dutch Defense: Blackburne Variation,3,3,no main move,2672,
+Dutch Defense,774,"Dutch Defense: Leningrad Variation, Carlsbad Variation",3,6,no main move,377,4.Nf3 Nf6 5.O-O O-O 6.c4 d6
+Dutch Defense,785,"Dutch Defense: Staunton Gambit, Chigorin Variation",4,4,no main move,116,
+Dutch Defense,784,"Dutch Defense: Staunton Gambit, Alekhine Variation",4,4,rare position,130,
+English Defense,501,English Defense: Perrin Variation,4,6,no main move,339,5.Ne2 Nb4 6.Nbc3 Nxd3+
+English Opening,435,"English Opening: King's English Variation, Four Knights Variation, Korchnoi Line",4,7,no main move,1230,4…d5 5.cxd5 Nxd5 6.Qc2 Be7 7.e3
+English Opening,434,"English Opening: King's English Variation, Four Knights Variation, Flexible Line",4,5,no main move,1131,4…d5 5.cxd5
+English Opening,430,"English Opening: Four Knights System, Nimzowitsch Variation",4,12,cap,2949,4…Bb4 5.d3 d6 6.a3 Bc5 7.b4 Bb6 8.Be3 Bg4 9.Be2 Bxf3 10.Bxf3 Nd4 11.Na4 Nxf3+ 12.Qxf3
+English Opening,406,"English Opening: King's English Variation, Adhiban Gambit",4,4,no main move,266,
+English Opening,414,"English Opening: King's English Variation, Two Knights Variation, Keres Variation",4,7,rare position,901,4…O-O 5.e3 Nc6 6.Nge2 d6 7.O-O
+English Opening,404,"English Opening: King's English Variation, Troger Defense",4,5,no main move,785,4…Be6 5.d3
+English Opening,388,"English Opening: Anglo-Indian Defense, Zvjaginsev-Krasenkow Attack",4,5,no main move,298,4…h6 5.Rg1
+English Opening,392,"English Opening: Anglo-Indian Defense, Flohr-Mikenas-Carls Variation, Nei Gambit",4,12,cap,804,4…Ng8 5.Nf3 Nc6 6.d4 cxd4 7.Nxd4 Nxe5 8.Ndb5 a6 9.Nd6+ Bxd6 10.Qxd6 f6 11.Be3 Ne7 12.Bb6
+English Opening,391,English Opening: Mikenas-Carls Variation,4,10,rare position,1740,4…d4 5.exf6 dxc3 6.bxc3 Qxf6 7.Nf3 e5 8.Bd3 Na6 9.O-O Bd6 10.Bc2
+English Opening,369,"English Opening: Anglo-Indian Defense, Queen's Indian Formation",4,5,no main move,3908,4…Bb7 5.O-O
+English Opening,348,English Opening: Romanishin Gambit,4,6,no main move,1134,4…b5 5.b3 Bb7 6.O-O
+English Opening,461,"English Opening: Symmetrical Variation, Anti-Benoni Variation, Spielmann Defense",4,5,no main move,396,4…Nf6 5.Nc3
+English Opening,477,"English Opening: Symmetrical Variation, Ultra-Symmetrical Variation",4,4,no main move,5891,
+English Opening,362,"English Opening: Anglo-Indian Defense, Anti-Anti-Grünfeld",4,8,no main move,9900,4…d6 5.d4 O-O 6.Be2 e5 7.O-O Nc6 8.d5
+Four Knights Game,2394,Four Knights Game: Naroditsky Variation,4,4,rare position,106,
+Four Knights Game,2432,Four Knights Game: Italian Variation,4,5,no main move,440,4…Nf6 5.d3
+French Defense,1778,"French Defense: Winawer Variation, Petrosian Variation",4,9,no main move,1120,5.a3 Bxc3+ 6.bxc3 b6 7.Qg4 f5 8.Qg3 Ba6 9.Bxa6 Nxa6
+French Defense,1763,"French Defense: McCutcheon Variation, Wolf Gambit",4,6,rare position,353,5.e5 Nfd7 6.a3 Be7
+French Defense,1709,"French Defense: Rubinstein Variation, Maric Variation",4,6,rare position,139,5.Nc3 Bb4 6.Nf3 Nf6
+French Defense,1682,"French Defense: Tarrasch Variation, Guimard Defense, Main Line",4,12,cap,2794,5.e5 Nd7 6.Be2 f6 7.exf6 Qxf6 8.Nf1 Bd6 9.Ne3 O-O 10.O-O Qg6 11.c4 Nf6 12.c5 Be7
+French Defense,1673,"French Defense: Advance Variation, Ruisdonk Gambit",4,5,no main move,152,5.Bd3 Nc6
+French Defense,1631,French Defense: Orthoschnapp Gambit,3,6,rare position,156,4.exd5 Nf6 5.Bb5+ Nbd7 6.Nc3 Be7
+French Defense,1635,French Defense: Reversed Philidor Formation,4,4,no main move,999,
+French Defense,1646,French Defense: Wing Gambit,3,7,no main move,694,4.b4 cxb4 5.a3 Nc6 6.axb4 Bxb4 7.c3 Be7
+Grünfeld Defense,3739,Grünfeld Defense: Counterthrust Variation,4,12,cap,2614,5.cxd5 Nxd5 6.e4 Nb6 7.Ne2 c5 8.d5 e6 9.O-O O-O 10.Nec3 Na6 11.a4 exd5 12.exd5 Nc4
+Indian Defense,666,"Indian Defense: Budapest Gambit Accepted, Main Line, Alekhine Variation, Abonyi Variation",4,6,rare position,233,5.f4 Nec6 6.Be3 Bb4+
+Indian Defense,661,"Indian Defense: Budapest Gambit Accepted, Fajarowicz Defense, Bonsdorf Variation",3,3,no main move,445,
+Italian Game,2452,Italian Game: Rosentreter Gambit,4,4,rare position,111,
+King's Indian Attack,252,"King's Indian Attack, with e6",4,4,no main move,7043,
+Latvian Gambit,2308,Latvian Gambit: Clam Gambit,3,4,rare position,177,4.Nc3 Nf6
+Modern Defense,1011,Modern Defense: Anti-Modern,4,5,no main move,880,5.Qf3 e6
+Modern Defense,1304,Modern Defense: Pterodactyl Variation,4,6,rare position,176,5.Be3 Nf6 6.Qd2 Nc6
+Modern Defense,189,"Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation",4,4,no main move,468,
+Modern Defense,188,"Modern Defense: Semi-Averbakh Variation, Polish Variation",4,7,rare position,285,5.dxc5 Qxc5 6.Be2 d6 7.O-O Nc6
+Modern Defense,556,Modern Defense: Kotov Variation,4,9,rare position,1816,5.Be3 e5 6.d5 Nce7 7.g4 f5 8.gxf5 gxf5 9.Qh5+ Ng6
+Nimzo-Indian Defense,3689,"Nimzo-Indian Defense: Rubinstein System, Taimanov Variation",4,6,rare position,293,5.Ne2 d5 6.a3 Be7
+Nimzowitsch Defense,875,"Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Nimzowitsch Gambit",4,5,rare position,140,5.Qd4 Ng6
+Nimzowitsch Defense,879,"Nimzowitsch Defense: Scandinavian Variation, Exchange Variation, Marshall Gambit",3,10,rare position,265,4.Nf3 Bg4 5.Be2 O-O-O 6.c4 Qf5 7.Be3 Bxf3 8.Bxf3 Nxd4 9.Bxd4 Qe6+ 10.Be2 Qe4
+Old Indian Defense,681,Old Indian Defense: Normal Variation,4,4,no main move,2083,
+Old Indian Defense,674,"Old Indian Defense: Janowski Variation, Fianchetto Variation",3,8,rare position,660,4.f3 e5 5.e4 exd4 6.Qxd4 Nc6 7.Qd2 Be6 8.b3 g6
+Petrov's Defense,2267,"Petrov's Defense: Cochrane Gambit, Bishop Check Line",4,5,rare position,181,5.d4 c5
+Petrov's Defense,2271,"Petrov's Defense: Damiano Variation, Kholmov Gambit",4,12,cap,351,5.Qxe4 d6 6.d4 dxe5 7.dxe5 Nc6 8.Nc3 Qxe5 9.Qxe5+ Nxe5 10.Nb5 Bb4+ 11.Bd2 Bxd2+ 12.Kxd2 Kd8
+Petrov's Defense,2292,"Petrov's Defense: Modern Attack, Murrey Variation",4,8,rare position,504,5.Nxe5 Nxe5 6.dxe5 Nc5 7.Bc4 d6 8.Qf3 Ne6
+Philidor Defense,2234,"Philidor Defense: Nimzowitsch Variation, Rellstab Variation",4,8,rare position,257,5.Qd5 Nc5 6.Bg5 Qd7 7.exd6 Bxd6 8.Nc3 O-O
+Philidor Defense,2219,Philidor Defense: Larsen Variation,4,9,no main move,429,5.Nc3 Bg7 6.Be3 Nf6 7.Qd2 O-O 8.O-O-O Re8 9.f3 Nc6
+Philidor Defense,2244,Philidor Defense: Steinitz Variation,3,6,no main move,359,4.d4 exd4 5.Nxd4 Nf6 6.Nc3 O-O
+Pirc Defense,1066,Pirc Defense: Bayonet Attack,4,4,no main move,861,
+Ponziani Opening,2310,Ponziani Opening: Caro Gambit,4,5,no main move,406,4…f6 5.d3
+Pterodactyl Defense,1046,"Pterodactyl Defense: Eastern, Rhamphorhynchus",4,7,rare position,203,5.Bd2 Qxc5 6.Nd5 Na6 7.Nf3 e6
+Queen's Pawn Game,2977,Queen's Pawn Game: Colle System,4,8,no main move,2348,4…c5 5.b3 Nc6 6.O-O Bd6 7.Bb2 O-O 8.Nbd2
+Queen's Pawn Game,2955,"Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan",4,6,no main move,1984,4…Bf5 5.O-O e6 6.c4
+Queen's Pawn Game,2945,"Queen's Pawn Game: Levitsky Attack, Euwe Variation, Modern Line",4,10,rare position,384,4…Qb6 5.b3 Bf5 6.e3 e6 7.Bd3 Bxd3 8.Qxd3 Nd7 9.O-O Be7 10.Bxe7
+Queen's Pawn Game,623,"Queen's Pawn Game: Veresov Attack, Classical Defense",4,4,no main move,112,
+Richter-Veresov Attack,2935,Richter-Veresov Attack: Richter Variation,4,7,rare position,230,4…Nbd7 5.Nxd5 Nxd5 6.e4 h6 7.Bh4
+Richter-Veresov Attack,2938,Richter-Veresov Attack: Veresov Variation,4,6,rare position,222,4…exf6 5.e3 c6 6.Bd3
+Richter-Veresov Attack,2937,"Richter-Veresov Attack: Two Knights System, Grünfeld Defense",4,9,rare position,877,4…g6 5.e3 Bg7 6.Bd3 O-O 7.O-O c5 8.Re1 b6 9.e4
+Robatsch Defense,551,Robatsch Defense: Rossolimo Variation,4,11,rare position,549,5.Be2 Nc6 6.Be3 e5 7.d5 Bxf3 8.Bxf3 Nd4 9.Bxd4 exd4 10.Nd2 Ne7 11.O-O O-O
+Ruy Lopez,2649,"Ruy Lopez: Schliemann Defense, Exchange Variation",4,6,rare position,197,4…dxc6 5.Nc3 Nf6 6.Qe2
+Ruy Lopez,2653,"Ruy Lopez: Schliemann Defense, Schönemann Attack",4,9,no main move,181,4…fxe4 5.Nxe5 Nxe5 6.dxe5 c6 7.Nc3 cxb5 8.Nxe4 d5 9.exd6
+Ruy Lopez,2656,"Ruy Lopez: Classical Defense, Boden Variation",4,4,no main move,913,
+Ruy Lopez,2626,"Ruy Lopez: Cozio Defense, Paulsen Variation",4,12,cap,771,4…Ng6 5.d4 exd4 6.Nxd4 Nxd4 7.Qxd4 c6 8.Be2 Qb6 9.Qd3 Be7 10.O-O O-O 11.a4 d6 12.a5
+Réti Opening,302,"Réti Opening: Anglo-Slav Variation, Gurevich System",4,7,rare position,378,4…g6 5.b3 Bg7 6.Bb2 O-O 7.Be2
+Réti Opening,317,"Réti Opening: Anglo-Slav Variation, Bogoljubow Variation",4,9,no main move,228,4…e6 5.g3 Nf6 6.Bg2 Nbd7 7.O-O h6 8.d3 Be7 9.Nbd2
+Réti Opening,276,Réti Opening: Reversed Blumenfeld Gambit,4,6,rare position,440,4…Nf6 5.b5 Qc7 6.g3
+Réti Opening,313,"Réti Opening: Anglo-Slav Variation, Bled Variation",4,10,no main move,199,4…c6 5.g3 Bg7 6.Bg2 O-O 7.O-O Bg4 8.d3 Bxf3 9.Bxf3 e6 10.Nd2
+Scandinavian Defense,946,Scandinavian Defense: Schiller-Pytel Variation,4,7,rare position,467,5.Nf3 Bg4 6.Be3 Nf6 7.h3 Bh5
+Scandinavian Defense,941,"Scandinavian Defense: Portuguese Gambit, Lusophobe Variation",4,8,rare position,143,5.f3 Bf5 6.c4 e6 7.dxe6 Bxe6 8.d5 Bf5
+Scandinavian Defense,932,"Scandinavian Defense: Modern Variation, Gipslis Variation",4,5,no main move,602,5.Be2 e6
+Scandinavian Defense,944,Scandinavian Defense: Richter Variation,4,9,no main move,1150,5.c4 Nb6 6.Nc3 Bg7 7.c5 Nd5 8.Bc4 c6 9.O-O O-O
+Scotch Game,2327,Scotch Game: Benima Defense,4,4,no main move,519,
+Semi-Slav Defense,3169,"Semi-Slav Defense: Anti-Noteboom, Stonewall Variation, Portisch Gambit",4,7,no main move,645,5.Bd3 Nf6 6.Nge2 Bd6 7.f3 O-O
+Sicilian Defense,1454,"Sicilian Defense: Modern Variations, Anti-Qxd4 Move Order Accepted",4,5,rare position,259,5.cxd6 Nc6
+Sicilian Defense,1372,Sicilian Defense: Nimzo-American Variation,4,11,rare position,170,5.Bb5 dxe4 6.Nxc6 Qxd1+ 7.Kxd1 a6 8.Ba4 Bd7 9.Nc3 Bxc6 10.Bxc6+ bxc6 11.Nxe4 e5
+Sicilian Defense,1369,Sicilian Defense: Godiva Variation,4,6,no main move,3870,5.Nb3 Nf6 6.Nc3 e6
+Sicilian Defense,1367,Sicilian Defense: Flohr Variation,4,12,cap,3241,5.Nc3 e6 6.Be3 a6 7.Qd2 Nf6 8.O-O-O Bb4 9.f3 Ne5 10.Nb3 b5 11.Qe1 Be7 12.f4 Ng6
+Sicilian Defense,1358,"Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, San Francisco Gambit",3,5,no main move,348,4.c3 a6 5.Ba4 b5
+Sicilian Defense,1408,Sicilian Defense: Kveinis Variation,4,6,no main move,854,5.Nb3 Qc7 6.Bd3 Nf6
+Sicilian Defense,1410,Sicilian Defense: Paulsen-Basman Defense,4,7,rare position,396,5.Nb3 Bb6 6.Nc3 Ne7 7.Bf4 d5
+Sicilian Defense,1342,"Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line",4,5,rare position,101,5.d4 cxd4
+Sicilian Defense,1350,"Sicilian Defense: Nimzowitsch Variation, Exchange Variation",4,5,no main move,619,5.dxc3 Nc6
+Sicilian Defense,1261,"Sicilian Defense: Smith-Morra Gambit Declined, Dubois Variation",3,10,rare position,359,4.Bxd3 Nc6 5.c4 g6 6.Nf3 Bg7 7.O-O d6 8.h3 Nf6 9.Nc3 O-O 10.Be3 Nd7
+Sicilian Defense,1290,"Sicilian Defense: Closed, Portland Attack",3,4,rare position,157,4.Be3 d6
+Sicilian Defense,1284,Sicilian Defense: Closed,4,6,no main move,696,5.Bb5 Ne7 6.exd5 exd5
+Sicilian Defense,1285,Sicilian Defense: Closed,3,5,no main move,502,4.g3 b5 5.Bg2 Bb7
+Sicilian Defense,1286,"Sicilian Defense: Closed, Carlsen Variation",4,11,rare position,845,5.Qd2 g6 6.b3 Bh6 7.f4 Nf6 8.Bb2 O-O 9.O-O-O e5 10.g3 Re8 11.Kb1 Nd4
+Sicilian Defense,1268,"Sicilian Defense: Alapin Variation, Barmen Defense",4,10,rare position,1153,5.Nf3 Bg7 6.Na3 cxd4 7.Bc4 Qe4+ 8.Be3 Nh6 9.cxd4 O-O 10.O-O Bg4
+Sicilian Defense,1274,"Sicilian Defense: Alapin Variation, Smith-Morra Declined",4,11,no main move,10140,5.Nf3 Nc6 6.cxd4 d6 7.Bc4 Nb6 8.Bb5 dxe5 9.Nxe5 Bd7 10.Nxd7 Qxd7 11.Nc3 e6
+Sicilian Defense,1228,Sicilian Defense: McDonnell Attack,3,6,rare position,351,4.Bb5 Nge7 5.O-O a6 6.Be2 d5
+Slav Defense,3062,Slav Defense: Süchting Variation,4,5,rare position,197,5.e3 Bg4
+Slav Defense,3061,Slav Defense: Schlechter Variation,4,5,no main move,1325,5.cxd5 cxd5
+Slav Defense,3046,"Slav Defense: Quiet Variation, Pin Defense",4,11,rare position,4498,5.h3 Bh5 6.Nc3 e6 7.g4 Bg6 8.Ne5 Nbd7 9.Nxg6 hxg6 10.Bd2 Bb4 11.cxd5 exd5
+Slav Defense,3036,"Slav Defense: Slav Gambit, Alekhine Attack",3,10,no main move,1414,4.e4 b5 5.a4 b4 6.Na2 Nf6 7.e5 Nd5 8.Bxc4 e6 9.Nf3 Be7 10.Bd2 a5
+Slav Defense,3038,"Slav Defense: Winawer Countergambit, Anti-Winawer Gambit",3,9,rare position,359,4.dxe5 d4 5.Ne4 Qa5+ 6.Bd2 Qxe5 7.Ng3 Nf6 8.Nf3 Qd6 9.Qc2 Be7
+Slav Defense,3035,"Slav Defense: Exchange Variation, Boor Attack",4,5,no main move,7219,5.Bf4 Nc6
+St. George Defense,901,St. George Defense: Polish Variation,4,6,no main move,207,5.O-O c5 6.c3 Nf6
+Torre Attack,649,"Torre Attack: Fianchetto Defense, Euwe Variation",4,9,no main move,6135,4…O-O 5.c3 d6 6.e4 c5 7.dxc5 dxc5 8.Bc4 Nc6 9.O-O
+Trompowsky Attack,611,Trompowsky Attack: Poisoned Pawn Variation,4,8,rare position,371,4…Qxb2 5.Bd2 Qb6 6.e4 d6 7.f4 e6 8.Rb1
+Van Geet Opening,127,Van Geet Opening: Sicilian Two Knights,4,4,no main move,214,
+Van Geet Opening,904,Van Geet Opening: Berlin Gambit,4,6,rare position,189,4…Ne5 5.Qd4 Ng6 6.Qxe4
+Vienna Game,1944,"Vienna Game: Mieses Variation, Erben Gambit",4,8,no main move,1132,4…Nxd5 5.Bg2 Nxc3 6.bxc3 Bd6 7.Nf3 O-O 8.O-O
+Zukertort Opening,553,"Zukertort Opening: Wade Defense, Chigorin Plan",4,4,no main move,240,
+King's Gambit,2112,King's Gambit Accepted: Quaade Gambit,4,4,no main move,173,
+King's Gambit,1976,"King's Gambit Declined: Classical, Hanham Variation",4,8,rare position,233,4…Nf6 5.Bc4 Nc6 6.d3 Bg4 7.Na4 Bb6 8.Nxb6
+Queen's Gambit,3223,Queen's Gambit Declined: Harrwitz Attack,4,5,no main move,197,4…Be7 5.e3
+Queen's Gambit,3099,"Queen's Gambit Accepted: Alekhine Defense, Borisenko-Furman Variation",4,6,rare position,103,4…b5 5.a4 Bb7 6.axb5
+Queen's Gambit,3015,"Queen's Gambit Declined: Chigorin Defense, Modern Gambit",4,4,no main move,538,
+Queen's Gambit,2940,"Queen's Gambit Declined: Baltic Defense, Pseudo-Slav",4,8,rare position,1195,4…c6 5.Qb3 Qb6 6.c5 Qc7 7.Bf4 Qc8 8.Nh4
+Réti Opening,306,"Réti Opening: Anglo-Slav Variation, with g3",4,10,no main move,877,4…Bg4 5.Bg2 e6 6.Bb2 Nbd7 7.O-O Bd6 8.d3 O-O 9.Nbd2 Qe7 10.a3
+French Defense,1653,"French Defense: Exchange Variation, Svenonius Variation",4,5,no main move,466,5.Bg5 Be7

@@ -53,6 +53,11 @@ A card's memory has three quantities:
 - **Retrievability** $R$: the predicted chance of recall now. It is not
   stored; it follows from $S$ and the time $t$ since the last review.
 
+What is recalled depends on the weights. The weights the app loads
+(section 8) were fitted with $R$ as the recall of one player move; a line's
+pass chance then follows from $R$ and the line's length
+([move recall record, 3.2](../move-recall/move-recall.md#32-fsrs-recall-means-one-move)).
+
 The FSRS-6 forgetting curve (`forgetting_curve`, `model.py:59-62`;
 `MLEngine.recall_after`, `ml_engine.py:176-183`; `recallNow`,
 `frontend/src/lib/memory.ts:22-26`; py-fsrs `get_card_retrievability`,
@@ -67,14 +72,14 @@ same curve shape stretched in time; $w_{20}$ (the decay) sets that shape.
 Predicted recall at multiples of $S$ (arithmetic, `figure-data.json`,
 `curve.ruler`):
 
-| $t$ | Weights the app loads ($w_{20}$ = 0.119761) | FSRS-6 defaults ($w_{20}$ = 0.1542) |
+| $t$ | Weights the app loads ($w_{20}$ = 0.117834) | FSRS-6 defaults ($w_{20}$ = 0.1542) |
 |---|---|---|
 | $S$ | 90% | 90% |
 | $2S$ | 85% | 85% |
 | $5S$ | 78% | 76% |
 | $10S$ | 72% | 69% |
 
-$F$ is 1.41 with the app's weights and 0.98 with the defaults.
+$F$ is 1.45 with the app's weights and 0.98 with the defaults.
 
 ## 4. The first review
 
@@ -91,10 +96,21 @@ grades.
 
 | First grade | $S_0$, app weights | $D_0$, app weights | $S_0$, defaults | $D_0$, defaults |
 |---|---|---|---|---|
-| Again | 0.21 d | 6.18 | 0.21 d | 6.41 |
-| Hard | 1.29 d | 5.05 | 1.29 d | 5.11 |
-| Good | 2.01 d | 2.65 | 2.31 d | 2.12 |
-| Easy | 9.68 d | 1.00 (clamped from −2.45) | 8.30 d | 1.00 (clamped from −4.77) |
+| Again | 0.21 d | 1.35 | 0.21 d | 6.41 |
+| Hard | 1.29 d | 1.19 | 1.29 d | 5.11 |
+| Good | 2.23 d | 1.00 | 2.31 d | 2.12 |
+| Easy | 14.56 d | 1.00 (clamped from 0.78) | 8.30 d | 1.00 (clamped from −4.77) |
+
+With the app's weights ($w_4$ = 1.350391, $w_5$ = 0.150116) every first grade
+starts difficulty between 1 and 1.35: Good gives 1.0002, just above the
+minimum, and Easy gives 0.78, which the clamp raises to the minimum 1. A
+line first graded Good or Easy therefore starts at the lowest difficulty
+FSRS allows, and only later Hard or Again reviews raise it (5.5). The
+FSRS-6 defaults spread the four grades from 6.41 to 1. The two fits of the
+2026-12-09 experiment disagree on these two weights ($w_4$ 1.35 and 1.00,
+$w_5$ 0.150 and 0.001;
+[record, result 5](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md#results)),
+so the simulated histories do not pin the starting difficulty down.
 
 In the app, finishing Learning creates an empty py-fsrs card due at 04:00 on
 the player's next local day and sets no memory (`MLEngine.initial_schedule`,
@@ -143,6 +159,7 @@ $$S' = \min\!\left(w_{11}\,D^{-w_{12}}\left((S+1)^{w_{13}} - 1\right)e^{w_{14}(1
 
 The new stability after Again grows with the old stability and with lower
 recall at the review; the second term keeps it below the old stability.
+With the app's $w_{17}$ = 0 the second term is the old stability itself.
 Both stability updates are clamped below at 0.001 days
 (`next_stability`, `model.py:99-101`).
 
@@ -153,17 +170,25 @@ Both stability updates are clamped below at 0.001 days
 
 $$S' = S\cdot e^{w_{17}(G - 3 + w_{18})}\,S^{-w_{19}},$$
 
-where the multiplier is at least 1 for Hard, Good and Easy. For the Good
-first review of section 9.6 ($S$ = 2.01 days), a same-day review gives
-0.95 days after Again, 2.01 after Hard or Good and 2.93 after Easy
-(`figure-data.json`, `elapsed.short_term_new_S`).
+where the multiplier is at least 1 for Hard, Good and Easy. With the app's
+$w_{17}$ = 0 the grade drops out and the multiplier is $S^{-w_{19}}$, below 1
+for any $S$ above 1 day: Again shrinks stability, and Hard, Good and Easy are
+held at the multiplier 1 and keep it. For the Good first review of section
+9.6 ($S$ = 2.23 days), a same-day review gives 1.34 days after Again and
+2.23 after Hard, Good or Easy (`figure-data.json`,
+`elapsed.short_term_new_S`).
 
 ### 5.4 The simulator's lapse floor
 
 Tempo's synthetic players add one rule that FSRS-6 does not have: after
 Again, stability is set to min(old $S$, max(1 day, updated $S$))
 (`FSRSMemory.update`, `ml/tempo_ml/simulator/memory/fsrs.py:69-80`). The app
-and the fitter do not apply this floor.
+and the fitter do not apply this floor. The fit imitates it with
+$w_{17}$ = 0 and $w_{19}$ = 0.637647: a same-day update then gives
+$S^{1 - w_{19}}$ after Again, at least 1 day when $S$ was above 1 day, and
+raises any $S$ below 1 day toward 1 day (5.3). With the floor added to the
+fitted model, $w_{17}$ comes back to about 0.53 and $w_{19}$ goes to about 0
+([move recall record, section 7.5](../move-recall/move-recall.md#75-same-day-reviews-and-w17--0)).
 
 ### 5.5 Difficulty update
 
@@ -184,8 +209,11 @@ The app's scheduler is `fsrs.Scheduler(parameters=weights,
 learning_steps=(), relearning_steps=())` (`ml_engine.py:89`). Everything
 else keeps py-fsrs 6.3.2 defaults (`scheduler.py:164-188`):
 `desired_retention` = 0.9, `maximum_interval` = 36500 days,
-`enable_fuzzing` = True. `MLEngine.target_recall` returns
-`desired_retention` (lines 167–169).
+`enable_fuzzing` = True. Since 2026-12-07 each review is scheduled by a copy
+of that scheduler whose `desired_retention` is `R*(M)` for the review's
+player moves `M` (`MLEngine.scheduler_for`), so the 0.9 target applies to
+the line's pass chance, not to `R`
+([move recall record, section 6.1](../move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)).
 
 With no learning or relearning steps, every review, including the first and
 an Again, schedules the next one from the new stability
@@ -209,7 +237,9 @@ crossing, not the exact crossing.
 
 The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
 decided on 2026-11-16 that a line should instead be due when its pass
-chance falls to 0.9; that scheduler is not implemented.
+chance falls to 0.9. Until 2026-12-07 the app applied the 0.9 target to $R$
+directly, and with the weights it loads $R$ is the recall of one move, so the
+due date did not depend on the line's length; since then it uses `R*(M)`.
 
 ## 7. Elapsed time: whole and fractional days
 
@@ -225,16 +255,18 @@ chance falls to 0.9; that scheduler is not implemented.
   for the first 24 hours after every review. The browser recomputes the same
   curve every minute (`recallNow`, `frontend/src/lib/memory.ts:22-26`;
   [App & practice](../app-practice/app-practice.md#memory-displays-and-limits)).
-  At whole days the two agree.
+  At whole days the two agree. Since 2026-12-07 the screens show the line's
+  pass chance, which the browser computes from this per-move recall; the
+  recall values below are that per-move recall.
 - **Fitting (whole days).** `load_cards` floors the exported elapsed time by
   default (`clock="app"`, `model.py:222`), as the app's scheduler counts it,
   and only reviews at least one whole day after the previous one count
   toward the loss (`model.py:226`).
 
-Example after a Good first review with the app's weights ($S$ = 2.01 days,
-`figure-data.json`, `elapsed`): after 0.5 days the app shows 96.5% and after
-0.99 days 93.9%, while py-fsrs counts 0 days and uses 100%; after 1.5 days
-the app shows 91.8% and py-fsrs uses one day, 93.8%.
+Example after a Good first review with the app's weights ($S$ = 2.23 days,
+`figure-data.json`, `elapsed`): after 0.5 days the app shows 96.7% and after
+0.99 days 94.3%, while py-fsrs counts 0 days and uses 100%; after 1.5 days
+the app shows 92.3% and py-fsrs uses one day, 94.3%.
 
 ## 8. The 21 weights and what fitting means
 
@@ -248,55 +280,72 @@ would change (`ml_engine.py:90-91`).
 |---|---|---|---|---|
 | w0 | starting stability after Again | 0.212 | 0.212 | 0.001–100 |
 | w1 | starting stability after Hard | 1.2931 | 1.2931 | 0.001–100 |
-| w2 | starting stability after Good | 2.3065 | 2.01454 | 0.001–100 |
-| w3 | starting stability after Easy | 8.2956 | 9.681611 | 0.001–100 |
-| w4 | starting difficulty after Again | 6.4133 | 6.175234 | 1–10 |
-| w5 | fall of starting difficulty with grade | 0.8334 | 0.754793 | 0.001–4 |
-| w6 | difficulty step per grade | 3.0194 | 3.315901 | 0.001–4 |
-| w7 | mean reversion of difficulty | 0.001 | 0.001 | 0.001–0.75 |
-| w8 | size of the gain after a pass | 1.8722 | 1.598997 | 0–4.5 |
-| w9 | smaller gain for stable cards | 0.1666 | 0.163431 | 0–0.8 |
-| w10 | larger gain at lower recall | 0.796 | 1.084093 | 0.001–3.5 |
-| w11 | scale of stability after Again | 1.4835 | 4.525247 | 0.001–5 |
-| w12 | difficulty exponent after Again | 0.0614 | 0.022574 | 0.001–0.25 |
-| w13 | stability exponent after Again | 0.2629 | 0.089338 | 0.001–0.9 |
-| w14 | recall effect after Again | 1.6483 | 3.72068 | 0–4 |
-| w15 | Hard penalty | 0.6014 | 0.535142 | 0–1 |
-| w16 | Easy bonus | 1.8729 | 1.89156 | 1–6 |
-| w17 | same-day update size | 0.5425 | 0.37429 | 0–2 |
-| w18 | same-day update offset | 0.0912 | 0.115077 | 0–2 |
-| w19 | same-day dependence on stability | 0.0658 | 0.061497 | 0–0.8 |
-| w20 | decay of the forgetting curve | 0.1542 | 0.119761 | 0.1–0.8 |
+| w2 | starting stability after Good | 2.3065 | 2.231371 | 0.001–100 |
+| w3 | starting stability after Easy | 8.2956 | 14.557158 | 0.001–100 |
+| w4 | starting difficulty after Again | 6.4133 | 1.350391 | 1–10 |
+| w5 | fall of starting difficulty with grade | 0.8334 | 0.150116 | 0.001–4 |
+| w6 | difficulty step per grade | 3.0194 | 2.993027 | 0.001–4 |
+| w7 | mean reversion of difficulty | 0.001 | 0.001 (lower bound) | 0.001–0.75 |
+| w8 | size of the gain after a pass | 1.8722 | 0.080296 | 0–4.5 |
+| w9 | smaller gain for stable cards | 0.1666 | 0.082268 | 0–0.8 |
+| w10 | larger gain at lower recall | 0.796 | 3.5 (upper bound) | 0.001–3.5 |
+| w11 | scale of stability after Again | 1.4835 | 5.0 (upper bound) | 0.001–5 |
+| w12 | difficulty exponent after Again | 0.0614 | 0.001 (lower bound) | 0.001–0.25 |
+| w13 | stability exponent after Again | 0.2629 | 0.094695 | 0.001–0.9 |
+| w14 | recall effect after Again | 1.6483 | 3.736694 | 0–4 |
+| w15 | Hard penalty | 0.6014 | 0.761342 | 0–1 |
+| w16 | Easy bonus | 1.8729 | 1.891284 | 1–6 |
+| w17 | same-day update size | 0.5425 | 0.0 (lower bound) | 0–2 |
+| w18 | same-day update offset | 0.0912 | 2.0 (upper bound) | 0–2 |
+| w19 | same-day dependence on stability | 0.0658 | 0.637647 | 0–0.8 |
+| w20 | decay of the forgetting curve | 0.1542 | 0.117834 | 0.1–0.8 |
 
 Defaults: `DEFAULT_PARAMETERS`, `model.py:42-46`, equal to py-fsrs 6.3.2
 `DEFAULT_PARAMETERS` (`scheduler.py:31-53`). App weights:
-`backend/fitted_global.csv`, identical to
-`ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`
-(commit `fd3fe89`).
+`backend/fitted_global.csv`, since 2026-12-12 identical in all 21 values to
+`ml/experiments/2026-12-09-retrain-revised-rule/results/refit/fsrs6_general_parameters.json`.
+From `fd3fe89` (2026-11-17) to 2026-12-12 the file held
+`ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`;
+the numbers of this record before 2026-12-12 were computed with that fit
+(worklog, 2026-12-12).
 
-Measured as a fraction of each weight's allowed range, the fit moved w11
-(+0.61) and w14 (+0.52), both of the forget update, further than any other
-weight; the next largest moves are w13 (−0.19) and w12 (−0.16)
-(`figure-data.json`, `weight_position`). Why the fit moved them is not
-analysed.
+Six of the 21 app weights sit at a bound: w7, w12 and w17 at the lower one,
+w10, w11 and w18 at the upper one (the A1c-pass fit had only w7 there).
+Measured as a fraction of each weight's allowed range, w18 (+0.95), w10
+(+0.77), w19 (+0.71) and w11 (+0.70) lie furthest from their defaults; next come w4 (−0.56) and w14 (+0.52)
+(`figure-data.json`, `weight_position`). For w17 and w19 the cause is
+the simulator's lapse floor (5.4). w18 has no effect while w17 = 0, since
+it enters only through $w_{17}(G - 3 + w_{18})$ and $w_{17} w_{18}$, so its
+value 2.0 is not a fitted result. Why the fit moved the others is not
+analysed. The two fits of the 2026-12-09 experiment differ widely in w4,
+w5, w17 and w18
+([record, result 5](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md#results)),
+so the simulated histories do not pin these weights down.
 
 **What fitting means.** Before each review that counts toward the loss, the
-model predicts recall from the card's earlier grades and elapsed times;
-the review's outcome says whether the line was recalled (grade above Again).
-Fitting chooses the 21 weights, within their bounds, that make these
-predictions match the outcomes best, measured by binary cross-entropy
-(`ml/tempo_ml/fsrs/train.py:101-110`). The arms, the optimizer and the
+model predicts $R$ from the card's earlier grades and elapsed times; the
+review's outcome says whether the line passed (grade above Again). In the
+line-level arms the prediction compared with the outcome is $R$ itself; in
+the per-move arms, the app's weights among them, it is the line's pass chance
+computed from $R$ and the line's length, or, in the accuracy arm, $R$ against
+the share of correct moves. Fitting chooses the 21 weights, within their
+bounds, that make these predictions match the outcomes best, measured by
+binary cross-entropy (`Objective.loss`, `ml/tempo_ml/fsrs/train.py`). The arms, the optimizer and the
 results belong to [FSRS training](../fsrs-training/fsrs-training.md#fitting-and-state-replay).
 
-**Scope of the app's weights.** They are the A1c-pass fit of seed 20261111
-from the 2026-11-16 move-recall experiment, on synthetic players only. That
-arm fits recall of one move, and its predictions pass through the pass
-chance of a line; the app's scheduler still uses the curve as recall of the
-whole line. The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
+**Scope of the app's weights.** Since 2026-12-12 they are the refit of the
+2026-12-09 experiment, attempt 1 (seed 20261111): the per-move pass arm
+(`--arm pass`) fitted on synthetic players graded by the rule of 2026-12-09,
+which the app uses. From `fd3fe89` (2026-11-17) to 2026-12-12 they were the
+A1c-pass fit of seed 20261111 from the 2026-11-16 move-recall experiment,
+fitted under the earlier rule. Both arms fit recall of one move, and their
+predictions pass through the pass chance of a line; since 2026-12-07 the
+app's scheduler applies the 0.9 target to that pass chance, through `R*(M)`
+(section 6). The [move recall record](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)
 states that per-move weights and the pass-chance scheduler must ship
-together; [project context](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences)
-lists this pairing as an unresolved difference. Nothing here shows that
-these weights describe real players.
+together; why this refit ships and on what evidence is in
+[its section 7.4](../move-recall/move-recall.md#74-which-weights-ship).
+Nothing here shows that these weights describe real players.
 
 ## 9. Worked numbers
 
@@ -306,8 +355,11 @@ All figures and numbers on the page are computed by
 (and, where stated, `DEFAULT_PARAMETERS`). It writes the page's inline
 SVG and [`figure-data.json`](figure-data.json), asserts the values stated
 below, and checks the sequence of 9.4 against py-fsrs's `Scheduler` with
-fuzzing off (agreement within 1e-9). Reproduce from the repository root with
-an environment that has numpy, pandas and py-fsrs 6.3.2:
+fuzzing off (agreement within 1e-9). `figure-data.json` does not store the
+installed py-fsrs version, so a py-fsrs release that leaves the sequence
+unchanged does not make it stale; the script prints the version it checked
+with. Reproduce from the repository root with an environment that has numpy,
+pandas and py-fsrs 6.x:
 
 ```sh
 .build/app-env/bin/python docs/topics/fsrs-memory/fsrs_memory_figures.py          # write
@@ -333,14 +385,14 @@ A card with $S$ = 10 days and $D$ = 5, app weights
 
 | Recall at the review | Hard: $S'/S$ | Good: $S'/S$ | Easy: $S'/S$ | Again: $S'$ |
 |---|---|---|---|---|
-| 95% | ×1.61 | ×2.14 | ×3.15 | 1.26 d |
-| 90% | ×2.25 | ×3.33 | ×5.41 | 1.51 d |
-| 80% | ×3.64 | ×5.93 | ×10.33 | 2.19 d |
-| 70% | ×5.19 | ×8.83 | ×15.81 | 3.18 d |
-| 50% | ×8.85 | ×15.66 | ×28.73 | 6.70 d |
+| 95% | ×1.78 | ×2.03 | ×2.95 | 1.53 d |
+| 90% | ×2.72 | ×3.25 | ×5.26 | 1.85 d |
+| 80% | ×5.15 | ×6.45 | ×11.31 | 2.69 d |
+| 70% | ×8.61 | ×10.99 | ×19.90 | 3.90 d |
+| 50% | ×20.47 | ×26.58 | ×49.38 | 8.24 d |
 
-The Good factor at 90% recall and $D$ = 5 is ×4.04 at $S$ = 2 days, ×3.33 at
-10 days and ×2.79 at 50 days (`growth.good_090_by_S`).
+The Good factor at 90% recall and $D$ = 5 is ×3.57 at $S$ = 2 days, ×3.25 at
+10 days and ×2.97 at 50 days (`growth.good_090_by_S`).
 
 ### 9.4 Difficulty
 
@@ -349,20 +401,20 @@ Six reviews with the same grade from $D$ = 5, app weights
 
 | Grade | after 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
-| Again | 8.67 | 9.64 | 9.89 | 9.96 | 9.98 | 9.98 |
-| Hard | 6.83 | 7.99 | 8.72 | 9.18 | 9.47 | 9.65 |
-| Good | 4.99 | 4.99 | 4.98 | 4.97 | 4.96 | 4.96 |
-| Easy | 3.15 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Again | 8.32 | 9.43 | 9.80 | 9.92 | 9.97 | 9.98 |
+| Hard | 6.66 | 7.76 | 8.50 | 8.99 | 9.32 | 9.54 |
+| Good | 5.00 | 4.99 | 4.99 | 4.98 | 4.98 | 4.97 |
+| Easy | 3.33 | 1.12 | 1.00 | 1.00 | 1.00 | 1.00 |
 
 Good growth factor at 90% recall and $S$ = 10 days by difficulty
-(`difficulty.good_growth_by_D`): ×4.89, 4.50, 4.11, 3.72, 3.33, 2.94, 2.56,
-2.17, 1.78, 1.39 for $D$ = 1 to 10.
+(`difficulty.good_growth_by_D`): ×4.76, 4.38, 4.01, 3.63, 3.25, 2.88, 2.50,
+2.13, 1.75, 1.38 for $D$ = 1 to 10.
 
 ### 9.5 Review date
 
-After the second review of 9.6, $S$ = 10.47 days. Recall reaches 90% at
-10.47 days; py-fsrs rounds to 10 days; with fuzzing the due day is drawn from
-days 8 to 12, where predicted recall is 91.6% and 89.1%
+After the second review of 9.6, $S$ = 10.97 days. Recall reaches 90% at
+10.97 days; py-fsrs rounds to 11 days; with fuzzing the due day is drawn from
+days 9 to 13, where predicted recall is 91.2% and 88.9%
 (`review_date`).
 
 ### 9.6 One line through six reviews
@@ -372,16 +424,17 @@ fuzzing off, app weights, whole-day clock (`sequence.steps`):
 
 | Day | Grade | Recall before | $S$ after | $D$ after | Next interval |
 |---|---|---|---|---|---|
-| 0 | Good | (first review) | 2.01 d | 2.65 | 2 d |
-| 2 | Good | 90.05% | 10.47 d | 2.65 | 10 d |
-| 12 | Good | 90.29% | 43.22 d | 2.64 | 43 d |
-| 55 | Again | 90.03% | 2.58 d | 8.05 | 3 d |
-| 58 | Good | 89.04% | 6.66 d | 8.04 | 7 d |
-| 65 | Good | 89.68% | 15.12 d | 8.03 | 15 d |
+| 0 | Good | (first review) | 2.23 d | 1.00 | 2 d |
+| 2 | Good | 90.67% | 10.97 d | 1.00 | 11 d |
+| 13 | Good | 89.98% | 51.96 d | 1.00 | 52 d |
+| 65 | Again | 89.99% | 3.32 d | 6.98 | 3 d |
+| 68 | Good | 90.62% | 8.40 d | 6.97 | 8 d |
+| 76 | Good | 90.31% | 20.84 d | 6.97 | 21 d |
 
-Before the lapse each on-time Good review multiplies stability by about 5.2
-and 4.1; after it, with $D$ near 8, by 2.58 and 2.27. Recall before a review
-is near but not exactly 90% because intervals are whole days.
+Before the lapse, with $D$ at the minimum 1, each on-time Good review
+multiplies stability by about 4.9 and 4.7; after it, with $D$ near 7, by 2.53
+and 2.48. Recall before a review is near but not exactly 90% because
+intervals are whole days.
 
 ### 9.7 Whole and fractional days
 
@@ -398,7 +451,9 @@ Section 7 example; same-day values in 5.3.
   the installed py-fsrs 6.3.2.
 - Executed: `fsrs_memory_figures.py`, which evaluates the formulas and
   replays the 9.6 sequence through py-fsrs 6.3.2. No simulator, training or
-  app run.
+  app run. On 2026-12-09 the same replay agreed within 1e-9 with py-fsrs
+  6.3.3, the version then installed in the system Python; the line numbers
+  above were not reread for 6.3.3.
 - Not checked: the deployed app's installed py-fsrs version (the requirement
   allows any 6.x); fuzzed due dates of real cards; whether any of these
   curves describes real players.

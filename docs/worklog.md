@@ -2,6 +2,844 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-16 Revert the default batch walk to basic depth-first search without master counts
+
+At the owner's direction, reverted the 2026-12-09 `"Most-played first"` master-count sorting in the default batching suggesting algorithm back to basic pre-order depth-first search in catalog order after the main line, leaving the optional 5%-threshold popularity setting unchanged:
+
+- Updated `backend/opening_walk.py` (`family_walk`), regenerated `backend/opening_walk.json` (72 openings, 1,243 lines), and updated the walk assertions in `backend/tests/test_learning_batches.py`.
+- Updated [Batching record](topics/learning-redesign/learning-redesign.md) (sections 6, 10, and 12), `docs/topics/learning-redesign/learning_figures.py`, [Batching](topics/learning-redesign/index.md), [Studying a batch](topics/learning-study/index.md), and [Your repertoire](topics/learning-repertoire/index.md) figures.
+
+Checks: `python -m backend.opening_walk`, `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas). `backend/tests/test_learning_batches.py` was not run locally because `.venv` lacks `python-chess`. Commit hash assigned by the landing commit.
+
+## 2026-12-16 Revise Learning pages, soften 4-day and one-move limits, and merge popularity into Batching
+
+At the owner's direction, revised the Learning documentation records and pages:
+
+- **Softened two constraints to strong recommendations:** updated `STUDY_WINDOW_DAYS` (4 days) in [Studying a batch](topics/learning-study/learning-study.md#3-schedule), [When to start more](topics/learning-more/learning-more.md#7-starting-values) and [Learning overview](topics/learning-why/learning-why.md#3-the-loop) so the 4-day study window is strongly recommended rather than a hard constraint; updated one own move per position (R2) in [An opening is a tree](topics/learning-opening-tree/learning-opening-tree.md#3-rule-1-one-own-move-per-position) and [Batching](topics/learning-redesign/learning-redesign.md#3-rules-every-batch-follows) so the batching algorithm suggests one move per position while players remain free to learn additional moves in the same position with a warning.
+- **Restructured Batching and merged Popularity:** split `docs/topics/learning-redesign/index.md` into grouped chapters (`Main suggesting algorithm`, `Optional setting: ordering by popularity`, `Comparison and open items`), moved `How popularity is measured` into the optional setting group (removing `learning-popularity.html` from `docs/site/site.toml` and retiring `docs/topics/learning-popularity/index.md` while keeping [learning-popularity.md](topics/learning-popularity/learning-popularity.md)), restored the illustrative Caro-Kann 5%-threshold tree diagram (`8811526`) with its CSS, removed the `#main-line` slide and `#fig-count` diagram from Batching, and shortened all Batching slide titles.
+- **Trimmed overlap and shortened titles across Learning pages:** removed repeated `<dl class="lx-terms">` term boxes from every Learning page except `learning-why/index.md`, removed the duplicate `#relearn` slide from `learning-repertoire/index.md` (linking to `repeating-relearn.html`), removed the `#position` slide from `learning-opening-tree/index.md`, and shortened slide headings on `learning-why`, `learning-opening-tree` and `learning-repertoire`.
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas compiled). Commit hash assigned by the landing commit.
+
+## 2026-12-14 Make the Repeating design official in five records with checked pages
+
+The project member accepted Repeating in the team's name ("Accepted, like
+Learning"), from a teammate's description of 2026-12-10, now kept as
+[evidence](topics/repeating-redesign/evidence/repeating-mode-explained.txt).
+The `repeating-mode-spec.md` it names was not available, so the description,
+the plan and the Session Grading record are the sources ("Use the .txt and
+the repo"). Five new records, one per topic as the project member asked ("5
+topics"), hold R18 to R23 and two new requirements: the
+[overview](topics/repeating-redesign/repeating-redesign.md),
+[One review](topics/repeating-review/repeating-review.md),
+[Reviewing an opening](topics/repeating-session/repeating-session.md),
+[A line you keep forgetting](topics/repeating-relearn/repeating-relearn.md) and
+[The calendar](topics/repeating-calendar/repeating-calendar.md). The new requirements are R28, the line's name hidden during
+a review, and R29, a calendar with a forgetting date at `FORGET_PASS` 0.6,
+a starting value. Decided the same day:
+
+- inside an opening the lowest pass chance comes first, replacing R20's walk
+  order ("Lowest pass chance first");
+- ties between lines go to the batch's walk order ("Batch's walk order");
+- ties between openings go to the lowest pass chance among their due lines
+  ("Lowest pass chance among its due lines").
+
+The worked example
+([overview, section 10](topics/repeating-redesign/repeating-redesign.md#10-worked-example))
+continues the Repertoire example for days 19 to 21. Each review is graded by
+the app's `grade_details` and scheduled by `schedule_review` with the shipped
+weights. 1008 starts at move 5 after 1005. 2851, at 89.0%, is reviewed before
+2854, at 89.8%, and a mistake at its move 9 makes 2854 start at move 9.
+Forgetting dates come 61 to 199 days after the review dates. Three
+alternative reviews of 2851 show that a same-day pass keeps its due day 33,
+an early pass on day 27 makes it due on day 41 and one on day 33 on day 49.
+Each record has a page with a slide face on every chapter, 18 chapters in
+all: `repeating-redesign.html` ("How does Repeating mode work?"),
+`repeating-review.html`, `repeating-session.html`, `repeating-relearn.html`
+and `repeating-calendar.html`, with 16 figures drawn and asserted by
+`learning_figures.py`; the grade table is checked cell by cell against the
+grading function and the mistake-limit counts against the catalog. The plan, the
+Learning overview, the open-work index, the home page link and the colour
+table follow. Steps 2 to 4 of the plan's confirmation list (project context,
+App & Practice record, first-review timing) are not done.
+
+## 2026-12-14 Rerun the Learning examples with the shipped refit weights
+
+`d64931c` shipped the per-move weights refitted on 2026-12-09, so the two
+Learning examples that run the app's `MLEngine` were rerun with them, as the
+project member asked before pushing. The memory example
+([Learning overview record, section 7](topics/learning-why/learning-why.md#7-memory-example))
+now has 10 reviews in 60 days, at 70%, 88% and 93% before reviews 2 to 4 and
+89.2% to 90.4% after; reviewed once, the line falls to 46% after 3 days and
+9% after 30. In the repertoire example
+([Repertoire record, section 10](topics/learning-repertoire/learning-repertoire.md#10-worked-example))
+the pass chances today are 90, 90, 96, 20, 92 and 91%; the cards (2 due,
+1 to relearn, Ruy Lopez next review tomorrow) are unchanged. The figure
+script's asserts, both records and the Why and Repertoire pages follow; the
+note that the weights predict too low is replaced by one that they are not
+yet checked against real reviews.
+
+Checked: `learning_figures.py --check`, `docsite.py build --draft`,
+`lint --strict --draft`, `--check-reader`, and `docsite.py check` on the
+committed state.
+
+## 2026-12-13 Find why the refit has w17 = 0
+
+probed why the shipped refit has w17 = 0 (Krunal's report: a line reviewed again the same day stays due the next day) → the simulator's lapse floor, which FSRS-6 and the fitter lack, decisive: with the floor in the fitted model w17 comes back to about 0.53 and the loss falls, time not recorded.
+
+No change was decided; the shipped weights remain. The choice between the
+simulator's floor and a floor in the fitted model is open before the next
+refit. Recorded in the
+[move recall record, section 7.5](topics/move-recall/move-recall.md#75-same-day-reviews-and-w17--0),
+with pointers from the
+[FSRS memory record, sections 5.4 and 8](topics/fsrs-memory/fsrs-memory.md#54-the-simulators-lapse-floor),
+its page, the move-recall page and the open-work list. Evidence:
+`docs/topics/move-recall/evidence/2026-12-13-same-day-weights/` (script and
+output; the training data matched its dataset manifest). Checked:
+`docsite.py check`; an independent review of the documentation diff.
+Commit hash assigned by its landing commit.
+
+## 2026-12-12 Document the switch to the refit weights of 2026-12-09
+
+Since Krunal's `d64931c` (2026-12-12), `backend/fitted_global.csv` holds the refit of the
+[2026-12-09 experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+attempt 1 (seed 20261111): its 21 values equal `parameters` in
+`results/refit/fsrs6_general_parameters.json` (largest difference 0). From
+`fd3fe89` (2026-11-17) until `d64931c` it held the per-move A1c-pass fit
+of seed 20261111 from the 2026-11-16 move-recall experiment.
+
+Why: the refit was fitted under the grading rule of 2026-12-09, which the
+app uses, the A1c-pass fit under the earlier rule. In the
+[review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results)
+(results 5 and 6) it changed total reviews by −2.2% to +2.6% across the six
+worlds, lowered readiness by about half a point and under-predicted the
+pass chance less (+4.6 to +5.9 points against +6.1 to +7.9, seed
+20261121). Decision state: on 2026-12-11 and 12 the ML owner proposed the
+refit in the team chat; Krunal agreed and asked which refit; the ML owner
+answered the first (seed 20261111); Krunal replaced the file in `d64931c`,
+which changed only that file. Caveats: simulated players only, exploratory; 6 of the 21 weights
+sit at a py-fsrs bound (w7, w10, w11, w12, w17, w18; the A1c-pass fit had
+only w7 there); with w4 = 1.350391 and w5 = 0.150116 a first review graded
+Good or Easy starts difficulty at the minimum 1.
+
+Documentation: the FSRS memory figures and worked numbers were regenerated
+from the new weights (`fsrs_memory_figures.py`; its asserted values, axis
+ranges and the captions it now builds from the data changed), and the FSRS
+memory record and page now say that difficulty starts at its floor after
+Good or Easy, that w17 = 0 removes the grade from the same-day update, and
+which weights moved furthest. The move-recall record's section 7.4 records
+the decision, its reasons and caveats; the project context, README, session
+grading, system architecture, direction, FSRS training, first-review timing
+and capability map records, and the pages that explain them, state the
+switch as a dated change. Intervals computed with the old decay
+`w20 = 0.119761` (session grading 3.8 and 8.6, move recall 3.3) stay as
+dated design arithmetic, now labelled with that decay, beside the refit's
+2.88, 1.67 and 0.95 days from the refit record; no evidence script output
+was changed.
+
+Checked: `docsite.py check` (5 steps); `pytest` in `ml` (118 passed) and
+on `backend` (98 passed); `fsrs_memory_figures.py --check` and the other
+page generators current; browser checks of the eight changed pages at 1600
+and 390 px. Commit hash assigned by its landing commit.
+
+## 2026-12-11 Run the review-load experiment
+
+[The review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md#results)
+ran from `52fc869` on the owner's laptop in 26 min 40 s (attempt 2; attempt
+1 was stopped after a minute to try the cluster, which did not answer from
+outside the university network). In the simulation a lower target saves
+reviews only on lines under about a month old and costs more on older ones:
+over a year, target 0.8 needs 11.8% and 14.8% more reviews than shipped
+(two seeds) and lowers readiness by 4.5 and 4.6 points; one more allowed
+mistake on lines of 13 or more moves changes almost nothing, since those
+lines carry about 4% of the reviews; the refit weights change the load by
+−2.2% to +2.6% and cost about half a point of readiness; the app predicts
+too low a pass chance for every archetype, the diligent most. The findings
+are exploratory. The 1.5 GB of daily data stays outside Git on the owner's
+laptop, by the owner's choice; it is rebuilt from the pin in about 27
+minutes and checked against the manifest.
+
+Checked: `sha256sum -c` on the manifest (240 files OK); 118 tests passed
+in the run; every figure inspected; the record's numbers against
+`results/tables.md`; `docsite.py check`. Commit hash assigned by its
+landing commit.
+
+## 2026-12-10 Plan the review-load experiment and run players under the app's scheduler
+
+[The review-load experiment](../ml/experiments/2026-12-10-review-load/2026-12-10-review-load.md)
+asks how many reviews the app's scheduler asks of a player over 360 days,
+and what a target of 0.85 or 0.8, one more allowed mistake on lines of 13
+or more moves, or the 2026-12-09 refit weights save and cost in readiness,
+in worlds where the true retry chance is 0.3, 0.5 or 0.7 while the app
+assumes 0.5, with and without a daily budget, and with a session time new
+each day or fixed per player. A new practice policy,
+`tempo_ml/simulator/app_load.py`, runs the synthetic players under the
+app's own `MLEngine`, loaded from `backend/ml_engine.py`, and writes daily
+load, overdue lines, readiness and the pass chance the app predicted. The
+players' retry chance and mistake limit become settings with the old values
+as defaults; under a changed limit their hidden memory still updates with
+the shipped-limit grade. The record, config, run, summary and probe scripts
+are in the experiment's folder; nothing has run yet. The ML guide and the
+synthetic-clients record ("App-scheduler policy") describe the module; the
+capability map lists it, kept in the package by the owner's decision of
+2026-12-10.
+
+Two independent reviews shaped the design. A probe showed that the app's
+scheduler meets its target where it can: reviews under a day after their
+due time whose target interval had been at least 1.5 days fail 9.0% of the
+time, near the 10% the target allows. Most others come back later than the
+target asks, because py-fsrs schedules whole days of at least one and
+because a player's next session may start earlier in the day than the line
+fell due; reviews under a day late with a shorter target interval failed
+27.1%, and reviews a day or more late 28.5%. The second review ran an
+earlier version in full and found that which days are measured decides
+whether a target of 0.8 saves or costs reviews; the measures now cover the
+whole run, 30-day blocks and each player against the shipped arm, the
+horizon is 360 days, and the record says these changes came after seeing a
+run, so its findings will be exploratory. A third review, which ran the
+whole experiment, found that py-fsrs's interval fuzz was shared by all
+players in turn, so an arm that could not affect a player still changed its
+reviews by several percent; each player now has its own fuzz stream. It
+also found that one horizon still sets the sign of a target's saving, so
+the record adds reviews and readiness by the age of a line, and that the
+refit weights were fitted on seed 20261111's players, so the refit is read
+from seed 20261121. A fourth review of those fixes found that the pairing test
+could not detect the shared fuzz, and that the measures decision 1 rests on
+were not compared player by player; both are fixed, and a full-scale run in
+a scratch folder (120 runs, about 26 minutes) completed with every figure
+readable and the unaffected players identical across arms.
+
+Checked: the ML suite (118 passed), including a test that the policy's due
+dates equal `MLEngine`'s own and fail when the target differs; the
+2026-12-09 datasets regenerate byte-identical with the defaults; a test
+that an arm unable to change a player leaves that player's days identical;
+a dry run of the whole pipeline on a reduced config, its seven figures
+inspected;
+`docsite.py check`. Commit hash assigned by its landing commit.
+
+## 2026-12-10 Make the Learning design official: records, main lines and seven pages
+
+The project member (Git author Priyaaaanshu) asked on 2026-12-09 to make
+Learning official: "now we have to make it official", to bring every
+Learning page in line with the kit's rules and to make it accurate and easy
+to understand. Asked what official means, they chose to follow the kit:
+the design is an **accepted future specification, not implemented**
+([From open work to subject knowledge](../.docs-kit/rules/documentation.md#from-open-work-to-subject-knowledge)).
+Repeating stays a proposal.
+
+- **Audit.** Three read-only reviews of the seven pages against the kit's
+  page, figure and record rules, the plan, the rebuilt catalog and the
+  Repeating rule of 2026-12-09 found about 55 problems: the dropped side
+  choice still shown, "next batch already prepared" against R9, catalog
+  counts from before the rebuild, a wrong pass-chance definition, invented
+  percentages and sample numbers, wrong chess labels, undefined terms and
+  mechanisms without a figure.
+- **Records.** Each Learning topic gains its record
+  (`docs/topics/learning-*/<topic>.md`) holding the accepted rules with their
+  R-numbers, status, decisions and open items; the pages drop
+  `page_only = "proposal under discussion"` and explain their records. The
+  plan keeps open items, Repeating and the work table, with pointers for the
+  moved requirements; the handoff and `OPEN.md` follow.
+- **Main lines.** The member chose "Book, then masters": the book main line
+  where public references agree and the catalog has it, else the rival book
+  line masters play most, else the line masters play most.
+  [`evidence/main-lines/`](topics/learning-redesign/evidence/main-lines/main-lines.md)
+  computes it for all 72 families: book 19, rival 17, masters 36 (sources:
+  English Wikipedia and Lichess opening names; no access to MCO, NCO or ECO;
+  missing masters counts fetched from the public explorer without a token).
+- **Decisions on 2026-12-09 and 2026-12-10**, each in its record with the
+  member's words: remove the other-side chapter and state the limit; computed
+  real numbers in mockups; a forced relearn is recorded, resets the fail count,
+  pauses reviews until done, and plans the next review like a newly studied
+  line; "position" is the board; teach joining branches (Caro-Kann 3.Nc3 dxe4
+  4.Nxe4) and review them as their own lines; the walk takes the opponent
+  reply masters play most first; study session 1 shows the right move after a
+  mistake; cards order relearn, reviews, study; a session takes lines in the
+  batch's walk order. The title "When you can start more" is kept.
+- **Pages.** All seven rewritten from their records: terms on the first
+  slide, one sentence that the app does not work this way yet, figures before
+  prose, catalog line numbers off the pages, examples redrawn from the rebuilt
+  catalog with generator asserts, the memory curve and the repertoire mockups
+  computed with the app's `MLEngine`
+  ([`learning-why/evidence/`](topics/learning-why/evidence/memory_example.py),
+  [`learning-repertoire/evidence/`](topics/learning-repertoire/evidence/repertoire_example.py)),
+  mockups tagged "Design · not in the app yet". New
+  [development conventions](development/conventions.md) hold the figure
+  colour table. The sidebar group is now "Learning"; unused `lx-*` CSS is
+  removed.
+
+Checked on 2026-12-10: `learning_figures.py --check`, `docsite.py build
+--project . --draft`, `lint --project . --strict --draft` (0 warnings) and
+`--check-reader`. The page agents report capturing every chapter of their
+pages at 1440 px and 390 px and looking at them; the coordinating agent looked
+at four captures itself (Why, Batching and Repertoire at 1440 px, Repertoire
+at 390 px). Pass chances use the shipped weights, which the 2026-12-09 refit
+found predict too low. Not committed.
+
+## 2026-12-09 Record the second refit run and the checks across seeds
+
+Attempt 2 of
+[the refit experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
+(seeds 20261121 and 20261122) ran from `4a8d258` in 6 min 26 s and repeats
+attempt 1: the shipped weights again predict too low a pass chance, most on
+the longest lines (13 or more moves: 0.247 against 0.367 observed on test
+players), and the refit closes 0.911 of the gap against 0.836. Pooled over
+both attempts, per-client log-loss falls by 0.0116 (95 % interval −0.0133
+to −0.0098, test) and 0.0105 (hold-out). Each refit scores the same on the
+other attempt's players (within 0.0006), but several parameters differ
+widely between the two fits or sit at a bound: the simulated histories do
+not pin them down. The record gains results 4 and 5, the attempt, the
+checks with their commands, the running total and an updated next step.
+
+Checked: `sha256sum -c` on the second manifest (10 files OK); every number
+in results 4 and 5 against the result files; the record's links by script;
+`docsite.py check`. Commit hash assigned by its landing commit.
+
+## 2026-12-09 Record the first refit run and prepare a second data seed
+
+Attempt 1 of
+[the refit experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
+ran from `3ed5326` in 5 min 19 s on a local CPU. On simulated players graded
+by the revised rule, the shipped weights predict too low a pass chance,
+from 1.4 points at 5 moves to 12.5 points at 13 or more (test players); the
+refit tracks the observed rate at every length, closes 0.906 of the gap to
+the perfect predictor against 0.827, and lowers per-client log-loss by
+0.0115 (95 % interval −0.0140 to −0.0089; the same on hold-out players).
+Intervals at a given stability barely change (`w20` 0.1198 against
+0.1178). The results, tables and dataset manifest are tracked; the record
+gains its results, attempt, running total, limits and next step.
+
+To see whether this repeats, `run.sh` and `tables.py` take a data seed, and
+`config-20261121.json` with its hold-out file add a second population
+(seeds 20261121 and 20261122, the 2026-11-16 pair). Without a seed both
+scripts behave as before; `tables.py` reproduced attempt 1's tables
+unchanged.
+
+Checked: `bash -n run.sh`; the manifest with `sha256sum -c` (10 files
+OK); the record's links by script; `docsite.py check`. Commit hash assigned
+by its landing commit.
+
+## 2026-12-09 Plan the refit of the per-move weights under the revised rule
+
+After the owner of the grading revision agreed in the team chat that the ML
+owner refits the weights, set up
+[the refit experiment](../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md)
+by the convention for new experiments: its record (question, decision,
+arms, measures, planned figures, budget, stopping, known limits),
+`config.json` and `config-holdout.json` (the settings of
+`ml/configs/fsrs-memory.json` and its hold-out file, a deliberate
+exception to the single config file), `run.sh`, which refuses an
+uncommitted tree or a commit not on `origin/main`, calls only `tempo_ml`
+modules and writes `dataset_MANIFEST.txt`, and
+`tables.py` for pass rate by length and intervals. One population, the
+shipped A1c-pass weights against a refit with `--arm pass`, local CPU,
+at most 3 hours. A probe on uncommitted code (30 players, one fit in 34 s)
+sized the run and checked `tables.py`; it is not a result. Section 6.10 of
+the session grading record links the experiment.
+
+Checked: the record's links and anchors by script; `bash -n run.sh`; the
+manifest step on the probe data; an independent read-only review, whose
+findings were fixed; `docsite.py check`. Not run yet. Commit hash
+assigned by its landing commit.
+
+## 2026-12-09 Read only learnable lines into the simulator
+
+Since the switch to the rebuilt catalog on 2026-12-08,
+`ml/tempo_ml/catalog.py` read every row of `opening_lines`, so simulated
+players could practise the 719 heading rows (`learnable = 0`, 364 of them
+with 8 plies or fewer) that the app never schedules. No dataset had been
+generated on the rebuilt catalog, so no result used them.
+`test_backend_catalog_loads` had failed on this (`assert 1 >= 4`, a
+one-ply heading), which the 2026-12-09 entry "Simulate and evaluate by the
+revised rule" took for an outdated test. `load_opening_lines` now reads only
+rows with `learnable = 1` when the table has that column; a catalog without
+it, such as `backend/catalog_data/source_catalog.sqlite` that experiments
+before 2026-12-08 read, is still read in full (2,719 lines), so their
+reproduction commands are unchanged. Two tests cover both cases. The
+synthetic-client record and the ML guide state it.
+
+Checked: `python -m pytest -q` from `ml/` in `.build/app-env` (torch
+2.15.0, numpy 2.5.4, py-fsrs 6.3.2): 101 passed, including
+`test_backend_catalog_loads`; the rebuilt catalog loads 1,243 lines of 9
+plies or more. Commit hash assigned by its landing commit.
+
+## 2026-12-09 Date the move-recall study page's claims about the rule and the app
+
+After the catalog rebuild (2026-12-08) and the revised grading rule
+(2026-12-09), the move-recall study page still presented the rule of
+2026-11-16 and older states as current. A keyword check found the
+`R*(M)` row and a "still open" display sentence; an independent read-only
+review of the whole page then found the rest. Changes, all on the study
+page:
+
+- "The decided rule" is defined once as the rule of 2026-11-16, which the
+  study used; its limits, the slide scope, the captions of Figures 4 and 6
+  and the binomial pass chance are dated to it, and the setup says "the
+  catalog of that time, 2,719 lines" instead of "the current catalog".
+- The `R*(M)` row reads "the app from 2026-12-07 to 2026-12-09"; "How the
+  app schedules now" adds the revised limits, the one retry (a second miss
+  is Again, retry chance 0.5, unmeasured), `R*(M)` of 0.96 to 0.99
+  ([session grading record, section 3.8](topics/session-grading/session-grading.md#38-pass-chance-and-scheduling)),
+  that stored due dates are not recomputed, and the displayed pass chance,
+  which moved out of "What is still open".
+- The 3-to-14-move example of the old scheduler and the by-length lead
+  are in the past tense and dated to the 2026-11-16 limits.
+- The last chapter says the app has shown the pass chance since
+  2026-12-07 (it said "still open") and that the study did not simulate
+  the revised rule's new limits and retry.
+- A1 is "how the app's weights were fitted until fd3fe89 (2026-11-17)",
+  not "the app's training path"; the clustering limit is dated to the
+  2026-11-16 limits; the step-back review is recorded as run on 2026-11-26
+  (worklog entry of that date), not as pending.
+
+Not changed here, outside the owner's scope or left for later: the same
+stale step-back line in the direction record, its "rebuild of 2026-12-07"
+(the catalog record says 2026-12-08), section "11.7" cited for the retry
+chance in the app-practice record and `backend/ml_engine.py`, and "the
+app's current training path" in the move recall record.
+
+Checked: `docsite.py build`, `lint --strict`, `build --check-reader`; the
+changed chapters at 1600 px and 390 px. Commit hash assigned by its
+landing commit.
+
+## 2026-12-09 Fix the Learning and FSRS memory figure checks
+
+The two generator checks left failing by the entry below pass again.
+
+- Learning proposal: `learning_figures.py` checks the Alekhine lines 982–996
+  in the catalog before the 2026-12-08 rebuild,
+  `backend/catalog_data/source_catalog.sqlite`, where every asserted move
+  still holds. The rebuilt catalog has no line 995 (the Hunt), and lines 985,
+  986, 990 and 996 end earlier, so following it would change the tree, the
+  Ilyin-Zhenevsky count and the boards. The figures are unchanged; the
+  captions on the Opening tree, Batching and Studying pages and the Learning
+  handoff name the catalog before the rebuild as their source. The Studying
+  page's Figures 4 and 6 now cite line 993, whose moves they show, instead of
+  line 982.
+- FSRS memory: `figure-data.json` no longer stores the installed py-fsrs
+  version, so its check does not go stale on a py-fsrs release; the script
+  prints the version instead. The record says so and that the replay agreed
+  within 1e-9 with py-fsrs 6.3.3 on 2026-12-09; its line numbers still refer
+  to 6.3.2.
+
+Checks on 2026-12-09: `--check` of both generators passes; docsite build,
+`--check`, `--check-reader` and `lint --strict` clean.
+
+## 2026-12-09 Rewrite the pages for Repeating without hints
+
+The records and pages that explained the hints or the limits of 2026-11-16
+as current now describe the rule of 2026-12-09: no hints, one unaided retry
+per move, mistake limits 1 up to 8 moves and 2 from 9, and a pass chance
+that counts a missed move only with a right retry (chance 0.5).
+
+- Session grading: `page.tmpl` rewritten as one tab of nine chapters
+  (rule, review, mistake limits, time, grades, Good with mistakes, pass
+  chance, first rule, next); `page_figures.py` draws Figures 1–9 and the
+  slide faces; the proposal tab and its CSS were removed with the owner's
+  approval; the record's page ledger follows.
+- Move recall: record section 3.3 holds a current table (learnable lines,
+  `R*(M)` 0.9599 to 0.9883) beside the historical one, and sections 1, 2,
+  3.2, 4, 5, 6.1 and 9 are labelled; `approaches.md` notes the revised
+  `p_pass` (6-move example 0.709); `draw_figures.py` reads the current table
+  and redraws its four figures; the page's chapters on why, meaning and
+  target follow.
+- Learning and Repeating: the chapter on the open difference now covers line
+  choice only, with Figure 3 showing a wrong move now and before 2026-12-09.
+  App & Practice record links section 4.1.
+- Direction: page and record name line choice as the one open Repeating
+  decision and the rebuilt catalog's counts; section 5 is labelled
+  historical, and `build_page.py` reads its table instead of rerunning
+  `evidence/pass_chance_at_due.py`, which fails on the current tree since the
+  catalog rebuild of 2026-12-07.
+- Repeating proposal, synthetic players (page and record), home page,
+  project context and the reading index follow the rule.
+
+`synthetic-clients/figures.py` failed on import since the simulator change
+of 2026-12-09 (`DEFAULT_MAX_ATTEMPTS_PER_MOVE` was gone and
+`calculate_session_grade` takes the line length); it now checks the worked
+session against the retry chance and redraws Figure 4.
+
+Checks on 2026-12-09: docsite build, `--check`, `--check-reader` and
+`lint --strict` clean; `--check` of the session-grading, move-recall,
+app-practice, direction, synthetic-clients, catalog, system-architecture,
+weight-space and study generators pass; the backend unittest (98 tests) and
+`npm test` pass. Not fixed here: `learning-redesign/learning_figures.py`
+fails on a line ID the catalog rebuild removed, and
+`fsrs-memory/fsrs_memory_figures.py --check` reports its data stale only
+because the installed py-fsrs is 6.3.3, not the recorded 6.3.2.
+
+With the owner's approval the same day, the finished handoff of the Session
+Grading record (section 11.10) was deleted; section 11 keeps its heading and
+the map of former section numbers, and Git history keeps the handoff at
+`6dd53f8`.
+
+## 2026-12-09 Review without hints in the app
+
+Steps 4 and 5 of the
+[accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+built from the [handoff](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented).
+The owner first chose its three open points in chat, each time the
+recommended option: corrections on every response that ends a review, a
+practice replay only from the result screen, and `review/abandon` kept for
+leaving with a new `review/give-up`
+([App & Practice record](topics/app-practice/app-practice.md#review-replays-and-leaving)).
+
+`backend/practice_controller.py` now holds the review rule: `submit_move`
+keeps each move's wrong attempts, never returns the expected move, and ends
+the review as Again on a second miss or when the mistakes exceed the limit;
+`give_up_review`, `replay_review` and `abandon_review` serve "I don't
+remember", the practice replay and leaving (Again with a pending miss,
+discarded otherwise). Every ending response carries `corrections`. A replay
+writes its completion with no grade and changes no schedule; review history
+and route turns skip such rows. `MLController.grade_review` grades without
+scheduling. In the browser, `LessonPage.tsx` drops the hints and the relearn
+prompt, adds the I don't remember button, the corrections and Play it again
+as practice on the result card, and leaves a running review on Back and when
+the page goes away; `grading.ts` explains each end reason, and the Repeating
+page's introduction states the rule. The terminal demo stops at an
+over-limit end. Part-way lines are not built (they need W2); sections 3 to 5
+of the Session Grading record and the pages that explain the hints are not
+yet rewritten. The App & Practice, Session Grading and system-architecture
+records, the project context, the redesign plan's W4 row and `OPEN.md`
+state it.
+
+Checked: `python -m unittest discover -s backend/tests -t .` in
+`.build/app-env` (98 tests, 12 new in `test_review_flow.py`); `npm run
+typecheck`, `npm test` (20 pass) and `npm run build`; the terminal demo on
+copies of the demo database graded Easy, Good, Hard and Again. In the
+browser (Vite dev server on a scratch copy of the database) a double miss,
+an over-limit end, I don't remember, a finished review with one miss
+(Hard), a practice replay that left the history at one Again, and leaving
+with a pending miss (saved Again) each showed as described. That check
+found that React's development double mount left the review at once; the
+fix keeps the mounted flag in a ref.
+
+## 2026-12-09 Hand off the review flow and the Repeating screen
+
+The owner asked whether an agent in a new chat would have the context for
+steps 4 and 5, then asked to write the handoff into the record. The
+Session Grading record gains
+[section 11.10](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented):
+the deliverable and completion condition, why both steps land together,
+what exists already, three choices left for the owner (the corrections
+contract, what counts as a replay in the same session, the leaving
+endpoint), what is out of scope, the records and pages to update, and the
+conditions found on this machine. `OPEN.md` routes to it. No code changed.
+
+Checked: docs build with `--check` and `--check-reader`, and `lint
+--strict`.
+
+## 2026-12-09 Simulate and evaluate by the revised rule
+
+Step 3 of the [accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+started on the owner's "Start step 3". `ml/tempo_ml/simulator/grading.py`
+holds `RETRY_CHANCE = 0.5` and the limits 1 (up to 8 moves) and 2 (from 9);
+`calculate_session_grade` takes the line's `num_moves` and a `double_miss`
+flag. `play_move` makes one retry, right with `RETRY_CHANCE`, instead of up
+to five attempts each right with `R`; a simulated review ends at a second
+miss or over the limit, and its `accuracy` is taken over the moves played
+(the agent's reading; the accuracy arm's weight for such reviews is open).
+The manifest keeps `max_attempts_per_move` (now 2) and adds
+`retry_chance`. `pass_chance.py` multiplies its coefficients by `r₂^k`
+with `MAX_LIMIT = 2`, so training's pass arm, the generator's hidden
+`p_pass` and the days metric match the app's scheduler again. No data was
+generated and no weights were fitted, as the owner asked. The Session
+Grading, move-recall, synthetic-client and review-dataset records, the
+project context, `OPEN.md` and the redesign plan state it.
+
+The tests' pass-chance reference now plays a line move by move, checked
+against enumeration of every outcome on lines of up to 9 moves; a 3^M
+enumeration on 14-move lines did not finish.
+
+Checked: `python -m pytest -q` from `ml/` gave 97 passed and 2 failed in
+251 s. `test_backend_catalog_loads` fails on `HEAD` as well (it expects at
+least four White moves per line; the rebuilt catalog has shorter
+headings). `test_pyfsrs_trainer_writes_the_shared_trainers_keys` asserts
+py-fsrs 6.3.2 and the environment has 6.3.3. Docs build with `--check` and
+`--check-reader`, and `lint --strict`, pass. The backend is unchanged.
+Environment: `.build/app-env` was created for the ML tests from the global
+Python 3.13 (CPU torch 2.14.0, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1)
+with pytest 9.2.0 and py-fsrs's optimizer extra added; its py-fsrs 6.3.3
+is not the 6.3.2 that `ml/pyproject.toml` pins.
+
+## 2026-12-09 Grade and schedule in the backend by the revised rule
+
+Step 2 of the [accepted revision](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+started on the owner's "Start step 2". `backend/ml_engine.py`:
+`mistake_limit` is 1 up to 8 moves and 2 from 9; `RETRY_CHANCE = 0.5`;
+`p_pass` counts a missed move only with a right retry;
+`grade_details(attempts, moves, gave_up=False)` takes the line's `M`
+instead of counting played moves, grades a second wrong attempt on one
+move or giving up as Again, and returns `ended` (`finished`,
+`double_miss`, `gave_up` or `over_limit`). Asked which pass target to use,
+the owner answered "0.9 (unchanged)", shown that this makes intervals about
+4 to 18 times shorter. `POST /api/repertoire` sends `retry_chance`, and
+the browser's `passChance` uses it, so the shown pass chance matches the
+scheduler. The review flow, the Repeating screen (hints stay), the
+simulator and `ml/tempo_ml/pass_chance.py` are unchanged; the app's
+`p_pass` and the evaluation's now differ. The Session Grading,
+move-recall and App & Practice records, the project context, `OPEN.md` and
+the redesign plan state it. The pages that explain the grading rule and
+the app's pass chance still show the earlier limits and are rewritten when
+the revision is complete.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (86 tests;
+the section 11.8 vectors and new tests for the line's `M`, the double miss
+and giving up); `npm run typecheck` and `npm test` (19 pass); the terminal
+demo on a copy of the demo database graded Easy, Good, Hard and Again as
+asked; docs build with `--check` and `--check-reader`, and `lint
+--strict`. No browser session was run.
+
+## 2026-12-09 Record the grading rule for Repeating without hints
+
+The owner settled the Repeating grading proposal of 2026-12-07 in chat and
+asked to build it ahead of the team's confirmation of the Learning and
+Repeating redesign ("go ahead, start with step 1"), without retraining
+("don't run training experiment"). The Session Grading record gains
+[section 11](topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented),
+an accepted future specification: no hints, one unaided retry per move,
+Again on a second miss or an "I don't remember" button, an immediate end
+over the limit, corrections after the review, limits 1 (up to 8 moves) and
+2 (9 or more), part-way lines, same-line replays as practice, a pass chance
+with retry chance `r₂ = 0.5`, and 15 test vectors. Its status paragraph
+points there. `TARGET_PASS` is left open: under the new pass chance a 0.9
+target would shorten intervals about 4 to 18 times (design arithmetic in
+section 11.7). The redesign plan's R20–R22 and W4, its status line and
+`OPEN.md` point to the section. The App & Practice record's unresolved
+Repeating behaviour notes that hints are answered and line selection stays
+open, and the What comes next page says the same. No code changed; the
+session grading page still explains the implemented rule and is rewritten
+when the revision lands.
+
+Measured: learnable lines by player moves in `backend/tempo_demo.sqlite`
+(read-only query, section 11.3). Checked: the test vectors with a scratch
+script of the section's procedure (not kept); docs build with `--check` and
+`--check-reader`, and `lint --strict`, all passing. Not checked:
+`docs/topics/direction/build_page.py` fails on `HEAD` as well, because
+`evidence/pass_chance_at_due.py` asserts the line counts of the catalog
+before the rebuild; its one changed sentence was edited in both
+`index.md.tmpl` and `index.md`, and the generator's `--check` was not run.
+
+## 2026-12-09 Bring the database page up to the rebuilt catalog
+
+The owner asked to change the database pages to match the current
+database. `opening-catalog.html` still described the catalog before the
+rebuild as today's and the rebuild as not built. Its first group of
+chapters now describes `backend/tempo_demo.sqlite`: 72 families, 1,962
+lines (1,243 learnable, 719 headings), 450 routes and empty practice
+tables; five tables, parents by position, the stored `learnable` flag and
+identity by family and moves. Line 996 replaces the merged line 995 as the
+session-side example, the Alekhine tree under line 982 is drawn from the
+rebuilt catalog, and a new identity figure shows 982 keeping its ID while
+the Hunt Variation became its route. The practice-rows figure keeps the
+rows from before the rebuild, labelled so. The rebuild chapters now speak
+of the rebuild as done.
+
+The Catalog & Data record gains [catalog shape after the rebuild](topics/catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08)
+(a read-only query, no rerun) and, in decision 6, how the tool reuses
+heading IDs; its open questions and page-source sections are updated.
+`catalog_figures.py` reads both databases, checks both SHA-256 values and
+the recorded numbers, and converts moves with the `chess` package, so it
+now runs with the application interpreter.
+
+Checked: `python docs/topics/catalog-data/catalog_figures.py --check`;
+docs build with `--check` and `--check-reader`, and `lint --strict`, all
+passing; the redrawn figures viewed in a browser at 1600 px. The docs
+`check` command with the backend tests was not run; no backend code changed.
+
+## 2026-12-08 The owner accepts the route-turn readings
+
+The owner answered "Accept all three" on the agent's three readings of the
+route-turn decision. The proposal records them as accepted (sections 5, 7
+and 8) and `OPEN.md` no longer routes an open choice. No code changed.
+
+## 2026-12-08 Play stored routes in turn in Repeating
+
+The owner asked: "make Repeating play the stored routes". `review_orders`
+in `backend/practice_controller.py` lists a line's own moves and its case-1
+routes from `opening_line_routes`; a Repeating review plays order `k` modulo
+their number, where `k` counts the player's completed Repeating reviews of
+the line (owner's decisions of 2026-12-07 and 2026-12-08). Routes are
+played only from the family's side. The session response gains `route`, and
+the review-complete card names it. On the rebuilt catalog 33 learnable lines
+get 36 more orders. Three readings of the decision are the agent's and wait
+for the owner: routes stored on headings on a line's path count, case 1 is
+checked at the position where the route joins the line, and duplicate
+orders and other-side reviews play once or the line's own moves
+([proposal, section 5](open/catalog-rebuild.md#5-proposed-schema-additions)).
+The proposal, Catalog & Data record and page, App & Practice contract,
+`OPEN.md` and the project context state it.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (80 tests, 5
+new in `test_route_turns.py`); `npm run typecheck` and `npm test` (19
+pass); in a browser on a copy of the demo database, a seeded Pterodactyl
+Variation Accepted review opened with 1.e4 g6 2.d4 Bg7 3.Nf3, Geller's
+order, finished Good and the card named Geller's System, with no failed
+request during the review.
+
+## 2026-12-08 Switch the app to the rebuilt catalog
+
+The owner asked to switch the app to the new catalog, "backing up first",
+and chose to leave Repeating's route turns for the next step. The database
+before the switch (SHA-256 `5eb848f1...`) was copied outside the repository
+and is kept in it as `backend/catalog_data/source_catalog.sqlite`, the
+import tool's default source; the analysis and the database page's figures
+read it. `backend/tempo_demo.sqlite` now holds the tool's catalog: 72
+families, 1,962 lines, 1,243 learnable, 450 routes, empty practice tables
+(CR15); SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`.
+`backend/store.py` gains the rebuilt schema (`position`, both game counts,
+`learnable`, moves unique per family, `opening_line_routes`), takes
+learnability from the `learnable` column, upgrades an older catalog in place
+without losing data, and `add_line` links only the line it adds. The tool
+writes with the store's schema, `hosting.py` copies the new columns and the
+routes into a new hosted database, and the heading refusal now says the line
+is a heading. The Catalog & Data record (status, decisions 6 to 9, schema,
+implementation, storage), the proposal, `OPEN.md`, the project context, the
+ML notes, the App & Practice error table, the analysis record's commands and
+the database page state it.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (75 tests, 9
+new for the switch); the analysis scripts rerun from the kept catalog write
+their tracked outputs unchanged; a new hosted database gets the same 72
+families, 1,962 lines and 450 routes; in a browser on a copy of the new
+database, the API returns 1,962 lines with 1,243 learnable, the Caro-Kann
+shows 39 lines to learn with no console error, a learnable line inside the
+tree starts a lesson and a heading is refused; `npm run build`;
+`catalog_figures.py --check`; `docsite.py build`, `build --check-reader` and
+`lint --strict` (with `PYTHONUTF8=1`).
+
+## 2026-12-08 Build the catalog import tool
+
+The owner asked to build the import tool and chose, of the agent's
+options, to install the `chess` package, to mark learnable lines with a
+`learnable` column and to have the tool write a new catalog file without
+switching the app. `backend/catalog_build.py` (539 lines against the
+estimated 400), `backend/catalog_rules.py` (49 against 80) and 14 tests in
+`backend/tests/test_catalog_build.py` (143 against 200) implement CR1 to
+CR16; the counts files are copied into `backend/catalog_data/`. On the seed
+catalog the tool gives 72 families and 1,243 learnable lines, median 6 own
+moves, none under 5, against the analysis's 1,245, because it applies the
+case split in its first merge; `tool_summary.json` and the analysis record
+hold the comparison. `chess` joins `backend/requirements.txt`. The
+proposal's section 6, its schema and decisions, the capability map, the
+project context and the database page's tool chapter state it. The app
+still reads `backend/tempo_demo.sqlite` unchanged.
+
+Checked: `python -m unittest discover -s backend/tests -t .` (66 tests);
+`catalog_figures.py --check`; `docsite.py build`, `build --check-reader` and
+`lint --strict` (with `PYTHONUTF8=1`).
+
+## 2026-12-08 Remove the trap protection and extend the four traps
+
+The owner asked to lengthen the four protected traps to at least 5 own
+moves by removing their protection, now that online games are counted.
+`mixed_rule.py`, `extend_online.py` and `build_final.py` gained a
+`notraps` variant; without it they write their earlier outputs. The four
+traps pass CR12 on online games and are extended: the Jerome Gambit from 4
+to 7 own moves, the Stockholm, Foltys and Halloween lines to 5. No
+learnable line is under 5 own moves; 1,245 learnable lines in 72 families
+and the headings do not change. The proposal's CR12, sections 3.7, 4 and 7,
+the analysis record, the database page's CR12 figure, text, results and
+decision board state it. Rerunning the earlier full run rewrote its outputs
+unchanged except the fetch counters in one JSON file, which the record
+notes.
+
+Checked: `catalog_figures.py --check`; `docsite.py build`, `build
+--check-reader` and `lint --strict` (with `PYTHONUTF8=1`).
+
+## 2026-12-08 Show the accepted rebuild rules and their result on the database page
+
+The owner asked to update the database page from the full run. The proposal's
+section 4 now gives the full run's counts from the new `final_summary.json`
+(`build_final.py`), with the masters-only result kept as section 4.1. On the
+page, Figure 14 draws the accepted CR12 with its counts, a new Figure 15
+draws the typical count by own moves in master and online games and the 5%
+bar, the results chapter, its waterfall, table and own-moves chart, the
+Caro-Kann and Scotch chapters with their rebuilt trees and the schema chapter
+show the full run; the masters-only CR12 sits in a "Not chosen" fold, and
+later figures are renumbered. Writing the page found an error in the
+analysis record, which gave the counts at a joke share of 50% as those at
+10%; the record now says so. After merging origin/main, `move-recall.md`
+linked the deleted open choice on progress per side and now links decision 4,
+and `worklog_links_checked_from` moves to 2026-12-08 because an entry of
+2026-12-07 from origin/main links that deleted file.
+
+Checked: `catalog_figures.py --check`; `docsite.py build`, `build --check`,
+`build --check-reader` and `lint --strict` (with `PYTHONUTF8=1`); in a
+browser at 1600 px and 390 px, the changed drawings neither overflow nor
+cut off a label, and their labels are 11.9 px or larger at 1600 px.
+
+## 2026-12-08 Keep the case-3b lines learnable
+
+The owner decided to keep the 18 case-3b lines learnable although position
+parents make most of them inner nodes. `build_final.py` adds them back after
+the tree step: 1,245 learnable lines, median 6 own moves; headings
+unchanged. Its `rebuild_final.json` is now the same on every run. The
+owner then chose to make moves unique per family, `UNIQUE (family_id,
+moves_uci)`, for the four cross-family pairs; the proposal's CR15, CR16,
+section 5 and section 7 state it. Last, the owner chose to drop the ten
+families with no line left, leaving 72; CR16 and section 7 state it, and
+no design choice of the rebuild is open.
+
+## 2026-12-08 Run the full rebuild with the accepted rules
+
+`mixed_rule.py _split`, `extend_online.py 0.05 drop _split` and the new
+`build_final.py` run the accepted rules on the case-split lines and then
+recompute parents and headings with `rebuild.py` (new suffix and `split`
+options; default outputs unchanged). 1,248 lines are learnable before the
+tree step and 1,227 after it, with 364 new headings. The run found three
+conflicts the rules do not settle: 18 case-3b lines that position parents
+make unlearnable, four cross-family pairs with identical moves against
+CR16, and ten families with no line left. The analysis record holds the
+run and hashes; the proposal's section 8 lists the conflicts.
+
+## 2026-12-08 Accept the remaining rebuild recommendations
+
+The owner accepted the agent's recommendations on the open rebuild points:
+the joke-word list and the generated heading names as they are, the
+changes to catalog decisions 6 to 8 without a separate team confirmation,
+the `online_games` column and `SHORT_OWN_MOVES` at 5. How the turn among
+stored routes is kept stays open. The proposal's sections 3, 5, 7 and 8 and
+the database page's decision board state it. The owner then chose "Count
+reviews": the turn among stored routes comes from the player's completed
+Repeating reviews of the line, with no new column. No design choice of the
+rebuild is open; the full rebuild run is next.
+
+## 2026-12-08 Accept the mixed CR12
+
+The owner accepted the mixed CR12 as tested: a line is played enough when
+it reaches 5% of the typical count for its own moves in master games or in
+online games without bullet, joke names need 10%, and the same bar applies
+to online extension below 5 own moves. The proposal's CR11 to CR13, the
+settings (the masters-only `JOKE_MIN_GAMES`, `SHORT_KEEP_GAMES` and
+`RARE_GAMES` retired), sections 5, 7 and 8, and the database page's CR12
+chapter and decision board state it; the agent added an `online_games`
+column to CR16 and section 5 as a proposal. The page's figures and results
+are still from the masters-only rule.
+
+## 2026-12-08 Drop short lines that cannot be extended
+
+The owner decided to drop the 7 lines that pass the mixed CR12 on a few
+master games but cannot reach 5 own moves in either database.
+`extend_online.py 0.05 drop` gives 1,226 learnable lines, median 6 own
+moves, with only the 4 protected traps under 5 own moves. The proposal's
+section 7 and the analysis record hold the decision and the run; the
+earlier variants' CSVs are unchanged.
+
+## 2026-12-08 Rename the first Learning page and shorten chapter titles
+
+At the owner's request the first page of the Learning group is now titled
+"How does Learning mode work?" (its address stays `learning-why.html`),
+[An opening is a tree](topics/learning-opening-tree/index.md) comes before
+[Your repertoire](topics/learning-repertoire/index.md) in the navigation, and
+the chapter titles of the tree page and the card chapter of the repertoire
+page are shorter (the tree page's third chapter is "Example: Alekhine
+Defense"), and the card chapter's opening sentence says what a card shows. Every
+opening card gains a "Show lines" button, which opens the view of the
+opening's lines (the repertoire's third chapter, renamed "Show lines").
+Links, the [plan](open/learning-repeating-redesign.md) and the
+[handoff](open/learning-repeating-handoff.md) use the new name.
+
 ## 2026-12-07 Ignore the local graphify output
 
 The owner built a knowledge graph of the repository with the graphify skill
@@ -19,6 +857,512 @@ through Git.
   this Windows machine lint otherwise stops with a cp1252 decode error). No
   code changed, so the backend and `ml` tests were not run.
 - Commit: assigned by this entry's landing commit.
+
+## 2026-12-07 Extend short lines along online moves
+
+The owner chose to extend along online moves where master games run out.
+`extend_online.py` adds that fallback to CR13 on the lines the mixed CR12
+extends. With the online bar scaled from the masters bar, 24 extended
+lines stay under 5 own moves; with the CR12 pass bar below the floor
+(variant 2), 7 do, besides the 4 protected traps. Both give 1,233
+learnable lines, median 6 own moves. The proposal's CR13 and section 7
+record the decision; the analysis record holds both variants.
+
+## 2026-12-07 Try a CR12 rule mixing masters and online counts
+
+The owner asked for a drop rule that mixes masters and online counts and
+allows for longer lines being played less. A per-move share from each
+family's first position was tried and rejected because it forgives depth
+too much. Online counts without bullet were then fetched for all 1,384
+lines and 82 family roots (`online_nobullet.py`), and `mixed_rule.py`
+applies a threshold relative to the median count of lines of the same
+length, passing a line on either database. At 5%, 992 lines are kept,
+235 extended and 157 dropped; of the 221 kept for review today, 128 are
+kept and 93 dropped. 46 of the 99 short lines it would extend instead of
+drop have too few master games for CR13 to extend them. The analysis
+record holds the attempts, numbers and hashes; nothing is accepted.
+
+## 2026-12-07 Count online games for the lines kept for review
+
+The owner asked to measure whether online counts settle the 221 lines CR12
+keeps as rare among masters. The new `online.py` fetched, with the owner's
+personal Lichess token, the online games reaching each line's end position
+(every speed and rating group): 176 have 100 or more, 137 have 1,000 or
+more and 45 fewer than 100; the median falls from 7,270 at 5 or 6 own
+moves to 446 at 9 or more. `masters.py` now shares its `fetch()`; the
+committed `classify.py` and `extend.py` outputs are unchanged. The analysis
+record holds the method, results, limits and hashes; the proposal's
+section 8 cites the result. No CR12 outcome is recomputed.
+
+## 2026-12-07 Play stored routes in turn
+
+The owner chose that in Repeating the app plays a line's own moves and its
+case-1 routes in turn, so each stored order is played over time. The
+proposal's CR8, sections 5, 7 and 8 and the database page's decision board
+state it; the agent's proposal to take the turn from the count of completed
+reviews is recorded as not accepted. Asked whether the lines CR12 keeps for
+review were settled, the agent found no rule for them and added the
+question to section 8. The Learning handoff records that the Repertoire
+page still shows the dropped side choice and that the owner wants it fixed
+when the work is ready to implement. Nothing is rerun or implemented.
+
+## 2026-12-07 Make Learning's limits suggestions and its batch order depth first
+
+The owner changed four parts of the Learning proposal on 2026-12-07; the
+design is still a proposal pending team confirmation.
+
+- Batch order: the default is now the main line, then a depth-first walk of
+  the opening's tree, which needs no game counts. The popularity order with
+  its 5% threshold stays as a player option. [Batching](topics/learning-redesign/index.md)
+  gains a figure of the walk on the Caro-Kann (`caro-dfs`, computed by the
+  figure script) next to the popularity figure.
+- Limits: the 15 new moves per batch, one batch at a time per opening, three
+  openings in study and doing overdue reviews first are now recommendations
+  with a warning, never blocks. [When you can start more](topics/learning-more/index.md)
+  is rewritten around the warnings; the repertoire mockups and the Why page
+  wording follow.
+- Repertoire ([Your repertoire](topics/learning-repertoire/index.md)): the
+  screen suggests nothing new and shows what is learned, to review and to
+  relearn; reviews start per opening; inside an opening every learned line
+  shows its predicted pass chance and a Relearn button (one unrecorded
+  session like session 1); a new batch is shown only after "Learn a new
+  batch"; the state diagram shows a line failed twice going back to study.
+  Lines are tapped on the tree itself, which opens a menu with Relearn and
+  Review; the moves are never shown in the repertoire.
+  At the owner's request the chapter on starting an opening and your side
+  moved to [Studying a batch](topics/learning-study/index.md), and the chapter
+  on the states of an opening was removed for now; where it goes (possibly
+  Repeating) is to be discussed.
+- [An opening is a tree](topics/learning-opening-tree/index.md): its third
+  chapter is renamed and redrawn as an explanatory tree of the Alekhine in the
+  style of the repertoire's tree, with a label at every split saying who
+  chooses on which move; the last chapter gains the same splits from both
+  sides. A block-shaped branch map tried first was not taken; the plan's R10
+  says the app shows the repertoire-style tree and that large openings are
+  still open.
+  The word table on its first slide was removed and the card legend now
+  points with grey arrows. Plan: R9, R26 and the new R27.
+- Study: in the show step of session 1 the player can step back through the
+  moves to look at them again, without replaying
+  ([Studying a batch](topics/learning-study/index.md)).
+- The [plan](open/learning-repeating-redesign.md) records these as R5, R7, R8,
+  R11, R12 and the new R26, and lists which line is each opening's main line
+  as open; the [handoff](open/learning-repeating-handoff.md) follows.
+- How to show an opening with hundreds of lines (R10) is being designed with
+  the owner: on the catalog, keeping one own move per position shrinks the
+  Sicilian as Black from 293 lines to 37.
+
+## 2026-12-07 Show each line's pass chance instead of per-move recall
+
+After the scheduler change the app still showed per-move recall against
+each line's own target, so a 3-move line could read "97%, Due now"
+(its target is 96.6%). The owner asked to show the pass chance, as the
+move recall record decided. `/api/repertoire` now gives each line its
+`moves` `M`, `mistake_limit` `L(M)` and `pass_chance` `p_pass(R, M)` in
+place of the per-line `target_recall`; the browser recomputes the pass
+chance each minute from the live recall (`passChance` in
+`frontend/src/lib/memory.ts`). Rings, bars, "chance to pass now", the due
+texts, the weakest line and "Chance to pass before" show it against 0.9,
+so every line is due when its shown chance reaches 90%. The per-move
+recall stays in the API.
+
+Records (move recall section 6.1, app-practice, FSRS memory, direction,
+project context, open routes) and pages (direction, home, the move-recall
+study, per-move recall, app-practice, FSRS memory) now say the display is
+done; which weights ship stays open.
+
+Checked: backend unittest (end to end: `moves`, `mistake_limit` and
+`pass_chance` for White, Black and Both); frontend `npm test` 19 (pass
+chance against the section 3.3 table), `npm run typecheck`, `npm run
+build`; the built app at 1440 px and 390 px (a 3-move line due at 90%, no
+horizontal overflow, no console errors). Commit hash assigned by its
+landing commit.
+
+## 2026-12-07 Schedule each line at its per-move target R*(M)
+
+The app loaded per-move weights but made every line due when per-move
+recall fell to 0.9, a pass chance of 0.729 for 3-move lines and 0.956 for
+14-move lines. The owner proposed matching the move recall record in the
+team chat on 2026-12-03 and, with no concern raised, asked for the
+scheduler fix alone. `MLEngine.schedule_review` now takes the review's
+player moves `M` (from the line and the side chosen for that review) and
+schedules with a copy of the scheduler whose `desired_retention` is
+`R*(M)`, so each line is due at a pass chance of 0.9; `p_pass` and
+`per_move_target` follow `ml/tempo_ml/pass_chance.py`. `/api/repertoire`
+adds each line's `target_recall` and each review's side; the browser keeps
+showing per-move recall, now against the line's own target. Stored due
+dates are not recomputed. The demo seed takes the shortest line whose
+history still fits its calendar offset, because 3-move lines now get
+shorter intervals. `backend/synthetic_reviews.csv` was not regenerated.
+
+Left to their owners: showing the pass chance instead of recall
+(frontend), progress per side ([open choice](open/progress-per-side.md)),
+and which weights ship (move recall record, section 7.4).
+
+Records and pages that described the line-level scheduler as current now
+date it: the move recall, direction, FSRS memory, FSRS training and system
+architecture records, project context, open routes and first-review timing;
+the pages home, direction, the move-recall study, per-move recall, FSRS
+memory, FSRS training, session grading and system architecture. The
+direction page now sets `math = true`, so its formulas render.
+
+Checked: backend unittest 52 tests (11 new in `test_line_scheduling.py`,
+against the section 3.3 table and end to end for White, Black and Both);
+frontend `npm test` 18, `npm run build`; the seeded demo adds 16 of 16
+lines; the built app at 1440 px and 390 px (no horizontal overflow, no
+console errors); docs generators `--check`, `docsite.py build`,
+`build --check-reader` and `lint --strict` (0 warnings, 486 formulas);
+changed chapters at 1600 px and 390 px (no text under 11 px, no overflow).
+Commit hash assigned by its landing commit.
+
+## 2026-12-07 Record the owner's answers on the catalog rebuild
+
+The owner answered the open details of the catalog rebuild. Progress per
+side: option B, "use family side only", so catalog decision 4 stays, the
+redesign drops R24 and step 2 of R25, and W2 no longer stores a side in
+`player_lines`. The rebuild's requirements are accepted except CR12, which
+must also check general online games, not only masters games; the source
+of those counts, how they combine and the thresholds are open, and every
+CR12 count is masters-only until rerun. Stored lines longer than 10 own
+moves keep their length; headings are recomputed after CR12 to CR14; the
+source of lines is the app's current catalog. The proposal's sections 3, 5
+to 8, catalog decision 4, the redesign plan, `OPEN.md` and the database
+page's requirement badges and decision board state the answers. The
+answered open choice `docs/open/progress-per-side.md` is deleted with the
+owner's approval; Git keeps it at the parent of this entry's commit.
+Nothing is rerun or implemented.
+
+## 2026-12-04 Regroup the sidebar and rewrite nine pages for reading
+
+The owner asked to split "Explanation and setup" and to make nine pages
+easier to read. The sidebar now has The app, Memory and scheduling, and
+Simulator and training; "From one move to a line" is renamed "Per-move
+recall and line pass chance" and "What the simulator records" "Simulated
+review dataset". The nine pages (FSRS memory, per-move recall, grading
+today's rule, synthetic players, review dataset, fitting, and the three
+studies) get short sidebar chapter labels, opening examples, folds for
+secondary tables, defined terms and shorter claim-first sentences; every
+number, formula, link and anchor is kept, and study pages keep their
+research question as a heading. Krunal's proposal tab, the Learning,
+Lessons, Supporting and Direction groups are unchanged.
+
+Two audits checked every edit against the kit's writing rules and the
+records; all failures were fixed. They also corrected wording the records
+contradict: the A1 script, not py-fsrs, stamps sessions at midnight; "no
+difference was shown" between per-move targets; metrics and loss share the
+eligibility rule, not the rows; the first Good review sets S = 2; hidden
+truth also trains the diagnostic arm (anatomy figure text changed); the
+76.9%/58.2% pass rates are test reviews. The "21 weights per player" face
+label rises from 13 to 14 so it renders above 11 px.
+
+Open for record owners: fsrs-training.md says the FSRS optimizers do not
+replay learning steps, but py-fsrs 6.3.2 does; "four places" against three
+in fsrs-memory.md; "about half" of the true time in the 2026-11-13 study
+is 74-81% by its medians; 3 of the 24 move-recall fits ran on CPU, not the
+A100; PROJECT_CONTEXT says Repeating shows no arrows, which changed in
+42a6810.
+
+Checked: page generators `--check`; `docsite.py build`, `build
+--check-reader` and `lint --strict` (0 warnings, 473 formulas); browser
+checks at 1600 px (no text under 11 px) and 390 px (no overflow).
+
+## 2026-12-04 Record clustering in both directions and the days with the app's decay
+
+The owner asked to check the per-move recall record against the app. The new
+evidence script `clustering_and_app_decay.py` (design arithmetic, no
+simulation) shows two things. Under one beta-binomial model of clustered
+mistakes the binomial pass chance is too high for lines that allow a mistake
+and too low for lines of up to 3 moves (at R = 0.9, 14 moves: 0.956 against
+0.910; 3 moves: 0.729 against 0.741); the record had said only "too high".
+With the decay of the weights the app loads (w20 = 0.119761) and S = 10, a
+line is due after 2.4 to 19.6 days depending on its length; the per-move
+target R*(M) is unchanged. `move-recall.md` sections 3.3 and 4,
+`approaches.md` and `fsrs-memory.md` (R is the recall of one move with the
+app's weights; the app applies 0.9 to R directly) state this.
+
+Checked: the script reproduces every value it adds to the record.
+
+## 2026-12-03 Rerun the master-games steps with the case split
+
+The owner asked to rerun the master-games steps with the 28 lines that the
+case split of CR6 keeps. The new `split_cards.py` adds them to the lines
+left after trim and merge, first merging them among themselves as CR5 to
+CR7 say; `classify.py` and `extend.py` gain an optional input file and
+output suffix and run on the result with `_split`. Four of the 28 merge
+into others of the 28, so 24 are restored: 1,408 lines after trim and
+merge, not the 1,412 the entry below gave, which did not merge the 28
+among themselves; the analysis record marks that figure as corrected. The
+master-games steps keep 21 of the 24, extend 2 and drop 1, which gives
+1,234 learnable lines instead of 1,211; no earlier line changes its
+decision and the median stays 7 own moves. The run fetched 42 positions
+from the Lichess masters explorer into `masters.json`. `case()` moves from
+`transpositions.py` to `board.py` so that both scripts use it;
+`transpositions.json` is unchanged. The analysis record, the proposal's CR6
+and section 4, and the page's merge and results chapters state the
+result.
+
+Checked: with no arguments, `classify.py` and `extend.py` write their
+earlier outputs byte for byte; the split outputs are identical under
+`PYTHONHASHSEED` 1, 2 and 3; `catalog_figures.py --check`; `docsite.py
+build --project .`, `build --check-reader` and `lint --project . --strict`
+pass (with `PYTHONUTF8=1`).
+
+## 2026-12-03 Measure the move-order split after trimming
+
+The owner asked for the case-3b split after trimming. `transpositions.py`
+gains `after_trim`: for each of the 505 lines that `rebuild.py` merges, it
+classifies every route along a kept line (`cards.json`) to the merged
+line's trimmed end. 403 merge through the same moves, 27 through case 1, 27
+through case 2, 20 through case 3a and 28 only through case 3b; with the
+CR6 split those 28 stay, so 1,412 lines are left after trim and merge
+instead of 1,384. The Caro-Kann and Scotch are unchanged. The second-order
+effect and the master-games steps are not rerun. The analysis record holds
+the method, limits and run; the proposal's CR6 and the page's merge chapter
+state the result.
+
+Checked: `transpositions.py` identical under `PYTHONHASHSEED` 1, 2 and 3,
+with its earlier keys unchanged; `catalog_figures.py --check`;
+`docsite.py build --project .`, `build --check-reader` and `lint --project
+. --strict` pass (with `PYTHONUTF8=1`).
+
+## 2026-12-03 Write the catalog rebuild rules as requirements
+
+The owner asked for the rebuild's rules to be written as requirements in the
+proposal, and for the database page to state them with examples so that a
+reader understands how the rebuilt catalog shapes its lines without reading
+anything else. Section 3 of `docs/open/catalog-rebuild.md` now states
+CR1 to CR16: legal input, per family, same output every run, trim, merge
+(by the same moves, by another move order with the case split, the longer
+line survives, routes kept), parents by position, headings, master games,
+keep, extend or drop in order, the hybrid extension, merging after
+extension, identity after the rebuild and the output. Each has a check with
+a line from the seed catalog and its reason; 3.7 names the nine settings.
+Section anchors 3.1 to 3.6 are unchanged; sections 4 to 8 and the open
+choice on progress per side cite the requirement numbers. No rule changed
+and none is newly accepted; the requirements mark which parts the owner
+decided.
+
+The catalog page gains a chapter with the build order (Figure 11, so later
+figures are renumbered), the terms, CR1 to CR3 and the settings. The trim
+and merge, parents, master-games and tool chapters state their requirements
+in full with examples, the CR6 cases in a table with an example per case,
+and CR12's outcomes in a table with an example per outcome, instead of
+linking to the proposal. `catalog_figures.py` labels its drawings and the
+results table with the requirement numbers.
+
+Checked: `catalog_figures.py --check`; `docsite.py build --project .`,
+`build --check-reader` and `lint --project . --strict` pass (with
+`PYTHONUTF8=1`); the changed chapters reviewed in a browser at 1600 px and
+390 px, with no overflow and no text under 11 px at 390 px.
+
+## 2026-12-03 Split the transposed lines by whose moves differ
+
+The owner asked how the 228 lines whose end position another line reaches by
+a different move order split by whose moves differ, and decided to keep the
+alternative move sequences: "I also would like to keep the alternative move
+sequences though". The new `transpositions.py` in the rebuild analysis reads
+the seed catalog untrimmed and finds 52 lines in case 1 (the player's moves
+the same), 46 in case 2 (the opponent's the same), 43 in 3a (both differ,
+the player parts the routes) and 87 in 3b (both differ, the opponent parts
+them); of the 79 learnable, 15, 17, 17 and 30. The analysis record holds the
+method, limits and run.
+
+The rebuild proposal records the owner's decision in section 7 and adds the
+agent's proposals: rule 3.2 merges cases 1, 2 and 3a and keeps 3b as two
+lines, and `opening_line_routes` replaces `opening_line_names` so a merged
+line keeps its whole move list. Both are open in section 8. The catalog page
+explains the split with a table of the four cases in its merge chapter,
+draws `opening_line_routes` in Figures 1 and 21 (`catalog_figures.py`), says
+which table the owner agreed to and which the agent now proposes, and gains
+two rows on its decision board.
+
+Checked: `transpositions.py` gave identical output under `PYTHONHASHSEED`
+1, 2 and 3; `catalog_figures.py --check` matches; `docsite.py build --project
+.`, `build --check-reader` and `lint --project . --strict` pass (with
+`PYTHONUTF8=1`). The changed chapters were reviewed in a browser at 1440 px
+and 390 px; at 390 px the case table scrolls sideways in its box.
+
+## 2026-12-03 Record the conflict over progress per side
+
+The owner asked to record a conflict found while reading the proposed
+database changes: "record the conflict, we still need to discuss it".
+Catalog decision 4 keeps one review schedule per (player, line) and rejects
+a side in the key; the Learning and Repeating redesign (R24, R25, W2) wants
+a separate repertoire and schedule per side; the catalog rebuild keeps the
+practice tables' schema and trims lines from the family's side, which
+removes lines the other side needs. The new open choice
+`docs/open/progress-per-side.md` holds the conflict, three options with the
+agent's recommendation and the strongest case against each, and what waits
+on the answer. Decision 4, the redesign plan's "Not agreed yet" and the
+rebuild's open questions point to it, and `docs/open/OPEN.md` routes it.
+The catalog page's decision board gains one "Open" row for it. No rule or
+decision changed.
+
+Checked: `docsite.py build --project .` and `lint --project . --strict`
+pass, run with `PYTHONUTF8=1` (without it the kit's lint fails to read a
+UTF-8 file under the Windows code page) and with the new file marked for
+Git so the site lists it.
+
+## 2026-12-02 The unit marks are pushed; their open item is deleted
+
+The commits from `6f29a03` on are on the remote since this day, merged with
+six commits of the remote `main` in `5a1b689`; the documentation workflow
+published the site. That was the last point of the open item
+`docs/open/units-in-capitals.md`, whose own text said to delete it then. The
+owner approved the deletion ("Yes, delete it"); the file and its line in
+open work are gone, and Git keeps the file at `5a1b689`. What it said beyond
+the push is in the entries below: the owner's decision on units and the names
+that stay in capitals in the entry of 2026-12-01, the 30 marked cells in the
+entry of this day.
+
+Two entries below link the deleted file. Entries are append-only, so
+`worklog_links_checked_from` in `docs/site/site.toml` moves from 2026-11-18
+to 2026-12-03, as the kit's rule for such links says: lint checks the links
+of entries from that day on. The entries of 18 November to 2 December are no
+longer checked for dead links.
+
+Checked: `docsite.py check --project .` on the commit.
+
+## 2026-12-02 Mark the units kit 6.4.0 left in capitals
+
+Kit 6.5.0 keeps `<span class="keep-case">` on a file the site lists
+automatically, so the 30 header cells that waited for it are marked, as the
+owner decided on 2026-12-01: 12 cells "< 7 d", "7–30 d" and "≥ 30 d" in
+`ml/experiments/2026-11-14-fsrs-memory/results/tables.md`, and 18 cells
+"Median error (d)", "Median abs. error (d)", "Mean error (d)",
+"Median true (d)", "Median predicted (d)" and "Beyond 180 d" in
+`ml/experiments/2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md`.
+The mark is written into their generators, `tables.py` and
+`benchmark_data.py`; rerun with the application environment, each writes
+its file byte for byte as committed. No visible wording changed.
+
+Checked on the built pages at 1600 px: the header cells keep their
+`uppercase` transform and the 30 marked units render in small letters, as
+"7–30 d" and "MEDIAN ERROR (d)". A scan of the built pages finds no unit of
+time set in capitals outside a mark. It still finds "pp" in seven headers on
+`results/tables.md`, the FSRS memory study record and the multiplicative
+memory study page, and "GB" in one deploy heading; the scan of 2026-12-01 did
+not count them, and they are left to the owner.
+
+[Units in capitals](open/units-in-capitals.md) now holds only the push of
+the local commits; [open work](open/OPEN.md) routes there.
+
+## 2026-12-02 Upgrade the kit to 6.5.0
+
+At the owner's request: moved the `.docs-kit` pin from `0898fce` (`v6.4.0`)
+to `f2666a3` (`v6.5.0`, on the kit's remote main), following the kit's
+migration guide, `.docs-kit/docs/topics/releases/migration.md`. 6.5.0 keeps
+`class="keep-case"` on a `span` and `<figure>` with its caption in a record
+the site lists automatically, lets lint read headings with the build's
+reader, tolerates tracked file names that are not UTF-8, and adds rules for
+result figures and the figure plan. `requirements.txt` is unchanged.
+
+- "New in 6.5.0" has one project-specific step, for pages with an element
+  `width-sampling-comparison`. `git grep -l 'width-sampling-comparison'`
+  finds no file here, so no step applies.
+- Lint now reads headings with the build's reader; it reports no link
+  fragment, so no link changed.
+- Of the twelve kit sections the lessons record and page cite, only
+  `rules/experiments/workflow.md` and `rules/site/authoring.md` changed
+  files between the tags, outside the cited sections **Show the total** and
+  **Generated figures**, which are word for word the same. The links move
+  from `blob/v6.4.0/` to `blob/v6.5.0/`.
+- Conformance check: the starter router did not change between the tags;
+  strict lint passes with the new pin; the project context names the new pin
+  and keeps 6.4.0 in its history.
+- The units that 6.4.0 left in capitals on two listed result files are
+  marked in a separate commit; see the next entry.
+
+Built-page comparison with the baseline of 6.4.0: of the built HTML files,
+the only changes besides the kit version and the versioned script and style
+names are the lessons page and record and the project context page.
+
+Checks on 2026-12-02: `docsite.py build --project .` and
+`docsite.py lint --project . --strict` pass, 0 warnings and 448 formulas
+compiling.
+
+## 2026-12-02 Your repertoire: mockups of the proposed screens
+
+A teammate's professor asked for app screens on
+[Your repertoire](topics/learning-repertoire/index.md) that follow the Learning
+proposal, made visual and easy for a newcomer. The page was a draft for review;
+it now has five chapters, each with a mockup or diagram. The design is still a
+proposal and the screens are labelled as mockups with sample content.
+
+- Chapters: the Repertoire screen (a "today" row and one card per opening and
+  side), the parts of one card, one opening as a tree coloured by batch with
+  one line's memory, starting an opening in three steps (opening, side, first
+  batch), and the states of an opening.
+- **For the team to confirm:** the states chapter shows three states, In
+  study, In Repeating and Reviews overdue. The earlier draft had a fourth,
+  "Next batch ready"; the cards now show the prepared batch as a dashed block
+  of the batch bar instead, since every opening in Repeating has one.
+- The words table gained "batch" and "review"; the side choice and the catalog
+  paragraph moved into the chapter on starting an opening; the `#side` anchor
+  is kept for the pages that link to it.
+- `learning_figures.py` gained the `rep-*` figures; boards on them are drawn
+  from the player's side. The existing figure functions are unchanged. The tree
+  and the states diagram switch to lists below 720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the five chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+
+## 2026-12-02 Why Learning: a loop chapter and a day-by-day student example
+
+A teammate asked for a chapter between the second and third with a simple
+diagram of Learning, and for the student-and-exam comparison as a concrete,
+visual example instead of a table. The handoff had marked
+[Why Learning works the way it does](topics/learning-why/index.md) final, so
+these changes wait for the owner's review. The design is unchanged and still a
+proposal.
+
+- New chapter "Learning grows your opening one batch at a time" (Figure 3):
+  the loop every batch goes round, pick, study on three days, Repeating, next
+  batch, around an opening whose batches are in Repeating, in study, prepared
+  and later.
+- The student chapter (now Figure 4) follows Sara, with a biology exam at the
+  end of term, and you, with the Caro-Kann, on the days of Figure 1; the
+  six-row table and its styles are removed. The journey is now Figure 5.
+- The batch definition says that only your own moves count towards the 15.
+- `learning_figures.py` gained `learning_loop` and `student_timeline`; the
+  existing figure functions are unchanged. Both figures switch to a list below
+  720 px.
+- Checks: the generator check, `build --draft`, `lint --strict --draft` (0
+  warnings) and `--check-reader` pass; the two chapters were looked at in a
+  browser at 1440 px and 390 px. Not committed.
+- Left for the owner: Figure 1's alternative text says 40 days while its
+  caption and axis say 50 and 45; `memory_chart` was not changed.
+
+## 2026-12-02 Expand the Learning proposal into a group of pages
+
+The owner asked on 2026-12-01 for more depth: a group of pages for Learning
+and one for Repeating, each starting with a page on why the mode works the way
+it does, written for a newcomer, with app mockups and no comparison with the
+current modes. Learning comes first. The design is unchanged and still a
+proposal pending team confirmation.
+
+- Added six proposal pages:
+  [Why Learning works the way it does](topics/learning-why/index.md),
+  [Your repertoire](topics/learning-repertoire/index.md),
+  [An opening is a tree](topics/learning-opening-tree/index.md),
+  [How popularity is measured](topics/learning-popularity/index.md),
+  [Studying a batch](topics/learning-study/index.md) and
+  [When you can start more](topics/learning-more/index.md).
+- The former Learning page keeps its slug `learning-redesign.html` and is now
+  [Batching](topics/learning-redesign/index.md), with a mockup of the batch
+  panel; its study, side and start rules moved to the new pages.
+- Added the figure generator `learning_figures.py`, which draws the boards and
+  graphs from catalog lines 982 to 996 and is part of the generator check.
+- Navigation has a "Learning (proposal)" group; home and the Repeating page
+  link to the new pages; the [plan](open/learning-repeating-redesign.md) names
+  the group. The Repeating group is the next step.
+- After review with the owner, the first page was reworked into four slides
+  with a memory chart, a main-line tree from 365chess counts and a pictured
+  five-step journey; the owner marked it final. Batching gained a figure
+  counting new moves, and Studying a batch a session calendar and a help
+  chart.
+- Added a [documentation handoff](open/learning-repeating-handoff.md) so a
+  teammate's agent can continue with the Repeating group.
 
 ## 2026-12-02 Record the opening catalog rebuild proposal
 
@@ -111,6 +1455,43 @@ is still waiting for team confirmation.
 Checked: `build --draft` and `lint --draft --strict` clean before the commit;
 the changed chapters captured at 1440 px and 390 px.
 
+## 2026-12-01 The units left in capitals are an open item
+
+The owner asked for the push, the kit release and the roll-out to be kept as
+open items. [Units in capitals](open/units-in-capitals.md) holds the 30 header
+cells that wait for a kit release and the push of the ten already marked;
+[open work](open/OPEN.md) routes there. No page changed.
+
+## 2026-12-01 Keep the letters of units in headers set in capitals
+
+The owner decided that a unit inside a header the theme sets in capitals keeps
+its letters, as the kit's rule in `.docs-kit/rules/writing/pages.md`
+(**Build-sheet pages**) asks: the unit alone goes in
+`<span class="keep-case">`. This settles the point the kit 6.4.0 upgrade left
+open. Before, "Move times (ms)" read as "MOVE TIMES (MS)" and "7–30 d" as
+"7–30 D". No visible wording changed.
+
+- Session grading: the header row of the grading table, "Move times (ms)" and
+  "T̄ (ms)", in the page template `docs/topics/session-grading/page.tmpl` (and
+  the page it generates) and in the record `session-grading.md`.
+- FSRS memory study: the header "< 7 d", "7–30 d", "≥ 30 d" of the days table
+  in `docs/topics/study-fsrs-memory/build_page.py` (and the page it generates),
+  and in the experiment record `2026-11-14-fsrs-memory.md`.
+
+Not marked: the result files `2026-11-14-fsrs-memory/results/tables.md` (12
+header cells with "d") and `2026-11-13-fsrs-synthetic-v2/results/benchmark-data.md`
+(18). The site lists them automatically, and the kit admits no `class`
+attribute in the raw HTML of such a file (`ADMITTED_HTML` in
+`.docs-kit/tooling/source_pages.py`), so a `keep-case` span there renders
+without its class and the unit stays in capitals. These headers wait for the
+owner's choice.
+
+Checked: a scan of all 67 built pages for text set in capitals found 40
+header cells with a unit in small letters before the change and 30 after, all
+in those two result files; `docsite.py check --project .` passes 5 steps.
+Left as they are: names in capitals, such as commit hashes in worklog
+headings, table names such as `opening_families`, "ReLU", and "v1" or "v2".
+
 ## 2026-11-30 Propose Learning in batches and Repeating by line
 
 Bogdan and an agent discussed a redesign of Learning and Repeating; he chose
@@ -136,6 +1517,7 @@ at 1440 px and 390 px; two narrow-width overflows in the move tree's legend
 and locked node, and a hidden Proposal column on a phone, were fixed. No
 popularity data exists yet, so the pages show no worked numbers. Not done:
 the kit's delegated page author; the agent wrote the pages itself.
+
 
 ## 2026-11-30 Render the site once in the Pages workflow
 
@@ -1525,6 +2907,7 @@ the torch loss against an independent numpy loss (relative 1e-10) with
 gradients against finite differences for all four arms, and recovery of the
 true decay by both per-move arms on FSRS-drawn data. Documentation build,
 freshness check and strict lint pass. Commit hash assigned by its landing
+
 ## 2026-11-17 Mark the session grading rule as implemented in its record and page
 
 The [session grading record](topics/session-grading/session-grading.md) and its page still said the rule was not implemented, although `52e9535` had implemented it in the app and the simulator. Commit `d99bb49` updated both: the status now says the rule runs in the app and the simulator while every recorded dataset and trained weight, including `backend/fitted_global.csv`, was graded with the earlier rule; sections 5.1 and 5.3 are marked done, 5.2 partly done (the docstring, not the `p_pass` truth column) and 5.4 not started; the earlier rule (section 7.1) is labelled historical; open items 6.1 and 6.2 note the code's interim behaviour without treating it as a decision. The project context's route to the record no longer says "not implemented yet".

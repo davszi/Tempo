@@ -1,0 +1,112 @@
+# An opening is a tree
+
+This record holds how the lines of an opening form a tree, the two rules about
+who chooses at a split, what counts as one position, and the family side. The
+page [An opening is a tree](index.md) explains it for people. Terms are those
+of the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
+
+## 1. Status
+
+**Accepted future specification, not implemented (2026-12-09).** The app does
+not work this way yet; acceptance and scope are in the
+[Learning overview, section 1](../learning-why/learning-why.md#1-status).
+The catalog facts below (lines, `position`, family side) are implemented.
+
+## 2. The tree
+
+- The lines of one opening share a start and split where their moves differ.
+  Each split is a position where one side chooses between moves.
+- At a split where the family side is to move, the player chooses
+  (rule 1). At a split where the other side is to move, the opponent chooses
+  (rule 2).
+- Each path from the start to the end of a learnable line is one line; the
+  ends of the tree are the opening's lines.
+- The tree's splits come from the catalog's lines, not from a chess engine
+  or game database: a move no catalog line plays is not in the tree.
+- **Example, Alekhine Defense** (Black), rebuilt catalog, verified on
+  2026-12-10 by a read-only query of `backend/tempo_demo.sqlite`:
+  - 20 learnable lines; all share the start `1.e4 Nf6`, where the first split
+    is (`2.e5` or `2.Nc3`);
+  - 12 splits: 9 where White chooses, 3 where the player (Black) chooses;
+  - 9 lines go through `2.e5 Nd5 3.d4 d6 4.c4 Nb6`;
+  - the main line, line 1005, goes through `4.Nf3`; it has 5 own moves in
+    all (`1...Nf6`, `2...Nd5`, `3...d6`, `4...Bg4`, `5...c6`), 2 of them
+    after `4.Nf3`.
+- **Example of one board by two move orders, Caro-Kann Defense:**
+  `3.Nd2 dxe4 4.Nxe4` and `3.Nc3 dxe4 4.Nxe4` reach the same board, where the
+  player has one own move, `4...Bf5` (main line 1193); see
+  [section 3](#3-rule-1-one-own-move-per-position).
+- The fuller drawing with a label at every split (move number and who
+  chooses) is an explanation; the screen the app shows is the repertoire's
+  tree ([Batching, section 8](../learning-redesign/learning-redesign.md#8-adjusting-a-batch-on-the-tree), R10).
+
+## 3. Rule 1: one own move per position
+
+R2. **Strongly recommended, not a hard constraint** (updated 2026-12-16 by
+Bogdan (owner)). In a batch suggestion, and as a strong recommendation for
+everything the player learns from an opening, every position where the family
+side is to move has one own move. If the player tries to add a second own move
+in the same position, the app warns them rather than prohibiting it.
+
+Reason for the recommendation: two own moves at one position create two "right"
+answers in one place; in a game the player may hesitate, and Repeating needs to
+disambiguate which line is being reviewed when both lines pass through that
+position.
+
+**A position is the board** (Priyaaaanshu, 2026-12-09, "The board"). Two move
+orders that reach the same board are the same position:
+
+- they share the recommended own move;
+- that own move is learned once;
+- it counts once toward the batch size
+  ([Batching, section 4](../learning-redesign/learning-redesign.md#4-recommended-size)).
+
+The board is compared as the catalog stores a position: FEN without the move
+counters, which includes the side to move, castling rights and the en passant
+square (`opening_lines.position`,
+[catalog schema](../catalog-data/catalog-data.md#opening_lines-10-fields)).
+This reading of "the board" is the record author's, consistent with the
+catalog; it was not put to the member separately. The rule applies inside one
+opening; boards shared between two openings are not covered
+([plan, section 5](../../open/learning-repeating-redesign.md#5-not-agreed-yet)).
+
+## 4. Rule 2: any number of opponent moves
+
+R3. At a position where the opponent is to move, a batch, and the player's
+learned lines, may cover any number of opponent moves. Each leads to a
+different position with its own single own move, so rule 1 still holds.
+
+Rules 1 and 2 together normally give every position the player can reach one
+correct move; when a player overrides the recommendation and learns two own
+moves in the same position, Repeating must tell the player which line is being
+tested (or accept either learned move—to be decided when built).
+
+## 5. Family side only
+
+R24, dropped on 2026-12-07. An opening is always learned from its family
+side ([catalog decision 1](../catalog-data/catalog-data.md#1-a-family-belongs-to-white-or-black)).
+There is no side choice and no second repertoire for the other side.
+
+**Consequence:** a player cannot yet prepare the other side of an opening.
+For example, a White player who opens `1.e4` cannot learn answers to the
+French Defense, because the French is a Black family and is learned only as
+Black.
+
+R25. The batch builder and the tree ("your move", "opponent's move") take the
+family side. `player_lines` keeps one schedule per (player, line), as
+[catalog decision 4](../catalog-data/catalog-data.md#4-progress-stays-per-line)
+says, and stores no side.
+
+## 6. Decisions
+
+| Date | Who | Words | Decision | Known weakness |
+|---|---|---|---|---|
+| 2026-12-07 | Bogdan (owner) | "option B use family side only" | R24 dropped: family side only; R25 step 2 dropped | The other side of an opening cannot be prepared (section 5) |
+| 2026-12-09 | Priyaaaanshu (team member) | "The board" | A position in rule 1 is the board, not the move order | The catalog stores a board only at line ends, so the batch builder must compute boards along every line (W2); boards shared between openings are not covered |
+| 2026-12-16 | Bogdan (owner) | "This hard enposed rule should be changed ,just like the one with the 4 day timeframe:It should be strong suggestion , not a set rule" | One own move per position (R2) is a strong suggestion with a warning, not a hard constraint | Learning two own moves in one position requires Repeating to handle ambiguous positions during review |
+
+## 7. Open items
+
+Kept in the [plan, section 5](../../open/learning-repeating-redesign.md#5-not-agreed-yet):
+how an opening with hundreds of lines stays readable on the tree (R10), and
+boards shared between openings.

@@ -98,3 +98,17 @@ def movetext(sans, a, b, first=None):
 def short_name(name):
     """Drop the family prefix: 'Caro-Kann Defense: Panov Attack' -> 'Panov Attack'."""
     return name.split(': ', 1)[1] if ': ' in name else name
+
+
+def case(mine, other, off):
+    """How two move lists that reach one position differ, seen from the side that plays plies off, off+2, ...
+
+    '1': that side's moves are the same, in the same order; '2': the other side's are; '3a': both differ
+    and the lists part on that side's move; '3b': both differ and they part on the other side's move.
+    """
+    if mine[off::2] == other[off::2]:
+        return '1'
+    if mine[1 - off::2] == other[1 - off::2]:
+        return '2'
+    first = next(i for i, (a, b) in enumerate(zip(mine, other)) if a != b)
+    return '3a' if first % 2 == off else '3b'

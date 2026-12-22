@@ -1,0 +1,899 @@
+{
+  "trainer": "shared",
+  "arm": "pass",
+  "link": "move",
+  "clock": "app",
+  "test": {
+    "constant_base_rate": {
+      "reviews": 17294,
+      "log_loss": 0.6633039134836797,
+      "brier": 0.2352273808896792,
+      "rmse_bins": 0.000760748347146234,
+      "auc": 0.5,
+      "mean_predicted": 0.6207842961769662,
+      "observed_success": 0.6215450445241124,
+      "rmse_vs_truth": 0.22234469098288662,
+      "mae_vs_truth": 0.1882757979002067
+    },
+    "fsrs6_default": {
+      "reviews": 17294,
+      "log_loss": 0.6697616284357657,
+      "brier": 0.21866181849533659,
+      "rmse_bins": 0.15153329623881973,
+      "auc": 0.7421765600665964,
+      "mean_predicted": 0.5201686249407227,
+      "observed_success": 0.6215450445241124,
+      "rmse_vs_truth": 0.1835297729656073,
+      "mae_vs_truth": 0.12685457345662315,
+      "move_recall": {
+        "rmse_vs_truth": 0.10977122387061697,
+        "mae_vs_truth": 0.06810220341203439
+      },
+      "days": {
+        "sessions": 23018,
+        "median_error": -0.23650902668377674,
+        "median_abs_error": 0.2842339668406989,
+        "median_rel_error": -0.46956503649601194,
+        "share_too_early": 0.8956468850464854,
+        "mean_error": -2.2127458708963834,
+        "n_beyond_horizon": 246,
+        "median_true_days": 0.7208562129878211,
+        "median_pred_days": 0.41117401375642504,
+        "bands": {
+          "lt7": {
+            "sessions": 18624,
+            "median_error": -0.21682223078951357,
+            "median_abs_error": 0.22651168182312809,
+            "median_rel_error": -0.5803586996461204
+          },
+          "7to30": {
+            "sessions": 2284,
+            "median_error": -2.269409911594274,
+            "median_abs_error": 3.563050503278486,
+            "median_rel_error": -0.18165245000056784
+          },
+          "ge30": {
+            "sessions": 2110,
+            "median_error": -13.097996185471565,
+            "median_abs_error": 18.712626874713166,
+            "median_rel_error": -0.19431716110843095
+          }
+        },
+        "session_type": {
+          "after_learning": {
+            "sessions": 1582,
+            "median_error": -0.15917764219661057,
+            "median_abs_error": 0.19570571276403728,
+            "median_rel_error": -0.13880422583631552
+          },
+          "after_review": {
+            "sessions": 21436,
+            "median_error": -0.2399033567788212,
+            "median_abs_error": 0.2912494659173109,
+            "median_rel_error": -0.5063054653236838
+          }
+        }
+      }
+    },
+    "fsrs6_trained": {
+      "reviews": 17294,
+      "log_loss": 0.5655595505424545,
+      "brier": 0.19254056313389617,
+      "rmse_bins": 0.0173852962858595,
+      "auc": 0.752458824851332,
+      "mean_predicted": 0.6286867088992273,
+      "observed_success": 0.6215450445241124,
+      "rmse_vs_truth": 0.08205703877395805,
+      "mae_vs_truth": 0.062278407401402856,
+      "move_recall": {
+        "rmse_vs_truth": 0.032965694015554915,
+        "mae_vs_truth": 0.024131249960335516
+      },
+      "days": {
+        "sessions": 23018,
+        "median_error": -0.1488749823679208,
+        "median_abs_error": 0.24171877048585322,
+        "median_rel_error": -0.3466846692501826,
+        "share_too_early": 0.8347380311060909,
+        "mean_error": -1.1446340608780312,
+        "n_beyond_horizon": 246,
+        "median_true_days": 0.7208562129878211,
+        "median_pred_days": 0.4564247486863906,
+        "bands": {
+          "lt7": {
+            "sessions": 18624,
+            "median_error": -0.13650398768207295,
+            "median_abs_error": 0.17000182946465742,
+            "median_rel_error": -0.38168869221754764
+          },
+          "7to30": {
+            "sessions": 2284,
+            "median_error": -2.2362584792391456,
+            "median_abs_error": 3.773696481423328,
+            "median_rel_error": -0.17911039307549032
+          },
+          "ge30": {
+            "sessions": 2110,
+            "median_error": -7.470273509684681,
+            "median_abs_error": 18.424682427132986,
+            "median_rel_error": -0.11543701271747087
+          }
+        },
+        "session_type": {
+          "after_learning": {
+            "sessions": 1582,
+            "median_error": 0.5945472896739417,
+            "median_abs_error": 0.5945472896739417,
+            "median_rel_error": 0.2714401980439125
+          },
+          "after_review": {
+            "sessions": 21436,
+            "median_error": -0.16036950055986038,
+            "median_abs_error": 0.22452965684392293,
+            "median_rel_error": -0.3695414951405416
+          }
+        }
+      }
+    }
+  },
+  "test_by_archetype": {
+    "balanced": {
+      "fsrs6_default": {
+        "reviews": 5206,
+        "log_loss": 0.6534270146801396,
+        "brier": 0.21213156908651784,
+        "rmse_bins": 0.14115667581865404,
+        "auc": 0.7419964633943373,
+        "mean_predicted": 0.5601949146067041,
+        "observed_success": 0.6402228198232808,
+        "rmse_vs_truth": 0.1672737568659768,
+        "mae_vs_truth": 0.11110663499144233,
+        "move_recall": {
+          "rmse_vs_truth": 0.09833167547478641,
+          "mae_vs_truth": 0.0574907500857124
+        },
+        "days": {
+          "sessions": 7015,
+          "median_error": -0.22492818420354377,
+          "median_abs_error": 0.30177760577849705,
+          "median_rel_error": -0.42088853815211774,
+          "share_too_early": 0.8423378474697077,
+          "mean_error": -2.3635002566922925,
+          "n_beyond_horizon": 88,
+          "median_true_days": 1.0371534117372467,
+          "median_pred_days": 0.6454509058448533,
+          "bands": {
+            "lt7": {
+              "sessions": 5517,
+              "median_error": -0.21350580530881424,
+              "median_abs_error": 0.23479177378994143,
+              "median_rel_error": -0.49668101569330014
+            },
+            "7to30": {
+              "sessions": 777,
+              "median_error": -0.8999847121383464,
+              "median_abs_error": 2.7826246068966967,
+              "median_rel_error": -0.07197806095979603
+            },
+            "ge30": {
+              "sessions": 721,
+              "median_error": -8.024308575608522,
+              "median_abs_error": 18.089677207004264,
+              "median_rel_error": -0.11040474275267988
+            }
+          },
+          "session_type": {
+            "after_learning": {
+              "sessions": 528,
+              "median_error": -0.19881993810888332,
+              "median_abs_error": 0.26247274867862913,
+              "median_rel_error": -0.1242347706540237
+            },
+            "after_review": {
+              "sessions": 6487,
+              "median_error": -0.22596383019210686,
+              "median_abs_error": 0.30872708335113525,
+              "median_rel_error": -0.4542992311483806
+            }
+          }
+        }
+      },
+      "fsrs6_trained": {
+        "reviews": 5206,
+        "log_loss": 0.5598726646724648,
+        "brier": 0.18960356602122955,
+        "rmse_bins": 0.030249827227129062,
+        "auc": 0.7514510927868013,
+        "mean_predicted": 0.6496214423405808,
+        "observed_success": 0.6402228198232808,
+        "rmse_vs_truth": 0.08126522663898779,
+        "mae_vs_truth": 0.061076682341041424,
+        "move_recall": {
+          "rmse_vs_truth": 0.031576132699235836,
+          "mae_vs_truth": 0.022973344275987257
+        },
+        "days": {
+          "sessions": 7015,
+          "median_error": -0.1377899026001969,
+          "median_abs_error": 0.3056078605865109,
+          "median_rel_error": -0.31849114994264627,
+          "share_too_early": 0.7799002138275125,
+          "mean_error": -1.199098854081347,
+          "n_beyond_horizon": 88,
+          "median_true_days": 1.0371534117372467,
+          "median_pred_days": 0.6310326916352796,
+          "bands": {
+            "lt7": {
+              "sessions": 5517,
+              "median_error": -0.13380268163298908,
+              "median_abs_error": 0.19368480493627582,
+              "median_rel_error": -0.3584351481885315
+            },
+            "7to30": {
+              "sessions": 777,
+              "median_error": -0.8724334124076059,
+              "median_abs_error": 3.16427600853142,
+              "median_rel_error": -0.06964768760504368
+            },
+            "ge30": {
+              "sessions": 721,
+              "median_error": -1.8851653470858132,
+              "median_abs_error": 22.825832865962127,
+              "median_rel_error": -0.027540444441516994
+            }
+          },
+          "session_type": {
+            "after_learning": {
+              "sessions": 528,
+              "median_error": 0.8520300640415284,
+              "median_abs_error": 0.8520300640415284,
+              "median_rel_error": 0.39470319588028535
+            },
+            "after_review": {
+              "sessions": 6487,
+              "median_error": -0.15604719407955325,
+              "median_abs_error": 0.26589321893691276,
+              "median_rel_error": -0.35121385154751583
+            }
+          }
+        }
+      }
+    },
+    "blitzer": {
+      "fsrs6_default": {
+        "reviews": 4240,
+        "log_loss": 0.564938352137748,
+        "brier": 0.180506485941449,
+        "rmse_bins": 0.11968523748216282,
+        "auc": 0.7829130349450658,
+        "mean_predicted": 0.6269514699181399,
+        "observed_success": 0.6912735849056604,
+        "rmse_vs_truth": 0.15158880980604497,
+        "mae_vs_truth": 0.09644361678202897,
+        "move_recall": {
+          "rmse_vs_truth": 0.08977263669797939,
+          "mae_vs_truth": 0.04854626528091424
+        },
+        "days": {
+          "sessions": 5870,
+          "median_error": -0.27646216541121366,
+          "median_abs_error": 0.430740316272248,
+          "median_rel_error": -0.3188819418569123,
+          "share_too_early": 0.8470187393526405,
+          "mean_error": -3.389172102405812,
+          "n_beyond_horizon": 109,
+          "median_true_days": 2.297060577015196,
+          "median_pred_days": 1.8127267030819865,
+          "bands": {
+            "lt7": {
+              "sessions": 4111,
+              "median_error": -0.22416407123374782,
+              "median_abs_error": 0.24004148963623909,
+              "median_rel_error": -0.40838604040033333
+            },
+            "7to30": {
+              "sessions": 871,
+              "median_error": -2.785023744474138,
+              "median_abs_error": 4.154995809300224,
+              "median_rel_error": -0.20141057294247636
+            },
+            "ge30": {
+              "sessions": 888,
+              "median_error": -15.217959303246875,
+              "median_abs_error": 21.29958242285077,
+              "median_rel_error": -0.24555552370474265
+            }
+          },
+          "session_type": {
+            "after_learning": {
+              "sessions": 554,
+              "median_error": -0.29427369573021167,
+              "median_abs_error": 0.29427369573021167,
+              "median_rel_error": -0.13445592020428554
+            },
+            "after_review": {
+              "sessions": 5316,
+              "median_error": -0.2728962202969081,
+              "median_abs_error": 0.4527415780164399,
+              "median_rel_error": -0.36169830013435456
+            }
+          }
+        }
+      },
+      "fsrs6_trained": {
+        "reviews": 4240,
+        "log_loss": 0.5007738543575354,
+        "brier": 0.16546440337194684,
+        "rmse_bins": 0.024020904763438183,
+        "auc": 0.7883478133041623,
+        "mean_predicted": 0.6964517157092801,
+        "observed_success": 0.6912735849056604,
+        "rmse_vs_truth": 0.08227095868046007,
+        "mae_vs_truth": 0.0597165429349048,
+        "move_recall": {
+          "rmse_vs_truth": 0.03264121589782958,
+          "mae_vs_truth": 0.022309808342294738
+        },
+        "days": {
+          "sessions": 5870,
+          "median_error": -0.16148750562811054,
+          "median_abs_error": 0.502100515122625,
+          "median_rel_error": -0.259834787291382,
+          "share_too_early": 0.7427597955706985,
+          "mean_error": -1.7025902573749514,
+          "n_beyond_horizon": 109,
+          "median_true_days": 2.297060577015196,
+          "median_pred_days": 2.2255042796897913,
+          "bands": {
+            "lt7": {
+              "sessions": 4111,
+              "median_error": -0.12868846655603033,
+              "median_abs_error": 0.2288058689598662,
+              "median_rel_error": -0.3018597159274113
+            },
+            "7to30": {
+              "sessions": 871,
+              "median_error": -2.8343478801492132,
+              "median_abs_error": 4.326620605411373,
+              "median_rel_error": -0.20248325250456653
+            },
+            "ge30": {
+              "sessions": 888,
+              "median_error": -10.417509629573193,
+              "median_abs_error": 19.597266351731413,
+              "median_rel_error": -0.16556809855338506
+            }
+          },
+          "session_type": {
+            "after_learning": {
+              "sessions": 554,
+              "median_error": 0.8088517740650243,
+              "median_abs_error": 0.8088517740650243,
+              "median_rel_error": 0.38959215130184743
+            },
+            "after_review": {
+              "sessions": 5316,
+              "median_error": -0.21513904324220495,
+              "median_abs_error": 0.4223818425909649,
+              "median_rel_error": -0.30167280289430015
+            }
+          }
+        }
+      }
+    },
+    "diligent": {
+      "fsrs6_default": {
+        "reviews": 7848,
+        "log_loss": 0.7372296063556669,
+        "brier": 0.24360767584125823,
+        "rmse_bins": 0.17608187700762049,
+        "auc": 0.7080605686314875,
+        "mean_predicted": 0.43592599921374153,
+        "observed_success": 0.5714831804281345,
+        "rmse_vs_truth": 0.2079640978557739,
+        "mae_vs_truth": 0.15373100362354603,
+        "move_recall": {
+          "rmse_vs_truth": 0.12563790303674244,
+          "mae_vs_truth": 0.08570674007013605
+        },
+        "days": {
+          "sessions": 10133,
+          "median_error": -0.23131696145638697,
+          "median_abs_error": 0.2406947376115249,
+          "median_rel_error": -0.6185646775534026,
+          "share_too_early": 0.9607223921839534,
+          "mean_error": -1.4268814679240511,
+          "n_beyond_horizon": 49,
+          "median_true_days": 0.445782243247097,
+          "median_pred_days": 0.17682040869746532,
+          "bands": {
+            "lt7": {
+              "sessions": 8996,
+              "median_error": -0.21619897247073167,
+              "median_abs_error": 0.21770272171538113,
+              "median_rel_error": -0.6874367696916511
+            },
+            "7to30": {
+              "sessions": 636,
+              "median_error": -3.038868867270866,
+              "median_abs_error": 3.3852943077714017,
+              "median_rel_error": -0.2538632929019031
+            },
+            "ge30": {
+              "sessions": 501,
+              "median_error": -12.122950384041587,
+              "median_abs_error": 14.462651952898213,
+              "median_rel_error": -0.1915128211114648
+            }
+          },
+          "session_type": {
+            "after_learning": {
+              "sessions": 500,
+              "median_error": -0.11298132606239775,
+              "median_abs_error": 0.11298132606239775,
+              "median_rel_error": -0.1515682801873608
+            },
+            "after_review": {
+              "sessions": 9633,
+              "median_error": -0.23778284992340903,
+              "median_abs_error": 0.24834230062647095,
+              "median_rel_error": -0.6510236647214136
+            }
+          }
+        }
+      },
+      "fsrs6_trained": {
+        "reviews": 7848,
+        "log_loss": 0.604333413904231,
+        "brier": 0.20911713351605815,
+        "rmse_bins": 0.022684410314814073,
+        "auc": 0.7210919803713505,
+        "mean_predicted": 0.5781885117572405,
+        "observed_success": 0.5714831804281345,
+        "rmse_vs_truth": 0.08246302764592807,
+        "mae_vs_truth": 0.06445966198883829,
+        "move_recall": {
+          "rmse_vs_truth": 0.03402544504341891,
+          "mae_vs_truth": 0.025883412225015674
+        },
+        "days": {
+          "sessions": 10133,
+          "median_error": -0.15114748717557755,
+          "median_abs_error": 0.17029045408693422,
+          "median_rel_error": -0.39026212534602717,
+          "share_too_early": 0.9259844073818218,
+          "mean_error": -0.7837070503423378,
+          "n_beyond_horizon": 49,
+          "median_true_days": 0.445782243247097,
+          "median_pred_days": 0.2889544465255628,
+          "bands": {
+            "lt7": {
+              "sessions": 8996,
+              "median_error": -0.14110534969674363,
+              "median_abs_error": 0.1471990162969312,
+              "median_rel_error": -0.4102877832345614
+            },
+            "7to30": {
+              "sessions": 636,
+              "median_error": -3.055804024047239,
+              "median_abs_error": 3.5129032877157553,
+              "median_rel_error": -0.25764608770487973
+            },
+            "ge30": {
+              "sessions": 501,
+              "median_error": -6.198241376690788,
+              "median_abs_error": 13.124752369898154,
+              "median_rel_error": -0.08034273116951929
+            }
+          },
+          "session_type": {
+            "after_learning": {
+              "sessions": 500,
+              "median_error": -0.15377371162409226,
+              "median_abs_error": 0.1741954935875636,
+              "median_rel_error": -0.2292453950541988
+            },
+            "after_review": {
+              "sessions": 9633,
+              "median_error": -0.15093538506304538,
+              "median_abs_error": 0.16893014677870402,
+              "median_rel_error": -0.4021397956670236
+            }
+          }
+        }
+      }
+    }
+  },
+  "fit": {
+    "fsrs6_trained": {
+      "reviews": 67041,
+      "log_loss": 0.571731813822902,
+      "brier": 0.19523643411051597,
+      "rmse_bins": 0.013537499123716453,
+      "auc": 0.7448166810445346,
+      "mean_predicted": 0.6266734075750711,
+      "observed_success": 0.6207842961769663,
+      "rmse_vs_truth": 0.08267338663069064,
+      "mae_vs_truth": 0.06183710664036737,
+      "move_recall": {
+        "rmse_vs_truth": 0.03300613014305233,
+        "mae_vs_truth": 0.02385815187335612
+      },
+      "days": {
+        "sessions": 89163,
+        "median_error": -0.14966775913838076,
+        "median_abs_error": 0.22885527781892812,
+        "median_rel_error": -0.34111580661340657,
+        "share_too_early": 0.8420308872514384,
+        "mean_error": -0.9787800031339048,
+        "n_beyond_horizon": 845,
+        "median_true_days": 0.6603158350525906,
+        "median_pred_days": 0.4310382009729752,
+        "bands": {
+          "lt7": {
+            "sessions": 72943,
+            "median_error": -0.1377938771047123,
+            "median_abs_error": 0.16421332215423648,
+            "median_rel_error": -0.3852696851229472
+          },
+          "7to30": {
+            "sessions": 8523,
+            "median_error": -2.2937986398199026,
+            "median_abs_error": 3.3459984472432964,
+            "median_rel_error": -0.17841091616278415
+          },
+          "ge30": {
+            "sessions": 7697,
+            "median_error": -5.0913301269488755,
+            "median_abs_error": 15.162374118084045,
+            "median_rel_error": -0.07979717448222542
+          }
+        },
+        "session_type": {
+          "after_learning": {
+            "sessions": 5916,
+            "median_error": 0.4819042923322183,
+            "median_abs_error": 0.48553645812986523,
+            "median_rel_error": 0.22168819938692058
+          },
+          "after_review": {
+            "sessions": 83247,
+            "median_error": -0.16085949145196732,
+            "median_abs_error": 0.21571350146747725,
+            "median_rel_error": -0.3633401517976622
+          }
+        }
+      }
+    }
+  },
+  "optimizer": {
+    "loss": 0.571731813822902,
+    "iterations": 1416,
+    "evaluations": 1537,
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "max_abs_projected_gradient": 3.376712876899273e-05,
+    "device": "cpu"
+  },
+  "base_rate": 0.6207842961769663,
+  "personalisation": "skipped (--no-personalise)",
+  "split": {
+    "fit": [
+      "synth_balanced_001",
+      "synth_balanced_004",
+      "synth_balanced_006",
+      "synth_balanced_007",
+      "synth_balanced_009",
+      "synth_balanced_010",
+      "synth_balanced_012",
+      "synth_balanced_014",
+      "synth_balanced_015",
+      "synth_balanced_016",
+      "synth_balanced_018",
+      "synth_balanced_019",
+      "synth_balanced_021",
+      "synth_balanced_022",
+      "synth_balanced_023",
+      "synth_balanced_026",
+      "synth_balanced_028",
+      "synth_balanced_030",
+      "synth_balanced_031",
+      "synth_balanced_032",
+      "synth_balanced_034",
+      "synth_balanced_035",
+      "synth_balanced_036",
+      "synth_balanced_038",
+      "synth_balanced_039",
+      "synth_balanced_040",
+      "synth_balanced_042",
+      "synth_balanced_044",
+      "synth_balanced_045",
+      "synth_balanced_046",
+      "synth_balanced_048",
+      "synth_balanced_050",
+      "synth_balanced_052",
+      "synth_balanced_053",
+      "synth_balanced_056",
+      "synth_balanced_057",
+      "synth_balanced_058",
+      "synth_balanced_059",
+      "synth_balanced_060",
+      "synth_balanced_061",
+      "synth_balanced_062",
+      "synth_balanced_063",
+      "synth_balanced_064",
+      "synth_balanced_065",
+      "synth_balanced_066",
+      "synth_balanced_067",
+      "synth_balanced_068",
+      "synth_balanced_070",
+      "synth_balanced_072",
+      "synth_balanced_073",
+      "synth_balanced_075",
+      "synth_balanced_076",
+      "synth_balanced_077",
+      "synth_balanced_078",
+      "synth_balanced_079",
+      "synth_balanced_080",
+      "synth_balanced_082",
+      "synth_balanced_083",
+      "synth_balanced_084",
+      "synth_balanced_085",
+      "synth_balanced_086",
+      "synth_balanced_087",
+      "synth_balanced_088",
+      "synth_balanced_090",
+      "synth_balanced_091",
+      "synth_balanced_093",
+      "synth_balanced_096",
+      "synth_balanced_098",
+      "synth_balanced_099",
+      "synth_balanced_100",
+      "synth_blitzer_002",
+      "synth_blitzer_004",
+      "synth_blitzer_005",
+      "synth_blitzer_007",
+      "synth_blitzer_009",
+      "synth_blitzer_010",
+      "synth_blitzer_011",
+      "synth_blitzer_013",
+      "synth_blitzer_014",
+      "synth_blitzer_017",
+      "synth_blitzer_018",
+      "synth_blitzer_019",
+      "synth_blitzer_020",
+      "synth_blitzer_023",
+      "synth_blitzer_024",
+      "synth_blitzer_025",
+      "synth_blitzer_026",
+      "synth_blitzer_027",
+      "synth_blitzer_030",
+      "synth_blitzer_031",
+      "synth_blitzer_033",
+      "synth_blitzer_037",
+      "synth_blitzer_038",
+      "synth_blitzer_040",
+      "synth_blitzer_041",
+      "synth_blitzer_042",
+      "synth_blitzer_043",
+      "synth_blitzer_045",
+      "synth_blitzer_046",
+      "synth_blitzer_048",
+      "synth_blitzer_049",
+      "synth_blitzer_050",
+      "synth_blitzer_052",
+      "synth_blitzer_053",
+      "synth_blitzer_054",
+      "synth_blitzer_057",
+      "synth_blitzer_059",
+      "synth_blitzer_060",
+      "synth_blitzer_061",
+      "synth_blitzer_062",
+      "synth_blitzer_063",
+      "synth_blitzer_065",
+      "synth_blitzer_066",
+      "synth_blitzer_067",
+      "synth_blitzer_068",
+      "synth_blitzer_069",
+      "synth_blitzer_071",
+      "synth_blitzer_074",
+      "synth_blitzer_075",
+      "synth_blitzer_076",
+      "synth_blitzer_077",
+      "synth_blitzer_078",
+      "synth_blitzer_079",
+      "synth_blitzer_082",
+      "synth_blitzer_083",
+      "synth_blitzer_084",
+      "synth_blitzer_086",
+      "synth_blitzer_088",
+      "synth_blitzer_089",
+      "synth_blitzer_090",
+      "synth_blitzer_091",
+      "synth_blitzer_092",
+      "synth_blitzer_093",
+      "synth_blitzer_094",
+      "synth_blitzer_095",
+      "synth_blitzer_096",
+      "synth_blitzer_097",
+      "synth_blitzer_098",
+      "synth_blitzer_099",
+      "synth_blitzer_100",
+      "synth_diligent_001",
+      "synth_diligent_002",
+      "synth_diligent_003",
+      "synth_diligent_004",
+      "synth_diligent_005",
+      "synth_diligent_006",
+      "synth_diligent_007",
+      "synth_diligent_008",
+      "synth_diligent_009",
+      "synth_diligent_010",
+      "synth_diligent_011",
+      "synth_diligent_012",
+      "synth_diligent_013",
+      "synth_diligent_016",
+      "synth_diligent_019",
+      "synth_diligent_020",
+      "synth_diligent_023",
+      "synth_diligent_024",
+      "synth_diligent_025",
+      "synth_diligent_026",
+      "synth_diligent_027",
+      "synth_diligent_028",
+      "synth_diligent_029",
+      "synth_diligent_030",
+      "synth_diligent_032",
+      "synth_diligent_033",
+      "synth_diligent_035",
+      "synth_diligent_036",
+      "synth_diligent_040",
+      "synth_diligent_042",
+      "synth_diligent_043",
+      "synth_diligent_044",
+      "synth_diligent_045",
+      "synth_diligent_046",
+      "synth_diligent_047",
+      "synth_diligent_048",
+      "synth_diligent_049",
+      "synth_diligent_051",
+      "synth_diligent_052",
+      "synth_diligent_053",
+      "synth_diligent_056",
+      "synth_diligent_057",
+      "synth_diligent_058",
+      "synth_diligent_060",
+      "synth_diligent_062",
+      "synth_diligent_063",
+      "synth_diligent_065",
+      "synth_diligent_066",
+      "synth_diligent_068",
+      "synth_diligent_069",
+      "synth_diligent_070",
+      "synth_diligent_072",
+      "synth_diligent_073",
+      "synth_diligent_077",
+      "synth_diligent_079",
+      "synth_diligent_080",
+      "synth_diligent_083",
+      "synth_diligent_085",
+      "synth_diligent_086",
+      "synth_diligent_087",
+      "synth_diligent_088",
+      "synth_diligent_089",
+      "synth_diligent_090",
+      "synth_diligent_091",
+      "synth_diligent_092",
+      "synth_diligent_093",
+      "synth_diligent_094",
+      "synth_diligent_097",
+      "synth_diligent_098",
+      "synth_diligent_099"
+    ],
+    "validation": [
+      "synth_balanced_008",
+      "synth_balanced_013",
+      "synth_balanced_017",
+      "synth_balanced_029",
+      "synth_balanced_037",
+      "synth_balanced_049",
+      "synth_balanced_074",
+      "synth_balanced_081",
+      "synth_balanced_094",
+      "synth_balanced_097",
+      "synth_blitzer_016",
+      "synth_blitzer_021",
+      "synth_blitzer_028",
+      "synth_blitzer_036",
+      "synth_blitzer_051",
+      "synth_blitzer_055",
+      "synth_blitzer_056",
+      "synth_blitzer_070",
+      "synth_blitzer_081",
+      "synth_blitzer_087",
+      "synth_diligent_015",
+      "synth_diligent_017",
+      "synth_diligent_018",
+      "synth_diligent_022",
+      "synth_diligent_038",
+      "synth_diligent_050",
+      "synth_diligent_054",
+      "synth_diligent_071",
+      "synth_diligent_082",
+      "synth_diligent_096"
+    ],
+    "test": [
+      "synth_balanced_002",
+      "synth_balanced_003",
+      "synth_balanced_005",
+      "synth_balanced_011",
+      "synth_balanced_020",
+      "synth_balanced_024",
+      "synth_balanced_025",
+      "synth_balanced_027",
+      "synth_balanced_033",
+      "synth_balanced_041",
+      "synth_balanced_043",
+      "synth_balanced_047",
+      "synth_balanced_051",
+      "synth_balanced_054",
+      "synth_balanced_055",
+      "synth_balanced_069",
+      "synth_balanced_071",
+      "synth_balanced_089",
+      "synth_balanced_092",
+      "synth_balanced_095",
+      "synth_blitzer_001",
+      "synth_blitzer_003",
+      "synth_blitzer_006",
+      "synth_blitzer_008",
+      "synth_blitzer_012",
+      "synth_blitzer_015",
+      "synth_blitzer_022",
+      "synth_blitzer_029",
+      "synth_blitzer_032",
+      "synth_blitzer_034",
+      "synth_blitzer_035",
+      "synth_blitzer_039",
+      "synth_blitzer_044",
+      "synth_blitzer_047",
+      "synth_blitzer_058",
+      "synth_blitzer_064",
+      "synth_blitzer_072",
+      "synth_blitzer_073",
+      "synth_blitzer_080",
+      "synth_blitzer_085",
+      "synth_diligent_014",
+      "synth_diligent_021",
+      "synth_diligent_031",
+      "synth_diligent_034",
+      "synth_diligent_037",
+      "synth_diligent_039",
+      "synth_diligent_041",
+      "synth_diligent_055",
+      "synth_diligent_059",
+      "synth_diligent_061",
+      "synth_diligent_064",
+      "synth_diligent_067",
+      "synth_diligent_074",
+      "synth_diligent_075",
+      "synth_diligent_076",
+      "synth_diligent_078",
+      "synth_diligent_081",
+      "synth_diligent_084",
+      "synth_diligent_095",
+      "synth_diligent_100"
+    ]
+  },
+  "environment": {
+    "python": "3.13.3",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "gpu": null,
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O"
+  },
+  "seconds": 290.8
+}

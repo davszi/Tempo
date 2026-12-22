@@ -40,7 +40,8 @@ The Learning path uses `POST /api/learning` instead of steps 1–2; its final mo
 
 The [practice contract](../app-practice/app-practice.md#screens-and-practice)
 owns Learning/Repeating behavior and the difference between the settled
-planner-only/no-hints requirement and the current chosen-line/hint paths.
+planner-only requirement and the current chosen-line path; Repeating has
+shown no hints since 2026-12-09.
 Architecturally, the Practice controller handles move/session state; the ML
 controller handles stored progress and the engine; the store owns database
 transactions. Both modes append to the same `practice_events` history.
@@ -59,9 +60,12 @@ The response time is the browser's measurement when the request carries `respons
 
 Learning initializes a missing `player_lines` row only: existing progress,
 first learned date, last review and due date survive later Learning completions.
-An unfinished session may leave attempts without a completion. The early-close
-path (`abandon_review`, lines 108–129) requires a running review and at least one persisted wrong attempt;
-its Again grade, schedule update and completion are written in one transaction before the session is deleted.
+An unfinished session may leave attempts without a completion. Since 2026-12-09 a Repeating review
+ends in the backend on a second miss, "I don't remember" or a mistake over the limit (`_end_review`), and the
+leaving path (`abandon_review`) grades Again only a review whose wrong attempt waits for its retry and
+discards any other; an Again grade, schedule update and completion are written in one transaction before the
+session is deleted. A practice replay (`replay_review`) writes its completion without a grade and no schedule
+update ([App & Practice](../app-practice/app-practice.md#review-replays-and-leaving)).
 Browser saves and their resume limitations are owned by
 [App & Practice](../app-practice/app-practice.md#saved-lessons-and-interrupted-sessions).
 
@@ -112,17 +116,16 @@ a weights file uses dependency default weights, with the same empty steps (lines
 supply `backend/fitted_global.csv`. `backend/requirements.txt` permits `fsrs>=6,<7`, `Flask>=3.1,<4` and `tzdata>=2024.1`
 without a lock file.
 
-**Where the runtime weights come from.** Since `fd3fe89` (2026-11-17), `backend/fitted_global.csv` is the A1c-pass fit of seed 20261111 from the [move recall experiment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md). On 2026-11-25 the 21 values of the CSV were compared with `ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json` (`parameters`) and are equal. That fit was trained on simulated clients with per-move recall; the app's scheduler still works at line level. The [move recall record](../move-recall/move-recall.md#74-which-weights-ship) says per-move weights and a per-move scheduler should ship together and leaves which weights ship to a team decision, so this pairing is an unresolved difference, not an accepted choice ([project context](../../PROJECT_CONTEXT.md)). Updating the file is a manual commit; the app never reads experiment output.
+**Where the runtime weights come from.** Since 2026-12-12, `backend/fitted_global.csv` is the refit of the [2026-12-09 experiment](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md), attempt 1 (seed 20261111); on 2026-12-12 its 21 values were compared with `ml/experiments/2026-12-09-retrain-revised-rule/results/refit/fsrs6_general_parameters.json` (`parameters`) and are equal. From `fd3fe89` (2026-11-17) to 2026-12-12 the file was the A1c-pass fit of seed 20261111 from the [move recall experiment](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md), equal to `ml/experiments/2026-11-16-move-recall/results/seed-20261111/A1c-pass/fsrs6_general_parameters.json` (compared on 2026-11-25). Both fits were trained on simulated clients with per-move recall, the refit on reviews graded by the rule of 2026-12-09; since 2026-12-07 the scheduler matches per-move weights ([move recall record, 6.1](../move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)). Why the refit ships is in the [move recall record, 7.4](../move-recall/move-recall.md#74-which-weights-ship). Updating the file is a manual commit; the app never reads experiment output.
 
 `initial_schedule` serializes a `Card` due at the next-day time; `schedule_review` deserializes
 the saved card, calls `Scheduler.review_card` with `Rating[grade]` and the review
-timestamp, and serializes the returned card as JSON into `player_lines.fsrs_state`. `target_recall` is the scheduler's
-`desired_retention`; memory is `card.stability` plus the FSRS-6 forgetting
+timestamp, and serializes the returned card as JSON into `player_lines.fsrs_state`. Since 2026-12-07 `schedule_review` takes the review's player moves `M` and uses a copy of the scheduler whose `desired_retention` is `R*(M)`, so a line is due when its pass chance falls to 0.9 ([move recall record, section 6.1](../move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)); `MLEngine.target_recall(M)` returns `R*(M)`; memory is `card.stability` plus the FSRS-6 forgetting
 curve at the fractional days since `card.last_review` (`MLEngine.recall_after`,
 the same curve as `get_card_retrievability`, which counts whole days only),
 with both values null before initialized stability.
 
-The app sets neither `desired_retention` nor `enable_fuzzing`. In the local app environment (`fsrs` 6.3.2, read on 2026-11-25 with `inspect.signature(Scheduler.__init__)`) their defaults are 0.9 and `True`, and `maximum_interval` defaults to 36,500 days. A Docker build installs whatever `fsrs` version in the allowed range is current at build time; that version was not checked. With fuzzing on, a due date is randomized around the interval, so a precise 0.9 crossing cannot be inferred from the due time alone. Display semantics and snapshot freshness belong to
+The app sets `desired_retention` per line length, as above, and does not set `enable_fuzzing`. In the local app environment (`fsrs` 6.3.2, read on 2026-11-25 with `inspect.signature(Scheduler.__init__)`) their defaults are 0.9 and `True`, and `maximum_interval` defaults to 36,500 days. A Docker build installs whatever `fsrs` version in the allowed range is current at build time; that version was not checked. With fuzzing on, a due date is randomized around the interval, so a precise 0.9 crossing cannot be inferred from the due time alone. Display semantics and snapshot freshness belong to
 [App & Practice](../app-practice/app-practice.md#memory-displays-and-limits).
 
 ## Accounts and sign-in sessions

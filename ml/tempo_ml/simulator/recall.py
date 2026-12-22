@@ -3,9 +3,10 @@
 Owner: docs/topics/synthetic-clients/record.md, sections 3.3 and 3.4.
 
 Recall is per move: in Repeating Mode each repertoire move's first attempt is
-correct with probability R, and a wrong move is taken back and retried (at
-most ``DEFAULT_MAX_ATTEMPTS_PER_MOVE`` attempts). A review passes with at most
-L(M) first-attempt mistakes, so its chance is ``p_pass(R, M)``
+correct with probability R. A wrong move is taken back and retried once, right
+with probability ``RETRY_CHANCE`` (session grading record, section 3.8); a
+second miss ends the review as Again. A review passes with at most L(M)
+first-attempt mistakes, each retried right, so its chance is ``p_pass(R, M)``
 (``tempo_ml.pass_chance``).
 
 Latency of one attempt:
@@ -24,10 +25,12 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from .grading import RETRY_CHANCE
+
 if TYPE_CHECKING:
     from .clients import ClientTraits
 
-DEFAULT_MAX_ATTEMPTS_PER_MOVE = 5
+ATTEMPTS_PER_MOVE = 2  # the first attempt and one retry (session grading record, section 4.1)
 
 
 @dataclass(frozen=True)
@@ -37,13 +40,16 @@ class MoveEvent:
     Attributes:
         index: 0-based position of the move within the line's repertoire moves.
         attempt_times_ms: Latency of each attempt; all but the last were wrong
-            (Repeating Mode retracts a wrong move and the client retries).
+            (Repeating Mode retracts a wrong move and the client retries once).
         first_attempt_correct: Whether the first attempt was the repertoire move.
+        found: Whether the last attempt was the repertoire move; False is a
+            double miss, which ends the review.
     """
 
     index: int
     attempt_times_ms: tuple[float, ...]
     first_attempt_correct: bool
+    found: bool = True
 
     @property
     def time_ms(self) -> float:
@@ -78,15 +84,13 @@ def sample_move_time_ms(
 
 
 def play_move(index: int, R: float, reps: int, traits: "ClientTraits", rng: np.random.Generator,
-              max_attempts: int = DEFAULT_MAX_ATTEMPTS_PER_MOVE) -> MoveEvent:
-    """One repertoire move in Repeating Mode: attempts until correct or ``max_attempts``."""
-    times: list[float] = []
-    first_correct = False
-    for attempt in range(max_attempts):
+              retry_chance: float = RETRY_CHANCE) -> MoveEvent:
+    """One repertoire move in Repeating Mode: the first attempt is right with chance R; after a miss,
+    one retry is right with chance ``retry_chance``."""
+    times = [sample_move_time_ms(traits, R, reps, rng)]
+    first_correct = bool(rng.random() < R)
+    found = first_correct
+    if not first_correct:
         times.append(sample_move_time_ms(traits, R, reps, rng))
-        correct = rng.random() < R
-        if attempt == 0:
-            first_correct = correct
-        if correct:
-            break
-    return MoveEvent(index=index, attempt_times_ms=tuple(times), first_attempt_correct=first_correct)
+        found = bool(rng.random() < retry_chance)
+    return MoveEvent(index=index, attempt_times_ms=tuple(times), first_attempt_correct=first_correct, found=found)

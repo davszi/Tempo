@@ -1,8 +1,10 @@
 """Decide keep, extend or drop for every line left after trim and merge, from masters counts.
 
 Usage, from the repository root, after rebuild.py:
-    python docs/topics/catalog-data/evidence/rebuild-analysis/classify.py
-Writes decisions.csv and classify.json next to this script. A position missing
+    python docs/topics/catalog-data/evidence/rebuild-analysis/classify.py [CARDS SUFFIX]
+Writes decisions.csv and classify.json next to this script. With CARDS (a file
+next to this script) and SUFFIX, it reads that file instead of cards.json and
+writes decisions{SUFFIX}.csv and classify{SUFFIX}.json, as split_cards.py needs. A position missing
 from masters.json is fetched once (see masters.py).
 
 Rules (thresholds are proposals, see the proposal record):
@@ -54,7 +56,8 @@ def parts(name):
     return set(re.split(r': |, ', name))
 
 
-cards = json.load(open(os.path.join(HERE, 'cards.json'), encoding='utf-8'))
+CARDS, SUFFIX = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ('cards.json', '')
+cards = json.load(open(os.path.join(HERE, CARDS), encoding='utf-8'))
 rows = []
 for c in cards['cards']:
     names = [c['name']] + c['aliases']
@@ -82,7 +85,7 @@ for c in cards['cards']:
                      joke=int(joke), trap=int(trap), decision=decision, also_names='; '.join(c['aliases']),
                      moves=' '.join(c['moves'])))
 masters.save()
-with open(os.path.join(HERE, 'decisions.csv'), 'w', newline='', encoding='utf-8') as f:
+with open(os.path.join(HERE, f'decisions{SUFFIX}.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)
@@ -102,5 +105,5 @@ out = dict(thresholds=dict(min_own_moves=MIN, common_games=COMMON, rare_games=RA
            trap_named=sum(r['trap'] for r in rows),
            short=dict(lines=len(short_rows), decisions=dict(sorted(Counter(r['decision'] for r in short_rows).items())),
                       master_games_quartiles=[games[len(games) // 4], games[len(games) // 2], games[3 * len(games) // 4]]))
-json.dump(out, open(os.path.join(HERE, 'classify.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(HERE, f'classify{SUFFIX}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1))

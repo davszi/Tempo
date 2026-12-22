@@ -1,0 +1,143 @@
+{
+ "typical_master_games": {
+  "3": 177,
+  "4": 77,
+  "5": 124,
+  "6": 195,
+  "7": 283.5,
+  "8": 191.0,
+  "9": 81.0,
+  "10": 80,
+  "11": 45.5,
+  "12": 31
+ },
+ "typical_online_games": {
+  "3": 433893,
+  "4": 106796,
+  "5": 74197,
+  "6": 46821,
+  "7": 24590.5,
+  "8": 17743.5,
+  "9": 6777.0,
+  "10": 5091,
+  "11": 4250.5,
+  "12": 760
+ },
+ "shares": {
+  "0.02": {
+   "outcomes": {
+    "keep": 1045,
+    "extend": 247,
+    "drop": 116
+   },
+   "from_today": {
+    "drop -> drop": 57,
+    "drop -> extend": 105,
+    "drop -> keep": 7,
+    "extend -> extend": 138,
+    "keep -> extend": 4,
+    "keep -> keep": 876,
+    "review -> drop": 59,
+    "review -> keep": 162
+   },
+   "families": {
+    "Caro-Kann Defense": {
+     "keep": 24,
+     "extend": 16,
+     "drop": 1
+    },
+    "Scotch Game": {
+     "keep": 24,
+     "drop": 1,
+     "extend": 2
+    }
+   }
+  },
+  "0.05": {
+   "outcomes": {
+    "keep": 1008,
+    "extend": 242,
+    "drop": 158
+   },
+   "from_today": {
+    "drop -> drop": 62,
+    "drop -> extend": 100,
+    "drop -> keep": 7,
+    "extend -> extend": 138,
+    "keep -> drop": 2,
+    "keep -> extend": 4,
+    "keep -> keep": 874,
+    "review -> drop": 94,
+    "review -> keep": 127
+   },
+   "families": {
+    "Caro-Kann Defense": {
+     "keep": 24,
+     "extend": 16,
+     "drop": 1
+    },
+    "Scotch Game": {
+     "keep": 23,
+     "drop": 2,
+     "extend": 2
+    }
+   }
+  },
+  "0.1": {
+   "outcomes": {
+    "keep": 976,
+    "drop": 194,
+    "extend": 238
+   },
+   "from_today": {
+    "drop -> drop": 66,
+    "drop -> extend": 96,
+    "drop -> keep": 7,
+    "extend -> extend": 138,
+    "keep -> drop": 10,
+    "keep -> extend": 4,
+    "keep -> keep": 866,
+    "review -> drop": 118,
+    "review -> keep": 103
+   },
+   "families": {
+    "Caro-Kann Defense": {
+     "keep": 24,
+     "extend": 16,
+     "drop": 1
+    },
+    "Scotch Game": {
+     "drop": 4,
+     "keep": 21,
+     "extend": 2
+    }
+   }
+  }
+ },
+ "jokes_at_share_0.05": {
+  "0.05": {
+   "lines": 70,
+   "drop": 21,
+   "keep": 30,
+   "extend": 19
+  },
+  "0.1": {
+   "lines": 70,
+   "drop": 28,
+   "keep": 24,
+   "extend": 18
+  },
+  "0.25": {
+   "lines": 70,
+   "drop": 35,
+   "keep": 20,
+   "extend": 15
+  },
+  "0.5": {
+   "lines": 70,
+   "drop": 40,
+   "keep": 17,
+   "extend": 13
+  }
+ }
+}

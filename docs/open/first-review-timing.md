@@ -38,18 +38,20 @@ Source inspected at `cf7b7be`, runtime weights at `fd3fe89`:
 
 Design arithmetic, not a measurement: at the scheduler's desired retention
 of 0.9, the py-fsrs interval equals the stability in days, rounded and at
-least one day. Since `fd3fe89` the runtime weights in
-[`backend/fitted_global.csv`](../../backend/fitted_global.csv) are the
-per-move A1c-pass fit of seed 20261111 from the
-[move-recall experiment](../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md)
-(`w0 = 0.212`, `w1 = 1.2931`, `w2 = 2.01454`, `w3 = 9.681611`; identical to
-`results/seed-20261111/A1c-pass/fsrs6_general_parameters.json`). With them, a
+least one day. Since 2026-12-12 the runtime weights in
+[`backend/fitted_global.csv`](../../backend/fitted_global.csv) are the refit
+of the [2026-12-09 experiment](../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md),
+attempt 1 (`w0 = 0.212`, `w1 = 1.2931`, `w2 = 2.231371`, `w3 = 14.557158`;
+identical to `results/refit/fsrs6_general_parameters.json`). With them, a
 first review graded Again or Hard is next due after 1 day, Good after 2 days
-and Easy after 10 days. The line-level weights before `fd3fe89`
-(`w2 = 2.2400`, `w3 = 8.2956`) gave 2 and 8 days. The scheduler still uses
-line-level recall, which the
-[move recall record](../topics/move-recall/move-recall.md) says should not be
-combined with per-move weights; that question is separate from this proposal.
+and Easy after 15 days. From `fd3fe89` to 2026-12-12 they were the per-move
+A1c-pass fit of seed 20261111 from the
+[move-recall experiment](../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md)
+(`w2 = 2.01454`, `w3 = 9.681611`), which gave 1 day after Again or Hard, 2 after Good and 10 after Easy. The line-level weights before `fd3fe89`
+(`w2 = 2.2400`, `w3 = 8.2956`) gave 2 and 8 days. These days use a per-move
+target of 0.9. Since 2026-12-07 the scheduler uses each line's `R*(M)`
+([move recall record, 6.1](../topics/move-recall/move-recall.md#61-per-line-scheduling-in-the-app-2026-12-07)),
+so they hold for one-move lines and are not restated per length.
 
 ## The problem from the player's side
 
@@ -70,7 +72,7 @@ measured with TEMPO players.
 Today the first review usually comes in step 2. The decided
 [session grading rule](../topics/session-grading/session-grading.md) can
 grade a clean, quick run Easy, which by the arithmetic above schedules the
-next review 10 days later. By then much of a line learned the same day may be
+next review 15 days later (10 with the weights loaded until 2026-12-12). By then much of a line learned the same day may be
 gone; the player fails, the line drops to Again, and their first experience
 of Repeating is "I thought I knew this." The schedule took a test of
 short-term memory as proof that the line had stuck.
