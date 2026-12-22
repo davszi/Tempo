@@ -172,6 +172,46 @@ def trimmed(uci, off):
     return " ".join(mv if (len(mv) - 1) % 2 == off else mv[:-1])
 
 
+# ---------------------------------------------------------------- what identifies a line
+
+def identity(D):
+    """Two lines with one name, and one move list in two families: each pair is two lines."""
+    l1, l2, en, qg = (D.now[i] for i in (641, 642, 464, 3260))
+    assert l1[2] == l2[2] == "London System, with Be2" and l1[4] == l2[4] == "London System" and l1[3] != l2[3]
+    assert en[3] == qg[3] and (en[4], qg[4]) == ("English Opening", "Queen's Gambit")
+    assert en[2].endswith("Symmetrical Variation") and qg[2].endswith("Semi-Tarrasch Defense")
+    m1, m2, same = san_list(l1[3]), san_list(l2[3]), san_list(en[3])
+    split = next(k for k, (a, b) in enumerate(zip(m1, m2)) if a != b)
+    blocks = [("Same family and name, different moves", range(split),
+               [("London System", "with Be2", m1), ("London System", "with Be2", m2)]),
+              ("Same moves, different family", range(len(same)),
+               [("English Opening", "Symmetrical Variation", same), ("Queen's Gambit", "Semi-Tarrasch Defense", same)])]
+
+    b, y = [], 0
+    for title, quiet, rows in blocks:
+        b += [caps(14, y + 20, title), text(986, y + 20, "two lines", 16, C.accent, "end", 700)]
+        for k, (fam, name, moves) in enumerate(rows):
+            top = y + 34 + k * 58
+            s, _, _, _ = strip(240, top + 4, moves, 0, 0, 62, 6, fs=14.5, quiet=quiet)
+            b += [text(14, top + 18, fam, 16.5, C.ink, weight=700), text(14, top + 38, name, 14.5, C.sub), s]
+        y += 176
+    wide = (1000, y - 26, "".join(b))
+
+    nb, y = [], 0
+    for title, quiet, rows in blocks:
+        nb.append(caps(8, y + 16, title, 11.5))
+        y += 28
+        for fam, name, moves in rows:
+            s, bottom, _, _ = strip(8, y + 26, moves, 0, 0, 52, 5, 6, 28, 12.5, quiet)
+            nb += [text(8, y + 16, fam, 14.5, C.ink, weight=700, tail=(name, 13, C.sub)), s]
+            y = bottom + 12
+        nb.append(text(8, y + 10, "two lines", 14.5, C.accent, weight=700))
+        y += 40
+    return pair("Two lines share the family London System and the name with Be2 but differ in their moves; the English Opening's "
+                "Symmetrical Variation and the Queen's Gambit's Semi-Tarrasch Defense share all nine moves but not the family. "
+                "Each pair is two lines", wide, (360, y - 22, "".join(nb)))
+
+
 # ---------------------------------------------------------------- CR1 to CR3
 
 def ground_rules(D):
@@ -668,6 +708,6 @@ def line_ids(D):
 
 def rule_figures(old, now, p):
     D = Data(old, now, p)
-    return {"ground-rules": ground_rules(D), "trim": trim(D), "merge-same": merge_same(D), "order-cases": order_cases(D),
+    return {"identity": identity(D), "ground-rules": ground_rules(D), "trim": trim(D), "merge-same": merge_same(D), "order-cases": order_cases(D),
             "merged-routes": merged_routes(D), "shared-position": shared_position(D), "two-counts": two_counts(D),
             "played-examples": played_examples(D), "grow": grow(D), "grown-merge": grown_merge(D), "line-ids": line_ids(D)}

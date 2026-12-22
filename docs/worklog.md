@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Reduce the catalog page's identity chapter to one idea
+
+At a project member's request, the chapter "A line is recognised by its family and moves, never by its name" of [The database and catalog](topics/catalog-data/index.md) presents only that idea. A new Figure 8, drawn by `rule_figures.py`, shows two London System lines with one name and different moves, and one list of nine moves stored in two families.
+
+- **Removed from the page:** the drawing of the Hunt Variation across the rebuild and the `Store.add_line` steps with their text. [Catalog & Data](topics/catalog-data/catalog-data.md#storage-operations-and-constraints) keeps those facts. Later figures move down by one number, to 35 in all.
+- **Moved:** the fold on what the database checks, to the chapter on the five tables. Its sentence on upgrading older layouts now links to decision 9.
+
+Checked: `catalog_figures.py --check`; both chapters at 1600 and 390 pixels in the dark theme. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Name lines instead of numbering them on the catalog page
 
 At a project member's request, [The database and catalog](topics/catalog-data/index.md) calls lines by their opening names, because a reader is never told what a number such as 982 stands for. Eight captions, the text and Figures 2, 5, 7, 8, 16 and 27 changed. A number stays only as the value of a `line_id` field in the table rows of Figures 7 and 16, and the text says what it is.

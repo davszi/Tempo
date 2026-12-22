@@ -189,6 +189,12 @@ with unchanged moves, and 357 headings; the other 362 headings are new.
 Source inspection and a read-only query on 2026-12-08, recorded under
 [catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08).
 
+The page shows the identity on two pairs of the rebuilt catalog. Lines 641
+and 642 are both named "London System, with Be2"; they part at White's fifth
+move, 5.Be2 against 5.h3 c5 6.Be2. Lines 464 (English Opening, Symmetrical
+Variation) and 3260 (Queen's Gambit Declined, Semi-Tarrasch Defense) have the
+same nine plies in two families. `rule_figures.py` asserts both.
+
 ### 7. Lines form a tree through `parent_line_id`
 
 `opening_lines` gains a nullable `parent_line_id`: the longest other line of
@@ -536,8 +542,8 @@ the page has four groups:
 
 - **The database:** what the app reads from `backend/tempo_demo.sqlite`:
   chess terms and session sides, where the lines come from, the line tree and
-  learnability, the five tables, one learned line as rows, and how a line
-  keeps its identity.
+  learnability, the five tables, one learned line as rows, and what
+  identifies a line.
 - **Why the catalog was rebuilt:** the analysis findings, then the build
   stages with each of the sixteen rules in one sentence.
 - **The sixteen rules, on real lines:** CR1 to CR3 in one chapter, CR7 and
@@ -579,10 +585,8 @@ analysis outputs; it takes the case of CR6 from `case()` of the import tool
 and the thresholds from `backend/catalog_rules.py`, and it stops when an
 example no longer behaves as drawn. The `--check` option of
 `catalog_figures.py` compares the page with fresh drawings without
-writing. Four figures are source-authored HTML in `index.md` and are their own
-generators: the `add_line` steps, which follow
-[storage operations](#storage-operations-and-constraints), and the build
-stages, the import tool and the decision board, which follow the rebuild
+writing. Three figures are source-authored HTML in `index.md` and are their own
+generators: the build stages, the import tool and the decision board, which follow the rebuild
 record. Since
 2026-12-08 the generator converts moves to the usual notation with the
 `chess` package of `backend/requirements.txt`, so it runs in the

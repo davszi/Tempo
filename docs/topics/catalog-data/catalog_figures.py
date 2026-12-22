@@ -821,77 +821,6 @@ def rows_982(d):
                 "and two more Learning sessions", wide, narrow)
 
 
-# ---------------------------------------------------------------- Figure: identity through an update
-
-def identity(old, now):
-    """Line 982 and the Hunt Variation (line 995) across the rebuild."""
-    o982, o995 = old["line"][982][3], old["line"][995][3]
-    n982 = now["line"][982][3]
-    route = [r for r in now["routes"] if r[1] == o995]
-    assert o982 == UCI[982] and o995 == UCI[995] and n982 == o995.rsplit(" ", 1)[0]
-    assert len(route) == 1 and route[0][2] == 982 and route[0][3] == "Alekhine Defense: Hunt Variation"
-    assert not now["learnable"](982) and 995 not in now["line"]
-    below = sum(1 for i in now["line"] if i != 982 and now["learnable"](i) and _under(now, i, 982))
-    n_old, n_now = notation(SAN[982], 0), notation(now["san"][982], 0)
-
-    def node(x, y, w, label, sub, sub2, learnable, accent=False, fs=17):
-        h = 84 if fs > 15 else 78
-        out = [rect(x, y, w, h, C.panel, C.accent if accent else C.line, 10)]
-        out.append(circle(x + 20, y + 26, 7, C.accent if learnable else C.bg, None if learnable else C.sub, 2.5))
-        out.append(text(x + 36, y + 31, label, fs, C.ink, weight=600))
-        out.append(text(x + 36, y + 31 + fs + 4, sub, fs - 3, C.sub, mono=True))
-        out.append(text(x + 36, y + 31 + 2 * fs + 7, sub2, fs - 3, C.dim))
-        return out
-
-    cap = dict(weight=600, mono=True, extra=' letter-spacing="1.5"')
-    W, body = 1000, []
-    body.append(text(10, 24, "BEFORE THE REBUILD", 15, C.dim, **cap))
-    body += node(10, 40, 400, "Alekhine Defense", n_old, "heading · 7 plies, ends on White's move", False)
-    body.append(path("M40 124 V176 H58", C.line, 2))
-    body += node(58, 150, 352, "Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on White's 5.c5", True)
-    body.append(arrow(424, 150, 500, 150, C.dim, 3))
-    body.append(text(462, 136, "rebuild", 16, C.dim, "middle"))
-    body.append(text(520, 24, "AFTER: THE SAME line_id", 15, C.dim, **cap))
-    body += node(520, 40, 470, "Alekhine Defense", n_now, f"heading where its lines branch · "
-                 f"{below} learnable lines below", False, True)
-    body += [rect(520, 150, 470, 112, "none", C.violet, 12, ' stroke-dasharray="6 4"'),
-             text(536, 178, "opening_line_routes", 17, C.violet, weight=700, mono=True),
-             text(536, 204, "Hunt Variation · B03", 16, C.ink, weight=600),
-             text(536, 228, "e2e4 g8f6 … d5b6 c4c5", 15, C.sub, mono=True),
-             text(536, 250, "merged into Alekhine Defense once 5.c5 was trimmed", 15, C.dim)]
-    body.append(arrow(560, 150, 560, 130, C.violet, 2))
-    body.append(text(10, 300, "A kept line or heading keeps its line_id; a merged line's own moves, name and ECO code "
-                     "stay as a route to the row it merged into.", 16, C.sub))
-    wide = (W, 312, "".join(body))
-
-    NW, nb = 300, []
-    nb.append(text(8, 16, "BEFORE THE REBUILD", 12.5, C.dim, weight=600, mono=True))
-    nb += node(8, 26, 284, "Alekhine Defense", "… 3.d4 d6 4.c4", "heading · 7 plies", False, fs=14.5)
-    nb += node(8, 112, 284, "Hunt Variation", "… 4…Nb6 5.c5", "learnable · ends on 5.c5", True, fs=14.5)
-    nb.append(arrow(30, 198, 30, 228, C.dim, 2.5))
-    nb.append(text(44, 218, "rebuild", 12.5, C.dim))
-    nb.append(text(8, 250, "AFTER: THE SAME line_id", 12.5, C.dim, weight=600, mono=True))
-    nb += node(8, 260, 284, "Alekhine Defense", "… 4.c4 Nb6", f"heading · {below} learnable below", False,
-               True, 14.5)
-    nb += [rect(8, 350, 284, 92, "none", C.violet, 10, ' stroke-dasharray="6 4"'),
-           text(20, 372, "opening_line_routes", 13.5, C.violet, weight=700, mono=True),
-           text(20, 394, "Hunt Variation · B03", 13, C.ink, weight=600),
-           text(20, 414, "… d5b6 c4c5", 12.5, C.sub, mono=True),
-           text(20, 432, "merged into Alekhine Defense", 12.5, C.dim)]
-    narrow = (NW, 450, "".join(nb))
-    return pair("The Alekhine Defense row and its Hunt Variation, before and after the rebuild: the first keeps its line_id as the "
-                "heading at 4…Nb6; the Hunt Variation, trimmed of 5.c5, merged into it and its moves are a route "
-                "pointing at it", wide, narrow)
-
-
-def _under(d, i, root):
-    while d["line"][i][1] is not None:
-        i = d["line"][i][1]
-        if i == root:
-            return True
-    return False
-
-
 # ---------------------------------------------------------------- Figure: the four tables
 
 def schema(_d):
@@ -1900,7 +1829,6 @@ def figures(d, now, p):
         "tree": alekhine_tree(now, True),
         "schema": schema(now),
         "rows-982": rows_982(d),
-        "identity": identity(d, now),
         "findings": findings_bars(d, p),
         "advance": advance_figure(p),
         "main-line": main_line_figure(p),
