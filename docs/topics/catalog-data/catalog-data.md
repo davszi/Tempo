@@ -168,8 +168,15 @@ trimming inside each family gives four pairs of lines in different families
 the same moves (owner's decision). The rebuild wrote the catalog afresh once
 (CR15); the import tool keeps the source line's `line_id` for every line it
 keeps, gives new headings new IDs above the source's, and stores each merged
-line's moves in `opening_line_routes` with the line it merged into, so a
-later import maps them back instead of adding them.
+line's moves in `opening_line_routes` with the line it merged into, so that a
+later import can map them back instead of adding them.
+
+**Built on 2026-12-22.** When `Store.add_line` gets a family and moves that
+are a stored route and not a line, it returns the line they merged into and
+changes nothing. On a copy of the rebuilt catalog, adding the Bayonet Attack's
+moves, a stored route to row 3900, returns 3900 and leaves 1,962 rows; before,
+it created line 4228. The [rebuild record](../../open/catalog-rebuild.md#38-identity-and-output)
+holds the rule (CR15) and its check.
 
 A kept line keeps its ID even when trimming or extension changed its moves,
 and a heading row at a branch point takes the ID and name of a stored
@@ -181,6 +188,12 @@ an ID from the catalog before it: all 1,243 learnable lines, 653 of them
 with unchanged moves, and 357 headings; the other 362 headings are new.
 Source inspection and a read-only query on 2026-12-08, recorded under
 [catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08).
+
+The page shows the identity on two pairs of the rebuilt catalog. Lines 641
+and 642 are both named "London System, with Be2"; they part at White's fifth
+move, 5.Be2 against 5.h3 c5 6.Be2. Lines 464 (English Opening, Symmetrical
+Variation) and 3260 (Queen's Gambit Declined, Semi-Tarrasch Defense) have the
+same nine plies in two families. `rule_figures.py` asserts both.
 
 ### 7. Lines form a tree through `parent_line_id`
 
@@ -315,7 +328,7 @@ One row per opening line or heading. Each line contains moves for both colors.
 
 A line can be learned only when the catalog marks it `learnable`; `LEARNABLE` in `backend/store.py` holds the condition. Learning a heading is refused, and only learnable lines can join a repertoire. A line already in a player's repertoire stays reviewable if it later becomes a heading.
 
-`Store.add_line` takes moves in UCI; convert PGN first. It inserts a line or, when its family already has the moves, updates that line's name and ECO code and keeps its `line_id`. A new family needs a side. The new line hangs under the longest line of its family it extends and takes over the longer lines that extended that line; other parents stay as the import tool set them. The new line is learnable when nothing hangs under it, and its parent becomes a heading. The family side is separate from the side selected for a practice session.
+`Store.add_line` takes moves in UCI; convert PGN first. It inserts a line or, when its family already has the moves, updates that line's name and ECO code and keeps its `line_id`. Moves the family stores as a merged line's route add nothing: it returns the line they merged into. A new family needs a side. The new line hangs under the longest line of its family it extends and takes over the longer lines that extended that line; other parents stay as the import tool set them. The new line is learnable when nothing hangs under it, and its parent becomes a heading. The family side is separate from the side selected for a practice session.
 
 ## opening_line_routes (5 fields)
 
@@ -328,7 +341,7 @@ One row per line the rebuild merged into another (CR8). The primary key is `(fam
 | `line_id` | The line or heading it merged into. |
 | `name`, `eco` | The merged line's name and ECO code, for search and display. |
 
-Repeating reads this table: `review_orders` in `backend/practice_controller.py` plays a line's own moves and its case-1 routes in turn, counted from completed reviews (proposal, sections 5 and 7). Nothing else reads it yet.
+Repeating reads this table: `review_orders` in `backend/practice_controller.py` plays a line's own moves and its case-1 routes in turn, counted from completed reviews (proposal, sections 5 and 7). `Store.add_line` looks up a family's moves here, so that importing a merged line again returns the line it merged into (CR15, since 2026-12-22). `backend/hosting.py` copies the table; search does not read it.
 
 Startup migration is specified under [decision 9](#9-older-databases-are-upgraded-when-the-backend-starts).
 
@@ -421,7 +434,7 @@ constraints are described under Storage operations and constraints.
 
 | Path | What it does |
 |---|---|
-| `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7 for the oldest layouts and `link_new_line` for an added line; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` and `Store._add_rebuild_columns` are decision 9; `add_line` upserts on the family and its moves (decision 6) |
+| `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7 for the oldest layouts and `link_new_line` for an added line; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` and `Store._add_rebuild_columns` are decision 9; `add_line` returns the merged-into line for a stored route, else upserts on the family and its moves (decision 6) |
 | `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings and its inputs: the catalog before the rebuild (`source_catalog.sqlite`) and the master and online counts |
 | `backend/practice_controller.py`, `backend/ml_controller.py` | Refuse heading lines in Learning and in a new repertoire entry |
 | `backend/demo.py` | Picks the first learnable line for the terminal demo |
@@ -523,13 +536,26 @@ db.close()
 `opening-catalog.html`, titled "The database and the catalog rebuild" since
 2026-12-02 at the owner's request, explains the whole database to a reader
 new to the project, then the [catalog rebuild](../../open/catalog-rebuild.md).
-Since 2026-12-08 its first group of chapters describes the database the app
-reads, `backend/tempo_demo.sqlite` with the rebuilt catalog: chess terms and
-session sides, where the lines come from, the line tree and learnability, the
-five tables and the account tables, and how a line keeps its identity. Its
-second group explains how the import tool rebuilt the catalog on 2026-12-08:
-the analysis findings, the rules CR1 to CR16, the results, the Caro-Kann and
-Scotch trees, the schema changes and the tool, and the owner's decisions. This
+Since 2026-12-22, at the user's request, each chapter leads with a diagram
+and a short text explains what the diagram shows. After an opening chapter
+the page has four groups:
+
+- **The database:** what the app reads from `backend/tempo_demo.sqlite`:
+  chess terms and session sides, where the lines come from, the line tree and
+  learnability, the five tables, one learned line as rows, and what
+  identifies a line.
+- **Why the catalog was rebuilt:** the analysis findings, then the build
+  stages with each of the sixteen rules in one sentence.
+- **The sixteen rules, on real lines:** CR1 to CR3 in one chapter, CR7 and
+  CR8 in one, CR12 in two, and every other rule in a chapter of its own, each
+  with a worked example. The examples are listed in the
+  [rebuild record, section 3.9](../../open/catalog-rebuild.md#39-worked-examples-the-page-draws).
+- **The result:** the counts, the Caro-Kann and Scotch trees and the owner's
+  decisions in short; their words and weaknesses stay in the rebuild record,
+  section 7.
+
+Settings, constraints, case counts, tested alternatives, the full results
+table and the analysis scripts are in folds. This
 record owns catalog rationale, field mappings, storage operations and
 migration; the proposal record owns the proposal. `provenance.md` retains the
 historical classifier and side evidence inside the same topic. That is retired
@@ -551,11 +577,17 @@ rebuild chapters it reads the outputs of the
 (`findings.json`, `rebuild.json`, `classify.json`, `extend.json`,
 `trees.json`, `final.csv`), asserts that they agree with each other and with
 the seed, and fails when a number it reads does not appear in the page's
-prose. Its `--check` option compares the page with fresh drawings without
+prose, folds included. The worked examples of the rules are drawn by
+`docs/topics/catalog-data/rule_figures.py`, which `catalog_figures.py` calls
+and which is not run on its own. It reads the same two databases, the counts
+files `masters.json` and `online.json` in `backend/catalog_data/` and the
+analysis outputs; it takes the case of CR6 from `case()` of the import tool
+and the thresholds from `backend/catalog_rules.py`, and it stops when an
+example no longer behaves as drawn. The `--check` option of
+`catalog_figures.py` compares the page with fresh drawings without
 writing. Three figures are source-authored HTML in `index.md` and are their own
-generators: the `add_line` steps, which follow
-[storage operations](#storage-operations-and-constraints), and the import
-tool and the decision board, which follow the rebuild record. Since
+generators: the build stages, the import tool and the decision board, which follow the rebuild
+record. Since
 2026-12-08 the generator converts moves to the usual notation with the
 `chess` package of `backend/requirements.txt`, so it runs in the
 application environment. The
@@ -859,7 +891,9 @@ These are implementation facts, not new runtime or migration test results.
   before committing. `run_statements` avoids `executescript`'s implicit commit.
 - `Store.add_line` normalizes whitespace and rejects empty moves. It accepts
   UCI text without validating chess legality. It folds family suffixes, creates
-  a missing family using `family_side`, upserts on the family and its moves,
+  a missing family using `family_side`, returns the merged-into line without
+  a change when the moves are only a stored route of the family (since
+  2026-12-22), otherwise upserts on the family and its moves,
   and links only the added line (since 2026-12-08; before, it recomputed all
   parent links). For an existing
   family, a supplied side does not update the stored family side. This API

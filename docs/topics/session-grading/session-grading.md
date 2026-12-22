@@ -1146,24 +1146,26 @@ root; `--check` fails when `index.md` differs. Edit `page.tmpl`, never
 `index.md`. The label styles live in `session-grading.css`. Since
 2026-12-09 the page has one tab and explains the current rule; the earlier
 "What we propose to change" tab (a 20% allowance proposal) was removed with
-the owner's approval.
+the owner's approval. Since 2026-12-22 the page explains the rule on its own
+terms and compares it with no earlier rule, because a new reader does not
+know that one existed (a project member's request). This record keeps the
+history: sections 7.1 and 7.10 the earlier rules, sections 8.2, 8.3, 8.5 and
+8.6 their numbers. The page's former chapter anchor `earlier-rule` now marks
+the paragraph that links section 7.
 
 | Displayed numbers or construction | Source |
 |---|---|
-| Mistake limits 1 / 2, Good limits 0 / 1, length bands 8 or fewer \| 9 or more; learnable lines 980 (78.8%), 263 (21.2%), 1,243; lines by length; 159, 139 and 20 lines that changed limit | Section 3.2 |
+| Mistake limits 1 / 2, Good limits 0 / 1, length bands 8 or fewer \| 9 or more; learnable lines 980 (78.8%), 263 (21.2%), 1,243; lines by length | Section 3.2 |
 | 1500 / 3500 / 8000 / 20000 ms; band conditions | Section 3.4 |
 | Decision procedure and end reasons | Section 3.5 |
 | Grade table, at most `L(M) + 1` mistakes | Section 3.6 |
+| Grades for 0 to 3 mistakes on an 8- and a 10-move line in the Normal band (Figure 6) | Sections 3.2, 3.5 and 3.6 |
 | Test vector values (Figures 1, 2 and 4, worked examples) | Section 3.7 |
-| Pass-chance formula, `r₂ = 0.5`, target 0.9, 0.96 to 0.99, intervals in units of `S` for targets 0.9 and 0.8, `w20 = 0.119761`, the refit's `w20 = 0.117834` | Section 3.8 |
+| Pass-chance formula, `r₂ = 0.5`, target 0.9, 0.96 to 0.99, intervals in units of `S` for targets 0.9 and 0.8 and, at 5 and 10 moves, for a sure retry (column "Current limits, no retries"), `w20 = 0.119761`, the refit's `w20 = 0.117834` | Section 3.8 |
 | Review behaviour, replays, leaving, part-way lines | Sections 4.1 to 4.3 |
-| Commits `a82fe44`, `069681b`, `6dd53f8`; 3,600,000 ms | Sections 1, 5 and 5.3 |
+| Commit `6dd53f8`; 3,600,000 ms | Sections 5.3 and 10 |
 | Open items, weaknesses (8-move dip) | Sections 6.1 to 6.10 |
-| Earlier rule 500 / 1,800 ms; baseline 220 / 300 / 380 ms, 150–500 ms | Section 7.1 |
-| 2026-11-16 limits 0/1/2/3 by 3 \| 4–7 \| 8–12 \| 13+, 2,719 lines, four hints, end at the fifth mistake, `42a6810` | Section 7.10 |
 | Research figures (0.4–1.3 s, 5 s, 7 s, 1 s, factor 2.3–2.5) | Section 8.4 |
-| First-rule synthetic evidence (123,891; 76,287; 61.6%, 24.3%, 9.3%, 3.3%, 1.5%, 38.4%; 0.67–0.91; grade shares; 800 / 2,100 ms; 302 ms; 6.5%) | Section 8.5 |
-| Again chances by length and rule (Figure 3), averages 16.8% / 32.1% / 57.5% / 75.7% and 9.2%; second-miss and over-limit shares; Hard shares by Good rule (Figure 6); `R*(M)`, pass chance at 0.9 and days (table, Figure 7); 10% Again at `R*` | Section 8.6 |
-| Days under the 2026-11-16 rule (Figure 7, 7.0 to 19.6) | [Move recall record, section 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance), row "Days (app decay, S = 10)" |
-| Validation checks (Figure 9) | Section 9 |
+| Again chances by length, with the retry chance and with a sure retry (Figure 3), averages 16.8% / 32.1% / 57.5% / 75.7% and 11.0%; second-miss and over-limit shares; Hard shares by Good rule at 10 moves and recall 0.9 (24 and 5 of 100, chapter "Good with mistakes"); `R*(M)`, pass chance at 0.9 and days (table, Figure 7); 10% Again at `R*` | Section 8.6 |
+| Validation checks (Figure 8) | Section 9 |
 | Revision check of 2026-12-09 | Section 10 |

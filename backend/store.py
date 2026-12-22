@@ -325,6 +325,9 @@ class Store:
     def add_line(self, opening_family, name, eco, moves_uci, *, side=None):
         """Insert a line, or update the family's line with the same moves, and return its ID.
 
+        Moves the family stores as the route of a merged line add and change nothing; the ID of
+        the line they merged into is returned.
+
         The new line hangs under the longest line of its family that it extends, and takes over
         the longer lines that extend it; other parents, which the import tool sets by position,
         stay. A line with nothing below it is learnable, and a learnable line that gains a line
@@ -345,6 +348,13 @@ class Store:
                 ).lastrowid
             else:
                 family_id = row["family_id"]
+            route = db.execute(
+                """SELECT line_id FROM opening_line_routes AS r WHERE family_id = ? AND moves_uci = ? AND NOT EXISTS
+                   (SELECT 1 FROM opening_lines AS o WHERE o.family_id = r.family_id AND o.moves_uci = r.moves_uci)""",
+                (family_id, moves),
+            ).fetchone()
+            if route is not None:
+                return route["line_id"]
             db.execute(
                 """INSERT INTO opening_lines (family_id, name, eco, moves_uci) VALUES (?, ?, ?, ?)
                    ON CONFLICT(family_id, moves_uci) DO UPDATE SET name = excluded.name, eco = excluded.eco""",

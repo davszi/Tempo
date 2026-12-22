@@ -1,7 +1,8 @@
 # Proposal: rebuild the opening catalog with fewer, fuller lines
 
 Status: implemented on 2026-12-08, including Repeating's turns among a
-line's stored routes (section 5). The import tool (section 6) builds the
+line's stored routes (section 5); the second half of CR15, mapping a merged
+line's moves on a later import, followed on 2026-12-22. The import tool (section 6) builds the
 catalog, and since 2026-12-08 the app reads it from `backend/tempo_demo.sqlite`;
 the catalog before the rebuild is kept as
 `backend/catalog_data/source_catalog.sqlite`. The owner asked on 2026-12-02
@@ -183,7 +184,13 @@ only through case 3b
 ([after trimming](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#after-trimming-2026-12-03)).
 With the split those 28 stay; four of them merge into others of the 28, so
 24 are restored and 1,408 lines are left after trim and merge instead of
-1,384. The master-games steps then keep 21 of the 24, extend 2 and drop 1,
+1,384. The 28 are in 16 families, 9 of them in the Queen's Gambit: the
+Lasker Defense, Bernstein Variation, for example, starts 1.d4 Nf6 2.c4 e6
+3.Nc3 d5 while the kept line plays 1.d4 d5 2.c4 e6 3.Nc3 Nf6. The
+Grünfeld Modern Exchange Variation, Kramnik's Line, is one of the four that
+merge into others of the 28: trimmed, it has the moves of the Modern
+Exchange Variation. The Caro-Kann and the Scotch have no such line. The
+master-games steps then keep 21 of the 24, extend 2 and drop 1,
 which gives 1,234 learnable lines instead of 1,211
 ([with the case split](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#master-games-steps-with-the-case-split-2026-12-03)).
 The counts of [section 4.1](#41-the-earlier-masters-only-result-2026-12-02) are without the split; those of [section 4](#4-results) are with it.
@@ -195,8 +202,10 @@ branch point with no line ending there merges into the heading of CR10 at
 that point. *Check:* the trimmed Bayonet (4.g4), Tal (4.h4), Prins (4.b4),
 Bronstein (4.Ne2) and Short (4.Nf3) Advance lines all end on 3…Bf5, where
 the remaining Advance lines branch; they merge into the new Advance
-heading. *Why:* merging into a line that is itself merged later would lose
-the line.
+heading. A tie between equally long lines: the Queen's Gambit Declined,
+Baltic Defense, Pseudo-Slav (2940, 1.d4 d5 2.Nf3) merged into the
+Pseudo-Chigorin (2998, 1.d4 d5 2.c4), because `c2c4` comes before `g1f3`.
+*Why:* merging into a line that is itself merged later would lose the line.
 
 **CR8. A merged line keeps its route and name.** Every merged line's full
 stored moves, name and ECO code are written to `opening_line_routes` with
@@ -206,7 +215,11 @@ keep alternative move sequences; the table accepted on 2026-12-07).
 e4e5 c8f5 g2g4`, Caro-Kann Advance Variation, Bayonet Attack, pointing at
 the Advance heading. *Why:* search finds the old name, the app can show the
 other route or play it as the opponent in case 1, and a later import finds
-the moves (CR15). In Repeating the app plays a line's own moves and its
+the moves (CR15). The play in Repeating (`practice_controller.py`) and the
+import lookup (`Store.add_line`, since 2026-12-22) are built; `hosting.py`
+copies the table, and search does not read it. The built catalog
+stores 450 routes; 43 merged lines have none
+([section 6](#6-the-import-tool)). In Repeating the app plays a line's own moves and its
 case-1 routes in turn, so each order is played over time (owner's decision
 of 2026-12-07).
 
@@ -339,6 +352,17 @@ Retreat Line (line 1117) grows from 4 to 10 own moves and stops at the cap.
 The cap applies only to extension: stored lines longer than 10 own moves
 keep their length (owner's decision of 2026-12-07, [section 7](#7-decisions)).
 
+**A grown line can lose the move it is named after.** CR4 cuts an
+opponent's last move, and CR13 then follows the most-played move, which can
+be another one. The Hector Gambit is named for White's 4.Ng5; the catalog
+stores it as 4.Nxe4 Nf6 5.Qe2 Nxe4. Of the 238 lines the tool grew to 5 or
+more own moves, 99 had lost a last opponent move to CR4, and 57 of those
+grew with a different move. The 238 are counted before CR14 and the last
+merge (7 and 3 lines). Computed on 2026-12-22 by running the functions of
+`backend/catalog_build.py` on the source catalog and comparing each grown
+line with its stored moves; no output changed. No decision covers the
+names of these lines.
+
 **Changed by the owner on 2026-12-07:** where the masters position has too
 few games to continue, the extension follows the online moves (without
 bullet) instead. How the online bar is set is the agent's proposal: the
@@ -411,7 +435,15 @@ and clears `player_lines` and `practice_events` (owner's decision of
 and moves are unchanged, and maps a family's moves found in
 `opening_line_routes` to the line they merged into instead of adding them
 again. *Check:* importing the seed's
-Bayonet Attack moves a second time adds no line. *Why:*
+Bayonet Attack moves a second time adds no line. Met since 2026-12-22: on a
+copy of the built catalog, `Store.add_line` with those moves returns 3900 and
+the catalog stays at 1,962 rows; before, it added line 4228. A route match
+changes nothing, the name and ECO code of row 3900 included. If a family has
+the same moves both as a line and as a route, the line wins; the built catalog
+has no such pair. Tests:
+[`backend/tests/test_catalog_switch.py`](../../backend/tests/test_catalog_switch.py).
+`backend/catalog_build.py` always builds a new file from its source and does
+not use `Store.add_line`. *Why:*
 [decision 6](../topics/catalog-data/catalog-data.md#6-moves_uci-is-a-lines-permanent-identity)
 keeps a player's history attached to a line.
 
@@ -427,6 +459,60 @@ Semi-Tarrasch Defense (3260) both keep their identical moves after
 trimming. *Why:* trimming inside each family (CR2) can give two families
 the same moves; each family is the opening its player chose. The schema
 of [section 5](#5-proposed-schema-additions).
+
+### 3.9 Worked examples the page draws
+
+Added on 2026-12-22. The page "The database and the catalog rebuild" shows
+each rule on lines of the catalog. This is a new reading of saved data; it
+reruns no analysis and changes no earlier conclusion.
+[`rule_figures.py`](../topics/catalog-data/rule_figures.py) reads every
+line, position and count below from `source_catalog.sqlite`,
+`tempo_demo.sqlite`, the two counts files and the rebuild analysis, and
+stops when one differs. Line numbers are `line_id`s before the rebuild
+unless stated.
+
+| Rule | Example |
+|---|---|
+| CR1 | `e2e5` from the starting position: `replay` of the import tool refuses it |
+| CR2 | 464 English Opening, Symmetrical Variation, and 3260 Queen's Gambit Declined, Semi-Tarrasch Defense: the same nine plies, both kept |
+| CR3 | Two builds from the 2,719 source lines, run on 2026-12-22 with `PYTHONHASHSEED` 1 and 2, gave the same rows in all three catalog tables, 72, 1,962 and 450, and the same as `backend/tempo_demo.sqlite` |
+| CR4 | 1121 Caro-Kann Bayonet Attack: 4.g4 removed, ends on 3…Bf5 |
+| CR5 | 1190 Caro-Kann Maróczy Attack without 6.f4: its ten plies are the first ten of 1193, Lobron System, which goes on to 12…Be7 |
+| CR6, case 1 | Pterodactyl Defense 1042 and 1045: Black plays …g6, …Bg7, …c5 either way; merged |
+| CR6, case 2 | Caro-Kann Panov Attack 1160, 4…Nf6 5.Nc3 Nc6, and 1159, 4…Nc6 5.Nc3 Nf6; 1160 is stored as a route to 1159 |
+| CR6, case 3a | Bishop's Opening 1906, through 2.Bc4, and 1956, through 2.Nc3; merged |
+| CR6, case 3b | French Defense 1653, 3.Nc3 Nf6 4.exd5 exd5 5.Bg5, and 1651, 3.exd5 exd5 4.Nc3 Nf6 5.Bg5; both kept and learnable |
+| CR7, CR8 | Caro-Kann Advance lines 1121, 1123, 1124, 1125 and 1126 merge into the heading 3900, "Advance"; the route of 1121 keeps its seven plies, name and ECO code B12 |
+| CR9 | After 4.Nxe4, 1183 (through 3.Nc3) and 1185 (through 3.Nd2) are in one position, the heading 1172, "Main Line", with the Karpov, Classical, "after 4…Nf6" and Finnish rows under it |
+| CR10 | The new heading 3900, "Advance" |
+| CR11 | 1095 Caro-Kann Apocalypse Attack, trimmed: 717 master and 34,310,724 online games |
+| CR12 | The six lines of the next table |
+| CR13 | 1103 Hector Gambit, 3 to 5 own moves: on Black's 6th move the most-played move has 570 of 1,356 master games. 1095 Apocalypse Attack, 3 to 8: 46 master games left, 50 needed. 1117 Two Knights Attack, Mindeno Variation, Retreat Line, 4 to 10: the cap. 1141 Ulysses Gambit, 3 to 9, on online games because 7 master games were left at the start: 3,311 online games left, 4,184 needed (50 times 6,777 / 81, the typical counts at 9 own moves) |
+| CR14 | 1091 and 1094, Caro-Kann Accelerated Panov Attack, both grown to 9…O-O; they differ in White's 3rd and 4th moves only |
+| CR15 | 1163 unchanged with its ID, 1095 changed with its ID, 1121 merged into a route to 3900, 3900 new; 1,600 of the 1,962 rows keep an ID, 362 are new headings |
+| CR16 | Two rows of the built catalog: 1163 has `master_games` 3,774, `online_games` 613,812 and `learnable` 1; the heading 3900 has `learnable` 0 and empty counts |
+
+CR6 case 2 used Modern Defense 1031 and 1032 as its check. That pair is
+right, but CR12 then drops 1032, so neither is in the built catalog; the
+page uses the Panov pair instead.
+
+CR12 on six lines, with the typical counts of
+`mixed_rule_split_notraps.json`:
+
+| Line | Own moves | Master games | Online games | Outcome |
+|---|---:|---:|---:|---|
+| 1163 Caro-Kann, Panov Attack, Main Line | 6 | 3,774 | 613,812 | keep |
+| 1191 Caro-Kann, Martian Gambit (joke name) | 6 | 0 | 25,998 | keep |
+| 1103 Caro-Kann, Hector Gambit | 3 | 2,823 | 5,610,784 | extend |
+| 176 Bird Opening, Siegener Gambit | 4 | 0 | 641 | drop |
+| 2348 Scotch Game, Sea-Cadet Mate | 10 | 0 | 0 | drop |
+| 1111 Caro-Kann, Scorpion-Grob Gambit (joke name) | 3 | 0 | 1,068 | drop |
+
+**Two sets of typical counts.** At 4 own moves the median master count is 77
+in the analysis, a bar of 3.85 games, and 71 in the import tool, a bar of
+3.55, because the tool keeps slightly different lines in its first merge
+(`tool_summary.json`). Every other typical count is the same in both. The
+page's figures use the analysis's values.
 
 ## 4. Results
 
@@ -849,4 +935,6 @@ details:
 - Repeating plays a line's case-1 routes in turn, counted from completed
   reviews (decided, section 7): built on 2026-12-08, and the owner
   accepted the agent's three readings of it the same day (section 7).
-  Nothing is open.
+- Mapping a merged line's moves on a later import (second half of CR15,
+  accepted on 2026-12-07) was found missing and built on 2026-12-22; CR15
+  in [section 3.8](#38-identity-and-output) holds the behavior and the check.

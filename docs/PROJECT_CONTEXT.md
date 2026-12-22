@@ -293,6 +293,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/open/OPEN.md`: unfinished-work routes.
 - `docs/worklog.md`: append-only chronology.
 - `.build/docs/`: ignored generated output, never source.
+- `graphify-out/`: local knowledge graph of the repository built by the graphify skill (`/graphify .`), ignored by Git; it holds machine-specific interpreter and root paths and is rebuilt or updated locally.
 
 - `frontend/`: React browser application. See [frontend ownership and scope](topics/app-practice/app-practice.md).
 - `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), the catalog import tool (`catalog_build.py`, settings in `catalog_rules.py`, counts in `catalog_data/`), requirements, demo data, and tests in `backend/tests/`.

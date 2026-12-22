@@ -31,6 +31,76 @@ At the owner's direction, updated the Repertoire opening card specification and 
 
 Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 535/535 formulas). Commit hash assigned by the landing commit.
 
+## 2026-12-22 Reduce the catalog page's identity chapter to one idea
+
+At a project member's request, the chapter "A line is recognised by its family and moves, never by its name" of [The database and catalog](topics/catalog-data/index.md) presents only that idea. A new Figure 8, drawn by `rule_figures.py`, shows two London System lines with one name and different moves, and one list of nine moves stored in two families.
+
+- **Removed from the page:** the drawing of the Hunt Variation across the rebuild and the `Store.add_line` steps with their text. [Catalog & Data](topics/catalog-data/catalog-data.md#storage-operations-and-constraints) keeps those facts. Later figures move down by one number, to 35 in all.
+- **Moved:** the fold on what the database checks, to the chapter on the five tables. Its sentence on upgrading older layouts now links to decision 9.
+
+Checked: `catalog_figures.py --check`; both chapters at 1600 and 390 pixels in the dark theme. Commit hash assigned by the landing commit.
+
+## 2026-12-22 Name lines instead of numbering them on the catalog page
+
+At a project member's request, [The database and catalog](topics/catalog-data/index.md) calls lines by their opening names, because a reader is never told what a number such as 982 stands for. Eight captions, the text and Figures 2, 5, 7, 8, 16 and 27 changed. A number stays only as the value of a `line_id` field in the table rows of Figures 7 and 16, and the text says what it is.
+
+Figure 5 no longer marks headings the rebuild added, and its chapter no longer mentions the rebuild, which the page explains later. The records keep the IDs, so every example can still be traced.
+
+Checked: `catalog_figures.py --check`; a search of the page's visible text for line IDs; the six figures at 1600 and 390 pixels in the dark theme. Commit hash assigned by the landing commit.
+
+## 2026-12-22 Drop the Both session from the catalog page's session-side figure
+
+At a project member's request, Figure 2 of [The database and catalog](topics/catalog-data/index.md) shows line 996 played as Black and as White only; its "Session: Both" row is gone, and the caption and the paragraph below no longer mention playing both sides. The backend still accepts a Both session, and [Catalog & Data](topics/catalog-data/catalog-data.md#session-sides-on-line-996) still records it. No code outside the figure generator changed.
+
+Checked: `catalog_figures.py --check`; the figure at 1600 and 390 pixels in the dark theme. Commit hash assigned by the landing commit.
+
+## 2026-12-22 Explain Good with mistakes by example on the Grading a review page
+
+A project member found the chapter "Good with mistakes" hard to follow and its percentages unclear. The chapter now opens with one drawing: an 8-move and a 10-move line with 0 to 3 mistakes and the grade each review gets. The text compares one mistake on both lines, then says why a long line has this room. The bar chart of Hard shares is gone; one sentence keeps its 10-move result as counts out of 100 reviews, and [record section 8.6](topics/session-grading/session-grading.md#86-the-current-rule-in-numbers-design-arithmetic) keeps the full table. The rule and its numbers are unchanged. The record's page-source table follows.
+
+Checked: every grade in the drawing against `grade_details` in `backend/ml_engine.py`; the chapter at 1600 and 390 pixels in the dark theme; `docsite.py check` steps on the committed state. Commit hash assigned by the landing commit.
+
+## 2026-12-22 Map a merged line's moves to the line it merged into on import
+
+Built the second half of CR15, found missing earlier the same day. `Store.add_line` in `backend/store.py` now looks up `opening_line_routes`: when a family's moves are stored only as a merged line's route, it returns the line they merged into and changes nothing. On a copy of `backend/tempo_demo.sqlite`, adding the Bayonet Attack's moves returns 3900 and leaves 1,962 rows; before, it added line 4228. New lines and existing lines behave as before. The tracked database is unchanged.
+
+- **Tests:** three new ones in `backend/tests/test_catalog_switch.py` (a stored route, the same moves in another family, an existing line's ID, name and ECO code), and the existing new-line test also checks that the ID is new. The route test fails on the earlier code (4228 instead of 3900).
+- **Records and page:** the [rebuild record, CR15](open/catalog-rebuild.md#38-identity-and-output), [Catalog & Data, decision 6](topics/catalog-data/catalog-data.md#6-moves_uci-is-a-lines-permanent-identity) and [The database and catalog](topics/catalog-data/index.md) state it as built; `OPEN.md` no longer lists it.
+
+Checks: 116 backend tests; `docsite.py check --project .` on the committed state. Commit hash assigned by the landing commit.
+
+## 2026-12-22 Rewrite the database and catalog page around diagrams and real lines
+
+At the owner's direction ("too much text in places", "more like a presentation", with examples of the CR rules), rewrote [The database and catalog](topics/catalog-data/index.md). Rule meanings and results are unchanged:
+
+- **Page:** each chapter that explains a concept opens with a drawing and then says what the drawing shows. CR1 to CR16 are stated in plain words, each with a case from the catalog; the long tables and the analysis detail are in folds.
+- **Drawings:** the new `docs/topics/catalog-data/rule_figures.py` draws the rule examples and checks each one against the tracked catalog and analysis files. `catalog_figures.py` calls it and has clearer labels in the older drawings.
+- **Records:** the [rebuild record, section 3.9](open/catalog-rebuild.md#39-worked-examples-the-page-draws) lists the examples and their sources, and [Catalog & Data](topics/catalog-data/catalog-data.md) describes the page's chapters and generators.
+- **Found while checking the rules against the code:** the second half of CR15 is not built. `Store.add_line` does not look up `opening_line_routes`, so importing a merged line's moves again creates a new line. The page says so, and the [rebuild record, section 8](open/catalog-rebuild.md#8-open-questions) keeps it as open work. No backend code changed.
+
+Checks: `catalog_figures.py --check`; two catalog builds with different hash seeds, equal to each other and to `backend/tempo_demo.sqlite`; captures of every chapter at 1600 and 390 pixels in the dark theme; `docsite.py check --project .` on the committed state. Commit hash assigned by the landing commit.
+
+## 2026-12-22 Explain only the current rule on the Grading a review page
+
+At a project member's request, "Grading a review" no longer compares the
+grading rule with earlier ones, because a new reader does not know that they
+existed. The chapter on the earlier rules and its figure are gone. The Again
+chance figure now sets the rule against a retry that is always right, and the
+days-until-due figure shows the rule alone with the recall each move needs.
+Reasons that stood in a comparison are stated directly: why the limit depends
+on line length, why no hand speed is subtracted, and what the retry chance
+does to the intervals. The rule and its numbers are unchanged. The
+[Session Grading record](topics/session-grading/session-grading.md) already
+held every removed fact in sections 7.1, 7.10 and 8, or links its owner; its
+page-source table, the reading index and the review dataset record follow.
+The anchor `earlier-rule` stays, on the paragraph that links the record's
+decisions; the review data page's link to it now goes to the record's
+section 7.1, which states the earlier rule.
+
+Checked: `page_figures.py --check`, a look at every changed chapter at a wide
+and a narrow width, and `docsite.py check` on the committed state. Commit
+hash assigned by the landing commit.
+
 ## 2026-12-16 Revert the default batch walk to basic depth-first search without master counts
 
 At the owner's direction, reverted the 2026-12-09 `"Most-played first"` master-count sorting in the default batching suggesting algorithm back to basic pre-order depth-first search in catalog order after the main line, leaving the optional 5%-threshold popularity setting unchanged:
@@ -868,6 +938,24 @@ opening card gains a "Show lines" button, which opens the view of the
 opening's lines (the repertoire's third chapter, renamed "Show lines").
 Links, the [plan](open/learning-repeating-redesign.md) and the
 [handoff](open/learning-repeating-handoff.md) use the new name.
+
+## 2026-12-07 Ignore the local graphify output
+
+The owner built a knowledge graph of the repository with the graphify skill
+(`/graphify .`), scoped to Tempo's code and documents without `.docs-kit/`
+and SVG/WebP images. Its output folder `graphify-out/` is about 9.8 MB of
+generated files (graph JSON and HTML, report, extraction cache) and holds
+absolute interpreter and root paths of this machine, so it is not shared
+through Git.
+
+- Added `/graphify-out/` to `.gitignore` and listed the folder with the other
+  ignored output in [Project context](PROJECT_CONTEXT.md).
+- Checks: `git check-ignore` matches `graphify-out/graph.json` to the new
+  rule, and `git status` no longer lists the folder. The site build and
+  `docsite.py lint --project . --strict` pass (run with `PYTHONUTF8=1`: on
+  this Windows machine lint otherwise stops with a cp1252 decode error). No
+  code changed, so the backend and `ml` tests were not run.
+- Commit: assigned by this entry's landing commit.
 
 ## 2026-12-07 Extend short lines along online moves
 
