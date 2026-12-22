@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Drop the Both session from the catalog page's session-side figure
+
+At a project member's request, Figure 2 of [The database and catalog](topics/catalog-data/index.md) shows line 996 played as Black and as White only; its "Session: Both" row is gone, and the caption and the paragraph below no longer mention playing both sides. The backend still accepts a Both session, and [Catalog & Data](topics/catalog-data/catalog-data.md#session-sides-on-line-996) still records it. No code outside the figure generator changed.
+
+Checked: `catalog_figures.py --check`; the figure at 1600 and 390 pixels in the dark theme. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Explain Good with mistakes by example on the Grading a review page
 
 A project member found the chapter "Good with mistakes" hard to follow and its percentages unclear. The chapter now opens with one drawing: an 8-move and a 10-move line with 0 to 3 mistakes and the grade each review gets. The text compares one mistake on both lines, then says why a long line has this room. The bar chart of Hard shares is gone; one sentence keeps its 10-move result as counts out of 100 reviews, and [record section 8.6](topics/session-grading/session-grading.md#86-the-current-rule-in-numbers-design-arithmetic) keeps the full table. The rule and its numbers are unchanged. The record's page-source table follows.

@@ -671,8 +671,7 @@ def sides(d):
     san = d["san"][i].split()
     short = short_name(d, i).split(", ")[-1]
     rows = [("black", "Black", "the family's side: the browser's choice"),
-            ("white", "White", "chosen in the backend or terminal demo"),
-            ("both", "Both", "every move, from both sides")]
+            ("white", "White", "chosen in the backend or terminal demo")]
 
     def strip(x, y, cw, gap, fs, labw, compact):
         out = []
@@ -697,7 +696,7 @@ def sides(d):
                 out.append(text(x, ry + 38, note, fs - 2.5, C.dim))
             for k in range(len(san)):
                 cx = x + labw + k * (cw + gap)
-                mine = key == "both" or (key == "white") == (k % 2 == 0)
+                mine = (key == "white") == (k % 2 == 0)
                 col = C.accent if key == "black" else C.sub
                 if mine:
                     out.append(rect(cx + 3, ry + 6, cw - 6, 24, col, rx=12))
@@ -724,7 +723,7 @@ def sides(d):
     ny += 22
     narrow = (300, ny + 2, "".join(nb))
     return pair(f"Line {i}, {d['line'][i][2]}, {notation(d['san'][i], 0)}, with the moves the player plays for "
-                "session side Black, White and Both", wide, narrow)
+                "session side Black and White", wide, narrow)
 
 
 # ---------------------------------------------------------------- Figure: one player's rows for line 982
