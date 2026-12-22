@@ -114,7 +114,7 @@ The page's memory curve is not an illustration: it is one line's pass chance com
 
 | Record | Holds | Requirements |
 |---|---|---|
-| [An opening is a tree](../learning-opening-tree/learning-opening-tree.md) | The tree, rules 1 and 2, positions as boards, family side | R2, R3, R24, R25 |
+| [An opening is a tree](../learning-opening-tree/learning-opening-tree.md) | The tree, rules 1 and 2, positions as boards, family side, the catalog facts a learner meets, extended lines and their tag | R2, R3, R24, R25 |
 | [Batching](../learning-redesign/learning-redesign.md) | Batches, rule 3, size, main line, order, adjusting | R1, R4, R5, R7, R8, R9, R10 |
 | [How popularity is measured](../learning-popularity/learning-popularity.md) | Share, reach, the popularity option, game counts | R6, R8 option, W1 |
 | [Studying a batch](../learning-study/learning-study.md) | Starting an opening, study sessions, saving | R12 to R17 |

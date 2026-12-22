@@ -2,6 +2,16 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-22 Explain the catalog and extended lines on the opening tree page
+
+At a project member's request, [An opening is a tree](topics/learning-opening-tree/index.md) gained five chapters on the catalog ideas a learner meets in Learning; the two existing chapters are unchanged.
+
+- **New chapters:** where the lines come from, names that only mark a branch, why every line ends on your move, two move orders kept as one line or two, and extended lines. They link to [The database and the catalog rebuild](topics/catalog-data/index.md) for the rules and schema.
+- **The tag "Extended +N moves":** its wording is decided and explained on the page; its implementation lands separately, and the page and the [record, section 9](topics/learning-opening-tree/learning-opening-tree.md#9-extended-lines-and-their-tag) say so. Counted in the two catalog files: 231 of 1,243 learnable lines are extended, in 54 openings; 55 of them lost the last move of the named line.
+- **Figures 3 to 7** are drawn by `learning_figures.py`, which stops when a count or example on the page no longer matches the catalog.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 116 backend tests); the drawn moves and boards replayed with python-chess; the rendered chapters viewed at 390 and 1600 px. The formula check was skipped, because Node.js was not found; the page has no formulas. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Correct the status of the Learning and Repeating designs
 
 At a project member's request, the records and pages that called Learning in batches and Repeating by opening "not built" now say what runs in the app since `9fae912` and `77bf766` (2026-12-15).

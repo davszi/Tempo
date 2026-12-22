@@ -1,7 +1,8 @@
 # An opening is a tree
 
 This record holds how the lines of an opening form a tree, the two rules about
-who chooses at a split, what counts as one position, and the family side. The
+who chooses at a split, what counts as one position, the family side, the
+catalog facts a learner meets, and extended lines with their tag. The
 page [An opening is a tree](index.md) explains it for people. Terms are those
 of the [Learning overview, section 2](../learning-why/learning-why.md#2-terms).
 
@@ -12,7 +13,9 @@ that the app still blocks a second own move at one position instead of
 warning (section 3); acceptance, scope
 and the list of differences are in the
 [Learning overview, section 1](../learning-why/learning-why.md#1-status).
-The catalog facts below (lines, `position`, family side) are implemented.
+The catalog facts below (lines, `position`, family side) are implemented. The
+tag for extended lines is decided and lands separately
+([section 9](#9-extended-lines-and-their-tag)).
 
 ## 2. The tree
 
@@ -106,9 +109,93 @@ says, and stores no side.
 | 2026-12-07 | Bogdan (owner) | "option B use family side only" | R24 dropped: family side only; R25 step 2 dropped | The other side of an opening cannot be prepared (section 5) |
 | 2026-12-09 | Priyaaaanshu (team member) | "The board" | A position in rule 1 is the board, not the move order | The catalog stores a board only at line ends, so the batch builder must compute boards along every line (W2); boards shared between openings are not covered |
 | 2026-12-16 | Bogdan (owner) | "This hard enposed rule should be changed ,just like the one with the 4 day timeframe:It should be strong suggestion , not a set rule" | One own move per position (R2) is a strong suggestion with a warning, not a hard constraint | Learning two own moves in one position requires Repeating to handle ambiguous positions during review |
+| 2026-12-22 | Project member | "Extended +N moves" | Learning tags each extended line with the own moves the rebuild added, and an opening's card counts its extended lines ([section 9](#9-extended-lines-and-their-tag)) | The tag does not say when a line lost the move it is named after |
 
 ## 7. Open items
 
 Kept in the [plan, section 5](../../open/learning-repeating-redesign.md#5-not-agreed-yet):
 how an opening with hundreds of lines stays readable on the tree (R10), and
 boards shared between openings.
+
+## 8. The catalog facts a learner meets
+
+Written on 2026-12-22 for the page's chapters 3 to 6, which a project member
+asked for. The [Catalog & Data record](../catalog-data/catalog-data.md) owns
+the catalog and the [catalog rebuild](../../open/catalog-rebuild.md) owns the
+rules; this section keeps only what the page states, with its examples.
+
+- **From the catalog to a line.** The catalog has 72 openings, 34 White and
+  38 Black, with 1,243 learnable lines. It comes from the public Lichess list
+  of named openings; the rebuild kept lines that are played enough for their
+  length
+  ([catalog shape](../catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08),
+  [rebuild, section 3.5](../../open/catalog-rebuild.md#35-keep-extend-or-drop-by-master-games)).
+- **Branch names.** A heading (`learnable = 0`) marks a place where lines
+  part, and Learning lists learnable lines only (`buildFamilies` in
+  `frontend/src/lib/catalog.ts`). Example: the Four Pawns Attack, `5.f4`, has
+  6 learnable lines below it, which share 4 own moves, and two further
+  headings, after `6.fxe5` and after `6...Nc6`. 16 learnable lines do have
+  lines below them
+  ([catalog decision 8](../catalog-data/catalog-data.md#8-only-subvariations-can-be-learned));
+  the page leaves that out.
+- **Last move and length.** Every learnable line ends on an own move and has
+  5 to 18 own moves, median 6. Example: the source list's Panov Variation ends
+  on White's `5.h3`; without it the line is the start of the Flohr Variation
+  (1005) and the Vitolins Attack (1008)
+  ([rebuild, sections 3.1 and 3.2](../../open/catalog-rebuild.md#31-trim-the-opponents-last-move)).
+- **Move orders.** Example of one line: the French Rubinstein Variation,
+  Capablanca Line (1705), through `3.Nc3`, holds the route of the Kasparov
+  Attack, through `3.Nd2`; Black's moves are the same. Learning plays the
+  line's own moves; Repeating plays its orders in turn (`review_orders` in
+  `backend/practice_controller.py`). Example of two lines: the Vitolins Attack
+  (1008), `4.Nf3 Bg4 5.c4 Nb6`, and the Alekhine Gambit (996),
+  `4.c4 Nb6 5.Nf3 Bg4`, end on one board, but White decides which answer
+  comes first.
+- **Merged names.** Learning does not list a merged line, and its search reads
+  only the names of openings and learnable lines
+  (`frontend/src/components/LearnPage.tsx`, read on 2026-12-22, not run).
+
+`catalog_counts`, `tree_branches`, `tree_last_move` and `tree_orders` in
+[`learning_figures.py`](../learning-redesign/learning_figures.py) compute these
+counts and examples from the two catalog files and stop when one differs.
+
+## 9. Extended lines and their tag
+
+An **extended line** is a learnable line that the rebuild continued because its
+named line was short ([rebuild, section 3.6](../../open/catalog-rebuild.md#36-extend-short-lines-hybrid-rule)).
+
+**Status of the tag: wording decided on 2026-12-22, implementation landing
+separately.** At this record's commit the app does not show it.
+
+- Text: "Extended +N moves", and "Extended +1 move" for one. N is the number
+  of own moves the rebuild added: own moves of the line now, minus own moves
+  of the line with the same `line_id` before the rebuild.
+- Explanation: "The named line was short. We added the most-played moves from
+  real games."
+- Learning shows it on each extended line; the opening's card shows a count,
+  such as "23 extended lines", because lines were extended one by one, not
+  whole openings. Repeating does not show it.
+
+**Counts**, computed on 2026-12-22 by `catalog_counts` in
+[`learning_figures.py`](../learning-redesign/learning_figures.py), which
+compares `backend/tempo_demo.sqlite` with
+`backend/catalog_data/source_catalog.sqlite` and stops when one differs:
+
+- 231 of the 1,243 learnable lines are extended, in 54 of the 72 openings;
+  145 by 1 or 2 own moves, at most 7. Before, they had 3 or 4 own moves.
+- In 55 of the 231 the last move of the named line, always the opponent's, was
+  cut and the line went on with another move, so a line can lose the move it
+  is named after.
+- The rebuild record counts 238 grown lines and 57 with a different move; it
+  counts them before the last merges, this section in the finished catalog.
+
+**Examples** in the Alekhine Defense, which has 6 extended lines:
+
+| Line | Named line ended on | Added | Tag |
+|---|---|---|---|
+| 1003 Modern Variation, Schmid Variation | `4...Nb6` | `5.a4 a5 6.Bb5+ c6` | Extended +2 moves |
+| 960 Kmoch Variation | `5.d3` | `5...Nc6` | Extended +1 move |
+| 971 Spielmann Gambit | `4.e6`, cut | `4.d4 c5 5.f4 cxd4` | Extended +2 moves |
+
+Each added move is the most-played one in the master games at its position
+(`backend/catalog_data/masters.json`; checked by `tree_extended`).
