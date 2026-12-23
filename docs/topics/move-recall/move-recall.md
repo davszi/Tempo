@@ -110,7 +110,7 @@ when the pass chance gained the retry chance on 2026-12-09
 
 **Current table (since 2026-12-09).** `R*(M)`, the pass chance at
 `R = 0.9` and the interval for stability `S = 10` days, for the lengths of
-the 1,243 learnable lines, with `r₂ = 0.5`; design arithmetic copied from
+the 1,466 learnable lines, with `r₂ = 0.5`; design arithmetic copied from
 [session grading, section 8.6](../session-grading/session-grading.md#86-the-current-rule-in-numbers-design-arithmetic),
 whose script computes it:
 
@@ -121,9 +121,9 @@ whose script computes it:
 | Pass chance at `R` = 0.9 | 0.755 | 0.709 | 0.664 | 0.622 | 0.624 | 0.591 | 0.559 | 0.528 | 0.499 | 0.471 | 0.371 |
 | Days (C = 0.5, S = 10) | 3.6 | 3.0 | 2.6 | 2.2 | 2.1 | 1.8 | 1.7 | 1.5 | 1.4 | 1.3 | 1.0 |
 | Days (`w20` = 0.119761, S = 10) | 2.89 | 2.33 | 1.95 | 1.68 | 1.54 | 1.37 | 1.23 | 1.12 | 1.03 | 0.95 | 0.73 |
-| Learnable lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
+| Learnable lines | 485 | 304 | 234 | 153 | 114 | 113 | 27 | 16 | 14 | 5 | 1 |
 
-The learnable-line row is measured
+The learnable-line row is measured in the catalog of 2026-12-23
 ([session grading, section 3.2](../session-grading/session-grading.md#32-mistake-limits-by-line-length)).
 `R*` is 0.8000, 0.9000, 0.9332 and 0.9499 for 1 to 4 moves, lengths no
 learnable line has. The target now rises with every extra move, also

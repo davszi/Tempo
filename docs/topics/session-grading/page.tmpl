@@ -116,11 +116,11 @@ Because every mistake that survives has exactly one wrong attempt followed by a 
 <p class="slide-title">Most failed reviews end on a second miss of one move, and long lines fail more often than short ones</p>
 <div class="slide-main"><div class="slide-split is-wide-side"><figure class="sg-face">{{FACE_AGAIN_W}}{{FACE_AGAIN_N}}</figure>
 <div class="slide-stats">
-<div class="slide-stat is-warm"><b>32.1%</b><span>Again over the learnable lines at per-move recall 0.9, with the retry right half the time</span></div>
-<div class="slide-stat is-plain"><b>29.5%</b><span>end on a second miss; going over the limit adds only 2.6%</span></div>
+<div class="slide-stat is-warm"><b>31.6%</b><span>Again over the learnable lines at per-move recall 0.9, with the retry right half the time</span></div>
+<div class="slide-stat is-plain"><b>29.0%</b><span>end on a second miss; going over the limit adds only 2.5%</span></div>
 <div class="slide-stat"><b>10%</b><span>Again on every length when the line is due: the scheduler does not let recall fall to 0.9</span></div>
 </div></div></div>
-<p class="slide-scope">Design arithmetic, not a measurement: each move right independently with chance 0.9, retry right with chance 0.5 · 1,243 learnable lines</p>
+<p class="slide-scope">Design arithmetic, not a measurement: each move right independently with chance 0.9, retry right with chance 0.5 · 1,466 learnable lines</p>
 <!-- /slide -->
 
 ## Lines of 8 moves or fewer allow one mistake, longer lines two
@@ -132,13 +132,13 @@ Because every mistake that survives has exactly one wrong attempt followed by a 
 
 | Line length $M$ | Mistake limit $L(M)$ | Good limit $G(M)$ | Learnable lines |
 |---|---|---|---|
-| 8 or fewer | 1 | 0 | 980 (78.8%) |
-| 9 or more | 2 | 1 | 263 (21.2%) |
+| 8 or fewer | 1 | 0 | 1,176 (80.2%) |
+| 9 or more | 2 | 1 | 290 (19.8%) |
 
 </div>
 </div>
 
-The counts are measured on the 1,243 learnable lines of the rebuilt catalog the app reads; every one has at least 5 player moves ([record section 3.2](session-grading-record.html#32-mistake-limits-by-line-length)).
+The counts are measured on the 1,466 learnable lines of the catalog the app reads; every one has at least 5 player moves ([record section 3.2](session-grading-record.html#32-mistake-limits-by-line-length)).
 
 <!-- fold: detail Learnable lines by player moves -->
 
@@ -147,7 +147,7 @@ The counts are measured on the 1,243 learnable lines of the rebuilt catalog the 
 
 | $M$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
+| Lines | 485 | 304 | 234 | 153 | 114 | 113 | 27 | 16 | 14 | 5 | 1 |
 
 </div>
 </div>
@@ -163,17 +163,17 @@ A review plays one stored order of the line, its own moves or a route, and $M$ i
 <figcaption><strong>Figure 3.</strong> Chance that a review is Again, by line length, when each move is right independently with chance 0.9: under the rule, where the retry is right with chance 0.5, and in the limiting case of a retry that is always right. Design arithmetic from <a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">record section 8.6</a>, not a simulation or a measurement. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-[Figure 3](#fig-again-chance) shows a player who knows each move 9 times out of 10. The Again chance is higher on long lines, from 25% on 5-move lines to 38% on 8 and 53% on 14 moves, and averages 32.1% over the learnable lines. The dotted line shows how much of this comes from the retry: if every retry were right, only a mistake over the limit would fail a review. Again would then stay between 8% and 19% up to 8 moves, fall to 5% at 9 moves, where the limit rises to 2, and average 11.0%.
+[Figure 3](#fig-again-chance) shows a player who knows each move 9 times out of 10. The Again chance is higher on long lines, from 25% on 5-move lines to 38% on 8 and 53% on 14 moves, and averages 31.6% over the learnable lines. The dotted line shows how much of this comes from the retry: if every retry were right, only a mistake over the limit would fail a review. Again would then stay between 8% and 19% up to 8 moves, fall to 5% at 9 moves, where the limit rises to 2, and average 10.8%.
 
-Most Again grades therefore come from a second miss on one move: at recall 0.9 it ends 22.5% of reviews on 5-move lines and 50.9% on 14-move lines, 29.5% over the learnable lines. A mistake over the limit adds 0.7% to 4.7%, 2.6% over the learnable lines.
+Most Again grades therefore come from a second miss on one move: at recall 0.9 it ends 22.5% of reviews on 5-move lines and 50.9% on 14-move lines, 29.0% over the learnable lines. A mistake over the limit adds 0.7% to 4.7%, 2.5% over the learnable lines.
 
 The rule separates remembering from forgetting. When per-move recall falls, the average Again chance over the learnable lines rises steeply:
 
 <div class="bs-specs">
-<div><span class="bs-label">Recall 0.95</span><b>16.8%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.9</span><b>32.1%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.8</span><b>57.5%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.7</span><b>75.7%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.95</span><b>16.5%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.9</span><b>31.6%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.8</span><b>56.8%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.7</span><b>75.0%<small> Again</small></b></div>
 </div>
 
 These are chances at a fixed recall. In the app recall does not fall to 0.9: the scheduler makes a line due when its chance to pass falls to 0.9, so at the time a line is due, Again is 10% on every length by construction ([the pass chance chapter](#pass-chance)).
@@ -436,7 +436,7 @@ Hard would treat it as if they did. Each Hard tells the scheduler that the line 
 
 For this player, out of 100 reviews of a 10-move line, about 24 would be Hard because of mistakes if every mistake gave Hard. Under the rule it is about 5. These counts are calculated, not measured on people: they assume that a slip on one move does not affect the next, and that half of the retries are right ([record section 8.6](session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic)).
 
-Most lines are short, so most reviews do not get this room: 980 of the 1,243 learnable lines have 8 moves or fewer. In the rule's symbols, Good allows up to $L(M) - 1$ mistakes, which is 0 on a short line and 1 on a long one ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
+Most lines are short, so most reviews do not get this room: 1,176 of the 1,466 learnable lines have 8 moves or fewer. In the rule's symbols, Good allows up to $L(M) - 1$ mistakes, which is 0 on a short line and 1 on a long one ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
 
 </section>
 

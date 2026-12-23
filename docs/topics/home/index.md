@@ -104,8 +104,8 @@ toc = []
 <div class="hm-cards c2">
 <a class="hm-card" href="learning-why.html"><span class="hm-n">1</span><strong>Learning and Repeating</strong><span class="hm-t">Learning shows you the move; Repeating asks you to recall it.</span><span class="hm-step">loop steps 1–2</span></a>
 <a class="hm-card" href="system-architecture.html"><span class="hm-n">2</span><strong>How the app is built</strong><span class="hm-t">A React app talks to one Flask process, which checks moves, calls Py-FSRS and alone writes the SQLite file.</span><span class="hm-step">loop steps 2–5 · offline D</span></a>
-<a class="hm-card" href="database.html"><span class="hm-n">3</span><strong>The database</strong><span class="hm-t">One SQLite file holds the shared openings, 1,962 lines in 72 families, and each player's practice.</span><span class="hm-step">loop steps 1–5</span></a>
-<a class="hm-card" href="opening-catalog.html"><span class="hm-n">4</span><strong>The catalog</strong><span class="hm-t">Sixteen rules turned 1,889 learnable lines into 1,243, read by both the app and the simulator.</span><span class="hm-step">loop step 1</span></a>
+<a class="hm-card" href="database.html"><span class="hm-n">3</span><strong>The database</strong><span class="hm-t">One SQLite file holds the shared openings, 2,262 lines in 101 families, and each player's practice.</span><span class="hm-step">loop steps 1–5</span></a>
+<a class="hm-card" href="opening-catalog.html"><span class="hm-n">4</span><strong>The catalog</strong><span class="hm-t">Sixteen rules turn a public list of 3,865 named lines into 1,466 that can be learned, read by both the app and the simulator.</span><span class="hm-step">loop step 1</span></a>
 </div>
 </section>
 

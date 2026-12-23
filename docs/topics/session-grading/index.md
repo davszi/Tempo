@@ -116,11 +116,11 @@ Because every mistake that survives has exactly one wrong attempt followed by a 
 <p class="slide-title">Most failed reviews end on a second miss of one move, and long lines fail more often than short ones</p>
 <div class="slide-main"><div class="slide-split is-wide-side"><figure class="sg-face"><svg viewBox="0 0 1050 420" class="sgv sg-w" role="img" aria-label="Chance that a review is Again at per-move recall 0.9, by line length. Under the rule: 25% on 5-move lines, 38% on 8 and 53% on 14 moves. If the retry were always right: 8% to 19% up to 8 moves, 5% at 9, where the limit rises to 2. Design arithmetic from record section 8.6, not a measurement."><rect x="80" y="44.2" width="349.1" height="305.8" fill="#18202b"/><text x="254.5" y="70.8" font-size="19" class="g-a g-c g-b">limit 1</text><rect x="429.1" y="44.2" width="610.9" height="305.8" fill="#131922"/><text x="734.5" y="70.8" font-size="19" class="g-a g-c g-b">limit 2</text><line x1="80" y1="350" x2="1040" y2="350" stroke="#2f3b4a" stroke-width="1"/><text x="74" y="356.6" font-size="19" class="g-d g-e">0%</text><line x1="80" y1="274.6" x2="1040" y2="274.6" stroke="#2f3b4a" stroke-width="1"/><text x="74" y="281.2" font-size="19" class="g-d g-e">20%</text><line x1="80" y1="199.1" x2="1040" y2="199.1" stroke="#2f3b4a" stroke-width="1"/><text x="74" y="205.8" font-size="19" class="g-d g-e">40%</text><line x1="80" y1="123.7" x2="1040" y2="123.7" stroke="#2f3b4a" stroke-width="1"/><text x="74" y="130.4" font-size="19" class="g-d g-e">60%</text><text x="123.6" y="376.6" font-size="19" class="g-s g-c">5</text><text x="210.9" y="376.6" font-size="19" class="g-s g-c">6</text><text x="298.2" y="376.6" font-size="19" class="g-s g-c">7</text><text x="385.5" y="376.6" font-size="19" class="g-s g-c">8</text><text x="472.7" y="376.6" font-size="19" class="g-s g-c">9</text><text x="560" y="376.6" font-size="19" class="g-s g-c">10</text><text x="647.3" y="376.6" font-size="19" class="g-s g-c">11</text><text x="734.5" y="376.6" font-size="19" class="g-s g-c">12</text><text x="821.8" y="376.6" font-size="19" class="g-s g-c">13</text><text x="909.1" y="376.6" font-size="19" class="g-s g-c">14</text><text x="996.4" y="376.6" font-size="19" class="g-s g-c">18</text><polyline points="123.6,319.8 210.9,308.5 298.2,293.4 385.5,278.3 472.7,331.1 560.0,323.6 647.3,316.1 734.5,308.5 821.8,301.0 909.1,289.7 996.4,248.2" fill="none" stroke="#bc8cff" stroke-width="2.5" stroke-dasharray="2 5" stroke-linejoin="round"/><polyline points="123.6,255.7 210.9,240.6 298.2,221.8 385.5,206.7 472.7,206.7 560.0,195.4 647.3,184.1 734.5,172.7 821.8,161.4 909.1,150.1 996.4,112.4" fill="none" stroke="#39d2c0" stroke-width="4.5" stroke-linejoin="round"/><circle cx="123.6" cy="255.7" r="5" fill="#39d2c0"/><circle cx="210.9" cy="240.6" r="5" fill="#39d2c0"/><circle cx="298.2" cy="221.8" r="5" fill="#39d2c0"/><circle cx="385.5" cy="206.7" r="5" fill="#39d2c0"/><circle cx="472.7" cy="206.7" r="5" fill="#39d2c0"/><circle cx="560" cy="195.4" r="5" fill="#39d2c0"/><circle cx="647.3" cy="184.1" r="5" fill="#39d2c0"/><circle cx="734.5" cy="172.7" r="5" fill="#39d2c0"/><circle cx="821.8" cy="161.4" r="5" fill="#39d2c0"/><circle cx="909.1" cy="150.1" r="5" fill="#39d2c0"/><circle cx="996.4" cy="112.4" r="5" fill="#39d2c0"/><text x="123.6" y="242.4" font-size="19" class="g-a g-c g-b">25%</text><text x="385.5" y="193.4" font-size="19" class="g-a g-c g-b">38%</text><text x="909.1" y="136.8" font-size="19" class="g-a g-c g-b">53%</text><text x="385.5" y="266.9" font-size="19" class="g-v g-c g-b">19%</text><text x="472.7" y="319.7" font-size="19" class="g-v g-c g-b">5%</text><text x="560" y="404" font-size="19" class="g-d g-c">player moves in the line</text><line x1="80" y1="16" x2="120" y2="16" stroke="#39d2c0" stroke-width="4.5"/><text x="128" y="22" font-size="19" class="g-b">the rule: retry right with chance 0.5</text><line x1="560" y1="16" x2="600" y2="16" stroke="#bc8cff" stroke-width="2.5" stroke-dasharray="2 5"/><text x="608" y="22" font-size="19" class="g-s">if the retry were always right</text></svg><svg viewBox="0 0 340 310" class="sgv sg-n" role="img" aria-label="Again chance at recall 0.9: under the rule 25% to 63% by length; if the retry were always right 5% to 27%."><rect x="36" y="41.2" width="109.1" height="206.8" fill="#18202b"/><text x="90.5" y="60.8" font-size="14" class="g-a g-c g-b">limit 1</text><rect x="145.1" y="41.2" width="190.9" height="206.8" fill="#131922"/><text x="240.5" y="60.8" font-size="14" class="g-a g-c g-b">limit 2</text><line x1="36" y1="248" x2="336" y2="248" stroke="#2f3b4a" stroke-width="1"/><text x="30" y="252.9" font-size="14" class="g-d g-e">0%</text><line x1="36" y1="197.7" x2="336" y2="197.7" stroke="#2f3b4a" stroke-width="1"/><text x="30" y="202.6" font-size="14" class="g-d g-e">20%</text><line x1="36" y1="147.4" x2="336" y2="147.4" stroke="#2f3b4a" stroke-width="1"/><text x="30" y="152.3" font-size="14" class="g-d g-e">40%</text><line x1="36" y1="97.1" x2="336" y2="97.1" stroke="#2f3b4a" stroke-width="1"/><text x="30" y="102" font-size="14" class="g-d g-e">60%</text><text x="49.6" y="267.6" font-size="14" class="g-s g-c">5</text><text x="76.9" y="267.6" font-size="14" class="g-s g-c">6</text><text x="104.2" y="267.6" font-size="14" class="g-s g-c">7</text><text x="131.5" y="267.6" font-size="14" class="g-s g-c">8</text><text x="158.7" y="267.6" font-size="14" class="g-s g-c">9</text><text x="186" y="267.6" font-size="14" class="g-s g-c">10</text><text x="240.5" y="267.6" font-size="14" class="g-s g-c">12</text><text x="295.1" y="267.6" font-size="14" class="g-s g-c">14</text><text x="322.4" y="267.6" font-size="14" class="g-s g-c">18</text><polyline points="49.6,227.9 76.9,220.3 104.2,210.3 131.5,200.2 158.7,235.4 186.0,230.4 213.3,225.4 240.5,220.3 267.8,215.3 295.1,207.8 322.4,180.1" fill="none" stroke="#bc8cff" stroke-width="1.8" stroke-dasharray="2 5" stroke-linejoin="round"/><polyline points="49.6,185.1 76.9,175.1 104.2,162.5 131.5,152.5 158.7,152.5 186.0,144.9 213.3,137.4 240.5,129.8 267.8,122.3 295.1,114.7 322.4,89.6" fill="none" stroke="#39d2c0" stroke-width="3.1" stroke-linejoin="round"/><circle cx="49.6" cy="185.1" r="3.5" fill="#39d2c0"/><circle cx="76.9" cy="175.1" r="3.5" fill="#39d2c0"/><circle cx="104.2" cy="162.5" r="3.5" fill="#39d2c0"/><circle cx="131.5" cy="152.5" r="3.5" fill="#39d2c0"/><circle cx="158.7" cy="152.5" r="3.5" fill="#39d2c0"/><circle cx="186" cy="144.9" r="3.5" fill="#39d2c0"/><circle cx="213.3" cy="137.4" r="3.5" fill="#39d2c0"/><circle cx="240.5" cy="129.8" r="3.5" fill="#39d2c0"/><circle cx="267.8" cy="122.3" r="3.5" fill="#39d2c0"/><circle cx="295.1" cy="114.7" r="3.5" fill="#39d2c0"/><circle cx="322.4" cy="89.6" r="3.5" fill="#39d2c0"/><text x="49.6" y="175.3" font-size="14" class="g-a g-c g-b">25%</text><text x="131.5" y="142.7" font-size="14" class="g-a g-c g-b">38%</text><text x="295.1" y="104.9" font-size="14" class="g-a g-c g-b">53%</text><text x="131.5" y="191.8" font-size="14" class="g-v g-c g-b">19%</text><text x="158.7" y="227" font-size="14" class="g-v g-c g-b">5%</text><text x="186" y="298" font-size="14" class="g-d g-c">player moves in the line</text><line x1="0" y1="10" x2="26" y2="10" stroke="#39d2c0" stroke-width="3"/><text x="32" y="15" font-size="14" class="g-b">the rule: retry right half the time</text><line x1="0" y1="32" x2="26" y2="32" stroke="#bc8cff" stroke-width="2" stroke-dasharray="2 4"/><text x="32" y="37" font-size="14" class="g-s">if the retry were always right</text></svg></figure>
 <div class="slide-stats">
-<div class="slide-stat is-warm"><b>32.1%</b><span>Again over the learnable lines at per-move recall 0.9, with the retry right half the time</span></div>
-<div class="slide-stat is-plain"><b>29.5%</b><span>end on a second miss; going over the limit adds only 2.6%</span></div>
+<div class="slide-stat is-warm"><b>31.6%</b><span>Again over the learnable lines at per-move recall 0.9, with the retry right half the time</span></div>
+<div class="slide-stat is-plain"><b>29.0%</b><span>end on a second miss; going over the limit adds only 2.5%</span></div>
 <div class="slide-stat"><b>10%</b><span>Again on every length when the line is due: the scheduler does not let recall fall to 0.9</span></div>
 </div></div></div>
-<p class="slide-scope">Design arithmetic, not a measurement: each move right independently with chance 0.9, retry right with chance 0.5 · 1,243 learnable lines</p>
+<p class="slide-scope">Design arithmetic, not a measurement: each move right independently with chance 0.9, retry right with chance 0.5 · 1,466 learnable lines</p>
 <!-- /slide -->
 
 ## Lines of 8 moves or fewer allow one mistake, longer lines two
@@ -132,13 +132,13 @@ Because every mistake that survives has exactly one wrong attempt followed by a 
 
 | Line length $M$ | Mistake limit $L(M)$ | Good limit $G(M)$ | Learnable lines |
 |---|---|---|---|
-| 8 or fewer | 1 | 0 | 980 (78.8%) |
-| 9 or more | 2 | 1 | 263 (21.2%) |
+| 8 or fewer | 1 | 0 | 1,176 (80.2%) |
+| 9 or more | 2 | 1 | 290 (19.8%) |
 
 </div>
 </div>
 
-The counts are measured on the 1,243 learnable lines of the rebuilt catalog the app reads; every one has at least 5 player moves ([record section 3.2](session-grading-record.html#32-mistake-limits-by-line-length)).
+The counts are measured on the 1,466 learnable lines of the catalog the app reads; every one has at least 5 player moves ([record section 3.2](session-grading-record.html#32-mistake-limits-by-line-length)).
 
 <!-- fold: detail Learnable lines by player moves -->
 
@@ -147,7 +147,7 @@ The counts are measured on the 1,243 learnable lines of the rebuilt catalog the 
 
 | $M$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
+| Lines | 485 | 304 | 234 | 153 | 114 | 113 | 27 | 16 | 14 | 5 | 1 |
 
 </div>
 </div>
@@ -163,17 +163,17 @@ A review plays one stored order of the line, its own moves or a route, and $M$ i
 <figcaption><strong>Figure 3.</strong> Chance that a review is Again, by line length, when each move is right independently with chance 0.9: under the rule, where the retry is right with chance 0.5, and in the limiting case of a retry that is always right. Design arithmetic from <a href="session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic">record section 8.6</a>, not a simulation or a measurement. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
-[Figure 3](#fig-again-chance) shows a player who knows each move 9 times out of 10. The Again chance is higher on long lines, from 25% on 5-move lines to 38% on 8 and 53% on 14 moves, and averages 32.1% over the learnable lines. The dotted line shows how much of this comes from the retry: if every retry were right, only a mistake over the limit would fail a review. Again would then stay between 8% and 19% up to 8 moves, fall to 5% at 9 moves, where the limit rises to 2, and average 11.0%.
+[Figure 3](#fig-again-chance) shows a player who knows each move 9 times out of 10. The Again chance is higher on long lines, from 25% on 5-move lines to 38% on 8 and 53% on 14 moves, and averages 31.6% over the learnable lines. The dotted line shows how much of this comes from the retry: if every retry were right, only a mistake over the limit would fail a review. Again would then stay between 8% and 19% up to 8 moves, fall to 5% at 9 moves, where the limit rises to 2, and average 10.8%.
 
-Most Again grades therefore come from a second miss on one move: at recall 0.9 it ends 22.5% of reviews on 5-move lines and 50.9% on 14-move lines, 29.5% over the learnable lines. A mistake over the limit adds 0.7% to 4.7%, 2.6% over the learnable lines.
+Most Again grades therefore come from a second miss on one move: at recall 0.9 it ends 22.5% of reviews on 5-move lines and 50.9% on 14-move lines, 29.0% over the learnable lines. A mistake over the limit adds 0.7% to 4.7%, 2.5% over the learnable lines.
 
 The rule separates remembering from forgetting. When per-move recall falls, the average Again chance over the learnable lines rises steeply:
 
 <div class="bs-specs">
-<div><span class="bs-label">Recall 0.95</span><b>16.8%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.9</span><b>32.1%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.8</span><b>57.5%<small> Again</small></b></div>
-<div><span class="bs-label">Recall 0.7</span><b>75.7%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.95</span><b>16.5%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.9</span><b>31.6%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.8</span><b>56.8%<small> Again</small></b></div>
+<div><span class="bs-label">Recall 0.7</span><b>75.0%<small> Again</small></b></div>
 </div>
 
 These are chances at a fixed recall. In the app recall does not fall to 0.9: the scheduler makes a line due when its chance to pass falls to 0.9, so at the time a line is due, Again is 10% on every length by construction ([the pass chance chapter](#pass-chance)).
@@ -436,7 +436,7 @@ Hard would treat it as if they did. Each Hard tells the scheduler that the line 
 
 For this player, out of 100 reviews of a 10-move line, about 24 would be Hard because of mistakes if every mistake gave Hard. Under the rule it is about 5. These counts are calculated, not measured on people: they assume that a slip on one move does not affect the next, and that half of the retries are right ([record section 8.6](session-grading-record.html#86-the-current-rule-in-numbers-design-arithmetic)).
 
-Most lines are short, so most reviews do not get this room: 980 of the 1,243 learnable lines have 8 moves or fewer. In the rule's symbols, Good allows up to $L(M) - 1$ mistakes, which is 0 on a short line and 1 on a long one ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
+Most lines are short, so most reviews do not get this room: 1,176 of the 1,466 learnable lines have 8 moves or fewer. In the rule's symbols, Good allows up to $L(M) - 1$ mistakes, which is 0 on a short line and 1 on a long one ([record section 7.4](session-grading-record.html#74-good-allows-mistakes-below-the-limit)).
 
 </section>
 

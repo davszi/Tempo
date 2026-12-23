@@ -390,7 +390,7 @@ sources below.
 | Same study: A1 0.7135 exact clock, 0.6127 calendar clock; A1c 0.6117 calendar clock | Same section, conclusion 3 |
 | Multiplicative-memory study (2026-11-13), A2 test days error: −0.14 d over 26,763 sessions; −0.10 d (21,185), −5.2 d (2,975), −47.0 d (2,603) by true interval; 82% early | Multiplicative memory: arms A2 and B2, conclusion 3 |
 | 90% threshold; intervals up to 1,867 days in the probe; bands under 7, 7–30, at least 30 days | Days metric |
-| Catalogs: 91 families (2026-11-13), 82 families since `d2e5903` (2,719 lines; checked read-only in `backend/tempo_demo.sqlite` on 2026-11-26), 72 families since the rebuild of 2026-12-08 (1,962 lines, 1,243 learnable); code states `09f8a22` + diff, `ea3d01d`, `b854419` + diff | Each run's Inputs or Source section; Historical evidence gaps |
+| Catalogs: 91 families (2026-11-13), 82 families since `d2e5903` (2,719 lines; checked read-only in `backend/tempo_demo.sqlite` on 2026-11-26), 72 families since the rebuild of 2026-12-08 (1,962 lines, 1,243 learnable), 101 families since 2026-12-23 (2,262 lines, 1,466 learnable); code states `09f8a22` + diff, `ea3d01d`, `b854419` + diff | Each run's Inputs or Source section; Historical evidence gaps |
 
 Worked examples on the page, stated here because they are not measurements:
 

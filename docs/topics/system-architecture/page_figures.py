@@ -714,7 +714,7 @@ def fig_signin():
 def fig_hosting():
     s = Svg(1000, 250, "Two ways to run the same create_app. Local: python -m backend.web, Flask's development server on 127.0.0.1:8000, files in backend/, "
             "Vite proxies /api in development. Hosted: the Docker image starts deploy/start.sh, Gunicorn binds 0.0.0.0 on $PORT (10000 by default) "
-            "and calls hosting.hosted_app, which seeds the catalog into an empty database and turns on Secure cookies.")
+            "and calls hosting.hosted_app, which gives the database the catalog of the image and turns on Secure cookies.")
     s.rect(0, 20, 470, 210, "sa-node", rx=12)
     s.text(20, 50, "LOCAL", 15, "sa-cap")
     s.text(20, 82, "python -m backend.web", 16, "sa-m")
@@ -723,7 +723,7 @@ def fig_hosting():
     s.rect(530, 20, 470, 210, "sa-node is-key", rx=12)
     s.text(550, 50, "HOSTED IMAGE", 15, "sa-cap is-key")
     s.text(550, 82, "sh deploy/start.sh", 16, "sa-m")
-    for i, t in enumerate(["Gunicorn, 1 worker, 4 threads", "0.0.0.0:$PORT, 10000 by default", "TEMPO_DATABASE; catalog seeded if empty", "built frontend served by Flask", "Secure cookies; HTTPS is the host's"]):
+    for i, t in enumerate(["Gunicorn, 1 worker, 4 threads", "0.0.0.0:$PORT, 10000 by default", "TEMPO_DATABASE, given the image's catalog", "built frontend served by Flask", "Secure cookies; HTTPS is the host's"]):
         s.text(550, 112 + i * 24, t, 15, "sa-s")
     s.text(500, 130, "same", 15, "sa-t is-key", anchor="middle")
     s.text(500, 150, "app", 15, "sa-t is-key", anchor="middle")

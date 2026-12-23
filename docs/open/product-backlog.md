@@ -14,7 +14,7 @@ and evidence. Implementation does not supersede accepted product decisions.
 | Improvements in days | Threshold-error metrics exist | Compare review burden and forgetting outcomes per persona on matched workloads |
 | Review schedule | Selectable 30-day dashboard timeline and overdue grouping | Integrated database/timezone and empty-state checks |
 | Repertoire access | Permanent navigation, search, side/status filters, moves and history | Complete acceptance and resolve direct-review policy |
-| Clean opening data | App catalog cleaned to 2,719 lines, then rebuilt on 2026-12-08 to 1,962 lines (1,243 learnable) by a [tool in the repository](catalog-rebuild.md#6-the-import-tool) | A repeatable import from the upstream Lichess list |
+| Clean opening data | App catalog cleaned to 2,719 lines, then rebuilt on 2026-12-08 to 1,962 lines (1,243 learnable) by a [tool in the repository](catalog-rebuild.md#6-the-import-tool); since 2026-12-23 the tool builds it from the whole Lichess list of 2026-11-11 kept in the repository, 2,262 lines (1,466 learnable) | Taking in a newer upstream list |
 
 ## 1. Days until forgetting
 

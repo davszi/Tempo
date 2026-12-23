@@ -314,7 +314,7 @@ site refactor merged every page (`8000715`):
 | 80–81% and 33–34% of the gap | [Move recall 8](../move-recall/move-recall.md#8-results-2026-11-16) |
 | 04:00; 1, 2 and 15 days; three minutes | [First review timing](../../open/first-review-timing.md); [synthetic players 8](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification) |
 | Four hints, fifth mistake (until 2026-12-09); one retry | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior); [session grading 4.1](../session-grading/session-grading.md#41-review-behaviour) |
-| 1,962 lines, 72 families, 1,243 learnable lines (until 2026-12-23) | [Opening catalog record](../catalog-data/catalog-data.md) |
+| 2,262 lines, 101 families, 1,466 learnable lines | [Opening catalog record](../catalog-data/catalog-data.md) |
 | 9 hand-labelled families | [Provenance open questions](../catalog-data/provenance.md#open-questions) |
 | 21 parameters, 32 units, 100 epochs, five seeds, 0.560232, 0.5532 | [Neural FSRS weights](../../open/neural-fsrs-weights.md) |
 | Three options for Repeating | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior) |

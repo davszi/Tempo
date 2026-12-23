@@ -33,7 +33,7 @@ math = true
 
 <p class="bs-lead">Tempo is a working app with a decided grading rule and a decided meaning of recall; since 2026-12-07 it also schedules with that meaning and shows each line's pass chance, but nothing has yet been measured on people.</p>
 
-The app teaches an opening line with arrows in Learning and tests it without help in Repeating ([Learning and Repeating](learning-and-repeating.html)). Its catalog holds 1,962 lines in 72 families, of which 1,243 are learnable lines and the rest headings that group them ([the database](database.html)). Three recent decisions shape what comes next:
+The app teaches an opening line with arrows in Learning and tests it without help in Repeating ([Learning and Repeating](learning-and-repeating.html)). Its catalog holds 2,262 lines in 101 families, of which 1,466 are learnable lines and the rest headings that group them ([the database](database.html)). Three recent decisions shape what comes next:
 
 - **How a review is graded.** A finished Repeating review becomes Again, Hard, Good or Easy from its number of mistakes and its time per move; since 2026-12-09 it shows no hints, a wrong move gets one retry without help, and a second miss ends the review as Again ([grading a review](session-grading.html)). The app and the simulator both apply this rule.
 - **What FSRS recall means.** FSRS predicts the chance of getting one move right; the chance of passing the whole line is computed from it ([from one move to a line](move-recall.html)). The simulator and the training use this. The app loads weights fitted this way and, since 2026-12-07, makes each line due when its pass chance falls to 0.9 and shows that pass chance.
@@ -252,7 +252,7 @@ Every opening family carries a side, White or Black, and the app offers its line
 
 <div class="dr-chips"><span class="is-check">9 hand-labelled families</span><span class="is-check">Queen's Gambit Declined and Accepted: labelled white, though opening books call them Black's defences</span><span class="is-check">Benko Gambit Declined</span></div>
 
-Known: the backend already implements the review's answers. Not known: whether the team confirms them. Settles it: the team's confirmation, recorded in the [opening library questions](catalog-provenance.html#open-questions).
+Known: the backend already implements the review's answers. For the 29 openings that came into the app on 2026-12-23, the owner accepted the sides the same day. Not known: whether the team confirms the earlier ones. Settles it: the team's confirmation, recorded in the [opening library questions](catalog-provenance.html#open-questions).
 
 ### Smaller choices {#smaller}
 

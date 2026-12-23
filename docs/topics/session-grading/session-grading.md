@@ -90,32 +90,32 @@ physical baseline: nothing is subtracted from any time.
 
 | Line length `M` | Mistake limit `L(M)` | Good limit `G(M)` | Learnable lines |
 |---|---|---|---|
-| 8 or fewer | 1 | 0 | 980 (78.8%) |
-| 9 or more | 2 | 1 | 263 (21.2%) |
+| 8 or fewer | 1 | 0 | 1,176 (80.2%) |
+| 9 or more | 2 | 1 | 290 (19.8%) |
 
 The function is `L(M) = 1 if M ≤ 8 else 2`; every learnable line in the
-rebuilt catalog has at least 5 player moves, so no line is shorter than the
+catalog has at least 5 player moves, so no line is shorter than the
 first band.
 
-Learnable lines by player moves, measured on 2026-12-09 by a read-only
-query of `backend/tempo_demo.sqlite` as committed in `2dc24ce`: every
+Learnable lines by player moves, measured on 2026-12-23 by a read-only
+query of `backend/tempo_demo.sqlite`: every
 `opening_lines` row with `learnable = 1`, joined to
 `opening_families.family_side`, counting `(plies + 1) // 2` player moves
 for White families and `plies // 2` for Black, where `plies` is the number
-of moves in `moves_uci`. 1,243 lines; reproduced at `6dd53f8` by part 1 of
-the [section 8.6 script](evidence/2026-12-09-revised-arithmetic/revised_arithmetic.py):
+of moves in `moves_uci`. 1,466 lines:
 
 | `M` | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
+| Lines | 485 | 304 | 234 | 153 | 114 | 113 | 27 | 16 | 14 | 5 | 1 |
 
-These counts and the chances of section 8 are of the catalog of 2026-12-08, which
-the script now reads from `backend/catalog_data/catalog_2026-12-08.sqlite`. The
-catalog the app reads since 2026-12-23 has, for the same `M`, 485, 304, 234, 153,
-114, 113, 27, 16, 14, 5 and 1 of 1,466 lines.
+The catalog of 2026-12-08 had, for the same `M`, 355, 276, 210, 139, 108, 92, 27,
+16, 14, 5 and 1 of 1,243 lines, 980 (78.8%) with limit 1 and 263 (21.2%) with
+limit 2, measured on 2026-12-09 and reproduced at `6dd53f8` by part 1 of the
+[section 8.6 script](evidence/2026-12-09-revised-arithmetic/revised_arithmetic.py),
+which reads it from `backend/catalog_data/catalog_2026-12-08.sqlite`.
 
-Against the 2026-11-16 limits (section 7.10), only 159 lines change limit:
-the 139 lines of 8 moves (2 → 1) and the 20 lines of 13 or more (3 → 2).
+Against the 2026-11-16 limits (section 7.10), only 159 lines of that catalog
+changed limit: the 139 lines of 8 moves (2 → 1) and the 20 lines of 13 or more (3 → 2).
 Both changes make the rule stricter. A review plays one stored order of the
 line (its own moves or a route); `M` is the player move count of the order
 played.
@@ -1043,6 +1043,15 @@ is right on its first attempt with chance `R` independently, and a missed
 move's single retry is right with chance `r₂ = 0.5`. "Catalog avg" weights
 each length by its learnable lines (section 3.2; all 1,243).
 
+**The averages on the catalog of 2026-12-23.** The chance for one line length does
+not depend on the catalog; only the "Catalog avg" columns below do, and they weight
+by the 1,243 lines of 2026-12-08. The same script pointed at
+`backend/tempo_demo.sqlite` on 2026-12-23, 1,466 lines, gives for the current rule
+Again in 16.5%, 31.6%, 56.8% and 75.0% of reviews at `R` = 0.95, 0.9, 0.8 and 0.7.
+At `R = 0.9` a second miss ends 29.0% and a mistake over the limit 2.5%; with a retry
+that is always right Again is 10.8%; and 15.0% are Hard because of mistakes (18.8% if
+any mistake gave at most Hard). The page shows these averages.
+
 Again chance by line length (part 2):
 
 | Rule | `R` | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 18 | Catalog avg |
@@ -1231,7 +1240,7 @@ the paragraph that links section 7.
 
 | Displayed numbers or construction | Source |
 |---|---|
-| Mistake limits 1 / 2, Good limits 0 / 1, length bands 8 or fewer \| 9 or more; learnable lines 980 (78.8%), 263 (21.2%), 1,243; lines by length | Section 3.2 |
+| Mistake limits 1 / 2, Good limits 0 / 1, length bands 8 or fewer \| 9 or more; learnable lines 1,176 (80.2%), 290 (19.8%), 1,466; lines by length | Section 3.2 |
 | 1500 / 3500 / 8000 / 20000 ms; band conditions | Section 3.4 |
 | Decision procedure and end reasons | Section 3.5 |
 | Grade table, at most `L(M) + 1` mistakes | Section 3.6 |

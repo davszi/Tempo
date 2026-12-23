@@ -1786,10 +1786,11 @@ def tree_catalog():
     assert len(leaves) == 25 and len(main) == 10
     for k, n in enumerate(leaves):
         n["x"], n["y"] = 284, 10 + 12 * k
+    step = round(240 / max(n["depth"] for n in nodes if not n["leaf"]))  # every split stays left of the lines' ends
     for n in reversed(nodes):
         if not n["leaf"]:
             ys = [m["y"] for m in nodes if m["parent"] == n["id"]]
-            n["x"], n["y"] = 12 + 40 * n["depth"], (min(ys) + max(ys)) / 2
+            n["x"], n["y"] = 12 + step * n["depth"], (min(ys) + max(ys)) / 2
     edges = []
     for on in (False, True):  # the main line last, so that it lies on top
         for n in nodes:

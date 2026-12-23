@@ -108,7 +108,7 @@ for m in RSTAR:
     assert f"{days_until(r_star(m), C):.1f}" == TABLE["Days (C = 0.5, S = 10)"][m], m
     assert f"{days_until(r_star(m), W20):.2f}" == TABLE["Days (`w20` = 0.119761, S = 10)"][m], m
 TOTAL = sum(COUNTS.values())
-assert TOTAL == 1243, TOTAL
+assert TOTAL == 1466, TOTAL
 CURVE_LENGTHS = (3, 6, 10, 14)
 CLEAN_DECAY = {3: "1.5", 6: "3.0", 10: "5.0", 14: "7.0"}  # record section 3.2: R^M is FSRS with decay M*C
 record_text = open(RECORD, encoding="utf-8").read()
