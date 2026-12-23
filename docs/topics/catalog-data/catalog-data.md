@@ -544,8 +544,8 @@ db.close()
   to 8; the [catalog rebuild proposal](../../open/catalog-rebuild.md) keeps
   its rules, results and the owner's decisions and lists nothing open.
 - Whether the app moves to a catalog built from the whole opening list, and the
-  sides of its 43 new families, wait for the owner; the build first needs online
-  counts ([unfiltered source](#unfiltered-source-not-adopted-2026-12-23)).
+  sides of its 43 new families, wait for the owner; the candidate is built and
+  compared ([unfiltered source](#unfiltered-source-not-adopted-2026-12-23)).
 
 ## Catalog and data overview sources
 
@@ -762,18 +762,10 @@ learnable line of a Black family does after CR4.
 
 ## Unfiltered source, not adopted (2026-12-23)
 
-At the owner's request the import tool can now start from the whole Lichess
-opening list instead of the lines with at least four White moves:
-
-```
-python -m backend.catalog_build --from-list --out full_source.sqlite
-```
-
-The step reads `backend/catalog_data/lichess_openings.tsv` (the list of
-[provenance](provenance.md#source), restored from `825e9d8`), groups it by
-decisions 1 and 3 and writes a source for the unchanged rules. **The app and
-`source_catalog.sqlite` are unchanged, and no candidate catalog exists yet**:
-the build stops at the first missing online count.
+At the owner's request the import tool was run on the whole Lichess opening
+list instead of the lines with at least four White moves, with the grouping and
+the rebuild rules unchanged. **The result is a candidate. The app and
+`source_catalog.sqlite` are unchanged; switching is the owner's decision.**
 
 | Step | Today: lines; families | Whole list: lines; families |
 |---|---|---|
@@ -782,13 +774,41 @@ the build stops at the first missing online count.
 | After the grouping | 2,719; 82 | 3,865; 125 |
 | Lines no longer line starts from | 1,889 | 2,531 |
 | After trim and merge (CR4 to CR8) | 1,406 | 1,812 |
-| After the rebuild | 1,962; 72 (1,243 learnable) | not built: online counts missing |
+| **After the rebuild** | **1,962; 72** | **2,311; 104** |
+| Learnable; headings | 1,243; 719 | 1,503; 808 |
+| Learnable in White and in Black families | 571; 672 | 695; 808 |
+| Extended lines (CR13) | 231 | 492 |
+| Stored routes (CR8) | 450 | 661 |
+
+**Rebuild it**, from the repository root; no token is needed:
+
+```
+python -m backend.catalog_build --from-list --out full_source.sqlite
+python -m backend.catalog_build --source full_source.sqlite --masters backend/catalog_data/masters_unfiltered.json --online backend/catalog_data/online_unfiltered.json --out candidate_catalog.sqlite
+```
+
+The file is not tracked. Two builds gave the same bytes, SHA-256
+`13bfdf041d4014e6c95bce3b7469b8e16dab00babe26a46d6d185ee6c42e0166` with Python
+3.14.0, SQLite 3.50.4 and chess 1.11.2; the bytes can differ with another
+SQLite, the SQL text (`iterdump` joined by newlines, SHA-256
+`a502ce330f1cba806559d379894f70437ff1884f8d8cc592caf6e90e76d820bf`) less so.
+
+**Inputs.** The list is `backend/catalog_data/lichess_openings.tsv`
+([provenance](provenance.md#source), restored from `825e9d8`). 2,642 master and
+1,356 online counts were fetched from the Lichess explorer on 2026-12-23, the
+online ones with the owner's token, into `masters_unfiltered.json` and
+`online_unfiltered.json`, which also hold every earlier count unchanged. They
+are separate files because the new counts would fill empty counts on headings
+of today's catalog. **Limit:** the online counts of the restored lines are about
+two weeks newer than the others; the position after 1.e4 c6 had 224,161,885
+games then and 227,348,669 on 2026-12-23, 1.4% more.
 
 **Identity.** A line's ID is its row in the list, which is how the existing
 lines got theirs, so the 1,146 restored lines take the unused IDs below 3866.
 Every existing line and family keeps its ID, name and side; the 43 new families
-get IDs 95 to 137 in name order. Three folded families are new to the grouping:
-Center Game Accepted, Danish Gambit Declined and Englund Gambit Declined.
+get IDs 95 to 137 in name order. Headings the build names itself are numbered
+from 3866 in every build: 233 of today's 362 numbers mean another position in
+the candidate, so an ID from 3866 up is no identity across builds.
 
 **Sides.** 21 of the new families are named "Defense" and are Black by decision
 1. The other 22 take the hand label of the historical classifier, listed as
@@ -797,60 +817,71 @@ Gambit, Lasker Simul Special, Queen's Indian Accelerated and Slav Indian Black.
 No new family is labelled `both`. No game evidence points to the other side; it
 says `both` for East Indian Defense, Horwitz Defense, King's Knight Opening,
 Lasker Simul Special, Wade Defense and Yusupov-Rubinstein System. Only Accepted
-and Declined families are folded, so near names such as Queen's Indian
-Accelerated and Queen's Indian Defense stay apart. The owner has not confirmed
-these sides.
+and Declined families are folded (new to the grouping: Center Game Accepted,
+Danish Gambit Declined, Englund Gambit Declined), so near names such as Queen's
+Indian Accelerated and Queen's Indian Defense stay apart. The owner has not
+confirmed these sides.
 
-**What is missing.** The explorer's masters database answered without a token;
-its online database answered 401. The 1,811 missing master counts were fetched
-on 2026-12-23 into `backend/catalog_data/masters_unfiltered.json`, which also
-holds the 2,882 of `masters.json` unchanged. They are kept apart because five
-headings of today's catalog would otherwise gain a master count. Of the online
-counts, 404 are missing to apply CR12 and 144 more for the next step of lines
-that already grow; the walks past those need more, not known before.
-With a personal Lichess token, on a copy of `online.json`:
+**The comparison** is made by
+[`compare.py`](evidence/unfiltered-source/compare.py) from tracked files and
+kept, line by line, in [`comparison.json`](evidence/unfiltered-source/comparison.json).
 
-```
-python -m backend.catalog_build --source full_source.sqlite --masters backend/catalog_data/masters_unfiltered.json --online online_copy.json --fetch --out candidate.sqlite
-```
-
-**What is settled without them.**
-[`settled.py`](evidence/unfiltered-source/settled.py) runs the build's own steps
-and stops each line at the first missing count
-([`settled.json`](evidence/unfiltered-source/settled.json)).
-
-| The 1,146 restored lines | Lines |
+| Fate of the 1,146 restored lines | Lines |
 |---|---:|
-| Start a longer line of their family: can only become headings | 504 |
-| Merged by trim and merge, 201 of them into an existing line | 236 |
-| Played enough, final moves known; 6 end on a line learnable today and merge | 73 |
-| Played enough and grown to 5 or more own moves, end not known | 91 |
-| Played enough by master games, may not reach 5 own moves | 154 |
-| No master game: played enough or not depends on online games | 88 |
+| Learnable, all of them extended (137 Black, 125 White; 227 in families of the earlier source) | 262 |
+| Heading | 216 |
+| Starts a longer line, but no row stands there | 288 |
+| Merged at trim and merge into a line that stays | 191 |
+| Merged at trim and merge into a line dropped later | 45 |
+| Merged after growth into a line that stays | 12 |
+| Dropped: short and not played enough (CR12) | 29 |
+| Dropped: joke name (CR12) | 9 |
+| Dropped: cannot reach 5 own moves (CR13) | 94 |
 
-- **CR12's bar moves for short lines.** The typical master count at 3 own moves
-  falls from 177 to 16.5, because 239 restored lines join the 35 there; 5% of it
-  is under one game, so any master game passes. From 4 own moves up both typical
-  counts are unchanged, since no restored line has more than 3 own moves.
-- **Existing lines.** 1,398 of the 1,406 keep their CR12 outcome. Eight with 3
-  own moves wait for the new typical online count: 590, 1111 and 1209, dropped
-  today, may pass; 596, 970, 1141, 1198 and 1612, extended today, may grow
-  differently. Line 451 is learnable today and lies on the grown line 429, so it
-  would merge into it.
-- **Headings.** With today's learnable lines and only the 504 restored lines
-  added, the tree keeps 719 headings, and 166 of the 362 generated names become
-  names from the list.
-- **Families.** At least one restored line grows to 5 own moves in 19 of the 43
-  new families, and in Hungarian Opening and Nimzo-Larsen Attack, which the
-  rebuild drops today.
+- **Families.** 29 of the 43 new families get a learnable line; Barnes Opening,
+  Hungarian Opening and Nimzo-Larsen Attack, dropped today, return; none
+  vanishes.
+- **Two learnable lines disappear.** 451 (English Opening, King's English
+  Variation, Four Knights Variation, Fianchetto Line, with Bc5) merges into
+  restored line 429, which plays its moves in another order and goes on.
+  1235 (Sicilian Defense, Morphy Gambit, Andreaschek Gambit) merges into
+  restored line 1260, which reaches the same final position. Progress a player
+  has on them would need moving to those lines. No learnable line becomes a
+  heading. Both IDs are also in `backend/opening_walk.json`, the walk order of
+  today's lines, which would have to be made again for the candidate.
+- **The other 1,241 learnable lines** keep their moves, name and side; 28 hang
+  under another position. Of the 357 headings named by the list, 1269 goes, 3110
+  shows another move order and 6 more hang under another position.
+- **Of the 362 headings the build named itself,** 159 become named lines of the
+  list, 202 stay generated and one (Modern Defense, Semi-Averbakh Variation)
+  goes.
+- **Names that no longer fit.** 43 restored lines lose the opponent's move they
+  are named after, because CR4 cuts it and CR13 goes on with another; 55 lines do
+  today. Zukertort Opening, Wade Defense, stored as 1.Nf3 d6 2.e4 Bg4, is
+  learned with 2…Nf6. 20 final positions are learnable in two families; 4 are
+  today.
+
+**CR12's bar at 3 own moves.** 239 restored lines join the 35 there, so the
+typical counts fall from 177 to 16.5 master and from 433,893 to 229,524 online
+games. 5% of 16.5 is under one, so one master game passes. From 4 own moves up
+nothing changes. Built again with today's two values held at 3 own moves, the
+catalog has 1,492 learnable lines instead of 1,503. The 11 that need the lower
+bar are all restored lines: 131 passes CR12 only with it, and 86, 115, 155, 172,
+191, 195, 493, 653, 882 and 1357 pass either way but reach 5 own moves only
+with it, because CR13's online bar uses the same typical count. 17 more lines
+pass CR12 only with it and are dropped at CR13.
 
 **Checks.** With the old filter switched back on, the step gives exactly the
 lines, families and parents of `source_catalog.sqlite`, and the build then gives
 the three catalog tables of `backend/tempo_demo.sqlite`. The app database
 before the filter (`4ef8d43:demo/tempo_demo.sqlite`, 3,865 lines), upgraded by
-`Store`, gives the same lines, IDs, family names and sides as the new step.
-These are counts over catalog data at base commit `3f44a63`, Python environment
-with chess 1.11.2.
+`Store`, gives the same lines, IDs, family names and sides as the new step. In
+the candidate, every move is legal, every stored position is the one its moves
+reach, every learnable line ends on an own move with at least 5, every parent
+is a row of the same family without a cycle, every heading has a line below and
+every route points at a row. Two pairs of learnable lines share a final position
+inside one family, 996 with 1008 and 3285 with 3300: case 3b of CR6, the same
+two as today. These are counts over catalog data at base commit `3f44a63`.
 
 ## Catalog shape and figures (2026-11-25)
 

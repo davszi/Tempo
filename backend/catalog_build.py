@@ -125,20 +125,22 @@ class Counts:
                 raise CatalogError(f"{self.path.name} has no count for {key}; rebuild with --fetch")
             self.data[key] = self._fetch(key)
             self.fetched += 1
+            if self.fetched % 20 == 0:  # an interrupted run keeps what it fetched
+                self.save()
             time.sleep(1.0)
         return self.data[key]
 
     def _fetch(self, key):
-        headers = {"User-Agent": "tempo-catalog-build"}
+        request = urllib.request.Request(self.url + key, headers={"User-Agent": "opening-catalog-build"})
         if self.token:
             path = Path.home() / ".lichess-token"
             value = path.read_text(encoding="ascii").strip() if path.exists() else os.environ.get("LICHESS_TOKEN", "")
             if not value:
                 raise CatalogError("online counts need a Lichess token in ~/.lichess-token or LICHESS_TOKEN")
-            headers["Authorization"] = "Bearer " + value
+            request.add_unredirected_header("Authorization", "Bearer " + value)  # never sent to another host
         for _ in range(6):
             try:
-                r = json.load(urllib.request.urlopen(urllib.request.Request(self.url + key, headers=headers), timeout=30))
+                r = json.load(urllib.request.urlopen(request, timeout=30))
                 return dict(n=r["white"] + r["draws"] + r["black"],
                             moves=[(m["uci"], m["san"], m["white"] + m["draws"] + m["black"]) for m in r["moves"]])
             except urllib.error.HTTPError as e:
@@ -151,7 +153,9 @@ class Counts:
 
     def save(self):
         if self.fetched:
-            self.path.write_text(json.dumps(self.data, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+            new = self.path.with_name(self.path.name + ".new")
+            new.write_text(json.dumps(self.data, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+            new.replace(self.path)
 
 
 # ---------------------------------------------------------------- the source from the opening list

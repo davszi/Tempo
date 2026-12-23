@@ -2,6 +2,17 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Build the unfiltered candidate catalog (not adopted)
+
+With the online counts fetched through the owner's Lichess token, the build that the entry below left waiting now runs: the whole opening list gives 2,311 lines in 104 families, 1,503 of them learnable, against 1,962 in 72 with 1,243 today. The app's catalog, the earlier count files and every rule value are unchanged.
+
+- **Existing learnable lines:** 1,241 of 1,243 keep their moves, name and side; lines 451 and 1235 merge into restored lines.
+- **Restored lines:** 262 of the 1,146 become learnable and 216 headings. [Catalog & Data](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23) has the full comparison, the effect of the lower CR12 bar at 3 own moves and the rebuild commands.
+- **Counts:** 2,642 master and 1,356 online counts were added in `masters_unfiltered.json` and `online_unfiltered.json`. `--fetch` now saves every 20 counts, sends a neutral User-Agent and never passes the token to another host.
+- **Evidence:** `compare.py` and `comparison.json` replace `settled.py` and `settled.json`, which described the state without online counts and stay in Git at `10671f3`.
+
+Checks: two builds from tracked inputs gave identical files; `compare.py --check`; `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 130 backend tests, 2 of them new). The formula check was skipped, because Node.js was not found. No page or figure was changed. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Build a catalog source without the length filter (not adopted)
 
 At the owner's request, `backend.catalog_build --from-list` writes a source with all 3,865 lines of the Lichess opening list, grouped as before into 125 families; the filter had left 2,719 lines in 82. The rebuild rules are unchanged, and so are the app's catalog and `source_catalog.sqlite`.

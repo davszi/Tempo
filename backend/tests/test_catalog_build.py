@@ -7,11 +7,13 @@ into a temporary folder.
 """
 import contextlib
 import io
+import json
 import os
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from backend import catalog_build as cb
 from backend import catalog_rules as R
@@ -49,6 +51,29 @@ class Rules(unittest.TestCase):
         empty = cb.Counts(Path(tempfile.gettempdir()) / "no-such-counts.json", R.MASTERS_URL)
         with self.assertRaisesRegex(cb.CatalogError, "--fetch"):
             empty.get(["e2e4"])
+
+    def test_fetched_counts_are_saved_on_the_way(self):  # an interrupted fetch loses little
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "counts.json"
+            path.write_text('{"e2e4":{"n":7,"moves":[]}}', encoding="utf-8")
+            counts = cb.Counts(path, R.MASTERS_URL, fetch=True)
+            counts._fetch = lambda key: dict(n=1, moves=[])
+            with mock.patch.object(cb.time, "sleep"):
+                for i in range(20):
+                    counts.get([f"move{i}"])
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual((len(saved), saved["e2e4"]["n"]), (21, 7))
+
+    def test_token_goes_to_the_explorer_only(self):
+        reply = io.BytesIO(b'{"white": 1, "draws": 1, "black": 1, "moves": []}')
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(cb.Path, "home", return_value=Path(d)), \
+                mock.patch.dict(os.environ, LICHESS_TOKEN="test-value"), \
+                mock.patch.object(cb.urllib.request, "urlopen", return_value=reply) as urlopen:
+            self.assertEqual(cb.Counts(Path(d) / "none.json", R.ONLINE_URL, token=True)._fetch("e2e4")["n"], 3)
+        request = urlopen.call_args.args[0]
+        self.assertTrue(request.full_url.startswith("https://explorer.lichess.ovh/lichess?"))
+        self.assertEqual(request.unredirected_hdrs, {"Authorization": "Bearer test-value"})  # dropped on a redirect
+        self.assertNotIn("Authorization", request.headers)
 
     def test_existing_output_is_not_overwritten(self):  # CR16 writes a new file
         with tempfile.TemporaryDirectory() as d:
