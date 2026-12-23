@@ -2,6 +2,19 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Check four pages against the catalog and the code
+
+At the owner's request, every statement of [An opening is a tree](topics/learning-opening-tree/index.md), [The catalog](topics/catalog-data/index.md), [How the catalog was made](topics/catalog-shaping/index.md) and [Database design](topics/database/index.md) was checked: the numbers by a separate count from the database and by a fresh build, which gave the committed catalog row for row; the rest against the code, the records and Git. Historical decisions were compared with the records only. Corrected:
+
+- **An opening is a tree:** the app still refuses a second own move at one position; the second chapter said it only warns. The lines of an opening do not always start with the same move: in 16 of the 67 openings with more than one line they do not.
+- **The catalog:** 1…c5 has 169 lines, and 165 of them are Sicilian.
+- **How the catalog was made:** the Caro-Kann today has 6 rows without a parent, not one tree. A generated heading is also called "after" a move when its lines share only the name of the row above.
+- **Database design:** 657 merged lines have a stored route and 86 have none. Of the lines to learn, five pairs in different families have the same moves today; the page gave the number of an earlier analysis. One practice table refers to a family, not to a line.
+
+No application code changed.
+
+Checks: every step of `docsite.py check` in UTF-8 mode on Windows, run in parallel parts; the changed chapters viewed at 390 and 1400 px. The formula check and the frontend tests were skipped, because Node.js was not found. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Remove the game-count chapter from The catalog
 
 At the owner's request, [The catalog](topics/catalog-data/index.md) no longer has the chapter that compared master and online games, which the entry below had redrawn. The numbers stay in the [record](topics/catalog-data/catalog-data.md#sizes-lengths-first-moves-and-games), and `catalog_figures.py` still checks the main ones. No application code changed.

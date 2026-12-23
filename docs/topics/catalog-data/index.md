@@ -223,7 +223,7 @@ Length matters after learning too: a longer line [comes back sooner](repeating-r
 <figcaption><strong>Figure 5.</strong> Lines to learn by White's first move. The bars of 1.e4 and 1.d4 are cut by Black's reply; replies with fewer than 40 lines are together under “other”. Source: <a href="catalog-data-record.html#sizes-lengths-first-moves-and-games">catalog record</a>; drawn by <a href="../topics/catalog-data/catalog_figures.py">catalog_figures.py</a>.</figcaption>
 </figure>
 
-In <a href="#first-move-chart">Figure 5</a> the largest single block is 1.e4 e5 with 355 lines: the Ruy Lopez, the Italian Game, the King's Gambit and others. The Sicilian Defense, 1…c5, follows with 169, then 1…e6 with 88 and 1…c6 with 47. After 1.d4 most lines go through 1…Nf6, mostly Indian defenses.
+In <a href="#first-move-chart">Figure 5</a> the largest single block is 1.e4 e5 with 355 lines: the Ruy Lopez, the Italian Game, the King's Gambit and others. 1…c5 follows with 169, 165 of them in the Sicilian Defense, then 1…e6 with 88 and 1…c6 with 47. After 1.d4 most lines go through 1…Nf6, mostly Indian defenses.
 
 The other ten first moves share 37 lines. They are the unusual openings, such as 1.b4 with 11 lines and 1.Nc3 with 10.
 

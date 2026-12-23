@@ -19,7 +19,9 @@ tag for extended lines is in the app's source since 2026-12-22
 
 ## 2. The tree
 
-- The lines of one opening share a start and split where their moves differ.
+- The lines of one opening usually share a start and split where their moves
+  differ. In 16 of the 67 openings with more than one line, the lines do not
+  all begin with the same first move (counted on 2026-12-23).
   Each split is a position where one side chooses between moves.
 - At a split where the family side is to move, the player chooses
   (rule 1). At a split where the other side is to move, the opponent chooses

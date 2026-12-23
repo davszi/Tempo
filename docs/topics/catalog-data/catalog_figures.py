@@ -1552,8 +1552,8 @@ def family_now(now, fam):
         walk(i, 1, shared, 0)
     learn = sum(now["line"][i][6] for i in ids)
     assert len(rows) == len(ids) + 1
-    return tree_figure(rows, f"{fam} in today's catalog: {learn} lines to learn and {len(ids) - learn} headings in one tree; "
-                             "grown lines show the moves added", [FAMILY, HEADING, NEW, KEPT])
+    return tree_figure(rows, f"{fam} in today's catalog: {learn} lines to learn and {len(ids) - learn} headings, "
+                             f"{sum(now['line'][i][1] is None for i in ids)} rows without a parent; grown lines show the moves added", [FAMILY, HEADING, NEW, KEPT])
 
 
 def excerpt(root, prefixes):
@@ -1605,7 +1605,7 @@ def overview(d, _p):
     tables = [
         ("Shared catalog", C.accent, [("opening_families", f"{num(len(d['fam']))} rows, one per family"),
                                       ("opening_lines", f"{num(len(d['line']))} rows, one per line or heading"),
-                                      ("opening_line_routes", f"{num(len(d['routes']))} rows, one per merged line"),
+                                      ("opening_line_routes", f"{num(len(d['routes']))} rows, moves of merged lines"),
                                       ("catalog_switches", "which catalog the file holds")]),
         ("One player's practice", C.violet, [("player_lines", "learned lines; none in this file"),
                                              ("practice_events", "suggestions, moves, reviews; none"),
@@ -1647,7 +1647,7 @@ def overview(d, _p):
         y += 22
     narrow = (NW, y - 18, "".join(nb))
     return pair("The database file: three shared catalog tables and a note of which catalog it is, five tables of each "
-                "player's practice that refer to lines by line_id, and the web app's account tables", wide, narrow)
+                "player's practice that refer to the catalog, and the web app's account tables", wide, narrow)
 
 
 # ---------------------------------------------------------------- Figure: what the analysis found

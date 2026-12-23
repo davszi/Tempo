@@ -249,8 +249,8 @@ position stored once, scheduling per move). Position parents need neither.
 **CR10. A heading row stands wherever lines branch.** Where two or more kept
 lines split and no kept line ends, the tool adds a heading row: an ordinary
 `opening_lines` row with children, which decision 8 makes unlearnable. It is
-named by the words its lines' names share, or, when they share none, "after"
-and the move it follows. The family's first branch point is the family
+named by the words its lines' names share, or, when they share none or only
+the name of the row above, "after" and the move it follows. The family's first branch point is the family
 itself and gets no new heading. *Check:* the seven Caro-Kann Advance lines
 after 3.e5 Bf5, which have no parent and no common node today, hang under a
 new heading "Advance" at 3…Bf5; the Caro-Kann lines after 4.Nxe4 Nf6 hang
