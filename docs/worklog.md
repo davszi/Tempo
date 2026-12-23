@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Shorten "An opening is a tree" to three chapters
+
+At the owner's request ("Shorten it"), [the page](topics/learning-opening-tree/index.md) keeps its chapters on the tree and on who chooses at a split. Its five chapters on the catalog (where lines come from, branch names, last moves, move orders, extended lines) repeated the database and catalog pages; they are now one short chapter, "What the catalog's lines are", that links there. Figures 3 to 7 and their styles are gone. The facts and examples stay in the [record, sections 8 and 9](topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets), and `check_tree_facts` in `learning_figures.py` still checks them against the catalog on every run. No application code changed.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows; the page viewed at 390 and 1400 px in its dark theme. The formula check and the frontend tests were skipped, because Node.js was not found. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Settle the four questions after the catalog switch
 
 The owner decided the questions the switch had left open ([catalog rebuild, section 7](open/catalog-rebuild.md#7-decisions)): holders of lines 451 and 1235 are simply asked the new moves, the default suggestions keep the catalog order, all main lines stay, and the 27 openings new to the app go to the end of the Specialist group in Learning. Only the last one changes the app: `frontend/src/data/openingDifficulty.json` now ranks each of the 101 openings once, so no opening is listed under "Unranked".

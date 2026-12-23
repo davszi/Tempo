@@ -1682,11 +1682,10 @@ def join_board():
             + legend([("is-jmain", "the main line"), ("is-jjoin", "another move order to the same board"), ("is-you", "your move there")]))
 
 
-# ---------------------------------------------------------------- An opening is a tree: the catalog as a learner meets it
+# ---------------------------------------------------------------- An opening is a tree: the catalog facts
 
 # Opening tree record (docs/topics/learning-opening-tree/learning-opening-tree.md), sections 8 and 9. The lines before the
-# rebuild come from the source catalog; own moves are those of the family side. Colours: your moves `accent`, the
-# opponent's `blue`, everything else neutral (docs/development/conventions.md, "Figure colours").
+# rebuild come from the source catalog; own moves are those of the family side.
 
 SOURCE_CATALOG = ROOT / "backend/catalog_data/source_catalog.sqlite"
 
@@ -1746,138 +1745,28 @@ def catalog_counts():
     return ext
 
 
-def _chips(san, a, b, me="b", drop=()):
-    """Moves a..b-1 as chips, a White move and Black's answer kept together; `drop` holds the plies that were cut."""
-    out, i = [], a
-    while i < b:
-        pair = [i] if i % 2 or i + 1 >= b else [i, i + 1]
-        cells = []
-        for k in pair:
-            mine = (k % 2 == 0) == (me == "w")
-            txt = numbered(san, k, k + 1) if k == pair[0] else san[k]
-            cells.append(f'<span class="lx-otc {"is-you" if mine else "is-opp"}{" is-cut" if k in drop else ""}">{html.escape(txt)}</span>')
-        out.append(f'<span class="lx-otp">{"".join(cells)}</span>')
-        i = pair[-1] + 1
-    return "".join(out)
-
-
-OT_KEYS = [("is-opp-o", "White's moves, played by the app"), ("is-you-c", "your moves")]
-
-
-def tree_catalog():
-    """Figure 3 of the tree page: from the catalog to one opening to one line."""
-    catalog_counts()
-    o = opening("Alekhine Defense")
-    fams = _rows(CATALOG, "SELECT name, family_side FROM opening_families ORDER BY name")
-    dots, y = [], 26
-    for side, label in (("white", "White openings"), ("black", "Black openings")):
-        names = [n for n, s in fams if s == side]
-        dots.append(f'<text class="lx-ot-t" x="0" y="{y}">{len(names)} {label}</text>')
-        y += 26
-        for k, n in enumerate(names):
-            dots.append(f'<circle class="lx-ot-dot{" is-on" if n == o.name else ""}" cx="{12 + 27 * (k % 11)}" cy="{y + 27 * (k // 11)}" r="{10 if n == o.name else 8}"/>')
-        y += 27 * ((len(names) - 1) // 11) + 48
-    cat = (f'<svg class="lx-ot-svg" viewBox="0 0 296 {y - 26}" role="img" aria-label="The 101 openings of the catalog as dots: 47 White openings and '
-           f'54 Black openings. One dot, the Alekhine Defense, is highlighted.">{"".join(dots)}</svg>')
-    nodes = tree_nodes(o)
-    byid = {n["id"]: n for n in nodes}
-    leaves = [n for n in nodes if n["leaf"]]
-    main = tuple(o.lines[o.main]["uci"])
-    assert len(leaves) == 25 and len(main) == 10
-    for k, n in enumerate(leaves):
-        n["x"], n["y"] = 284, 10 + 12 * k
-    step = round(240 / max(n["depth"] for n in nodes if not n["leaf"]))  # every split stays left of the lines' ends
-    for n in reversed(nodes):
-        if not n["leaf"]:
-            ys = [m["y"] for m in nodes if m["parent"] == n["id"]]
-            n["x"], n["y"] = 12 + step * n["depth"], (min(ys) + max(ys)) / 2
-    edges = []
-    for on in (False, True):  # the main line last, so that it lies on top
-        for n in nodes:
-            if n["parent"] and (main[:n["end"]] == n["prefix"]) == on:
-                p = byid[n["parent"]]
-                d = (n["x"] - p["x"]) / 2
-                edges.append(f'<path class="lx-ot-e{" is-on" if on else ""}" d="M{p["x"]} {p["y"]:.0f}C{p["x"] + d:.0f} {p["y"]:.0f} {n["x"] - d:.0f} {n["y"]:.0f} {n["x"]} {n["y"]:.0f}"/>')
-    ends = "".join(f'<circle class="lx-ot-dot{" is-on" if n["prefix"] == main else ""}" cx="{n["x"]}" cy="{n["y"]}" r="{6 if n["prefix"] == main else 4}"/>' for n in leaves)
-    tree = (f'<svg class="lx-ot-svg" viewBox="0 0 296 308" role="img" aria-label="The tree of the Alekhine Defense in small: 25 lines from one start, '
-            f'with one of them, the main line, highlighted.">{"".join(edges)}{ends}</svg>')
-    l = o.lines[o.main]
-    assert l["short"] == "Modern, Flohr" and _own(len(main), "black") == 5
-    line = f'<div class="lx-ots">{_chips(l["san"], 0, 10)}</div>'
-    cards = [("The catalog", "101 openings", cat, "The list you pick from when you start an opening."),
-             ("One opening", "Alekhine Defense", tree, "25 lines you can learn, all played as Black."),
-             ("One line", "Modern, Flohr", line, "10 moves in a fixed order; 5 of them are yours.")]
-    return ('<div class="lx-ot-box"><div class="lx-ot-zoom">' + '<span class="lx-ot-to" aria-hidden="true"></span>'.join(
-        f'<div class="lx-ot-card"><span class="lx-tag">{tag}</span><b>{head}</b><div class="lx-ot-draw">{body}</div><p>{text}</p></div>'
-        for tag, head, body, text in cards) + "</div></div>" + legend(OT_KEYS))
-
-
-def tree_branches():
-    """Figure 4 of the tree page: the Four Pawns Attack marks a branch; the six lines below it can be learned."""
-    o = opening("Alekhine Defense")
-    rows = _rows(CATALOG, "SELECT name, moves_uci FROM opening_lines WHERE family_id = ? AND learnable = 0", o.fid)
-    heads = {tuple(mv.split()): name for name, mv in rows}
-    assert heads[AL_F4] == "Alekhine Defense: Four Pawns Attack"
+def check_tree_facts():
+    """The catalog facts of the tree page and its record (sections 8 and 9), checked on every run; no figure draws them."""
+    ext, al, fr = catalog_counts(), opening("Alekhine Defense"), opening("French Defense")
+    # branch names: the Four Pawns Attack is a heading with six learnable lines and two more headings below it
+    heads = {tuple(mv.split()): name for name, mv in _rows(
+        CATALOG, "SELECT name, moves_uci FROM opening_lines WHERE family_id = ? AND learnable = 0", al.fid)}
     fx = AL_F4 + ("d6e5", "f4e5")
-    nc6 = fx + ("b8c6",)
-    assert fx in heads and nc6 in heads and sum(h[:9] == AL_F4 for h in heads) == 3
-    under = [l for l in o.lines.values() if tuple(l["uci"][:9]) == AL_F4]
-    assert len(under) == 6 and all(l["name"].startswith("Alekhine Defense: Four Pawns Attack, ") for l in under)
-
-    def leaf(l, a, b):
-        name = l["name"].split(", ", 1)[1]
-        return (f'<li class="is-line"><i aria-hidden="true"></i><b>{html.escape(name)}</b>{_chips(l["san"], a, b)}'
-                f'<small>a line · {_own(len(l["uci"]), "black")} moves of yours</small></li>')
-
-    def group(prefix, a):
-        """The lines and branches that leave `prefix`; a move that leads to a branch point opens its own group."""
-        out = []
-        for m in o.order(prefix):
-            p = prefix + (m,)
-            sub = next((h for h in (fx, nc6) if h[:len(p)] == p), None)
-            ls = [l for l in under if tuple(l["uci"][:len(p)]) == p]
-            if sub:
-                out.append(f'<li class="is-branch"><i aria-hidden="true"></i>{_chips(ls[0]["san"], a, len(sub))}'
-                           f'<small>a branch without a name · {len(ls)} lines</small><ul>{group(sub, len(sub))}</ul></li>')
-            else:
-                assert len(ls) == 1
-                out.append(leaf(ls[0], a, len(p)))
-        return "".join(out)
-    return ('<div class="lx-ot-list"><ul><li class="is-branch is-top"><i aria-hidden="true"></i><b>Four Pawns Attack</b>'
-            f'{_chips(under[0]["san"], 8, 9)}<small>a branch, not a line · 6 lines</small><ul>{group(AL_F4, 9)}</ul></li></ul></div>'
-            + legend([("is-head", "a branch: a place where lines part"), ("is-wb1", "a line you can learn")] + OT_KEYS))
-
-
-def _strip_row(name, note, body, tag=""):
-    return (f'<div class="lx-ot-row"><div class="lx-ot-name"><b>{html.escape(name)}</b><small>{html.escape(note)}</small></div>'
-            f'<div class="lx-ots">{body}</div>{tag}</div>')
-
-
-def tree_last_move():
-    """Figure 5 of the tree page: a line cut back to your last move, and a line as Learning teaches it."""
-    o = opening("Alekhine Defense")
+    assert heads[AL_F4] == "Alekhine Defense: Four Pawns Attack"
+    assert {h for h in heads if h[:9] == AL_F4} == {AL_F4, fx, fx + ("b8c6",)}
+    assert sum(tuple(l["uci"][:9]) == AL_F4 for l in al.lines.values()) == 6
+    # last move: without 5.h3 the Panov Variation is the start of two lines, and no line has its name
     (mv,), = _rows(SOURCE_CATALOG, "SELECT moves_uci FROM opening_lines WHERE name = ?", "Alekhine Defense: Modern Variation, Panov Variation")
-    panov, flohr = mv.split(), o.lines[o.main]
-    san = _san(panov)
-    assert numbered(san, 8, 9) == "5.h3" and len(panov) == 9 and panov[:8] == flohr["uci"][:8]
-    # what is left is the start of two lines, Flohr and Vitolins Attack
-    assert {l["short"] for l in o.lines.values() if l["uci"][:8] == panov[:8]} == {"Modern, Flohr", "Modern, Vitolins Attack"}
-    assert not any("Panov" in l["name"] for l in o.lines.values())
-    return ('<div class="lx-ot-rows">'
-            + _strip_row("Modern, Panov", "as it was named", _chips(san, 0, 9, drop=(8,)), '<p class="lx-ot-say">White has moved, it is your turn, and the line is over. The last move is cut.</p>')
-            + _strip_row(flohr["short"], "as Learning teaches it", _chips(flohr["san"], 0, 10), '<p class="lx-ot-say">It ends on your answer, <code>5...c6</code>: 5 moves of yours.</p>')
-            + "</div>" + legend(OT_KEYS + [("is-setup-c", "cut from the line")]))
-
-
-def tree_orders():
-    """Figure 6 of the tree page: two move orders kept as one line (French) and as two lines (Alekhine)."""
-    fr, al = opening("French Defense"), opening("Alekhine Defense")
+    panov = mv.split()
+    assert len(panov) == 9 and numbered(_san(panov), 8, 9) == "5.h3"
+    assert {lid for lid, l in al.lines.items() if l["uci"][:8] == panov[:8]} == {1005, 1008}
+    assert not any("Panov" in l["name"] for l in al.lines.values())
+    # move orders: one line for both orders in the French Defense, two lines in the Alekhine Defense
     kept = fr.lines[1705]
     assert kept["name"] == "French Defense: Rubinstein Variation, Capablanca Line" and len(kept["uci"]) == 12
     (route,), = _rows(CATALOG, "SELECT moves_uci FROM opening_line_routes WHERE line_id = 1705 AND name = ?",
                       "French Defense: Rubinstein Variation, Kasparov Attack")
-    other = route.split()[:12]
-    b, ks = minichess.Board(), []
+    other, b, ks = route.split()[:12], minichess.Board(), []
     for u in other:
         b.push_uci(u)
         ks.append(_board(b))
@@ -1886,41 +1775,16 @@ def tree_orders():
     vit, alg = al.lines[1008], al.lines[996]
     assert (vit["short"], alg["short"]) == ("Modern, Vitolins Attack", "Modern, Alekhine Gambit") and vit["ks"][10] == alg["ks"][10]
     assert [vit["san"][i] for i in (7, 9)] == ["Bg4", "Nb6"] and [alg["san"][i] for i in (7, 9)] == ["Nb6", "Bg4"]
-
-    def card(tag, rows, uci, label, text):
-        r = "".join(f'<div class="lx-ot-way"><small>{html.escape(t)}</small><div class="lx-ots">{_chips(s, a, z)}</div></div>' for t, s, a, z in rows)
-        return (f'<div><span class="lx-tag">{tag}</span><div class="lx-ot-ways">{r}</div><p class="lx-ot-same">↓ the same board ↓</p>'
-                f'{side_board(uci, [], label, True, last_move=False)}<p>{text}</p></div>')
-    return ('<div class="bs-grid g2 lx-boards2">'
-            + card("Kept as one line", [("White plays 3.Nc3", kept["san"], 4, 7), ("White plays 3.Nd2", _san(other), 4, 7)], kept["uci"][:7],
-                   "Black's view of the French Defense after 4.Nxe4: the board is the same after 3.Nc3 and after 3.Nd2",
-                   "<strong>Your answer is the same.</strong> In the French Defense you play <code>3...dxe4</code> against both knight moves.")
-            + card("Kept as two lines", [("White plays 4.Nf3 first", vit["san"], 6, 10), ("White plays 4.c4 first", alg["san"], 6, 10)], vit["uci"][:10],
-                   "Black's view of the Alekhine Defense after 4.Nf3 Bg4 5.c4 Nb6; 4.c4 Nb6 5.Nf3 Bg4 gives the same board",
-                   "<strong>Your answers change.</strong> In the Alekhine Defense White's choice decides which of your two moves comes first.")
-            + "</div>" + legend(OT_KEYS))
-
-
-def tree_extended():
-    """Figure 7 of the tree page: three extended lines of the Alekhine Defense with the tag's text."""
-    ext, o = catalog_counts(), opening("Alekhine Defense")
-    assert {lid for lid in ext if lid in o.lines} == {960, 962, 966, 969, 970, 971, 974, 997, 1001, 1002, 1003}
+    # extended lines: the record's three examples, whose added moves are the ones masters played most
+    assert {lid for lid in ext if lid in al.lines} == {960, 962, 966, 969, 970, 971, 974, 997, 1001, 1002, 1003}
     before = dict(_rows(SOURCE_CATALOG, "SELECT line_id, moves_uci FROM opening_lines WHERE line_id IN (960, 971, 1003)"))
     masters = json.loads((ROOT / "backend/catalog_data/masters.json").read_text(encoding="utf-8"))
-    rows = []
     for lid, n in ((1003, 2), (960, 1), (971, 2)):
-        l, named = o.lines[lid], before[lid].split()
+        uci, named = al.lines[lid]["uci"], before[lid].split()
         assert ext[lid]["n"] == n and ext[lid]["swapped"] == (lid == 971)
-        k = len(named) - ext[lid]["swapped"]
-        # every added move is the one masters played most at its position
-        for i in range(k, len(l["uci"])):
-            assert _top_move(masters, l["uci"][:i]) == l["uci"][i], (lid, i)
-        first = f'<div class="lx-ot-part"><small>the named line</small><div class="lx-ots">{_chips(_san(named), 0, len(named), drop=(k,))}</div></div>'
-        more = f'<div class="lx-ot-part is-added"><small>added</small><div class="lx-ots">{_chips(l["san"], k, len(l["san"]))}</div></div>'
-        rows.append(f'<div class="lx-ot-ext"><div class="lx-ot-name"><b>{html.escape(l["short"])}</b>'
-                    f'<span class="lx-ot-tag">Extended +{n} move{"s" if n > 1 else ""}</span></div><div class="lx-ot-parts">{first}{more}</div></div>')
-    assert numbered(_san(before[971].split()), 6, 7) == "4.e6" and o.lines[971]["san"][6] == "d4"
-    return f'<div class="lx-ot-rows">{"".join(rows)}</div>' + legend(OT_KEYS + [("is-setup-c", "cut from the named line")])
+        for i in range(len(named) - ext[lid]["swapped"], len(uci)):
+            assert _top_move(masters, uci[:i]) == uci[i], (lid, i)
+    assert numbered(_san(before[971].split()), 6, 7) == "4.e6" and al.lines[971]["san"][6] == "d4"
 
 
 # ---------------------------------------------------------------- Studying a batch
@@ -3403,8 +3267,6 @@ FIGS = {"alekhine-explorer": alekhine_explorer, "batch-count": batch_count, "mai
              "more-pacing": more_pacing, "more-batch": more_batch, "more-openings": more_openings, "more-overdue": more_overdue,
              "memory-chart": memory_chart, "mainline-tree": mainline_tree, "study-calendar": study_calendar, "help-steps": help_steps,
              "alekhine-tree": alekhine_tree, "board-white": board_white, "board-you": board_you, "join-board": join_board,
-             "tree-catalog": tree_catalog, "tree-branches": tree_branches, "tree-last-move": tree_last_move,
-             "tree-orders": tree_orders, "tree-extended": tree_extended,
              "learning-loop": learning_loop, "student-timeline": student_timeline,
              "study-start": study_start, "study-s1-flow": study_s1_flow, "study-s23-flow": study_s23_flow, "board-show": board_show, "board-fade": board_fade, "board-alone": board_alone, "study-back": study_back,
              "study-wrong": study_wrong, "line-order": line_order, "study-cases": study_cases, "study-saved": study_saved,
@@ -3424,6 +3286,7 @@ def page_text(current):
 
 def outputs():
     check_walks()
+    check_tree_facts()
     rep_example()
     rv_example()
     files = {}

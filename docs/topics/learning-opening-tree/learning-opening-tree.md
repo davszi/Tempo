@@ -110,6 +110,7 @@ says, and stores no side.
 | 2026-12-09 | Priyaaaanshu (team member) | "The board" | A position in rule 1 is the board, not the move order | The catalog stores a board only at line ends, so the batch builder must compute boards along every line (W2); boards shared between openings are not covered |
 | 2026-12-16 | Bogdan (owner) | "This hard enposed rule should be changed ,just like the one with the 4 day timeframe:It should be strong suggestion , not a set rule" | One own move per position (R2) is a strong suggestion with a warning, not a hard constraint | Learning two own moves in one position requires Repeating to handle ambiguous positions during review |
 | 2026-12-22 | Project member | "Extended +N moves" | Learning tags each extended line with the own moves the rebuild added, and an opening's card counts its extended lines ([section 9](#9-extended-lines-and-their-tag)) | The tag itself does not say when a line lost the move it is named after; only its explanation says that a move changed |
+| 2026-12-23 | Owner | "Shorten it" | The page keeps its chapters on the tree and on who chooses; its five catalog chapters become one short chapter that links to the database and catalog pages | The catalog page is longer and more technical, so a reader who does not follow the links gets less detail |
 
 ## 7. Open items
 
@@ -119,13 +120,14 @@ boards shared between openings.
 
 ## 8. The catalog facts a learner meets
 
-Written on 2026-12-22 for the page's chapters 3 to 6, which a project member
-asked for. The [Catalog & Data record](../catalog-data/catalog-data.md) owns
+Written on 2026-12-22. Since 2026-12-23 the page keeps these facts and those of
+section 9 as one short last chapter, because the database and catalog pages
+explain them in full (Decisions, section 6); the examples are kept here. The [Catalog & Data record](../catalog-data/catalog-data.md) owns
 the catalog and the [catalog rebuild](../../open/catalog-rebuild.md) owns the
 rules. The page's counts of openings, sides and learnable lines, and the
 lengths of lines, are in the
 [catalog shape since 2026-12-23](../catalog-data/catalog-data.md#catalog-shape-since-2026-12-23);
-this section keeps what Learning does with the catalog, and the page's
+this section keeps what Learning does with the catalog, and the
 examples.
 
 - **The drawn tree.** The Alekhine Defense has 25 learnable lines (20 until
@@ -161,7 +163,7 @@ examples.
   only the names of openings and learnable lines
   (`frontend/src/components/LearnPage.tsx`, read on 2026-12-22, not run).
 
-`catalog_counts`, `tree_branches`, `tree_last_move` and `tree_orders` in
+`catalog_counts` and `check_tree_facts` in
 [`learning_figures.py`](../learning-redesign/learning_figures.py) compute these
 counts and examples from the two catalog files and stop when one differs.
 
@@ -193,7 +195,7 @@ compared the catalog of 2026-12-08 with
 catalog, compares the lines of before the rebuild the same way, checks all against
 the columns `own_moves_added` and `original_move_changed`, and stops when one differs.
 
-Since 2026-12-23, and on the page:
+Since 2026-12-23:
 
 - 455 of the 1,466 learnable lines are extended, in 88 of the 101 openings; 241
   by 1 or 2 own moves, at most 9. Before, they had 1 to 4 own moves.
@@ -219,4 +221,4 @@ On 2026-12-08:
 | 971 Spielmann Gambit | `4.e6`, cut | `4.d4 c5 5.f4 cxd4` | Extended +2 moves |
 
 Each added move is the most-played one in the master games at its position
-(`backend/catalog_data/masters.json`; checked by `tree_extended`).
+(`backend/catalog_data/masters.json`; checked by `check_tree_facts`).
