@@ -616,7 +616,7 @@ def fig_checks_wide(fid=None):
     b.append(T(xc - 6, 210, "cap: no", 18, DIM))
     b.append(T(xc - 6, 232, "planned", 18, DIM))
     b.append(T(xc - 6, 254, "check", 18, DIM))
-    label = ("The validation plan on the time axis, not run. Check 1, simulation, compares predicted and observed pass rates by line "
+    label = ("The validation plan on the time axis; only part of check 1 has run, on simulated players. Check 1, simulation, compares predicted and observed pass rates by line "
              "length and tests the mistake limits. Check 2, the physical floor from the fastest first-try moves, and check 4, mouse "
              "against touch, test the 1500 ms boundary. Check 3, more mistakes at the next review, tests 3500 and 8000 ms. "
              "No check targets the 20000 ms cap.")

@@ -2,6 +2,18 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Correct the open items of the grading rule
+
+At a project member's request, every open item on [Grading a review](topics/session-grading/index.md#next) was compared with the code and experiments at `3f44a63`; the outdated ones are corrected in the [record](topics/session-grading/session-grading.md#6-open-items), the page and the open-work route.
+
+- **Guided Learning:** settled in the app since study was accepted as not feeding FSRS (R17, 2026-12-09); open in the simulator only.
+- **Validation plan:** the pass-rate half of check 1 ran in the 2026-12-09 refit on simulated players. The page What comes next and its record say so too.
+- **8-move dip:** against 9-move lines it holds only below a per-move recall of about 0.909, not where lines come due.
+- **Weights:** the page now names the `w17 = 0` question to settle before the next refit.
+- **New open item:** a clean practice replay after an Again lets the opening's next line skip the failed moves (section 6.11). Reproduced by the [2026-12-23 script](topics/session-grading/evidence/2026-12-23-known-weaknesses/known_weaknesses.py); the fix is proposed, not decided, and no app code changed.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 123 backend tests, in UTF-8 mode on Windows; the 2026-12-23 script; Grading a review viewed at 390 and 1600 px in its dark theme, with no sideways overflow. The formula check was skipped, because Node.js was not found, and the local preview did not draw formulas; no formula was added or changed. No simulation, training or browser session of the app was run. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Split the database and catalog page in two
 
 At a project member's request, the page "The database and the catalog rebuild" is now two pages: [The database](topics/database/index.md) with its first seven chapters, at the new address `database.html`, and [The catalog](topics/catalog-data/index.md) with the other twenty, at the existing address `opening-catalog.html`.

@@ -150,7 +150,8 @@ books call them Black's defences) and Benko Gambit Declined. Owner:
 
 **Calibration of the grading time constants.** The time bands are starting
 values from published orders of magnitude, not calibrated on people. The
-validation plan, not run: (1) in simulation, check predicted against observed
+validation plan, of which only part of (1) has run, on simulated players:
+(1) in simulation, check predicted against observed
 pass rate for short, medium and long lines; (2) set `T_EASY_MS` above the move
 floor from the fastest first-try correct moves; (3) move `T_SLOW_MS` and
 `T_VERY_SLOW_MS` to where the next review's failure rate rises; (4) compare
