@@ -42,7 +42,7 @@ Each card shows one opening from its family side: its start-board thumbnail,
 its name and side, its state chip, a short status line (lines learned, due
 reviews, lines to relearn or current study session), "Review opening" (or
 "Start session") and "Show lines". No batch progress bar is shown on the card:
-for large openings (such as the Sicilian with 293+ lines) a "learned out of
+for large openings (such as the Sicilian with 234 lines) a "learned out of
 total opening" bar is impractical and clutters the small card (Bogdan,
 2026-12-22).
 

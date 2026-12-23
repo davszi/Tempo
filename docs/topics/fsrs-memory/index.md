@@ -1268,9 +1268,9 @@ The app's scheduler is py-fsrs's `Scheduler` with Tempo's weights and with no le
 </figure>
 <!-- /gen:fig-date -->
 
-A due date therefore lies near the point where recall reaches the target, not exactly on it. Among the lines that are due, the app picks the one with the earliest due date ([how the app is built](system-architecture.html)).
+A due date therefore lies near the point where recall reaches the target, not exactly on it. Among the openings with due lines, the app suggests the one with the most, and starts with the line you are most likely to fail ([review sessions](repeating-session.html)).
 
-**In Tempo.** With the weights the app loads, R is the recall of one move. On 2026-11-16 the project decided that a line should be due when its chance of passing the review falls to 90%. That chance is computed from R and the line's length ([per-move recall and line pass chance](move-recall.html)). Since 2026-12-07 the app does this: each review sets r to the recall of one move at which a line of that review's length has a 90% chance to pass, so a short line comes back at a higher R and a long line at a lower one. Only the due date depends on r; stability and difficulty follow the same updates ([record, section 6](fsrs-memory-record.html#6-from-the-target-recall-to-a-due-date)). Until 2026-12-07 the app applied r = 0.9 to R for every line, as in the example above, so a line's due date did not depend on its length.
+**In Tempo.** With the weights the app loads, R is the recall of one move. On 2026-11-16 the project decided that a line should be due when its chance of passing the review falls to 90%. That chance is computed from R and the line's length ([per-move recall and line pass chance](move-recall.html)). Since 2026-12-07 the app does this: each review sets r to the recall of one move at which a line of that review's length has a 90% chance to pass, so a long line comes back at a higher R and a short line at a lower one. Only the due date depends on r; stability and difficulty follow the same updates ([record, section 6](fsrs-memory-record.html#6-from-the-target-recall-to-a-due-date)). Until 2026-12-07 the app applied r = 0.9 to R for every line, as in the example above, so a line's due date did not depend on its length.
 
 </section>
 

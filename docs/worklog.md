@@ -16,6 +16,32 @@ Correction: the comparison script said the newer counts fill empty counts on fiv
 
 Checks: `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 154 backend tests: 27 added, 7 removed or replaced); 118 ML tests; `compare.py --check`; copies of seven historical databases upgraded with every event and progress row kept; the app of `06038ee` and then this one run over HTTP on one database copy (learning list, a line that came back, a full session, a former holder of 451). Skipped: frontend tests and build and the formula check, because Node.js was not found, and the Docker image. Landed in `b45412e`, `e9127de` and the commit of this entry.
 
+## 2026-12-23 Correct the 47 smaller contradictions across the docs
+
+At a project member's request, the medium and small conflicts of the audit at `f353d09` are corrected in the records and their pages. No application code changed. What the documents now agree on:
+
+- **Learning figures:** the Caro-Kann walk and popularity trees and the suggested Alekhine batch 2 are computed from the catalog; batch 2 has 12 of 15 new moves. The example repertoire shows a failed line with Relearn only, and the review drawing no longer says "not in the app yet".
+- **Catalog and database:** five catalog and practice tables plus three study tables; 72 families, 16 learnable lines with lines below them, 234 Sicilian lines, rebuilt on 2026-12-08.
+- **Grading and simulator:** the pass chance example under the rule of 2026-12-09 is 0.890776, with the older value dated; the validation plan has five steps; the multiplicative memory left the code on 2026-11-17.
+- **Entry pages and routes:** the page counts, the generator list and the status of settled items.
+
+Left for the owner: the wording of the rule in [project context](PROJECT_CONTEXT.md) that later decisions changed, the catalog questions still marked open in the [catalog record](topics/catalog-data/catalog-data.md), and the audit's four uncertain findings.
+
+Checks: documentation build, strict lint, trial publish, every page generator's `--check` and the backend tests, in UTF-8 mode on Windows; the redrawn figures viewed at 390 and 1600 px in their dark theme. The formula check and the frontend tests were skipped, because Node.js was not found. The app was not run. Commit hash assigned by the landing commit.
+
+## 2026-12-23 Correct fifteen statements that contradicted each other across the docs
+
+At a project member's request ("Fix the 15"), the serious conflicts found by a read-only audit of all pages and records at `f353d09` are corrected. No application code changed. What the documents now agree on:
+
+- **Weights and scheduling:** the team chose the app's weights on 2026-12-11 and 12, they were refitted under the rule of 2026-12-09, the app schedules by per-move recall since 2026-12-07, and longer lines come back at a higher recall.
+- **Learning and reviewing:** a line can be reviewed before its first due time since `e457481`; Start review opens the opening with the most due lines; lines join Repeating after a batch's three study sessions; a review shows no hint after a mistake; the mistake limits are 1 up to 8 moves and 2 from 9.
+- **Decided, not built:** playing every line of a study session from move 1. The app still always rewinds to the branch point.
+- **Simulator and catalog:** one retry per move, 1,243 learnable lines read, 1,962 lines in 72 families, sibling branches in catalog order, and an import tool that exists since 2026-12-08.
+
+The review drawings of [How the app is built](topics/system-architecture/index.md) now show the requests the browser sends, `/api/repertoire` and `/api/review/opening`; `/api/review` remains for the terminal demo and tests. The audit's 47 smaller conflicts are handled separately, and four need a person's decision.
+
+Checks: documentation build, strict lint, trial publish, every page generator's `--check` and the backend tests, in UTF-8 mode on Windows; changed pages viewed at 390 and 1600 px in their dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. The behaviour was read in the source; the app was not run. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Drop 37 lines from the unfiltered candidate catalog (not adopted)
 
 The owner read the 262 new learnable lines of the candidate and chose to drop the 37 that no longer play the move they are named after. The candidate now has 2,262 lines in 101 families, 1,466 of them learnable; before the drop it had 2,311 in 104 with 1,503. The app's catalog is unchanged, and its own 55 lines with a changed last move stay.

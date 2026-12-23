@@ -90,6 +90,10 @@ R15. The next line is the next in the batch's walk order
 ([Batching, section 6](../learning-redesign/learning-redesign.md#6-batch-order-default-depth-first);
 2026-12-10, "Batch's walk order").
 
+**Decided on 2026-12-23, not built.** The app still always rewinds to the
+branch point and has no setting for it (`sessionStarts` in
+`frontend/src/lib/studyOrder.ts`, read at `f353d09`).
+
 - **Default (full lines):** every line in a study session is played from move 1
   to its end, so you reinforce the shared opening moves on every variation.
 - **Optional setting (rewind to the branch point):** when turned on in

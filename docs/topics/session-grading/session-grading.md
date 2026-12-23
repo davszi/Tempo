@@ -884,7 +884,8 @@ its open points in a chat on 2026-12-09:
 - Build it now, ahead of the team's confirmation of the
   [Learning and Repeating redesign](../../open/learning-repeating-redesign.md),
   whose workstream W4 this is: "go ahead, start with step 1". The redesign
-  as a whole still waits for that confirmation.
+  as a whole still waited for that confirmation then; Learning was confirmed
+  later on 2026-12-09 and Repeating on 2026-12-14.
 - No retraining: "don't run training experiment". Regenerating synthetic
   data and refitting the weights is not part of this work (section 6.10).
 

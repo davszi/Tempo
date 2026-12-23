@@ -144,12 +144,15 @@ unchanged.
   `ZoneInfo`, uses UTC when it is missing and refuses an unknown name before
   the lesson opens. `tzdata` is declared in `backend/requirements.txt`
   because Windows has no system time zone database.
-- **No early first review.** `PracticeController.start_review_line` refuses
-  a chosen-line review of a line that has no stability and is not yet due.
-  In the browser, `startReview` sends such a line to an unguided Learning
-  session ("Practise without hints") with a message saying when the first
-  review opens, so every per-line Review or Practise button behaves the same.
-  Lines that have had their first review keep the existing chosen-line
+- **Early first review.** From 2026-11-17 to 2026-11-27
+  `PracticeController.start_review_line` refused a chosen-line review of a
+  line that had no stability and was not yet due, and the browser's
+  `startReview` sent such a line to an unguided Learning session ("Practise
+  without hints") with a message saying when the first review opens. Since
+  `e457481` (2026-11-27) the player can review such a line early: the review
+  is graded and sets the line's starting memory and schedule. "Practise
+  without hints" on the lesson-complete screen still leaves the schedule
+  alone. Lines that have had their first review keep the existing chosen-line
   behavior, which [App & Practice](../topics/app-practice/app-practice.md#unresolved-repeating-behavior)
   still owns.
 - **Screens.** The lesson-complete screen says "First review tomorrow from
@@ -165,7 +168,8 @@ Checks on 2026-11-17: `python -m unittest discover -s backend/tests -t .`
 passes 36 of 36, including 14 new tests in `backend/tests/test_first_review.py`
 (due-time cases for evening, morning, 04:00, after midnight, a UTC-day
 difference and a daylight-saving change; the stored card; no review the same
-day; refused early chosen-line review; practice leaving the schedule alone).
+day; refused early chosen-line review, the behaviour until 2026-11-27;
+practice leaving the schedule alone).
 `npm test` passes 16 of 16 and `npm run build` passes on Node.js 26.13.1. In
 the browser, on a copy of the demo database with the browser in UTC+2, a
 learned Barnes Opening line was saved due at 02:00 UTC the next day, the

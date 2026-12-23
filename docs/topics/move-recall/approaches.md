@@ -112,7 +112,8 @@ right, with chance `r₂ = 0.5`, and uses the limits 1 (up to 8 moves) and 2
 (9 or more): each term carries `((1 − R) · r₂)^k` instead of `(1 − R)^k`
 ([move recall record, section 2](move-recall.md#2-terms)). The pass label
 is unchanged, `grade > 1`. The 2026-11-16 experiment trained with the
-formula above; no arm has been retrained under the revision.
+formula above; the 2026-12-09 experiment retrained the pass arm under the
+revision ([move recall record, section 7.4](move-recall.md#74-which-weights-ship)).
 
 **Strengths.**
 

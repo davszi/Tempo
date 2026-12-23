@@ -654,63 +654,78 @@ MOCK_TAG = '<span class="lx-mock-tag">Mockup · sample content</span>'
 
 
 def batch_adjust():
-    """Figure 2 of Batching: customizing a suggested batch + 'Show on tree' side-by-side mockup."""
+    """Figure 4 of Your repertoire: customizing the computed batch 2 of the Alekhine Defense, with 'Show on tree' beside it."""
     o = opening("Alekhine Defense")
-    b1, used1, nxt, chosen = o.batch1()
-    assert used1 == BATCH_CAP and nxt["id"] == 988
-    items = [
-        '<li><span class="lx-tick">✓</span><span>Four Pawns, Cambridge Gambit</span><small>White\'s move 5: 5.f4 · +1 new</small></li>',
-        '<li><span class="lx-tick">✓</span><span>Modern, Alekhine Gambit</span><small>White\'s move 5: 5.Nf3 · +3 new</small></li>',
-        '<li><span class="lx-tick">✓</span><span>Hunt, Matsukevich Gambit</span><small>White\'s move 3: 3.c4 · +5 new</small></li>',
-        '<li><span class="lx-tick">✓</span><span>Hunt, Mikenas Gambit</span><small>White\'s move 5: 5.Nc3 · +4 new</small></li>',
-        '<li class="is-swap"><span class="lx-tick">⇄</span><span>Your move 5: <code>5...g5</code></span><small>swap for <code>5...dxe5</code> or <code>5...g6</code></small></li>',
-        '<li class="is-over"><span class="lx-tick">+</span><span>Add Kmoch Variation</span><small>next in walk: 3.Bc4 · 16 of 15 new moves (warning)</small></li>',
-    ]
+    (b1, used1), (b2, used2), (b3, _) = o.batches()
+    assert [s["id"] for s in b1] == [1005, 1008, 985, 986] and [s["id"] for s in b2] == [988, 996, 958, 959, 960]
+    known = [s["id"] for s in b1]
+    items = []
+    for s in b2 + b3[:1]:
+        l, i = o.lines[s["id"]], o.leaves_from(s["id"], known)
+        assert not o.own_turn(i)
+        known.append(s["id"])
+        move = numbered(l["san"], i, i + 1)
+        if s is b3[0]:
+            assert used2 + s["cost"] > BATCH_CAP
+            items.append(f'<li class="is-over"><span class="lx-tick">+</span><span>Add {html.escape(l["short"])}</span>'
+                         f'<small>next in walk: {move} · {used2 + s["cost"]} of {BATCH_CAP} new moves (warning)</small></li>')
+        else:
+            items.append(f'<li><span class="lx-tick">✓</span><span>{html.escape(l["short"])}</span>'
+                         f'<small>White\'s move {i // 2 + 1}: {move} · +{s["cost"]} new</small></li>')
+    # the swap: other catalog replies at the board where the Cambridge Gambit plays 5...g5
+    camb = o.lines[988]
+    assert camb["san"][9] == "g5" and {"d6e5", "g7g6"} <= set(o.kids[tuple(camb["uci"][:9])])
+    items.insert(len(b2), '<li class="is-swap"><span class="lx-tick">⇄</span><span>Your move 5: <code>5...g5</code></span>'
+                          '<small>swap for <code>5...dxe5</code> or <code>5...g6</code></small></li>')
     left = (
         f'<div class="lx-mock"><div class="lx-mock-bar">{MOCK_TAG}<b>Alekhine Defense · batch 2</b></div>'
         '<div class="lx-mock-body lx-adj"><div class="lx-adj-panel"><p class="lx-adj-h">Suggested batch 2</p>'
-        f'<ul class="lx-adj-list">{"".join(items)}</ul><div class="lx-adj-meter"><i style="width:87%"></i></div>'
-        '<p class="lx-adj-count">13 of 15 new moves</p>'
+        f'<ul class="lx-adj-list">{"".join(items)}</ul><div class="lx-adj-meter"><i style="width:{100 * used2 / BATCH_CAP:.0f}%"></i></div>'
+        f'<p class="lx-adj-count">{used2} of {BATCH_CAP} new moves</p>'
         '<div class="lx-adj-btns"><span class="lx-btn is-primary">Start studying</span>'
         '<span class="lx-btn is-tree-on">Show on tree →</span>'
         '<span class="lx-btn">Reset</span></div></div></div></div>'
     )
+    # the tree: start, 3.d4 d6 with its 4.Nf3 and 4.c4, the 3.c4 of the two Hunt lines, and the leaves in walk order
+    root, d4, nf3, c4, hunt = (88, 250), (176, 150), (268, 74), (268, 182), (268, 322)
+    parent = {1005: nf3, 1008: nf3, 985: c4, 986: c4, 988: c4, 996: c4, 958: hunt, 959: hunt, 960: root}
+    inner = {nf3: ("4.Nf3", 6, "e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3"), c4: ("4.c4", 6, "e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4"),
+             hunt: ("3.c4", 4, "e2e4 g8f6 e4e5 f6d5 c2c4")}
+    for lid, p in parent.items():
+        assert p == root or " ".join(o.lines[lid]["uci"]).startswith(inner[p][2]), lid
+    cost = {s["id"]: s["cost"] for s in b1 + b2}
+    order = known[:-1]
+    ys = [44, 90, 138, 180, 222, 262, 302, 342, 382]
+    later_y = 422
+    assert len(order) == len(ys) and all(o.lines[s["id"]]["san"][2] == "Nc3" for s in b3)
+
+    def edge(a, b, cls):
+        m = (a[0] + b[0]) // 2
+        return f'<path class="lx-at-e {cls}" d="M{a[0]} {a[1]} C{m} {a[1]} {m} {b[1]} {b[0]} {b[1]}"/>'
+    first = {s["id"] for s in b1}
+    edges, dots = [], []
+    for lid, y in zip(order, ys):
+        cls = "is-rep" if lid in first else "is-sug"
+        edges.append(edge(parent[lid], (356, y), cls))
+        tag = "learned" if lid in first else f"+{cost[lid]}"
+        dots.append(f'<circle class="lx-at-d {cls}" cx="356" cy="{y}" r="7"/><text class="lx-at-l {cls}" x="370" y="{y + 5}">'
+                    f'{html.escape(o.lines[lid]["short"].replace("Alekhine Gambit", "Alekhine G.").replace("Cambridge Gambit", "Cambridge G.").replace(" Attack", ""))}'
+                    f' <tspan class="lx-at-tag{"" if lid in first else " is-sug"}">{tag}</tspan></text>')
+    trunk = [edge(root, d4, "is-rep"), edge(d4, nf3, "is-rep"), edge(d4, c4, "is-rep"), edge(root, hunt, "is-sug")]
+    nodes = [f'<circle class="lx-at-d is-rep" cx="{root[0]}" cy="{root[1]}" r="7"/>'
+             f'<text class="lx-at-t" x="76" y="{root[1] - 4}" text-anchor="end">Alekhine</text>'
+             f'<text class="lx-at-m" x="76" y="{root[1] + 14}" text-anchor="end">1.e4 Nf6</text>',
+             f'<circle class="lx-at-d is-rep" cx="{d4[0]}" cy="{d4[1]}" r="6"/><text class="lx-at-m" x="166" y="{d4[1] - 10}" text-anchor="end">3.d4 d6</text>']
+    nodes += [f'<circle class="lx-at-d {"is-sug" if n == hunt else "is-rep"}" cx="{n[0]}" cy="{n[1]}" r="6"/>'
+              f'<text class="lx-at-m" x="{268 if n == hunt else 258}" y="{n[1] + (24 if n == c4 else -12)}" text-anchor="{"middle" if n == hunt else "end"}">{inner[n][0]}</text>' for n in (nf3, c4, hunt)]
+    names = lambda ids: ", ".join(o.lines[i]["short"].replace(",", "") for i in ids)
     tree_svg = (
-        '<svg class="lx-svg lx-adj-tree" viewBox="0 0 600 390" role="img" '
-        'aria-label="Alekhine Defense tree showing learned batch 1 lines in purple (Modern Flohr, Vitolins, Exchange Karpov, Exchange Voronezh) '
-        'right beside suggested batch 2 lines in teal (Four Pawns Cambridge Gambit, Modern Alekhine Gambit, Hunt Matsukevich and Mikenas), '
-        'with later batches in dotted grey (Kmoch and 2.Nc3).">'
-        '<path class="lx-at-e is-rep" d="M88 210 C130 210 130 140 176 140"/>'
-        '<path class="lx-at-e is-rep" d="M176 140 C220 140 220 74 268 74"/>'
-        '<path class="lx-at-e is-rep" d="M268 74 C312 74 312 44 356 44"/>'
-        '<path class="lx-at-e is-rep" d="M268 74 C312 74 312 90 356 90"/>'
-        '<path class="lx-at-e is-rep" d="M176 140 C220 140 220 164 268 164"/>'
-        '<path class="lx-at-e is-rep" d="M268 164 C312 164 312 138 356 138"/>'
-        '<path class="lx-at-e is-rep" d="M268 164 C312 164 312 182 356 182"/>'
-        '<path class="lx-at-e is-sug" d="M268 164 C312 164 312 226 356 226"/>'
-        '<path class="lx-at-e is-sug" d="M268 164 C312 164 312 266 356 266"/>'
-        '<path class="lx-at-e is-sug" d="M176 140 C220 140 220 310 356 310"/>'
-        '<path class="lx-at-e is-lat" d="M176 140 C220 140 220 348 356 348"/>'
-        '<path class="lx-at-e is-lat" d="M88 210 C150 210 150 374 356 374"/>'
-        '<circle class="lx-at-d is-rep" cx="88" cy="210" r="7"/>'
-        '<text class="lx-at-t" x="76" y="206" text-anchor="end">Alekhine</text>'
-        '<text class="lx-at-m" x="76" y="224" text-anchor="end">1.e4 Nf6</text>'
-        '<circle class="lx-at-d is-rep" cx="176" cy="140" r="6"/>'
-        '<text class="lx-at-m" x="166" y="130" text-anchor="end">3.d4 d6</text>'
-        '<circle class="lx-at-d is-rep" cx="268" cy="74" r="6"/>'
-        '<text class="lx-at-m" x="258" y="64" text-anchor="end">4.Nf3</text>'
-        '<circle class="lx-at-d is-rep" cx="268" cy="164" r="6"/>'
-        '<text class="lx-at-m" x="258" y="156" text-anchor="end">4.c4</text>'
-        '<circle class="lx-at-d is-rep" cx="356" cy="44" r="7"/><text class="lx-at-l is-rep" x="370" y="49">Modern, Flohr <tspan class="lx-at-tag">learned</tspan></text>'
-        '<circle class="lx-at-d is-rep" cx="356" cy="90" r="7"/><text class="lx-at-l is-rep" x="370" y="95">Modern, Vitolins <tspan class="lx-at-tag">learned</tspan></text>'
-        '<circle class="lx-at-d is-rep" cx="356" cy="138" r="7"/><text class="lx-at-l is-rep" x="370" y="143">Exchange, Karpov <tspan class="lx-at-tag">learned</tspan></text>'
-        '<circle class="lx-at-d is-rep" cx="356" cy="182" r="7"/><text class="lx-at-l is-rep" x="370" y="187">Exchange, Voronezh <tspan class="lx-at-tag">learned</tspan></text>'
-        '<circle class="lx-at-d is-sug" cx="356" cy="226" r="7"/><text class="lx-at-l is-sug" x="370" y="231">Four Pawns, Cambridge <tspan class="lx-at-tag is-sug">+1</tspan></text>'
-        '<circle class="lx-at-d is-sug" cx="356" cy="266" r="7"/><text class="lx-at-l is-sug" x="370" y="271">Modern, Alekhine G. <tspan class="lx-at-tag is-sug">+3</tspan></text>'
-        '<circle class="lx-at-d is-sug" cx="356" cy="310" r="7"/><text class="lx-at-l is-sug" x="370" y="315">Hunt, Matsukevich &amp; Mikenas <tspan class="lx-at-tag is-sug">+9</tspan></text>'
-        '<circle class="lx-at-d is-lat" cx="356" cy="348" r="5"/><text class="lx-at-l is-lat" x="370" y="353">Kmoch</text>'
-        '<circle class="lx-at-d is-lat" cx="356" cy="374" r="5"/><text class="lx-at-l is-lat" x="370" y="379">2.Nc3</text>'
-        '</svg>'
+        '<svg class="lx-svg lx-adj-tree" viewBox="0 0 600 446" role="img" '
+        f'aria-label="Alekhine Defense tree: the learned lines of batch 1 in purple ({names(order[:len(b1)])}) '
+        f'beside the {used2} new moves of the suggested batch 2 in teal ({names(order[len(b1):])}); '
+        'the two lines after 2.Nc3 come in a later batch, in grey.">'
+        + "".join(trunk + edges) + edge(root, (356, later_y), "is-lat") + "".join(nodes + dots)
+        + f'<circle class="lx-at-d is-lat" cx="356" cy="{later_y}" r="5"/><text class="lx-at-l is-lat" x="370" y="{later_y + 5}">2.Nc3 · {len(b3)} lines, batch 3</text></svg>'
     )
     right = (
         f'<div class="lx-mock"><div class="lx-mock-bar">{MOCK_TAG}<b>Alekhine Defense · on the tree</b></div>'
@@ -966,6 +981,113 @@ def pop_order():
              f'<text class="lx-pop-tht" x="{tx}" y="{top - 60}" text-anchor="middle">{POP_THRESHOLD:.0f}% threshold</text>')
     s.append("</svg>")
     return '<div class="lx-graph-wrap is-wide" role="region" aria-label="Reach of each Caro-Kann branch, scrolls sideways on narrow screens" tabindex="0">' + "".join(s) + "</div>"
+
+# ---------------------------------------------------------------- Batching, Figures 2 and 3: one Caro-Kann tree, two orders
+
+# The rows of the tree, top to bottom: (moves after 1.e4 c6 that lead to the branch, label, name). The main line comes first, then
+# White's other third moves and second moves in catalog order; the two branches that batches 1 and 2 split are drawn one level deeper.
+CARO_ROWS = [
+    ("d2d4 d7d5 b1d2 d5e4 d2e4 c8f5 e4g3", "5.Ng3 Bg6", "main line"),
+    ("d2d4 d7d5 b1d2 d5e4 d2e4 c8f5 e4g5", "5.Ng5 Bg6", "Martian"),
+    ("d2d4 d7d5 e4e5 c8f5 b1c3", "4.Nc3 e6", "Van der Wiel"),
+    ("d2d4 d7d5 e4e5 c8f5 c2c3", "4.c3 e6", "Short"),
+    ("d2d4 d7d5 f2f3", "3.f3 dxe4", "Maróczy"),
+    ("d2d4 d7d5 f1d3", "3.Bd3 Nf6", "Mieses"),
+    ("d2d4 d7d5 g1f3", "3.Nf3 dxe4", "Ulysses Gambit"),
+    ("d2d4 d7d5 e4d5", "3.exd5 cxd5", "Exchange"),
+    ("d2d4 d7d5 b1c3", "3.Nc3 dxe4 4.Nxe4", "joins the main line"),
+    ("c2c4", "2.c4 d5", "Accelerated Panov"),
+    ("g1f3", "2.Nf3 d5", ""),
+    ("d2d3", "2.d3 d5", "Breyer"),
+    ("b1c3", "2.Nc3 d5", ""),
+    ("f1c4", "2.Bc4 d5", "Hillbilly"),
+]
+
+
+def caro_tree(label, style, legend_items):
+    """The tree of CARO_ROWS; style(row index) gives (colour class, badge text, share text, share is low)."""
+    o = opening("Caro-Kann Defense")
+    paths = [("e2e4", "c7c6") + tuple(p.split()) for p, _, _ in CARO_ROWS]
+    for b, _ in o.batches():  # every line and joining branch the walk keeps is on exactly one row
+        for c in b:
+            assert sum(tuple(o.path(c)[:len(p)]) == p for p in paths) == 1, c
+    for p, (_, lab, name) in zip(paths, CARO_ROWS):  # each row's label and name are the catalog's
+        on = [l for l in o.lines.values() if tuple(l["uci"][:len(p)]) == p]
+        plies = len(lab.split())
+        assert any(numbered(l["san"], len(p) - 1, len(p) - 1 + plies) == lab for l in on), lab
+        assert name in ("", "main line", "joins the main line") or any(name in l["name"] for l in on), name
+    assert tuple(o.lines[o.main]["uci"][:len(paths[0])]) == paths[0]
+    ys = [62 + 58 * k + (40 if k >= 9 else 0) for k in range(len(CARO_ROWS))]
+    root, d4, nd2, e5 = (170, 520), (370, 330), (640, 91), (640, 207)
+    ends = [(840, y) if k < 4 else (640, y) if k < 9 else (370, y) for k, y in enumerate(ys)]
+    src = [nd2, nd2, e5, e5] + [d4] * 5 + [root] * 5
+    looks = [style(k) for k in range(len(ys))]
+    H = ys[-1] + 40
+
+    def edge(a, b, cls):
+        m = (a[0] + b[0]) // 2
+        return f'<path class="lx-e {cls}" d="M{a[0]} {a[1]}C{m} {a[1]} {m} {b[1]} {b[0]} {b[1]}"/>'
+    s = [f'<svg class="lx-graph lx-ex" viewBox="0 0 1260 {H}" role="img" aria-label="{label}">'
+         f'<rect class="lx-zone" x="386" y="24" width="862" height="{ys[8] + 50 - 24}" rx="14"/>'
+         f'<text class="lx-zone-t" x="1236" y="{ys[8] + 40}" text-anchor="end">main branch after 2.d4</text>',
+         edge(root, d4, "is-b1"), edge(d4, nd2, "is-b1"), edge(d4, e5, looks[2][0])]
+    s += [edge(a, b, look[0]) for a, b, look in zip(src, ends, looks)]
+    head = lambda p, cls: f'<circle class="lx-d {cls} is-head" cx="{p[0]}" cy="{p[1]}" r="10"/>'
+    s.append(head(root, "is-b1") + f'<text class="lx-t-name" x="148" y="{root[1] - 6}" text-anchor="end">Caro-Kann</text>'
+             f'<text class="lx-t-moves" x="148" y="{root[1] + 20}" text-anchor="end">1.e4 c6</text>'
+             + head(d4, "is-b1") + f'<text class="lx-t-moves is-strong" x="354" y="{d4[1] - 18}" text-anchor="end">2.d4 d5</text>'
+             + head(nd2, "is-b1") + f'<text class="lx-t-moves is-strong" x="624" y="{nd2[1] - 34}" text-anchor="end">3.Nd2 dxe4</text>'
+             f'<text class="lx-t-moves is-strong" x="624" y="{nd2[1] - 10}" text-anchor="end">4.Nxe4 Bf5</text>'
+             + head(e5, looks[2][0]) + f'<text class="lx-t-moves is-strong" x="624" y="{e5[1] - 18}" text-anchor="end">3.e5 Bf5</text>')
+    for (x, y), (_, lab, name), (cls, badge, share, low) in zip(ends, CARO_ROWS, looks):
+        s.append(f'<circle class="lx-d {cls}" cx="{x}" cy="{y}" r="10"/><text class="lx-t-moves is-strong" x="{x + 22}" y="{y + 7}">{lab}'
+                 + (f' <tspan class="lx-t-pl">{name}</tspan>' if name else "") + "</text>"
+                 + (f'<text class="lx-pct {cls}{" is-low" if low else ""}" x="1190" y="{y + 8}" text-anchor="end">{share}</text>' if share else "")
+                 + (f'<circle class="lx-bn {cls}" cx="1226" cy="{y}" r="15"/><text class="lx-bn-t" x="1226" y="{y + 6}" text-anchor="middle">{badge}</text>' if badge else ""))
+    s.append("</svg>")
+    return ('<div class="lx-graph-wrap is-wide" role="region" aria-label="Tree of the Caro-Kann Defense, scrolls sideways on narrow screens" tabindex="0">'
+            + "".join(s) + '</div><div class="lx-legend" aria-hidden="true">'
+            + "".join(f'<span><i class="lx-key {k}"></i>{t}</span>' for k, t in legend_items) + "</div>")
+
+
+def walk_tree():
+    """Batching, Figure 2: the tree coloured by the batch in which the default walk first reaches each branch."""
+    o = opening("Caro-Kann Defense")
+    first = []
+    for p, _, _ in CARO_ROWS:
+        q = ("e2e4", "c7c6") + tuple(p.split())
+        first.append(next(n for n, (b, _) in enumerate(o.batches(), 1) for s in b if tuple(o.path(s)[:len(q)]) == q))
+    assert first == [1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7], first  # the page's caption and steps
+    return caro_tree(
+        "The Caro-Kann as a tree, numbered by the batch in which the default depth-first walk reaches each branch. Batch 1: the main line, "
+        "3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3, and 5.Ng5. Batch 2: 3.e5 with 4.Nc3 and 4.c3, 3.f3 and 3.Bd3. Batch 3: 3.Nf3 and 3.exd5. "
+        "Batch 4: 3.Nc3 and 2.c4. Batch 5: 2.Nf3. Batch 6: 2.d3 and 2.Nc3. Batch 7: 2.Bc4.",
+        lambda k: (f"is-b{min(first[k], 4)}", str(first[k]), "", False),
+        [("is-b1", "batch 1"), ("is-b2", "batch 2"), ("is-b3", "batch 3"), ("is-b4", "batches 4 to 7")])
+
+
+def pop_tree():
+    """Batching, Figure 3: the same tree in the order of the popularity option, by the reach of the example counts."""
+    _, reach = reach_table()
+    r = dict(reach)
+    in_main = sorted((m for m in r if m.startswith("3.") and m != "3.Nd2"), key=lambda m: -r[m])
+    rest = sorted((m for m in r if m.startswith("2.")), key=lambda m: -r[m])
+    assert all(r[m] >= POP_THRESHOLD for m in in_main)
+    order = ["3.Nd2"] + in_main + rest
+    assert order == ["3.Nd2", "3.e5", "3.Nc3", "3.exd5", "2.Nc3", "2.Nf3", "2.c4"], order  # the page's caption and steps
+    counted = {0: "3.Nd2", 2: "3.e5", 3: "3.e5"}
+    counted.update({k: lab.split()[0] for k, (_, lab, _) in enumerate(CARO_ROWS) if k >= 4 and lab.split()[0] in r})
+
+    def style(k):
+        m = counted.get(k)
+        if m is None:
+            return "is-b4", "", "no count", True
+        return ("is-b1" if m == "3.Nd2" else "is-b2" if m in in_main else "is-b3"), str(order.index(m) + 1), f"{r[m]}%", r[m] < POP_THRESHOLD
+    return caro_tree(
+        "The same Caro-Kann tree, numbered by the order in which the popularity option takes the branches, with the share of games reaching each. "
+        "1: the main line through 3.Nd2, 10.0%. Then the main branch after 2.d4: 2: 3.e5, 23.7%; 3: 3.Nc3, 23.2%; 4: 3.exd5, 21.0%. "
+        "Then the whole opening: 5: 2.Nc3, 7.7%; 6: 2.Nf3, 4.8%; 7: 2.c4, 4.1%. The example counts name no share for 5.Ng5, 3.f3, 3.Bd3, 3.Nf3, 2.d3 and 2.Bc4.",
+        style, [("is-b1", "the main line"), ("is-b2", "main branch, at least 5%"), ("is-b3", "then the whole opening"), ("is-b4", "no count in the example")])
 
 # ---------------------------------------------------------------- When you can start more: the warnings (design)
 
@@ -2484,13 +2606,18 @@ def rep_tree_nodes(o, learned):
 
 
 def rep_opening():
-    """Figure 3 of the Repertoire page: Caro-Kann Show lines tree mockup (restored from 8811526)."""
+    """Figure 3 of the Repertoire page: Caro-Kann Show lines tree mockup (sample pass chances on real catalog lines)."""
+    o = opening("Caro-Kann Defense")
+    (b1, _), (b2, _) = o.batches()[:2]
+    assert [s["id"] for s in b1] == [1193, 1191] and [s["id"] for s in b2][:2] == [1128, 1130] and o.main == 1193
+    assert [o.lines[i]["short"] for i in (1193, 1191, 1128, 1130)] == [
+        "Classical, Lobron System", "Martian Gambit", "Advance, Van der Wiel Attack", "Advance, Short"]
     rep_tree = (
         '<svg class="lx-rp-tree lx-rp-old" viewBox="0 0 760 300" role="img" aria-label="The Caro-Kann as a tree of what you have learned: '
-        'after 1.e4 c6 2.d4 d5, the Advance Variation 3.e5 was batch 1 and 3.Nc3 and 3.Nd2 batch 2, all in Repeating; '
-        'each learned line shows its pass chance today: Advance 94%, Advance Short 91%, Classical 58%, 3.Nd2 83%. '
-        'The Exchange Variation and the rarer second moves are not learned yet. The Classical has been tapped and shows a small menu '
-        'with its pass chance, a note that it failed in the last two reviews, and two buttons, Relearn and Review">'
+        'after 1.e4 c6 2.d4 d5, the main line through 3.Nd2 and the Martian Gambit were batch 1 and the two Advance lines after 3.e5 come from batch 2, all learned; '
+        'each learned line shows its pass chance today: Classical, the main line, 94%, Martian Gambit 91%, Advance Van der Wiel 58%, Advance Short 83%. '
+        'White\'s other third and second moves are not learned yet. The Van der Wiel line has been tapped and shows a small menu '
+        'with its pass chance, a note that it failed in the last two reviews, and one button, Relearn">'
         '<g class="lx-rp-e is-r"><path d="M40 150 L150 150"/><path d="M150 150 C 200 150 200 70 250 70"/>'
         '<path d="M250 70 C 295 70 295 40 335 40"/><path d="M250 70 C 295 70 295 95 335 95"/></g>'
         '<g class="lx-rp-e is-r2"><path d="M150 150 L250 150"/><path d="M250 150 C 295 150 295 135 335 135"/>'
@@ -2501,30 +2628,30 @@ def rep_opening():
         '<circle cx="250" cy="150" r="7"/><circle cx="250" cy="225" r="6"/><circle cx="150" cy="275" r="6"/></g>'
         '<text class="lx-rp-tt" x="44" y="128" text-anchor="middle">1.e4 c6</text>'
         '<text class="lx-rp-tt" x="140" y="128" text-anchor="middle">2.d4 d5</text>'
-        '<text class="lx-rp-tt" x="218" y="60" text-anchor="end">3.e5</text>'
-        '<text class="lx-rp-tt is-l" x="250" y="250" text-anchor="middle">3.exd5</text>'
+        '<text class="lx-rp-tt" x="218" y="60" text-anchor="end">3.Nd2</text>'
+        '<text class="lx-rp-tt" x="238" y="176" text-anchor="end">3.e5</text>'
+        '<text class="lx-rp-tt is-l" x="250" y="250" text-anchor="middle">3.exd5 …</text>'
         '<text class="lx-rp-pch" x="347" y="16">% = pass chance today</text>'
-        '<text class="lx-rp-tn is-r" x="347" y="45">Advance <tspan class="lx-rp-pc">94%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
-        '<text class="lx-rp-tn is-r" x="347" y="100">Advance, Short <tspan class="lx-rp-pc">91%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
-        '<text class="lx-rp-tn is-r is-on" x="347" y="140">Classical <tspan class="lx-rp-pc is-low">58%</tspan> <tspan class="lx-rp-dd">▴</tspan></text>'
-        '<text class="lx-rp-tn is-r" x="347" y="180">3.Nd2 <tspan class="lx-rp-pc">83%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
-        '<text class="lx-rp-tn is-l" x="347" y="230">Exchange · not learned yet</text>'
-        '<text class="lx-rp-tn is-l" x="262" y="280">2.Nc3, 2.Nf3, 2.c4 · not learned yet</text>'
-        '<g class="lx-rp-pop"><path class="lx-rp-popbox" d="M486 112h256a10 10 0 0 1 10 10v74a10 10 0 0 1-10 10h-256a10 10 0 0 1-10-10v-50l-10-10 10-10v-4a10 10 0 0 1 10-10z"/>'
-        '<text class="lx-rp-pt" x="494" y="136">Classical</text><text class="lx-rp-pc is-low lx-rp-pbig" x="740" y="136" text-anchor="end">58%</text>'
-        '<text class="lx-rp-ps" x="494" y="156">Failed in the last two reviews</text>'
-        '<rect class="lx-rp-pb is-primary" x="494" y="166" width="114" height="30" rx="15"/><text class="lx-rp-pbt is-primary" x="551" y="186" text-anchor="middle">Relearn</text>'
-        '<rect class="lx-rp-pb" x="618" y="166" width="114" height="30" rx="15"/><text class="lx-rp-pbt" x="675" y="186" text-anchor="middle">Review</text></g></svg>'
+        '<text class="lx-rp-tn is-r" x="347" y="45">Classical, main line <tspan class="lx-rp-pc">94%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
+        '<text class="lx-rp-tn is-r" x="347" y="100">Martian Gambit <tspan class="lx-rp-pc">91%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
+        '<text class="lx-rp-tn is-r is-on" x="347" y="140">Van der Wiel <tspan class="lx-rp-pc is-low">58%</tspan> <tspan class="lx-rp-dd">▴</tspan></text>'
+        '<text class="lx-rp-tn is-r" x="347" y="180">Advance, Short <tspan class="lx-rp-pc">83%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
+        '<text class="lx-rp-tn is-l" x="347" y="230">Exchange and others · not learned yet</text>'
+        '<text class="lx-rp-tn is-l" x="262" y="280">2.c4, 2.Nf3, 2.Nc3 … · not learned yet</text>'
+        '<g class="lx-rp-pop"><path class="lx-rp-popbox" d="M554 112h188a10 10 0 0 1 10 10v74a10 10 0 0 1-10 10h-188a10 10 0 0 1-10-10v-50l-10-10 10-10v-4a10 10 0 0 1 10-10z"/>'
+        '<text class="lx-rp-pt" x="558" y="136">Van der Wiel</text><text class="lx-rp-pc is-low lx-rp-pbig" x="740" y="136" text-anchor="end">58%</text>'
+        '<text class="lx-rp-ps" x="558" y="156">Failed in the last two reviews</text>'
+        '<rect class="lx-rp-pb is-primary" x="558" y="166" width="180" height="30" rx="15"/><text class="lx-rp-pbt is-primary" x="648" y="186" text-anchor="middle">Relearn</text></g></svg>'
     )
     rep_lines = [
-        ("Advance", 94, False),
-        ("Advance, Short", 91, False),
-        ("3.Nd2", 83, False),
-        ("Classical", 58, True),
+        ("Classical, main line", 94, False),
+        ("Martian Gambit", 91, False),
+        ("Advance, Short", 83, False),
+        ("Advance, Van der Wiel", 58, True),
     ]
     narrow = '<ol class="lx-rp-lines">' + "".join(
         f'<li><b>{n}</b><span class="lx-rp-pcn">{pc}%</span>'
-        f'<small>{"failed in the last two reviews · Relearn / Review" if rl else "in Repeating"}</small></li>'
+        f'<small>{"failed in the last two reviews · Relearn" if rl else "in Repeating"}</small></li>'
         for n, pc, rl in rep_lines) + "</ol>"
     return (f'<div class="lx-mock"><div class="lx-mock-bar">{DESIGN_TAG}<b>Caro-Kann Defense · you play Black</b></div>'
             f'<div class="lx-mock-body">{rep_tree}{narrow}'
@@ -2857,8 +2984,7 @@ def rv_review():
              lambda x: _box(x + 24, 240, 282, 42, "rv-btn", 21), lambda x: _t(x + 165, 267, "Play it again as practice", "rv-b", "middle"),
              lambda x: _box(x + 24, 294, 282, 42, "rv-btn is-primary", 21), lambda x: _t(x + 165, 321, "Next line ›", "rv-b is-dark", "middle")]
     b = [_RV_DEFS]
-    b += _rv_phone(190, "DURING THE REVIEW", during) + [_arrow("M540,190 L592,190")] + _rv_phone(610, "AFTER THE REVIEW", after)
-    b += [_t(20, 40 + 24 * k, w, "rv-tag") for k, w in enumerate(("Design ·", "not in", "the app", "yet"))]
+    b += _rv_phone(125, "DURING THE REVIEW", during) + [_arrow("M475,190 L527,190")] + _rv_phone(545, "AFTER THE REVIEW", after)
     return _svg(1000, 370, "Design of one review, the first line of day 21. During it the screen names the opening, Ruy Lopez, not "
                 "the line; a wrong move gets one more try. After it the result card names the line, gives the grade, Good, with "
                 "1 mistake under a limit of 2 at normal speed, shows the mistake 9.d4 and the right move 9.h3, and offers Play it "
@@ -3260,6 +3386,7 @@ def rv_gaps():
 
 FIGS = {"alekhine-explorer": alekhine_explorer, "batch-count": batch_count, "main-line-rule": main_line_rule, "caro-walk": caro_walk,
              "batch-adjust": batch_adjust, "pop-shares": pop_shares, "pop-reach": pop_reach, "pop-order": pop_order,
+             "walk-tree": walk_tree, "pop-tree": pop_tree,
              "more-pacing": more_pacing, "more-batch": more_batch, "more-openings": more_openings, "more-overdue": more_overdue,
              "memory-chart": memory_chart, "mainline-tree": mainline_tree, "study-calendar": study_calendar, "help-steps": help_steps,
              "alekhine-tree": alekhine_tree, "board-white": board_white, "board-you": board_you, "join-board": join_board,

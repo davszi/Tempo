@@ -136,7 +136,7 @@ Tunable values; each is a starting value until it is measured or changed.
 | Name | Value | Meaning | Where |
 |---|---|---|---|
 | `TARGET_PASS` | 0.9 | Pass chance at which a line is due | `backend/ml_engine.py`; owner, 2026-12-09 |
-| `FORGET_PASS` | 0.6 | Pass chance below which a line counts as likely forgotten | [The calendar](../repeating-calendar/repeating-calendar.md), 2026-12-14; not in the app |
+| `FORGET_PASS` | 0.6 | Pass chance below which a line counts as likely forgotten | `backend/ml_engine.py`; [The calendar](../repeating-calendar/repeating-calendar.md), 2026-12-14 |
 | `RETRY_CHANCE` | 0.5 | Chance that a retry after a wrong move is right, used in the pass chance | `backend/ml_engine.py`; assumed, not measured |
 | `L(M)` | 1 up to 8 moves, 2 from 9 | Mistake limit of a review | Session Grading, section 3.2 |
 | `FAILS_TO_RESTUDY` | 2 in a row | Failed reviews that put a line on "To relearn" | [Starting more, section 7](../learning-more/learning-more.md#7-starting-values) |

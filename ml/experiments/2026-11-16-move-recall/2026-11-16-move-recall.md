@@ -192,6 +192,9 @@ and the app's per-length scheduler. This is the third finished experiment
 (2026-11-13, 2026-11-14, 2026-11-16): the kit's step-back review across
 experiments is due, pending the person's go-ahead.
 
+Update: that review ran on 2026-11-26, on the owner's request
+([capability map](../../../docs/CAPABILITY_MAP.md#seen-but-not-built)).
+
 ## Page figures and number sources
 
 Added on 2026-11-26. This section holds what the study page

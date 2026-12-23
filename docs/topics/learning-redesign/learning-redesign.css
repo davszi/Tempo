@@ -623,7 +623,7 @@
 @media (max-width: 1100px) {
   /* Wide trees keep labels of at least 11 px: they scroll sideways instead of shrinking. */
   .lx-graph-wrap.is-wide { overflow-x: auto; }
-  .lx-graph-wrap.is-wide .lx-bx, .lx-graph-wrap.is-wide .lx-walk, .lx-graph-wrap.is-wide .lx-tf { min-width: 980px; }
+  .lx-graph-wrap.is-wide .lx-bx, .lx-graph-wrap.is-wide .lx-walk, .lx-graph-wrap.is-wide .lx-tf, .lx-graph-wrap.is-wide .lx-ex { min-width: 980px; }
   .lx-graph-wrap.is-wide .lx-pop { min-width: 900px; }
 }
 @media (max-width: 1100px) {
@@ -762,7 +762,6 @@
 .lx-rv .rv-h { font-size: 23px; font-weight: 700; fill: var(--bright); }
 .lx-rv .rv-b { font-size: 20px; font-weight: 600; fill: var(--text); }
 .lx-rv .rv-s { font-size: 17px; fill: var(--muted); }
-.lx-rv .rv-tag { font: 600 17px var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
 .lx-rv .is-rep { fill: var(--secondary); }
 .lx-rv .is-warn { fill: var(--orange); }
 .lx-rv .is-bad { fill: var(--red); }

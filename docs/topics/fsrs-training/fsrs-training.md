@@ -36,7 +36,7 @@ sessions (`new`/`learning`) test nothing, because the arrow shows the move. Guid
 short-delay reviews still update state; they are neither negative examples
 nor discarded from replay. Binary success is `grade > 1`, which under the
 [session grading rule](../session-grading/session-grading.md) means at most
-L(M) mistakes. Since 2026-11-16 `load_cards` uses the app clock by default:
+L(M) mistakes, each put right on its one retry (since 2026-12-09). Since 2026-11-16 `load_cards` uses the app clock by default:
 whole elapsed days, the floor of the exported `t_days` (`clock="app"`), as
 the app's py-fsrs scheduler counts them; `clock="exact"` keeps the
 floating-point `t_days` (rounded to four decimals by the package), the
@@ -226,7 +226,8 @@ reviews pass; 60 hold-out clients agree):
 2. Training on the true chance adds nothing: B1 is 0.0008 log-loss worse than
    A1c (95% interval 0.0004 to 0.0012).
 3. A1 scores 0.7135 on exact elapsed time but 0.6127 on calendar days, the
-   clock py-fsrs trains on; there A1c scores 0.6117 and the two do not differ
+   clock its script gave py-fsrs by stamping each session at midnight
+   (py-fsrs itself counts whole elapsed days); there A1c scores 0.6117 and the two do not differ
    (interval includes zero). This comparison did not establish a trainer
    advantage on the calendar-day clock; training and scheduling must use
    compatible elapsed-time conventions.
@@ -313,8 +314,9 @@ Learning sessions so that w0–w3 can be learned.
   Which resembles real players is open.
 - Trained weights describe synthetic clients. They improve the recorded
   synthetic prediction metrics, not demonstrated human retention. They must
-  not ship as real-player weights; retrain on real data. The choice of which
-  synthetic weights the demo loads remains a separate open decision below.
+  not ship as real-player weights; retrain on real data. Which
+  synthetic weights the app loads until then was decided on 2026-12-11 and
+  12 (see below).
 - The size of the gain depends on how far the synthetic population sits from
   the defaults.
 
@@ -388,7 +390,7 @@ sources below.
 | Same study: A1 0.7135 exact clock, 0.6127 calendar clock; A1c 0.6117 calendar clock | Same section, conclusion 3 |
 | Multiplicative-memory study (2026-11-13), A2 test days error: −0.14 d over 26,763 sessions; −0.10 d (21,185), −5.2 d (2,975), −47.0 d (2,603) by true interval; 82% early | Multiplicative memory: arms A2 and B2, conclusion 3 |
 | 90% threshold; intervals up to 1,867 days in the probe; bands under 7, 7–30, at least 30 days | Days metric |
-| Catalogs: 91 families (2026-11-13), 82 families since `d2e5903` (2,719 lines; checked read-only in `backend/tempo_demo.sqlite` on 2026-11-26); code states `09f8a22` + diff, `ea3d01d`, `b854419` + diff | Each run's Inputs or Source section; Historical evidence gaps |
+| Catalogs: 91 families (2026-11-13), 82 families since `d2e5903` (2,719 lines; checked read-only in `backend/tempo_demo.sqlite` on 2026-11-26), 72 families since the rebuild of 2026-12-08 (1,962 lines, 1,243 learnable); code states `09f8a22` + diff, `ea3d01d`, `b854419` + diff | Each run's Inputs or Source section; Historical evidence gaps |
 
 Worked examples on the page, stated here because they are not measurements:
 
@@ -427,8 +429,8 @@ Durable decisions from the 2026-11-13 discussion:
 - Keep A1c as B1's binary control. Each arm returns one global set of 21
   weights; per-player fitting is outside these arms.
 - Never copy diagnostic true-recall B-arm weights to
-  `backend/fitted_global.csv`. Choosing the demo's binary weights remains
-  unresolved. Read catalog inputs read-only; do not commit generated data.
+  `backend/fitted_global.csv`. The binary weights the app loads
+  were chosen on 2026-12-11 and 12 ([limits](#limits)). Read catalog inputs read-only; do not commit generated data.
 - Keep evaluation clients separate from fitting and setting selection;
   report probability and 90%-days metrics as defined above.
 - The original removed-simulator recovery gate required identifiable weights
@@ -483,8 +485,9 @@ the first run's global fit against the hidden truth.
   on the cleaned catalog remains undecided; neither A/B study required it.
   Source support for personalization is not a real-player rollout decision.
 - The retired plan asked whether collection should use family popularity
-  and where the catalog build should live. Current collection is uniform
-  because SQLite has no popularity field. [Catalog & data](../catalog-data/catalog-data.md)
+  and where the catalog build should live. Current collection is uniform:
+  the catalog stores `master_games` and `online_games` since 2026-12-08, but
+  the generator does not read them. [Catalog & data](../catalog-data/catalog-data.md)
   owns build/provenance; changing collection weighting needs an agreed
   experiment scope. Migration did not silently accept the old proposal.
 

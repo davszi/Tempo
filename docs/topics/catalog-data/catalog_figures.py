@@ -433,7 +433,7 @@ def provenance(d):
     body.append(text(cx, 30, "READ BY", 14, C.dim, weight=600, mono=True, extra=' letter-spacing="1.5"'))
     for j, (title, line1, line2) in enumerate((("Practice app", "Learning offers the",
                                                 f"{num(n_learn)} learnable lines"),
-                                               ("Simulator", "reads all", f"{num(n_lines)} lines"))):
+                                               ("Simulator", "reads the same", f"{num(n_learn)} learnable lines"))):
         y = 52 + j * 150
         body.append(rect(cx, y, 184, 126, C.panel, C.line, 10))
         body.append(text(cx + 16, y + 34, title, 19, C.ink, weight=600))
@@ -454,7 +454,7 @@ def provenance(d):
         nb.append(stage(8, y, 250, s, i == 3, True))
         y += 272 if i == 0 else 262 if i < 3 else 246
     for j, (title, line1) in enumerate((("Practice app", f"Learning offers {num(n_learn)} lines"),
-                                        ("Simulator", f"reads all {num(n_lines)} lines"))):
+                                        ("Simulator", f"reads the same {num(n_learn)} lines"))):
         nb.append(rect(8, y, 284, 64, C.panel, C.line, 10))
         nb.append(text(22, y + 26, title, 16, C.ink, weight=600))
         nb.append(text(22, y + 50, line1, 14, C.sub))

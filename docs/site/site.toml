@@ -127,7 +127,7 @@ command = ["sh", "-c", "${TEMPO_APP_PYTHON:-.build/app-env/bin/python} -m unitte
 label = "Home"
 file = "index.html"
 
-# Learning group: the accepted Learning design (2026-12-09), not built yet.
+# Learning group: the accepted Learning design (2026-12-09), mostly built since 2026-12-15.
 [[nav]]
 label = "How does Learning mode work?"
 file = "learning-why.html"

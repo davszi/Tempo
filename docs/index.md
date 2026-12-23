@@ -3,7 +3,8 @@
 [Project context](PROJECT_CONTEXT.md) owns purpose, accepted decisions,
 repository orientation and run/build commands. [Task routes](../AGENTS.md)
 identify the adopted shared guides. Since the 2026-11-26 site refactor the
-site has a home page and sixteen pages; each page below has
+site has a home page and the sixteen pages listed below, plus
+six Learning and five Repeating pages; each page below has
 a canonical record in its topic folder, except The database, whose record is
 Catalog & Data. The sidebar groups them as Learning,
 The app, Memory and scheduling, Simulator and training, Studies,
@@ -56,8 +57,8 @@ and the app; Review Data keeps the export's grading inputs and the earlier
 synthetic evidence. The Session Grading record keeps the earlier rules; the
 Grading a review page explains only the current one.
 Historical study protocols and results remain with their producing
-experiments; since 2026-11-26 each of the three studies has its own study
-page and study record, and Training keeps the method. FSRS memory has its
+experiments; since 2026-11-26 each of the first three studies has its own study
+page, whose record is the experiment's own record, and Training keeps the method. FSRS memory has its
 own explanation page and record; Direction gathers open directions without
 owning them. The completed retraining plan's durable
 requirements are incorporated into Training; its superseded task text remains
@@ -84,8 +85,8 @@ inspection; a successful HTML build is not a completeness or app-acceptance test
   that FSRS recall means one player move, the 0.9 pass-chance scheduling
   target and the training arms; [training approaches](topics/move-recall/approaches.md)
   describes the accuracy and pass-chance targets. Decided 2026-11-16; the
-  simulator, training and evaluation implement it, the app's scheduler does
-  not yet. Explained on the "Per-move recall and line pass chance" page.
+  simulator, training and evaluation implement it, and so does the app's
+  scheduler since 2026-12-07. Explained on the "Per-move recall and line pass chance" page.
 - [Capability map](CAPABILITY_MAP.md) identifies supporting tooling.
 - [Worklog](worklog.md) records dated changes and verification, including the
   code-to-documentation audit's scope and limits.

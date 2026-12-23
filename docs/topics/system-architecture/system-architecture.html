@@ -152,13 +152,13 @@
   <section aria-labelledby="modes-title">
     <h2 id="modes-title">Learning and Repeating</h2>
     <div class="modes">
-      <article><h3>Learning</h3><p>The player chooses a learnable line and the browser supplies its family side. Backend/demo callers may choose White, Black or Both. The board shows the expected move with an arrow. Correct moves advance; wrong moves retain the same position. First completion adds the line to the repertoire; later Learning preserves the schedule.</p></article>
-      <article><h3>Repeating</h3><p>Normal Start review asks the planner for a due line. The current app also allows direct-line reviews and reveals the expected move after the first mistake. These are unresolved deviations from the settled planner-only/no-hints contract. Wrong moves leave the position unchanged for retry. See the <a href="../app-practice/app-practice.md#unresolved-repeating-behavior">unresolved behavior record</a>.</p></article>
+      <article><h3>Learning</h3><p>The player chooses a learnable line and the browser supplies its family side. Backend/demo callers may choose White, Black or Both. The board shows the expected move with an arrow. Correct moves advance; wrong moves retain the same position. Since 2026-12-15 lines are learned in batches and join the repertoire after the batch's third study session; later Learning preserves the schedule.</p></article>
+      <article><h3>Repeating</h3><p>Start review opens the opening with the most due lines. A wrong move is taken back and gets one retry without a hint; the missed moves are shown after the review. The current app also allows direct-line reviews, an unresolved deviation from the settled planner-only contract. See the <a href="../app-practice/app-practice.md#unresolved-repeating-behavior">unresolved behavior record</a>.</p></article>
     </div>
   </section>
   <section aria-labelledby="scheduling-title">
     <h2 id="scheduling-title">Review scheduling</h2>
-    <p>An empty repertoire directs the player to Learning. Normal review selects the earliest due line, then earliest learned date and lowest line ID to break ties. When nothing is due, the UI shows that state. The selector reads repertoire rows, not past suggestions or the full event history.</p>
+    <p>An empty repertoire directs the player to Learning. Start review opens the opening with the most due lines and plays its due lines in order of pass chance, lowest first. When nothing is due, the UI shows that state. The selector reads repertoire rows, not past suggestions or the full event history.</p>
     <p>First Learning creates an unreviewed card due at 04:00 on the player's next local day. A finished review is graded by the session grading rule: first-attempt mistakes against a limit that grows with line length, then the time band of the browser-measured move times. Py-FSRS updates the saved card and due date. Final attempt, completion and schedule save together. A scheduled due date is not an exact target-recall crossing.</p>
   </section>
   <section aria-labelledby="ownership-title">

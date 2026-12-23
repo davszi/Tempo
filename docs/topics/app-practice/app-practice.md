@@ -29,13 +29,18 @@ Zeel owns the React frontend. This merged record owns the app journey, browser s
 1. The local backend reads its configured catalog and weights. The browser
    fetches catalog/repertoire for its demo UUID; opening family and learnable
    line rules come from [Catalog & Data](../catalog-data/catalog-data.md).
-2. The player chooses a Learning line. Correct move responses advance the
+2. Since 2026-12-15 lines are learned in batches: a line joins the repertoire
+   when its batch's third study session is finished
+   ([Learning overview](../learning-why/learning-why.md#3-the-loop)). The rest
+   of this step describes the older single-line lesson, whose code remains.
+   The player chooses a Learning line. Correct move responses advance the
    board; unfinished successful positions are saved locally. First completion
    adds it to the shared repertoire with its first test due at 04:00 on the
    player's next local day; the browser sends its time zone when the lesson
    starts. A player can also select the line for an early graded review, which updates its memory and schedule. Practice without hints leaves the schedule alone. The [first review timing record](../../open/first-review-timing.md#implemented-in-the-app)
    holds the rule, its reasons and the deferred simulator follow-up.
-3. Normal Start review asks for the next due line; its saved attempts and final
+3. Normal Start review opens the opening with the most due lines and plays its
+   due lines one after another, lowest pass chance first ([Review sessions](../repeating-session/repeating-session.md)); the saved attempts and final
    grade feed the same shared SQLite history and schedule. Direct-line review
    remains an implemented deviation, as recorded below; revealed moves were
    removed on 2026-12-09.
@@ -64,10 +69,10 @@ rule; the API and saved lesson progress still store half-move indices
 (`total_plies`, `ply`).
 
 - **Dashboard:** due-review actions, unfinished lessons, and a selectable 30-day schedule with overdue lines grouped into today. It displays saved due dates; it does not simulate future reviews or refitting.
-- **Learning:** search by family, variation or ECO code; filter White, Black or all families; open a family to select a learnable variation. Family previews use a shortest catalog line. Only leaf lines can start Learning; [opening catalog structure](../catalog-data/catalog-data.md) owns that rule and distinguishing labels for same-name lines.
+- **Learning:** search by family, variation or ECO code; filter White, Black or all families; open a family to select a learnable variation. Family previews use a shortest catalog line. Only lines the catalog marks `learnable` can start Learning, 16 of them with lines below them; [opening catalog structure](../catalog-data/catalog-data.md) owns that rule and distinguishing labels for same-name lines.
 - **Lesson:** the browser automatically uses the family's side. Learning shows an arrow and move notation, accepts click, keyboard and drag interactions, offers promotion pieces, and shows the opponent's reply together with a correct move. Wrong moves leave the position unchanged. Completion marks the line learned and refreshes repertoire data. Related variations are ranked by shared opening plies, then length; the next suggestion is the first unlearned line in that order.
 - **Extended lines** (since 2026-12-22): a line the catalog rebuild extended ([rule CR13](../../open/catalog-rebuild.md#36-extend-short-lines-hybrid-rule)) carries the tag "Extended +N moves" ("Extended +1 move"), where N counts the player's own moves that were added. A project member chose the wording. It shows after the line's name in the opening page's tree (not at 640 px or narrower, where most tags were cut off; tapping the line shows it in the panel) and suggested batch, in the selected line's panel, in the lesson header and its list of variations, and in the study session header. An opening card counts them, "23 extended lines", over the lines the type filter leaves, and shows nothing when there are none. The reason shows on hover: "The named line was short. We added the most-played moves from real games.", and "One original move also changed." where the opponent's last stored move was replaced. In the selected line's panel and the two headers a tap, click or Enter on the tag also opens it. Repeating, Repertoire and relearn sessions do not show the tag: a review hides which line it is. `ExtendedTag` in `frontend/src/components/common.tsx` draws it and `frontend/src/lib/extension.ts` holds the wording; the numbers come from the [catalog](../catalog-data/catalog-data.md#opening_lines-12-fields). On a phone the tag follows the name in the tree, so for most lines it needs a sideways scroll there; the selected line's panel shows it in full.
-- **Repeating:** the main Start review action asks the planner for a due line. The browser selects its family's side automatically. Per-line Review and Practise actions also start a chosen repertoire line, including a first review before it is due. Since 2026-12-09 the review shows no hint ([Session Grading record, section 11.2](../session-grading/session-grading.md#41-review-behaviour)): a wrong move shakes the board, is taken back and leaves one more unaided try ("Not this move. One more try."); illegal moves are ignored. A second wrong attempt on the same move, the I don't remember button beside the board, or a mistake over the line's limit ends the review at once as Again. The result card then shows the grade, its reason, each missed move with the right move and, after an early end, the untested rest of the line. Its Play it again as practice action replays the same review as practice ([replays](#review-replays-and-leaving)); after an Again it also offers Learn this line again. The Repeating page's introduction states this rule.
+- **Repeating:** the main Start review action opens the opening with the most due lines and plays its due lines, lowest pass chance first ([Review sessions](../repeating-session/repeating-session.md)). The browser selects its family's side automatically. Per-line Review and Practise actions also start a chosen repertoire line, including a first review before it is due. Since 2026-12-09 the review shows no hint ([Session Grading record, section 11.2](../session-grading/session-grading.md#41-review-behaviour)): a wrong move shakes the board, is taken back and leaves one more unaided try ("Not this move. One more try."); illegal moves are ignored. A second wrong attempt on the same move, the I don't remember button beside the board, or a mistake over the line's limit ends the review at once as Again. The result card then shows the grade, its reason, each missed move with the right move and, after an early end, the untested rest of the line. Its Play it again as practice action replays the same review as practice ([replays](#review-replays-and-leaving)); after an Again it also offers Learn this line again. The Repeating page's introduction states this rule.
 - **Repertoire:** since 2026-11-17, a grid of the opening families the player has started (a learned line or an unfinished local lesson), in the Learning page's card style: the family's preview board, lines learned out of the family's learnable lines, the weakest current chance to pass, and due, in-progress or next-test chips. Tabs filter families (all, with a due line, all learned lines fresh, with a lesson in progress); search covers family, line names and ECO; side chips filter White or Black. Families with due lines come first, then the soonest next review. Opening a family (`#/repertoire/<encoded family name>`) shows a page laid out like the Learning family page: its line list puts learned lines first (most urgent first, each with its pass-chance bar, "% chance to pass now" and due chip), then lessons in progress, then the family's other lines. The selected item's panel shows, for a learned line, the memory status, Review now or Practise early, Learn again, board, moves, learned/last/next review dates, memory strength and review history; for a lesson, its progress with Continue and Start over; for any other line, Start learning.
 - **Settings:** nine themes and six recoloured Lichess piece sets, with credits. Desktop navigation has a Settings control; mobile navigation includes Settings directly. The current shell has no mobile drawer.
 
@@ -81,7 +86,7 @@ Since `4754804` a player can also create an account and sign in; `backend/web.py
 
 SQLite owns learned lines, move attempts, completed reviews and schedules. `tempo-lesson-progress` stores unfinished Learning positions in this browser; resuming opens a new backend session with `resume_at`. The backend validates that the position is inside the line and belongs to the selected side. Active sessions remain in backend memory: one per player per app process. Starting another session replaces the previous one; restarting the backend loses active sessions. Leaving a review through ordinary navigation does not complete or grade it.
 
-`tempo-appearance` stores theme and piece choices; `tempo-learning-side` stores the Learning family filter. Local preferences and unfinished lessons do not synchronize across browsers. No password handling is implemented.
+`tempo-appearance` stores theme and piece choices; `tempo-learning-side` stores the Learning family filter. Local preferences and unfinished lessons do not synchronize across browsers. The browser stores no password; accounts, their passwords and session cookies are handled by the server (`backend/auth.py`, `backend/web.py`).
 
 ### Saved lessons and interrupted sessions
 
@@ -145,10 +150,13 @@ Checked against source at `54c6d0c` on 2026-11-25. All rows go to the
 SQLite file through `backend/store.py`; `practice_events` and `player_lines`
 are defined in its schema (`store.py:39–64`).
 
-- **Planner start.** The normal Start review action asks `MLController.suggest`
-  (`backend/ml_controller.py:13–24`) for a line. It picks the due line with the
-  earliest due time (`MLEngine.select_line`, `backend/ml_engine.py:102–108`)
-  and writes one `line_suggested` row. A chosen-line review writes none.
+- **Review start.** Start review reads `suggested_family_id` from
+  `/api/repertoire` and opens that opening with `/api/review/opening`
+  (`PracticeController.start_review_opening`); neither this nor a chosen-line
+  review writes a row. The older `/api/review` asks `MLController.suggest`,
+  which picks the due line with the earliest due time (`MLEngine.select_line`)
+  and writes one `line_suggested` row; the terminal demo and tests still use
+  it, the browser does not (read on 2026-12-23 at `f353d09`).
 - **Every attempt the server sees.** `PracticeController.submit_move`
   (`backend/practice_controller.py:203–246`) writes one `move_attempted` row per
   attempt, right or wrong, with mode, side, `move_index`, `is_correct` and the
@@ -265,14 +273,15 @@ the review stopped at, or null when it was finished. The untested rest is
 `moves` after `ended_at`. This contract was chosen by the owner on 2026-12-09
 ([review replays and leaving](#review-replays-and-leaving)). The browser chooses a side after a planner response before opening the board. Both-side sessions advance one ply; single-side sessions include the opponent reply automatically.
 
-The handler returns JSON errors: 400 for missing/invalid request fields and controller validation failures, 404 for unknown routes or missing lines and sessions. Browser requests use relative `/api/` paths. Vite development and preview proxy them to `http://127.0.0.1:8000`; the Python server can also serve built `frontend/dist`. There is no HTTPS termination or authentication layer in this local server.
+The handler returns JSON errors: 400 for missing/invalid request fields and controller validation failures, 404 for unknown routes or missing lines and sessions. Browser requests use relative `/api/` paths. Vite development and preview proxy them to `http://127.0.0.1:8000`; the Python server can also serve built `frontend/dist`. There is no HTTPS termination in this local server. Accounts sign in through `backend/auth.py` with a session cookie.
 
 ### Validation and failure boundaries
 
 The handler checks `Content-Type` parsed as `application/json`, a numeric
 `Content-Length` in the stated range, valid JSON, an object body and a string
-UUID. There is no cookie or bearer-token identity check: knowledge of a
-player UUID selects that player's records. All route matches use `self.path`
+UUID. A signed-in request is identified by its session cookie. A guest
+request has no such check: knowledge of a guest's player UUID selects that
+guest's records. All route matches use `self.path`
 exactly; a query string or trailing slash changes the route. Unknown API GETs
 and unknown POSTs return `{"error": "Unknown API endpoint"}`. Non-API GETs
 delegate to Python's static-file handler; its errors need not be JSON.
@@ -311,7 +320,7 @@ the browser behind committed server state; recovery was not exercised here.
 
 The repertoire endpoint computes current recall and stability from the saved Py-FSRS card. Both are null before the first review. Recall uses the FSRS-6 forgetting curve with elapsed time in fractional days (`MLEngine.memory`), because Py-FSRS's `get_card_retrievability` counts whole days and showed 100% for the first 24 hours after every review; at whole days the two agree. The endpoint also returns the curve's `decay`, and the browser recomputes each line's recall from its stability and `last_reviewed_at` (`recallNow` in `frontend/src/lib/memory.ts`) whenever its one-minute clock ticks, then turns it into the line's pass chance with the line's `moves` and `mistake_limit` and the top-level `retry_chance` (`passChance`; since 2026-12-09 the formula of the [session grading record, section 11.7](../session-grading/session-grading.md#38-pass-chance-and-scheduling), before it the binomial tail of the [move recall record, section 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)). Since 2026-12-07 rings, bars, "% chance to pass now", the due texts and "Chance to pass before" show that pass chance, not per-move recall, so a line is due when its shown chance reaches 90%. The browser uses scheduled `next_review_at` for due labels and calendar-day countdowns, presents UTC timestamps in the browser's local time zone, and refreshes repertoire data when memory screens open or sessions complete.
 
-The UI calls the due-date countdown “days until forgetting.” Its implemented meaning is time until the scheduled review, not time until memory is lost. Do not claim that every due timestamp is the exact instant recall crosses the target: FSRS learning/relearning steps and scheduler settings also affect due dates. The local app passes no custom learning steps or fuzzing settings to Py-FSRS. Exact installed dependency defaults were not inspected in this audit.
+The UI calls the due-date countdown “days until forgetting.” Its implemented meaning is time until the scheduled review, not time until memory is lost. Do not claim that every due timestamp is the exact instant recall crosses the target: rounding to whole days and Py-FSRS's fuzzing also move due dates. The app sets both the learning and the relearning steps empty, so they play no part, and leaves fuzzing at the library's default, which is on ([FSRS memory record, section 6](../fsrs-memory/fsrs-memory.md#6-from-the-target-recall-to-a-due-date)).
 
 The server returns `now`, but `App` uses `Date.now()` for due-state displays
 and refreshes that browser clock every 60,000 ms. “Due” compares the exact due
@@ -337,7 +346,7 @@ are owned by [System Architecture](../system-architecture/system-architecture.md
 
 Source first checked at `788e060` and rechecked at `54c6d0c` on 2026-11-25 shows two deviations:
 
-- **Line selection:** `PracticeController.start_review_line` (`backend/practice_controller.py:88–106`) and `/api/review/line` allow a player to choose a learned line. The Review or Practise button on dashboard line cards (`MemCard`, `frontend/src/components/common.tsx:76`), the Review button on review-queue rows (`MemRow`, `common.tsx:87`), Review without hints on the family page (`FamilyPage.tsx:54`) and Review now or Practise early on the repertoire page (`RepertoirePage.tsx:216`) call this path. Before a line's first review is due, the browser runs Learning without hints instead, which leaves the schedule alone (`App.tsx:143–149`). A chosen-line review of a line that has had its first review is graded and reschedules the line. Only the normal Start review action records a planner suggestion through `MLController.suggest`.
+- **Line selection:** `PracticeController.start_review_line` (`backend/practice_controller.py:88–106`) and `/api/review/line` allow a player to choose a learned line. The Review or Practise button on dashboard line cards (`MemCard`, `frontend/src/components/common.tsx:76`), the Review button on review-queue rows (`MemRow`, `common.tsx:87`), Review without hints on the family page (`FamilyPage.tsx:54`) and Review now or Practise early on the repertoire page (`RepertoirePage.tsx:216`) call this path. From 2026-11-17 to 2026-11-27 the browser ran Learning without hints instead when a line's first review was not due yet; since `e457481` that review starts too. A chosen-line review is graded and reschedules the line. Of the review starts, only `/api/review` records a planner suggestion through `MLController.suggest`, and the browser no longer calls it ([what one session saves](#what-one-session-saves)).
 - **Hints (resolved; the code before 2026-12-09):** `PracticeController.submit_move` (`backend/practice_controller.py:243–246`) returned the expected move after a wrong Repeating attempt. `LessonPage` (`frontend/src/components/LessonPage.tsx:14,35,110–121`) drew it as an arrow after each of the first four mistakes in a review and ended the review at the fifth, as [board input and feedback](#board-input-and-feedback) described then. The settled contract says no hints and no arrows.
 
 Options:
@@ -440,7 +449,7 @@ Historical checks remain in [the worklog](../../worklog.md):
 - The `c12eb50` rebuild entry records controller checks on a database copy, all three terminal-demo sides, 12 frontend tests, a build and browser checks at 1440 by 900 and 375 by 812. These covered Black-side Learning, review mistakes/Again, re-learning, saved-lesson resume, drag interaction and theme changes, with no observed console errors or horizontal overflow.
 - The `5d6b81c` merge entry records `npm ci` with zero reported vulnerabilities, 12 tests and a successful build on Node.js 24.13.0. Backend, ML, documentation and browser checks were not rerun for the merge.
 
-`npm test` currently selects three files with 12 pure helper/sample tests. The older variation tests exercise `lib/variations.ts`; the current lesson uses `closestLines` in `lib/catalog.ts`. That suite alone does not verify the HTTP interface, browser persistence or integrated review behavior.
+`npm test` selects the ten files that `frontend/package.json` lists, with 52 helper and sample tests (counted in the source on 2026-12-23, not run). The older variation tests exercise `lib/variations.ts`; the current lesson uses `closestLines` in `lib/catalog.ts`. That suite alone does not verify the HTTP interface, browser persistence or integrated review behavior.
 
 ## Human overview and figure sources
 

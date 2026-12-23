@@ -3,8 +3,8 @@
 The scripts, cached masters counts and outputs behind the numbers in the
 [catalog rebuild proposal](../../../../open/catalog-rebuild.md). They read the
 seed catalog without changing it and write only into this folder. This is
-analysis evidence for a proposal, not the catalog import tool; that tool is
-proposed in the same record and not built.
+analysis evidence for a proposal, not the catalog import tool; that tool was
+built on 2026-12-08 ([catalog rebuild, section 6](../../../../open/catalog-rebuild.md#6-the-import-tool)).
 
 ## Files
 

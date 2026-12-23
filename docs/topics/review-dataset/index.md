@@ -47,7 +47,7 @@ math = true
 <div><dt>num_moves</dt><dd>5</dd></div>
 <div><dt>blunders</dt><dd>1</dd></div>
 <div><dt>retrievability</dt><dd>0.956149</dd></div>
-<div><dt>p_pass</dt><dd>0.982403</dd></div>
+<div><dt>p_pass</dt><dd>0.890776</dd></div>
 <div><dt>stability (days)</dt><dd>8.0 → 12.715509</dd></div>
 <div><dt>reps</dt><dd>3 → 4</dd></div>
 </dl>
@@ -61,7 +61,7 @@ math = true
 
 <p class="bs-lead">Every simulated review writes one row of seven fields that a real app could also record, and one row of hidden memory state, known only to the simulator, at the same position in a second file.</p>
 
-For example, one review of a 5-move opening line with one mistake writes the observable row `synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8`. In the hidden file, the same review records the two chances the simulator used to produce it: the per-move recall 0.956149 and the pass chance 0.982403. The [worked example](#schema-example) below explains each field.
+For example, one review of a 5-move opening line with one mistake writes the observable row `synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8`. In the hidden file, the same review records the two chances the simulator used to produce it: the per-move recall 0.956149 and the pass chance 0.890776. The [worked example](#schema-example) below explains each field.
 
 A synthetic player is a simulated person with its own speed and memory ([Synthetic players](synthetic-clients.html)). When it reviews a line, it plays the line's moves from memory. Each move has a first attempt, and a wrong first attempt is taken back and retried. When the review ends, the simulator writes two rows at once. [Figure 1](#fig-destinations) shows where each part of the review is kept, in the simulator and in the app a real player uses.
 
@@ -89,7 +89,7 @@ A synthetic player is a simulated person with its own speed and memory ([Synthet
 
 ```text
 sessions.csv      synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8
-ground_truth.csv  line_id 2565, num_moves 5, blunders 1, retrievability 0.956149, p_pass 0.982403,
+ground_truth.csv  line_id 2565, num_moves 5, blunders 1, retrievability 0.956149, p_pass 0.890776,
                   stability 8.0 -> 12.715509 days, reps 3 -> 4
 ```
 
@@ -206,8 +206,8 @@ The generator takes a configuration (how many players of each kind, how many day
 </div>
 <ol class="rd-time">
 <li><span class="rd-lab">2026-11-13 and 2026-11-14</span><b>Earlier rule</b>datasets of the first two training experiments</li>
-<li class="is-new"><span class="rd-lab">2026-11-16</span><b>Decided rule implemented</b>in the simulator and the app</li>
-<li class="is-new"><span class="rd-lab">2026-11-16 move-recall experiment</span><b>Decided rule</b>its nine datasets</li>
+<li class="is-new"><span class="rd-lab">2026-11-16</span><b>First version of the decided rule</b>in the simulator and the app; its mistake limits changed on 2026-12-09</li>
+<li class="is-new"><span class="rd-lab">2026-11-16 move-recall experiment</span><b>First version</b>its nine datasets</li>
 </ol>
 </div></div>
 <p class="slide-scope">Synthetic datasets only; none is tracked in Git · an earlier-rule dataset has to be generated again to carry decided-rule grades</p>
@@ -215,7 +215,7 @@ The generator takes a configuration (how many players of each kind, how many day
 
 ## The export carries each review's grade, but not the inputs to recompute it
 
-<p class="bs-lead">Each row keeps its grade, but no generated file keeps the per-move times that the decided grading rule of 2026-11-16 needs, so a dataset graded by the earlier rule cannot be regraded and has to be generated again.</p>
+<p class="bs-lead">Each row keeps its grade, but no generated file keeps the per-move times that the decided grading rule (2026-11-16, revised 2026-12-09) needs, so a dataset graded by the earlier rule cannot be regraded and has to be generated again.</p>
 
 The simulator computes the grade in a row from the move events while the review is played. The decided rule, explained on [Grading a review](session-grading.html), needs three inputs: the line's move count, the number of moves wrong on the first attempt, and the first-attempt time of each *timed* move. A timed move is a move right on its first try, other than the line's first move. [Table 1](#tab-inputs) shows which generated file holds each input.
 

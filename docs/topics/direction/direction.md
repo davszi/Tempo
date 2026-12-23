@@ -27,7 +27,7 @@ This record and the page add none.
 | Part | State | Source |
 |---|---|---|
 | App | React app over a Python API: catalog, Learning, Repeating, repertoire, a 30-day review schedule, accounts. Hosting image not yet built on Render | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
-| Catalog | 2,262 lines in 101 families since 2026-12-23; 1,466 are learnable lines, the rest headings (from the rebuild of 2026-12-07 until then: 1,962 lines in 72 families, 1,243 learnable; before the rebuild: 2,719 lines in 82 families, 1,889 learnable) | [Opening catalog record](../catalog-data/catalog-data.md) |
+| Catalog | 2,262 lines in 101 families since 2026-12-23; 1,466 are learnable lines, the rest headings (from the rebuild of 2026-12-08 until then: 1,962 lines in 72 families, 1,243 learnable; before the rebuild: 2,719 lines in 82 families, 1,889 learnable) | [Opening catalog record](../catalog-data/catalog-data.md) |
 | Grading rule | Decided 2026-11-16; implemented in the app and the simulator in `52e9535`; revised on 2026-12-09 to Repeating without hints (one unaided retry per move, mistake limits 1 and 2), implemented in the app, backend and simulator the same day | [Session grading record, section 1](../session-grading/session-grading.md#1-scope-and-status) |
 | Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation, and in the app's scheduler and display since 2026-12-07 | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
 | First review on the next day | Implemented in the app on 2026-11-17 (due at 04:00 on the player's next local day); simulator and training deferred by the owner | [First review timing](../../open/first-review-timing.md) |
@@ -112,9 +112,9 @@ contract to permit chosen-line reviews (its first version also allowed a hint), 
 graded review telemetry; or keep strict planner-selected Repeating and design
 a separate optional guided practice flow, deciding whether its telemetry
 updates the schedule. Its recommendation: restore the settled contract unless
-the owner chooses otherwise. Since 2026-11-17 a chosen-line review of a line
-that has not had its first review is refused and sent to practice without
-hints. A chosen-line review opens an ordinary `repeating` session, so its
+the owner chooses otherwise. From 2026-11-17 to 2026-11-27 a chosen-line review
+of a line that had not had its first review was refused and sent to practice
+without hints; since `e457481` it is allowed and graded. A chosen-line review opens an ordinary `repeating` session, so its
 completion is graded and updates the schedule like a planner-chosen review
 (`start_review_line` and `submit_move` in `backend/practice_controller.py`,
 read on 2026-11-25). The backlog's request for direct review access is in the
@@ -142,9 +142,10 @@ books call them Black's defences) and Benko Gambit Declined. Owner:
   ([review dataset record](../review-dataset/record.md#2-review-session-dataset-schema)).
 - "Days until forgetting" wording: time until scheduled review, or a
   curve-derived threshold ([product backlog 1](../../open/product-backlog.md#1-days-until-forgetting)).
-- The kit's step-back review across the three finished experiments is due,
-  pending the owner's go-ahead
-  ([move-recall experiment, Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next)).
+- No longer open: the kit's step-back review across the three finished
+  experiments ran on 2026-11-26
+  ([capability map](../../CAPABILITY_MAP.md#seen-but-not-built);
+  [move-recall experiment, Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next)).
 
 ### 3.3 Evidence still missing
 
@@ -155,13 +156,14 @@ validation plan, of which only part of (1) has run, on simulated players:
 pass rate for short, medium and long lines; (2) set `T_EASY_MS` above the move
 floor from the fastest first-try correct moves; (3) move `T_SLOW_MS` and
 `T_VERY_SLOW_MS` to where the next review's failure rate rises; (4) compare
-mouse and touch players. The simulator cannot set the constants. Owner:
+mouse and touch players; (5) measure how often a retry is right, against the
+assumed `r₂` = 0.5. The simulator cannot set the constants. Owner:
 [session grading, sections 6.5 and 9](../session-grading/session-grading.md#9-validation-plan).
 
 **Realism of the synthetic players.** The synthetic model's realism for human
 players has not been validated; Stage 2 human calibration is future work.
-The simulator differs from the app in first review, line sampling and retry
-cap; the effect on transfer has not been measured. Owner:
+The simulator differs from the app in first review and line sampling;
+the effect on transfer has not been measured. Owner:
 [synthetic players record](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification);
 [review dataset, Stage 2](../review-dataset/record.md#4-stage-2-human-calibration-pipeline).
 
@@ -213,8 +215,10 @@ writing a network's weights. It is not the learned estimation above. Owner:
 
 Routed in `OPEN.md` but documentation or operations housekeeping rather than
 product or model direction: the formula-check policy, interrupted lesson
-acceptance, the architecture drawing source and the kit 5.5.1 choices. The
-page links `OPEN.md` for them.
+acceptance and the architecture drawing source. The
+page links `OPEN.md` for them. The kit 5.5.1 choices are no longer routed
+there: they were adopted on 2026-11-26, and the
+[project context](../../PROJECT_CONTEXT.md#kit-551-optional-choices) owns them.
 
 ## 4. What blocks each direction
 
@@ -233,7 +237,7 @@ page links `OPEN.md` for them.
 
 Historical: this section describes the scheduler before 2026-12-07, with the
 mistake limits of 2026-11-16 and the catalog before its rebuild on
-2026-12-07. It is not recomputed; under the rule of 2026-12-09 every length
+2026-12-08. It is not recomputed; under the rule of 2026-12-09 every length
 would be due at a pass chance below 0.9
 ([move recall record, section 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance)).
 The page reads the table below; `build_page.py` no longer reruns the script.
@@ -306,7 +310,7 @@ site refactor merged every page (`8000715`):
 |---|---|
 | 0.9 target; `R*(M)`; 0.729 and 0.956 | [Move recall 3.3](../move-recall/move-recall.md#33-the-scheduler-targets-a-09-pass-chance) |
 | Pass chance by length, 0.966; learnable lines by length; 722 of 1,889 (38.2%); 1,010 of 2,719 (37.1%) | Section 5 of this record |
-| 2,719 lines, 82 families, 1,889 learnable leaves (before 2026-12-07) | Section 5 of this record |
+| 2,719 lines, 82 families, 1,889 learnable leaves (before 2026-12-08) | Section 5 of this record |
 | 80–81% and 33–34% of the gap | [Move recall 8](../move-recall/move-recall.md#8-results-2026-11-16) |
 | 04:00; 1, 2 and 15 days; three minutes | [First review timing](../../open/first-review-timing.md); [synthetic players 8](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification) |
 | Four hints, fifth mistake (until 2026-12-09); one retry | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior); [session grading 4.1](../session-grading/session-grading.md#41-review-behaviour) |

@@ -653,6 +653,6 @@ Merging leaves 27 lines, and <a href="#sc-after">Figure 26</a> shows the 25 that
 <figcaption><strong>Figure 27.</strong> The owner&#x27;s decisions on the rebuild, in short. The owner&#x27;s words, the reasons and the known weakness of each are in the <a href="catalog-rebuild-proposal.html#7-decisions">rebuild record, section 7</a>.</figcaption>
 </figure>
 
-<a href="#decision-board">Figure 27</a> puts the tool and its open part first, then the decisions that shaped the rules.
+<a href="#decision-board">Figure 27</a> puts the import tool and the later merge first, then the decisions that shaped the rules.
 
 </section>

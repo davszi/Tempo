@@ -112,7 +112,7 @@ Code is the last step of each direction, never the first. The per-move scheduler
 
 **No order, no dates.** None of the owning records ranks these directions or gives a date. The move-recall experiment names the weights decision and the per-length scheduler as its next step, without ranking them against the rest ([its record](study-move-recall-record.html#next)); the scheduler has since landed.
 
-**Not on this page.** The [open-work list](docs.open.open.md.html) also routes app acceptance checks for interrupted lessons and documentation housekeeping: the formula-check policy, the architecture drawing source and the documentation kit's upgrade choices. They are not product or model directions.
+**Not on this page.** The [open-work list](docs.open.open.md.html) also routes app acceptance checks for interrupted lessons and documentation housekeeping: the formula-check policy and the architecture drawing source. They are not product or model directions.
 
 </section>
 
@@ -126,21 +126,21 @@ Code is the last step of each direction, never the first. The per-move scheduler
 <div class="dr-side">
 <b class="dr-big">722 of 1,889</b>
 <p>learnable lines have a length that the earlier scheduler let fall below a 0.9 pass chance before the line was due</p>
-<p class="dr-fix"><span>Since 2026-12-07</span>Each review is scheduled at the per-move target of its length, due when the pass chance reaches 0.9; the team still picks the weights</p>
+<p class="dr-fix"><span>Since 2026-12-07</span>Each review is scheduled at the per-move target of its length, due when the pass chance reaches 0.9; since 2026-12-12 with weights refitted under the current rule</p>
 </div>
 </div>
 <p class="slide-scope">Design arithmetic from the decided model (independent moves), not a measurement · ignores rounding to whole days · stored due dates change at each line's next review · nothing measured on people</p>
 <!-- /slide -->
 
-## The app now schedules and shows the pass chance the decided model uses; the weights remain
+## The app now schedules and shows the pass chance the decided model uses, with weights fitted for it
 
-<p class="bs-lead">Since 2026-12-07 the app makes a line due when its pass chance, not its per-move recall, falls to 0.9, and shows that pass chance, so the per-move weights it loads, its scheduler and its display match; the team's choice of weights is the missing piece.</p>
+<p class="bs-lead">Since 2026-12-07 the app makes a line due when its pass chance, not its per-move recall, falls to 0.9, and shows that pass chance, so the per-move weights it loads, its scheduler and its display match. Since 2026-12-12 it loads the refit made under the current grading rule, which the team chose on evidence from simulated players only.</p>
 
 ### Per-move scheduler with the shipped weights {#scheduler}
 
 In the decided model FSRS predicts $R$, the chance of getting one move right. A line of $M$ moves passes when it has at most $L(M)$ mistakes and each missed move is put right on its one retry, so its pass chance $p_\text{pass}(R, M)$ follows from $R$ and the length ([from one move to a line](move-recall.html)). A line is due when that pass chance falls to 0.9. Weights fitted this way and this scheduler are meant to ship together.
 
-From commit `fd3fe89` to 2026-12-12 the web and terminal demos loaded the per-move A1c-pass fit of the move-recall experiment as `backend/fitted_global.csv`. Since 2026-12-12 they load the per-move refit of the 2026-12-09 experiment, attempt 1, fitted under the current rule; a check found the file's 21 values equal to that run's output. Until 2026-12-07 the scheduler made a line due when $R$ itself fell to 0.9. [Figure 2](#fig-pass-at-due) shows what that meant: at the moment a line became due, its pass chance was $p_\text{pass}(0.9, M)$, which swings with the length. A 3-move line allows no mistake, so it waited until $0.9^3 = 0.729$. A 14-move line allows three mistakes and was due at 0.956, earlier than needed. Lengths 3, 6, 7 and 12 fell below 0.9 before they were due; they hold 722 of the 1,889 learnable lines (38.2%), the lines no other catalog line extends and the only ones a player can learn and review. The highest value was 0.966 at 13 moves. These numbers use the mistake limits of 2026-11-16 and the catalog before its rebuild on 2026-12-07; they describe the scheduler as it was, and are not recomputed.
+From commit `fd3fe89` to 2026-12-12 the web and terminal demos loaded the per-move A1c-pass fit of the move-recall experiment as `backend/fitted_global.csv`. Since 2026-12-12 they load the per-move refit of the 2026-12-09 experiment, attempt 1, fitted under the current rule; a check found the file's 21 values equal to that run's output. Until 2026-12-07 the scheduler made a line due when $R$ itself fell to 0.9. [Figure 2](#fig-pass-at-due) shows what that meant: at the moment a line became due, its pass chance was $p_\text{pass}(0.9, M)$, which swings with the length. A 3-move line allows no mistake, so it waited until $0.9^3 = 0.729$. A 14-move line allows three mistakes and was due at 0.956, earlier than needed. Lengths 3, 6, 7 and 12 fell below 0.9 before they were due; they hold 722 of the 1,889 learnable lines (38.2%), the lines no other catalog line extends and the only ones a player can learn and review. The highest value was 0.966 at 13 moves. These numbers use the mistake limits of 2026-11-16 and the catalog before its rebuild on 2026-12-08; they describe the scheduler as it was, and are not recomputed.
 
 Since 2026-12-07 each review passes its number of player moves $M$ to the scheduler: White counts the odd plies of the line, Black the even plies and Both every ply, for the side chosen in that review. The review is scheduled with a copy of the scheduler whose target is $R^*(M)$, the recall of one move at which a line of $M$ moves passes with a chance of 0.9, so every length becomes due at the dashed line of Figure 2. Stability and difficulty are unchanged; only the due date moves. Due dates already stored are not recomputed, so a line reaches its own target at its next review ([move recall record, section 6.1](move-recall-record.html#61-per-line-scheduling-in-the-app-2026-12-07)).
 
@@ -221,7 +221,7 @@ The app and the simulator now start a line's memory in different ways, as [Figur
 
 ### The player's choice of line in Repeating {#repeating}
 
-The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player gets one retry without help ([Learning and Repeating](learning-and-repeating.html)). The app departs from it once; until 2026-12-09 it departed twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And until 2026-12-09, after each mistake in Repeating the app showed the expected move as an arrow, up to four times; since then it shows none, as the owner decided. One guard exists since 2026-11-17: a line that has not had its first review cannot be reviewed early and goes to practice without hints instead.
+The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player gets one retry without help ([Learning and Repeating](learning-and-repeating.html)). The app departs from it once; until 2026-12-09 it departed twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And until 2026-12-09, after each mistake in Repeating the app showed the expected move as an arrow, up to four times; since then it shows none, as the owner decided. This includes a line that has not had its first review yet; from 2026-11-17 to 2026-11-27 such a line went to practice without hints instead.
 
 The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-options).
 
@@ -262,7 +262,6 @@ Their owners record these as open; none blocks a direction above on its own.
 - **Grading inputs in the session export:** adding line length, mistakes and mean time is recommended, not decided ([session grading 6.3](session-grading-record.html#63-exported-inputs)).
 - **Catalog identity of human training rows:** a versioned export with the line's id, or a separate identity map ([what the simulator records](review-dataset.html), [record section 2](review-dataset-record.html#2-review-session-dataset-schema)).
 - **"Days until forgetting" wording:** time until the scheduled review, or a threshold from the forgetting curve ([product backlog 1](docs.open.product-backlog.md.html#1-days-until-forgetting)).
-- **A step-back review across the three finished experiments:** due under the documentation kit's rules, pending the owner's go-ahead ([move-recall study, Next](study-move-recall-record.html#next)).
 
 </section>
 
@@ -290,7 +289,7 @@ All fitted numbers on this site come from simulated players ([synthetic players]
 
 ### The grading time bands {#time-bands}
 
-The time boundaries of the [grading rule](session-grading.html) are starting values taken from published orders of magnitude, not calibrated on people. The validation plan has four steps, of which only part of the first has run, on simulated players: check in simulation that the predicted pass chance matches the observed pass rate for short, medium and long lines; set the Easy boundary above the fastest first-try correct moves people make; move the Slow and Very slow boundaries to where the next review's failure rate clearly rises; and compare mouse and touch players. The simulator cannot set the boundaries, because its move times come from modelled players. Owner: [session grading 9](session-grading-record.html#9-validation-plan).
+The time boundaries of the [grading rule](session-grading.html) are starting values taken from published orders of magnitude, not calibrated on people. The validation plan has five steps, of which only part of the first has run, on simulated players: check in simulation that the predicted pass chance matches the observed pass rate for short, medium and long lines; set the Easy boundary above the fastest first-try correct moves people make; move the Slow and Very slow boundaries to where the next review's failure rate clearly rises; compare mouse and touch players; and measure how often a retry is right, which the rule assumes to be half the time. The simulator cannot set the boundaries, because its move times come from modelled players. Owner: [session grading 9](session-grading-record.html#9-validation-plan).
 
 ### Whether mistakes in a line are independent {#binomial}
 
@@ -298,7 +297,7 @@ The pass chance treats the moves of a line as independent draws. Once the app's 
 
 ### How human the simulated players are {#realism}
 
-The synthetic players' realism has not been validated; calibrating their traits on human logs is the planned second stage ([what the simulator records](review-dataset.html)). The simulator also differs from the app: its first review, how it samples lines and its cap on retries. Their effect on how well results transfer to the app has not been measured. Owner: [synthetic players, section 8](synthetic-clients-record.html#8-simulator-app-and-accepted-specification).
+The synthetic players' realism has not been validated; calibrating their traits on human logs is the planned second stage ([what the simulator records](review-dataset.html)). The simulator also differs from the app: its first review and how it samples lines. Their effect on how well results transfer to the app has not been measured. Owner: [synthetic players, section 8](synthetic-clients-record.html#8-simulator-app-and-accepted-specification).
 
 ### Move recall against whole-line recall {#mismatch}
 

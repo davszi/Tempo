@@ -210,7 +210,8 @@ collection policy and producer differences. The [FSRS training record](../fsrs-t
 owns fitting, evaluation and historical results.
 
 - Every repertoire move has an independent first-attempt recall draw with
-  the same line-level R. A review passes with at most L(M) mistakes, so its
+  the same line-level R. A review passes with at most L(M) mistakes,
+  each put right on its one retry, so its
   chance is `p_pass(R, M)` (`ml/tempo_ml/pass_chance.py`), where M is the
   number of the player's moves. Hidden stability and familiarity remain per
   line, not separate states for each move.
@@ -219,22 +220,14 @@ owns fitting, evaluation and historical results.
   stability. The generator adds an unassisted test after the guided session
   duration plus three minutes. These are package policy additions to the
   formulas above, not evidence about human learning.
-- `recall.py`, `play_move`, caps attempts at five by default. If the final
-  draw fails, no successful final attempt is represented; the move/session
-  nevertheless advances and hidden memory updates. The client docstring
-  assumes the move is found on that last attempt, but the implementation
-  does not force that outcome. Whether to force success, keep retrying or
-  represent incomplete sessions remains an unresolved implementation choice;
-  the cap is not part of the accepted demo specification.
-  **Decision needed:** what does exhausting the retry cap mean? Options are
-  to force the final attempt to succeed, continue until a correct draw, or
-  represent an incomplete session. **Provisional recommendation:** represent
-  incomplete sessions explicitly, preserving the bounded attempt count and
-  observed failures rather than claiming an unobserved success. This needs
-  an agreed completion field and rules for grading and memory updates;
-  changing those behaviors, the telemetry schema and affected datasets waits
-  for that decision. Existing experiment outputs retain their original
-  retry semantics.
+- `recall.py`, `play_move`, allows one retry after a wrong move, as the app
+  does (`ATTEMPTS_PER_MOVE` = 2, since 2026-12-09). A wrong retry ends the
+  review as Again, so no move is left without an outcome
+  ([session grading record, section 4.1](../session-grading/session-grading.md#41-review-behaviour)).
+  Until then attempts were capped at five: if the last draw failed, the
+  session still went on without a successful attempt. What exhausting that cap
+  should mean was an open question; the retry rule of 2026-12-09 settled it.
+  Experiment outputs from before then retain their original retry semantics.
 - The current CSV omits individual move events; `total_time_ms` includes
   all attempted moves, including retries. Accuracy counts only first attempts.
   The grade uses each move's first-attempt time (`grading.calculate_session_grade`).
@@ -309,7 +302,7 @@ one of the package experiment datasets or as a validated human calibration.
 ## 7. Offline simulator and hidden memory
 
 Code: `ml/tempo_ml/`; setup: [ML development](../../development/ml.md).
-Since 2026-11-16 FSRS memory is the only hidden memory
+Since 2026-11-17 FSRS memory is the only hidden memory
 ([move recall record, section 3.1](../move-recall/move-recall.md#31-fsrs-memory-is-the-only-hidden-memory-model)):
 
 | Implementation | Initial state and updates |
@@ -318,7 +311,7 @@ Since 2026-11-16 FSRS memory is the only hidden memory
 
 The multiplicative model (`memory/multiplicative.py`, `MultiplicativeStability`;
 first exposure S = 1 day, clean session S × (1 + 1.5·exp(2(1−R))), lapse
-min(previous S, max(1 day, S × 0.3))) was removed on 2026-11-16 and is
+min(previous S, max(1 day, S × 0.3))) was removed in `54446db` on 2026-11-17 (decided 2026-11-16) and is
 retrievable at commit `b854419`. It remains the hidden memory of the
 historical 2026-11-13 experiment; the two subsections below describe it for
 reading that experiment.
@@ -346,7 +339,7 @@ populations.
 
 ### How the two updates differ
 
-Historical: the multiplicative model was removed on 2026-11-16.
+Historical: the multiplicative model was removed on 2026-11-17 (decided 2026-11-16).
 
 Until 2026-11-16, with the earlier grading rule, everything except the
 stability update was shared: the recall curve and per-move draws
@@ -374,7 +367,7 @@ catalog grouping also differed.
 
 ### Worked example: one review under both rules
 
-Historical: the multiplicative model was removed on 2026-11-16, and the
+Historical: the multiplicative model was removed on 2026-11-17 (decided 2026-11-16), and the
 pass chance R^6 below is the earlier no-mistake rule.
 
 Computed on 2026-11-16 with the package's own update functions
@@ -428,10 +421,13 @@ initializes a due card without grading or initializing stability; the first
 Repeating session does that (`backend/ml_controller.py`,
 `initialize_progress`, `complete_review`). The package samples eligible
 catalog lines with unique names within a repertoire; the app admits only
-lines no other catalog line extends. The package caps attempts at five;
-the app supports retries and explicitly stopped reviews. These implemented
+lines no other catalog line extends. Since 2026-12-09 both
+allow one retry per move; the app also supports explicitly stopped reviews. These implemented
 differences do not amend the accepted product requirements. Their effect on
-transfer to human app practice has not been measured.
+transfer to human app practice has not been measured. "Lines no other
+catalog line extends" describes the catalog before 2026-12-08: since then the
+stored `learnable` flag decides, 16 learnable lines have lines below them, and
+since 2026-12-09 the package reads only learnable lines too.
 
 Hidden FSRS memory is not an exact unmodified FSRS process: its stability
 update has a lapse floor and the whole session's grade, while the chance
@@ -453,8 +449,8 @@ orders by `line_id`, and derives side-specific move counts as
 `(plies + 1) // 2` and `plies // 2`. A line must have the player's family
 side and the configured minimum move count. When `opening_lines` has the
 `learnable` column, as the rebuilt catalog has since 2026-12-08, only rows
-with `learnable = 1` are read, so the 719 heading rows the app never
-schedules are skipped; a catalog without the column is read in full.
+with `learnable = 1` are read, so the heading rows the app never schedules
+(796 since 2026-12-23, 719 before) are skipped; a catalog without the column is read in full.
 [Catalog & data](../catalog-data/catalog-data.md) owns tables,
 catalog provenance and app learnability.
 
@@ -462,7 +458,7 @@ The two configuration files `ml/configs/fsrs-memory.json` and
 `ml/configs/fsrs-memory-holdout.json` set the following values, which are
 synthetic settings, not measured human traits. They repeat the
 `GenerationConfig` defaults (`simulator/practice.py`, lines 29–50) except
-the hold-out seed and size. Until 2026-11-16 two further files configured the
+the hold-out seed and size. Until 2026-11-17 two further files configured the
 multiplicative memory; `54446db` removed them.
 
 | Setting | Main / hold-out value |
@@ -588,8 +584,8 @@ corrected the configuration list of section 9, which still named the removed
 multiplicative configs.
 
 Verified implementation facts come from source inspection. Tests were read,
-not executed. They bound attempt counts without proving the final attempt
-successful, so the retry discrepancy remains. No generation, training,
+not executed. At that time they bounded attempt counts without proving the final
+attempt successful; the retry rule of 2026-12-09 removed that discrepancy. No generation, training,
 benchmark, app session or human experiment was run. Historical numeric and
 byte-identity results retain their original evidence scope.
 

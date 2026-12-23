@@ -64,14 +64,14 @@ records. The freeze below applied before that request.
 
 | Order | Page | Source | State |
 |---|---|---|---|
-| 1 | How does Learning mode work? | `docs/topics/learning-why/index.md` | To rewrite from its record (freeze superseded 2026-12-09) |
-| 2 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | To rewrite from its record |
-| 3 | Your repertoire | `docs/topics/learning-repertoire/index.md` | To rewrite from its record |
-| 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | To rewrite from its record |
+| 1 | How does Learning mode work? | `docs/topics/learning-why/index.md` | Rewritten from its record on 2026-12-14 (`c81b4ed`) |
+| 2 | An opening is a tree | `docs/topics/learning-opening-tree/index.md` | Rewritten from its record on 2026-12-14 (`c81b4ed`) |
+| 3 | Your repertoire | `docs/topics/learning-repertoire/index.md` | Rewritten from its record on 2026-12-14 (`c81b4ed`) |
+| 4 | Batching (slug `learning-redesign`) | `docs/topics/learning-redesign/index.md` | Rewritten from its record on 2026-12-14 (`c81b4ed`) |
 | 5 | How popularity is measured | Merged into `docs/topics/learning-redesign/index.md#popularity` (record kept at `docs/topics/learning-popularity/learning-popularity.md`) | Merged on 2026-12-16 |
-| 6 | Studying a batch | `docs/topics/learning-study/index.md` | To rewrite from its record |
-| 7 | When you can start more | `docs/topics/learning-more/index.md` | To rewrite from its record |
-| – | Repeating: proposed redesign | `docs/topics/repeating-redesign/index.md` | Older single page; to be replaced by a Repeating group |
+| 6 | Studying a batch | `docs/topics/learning-study/index.md` | Rewritten from its record on 2026-12-14 (`c81b4ed`) |
+| 7 | When you can start more | `docs/topics/learning-more/index.md` | Rewritten from its record on 2026-12-14 (`c81b4ed`) |
+| – | Repeating: proposed redesign | `docs/topics/repeating-redesign/index.md` | Replaced on 2026-12-14 (`8934ba2`) by a Repeating group: this page is its overview, with four more pages |
 
 The slug of "Batching" stays `learning-redesign` so that older links still work.
 

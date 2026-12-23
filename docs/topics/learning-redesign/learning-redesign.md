@@ -204,6 +204,7 @@ every order the player can change the batch within the rules.
 | 2026-12-07 | Bogdan (owner) | "keep it a warning" | The size is a recommendation with a warning | Bigger batches can bring more reviews than a player keeps up with |
 | 2026-12-07 | Bogdan (owner) | "start with the main line and basic depth first search, to keep it simple for now, leave the popularity version as an option for the user" | Default order depth first; popularity an option | The default may teach a rare branch before a common one |
 | 2026-12-07 | Bogdan (owner) | (agreed in chat) | Next batch prepared only on request; tree of the Show lines view is the screen (R9, R10) | Large openings not designed (section 11) |
+| 2026-12-16 | Bogdan (owner) | (direction recorded in the [worklog](../../worklog.md)) | Sibling branches in the default walk follow catalog order, lowest `line_id` first; this reverses "Most-played first" of 2026-12-09 | The default may teach a rare branch before a common one |
 | 2026-12-10 | the project member (Git author Priyaaaanshu) | "Own line" | A learned joining branch is reviewed in Repeating as its own short line, the moves up to the join | One more short line in daily reviews |
 | 2026-12-09 | the project member (Git author Priyaaaanshu) | "Teach the joining branch" | An opponent move that reaches a known or batched board by another move order is taught as a short joining branch: only the new own moves up to the join count | The team must build branches that are not catalog lines; W2's batch builder needs board matching |
 | 2026-12-09 | Priyaaaanshu (team member) | "Book, then masters" | Main-line rule of section 5 | References are Wikipedia and Lichess opening names, not MCO, NCO or ECO themselves; the book line can differ from what is played most today (Caro-Kann: book Classical, Advance most played); a book line can run past the catalog (Alekhine) |
@@ -212,7 +213,7 @@ every order the player can change the batch within the rules.
 
 Kept in the [plan, section 5](../../open/learning-repeating-redesign.md#5-not-agreed-yet):
 filling a batch (stop at the next candidate that goes over, or skip to a
-smaller one); what "catalog order" is for sibling branches; which catalog
+smaller one); which catalog
 line's own move the walk suggests when several pass through a candidate
 (section 6); how a joining branch is shown on the tree and in reviews; how an
 opening

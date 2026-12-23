@@ -27,7 +27,7 @@ This plan holds the implementation work for a redesign of Learning and
 Repeating. The design was agreed in a chat discussion on 2026-11-30 between
 Bogdan and an agent. Bogdan chose its status in his words: "Proposal pending
 team confirmation". The Learning part was confirmed on 2026-12-09 (status
-above); the Repeating part is not an accepted requirement yet. Until the work
+above) and the Repeating part on 2026-12-14. Until the work
 lands, the settled rules in
 [project context, sections 4 and 9](../PROJECT_CONTEXT.md#4-the-two-modes)
 and the current behaviour in the
@@ -204,7 +204,7 @@ agreed design goes back to the person; it is not built on the way.
 | W1 | Data team | For the popularity option of R8 only: a table of game counts for every position of the catalog tree, matched by move sequence over all ratings, and the share of each move at its position | The new count table and its build script; the catalog record's section on it | Catalog in `backend/tempo_demo.sqlite`; a Lichess game source, with its identity recorded | Counts exist for every catalog position; source, date range, speeds counted and minimum-count rule are recorded in the [Catalog & Data record](../topics/catalog-data/catalog-data.md) |
 | W2 | Backend | Batch builder (R2–R9), study-session state and suggestion warnings (R11–R17), pass chance per line (R26), Repeating changes (R18–R23), the family side as input (R25), HTTP endpoints | `backend/practice_controller.py`, `backend/store.py`, `backend/web.py`, `backend/ml_controller.py`, scheduling parts of `backend/ml_engine.py`; `backend/tests/` | W1 (shares); W4 (grading of part-way lines) | Unit tests cover R2–R5, R8 in both orders (the option on a fixed share table), R11 warnings, R14 with pauses, R20–R23; `player_lines` keeps its key (R25); the HTTP contract is recorded in the App & Practice record |
 | W3 | Frontend | Graph view and batch adjustment (R10), study-session screens with stepping back in the show step (R12–R15), pass chance per line in the repertoire (R26), Repeating without hints and with corrections (R21–R22), opening suggestion (R19) | `frontend/src/components/` pages for Learning, lessons, review and repertoire; `frontend/src/lib/` | W2 endpoints | Browser checks at wide and phone widths of the graph, a full study cycle and a review with corrections; `npm test` and `npm run build` pass |
-| W4 | Grading | Grading for lines that start part-way (R20) and the mistake limit that ends a review | Grading functions in `backend/ml_engine.py` and `ml/tempo_ml/simulator/grading.py`; the [Session Grading record](../topics/session-grading/session-grading.md) | R20 | The rule is decided by the team, written in the Session Grading record, and implemented in the app and the simulator with test vectors. **Started ahead of the team's confirmation** by the owner on 2026-12-09 ("go ahead, start with step 1"): the rule is accepted in [section 11](../topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented), not implemented when started; the backend's grading and pass chance and the simulator's landed on 2026-12-09 with `TARGET_PASS` kept at 0.9, and the review flow and the Repeating screen (R21, R22) the same day; part-way lines wait for the review sessions of W2, and retraining is excluded |
+| W4 | Grading | Grading for lines that start part-way (R20) and the mistake limit that ends a review | Grading functions in `backend/ml_engine.py` and `ml/tempo_ml/simulator/grading.py`; the [Session Grading record](../topics/session-grading/session-grading.md) | R20 | The rule is decided by the team, written in the Session Grading record, and implemented in the app and the simulator with test vectors. **Started ahead of the team's confirmation** by the owner on 2026-12-09 ("go ahead, start with step 1"): the rule is accepted in [section 11](../topics/session-grading/session-grading.md#11-accepted-revision-repeating-without-hints-2026-12-09-not-implemented), not implemented when started; the backend's grading and pass chance and the simulator's landed on 2026-12-09 with `TARGET_PASS` kept at 0.9, and the review flow and the Repeating screen (R21, R22) the same day; part-way lines are built in the app since 2026-12-15 (`9fae912`), not in the simulator, and retraining is excluded |
 | W5 | Simulator | Daily review load for different caps (R5) and the study schedule (R14), on synthetic players | An experiment under `ml/experiments/` | R5, R12–R14, R17 | An experiment record states the review load per cap with its scope; the team chooses `BATCH_CAP` |
 | W6 | ML | Whether study results should set a line's starting stability and difficulty instead of its first review (option 3, against R17) | An investigation under `ml/experiments/` | R16 data, from simulated players first | A verdict recorded with its scope; R17 changes only if the team accepts it |
 | W7 | Documentation | Records and pages in step with what lands | Records named in section 1 and the seven Learning topic records (`docs/topics/learning-*/learning-*.md`); the Learning pages; the Repeating proposal page, until it becomes a topic page | Each landing | Every landing updates its record, the page that explains it and the worklog, as the kit's [record-first rule](../../.docs-kit/rules/documentation.md#record-first-page-on-request) requires |
@@ -234,10 +234,10 @@ The settings and their starting values (`BATCH_CAP`,
 - R10 for openings with hundreds of lines: how the tree stays readable (for
   example by collapsing branches and zooming into one); not designed yet.
 - W1: whether bullet games are left out of the counts (suggested, not decided).
-- Sibling order in the default walk (R8): decided 2026-12-09, "Most-played
-  first" ([Batching, section 6](../topics/learning-redesign/learning-redesign.md#6-batch-order-default-depth-first));
-  still open: what "catalog order" is where no masters count exists, for
-  example `line_id` order.
+- Sibling order in the default walk (R8): settled. The owner reversed the
+  2026-12-09 choice "Most-played first" on 2026-12-16; siblings now follow
+  catalog order, the lowest `line_id` first
+  ([Batching, section 6](../topics/learning-redesign/learning-redesign.md#6-batch-order-default-depth-first)).
 - Boards (R2, decided 2026-12-09 as "the board"; joining branches decided
   the same day, "Teach the joining branch",
   [Batching, section 3](../topics/learning-redesign/learning-redesign.md#3-rules-every-batch-follows)):

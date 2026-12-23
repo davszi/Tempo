@@ -79,8 +79,9 @@ implementation facts, not additional accepted product decisions:
   list what the app does differently and what is not built. Read in the source
   at `7808557` on 2026-12-22; not a full audit.
 - A newly learned line's first Repeating review is due at 04:00 on the
-  player's next local day, and Learning sets no FSRS memory; until then the
-  line can only be practised without hints, off the schedule
+  player's next local day, and Learning sets no FSRS memory. Since
+  2026-11-27 (`e457481`) the player can also review the line early for a
+  grade; practice without hints stays off the schedule
   ([first review timing](open/first-review-timing.md); simulator and training
   not changed to match yet).
 - The runtime chooses a due repertoire line with its existing FSRS scheduler
@@ -104,8 +105,9 @@ implementation facts, not additional accepted product decisions:
   (mistake limits 1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
   with a right retry (chance 0.5), so lines come due much sooner. The
   simulator, training and evaluation in `ml/tempo_ml/` follow it as well,
-  and so do the review flow and the Repeating screen; no data or weights
-  have been regenerated under it. The dated
+  and so do the review flow and the Repeating screen. The
+  2026-12-09 experiment regenerated the training data and refitted the
+  weights under it. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early
@@ -252,7 +254,7 @@ From the concept:
 
 ## 9. The earlier prototype
 
-An earlier HTML prototype of TEMPO exists, but it is not part of the repository, so you will not have access to it. Everything from it that matters for the current work is recorded here.
+An earlier HTML prototype of TEMPO exists. The repository holds a single-file HTML prototype, `prototype/tempo.html`, added on 2026-11-13 ([App & Practice record](topics/app-practice/app-practice.md)); no record says whether it is the same one. Everything from it that matters for the current work is recorded here.
 
 **Settled behaviour for Repeating Mode:**
 
@@ -274,6 +276,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 ## 10. Working guidelines for agents
 
 - Treat sections 1–9 as context, not as a spec. The only settled points are the Repeating Mode behaviour (sections 4 and 9) and the use of synthetic clients for training data (section 7). Do not present any other design choice as settled.
+  - Later decisions, recorded with their dates after this rule was written: the grading rule ([Session Grading](topics/session-grading/session-grading.md)), per-move recall ([Move recall](topics/move-recall/move-recall.md)), the Learning design ([Learning overview](topics/learning-why/learning-why.md)) and the Repeating design ([Repeating overview](topics/repeating-redesign/repeating-redesign.md)). How this rule should name them is the owner's to say.
 - When a question is open, lay out options and trade-offs and flag it for team discussion.
 - Use the vocabulary in section 3.
 - If the official project page or any other material conflicts with this file, point out the difference instead of resolving it silently.
@@ -287,7 +290,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/index.md`: curated reading order and the boundary between overview pages and canonical Reference records.
 - `docs/topics/app-practice/index.md`: Learning and Repeating (`learning-and-repeating.html`), the player journey and browser overview.
 - `docs/topics/fsrs-memory/`: How FSRS models memory, with the record `fsrs-memory.md` and the figure generator.
-- `docs/topics/study-multiplicative-memory/`, `docs/topics/study-fsrs-memory/`, `docs/topics/study-move-recall/`: one study page and study record for each dated experiment in `ml/experiments/`.
+- `docs/topics/study-multiplicative-memory/`, `docs/topics/study-fsrs-memory/`, `docs/topics/study-move-recall/`: one study page for each of the first three experiments. The record of a study page is the experiment's own record in `ml/experiments/`; the later experiments have a record and no page.
 - `docs/topics/weight-space-programming/`: the weight-space programming concept page and its record (moved from `docs/open/` on 2026-11-26).
 - `docs/topics/direction/`: What comes next; its record links each open direction to its owner.
 - `docs/topics/system-architecture/index.md`: technical component and deployment boundaries.
@@ -383,7 +386,7 @@ for g in app-practice/board_figures.py catalog-data/catalog_figures.py \
          session-grading/page_figures.py synthetic-clients/figures.py \
          system-architecture/build_page.py fsrs-training/build_page.py \
          study-fsrs-memory/build_page.py weight-space-programming/figures.py \
-         direction/build_page.py; do
+         direction/build_page.py learning-redesign/learning_figures.py; do
   python docs/topics/$g --check || echo "out of date: $g"
 done
 ```
@@ -438,10 +441,10 @@ The [GitHub Pages workflow](../.github/workflows/pages.yml) checks out the pinne
 
 `reference_listing = true` enables kit 5's automatic Reference section, as
 requested on 2026-11-15. Tracked Markdown under `docs/` and `ml/experiments/` is listed there using the kit's normal eligibility rules. The
-starter Guide page and its source record have been removed. Home and the
-fifteen pages of the 2026-11-26 refactor (explanation and setup, studies,
-lessons, supporting, direction) form the main navigation; [the reading index](index.md#reading-order)
-defines their order and which canonical records each overview explains. A local build or commit is
+starter Guide page and its source record have been removed. Home, six
+Learning pages, five Repeating pages and sixteen other pages (explanation and setup, studies,
+lessons, supporting, direction; one of them hidden) form the main navigation; [the reading index](index.md#reading-order)
+defines the order of the sixteen and which canonical records each overview explains. A local build or commit is
 not a GitHub Pages deployment.
 
 A repository administrator enables the workflow under **Settings → Pages → Build and deployment → Source → GitHub Actions**. Once the first deployment succeeds, the workflow's `github-pages` environment shows the live URL.

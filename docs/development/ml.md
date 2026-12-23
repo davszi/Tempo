@@ -220,8 +220,9 @@ in `tests/test_compare.py`, not against the recorded intervals.
 
 Use a fresh output directory for each independently identified generation,
 especially when switching hidden-memory models. The generator overwrites its
-normal files but does not clean unrelated or stale CSVs: an old
-`memory_weights.csv` can remain after multiplicative generation, and all CSVs
+normal files but does not clean unrelated or stale CSVs. Before `54446db`
+(2026-11-17) an old `memory_weights.csv` could remain after multiplicative
+generation; since then every run rewrites that file. All CSVs
 present are hashed into the new manifest. This source-derived limitation is
 explained in [Review Dataset](../topics/review-dataset/record.md#5-generated-files-and-producer-boundaries).
 Preserve existing datasets and results; select a new output path instead of

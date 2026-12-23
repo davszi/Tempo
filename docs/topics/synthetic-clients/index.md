@@ -162,12 +162,12 @@ A simulated review always starts at the line's first move. The app can start a l
 <p class="slide-eyebrow">Synthetic players · hidden memory</p>
 <p class="slide-title">FSRS memory turns each session's grade into new stability: from 4 days, Hard gives 10.2 and Easy 23.2</p>
 <div class="slide-main"><div class="sc-fig"><div class="sc-w"><img src="../figures/synthetic-clients-fsrs-update-face.svg" alt="FSRS memory on a log scale of days. A line's first session sets stability from its grade: 0.21, 1.29, 2.31 or 8.30 days for Again, Hard, Good or Easy. An on-time review of a line at 4 days moves it to 1.0, 10.2, 14.3 or 23.2 days, and its difficulty from 5 to 8.34, 6.67, 4.99 or 3.31."></div><div class="sc-n"><img src="../figures/synthetic-clients-fsrs-update-narrow.svg" alt="FSRS memory on a log scale of days. A line's first session sets stability from its grade: 0.21, 1.29, 2.31 or 8.30 days for Again, Hard, Good or Easy. An on-time review of a line at 4 days moves it to 1.0, 10.2, 14.3 or 23.2 days, and its difficulty from 5 to 8.34, 6.67, 4.99 or 3.31."></div></div></div>
-<p class="slide-scope">FSRS-6 default weights with C = 0.5 · each simulated player has its own weights around these · the only hidden memory since 2026-11-16</p>
+<p class="slide-scope">FSRS-6 default weights with C = 0.5 · each simulated player has its own weights around these · the only hidden memory since 2026-11-17</p>
 <!-- /slide -->
 
 ## FSRS memory turns each session's grade into new stability and difficulty
 
-<p class="bs-lead">The grade sets how much a line's stability grows in FSRS-6, every simulated player's hidden memory since 2026-11-16: in this chapter's example, an on-time review takes a line from 4 days to 10.2 days if graded Hard and to 23.2 if graded Easy.</p>
+<p class="bs-lead">The grade sets how much a line's stability grows in FSRS-6, every simulated player's hidden memory since 2026-11-17: in this chapter's example, an on-time review takes a line from 4 days to 10.2 days if graded Hard and to 23.2 if graded Easy.</p>
 
 The hidden memory decides how a line's stability $S$ and difficulty $D$ change after a session. For this the simulator uses the FSRS-6 update, which is the same model the trainer fits. [How FSRS models memory](fsrs-memory.html) gives the formulas, and this chapter shows what they do to a synthetic player's line.
 
@@ -198,14 +198,14 @@ FSRS serves as the hidden memory because each move then behaves exactly as FSRS-
 <p class="slide-eyebrow">Synthetic players · the earlier memory model</p>
 <p class="slide-title">Multiplicative memory grew every clean on-time review by ×2.83, whatever the grade, difficulty or strength</p>
 <div class="slide-main"><div class="sc-fig"><div class="sc-w"><img src="../figures/synthetic-clients-multiplicative-face.svg" alt="Growth factor of stability after one review in seven cases. Multiplicative memory gives 2.83 to every clean on-time review and 3.13 to a late one; FSRS memory gives 3.57 for Good, 2.54 for Hard, 5.81 for Easy, 1.86 for an often-failed line, 5.63 for a late review and 2.75 for a strong line. After a mistake multiplicative memory keeps 0.30 of S and FSRS memory falls to the one-day floor, 0.25 of S here."></div><div class="sc-n"><img src="../figures/synthetic-clients-multiplicative-narrow.svg" alt="Growth factor of stability after one review in seven cases. Multiplicative memory gives 2.83 to every clean on-time review and 3.13 to a late one; FSRS memory gives 3.57 for Good, 2.54 for Hard, 5.81 for Easy, 1.86 for an often-failed line, 5.63 for a late review and 2.75 for a strong line. After a mistake multiplicative memory keeps 0.30 of S and FSRS memory falls to the one-day floor, 0.25 of S here."></div></div></div>
-<p class="slide-scope">Historical model, removed on 2026-11-16 · kept to read the 2026-11-13 study · update arithmetic, not simulation results</p>
+<p class="slide-scope">Historical model, removed on 2026-11-17 · kept to read the 2026-11-13 study · update arithmetic, not simulation results</p>
 <!-- /slide -->
 
 ## Multiplicative memory, kept for the 2026-11-13 study, grew every clean review by recall alone
 
-<p class="bs-lead">The multiplicative memory, which the simulator could use instead until 2026-11-16, made a line's growth depend only on the recall chance, and it explains the 2026-11-13 study and shows what FSRS memory adds.</p>
+<p class="bs-lead">The multiplicative memory, which the simulator could use instead until 2026-11-17, made a line's growth depend only on the recall chance, and it explains the 2026-11-13 study and shows what FSRS memory adds.</p>
 
-Commit `54446db` removed the multiplicative memory from the code on 2026-11-16, and its last version is at `b854419`. This page describes it because the [2026-11-13 study](study-multiplicative-memory.html) used it. Its rule was short. A new line started at $S$ = 1 day. A clean session multiplied stability by a factor that depended only on the recall chance at the start of the session,
+Commit `54446db` removed the multiplicative memory from the code on 2026-11-17, as decided on 2026-11-16, and its last version is at `b854419`. This page describes it because the [2026-11-13 study](study-multiplicative-memory.html) used it. Its rule was short. A new line started at $S$ = 1 day. A clean session multiplied stability by a factor that depended only on the recall chance at the start of the session,
 
 $$S' = S\,\bigl(1 + 1.5\,e^{2(1-R)}\bigr),$$
 
@@ -284,7 +284,7 @@ The left of [Figure 8](#fig-collection) shows one active day. The player starts 
 
 The right of the figure shows the next-interval rule. After every review, the policy sets when the line is due again. Again sets the interval back to one day. Hard, Good and Easy multiply the previous interval by 1.2, 2.5 and 3.5, with a minimum of one day, or two for Easy. Log-normal noise with $\sigma$ = 0.35 then multiplies the interval, and a cap of 365 days applies. Without noise, repeated Good reviews would give 2.5, 6.25, 15.6, 39.1, 97.7 and 244.1 days, then the cap. Repeated Easy reviews would give 3.5, 12.25, 42.9 and 150.1 days, and repeated Hard reviews only 1.2, 1.44, 1.73, 2.07 and 2.49. In two cases out of three, the noise multiplies an interval by a factor between 0.70 and 1.42. The next review then multiplies this noisy interval.
 
-This rule is deliberately not FSRS's scheduler, and it is not the app's schedule either. The app schedules with Py-FSRS. It sets a learned line's first review for the next local morning and does not grade the Learning session. It also admits only lines that no other line extends ([How the app is built](system-architecture.html)). The effect of these differences on training has not been measured. The separate demo generator `backend/synthetic_clients.py` counts every half-move, schedules with the backend's FSRS and always succeeds on the first retry. Its output is therefore not interchangeable with the simulator's, even though the session columns match.
+This rule is deliberately not FSRS's scheduler, and it is not the app's schedule either. The app schedules with Py-FSRS. It sets a learned line's first review for the next local morning and does not grade the Learning session. Like the simulator since 2026-12-09, it admits only lines the catalog marks as learnable ([How the app is built](system-architecture.html)). The effect of these differences on training has not been measured. The separate demo generator `backend/synthetic_clients.py` counts every half-move, schedules with the backend's FSRS and always succeeds on the first retry. Its output is therefore not interchangeable with the simulator's, even though the session columns match.
 
 The main and hold-out populations use seeds 20261111 and 20261112. Each run writes a manifest of its settings, inputs and output hashes. [Simulated review dataset](review-dataset.html) describes the files, and the [ML development guide](docs.development.ml.md.html) gives the commands.
 
