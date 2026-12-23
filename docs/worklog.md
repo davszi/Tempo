@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Shorten the catalog page's chapter titles
+
+At a project member's request, 25 of the 27 chapter titles of [The database and catalog](topics/catalog-data/index.md) are shorter, for example "A line is recognised by its family and moves, never by its name" is now "Family and moves identify a line". "Longer lines get a lower bar" and "What the owner decided" stay. Only titles changed: the text, figures and section anchors are the same, and the rule table keeps the full sentence for each rule.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 123 backend tests); the rendered page at 390 and 1600 px in its dark theme, with no title cut off. The formula check was skipped, because Node.js was not found; the page has no formulas. Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Explain the catalog and extended lines on the opening tree page
 
 At a project member's request, [An opening is a tree](topics/learning-opening-tree/index.md) gained five chapters on the catalog ideas a learner meets in Learning; the two existing chapters are unchanged.

@@ -11,7 +11,7 @@ page_css = ["build-sheet.css", "catalog-data/opening-catalog.css"]
 
 <section class="card" id="about">
 
-## One file holds the shared openings and every player's practice
+## One file holds openings and practice
 
 <p class="bs-lead">Tempo teaches chess openings and decides which one a player should practise next. For that it keeps two kinds of data side by side in one SQLite file.</p>
 
@@ -35,7 +35,7 @@ This page has four parts: the database as the app reads it, why the catalog was 
 
 <section class="card" id="chess-terms">
 
-## A line is a fixed list of moves, and the player makes only one side's
+## The player makes one side's moves
 
 <p class="bs-lead">In a session the player makes the moves of one side, their <strong>own moves</strong>, and the app plays the opponent's.</p>
 
@@ -60,7 +60,7 @@ The database stores moves by start and end square, `e2e4 g8f6 e4e5 …`; the app
 
 <section class="card" id="provenance">
 
-## The lines come from the Lichess opening list, in 72 families
+## The lines come from Lichess
 
 <p class="bs-lead">A length filter, a regrouping and the rebuild turned 3,865 named lines into 1,962 lines, in 72 families that each belong to White or Black.</p>
 
@@ -93,7 +93,7 @@ Families differ greatly in size (<a href="#family-sizes">Figure 4</a>). The five
 
 <section class="card" id="line-tree">
 
-## Lines form a tree: headings where they branch, learnable lines at the ends
+## Lines form a tree
 
 <p class="bs-lead">A line hangs under the nearest earlier position where lines of its family branch. A row that only marks such a branch is a <strong>heading</strong> and cannot be learned.</p>
 
@@ -123,7 +123,7 @@ The column `learnable` stores which rows are which, because the tree alone does 
 
 <section class="card" id="tables">
 
-## Five tables link the shared catalog to each player's practice
+## Five tables link lines to players
 
 <p class="bs-lead">Three tables hold the catalog; two hold a player's progress and history, and both point at catalog lines by <code>line_id</code>.</p>
 
@@ -164,7 +164,7 @@ The store offers no way to delete a line or relabel a family. The <a href="catal
 
 <section class="card" id="practice-rows">
 
-## One learned line, as rows: a progress row and 21 events
+## One learned line, as rows
 
 <p class="bs-lead">For each player and line the database keeps one progress row and a growing list of events.</p>
 
@@ -183,7 +183,7 @@ These rows come from the database before the rebuild. The rebuild cleared its 2 
 
 <section class="card" id="identity">
 
-## A line is recognised by its family and moves, never by its name
+## Family and moves identify a line
 
 <p class="bs-lead">Two lines are the same line only when both their family and their moves are the same.</p>
 
@@ -205,7 +205,7 @@ These rows come from the database before the rebuild. The rebuild cleared its 2 
 
 <section class="card" id="findings">
 
-## Half the learnable lines ended on a move the player never answers
+## Half ended on the opponent's move
 
 <p class="bs-lead">Before the rebuild the catalog had 1,889 learnable lines, and 953 of them ended on the opponent's move. Many others were short or repeated a longer line.</p>
 
@@ -248,7 +248,7 @@ Two more counts: 394 headings had exactly one child, and in 544 positions a fami
 
 <section class="card" id="requirements">
 
-## An import tool builds the catalog in three stages, by sixteen rules
+## Sixteen rules, in three stages
 
 <p class="bs-lead">The tool checks every move, then shapes each family's lines into a tree, then decides which lines are played enough to stay.</p>
 
@@ -307,7 +307,7 @@ The owner chose the growth values on 2026-12-01 and accepted the two shares and 
 
 <section class="card" id="ground-rules">
 
-## Three ground rules: legal moves, one family at a time, a repeatable result
+## Three ground rules
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR1 · accepted</span> <span class="bs-badge bs-ok">CR2 · accepted</span> <span class="bs-badge bs-ok">CR3 · accepted</span> These three hold for the whole build.</p>
 
@@ -328,7 +328,7 @@ The owner chose the growth values on 2026-12-01 and accepted the two shares and 
 
 <section class="card" id="trim-merge">
 
-## A line never ends on the app's move
+## Lines end on your move
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR4 · accepted</span> If a line ends on the opponent's move, that last move is cut off.</p>
 
@@ -347,7 +347,7 @@ Before the rebuild 953 of the 1,889 learnable lines ended this way.
 
 <section class="card" id="same-moves">
 
-## A line that is only the start of a longer line merges into it
+## Short lines merge into longer ones
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR5 · accepted</span> If all of a line's moves are also the first moves of a longer line in its family, the short line merges into the long one.</p>
 
@@ -366,7 +366,7 @@ This is by far the most common merge: of the 505 lines that trimming and merging
 
 <section class="card" id="move-orders">
 
-## Two move orders become one line, unless the app could force the other one on you
+## Move orders merge unless forced
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR6 · accepted</span> Two lines can reach the same position by different moves. They merge when you would never be surprised by the other order; they both stay when the app could lead you into it.</p>
 
@@ -403,7 +403,7 @@ Trimming moves some ends, so the split was measured again after it. Of the 505 l
 
 <section class="card" id="stored-routes">
 
-## The longer line survives, and the merged line's moves are kept
+## The longer line survives
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR7 · accepted</span> <span class="bs-badge bs-ok">CR8 · owner decided</span> The shorter line gives way to the longer one, or to the heading where longer lines branch. Its own moves, name and ECO code stay in the database as a <strong>route</strong>.</p>
 
@@ -425,7 +425,7 @@ The built catalog holds 450 routes. 43 merged lines have none, because the line 
 
 <section class="card" id="position-parents">
 
-## A line's place in the tree is found by position
+## Position sets a line's place
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR9 · accepted</span> A line hangs under the nearest earlier position where lines of its family branch or end, no matter which moves led there.</p>
 
@@ -457,7 +457,7 @@ Where several move orders lead to a position, the tree follows the one most line
 
 <section class="card" id="branch-headings">
 
-## Where lines branch, a heading marks the spot
+## Headings mark the branches
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR10 · accepted</span> If two or more lines split at a position and no line ends there, the tool adds a heading: a row with lines below it that cannot be learned itself.</p>
 
@@ -477,7 +477,7 @@ The top of <a href="#advance-lines">Figure 18</a> is a list of seven lines with 
 
 <section class="card" id="game-counts">
 
-## Every line carries two counts: master games and online games
+## Two game counts per line
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR11 · owner decided</span> The tool looks up how many games ever reached a line's last position, once among masters and once among online players.</p>
 
@@ -496,7 +496,7 @@ Both counts come from the Lichess explorer and are stored with the tool, so a re
 
 <section class="card" id="master-games">
 
-## A line stays when it is played enough for its length
+## Lines stay if played enough
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR12 · accepted</span> A line is <strong>played enough</strong> when it reaches 5% of the games that a typical line of the same length has, in master games or in online games. A joke name needs 10%.</p>
 
@@ -560,7 +560,7 @@ Openings that club players like but masters avoid were dropped or held back: 221
 
 <section class="card" id="growing-lines">
 
-## A short line grows along the most-played moves
+## Short lines grow
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR13 · owner decided</span> A line with fewer than 5 own moves gets the moves that are played most, until it is long enough to be worth a session.</p>
 
@@ -603,7 +603,7 @@ The limit of 10 applies only to growing. Cutting stored lines to it would have r
 
 <section class="card" id="grown-into">
 
-## A line that grows into another line merges with it
+## Grown lines can merge
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR14 · accepted</span> Growing can bring a line to a position that another line already covers. Then the merge rules, CR5 to CR8, apply again.</p>
 
@@ -620,7 +620,7 @@ Both lines in <a href="#grown-merge">Figure 25</a> were short and grew to 9 of y
 
 <section class="card" id="id-rule">
 
-## Line IDs started afresh once, then stay
+## Line IDs reset once, then stay
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR15 · owner decided</span> The rebuild cleared all practice data once. A line that survived it kept its ID, and later updates must keep it too.</p>
 
@@ -644,7 +644,7 @@ What CR15 asks of every later import, and how the code does it:
 
 <section class="card" id="schema-tool">
 
-## The result is one SQLite file with three catalog tables
+## The result is one SQLite file
 
 <p class="bs-lead"><span class="bs-badge bs-ok">CR16 · accepted</span> The tool writes families, lines and routes into a new file, in the layout the app already read, plus six columns and one table.</p>
 
@@ -687,7 +687,7 @@ A family left with no learnable line is not written. Ten went, which leaves 72.
 
 <section class="card" id="results">
 
-## 1,889 learnable lines became 1,243, and none is shorter than 5 own moves
+## 1,889 learnable lines became 1,243
 
 <p class="bs-lead">Most of the lines that went were merged into another; the game counts removed fewer. The figures here come from the analysis, which ends at 1,245; the tool that built the catalog ends at 1,243.</p>
 
@@ -771,7 +771,7 @@ The <a href="docs.topics.catalog-data.evidence.rebuild-analysis.rebuild-analysis
 
 <section class="card" id="caro-kann">
 
-## The Caro-Kann: 57 learnable lines become 39
+## Caro-Kann: 57 learnable lines, now 39
 
 <p class="bs-lead">A Black opening. 36 lines with no parent become one tree: 16 lines merge, 16 short ones grow, one joke line goes, and 14 new headings join the branches.</p>
 
@@ -797,7 +797,7 @@ In <a href="#ck-after">Figure 32</a> merging leaves 41 lines, and 39 stay learna
 
 <section class="card" id="scotch">
 
-## The Scotch: 33 learnable lines become 25
+## Scotch: 33 learnable lines, now 25
 
 <p class="bs-lead">A White opening, and one that changes less: 6 lines merge, 2 short ones grow, 2 are played too little and go, and 5 new headings join the branches.</p>
 
