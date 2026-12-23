@@ -52,9 +52,10 @@ items 3 to 5):
 - **"I don't remember"**, offered at each of the player's moves.
 - **More mistakes than the limit** `L(M)`: 1 for lines of 8 player moves or
   fewer, 2 for lines of 9 or more (Session Grading, section 3.2). Of the
-  1,243 learnable lines of the catalog, 980 (78.8%) have limit 1 and 263
+  1,243 learnable lines of the catalog of 2026-12-08, 980 (78.8%) have limit 1 and 263
   (21.2%) limit 2; the figure script counts them again from
-  `backend/tempo_demo.sqlite` and asserts these numbers.
+  `backend/catalog_data/catalog_2026-12-08.sqlite` and asserts these numbers. In the
+  catalog the app reads since 2026-12-23 it is 1,176 (80.2%) and 290 (19.8%) of 1,466.
 
 A review the player leaves while a wrong move waits for its retry is Again; a
 review left with no such pending miss is discarded and not graded (Session

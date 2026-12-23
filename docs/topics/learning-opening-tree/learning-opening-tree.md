@@ -124,7 +124,9 @@ asked for. The [Catalog & Data record](../catalog-data/catalog-data.md) owns
 the catalog and the [catalog rebuild](../../open/catalog-rebuild.md) owns the
 rules. The page's counts of openings, sides and learnable lines, and the
 lengths of lines, are in the
-[catalog shape](../catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08);
+[catalog shape](../catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08)
+of 2026-12-08, which the page still shows; the app's numbers
+[since 2026-12-23](../catalog-data/catalog-data.md#catalog-shape-since-2026-12-23) are beside it;
 this section keeps what Learning does with the catalog, and the page's
 examples.
 
@@ -183,8 +185,11 @@ owns where each screen shows it.
 
 **Counts**, computed on 2026-12-22 by `catalog_counts` in
 [`learning_figures.py`](../learning-redesign/learning_figures.py), which
-compares `backend/tempo_demo.sqlite` with
-`backend/catalog_data/source_catalog.sqlite` and stops when one differs:
+compares the catalog of 2026-12-08, since 2026-12-23 read from
+`backend/catalog_data/catalog_2026-12-08.sqlite`, with
+`backend/catalog_data/source_catalog.sqlite` and stops when one differs. In the
+catalog the app reads since 2026-12-23, 455 of the 1,466 learnable lines are
+extended, in 88 of the 101 openings, by 1 to 9 own moves.
 
 - 231 of the 1,243 learnable lines are extended, in 54 of the 72 openings;
   145 by 1 or 2 own moves, at most 7. Before, they had 3 or 4 own moves.

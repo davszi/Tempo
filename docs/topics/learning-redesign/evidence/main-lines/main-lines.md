@@ -1,13 +1,15 @@
 # Main line per opening family
 
-Evidence for the Learning redesign: which catalog line each of the 72 opening
-families teaches first (batch 1). Produced 2026-12-09. The scripts read the
+Evidence for the Learning redesign: which catalog line each opening
+family teaches first (batch 1). Produced 2026-12-09 for the 72 families of the
+catalog of 2026-12-08, and extended on 2026-12-23 to the 101 families the app has
+since ([below](#the-catalog-of-2026-12-23)). The scripts read the
 catalog and the shared masters cache without changing them and write only
 into this folder.
 
 ## Question
 
-For each family in `backend/tempo_demo.sqlite`, which learnable line is its
+For each family in the app's catalog, which learnable line is its
 **main line**?
 
 ## Rule
@@ -48,7 +50,8 @@ book line need not be what is played most today (see the Caro-Kann below).
 
 `main_lines.py`:
 
-1. Asserts its inputs: 72 families, 1,243 learnable lines (of 1,962), every
+1. Asserts its inputs: 101 families and 1,466 learnable lines since 2026-12-23
+   (72 and 1,243 of 1,962 in the run of 2026-12-09), every
    family present in `book_lines.py`. Records the SHA-256 of the catalog and
    of the shared cache in `main_lines_summary.json`.
 2. Replays every line with `minichess.py` (a small legal-move checker;
@@ -67,8 +70,8 @@ book line need not be what is played most today (see the Caro-Kann below).
    wins. The explorer counts by position, so any move order reaching the
    position gives the key. The cache holds five moves per position; a
    candidate missing from them has at most the fifth count. If no candidate is
-   listed or the position is missing, the public explorer is asked once (curl,
-   system certificates; Python's certificate bundle failed here) and the
+   listed or the position is missing, the public explorer is asked once (since
+   2026-12-23 only with `--fetch`; curl, system certificates; Python's certificate bundle failed here) and the
    answer is kept in `masters_extra.json`. If that also fails, the split falls
    back to the stored `master_games` of the candidate lines and is flagged.
    The explorer writes castling as `e1h1`; the script reads it as `e1g1`.
@@ -81,10 +84,49 @@ exists; two runs gave byte-identical `main_lines.csv`):
 python docs/topics/learning-redesign/evidence/main-lines/main_lines.py
 ```
 
-Output of the run on 2026-12-09:
+Output of the run on 2026-12-09, kept as `main_lines_2026-12-09.csv` and
+`main_lines_summary_2026-12-09.json`:
 `rules: {'book': 19, 'masters': 36, 'rival': 17} | network: {'fetched': 0, 'failed': 0} | flagged families: 38`
 
+## The catalog of 2026-12-23
+
+The app's catalog gained 29 families that day
+([Catalog & Data](../../../catalog-data/catalog-data.md#catalog-shape-since-2026-12-23)).
+
+- **The 72 earlier families keep their rows.** Their main lines are all still
+  learnable with the same moves, so the script copies them. The switch does not
+  change what an opening teaches first. This is the agent's choice.
+- **The 29 new families are named by `masters`.** No reference was read for them;
+  `book_lines.py` says `NOT_RESEARCHED`. 25 of them have one learnable line. The
+  other four: Nimzo-Larsen Attack 153, Amazon Attack 582, Rat Defense 895 and Slav
+  Indian 657.
+- **One of them rests on a fallback.** For the Nimzo-Larsen Attack the counts after
+  `1.b3` and after `1.b3 e5 2.Bb2 Nc6` are missing. Nothing was fetched, so the
+  two splits compare the stored `master_games` of the lines, and the row is flagged.
+- **Output:** `rules: {'book': 19, 'masters': 65, 'rival': 17}`, 39 families flagged,
+  no network request. A second run gave the same `main_lines.csv`.
+
+**Not settled: the rule run again for every family** (`--all`, tried on 2026-12-23
+without network and not kept). It would change eight main lines:
+
+| Family | Main line kept | The rule on the new catalog |
+|---|---|---|
+| Bird Opening | 185 | 1223, which starts with 1.e4 |
+| Polish Opening | 85 | 223, which starts with 1.Nf3 |
+| Nimzowitsch Defense | 847 | 881 |
+| Elephant Gambit | 2164 | 2162, on missing counts |
+| Grob Opening | 26 | 33, on missing counts |
+| Indian Defense | 666 | 3539, on missing counts |
+| King's Pawn Opening | 1844 | 1842, on missing counts |
+| Mikenas Defense | 526 | 525, on missing counts |
+
+The run lacked 13 counts. For Bird and Polish the rule follows the move masters play
+most from the first position, where a line now reaches the opening by another first
+move; that is not what a player who picks "Bird Opening" expects.
+
 ## Results
+
+The tables below are of the run of 2026-12-09.
 
 | Rule used | Families |
 |---|---|
@@ -162,5 +204,6 @@ own moves, book plies covered, flags, notes).
 | `main_lines.py` | Applies the rule; writes the two outputs below |
 | `minichess.py` | Legal moves and SAN/UCI conversion |
 | `masters_extra.json` | Explorer answers for positions the shared cache lacks (castling as `e1g1`) |
-| `main_lines.csv` | One row per family |
+| `main_lines.csv` | One row per family of the app's catalog; `backend/opening_walk.py` reads it |
 | `main_lines_summary.json` | Input hashes and counts, counts per rule and status, flags |
+| `main_lines_2026-12-09.csv`, `main_lines_summary_2026-12-09.json` | The same for the 72 families of the catalog of 2026-12-08, which the Learning pages show |

@@ -27,7 +27,7 @@ This record and the page add none.
 | Part | State | Source |
 |---|---|---|
 | App | React app over a Python API: catalog, Learning, Repeating, repertoire, a 30-day review schedule, accounts. Hosting image not yet built on Render | [Project context, snapshot](../../PROJECT_CONTEXT.md#implementation-snapshot-and-unresolved-differences) |
-| Catalog | 1,962 lines in 72 families since the rebuild of 2026-12-07; 1,243 are learnable lines, the rest headings (before the rebuild: 2,719 lines in 82 families, 1,889 learnable) | [Opening catalog record](../catalog-data/catalog-data.md) |
+| Catalog | 2,262 lines in 101 families since 2026-12-23; 1,466 are learnable lines, the rest headings (from the rebuild of 2026-12-07 until then: 1,962 lines in 72 families, 1,243 learnable; before the rebuild: 2,719 lines in 82 families, 1,889 learnable) | [Opening catalog record](../catalog-data/catalog-data.md) |
 | Grading rule | Decided 2026-11-16; implemented in the app and the simulator in `52e9535`; revised on 2026-12-09 to Repeating without hints (one unaided retry per move, mistake limits 1 and 2), implemented in the app, backend and simulator the same day | [Session grading record, section 1](../session-grading/session-grading.md#1-scope-and-status) |
 | Per-move recall | Decided 2026-11-16; implemented in simulator, training and evaluation, and in the app's scheduler and display since 2026-12-07 | [Move recall record, section 1](../move-recall/move-recall.md#1-scope-and-status) |
 | First review on the next day | Implemented in the app on 2026-11-17 (due at 04:00 on the player's next local day); simulator and training deferred by the owner | [First review timing](../../open/first-review-timing.md) |
@@ -310,7 +310,7 @@ site refactor merged every page (`8000715`):
 | 80–81% and 33–34% of the gap | [Move recall 8](../move-recall/move-recall.md#8-results-2026-11-16) |
 | 04:00; 1, 2 and 15 days; three minutes | [First review timing](../../open/first-review-timing.md); [synthetic players 8](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification) |
 | Four hints, fifth mistake (until 2026-12-09); one retry | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior); [session grading 4.1](../session-grading/session-grading.md#41-review-behaviour) |
-| 1,962 lines, 72 families, 1,243 learnable lines | [Opening catalog record](../catalog-data/catalog-data.md) |
+| 1,962 lines, 72 families, 1,243 learnable lines (until 2026-12-23) | [Opening catalog record](../catalog-data/catalog-data.md) |
 | 9 hand-labelled families | [Provenance open questions](../catalog-data/provenance.md#open-questions) |
 | 21 parameters, 32 units, 100 epochs, five seeds, 0.560232, 0.5532 | [Neural FSRS weights](../../open/neural-fsrs-weights.md) |
 | Three options for Repeating | [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior) |

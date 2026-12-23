@@ -12,17 +12,30 @@ evidence within this topic, not a separate current subsystem.
 practice lifecycle. [Architecture](../system-architecture/system-architecture.md)
 owns runtime coordination; [Synthetic Players](../synthetic-clients/record.md)
 owns simulated consumers. Catalog content is shared; per-player repertoire
-and practice events remain separate. Since 2026-12-08 the catalog the app
-reads is built by the import tool `backend/catalog_build.py` from the catalog
-before the rebuild, kept as `backend/catalog_data/source_catalog.sqlite`; the
+and practice events remain separate. The catalog the app reads is built by the
+import tool `backend/catalog_build.py`: since 2026-12-23 from the whole Lichess
+opening list, from 2026-12-08 until then from the catalog before the rebuild,
+kept as `backend/catalog_data/source_catalog.sqlite`. The
 [catalog rebuild proposal](../../open/catalog-rebuild.md) holds its rules
 CR1 to CR16.
 
 ## Status
 
-**The rebuilt catalog since 2026-12-08.** At the owner's request the app now
-reads the catalog the import tool builds: 72 families, 1,962 lines, 1,243 of
-them learnable and 719 headings, and 450 routes of merged lines. The rebuild
+**The catalog of the whole opening list since 2026-12-23.** The owner decided
+to switch the app to it ("Switch the app"): 101 families, 2,262 lines, 1,466
+of them learnable and 796 headings, and 657 routes of merged lines
+([shape](#catalog-shape-since-2026-12-23),
+[how it was built and compared](#unfiltered-source-not-adopted-2026-12-23)).
+A database with an earlier catalog moves to it when the backend starts, with its
+practice data ([decision 9](#9-older-databases-are-upgraded-when-the-backend-starts)).
+The pages "The database" and "The catalog" still describe the catalog of
+2026-12-08.
+
+**The rebuilt catalog from 2026-12-08 to 2026-12-23.** At the owner's request the
+app read the catalog the import tool built from the lines with at least four
+White moves: 72 families, 1,962 lines, 1,243 of
+them learnable and 719 headings, and 450 routes of merged lines. That database is
+kept as `backend/catalog_data/catalog_2026-12-08.sqlite`. The rebuild
 cleared the demo database's 2 learned lines and 34 practice events (CR15);
 the database before the switch is kept outside the repository by the owner
 and, byte for byte, as `backend/catalog_data/source_catalog.sqlite`.
@@ -189,6 +202,15 @@ with unchanged moves, and 357 headings; the other 362 headings are new.
 Source inspection and a read-only query on 2026-12-08, recorded under
 [catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08).
 
+**Changed on 2026-12-23.** A line that comes from the opening list has its row
+in the list as `line_id` (1 to 3865), in every build. A heading that a build names
+itself is numbered from 3866 afresh in every build, so such an ID is no identity:
+of the 362 of 2026-12-08, 228 mean another position now and 134 are unused.
+Practice data therefore follows the family with the name, the moves or the
+position, never such an ID ([decision 9](#9-older-databases-are-upgraded-when-the-backend-starts)).
+The heading 3900 of the examples above is 3887 now. A line that leaves the
+catalog still stays in a database where practice data refers to it.
+
 The page shows the identity on two pairs of the rebuilt catalog. Lines 641
 and 642 are both named "London System, with Be2"; they part at White's fifth
 move, 5.Be2 against 5.h3 c5 6.Be2. Lines 464 (English Opening, Symmetrical
@@ -265,7 +287,12 @@ and `LEARNABLE` in `backend/store.py` is now `o.learnable = 1`. The
 `is_playable` flag rejected above is in effect adopted, for the reason it was
 rejected: an exception the tree cannot express. In the rebuilt catalog 1,243
 lines can be learned, 16 of them with lines below them, and 719 are
-headings.
+headings; since 2026-12-23 it is 1,466, 17 and 796.
+
+**Added on 2026-12-23.** A batch started before a catalog switch can hold a line
+that is a heading afterwards. Finishing the batch still puts it into Repeating
+(`initialize_progress(..., studied=True)`), as reviews cover every line a player
+holds. Starting to learn such a line stays refused.
 
 ### 9. Older databases are upgraded when the backend starts
 
@@ -306,7 +333,59 @@ line as extended. The hosted app then copies the values from the shipped
 `backend/hosting.py`), only to a line with the same `line_id` and `moves_uci`
 and only where the values differ; every other column and table stays as it is.
 A local copy made before this change keeps 0, so its app shows no "Extended"
-tag, until the copy is replaced.
+tag, until the copy is replaced. *Replaced on 2026-12-23:* the switch below gives
+every database the whole shipped catalog, and `fill_extensions` is gone.
+
+**Added on 2026-12-23: the catalog itself is switched at start-up.** After the
+layout upgrades, and in the same transaction, `adopt` in
+`backend/catalog_switch.py` gives the database the catalog of
+`backend/catalog_data/catalog.sqlite`. An empty hosted database is filled the same
+way. The table `catalog_switches` keeps the SHA-256 of the catalog's rows, so
+a later start changes nothing. An error, or a reference that would break, leaves
+the database as it was. Every line that practice data refers to is looked up inside its family,
+in this order:
+
+1. a line of the opening list with the same ID and the same name or moves;
+2. any line with the same moves;
+3. the line or heading that a merged line's stored moves lead to
+   (`opening_line_routes`), without a last opponent's move;
+4. a line, else a heading, that ends on the same position.
+
+A line found by none of these stays in that database as a heading, under the
+longest line it extends: its holders can review it, nobody can start it.
+From the catalog of 2026-12-08, all 1,243 learnable lines and 718 of the 719
+headings are found; the other is Modern Defense, Semi-Averbakh Variation (1.Nf3).
+
+| Data | What the switch does |
+|---|---|
+| Events, study attempts | All stay and point at the new line. An event stores a move's index, not the move, so when the line's moves differ, `recorded_moves_uci` keeps the moves the index counts in |
+| Progress | Moves with its memory, due date and failed reviews. No grade is added and nothing is recalculated |
+| Progress on two lines that are one now | The line's own row stays untouched when it has a review, because only those reviews tested the moves it asks. Otherwise the row reviewed last stays, due at the earliest date of all the rows. `moved_from` keeps the rows as they were |
+| Batch in study | Teaches the new line's moves; its count of new own moves grows by those the player did not know |
+| Finished batch | Points at the new line and keeps the moves it taught |
+
+**What it means for lines 451 and 1235**, the two learnable lines that merged:
+
+- **451 became 429** (English Opening, White). The player's six own moves are the
+  same, in the same order. New are 7.O-O at the end, and 3.Nf3 on the board after
+  2…Nc6. Every second review plays Black's moves in 451's order, because that order is a
+  stored case-1 route.
+- **1235 became 1260** (Sicilian Defense, Black). The nine own moves are the same,
+  but 4…Nc6 and 5…exd4 change places, and three of the nine come on boards that
+  1235 never reached. 1235's order is not played again (it is no case-1 route).
+
+Repeating asks for those moves in the next review without teaching them first.
+Whether that is right is [open](#open-questions).
+
+**Why at start-up:** as above, contributors and the hosted app have their own
+databases. **Rejected:** trusting IDs (see decision 6); clearing practice data as
+on 2026-12-08, when only the demo database existed; calling a moved review "Again"
+or resetting its memory, because the player gave no such answer.
+
+*Tests:* `backend/tests/test_catalog_switch.py`. The databases of `7c233d7`,
+`ed23d4a`, `5cbe0a6`, `0d2dc08`, `d2e5903`, `2dc24ce` and `ef8ea57` were upgraded
+as copies on 2026-12-23: every event (98, 34 or none) and progress row (9, 2 or
+none) stayed, with the same content but for the line it points at.
 
 ## Schema
 
@@ -352,11 +431,11 @@ One row per line the rebuild merged into another (CR8). The primary key is `(fam
 | `line_id` | The line or heading it merged into. |
 | `name`, `eco` | The merged line's name and ECO code, for search and display. |
 
-Repeating reads this table: `review_orders` in `backend/practice_controller.py` plays a line's own moves and its case-1 routes in turn, counted from completed reviews (proposal, sections 5 and 7). `Store.add_line` looks up a family's moves here, so that importing a merged line again returns the line it merged into (CR15, since 2026-12-22). `backend/hosting.py` copies the table; search does not read it.
+Repeating reads this table: `review_orders` in `backend/practice_controller.py` plays a line's own moves and its case-1 routes in turn, counted from completed reviews (proposal, sections 5 and 7). `Store.add_line` looks up a family's moves here, so that importing a merged line again returns the line it merged into (CR15, since 2026-12-22). The catalog switch finds the line a merged line became here (decision 9). Search does not read it.
 
 Startup migration is specified under [decision 9](#9-older-databases-are-upgraded-when-the-backend-starts).
 
-## practice_events (12 fields)
+## practice_events (13 fields)
 
 One row per suggestion, move attempt, or completed session.
 
@@ -374,8 +453,9 @@ One row per suggestion, move attempt, or completed session.
 | `is_correct` | Whether the move attempt matched the expected move. Filled for move attempts. |
 | `response_time_ms` | Server monotonic time since the side was selected or the previous attempt completed, rounded to nonnegative milliseconds. Includes request/UI waiting time; filled for move attempts. |
 | `fsrs_rating` | Again, Hard, Good, or Easy for a completed Repeating session, including one closed early after a mistake. Empty for Learning completion. |
+| `recorded_moves_uci` | The line's moves when the event was recorded, if a catalog switch has given the event a line with other moves; `move_index` counts in these. Empty otherwise. Since 2026-12-23. |
 
-## player_lines (6 fields)
+## player_lines (9 fields)
 
 One row per player and opening line. The primary key is (player_id, line_id).
 
@@ -387,7 +467,18 @@ One row per player and opening line. The primary key is (player_id, line_id).
 | `last_reviewed_at` | When the player last completed a review of the line or closed one early after a mistake. |
 | `next_review_at` | When the line is due for review again. |
 | `fsrs_state` | Current FSRS state used to update the review schedule. |
+| `fails_in_row` | Failed reviews (Again) in a row (R23). |
+| `to_relearn` | 1 while the line is listed under "To relearn" and its reviews pause (R23). |
+| `moved_from` | JSON list of the progress rows that a catalog switch moved or joined here, each with its line, that line's moves and its values as they were. Empty otherwise. Since 2026-12-23. |
 
+## catalog_switches (3 fields)
+
+One row per catalog the database was given, the last one current: `switch_id`,
+`catalog` (SHA-256 of the catalog's rows) and `switched_at`. Since 2026-12-23.
+
+Three more tables refer to families and lines: `study_batches`,
+`study_batch_items` and `study_attempts`, for Learning in batches. Their fields
+are described in `PRACTICE_SCHEMA` in `backend/store.py`.
 
 ### Declared types and required values
 
@@ -432,12 +523,19 @@ operations preserve existing line IDs.
 | `practice_events.is_correct` | `INTEGER` | nullable |
 | `practice_events.response_time_ms` | `INTEGER` | nullable |
 | `practice_events.fsrs_rating` | `TEXT` | nullable |
+| `practice_events.recorded_moves_uci` | `TEXT` | nullable (since 2026-12-23) |
 | `player_lines.player_id` | `TEXT` | required (NOT NULL) |
 | `player_lines.line_id` | `INTEGER` | required (NOT NULL) |
 | `player_lines.learned_at` | `TEXT` | required (NOT NULL) |
 | `player_lines.last_reviewed_at` | `TEXT` | nullable |
 | `player_lines.next_review_at` | `TEXT` | required (NOT NULL) |
 | `player_lines.fsrs_state` | `TEXT` | required (NOT NULL) |
+| `player_lines.fails_in_row` | `INTEGER` | required (NOT NULL), default 0 |
+| `player_lines.to_relearn` | `INTEGER` | required (NOT NULL), default 0 |
+| `player_lines.moved_from` | `TEXT` | nullable (since 2026-12-23) |
+| `catalog_switches.switch_id` | `INTEGER` | generated integer primary key |
+| `catalog_switches.catalog` | `TEXT` | required (NOT NULL) |
+| `catalog_switches.switched_at` | `TEXT` | required (NOT NULL) |
 
 The composite `player_lines` primary key is `(player_id, line_id)`; both
 columns are explicitly required. Named uniqueness, foreign keys and check
@@ -448,10 +546,12 @@ constraints are described under Storage operations and constraints.
 | Path | What it does |
 |---|---|
 | `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7 for the oldest layouts and `link_new_line` for an added line; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` and `Store._add_rebuild_columns` are decision 9; `add_line` returns the merged-into line for a stored route, else upserts on the family and its moves (decision 6) |
-| `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings and its inputs: the catalog before the rebuild (`source_catalog.sqlite`) and the master and online counts; `--from-list` writes a source from the whole opening list ([not adopted](#unfiltered-source-not-adopted-2026-12-23)) |
+| `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings, its inputs (`lichess_openings.tsv`; `source_catalog.sqlite` for the IDs and sides of the families; the counts `masters.json` and `online.json`) and its output, the app's catalog (`catalog.sqlite`, SHA-256 `0225fbbfc4c910aa7cbd374ac51308181af132ffa8aebe8879158f31e7448b23`) |
+| `backend/catalog_switch.py` | Moves a database to `catalog.sqlite` when the backend starts (decision 9); `create_backend` in `backend/practice_controller.py` asks for it |
+| `backend/catalog_data/catalog_2026-12-08.sqlite` | The app's database from 2026-12-08 to 2026-12-23, SHA-256 `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836`: for the pages that describe it, the tests and a way back |
 | `backend/practice_controller.py`, `backend/ml_controller.py` | Refuse heading lines in Learning and in a new repertoire entry |
 | `backend/demo.py` | Picks the first learnable line for the terminal demo |
-| `backend/tempo_demo.sqlite` | Since 2026-12-08 the rebuilt catalog: 72 families, 1,962 lines (1,243 learnable), 450 routes, no practice data; since 2026-12-22 with the two extension columns; SHA-256 `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836` (`5f24494e…` before them). Until then: upgraded by decision 9, 82 families (43 white, 39 black), 2,719 lines |
+| `backend/tempo_demo.sqlite` | Since 2026-12-23 the rows of `catalog.sqlite` with empty practice tables: 101 families, 2,262 lines (1,466 learnable), 657 routes; SHA-256 `5823f21bc050bb4bb7fdbc93dd1409fe415af889a5db1388cd6d3ebd30b49c18`. From 2026-12-08 until then the rebuilt catalog: 72 families, 1,962 lines (1,243 learnable), 450 routes, no practice data; since 2026-12-22 with the two extension columns; SHA-256 `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836` (`5f24494e…` before them). Until then: upgraded by decision 9, 82 families (43 white, 39 black), 2,719 lines |
 | `frontend/src/lib/learning.ts` | `distinguishingMoves` labels same-name lines from the move where they first differ, for example "7…Be6 8.f3" (decision 5) |
 | `frontend/src/lib/catalog.ts`, `frontend/src/components/LearnPage.tsx`, `frontend/src/components/FamilyPage.tsx`, `frontend/src/lib/practiceApi.ts` | Group the API catalog into families and show learnable lines with distinguishing moves; related lessons use shared opening plies |
 
@@ -543,9 +643,28 @@ db.close()
 - The catalog rebuild was implemented on 2026-12-08 and changed decisions 6
   to 8; the [catalog rebuild proposal](../../open/catalog-rebuild.md) keeps
   its rules, results and the owner's decisions and lists nothing open.
-- Whether the app moves to a catalog built from the whole opening list, and the
-  sides of its 43 new families, wait for the owner; the candidate is built and
-  compared ([unfiltered source](#unfiltered-source-not-adopted-2026-12-23)).
+- **Moves a player never saw, after the switch of 2026-12-23.** Whoever held 451
+  or 1235 meets one to three own moves in the next review that were never taught
+  ([decision 9](#9-older-databases-are-upgraded-when-the-backend-starts)), and
+  can now hold two different own moves for one position: 429 plays 3.Nf3 where
+  404, 417, 420 and 427 play 3.g3, and 1260 plays 3…e5 where 17 Smith-Morra lines
+  that fitted 1235 play 3…dxc3. The owner can choose between:
+  the review as built; listing the line under "To relearn" first, which needs
+  another text, because the app says there that the line failed twice; and
+  keeping 451 and 1235 as they were for their present holders, as decision 6 does for a
+  removed line.
+- **Default suggestions.** 21 lines that the app suggested to a new player are no
+  longer suggested, because a line that came back stands before them and plays
+  another own move
+  ([Batching, section 12](../learning-redesign/learning-redesign.md#12-worked-examples)).
+  Whether the walk should put the earlier lines first is not decided.
+- **Order of the 27 openings that are new to the app.** The approved study order and the popularity
+  numbers (`frontend/src/data/openingDifficulty.json` and `openingPopularity.json`)
+  do not have them, so Learning lists them under "Unranked", or last by
+  popularity. Barnes Opening and Nimzo-Larsen Attack, which returned, are in both.
+- **Main lines.** The 72 earlier openings kept theirs at the switch; the rule run
+  again over the new catalog would change eight
+  ([main lines](../learning-redesign/evidence/main-lines/main-lines.md#the-catalog-of-2026-12-23)).
 
 ## Catalog and data overview sources
 
@@ -585,8 +704,9 @@ The data drawings of both pages and the catalog page's two generated number
 tables are written by
 `docs/topics/catalog-data/catalog_figures.py` into marked regions of
 the two `index.md` files (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
-the database page its input is the app's database,
-`backend/tempo_demo.sqlite`: it checks its SHA-256, asserts the numbers
+the database page its input is the app's database of 2026-12-08,
+`backend/catalog_data/catalog_2026-12-08.sqlite` since 2026-12-23 (the pages do not
+describe the new catalog yet): it checks its SHA-256, asserts the numbers
 listed under [catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08)
 and fails when one differs. The figure of practice rows, and the "before"
 side of the rebuild chapters, read the catalog before the rebuild,
@@ -651,7 +771,8 @@ every user's modified database. No experimental result is changed.
 ## Catalog shape after the rebuild (2026-12-08)
 
 A read-only query on 2026-12-08 supplied the numbers and rows that the
-first group of chapters of the page shows. Input: `backend/tempo_demo.sqlite`,
+first group of chapters of the page shows. Input: `backend/tempo_demo.sqlite`
+of that time, since 2026-12-23 `backend/catalog_data/catalog_2026-12-08.sqlite`,
 SHA-256 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`
 until 2026-12-22 and `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836`
 since, when two columns were added and no other value changed;
@@ -760,15 +881,39 @@ Black's 5 moves in a Black session, White's 5 in a White session and all 10
 in a Both session; the app plays the rest. It ends on Black's move, as every
 learnable line of a Black family does after CR4.
 
-## Unfiltered source, not adopted (2026-12-23)
+## Catalog shape since 2026-12-23
+
+A read-only query (`mode=ro`) of `backend/tempo_demo.sqlite` on 2026-12-23,
+SHA-256 `5823f21bc050bb4bb7fdbc93dd1409fe415af889a5db1388cd6d3ebd30b49c18`. These
+are counts over catalog data and hold for the committed file.
+
+| Quantity | Value |
+|---|---|
+| Lines; families | 2,262; 101 |
+| Families and lines by side | White 47 families, 1,028 lines (668 learnable); Black 54 families, 1,234 lines (798 learnable) |
+| Learnable lines; headings | 1,466; 796 |
+| Learnable lines with lines below them | 17 |
+| Lines with a parent; roots | 2,030; 232 |
+| Links from a line to its root | 0 to 15 |
+| Learnable length | 9 to 35 plies, median 12; 5 to 18 own moves, median 6 |
+| Heading length | 1 to 24 plies, median 8; 32 headings of 1 or 2 plies |
+| Lines per family | median 5; 34 families have one line; the five largest hold 823 lines (36.4%) |
+| Extended lines | 455 learnable lines in 88 families: 103 lines gained 1 own move, 138 gained 2, 65 gained 3, 51 gained 4, 33 gained 5, 38 gained 6, 17 gained 7, 9 gained 8 and 1 gained 9; 61 of the 455 have `original_move_changed` 1 |
+| Positions and counts | every row has a `position`; `master_games` is empty on 757 rows and `online_games` on 769, all of them headings |
+| Routes | 657, pointing at 352 rows; 251 of the routes at headings |
+| IDs | 2,034 rows have the ID of their line in the opening list; 228 headings are named by the build, IDs 3866 to 4093 |
+| Names shared by more than one line | 182 names, 556 lines |
+
+## Unfiltered source, adopted on 2026-12-23 {#unfiltered-source-not-adopted-2026-12-23}
 
 At the owner's request the import tool was run on the whole Lichess opening
 list instead of the lines with at least four White moves, with the grouping and
 the rebuild rules unchanged, and then without 37 lines the owner dropped by hand.
-**The result is a candidate. The app and `source_catalog.sqlite` are unchanged;
-switching is the owner's decision.**
+**The app reads the result since 2026-12-23.** The owner decided it on that day,
+after reading the new learnable lines: "Switch the app". In this section "today"
+is the catalog of 2026-12-08, and "the candidate" is the one the app has now.
 
-| Step | Today: lines; families | Whole list: lines; families |
+| Step | Catalog of 2026-12-08: lines; families | Whole list: lines; families |
 |---|---|---|
 | Opening list | 3,865; 140 | 3,865; 140 |
 | After the length filter | 2,719; 91 | no filter |
@@ -785,11 +930,10 @@ switching is the owner's decision.**
 **Rebuild it**, from the repository root; no token is needed:
 
 ```
-python -m backend.catalog_build --from-list --out full_source.sqlite
-python -m backend.catalog_build --source full_source.sqlite --masters backend/catalog_data/masters_unfiltered.json --online backend/catalog_data/online_unfiltered.json --out candidate_catalog.sqlite
+python -m backend.catalog_build --out new_catalog.sqlite
 ```
 
-The file is not tracked. Two builds gave the same bytes, SHA-256
+The result is kept as `backend/catalog_data/catalog.sqlite`. Two builds gave the same bytes, SHA-256
 `0225fbbfc4c910aa7cbd374ac51308181af132ffa8aebe8879158f31e7448b23` with Python
 3.14.0, SQLite 3.50.4 and chess 1.11.2; the bytes can differ with another
 SQLite, the SQL text (`iterdump` joined by newlines, SHA-256
@@ -798,10 +942,9 @@ SQLite, the SQL text (`iterdump` joined by newlines, SHA-256
 **Inputs.** The list is `backend/catalog_data/lichess_openings.tsv`
 ([provenance](provenance.md#source), restored from `825e9d8`). 2,642 master and
 1,356 online counts were fetched from the Lichess explorer on 2026-12-23, the
-online ones with the owner's token, into `masters_unfiltered.json` and
-`online_unfiltered.json`, which also hold every earlier count unchanged. They
-are separate files because the new counts would fill empty counts on headings
-of today's catalog. **Limit:** the online counts of the restored lines are about
+online ones with the owner's token. Since the adoption they are in the tool's two
+count files, `masters.json` and `online.json`, which also hold every earlier count
+unchanged; the smaller files are in Git at `06038ee`. **Limit:** the online counts of the restored lines are about
 two weeks newer than the others; the position after 1.e4 c6 had 224,161,885
 games then and 227,348,669 on 2026-12-23, 1.4% more.
 
@@ -812,6 +955,16 @@ get IDs 95 to 137 in name order. Headings the build names itself are numbered
 from 3866 in every build: 228 of today's 362 numbers mean another position in
 the candidate, so an ID from 3866 up is no identity across builds.
 
+**The catalog of 2026-12-08 again.**
+`python -m backend.catalog_build --source backend/catalog_data/source_catalog.sqlite --out earlier.sqlite`
+gives its families, routes and lines, except that the newer counts fill empty
+counts on six headings (1078, 4049, 4050, 4060, 4073 and 4074; checked on
+2026-12-23). `catalog_2026-12-08.sqlite` keeps it exactly. **To go back**, put that
+file in the place of `backend/catalog_data/catalog.sqlite`, restore
+`backend/opening_walk.json` and `backend/tempo_demo.sqlite` from `06038ee`, and
+start the app: databases move back by decision 9, with their practice data. A
+player's lines that the earlier catalog lacks then stay with that player as headings.
+
 **Sides.** 21 of the new families are named "Defense" and are Black by decision
 1. The other 22 take the hand label of the historical classifier, listed as
 `RESTORED_FAMILY_SIDES` in `backend/catalog_rules.py`: 18 White, and Duras
@@ -821,8 +974,13 @@ says `both` for East Indian Defense, Horwitz Defense, King's Knight Opening,
 Lasker Simul Special, Wade Defense and Yusupov-Rubinstein System. Only Accepted
 and Declined families are folded (new to the grouping: Center Game Accepted,
 Danish Gambit Declined, Englund Gambit Declined), so near names such as Queen's
-Indian Accelerated and Queen's Indian Defense stay apart. The owner has not
-confirmed these sides.
+Indian Accelerated and Queen's Indian Defense stay apart.
+
+**The owner accepted these sides on 2026-12-23** with the decision to switch: told
+that it accepts them, four less certain ones included, the owner asked for no
+change. The four are East Indian Defense and Wade Defense (Black), and King's
+Knight Opening and Yusupov-Rubinstein System (White). Weakness: the game evidence
+for these four says `both`, so a player of the other side is not offered them.
 
 **Dropped by the owner (2026-12-23).** After reading the 262 new learnable lines
 that the rules give, the owner chose to drop those that no longer play the move
@@ -871,10 +1029,10 @@ kept, line by line, in [`comparison.json`](evidence/unfiltered-source/comparison
   Variation, Four Knights Variation, Fianchetto Line, with Bc5) merges into
   restored line 429, which plays its moves in another order and goes on.
   1235 (Sicilian Defense, Morphy Gambit, Andreaschek Gambit) merges into
-  restored line 1260, which reaches the same final position. Progress a player
-  has on them would need moving to those lines. No learnable line becomes a
-  heading. Both IDs are also in `backend/opening_walk.json`, the walk order of
-  today's lines, which would have to be made again for the candidate.
+  restored line 1260, which reaches the same final position. Progress on them
+  moves to those lines ([decision 9](#9-older-databases-are-upgraded-when-the-backend-starts)).
+  No learnable line becomes a heading. `backend/opening_walk.json`, the walk order,
+  was made again for the new catalog.
 - **The other 1,241 learnable lines** keep their moves, name and side; 24 hang
   under another position. Of the 357 headings named by the list, 1269 goes, 3110
   shows another move order and 6 more hang under another position.
@@ -896,7 +1054,7 @@ pass CR12 only with it and are dropped at CR13.
 
 **Checks.** With the old filter switched back on, the step gives exactly the
 lines, families and parents of `source_catalog.sqlite`, and the build then gives
-the three catalog tables of `backend/tempo_demo.sqlite`. The app database
+the three catalog tables of `backend/tempo_demo.sqlite` at `06038ee`. The app database
 before the filter (`4ef8d43:demo/tempo_demo.sqlite`, 3,865 lines), upgraded by
 `Store`, gives the same lines, IDs, family names and sides as the new step. In
 the candidate, every move is legal, every stored position is the one its moves
@@ -1054,7 +1212,9 @@ These are implementation facts, not new runtime or migration test results.
   retention policy or application-level busy retry is configured here.
 - Construction creates missing tables. Recognized legacy layouts trigger the
   transactional rebuild described in decision 9, and a catalog without the
-  `learnable` column gets the upgrade added to decision 9 on 2026-12-08. This is a specific layout
+  `learnable` column gets the upgrade added to decision 9 on 2026-12-08. `create_backend`
+  also gives the database the app's catalog (decision 9, since 2026-12-23); a plain
+  `Store(path)` does not. This is a specific layout
   detector, not a general schema-version migration framework. Migration turns
   foreign-key enforcement off on that connection, then checks all references
   before committing. `run_statements` avoids `executescript`'s implicit commit.

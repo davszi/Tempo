@@ -109,6 +109,11 @@ the [section 8.6 script](evidence/2026-12-09-revised-arithmetic/revised_arithmet
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Lines | 355 | 276 | 210 | 139 | 108 | 92 | 27 | 16 | 14 | 5 | 1 |
 
+These counts and the chances of section 8 are of the catalog of 2026-12-08, which
+the script now reads from `backend/catalog_data/catalog_2026-12-08.sqlite`. The
+catalog the app reads since 2026-12-23 has, for the same `M`, 485, 304, 234, 153,
+114, 113, 27, 16, 14, 5 and 1 of 1,466 lines.
+
 Against the 2026-11-16 limits (section 7.10), only 159 lines change limit:
 the 139 lines of 8 moves (2 → 1) and the 20 lines of 13 or more (3 → 2).
 Both changes make the rule stricter. A review plays one stored order of the

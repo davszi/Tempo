@@ -49,7 +49,8 @@ implementation facts, not additional accepted product decisions:
   frontend and runs the app under Gunicorn (one worker, four threads) for
   Render hosting; `backend/hosting.py` creates the database named by
   `TEMPO_DATABASE` (`/var/data/tempo.sqlite` by default), fills an empty one
-  with the catalog only from `backend/tempo_demo.sqlite`, and sets Secure
+  with the catalog only from `backend/catalog_data/catalog.sqlite` (since
+  2026-12-23; a restored older one moves to that catalog), and sets Secure
   cookies. Since `b76e12d` there is no persistent volume: Render's free plan
   has none, so `deploy/start.sh` restores the database from an S3-compatible
   bucket and runs the app under `litestream replicate`
@@ -57,12 +58,14 @@ implementation facts, not additional accepted product decisions:
   been built on Render; no later record says it was, and the 2026-11-26
   site refactor did not check a deployment.
 - The current browser uses the opening family's side. The backend and terminal
-  demo also support White, Black and Both. Since 2026-12-08 the app reads the
-  rebuilt catalog that `backend/catalog_build.py` writes from the catalog
-  before the rebuild (`backend/catalog_data/source_catalog.sqlite`, 2,719
-  lines in 82 families): 1,962 lines in 72 families, 1,243 of them
-  learnable, with learnability stored in a `learnable` column and the
-  practice tables cleared. Since 2026-12-08 Repeating also plays a line's
+  demo also support White, Black and Both. Since 2026-12-23 the app reads the
+  catalog that `backend/catalog_build.py` builds from the whole Lichess opening
+  list: 2,262 lines in 101 families, 1,466 of them learnable, with learnability
+  stored in a `learnable` column. From 2026-12-08 until then it read the one
+  built from the lines with at least four White moves (1,962 lines in 72
+  families, 1,243 learnable). A database with an earlier catalog moves to the new
+  one when the backend starts and keeps its practice data
+  (`backend/catalog_switch.py`). Since 2026-12-08 Repeating also plays a line's
   stored case-1 routes in turn, counted from completed reviews. The
   rules and the switch are in [opening catalog structure](topics/catalog-data/catalog-data.md)
   and the [catalog rebuild](open/catalog-rebuild.md).
@@ -306,7 +309,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `graphify-out/`: local knowledge graph of the repository built by the graphify skill (`/graphify .`), ignored by Git; it holds machine-specific interpreter and root paths and is rebuilt or updated locally.
 
 - `frontend/`: React browser application. See [frontend ownership and scope](topics/app-practice/app-practice.md).
-- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), the catalog import tool (`catalog_build.py`, settings in `catalog_rules.py`, counts in `catalog_data/`), requirements, demo data, and tests in `backend/tests/`.
+- `backend/`: Python application (Flask app in `web.py`), accounts (`auth.py`) and password reset email (`reset_email.py`), hosted entry point (`hosting.py`), the catalog import tool (`catalog_build.py`, settings in `catalog_rules.py`, inputs and the built catalog in `catalog_data/`), the switch of older databases to that catalog (`catalog_switch.py`), requirements, demo data, and tests in `backend/tests/`.
 - `Dockerfile`: container image for Render hosting (frontend build, Gunicorn, `backend.hosting:hosted_app()`).
 
 ## Build and review
@@ -328,13 +331,13 @@ Run the backend tests (session grading, accounts, first review timing and the ca
 python -m unittest discover -s backend/tests -t .
 ```
 
-Rebuild the catalog from the catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, into a new file ([import tool](open/catalog-rebuild.md#6-the-import-tool)); `backend/tempo_demo.sqlite` holds the catalog it built on 2026-12-08, with the two extension columns filled on 2026-12-22:
+Build the catalog from the opening list, `backend/catalog_data/lichess_openings.tsv`, into a new file ([import tool](open/catalog-rebuild.md#6-the-import-tool)). `backend/catalog_data/catalog.sqlite` is its committed output. When the backend opens a database with another catalog, `backend/tempo_demo.sqlite` included, it gives the database this one and keeps the practice data ([catalog decision 9](topics/catalog-data/catalog-data.md#9-older-databases-are-upgraded-when-the-backend-starts)). After a change of the catalog, remake `backend/opening_walk.json` with `python -m backend.opening_walk`:
 
 ```powershell
 python -m backend.catalog_build --out new_catalog.sqlite
 ```
 
-`--from-list` writes a source with every line of the Lichess opening list instead of building; the app does not use it ([unfiltered source](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
+With `--source backend/catalog_data/source_catalog.sqlite` it builds the app's earlier catalog, of 2026-12-08 ([unfiltered source](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
 
 ### Frontend development
 

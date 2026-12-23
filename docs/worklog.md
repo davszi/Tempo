@@ -2,6 +2,20 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Switch the app to the catalog of the whole opening list
+
+The owner decided it after reading the new learnable lines: "Switch the app". The app now has 2,262 lines in 101 openings, 1,466 of them learnable, instead of 1,962 in 72 with 1,243. The owner was told that this accepts the recorded sides of the new openings, four less certain ones included (East Indian Defense and Wade Defense Black, King's Knight Opening and Yusupov-Rubinstein System White), and asked for no change. Rule values and the choice of lines are unchanged.
+
+- **Import tool:** its default source is the whole opening list, and one pair of count files holds all counts. The built catalog is tracked as `backend/catalog_data/catalog.sqlite`; the app's database of 2026-12-08 stays as `catalog_2026-12-08.sqlite`.
+- **Older databases** move to the new catalog when the backend starts, in one transaction, and keep all practice data (`backend/catalog_switch.py`; [catalog decision 9](topics/catalog-data/catalog-data.md#9-older-databases-are-upgraded-when-the-backend-starts)). Progress on line 451 goes to 429 and on 1235 to 1260 with its schedule unchanged. The hosted app uses the same path; the image was not built.
+- **Main lines and walk:** the 72 earlier openings keep their main lines; the rule named the 29 new ones without network requests ([record](topics/learning-redesign/evidence/main-lines/main-lines.md#the-catalog-of-2026-12-23)). `backend/opening_walk.json` is remade.
+- **Pages** still describe the catalog of 2026-12-08; their scripts read that file by name. No page or figure was changed.
+- **Open** ([list](topics/catalog-data/catalog-data.md#open-questions)): how holders of 451 and 1235 meet moves they never saw, 21 earlier lines the default suggestions now leave out, the rank of 27 new openings, and eight main lines the rule would change.
+
+Correction: the comparison script said the newer counts fill empty counts on five headings of the earlier catalog; it is six (1078, 4049, 4050, 4060, 4073, 4074).
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 154 backend tests: 27 added, 7 removed or replaced); 118 ML tests; `compare.py --check`; copies of seven historical databases upgraded with every event and progress row kept; the app of `06038ee` and then this one run over HTTP on one database copy (learning list, a line that came back, a full session, a former holder of 451). Skipped: frontend tests and build and the formula check, because Node.js was not found, and the Docker image. Landed in `b45412e`, `e9127de` and the commit of this entry.
+
 ## 2026-12-23 Drop 37 lines from the unfiltered candidate catalog (not adopted)
 
 The owner read the 262 new learnable lines of the candidate and chose to drop the 37 that no longer play the move they are named after. The candidate now has 2,262 lines in 101 families, 1,466 of them learnable; before the drop it had 2,311 in 104 with 1,503. The app's catalog is unchanged, and its own 55 lines with a changed last move stay.

@@ -15,8 +15,8 @@ and the list of differences are in the
 
 Two steps, from "Start an opening" on the Repertoire screen:
 
-1. **Pick the opening** from the catalog (72 families in the catalog rebuilt
-   on 2026-12-08). It is learned from its family side; there is no side step
+1. **Pick the opening** from the catalog (101 families since 2026-12-23, 72
+   before). It is learned from its family side; there is no side step
    ([Opening tree, section 5](../learning-opening-tree/learning-opening-tree.md#5-family-side-only)).
 2. **Check the first batch.** The app suggests batch 1, starting with the main
    line ([Batching, section 5](../learning-redesign/learning-redesign.md#5-main-line));

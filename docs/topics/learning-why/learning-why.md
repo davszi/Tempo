@@ -55,11 +55,11 @@ One term per object; the pages use the same words.
 
 | Term | Meaning |
 |---|---|
-| Opening | One opening family of the catalog (a row of `opening_families`), for example the Caro-Kann Defense. The catalog rebuilt on 2026-12-08 has 72 families. The pages say "opening"; the catalog record says "family". |
+| Opening | One opening family of the catalog (a row of `opening_families`), for example the Caro-Kann Defense. The catalog has 101 families since 2026-12-23; the one of 2026-12-08, which the pages show, had 72. The pages say "opening"; the catalog record says "family". |
 | Family side | The side, White or Black, that chooses the opening (`opening_families.family_side`). An opening is learned from its family side only ([Opening tree, section 5](../learning-opening-tree/learning-opening-tree.md#5-family-side-only)). |
 | Own move | A move of the family side, the player's move. |
 | Opponent move | A move of the other side. |
-| Line | One learnable catalog line of an opening (`opening_lines` with `learnable = 1`): one exact sequence of moves from the start. The rebuilt catalog has 1,962 lines, of which 1,243 are learnable; only learnable lines are learned ([catalog decision 8](../catalog-data/catalog-data.md#8-only-subvariations-can-be-learned)). |
+| Line | One learnable catalog line of an opening (`opening_lines` with `learnable = 1`): one exact sequence of moves from the start. The catalog has 2,262 lines since 2026-12-23, of which 1,466 are learnable (1,962 and 1,243 before); only learnable lines are learned ([catalog decision 8](../catalog-data/catalog-data.md#8-only-subvariations-can-be-learned)). |
 | Tree | The lines of one opening drawn together: they share a start and split where they differ. |
 | Main line | The one line of an opening that Learning suggests first, chosen by the rule in [Batching, section 5](../learning-redesign/learning-redesign.md#5-main-line). |
 | Variation | Any other line of the opening; it leaves the main line, or another variation, at some move. |

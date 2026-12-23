@@ -13,7 +13,9 @@ folder was removed; its files and scripts are retrievable at commit `825e9d8`.
 The app's catalog is `backend/tempo_demo.sqlite`
 ([opening catalog structure](catalog-data.md)). The side labels are a proposal
 from the ML work; the team has not accepted them yet (see
-[open questions](#open-questions)).
+[open questions](#open-questions)), except that on 2026-12-23 the owner accepted
+those of the openings the app gained that day
+([sides](catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
 
 The source, classifier, side evidence and checks below describe the retired
 library build, not runnable tools in the current checkout. Read those files
@@ -155,6 +157,6 @@ This file is supporting historical evidence for [Catalog and data](catalog-data.
 
 Since 2026-12-23 the list is back in the tree as
 `backend/catalog_data/lichess_openings.tsv`, with the hash above, and
-`backend.catalog_build --from-list` groups it, with or without the length filter
+`backend.catalog_build` builds the app's catalog from it, without the length filter
 ([unfiltered source](catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
 Upstream freshness is still not verified.

@@ -34,7 +34,7 @@ Open [Tempo](http://127.0.0.1:5173/). Install dependencies once, then start both
 
 From the repository root, run `.\backend\run-demo.cmd` in PowerShell. To demonstrate a wrong move and retry, run `.\backend\run-demo.cmd --side black --grade Again`. The demo prints the grade, stability, next review time in UTC, and player ID. Use that ID to find records in `practice_events` and `player_lines` in `backend/tempo_demo.sqlite`.
 
-The tracked SQLite seed contains 1,962 lines across 72 opening families; 1,243
+The tracked SQLite seed contains 2,262 lines across 101 opening families; 1,466
 of them can be learned, each at least 9 half-moves long. The app loads 21 fitted FSRS weights from `backend/fitted_global.csv`.
 Since 2026-12-12 they are the refit of the 2026-12-09 experiment (attempt 1,
 seed 20261111); a new fit never replaces them automatically. `backend/synthetic_reviews.csv` is presentation telemetry;

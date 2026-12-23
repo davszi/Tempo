@@ -83,7 +83,9 @@ The rule is "Book, then masters" (Priyaaaanshu, 2026-12-09):
    line and it is in the catalog, that line. When the catalog has only part
    of it, the longest learnable catalog line along it.
    This rule decides 19 of the 72 openings (17 where references agree, 2
-   where the catalog has only part of the line).
+   where the catalog has only part of the line). The 29 openings the catalog
+   gained on 2026-12-23 were not looked up in references; rule 3 names their
+   main lines ([record](evidence/main-lines/main-lines.md#the-catalog-of-2026-12-23)).
 2. **Rival book lines.** Where references name rival main lines, the rival
    that masters play most.
    This rule decides 17 openings.
@@ -219,14 +221,30 @@ with hundreds of lines stays readable (R10); the daily review load of a batch
 
 ## 12. Worked examples
 
-Computed from the rebuilt catalog (`backend/tempo_demo.sqlite`, read only)
+Computed from the catalog of 2026-12-08 (since 2026-12-23 read from
+`backend/catalog_data/catalog_2026-12-08.sqlite`)
 with the rules of sections 3 to 6 (basic depth-first search in catalog order),
-`BATCH_CAP` 15, main lines from [`main_lines.csv`](evidence/main-lines/main_lines.csv), and one
+`BATCH_CAP` 15, main lines from [`main_lines_2026-12-09.csv`](evidence/main-lines/main_lines_2026-12-09.csv), and one
 choice this record leaves open: stopping (not skipping) at the first candidate
 that goes over (section 11). The page's figures compute these numbers with
 [`learning_figures.py`](learning_figures.py) (`check_walks` asserts them).
 Each later batch starts with the candidate that stopped the one before. These
 are design arithmetic on catalog data, not measurements.
+
+**In the catalog the app reads since 2026-12-23** the first batches of all three
+openings are the same, and later ones change where lines came back: Alekhine
+Defense batch 3 is 962 (4), 969 (4), 970 (3) and 971 (3), 14 in all; Caro-Kann
+Defense batch 2 is 1122 (6), 1135 (3) and 1138 (3), 12 in all, and lines 1128 and
+1130 are left out because 1122 plays another third move against `3.e5`. The app
+suggested these on 2026-12-23; `backend/tests/test_learning_batches.py` asserts both
+batches.
+
+The same happens elsewhere, because at a split the walk takes the lowest line ID
+first and a line that came back can have a lower one. For a new player who takes every batch as suggested, the
+72 earlier openings gave 348 lines and give 370 now; 21 of the 348, in 10
+openings, are no longer among them. A player can still add them by hand. Counted
+on 2026-12-23 with `Opening.suggest` in `backend/batches.py` on both catalogs and
+their walks.
 
 **Alekhine Defense** (Black; main line 1005, Modern Variation, Flohr
 Variation, `1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.Be2 c6`).

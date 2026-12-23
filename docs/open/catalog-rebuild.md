@@ -3,9 +3,12 @@
 Status: implemented on 2026-12-08, including Repeating's turns among a
 line's stored routes (section 5); the second half of CR15, mapping a merged
 line's moves on a later import, followed on 2026-12-22. The import tool (section 6) builds the
-catalog, and since 2026-12-08 the app reads it from `backend/tempo_demo.sqlite`;
-the catalog before the rebuild is kept as
-`backend/catalog_data/source_catalog.sqlite`. The owner asked on 2026-12-02
+catalog, and since 2026-12-08 the app reads it from `backend/tempo_demo.sqlite`.
+Since 2026-12-23 it is built from the whole Lichess opening list, without the
+original length filter ([section 7](#7-decisions)): 1,466 learnable lines in 101
+families instead of 1,243 in 72. The rules are the same; the counts in sections 2 to
+5 are of the earlier source, kept as
+`backend/catalog_data/source_catalog.sqlite`, and its catalog of 2026-12-08. The owner asked on 2026-12-02
 for a reusable import tool "but don't implement it yet" and for a page that
 explains the database. The owner's decisions so far are
 listed in [section 7](#7-decisions); everything else is the agent's proposal
@@ -445,7 +448,11 @@ the same moves both as a line and as a route, the line wins; the built catalog
 has no such pair. Tests:
 [`backend/tests/test_catalog_switch.py`](../../backend/tests/test_catalog_switch.py).
 `backend/catalog_build.py` always builds a new file from its source and does
-not use `Store.add_line`. *Why:*
+not use `Store.add_line`. Since 2026-12-23 practice data is kept when the app
+gets another catalog: a database moves to it at start-up, and progress on a merged
+line follows its route
+([catalog decision 9](../topics/catalog-data/catalog-data.md#9-older-databases-are-upgraded-when-the-backend-starts)).
+"The rebuild clears" above was the switch of 2026-12-08. *Why:*
 [decision 6](../topics/catalog-data/catalog-data.md#6-moves_uci-is-a-lines-permanent-identity)
 keeps a player's history attached to a line.
 
@@ -469,9 +476,10 @@ Added on 2026-12-22. The page "The catalog" (until 2026-12-23 part of
 each rule on lines of the catalog. This is a new reading of saved data; it
 reruns no analysis and changes no earlier conclusion.
 [`rule_figures.py`](../topics/catalog-data/rule_figures.py) reads every
-line, position and count below from `source_catalog.sqlite`,
-`tempo_demo.sqlite`, the two counts files and the rebuild analysis, and
-stops when one differs. Line numbers are `line_id`s before the rebuild
+line, position and count below from `source_catalog.sqlite`, the catalog
+of 2026-12-08 (`catalog_2026-12-08.sqlite`), the two counts files and the rebuild
+analysis, and stops when one differs. The catalog of 2026-12-23 numbers the
+headings above 3865 anew: 3900 is 3887 there. Line numbers are `line_id`s before the rebuild
 unless stated.
 
 | Rule | Example |
@@ -716,13 +724,16 @@ when its moves are unchanged.
 
 Built on 2026-12-08 at the owner's request ("build the import tool now"),
 as a tool that writes a new catalog file. The same day the owner asked to
-switch the app to it, "backing up first": `backend/tempo_demo.sqlite` now holds
+switch the app to it, "backing up first": `backend/tempo_demo.sqlite` then held
 the tool's catalog (SHA-256
 `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836`
 since the two extension columns of 2026-12-22,
 `5f24494e93998ae17fccfc4977bbc238ac1842e3a6efdf133a27797cb4a530c2`
 before), with
-empty practice tables (CR15). The
+empty practice tables (CR15). Since 2026-12-23 the tool reads the whole opening
+list, and its output is kept as `backend/catalog_data/catalog.sqlite`, the source
+from which databases are switched
+([catalog record](../topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)). The
 [capability map](../CAPABILITY_MAP.md#capabilities) lists it as `exists`.
 
 - **Code:** [`backend/catalog_build.py`](../../backend/catalog_build.py),
@@ -732,16 +743,19 @@ empty practice tables (CR15). The
   [`backend/tests/test_catalog_build.py`](../../backend/tests/test_catalog_build.py),
   143 lines against 200, 14 tests on the requirements' examples.
 - **Run**, from the repository root:
-  `python -m backend.catalog_build --out new_catalog.sqlite`; the source
-  defaults to `backend/catalog_data/source_catalog.sqlite`, the catalog
-  before the rebuild, because rebuilding the rebuilt catalog would apply the
-  rules twice.
+  `python -m backend.catalog_build --out new_catalog.sqlite`. It reads the opening
+  list, `backend/catalog_data/lichess_openings.tsv`. With
+  `--source backend/catalog_data/source_catalog.sqlite`, the default until
+  2026-12-23, it builds the catalog of 2026-12-08 again. A rebuilt catalog is no
+  source, because the rules would apply twice.
   It reads the source read-only, refuses to overwrite an existing file and
   prints a summary; `--summary` also writes it to a file.
-- **Input:** the current catalog's lines (owner's decision of 2026-12-07).
+- **Input:** the whole opening list (owner's decision of 2026-12-23); until then the
+  lines of the catalog before the rebuild (owner's decision of 2026-12-07).
 - **Counts:** `backend/catalog_data/masters.json` and
-  `backend/catalog_data/online.json` (online games without bullet), about
-  0.4 MB and 0.3 MB, copied from the rebuild analysis's caches; a missing
+  `backend/catalog_data/online.json` (online games without bullet), copied from
+  the rebuild analysis's caches and extended on 2026-12-23 to 5,524 and 3,255
+  positions for the whole list; a missing
   position stops the build unless `--fetch` is given, and online counts
   then need a personal Lichess token.
 - **Steps:** CR1 to CR16 in the order of section 3, the case split of CR6
@@ -934,17 +948,27 @@ details:
   reach a position on this line are not played, so their order is tested
   only through the line they are stored on.
 
+- **The source is the whole opening list, and the app is switched to its
+  catalog.** 2026-12-23, the owner: "I want to eliminate the original length
+  filter and apply the grouping that is curerntly applied and then the rebuild";
+  after reading the 262 new learnable lines, "Drop those 37"; then "Switch the
+  app". It replaces the source decision of 2026-12-07 ("we keep the current opening
+  database"). The rule values are unchanged. Weakness: CR12's bar at 3 own moves
+  falls so low that one master game passes it, and the 37 dropped lines are a list
+  that has to be read again when counts or rules change.
+
+- **The sides of the new families are accepted.** 2026-12-23, the owner, told that
+  the switch accepts the recorded sides, four less certain ones included, asked
+  for no change. The four: East Indian Defense and Wade Defense are Black; King's
+  Knight Opening and Yusupov-Rubinstein System are White. Weakness: the game
+  evidence for these four says `both`
+  ([sides](../topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
+
 ## 8. Open questions
 
-- On 2026-12-23 the owner asked for the rebuild without the original length
-  filter: "I want to eliminate the original length filter and apply the
-  grouping that is curerntly applied and then the rebuild". This would replace
-  the source decision of 2026-12-07 ("we keep the current opening database").
-  The candidate is built with the rules unchanged, less 37 lines the owner
-  dropped on 2026-12-23 because they no longer play the move they are named
-  after: 1,466 learnable lines in 101 families instead of 1,243 in 72. Adopting
-  it is the owner's later decision
-  ([unfiltered source](../topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
+- How a player who held 451 or 1235 should meet the moves of 429 and 1260 that
+  they never saw waits for the owner
+  ([catalog open questions](../topics/catalog-data/catalog-data.md#open-questions)).
 - Section 4 and the drawn trees are from the masters-only CR12. The mixed
   rule's whole-catalog effect (1,226 learnable lines, median 6 own moves)
   is in the [analysis](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#attempt-5-dropping-lines-that-cannot-reach-5-own-moves-2026-12-08),
