@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Say on the synthetic players page that reviews start at move 1
+
+With a project member's approval, [Synthetic players](topics/synthetic-clients/index.md#session-walkthrough) and its [record, section 6](topics/synthetic-clients/record.md#specification-versus-implementation) now say that a simulated review always starts at the line's first move, while the app can start a line part-way after shared moves. Until now only the grading record and page said so. The open item stays in the [session grading record, section 6.9](topics/session-grading/session-grading.md#69-part-way-lines); no code changed.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows; the changed paragraph viewed at 390 and 1600 px in the page's dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Keep the catalog's counts in the catalog record
 
 With a project member's approval, [section 8 of the opening tree record](topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets) no longer repeats the numbers of openings, sides and learnable lines or the lengths of lines. It links the [catalog shape](topics/catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08), which already states them, and keeps what Learning does with the catalog and the page's examples. One sentence of [An opening is a tree](topics/learning-opening-tree/index.md) now names both records; the page's numbers and figures are unchanged.

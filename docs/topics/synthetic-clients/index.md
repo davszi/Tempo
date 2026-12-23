@@ -152,6 +152,8 @@ The session row records a total time of 6,500 ms, which includes every attempt. 
 
 Retries are limited: since 2026-12-09 the simulator, like the app, allows one retry per move. If the retry is also wrong, or the review's mistakes exceed the line's limit, the review ends as Again and memory updates with that grade ([grading a review](session-grading.html#review)). The client's own description assumes instead that a wrong move is retried until it is right. Until 2026-12-09 the simulator allowed up to five attempts per move; the [record](synthetic-clients-record.html#6-implementation-and-open-choices) keeps that history.
 
+A simulated review always starts at the line's first move. The app can start a line part-way, skipping opening moves it shares with the line before when those were played cleanly; the simulator does not do this yet ([grading record, section 6.9](session-grading-record.html#69-part-way-lines)).
+
 </section>
 
 <section class="card" id="hidden-memory">
