@@ -441,7 +441,7 @@ Historical checks remain in [the worklog](../../worklog.md):
 - The `c12eb50` rebuild entry records controller checks on a database copy, all three terminal-demo sides, 12 frontend tests, a build and browser checks at 1440 by 900 and 375 by 812. These covered Black-side Learning, review mistakes/Again, re-learning, saved-lesson resume, drag interaction and theme changes, with no observed console errors or horizontal overflow.
 - The `5d6b81c` merge entry records `npm ci` with zero reported vulnerabilities, 12 tests and a successful build on Node.js 24.13.0. Backend, ML, documentation and browser checks were not rerun for the merge.
 
-`npm test` currently selects three files with 12 pure helper/sample tests. The older variation tests exercise `lib/variations.ts`; the current lesson uses `closestLines` in `lib/catalog.ts`. That suite alone does not verify the HTTP interface, browser persistence or integrated review behavior.
+`npm test` selects the ten files that `frontend/package.json` lists, with 52 helper and sample tests (counted in the source on 2026-12-23, not run). The older variation tests exercise `lib/variations.ts`; the current lesson uses `closestLines` in `lib/catalog.ts`. That suite alone does not verify the HTTP interface, browser persistence or integrated review behavior.
 
 ## Human overview and figure sources
 

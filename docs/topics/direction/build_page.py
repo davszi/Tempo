@@ -5,7 +5,7 @@ the inline SVG drawings defined here and the links of the open-work records.
 The pass-chance plot takes its numbers from the section 5 table of
 direction.md, the output of evidence/pass_chance_at_due.py as run on
 2026-11-26 at 54c6d0c. That script cannot be rerun on the current tree: the
-catalog was rebuilt on 2026-12-07 and the mistake limits were revised on
+catalog was rebuilt on 2026-12-08 and the mistake limits were revised on
 2026-12-09, so the table is a historical record and is read, not recomputed.
 The other drawings hold text from the records named in direction.md, section 7.
 

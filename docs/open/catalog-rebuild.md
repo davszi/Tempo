@@ -775,7 +775,7 @@ Each with its date, who decided, the words and the known weakness.
   (CR11).
 - **Joke lines handled.** 2026-12-01, the owner, asking for the counts: "yes,
   fetch the Lichess game counts, but also care for joke lines". The joke list
-  itself is the agent's and is open (section 8).
+  itself is the agent's; the owner accepted it on 2026-12-08, see below.
 - **Four online traps protected.** 2026-12-01, the owner: "yes, protect
   those". Weakness: chosen by judgement, not data; they stay short.
   Replaced on 2026-12-08, see below.

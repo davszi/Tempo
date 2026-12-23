@@ -379,7 +379,7 @@ for g in app-practice/board_figures.py catalog-data/catalog_figures.py \
          session-grading/page_figures.py synthetic-clients/figures.py \
          system-architecture/build_page.py fsrs-training/build_page.py \
          study-fsrs-memory/build_page.py weight-space-programming/figures.py \
-         direction/build_page.py; do
+         direction/build_page.py learning-redesign/learning_figures.py; do
   python docs/topics/$g --check || echo "out of date: $g"
 done
 ```
@@ -434,10 +434,10 @@ The [GitHub Pages workflow](../.github/workflows/pages.yml) checks out the pinne
 
 `reference_listing = true` enables kit 5's automatic Reference section, as
 requested on 2026-11-15. Tracked Markdown under `docs/` and `ml/experiments/` is listed there using the kit's normal eligibility rules. The
-starter Guide page and its source record have been removed. Home and the
-fifteen pages of the 2026-11-26 refactor (explanation and setup, studies,
-lessons, supporting, direction) form the main navigation; [the reading index](index.md#reading-order)
-defines their order and which canonical records each overview explains. A local build or commit is
+starter Guide page and its source record have been removed. Home, six
+Learning pages, five Repeating pages and sixteen other pages (explanation and setup, studies,
+lessons, supporting, direction; one of them hidden) form the main navigation; [the reading index](index.md#reading-order)
+defines the order of the sixteen and which canonical records each overview explains. A local build or commit is
 not a GitHub Pages deployment.
 
 A repository administrator enables the workflow under **Settings → Pages → Build and deployment → Source → GitHub Actions**. Once the first deployment succeeds, the workflow's `github-pages` environment shows the live URL.

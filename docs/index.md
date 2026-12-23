@@ -3,7 +3,8 @@
 [Project context](PROJECT_CONTEXT.md) owns purpose, accepted decisions,
 repository orientation and run/build commands. [Task routes](../AGENTS.md)
 identify the adopted shared guides. Since the 2026-11-26 site refactor the
-site has a home page and sixteen pages; each page below has
+site has a home page and the sixteen pages listed below, plus
+six Learning and five Repeating pages; each page below has
 a canonical record in its topic folder, except The database, whose record is
 Catalog & Data. The sidebar groups them as Learning,
 The app, Memory and scheduling, Simulator and training, Studies,

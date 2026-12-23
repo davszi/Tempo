@@ -259,7 +259,8 @@ exceptions and can drift from the tree.
 such as the Najdorf with 6.Bg5, on its own before its subvariations.
 
 **Changed on 2026-12-08: learnability is stored.** The rebuilt catalog keeps
-18 case-3b lines learnable although lines hang below them (owner's decision),
+16 case-3b lines learnable although lines hang below them (owner's decision
+on the 18 such lines of the analysis run; the import tool ends with 16),
 so "no line below it" no longer decides it. `opening_lines.learnable` holds
 1 for a line a player can learn and 0 for a heading; the import tool sets it
 and `LEARNABLE` in `backend/store.py` is now `o.learnable = 1`. The
@@ -464,7 +465,7 @@ does not apply the app's Learning restriction, so since 2026-12-08 it reads
 the rebuilt catalog's headings as well as its learnable lines. Historical
 game-evidence sources belong to the [opening library record](provenance.md).
 `backend/synthetic_clients.py` reads the new tables unchanged; with
-`--one-line-per-family` it now draws from 82 families instead of 91.
+`--one-line-per-family` it now draws from 72 families instead of 91.
 `backend/synthetic_reviews.csv` was not regenerated.
 
 ## Evidence

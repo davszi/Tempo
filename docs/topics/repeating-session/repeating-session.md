@@ -128,7 +128,7 @@ The Alekhine Defense is the only opening with due lines, so it is suggested.
 | 1 | 1005 Modern, Flohr | 5 | 90.2% | move 1 | Good | day 44 |
 | 2 | 1008 Modern, Vitolins Attack | 5 | 90.2% | move 5 | Good | day 44 |
 
-- Both lines are at 90.2%, a tie, so the walk order (1005, 1008, 986, 985)
+- Both lines are at 90.2%, a tie, so the walk order (1005, 1008, 985, 986)
   puts 1005 first.
 - 1008 shares its first 4 own moves (to `4...Bg4`) with 1005, played cleanly
   there, so it starts at its own move 5 (`5...Nb6` after `5.c4`): one newly

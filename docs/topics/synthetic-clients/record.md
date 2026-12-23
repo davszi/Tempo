@@ -310,7 +310,7 @@ one of the package experiment datasets or as a validated human calibration.
 ## 7. Offline simulator and hidden memory
 
 Code: `ml/tempo_ml/`; setup: [ML development](../../development/ml.md).
-Since 2026-11-16 FSRS memory is the only hidden memory
+Since 2026-11-17 FSRS memory is the only hidden memory
 ([move recall record, section 3.1](../move-recall/move-recall.md#31-fsrs-memory-is-the-only-hidden-memory-model)):
 
 | Implementation | Initial state and updates |
@@ -319,7 +319,7 @@ Since 2026-11-16 FSRS memory is the only hidden memory
 
 The multiplicative model (`memory/multiplicative.py`, `MultiplicativeStability`;
 first exposure S = 1 day, clean session S × (1 + 1.5·exp(2(1−R))), lapse
-min(previous S, max(1 day, S × 0.3))) was removed on 2026-11-16 and is
+min(previous S, max(1 day, S × 0.3))) was removed in `54446db` on 2026-11-17 (decided 2026-11-16) and is
 retrievable at commit `b854419`. It remains the hidden memory of the
 historical 2026-11-13 experiment; the two subsections below describe it for
 reading that experiment.
@@ -347,7 +347,7 @@ populations.
 
 ### How the two updates differ
 
-Historical: the multiplicative model was removed on 2026-11-16.
+Historical: the multiplicative model was removed on 2026-11-17 (decided 2026-11-16).
 
 Until 2026-11-16, with the earlier grading rule, everything except the
 stability update was shared: the recall curve and per-move draws
@@ -375,7 +375,7 @@ catalog grouping also differed.
 
 ### Worked example: one review under both rules
 
-Historical: the multiplicative model was removed on 2026-11-16, and the
+Historical: the multiplicative model was removed on 2026-11-17 (decided 2026-11-16), and the
 pass chance R^6 below is the earlier no-mistake rule.
 
 Computed on 2026-11-16 with the package's own update functions
@@ -466,7 +466,7 @@ The two configuration files `ml/configs/fsrs-memory.json` and
 `ml/configs/fsrs-memory-holdout.json` set the following values, which are
 synthetic settings, not measured human traits. They repeat the
 `GenerationConfig` defaults (`simulator/practice.py`, lines 29–50) except
-the hold-out seed and size. Until 2026-11-16 two further files configured the
+the hold-out seed and size. Until 2026-11-17 two further files configured the
 multiplicative memory; `54446db` removed them.
 
 | Setting | Main / hold-out value |

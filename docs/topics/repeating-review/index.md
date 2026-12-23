@@ -1,7 +1,7 @@
 +++
 title = "What happens in one review?"
 slug = "repeating-review"
-description = "One Repeating review tests one learned line without help: what the screen shows, the one more try after a wrong move, the three ways a review fails, how the speed is measured, and how mistakes and speed give the grade. Part of the accepted Repeating design; most of it runs in the app."
+description = "One Repeating review tests one learned line without help: what the screen shows, the one more try after a wrong move, the three ways a review fails, how the speed is measured, and how mistakes and speed give the grade. Part of the accepted Repeating design; everything on this page runs in the app."
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css", "learning-redesign/learning-redesign.css"]

@@ -388,7 +388,7 @@ Rather than simulating one uniform average human, human testers are clustered (e
 - Goodness-of-fit is validated using two-sample Kolmogorov-Smirnov tests comparing synthetic vs human hesitation distributions and grade frequencies.
 
 This is a future validation method, not a guarantee of human
-realism. The page also names a chi-squared test for grade frequencies;
+realism. The page once proposed a chi-squared test for grade frequencies;
 that test is not specified here as an accepted requirement. Choosing the
 test for discrete grade counts, its sampling assumptions and acceptance
 criteria remains open. No such check has been executed by the package's

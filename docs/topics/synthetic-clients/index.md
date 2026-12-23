@@ -162,12 +162,12 @@ A simulated review always starts at the line's first move. The app can start a l
 <p class="slide-eyebrow">Synthetic players · hidden memory</p>
 <p class="slide-title">FSRS memory turns each session's grade into new stability: from 4 days, Hard gives 10.2 and Easy 23.2</p>
 <div class="slide-main"><div class="sc-fig"><div class="sc-w"><img src="../figures/synthetic-clients-fsrs-update-face.svg" alt="FSRS memory on a log scale of days. A line's first session sets stability from its grade: 0.21, 1.29, 2.31 or 8.30 days for Again, Hard, Good or Easy. An on-time review of a line at 4 days moves it to 1.0, 10.2, 14.3 or 23.2 days, and its difficulty from 5 to 8.34, 6.67, 4.99 or 3.31."></div><div class="sc-n"><img src="../figures/synthetic-clients-fsrs-update-narrow.svg" alt="FSRS memory on a log scale of days. A line's first session sets stability from its grade: 0.21, 1.29, 2.31 or 8.30 days for Again, Hard, Good or Easy. An on-time review of a line at 4 days moves it to 1.0, 10.2, 14.3 or 23.2 days, and its difficulty from 5 to 8.34, 6.67, 4.99 or 3.31."></div></div></div>
-<p class="slide-scope">FSRS-6 default weights with C = 0.5 · each simulated player has its own weights around these · the only hidden memory since 2026-11-16</p>
+<p class="slide-scope">FSRS-6 default weights with C = 0.5 · each simulated player has its own weights around these · the only hidden memory since 2026-11-17</p>
 <!-- /slide -->
 
 ## FSRS memory turns each session's grade into new stability and difficulty
 
-<p class="bs-lead">The grade sets how much a line's stability grows in FSRS-6, every simulated player's hidden memory since 2026-11-16: in this chapter's example, an on-time review takes a line from 4 days to 10.2 days if graded Hard and to 23.2 if graded Easy.</p>
+<p class="bs-lead">The grade sets how much a line's stability grows in FSRS-6, every simulated player's hidden memory since 2026-11-17: in this chapter's example, an on-time review takes a line from 4 days to 10.2 days if graded Hard and to 23.2 if graded Easy.</p>
 
 The hidden memory decides how a line's stability $S$ and difficulty $D$ change after a session. For this the simulator uses the FSRS-6 update, which is the same model the trainer fits. [How FSRS models memory](fsrs-memory.html) gives the formulas, and this chapter shows what they do to a synthetic player's line.
 
@@ -198,14 +198,14 @@ FSRS serves as the hidden memory because each move then behaves exactly as FSRS-
 <p class="slide-eyebrow">Synthetic players · the earlier memory model</p>
 <p class="slide-title">Multiplicative memory grew every clean on-time review by ×2.83, whatever the grade, difficulty or strength</p>
 <div class="slide-main"><div class="sc-fig"><div class="sc-w"><img src="../figures/synthetic-clients-multiplicative-face.svg" alt="Growth factor of stability after one review in seven cases. Multiplicative memory gives 2.83 to every clean on-time review and 3.13 to a late one; FSRS memory gives 3.57 for Good, 2.54 for Hard, 5.81 for Easy, 1.86 for an often-failed line, 5.63 for a late review and 2.75 for a strong line. After a mistake multiplicative memory keeps 0.30 of S and FSRS memory falls to the one-day floor, 0.25 of S here."></div><div class="sc-n"><img src="../figures/synthetic-clients-multiplicative-narrow.svg" alt="Growth factor of stability after one review in seven cases. Multiplicative memory gives 2.83 to every clean on-time review and 3.13 to a late one; FSRS memory gives 3.57 for Good, 2.54 for Hard, 5.81 for Easy, 1.86 for an often-failed line, 5.63 for a late review and 2.75 for a strong line. After a mistake multiplicative memory keeps 0.30 of S and FSRS memory falls to the one-day floor, 0.25 of S here."></div></div></div>
-<p class="slide-scope">Historical model, removed on 2026-11-16 · kept to read the 2026-11-13 study · update arithmetic, not simulation results</p>
+<p class="slide-scope">Historical model, removed on 2026-11-17 · kept to read the 2026-11-13 study · update arithmetic, not simulation results</p>
 <!-- /slide -->
 
 ## Multiplicative memory, kept for the 2026-11-13 study, grew every clean review by recall alone
 
-<p class="bs-lead">The multiplicative memory, which the simulator could use instead until 2026-11-16, made a line's growth depend only on the recall chance, and it explains the 2026-11-13 study and shows what FSRS memory adds.</p>
+<p class="bs-lead">The multiplicative memory, which the simulator could use instead until 2026-11-17, made a line's growth depend only on the recall chance, and it explains the 2026-11-13 study and shows what FSRS memory adds.</p>
 
-Commit `54446db` removed the multiplicative memory from the code on 2026-11-16, and its last version is at `b854419`. This page describes it because the [2026-11-13 study](study-multiplicative-memory.html) used it. Its rule was short. A new line started at $S$ = 1 day. A clean session multiplied stability by a factor that depended only on the recall chance at the start of the session,
+Commit `54446db` removed the multiplicative memory from the code on 2026-11-17, as decided on 2026-11-16, and its last version is at `b854419`. This page describes it because the [2026-11-13 study](study-multiplicative-memory.html) used it. Its rule was short. A new line started at $S$ = 1 day. A clean session multiplied stability by a factor that depended only on the recall chance at the start of the session,
 
 $$S' = S\,\bigl(1 + 1.5\,e^{2(1-R)}\bigr),$$
 
