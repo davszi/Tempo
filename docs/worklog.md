@@ -7,7 +7,7 @@ Append-only chronology, newest entries first. Keep detailed evidence in its prod
 At a project member's request, the medium and small conflicts of the audit at `f353d09` are corrected in the records and their pages. No application code changed. What the documents now agree on:
 
 - **Learning figures:** the Caro-Kann walk and popularity trees and the suggested Alekhine batch 2 are computed from the catalog; batch 2 has 12 of 15 new moves. The example repertoire shows a failed line with Relearn only, and the review drawing no longer says "not in the app yet".
-- **Catalog and database:** five tables, two of them for study; 72 families, 16 learnable lines with lines below them, 234 Sicilian lines, rebuilt on 2026-12-08.
+- **Catalog and database:** five catalog and practice tables plus three study tables; 72 families, 16 learnable lines with lines below them, 234 Sicilian lines, rebuilt on 2026-12-08.
 - **Grading and simulator:** the pass chance example under the rule of 2026-12-09 is 0.890776, with the older value dated; the validation plan has five steps; the multiplicative memory left the code on 2026-11-17.
 - **Entry pages and routes:** the page counts, the generator list and the status of settled items.
 
