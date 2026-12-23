@@ -1040,7 +1040,8 @@ def caro_tree(label, style, legend_items):
                  + (f'<text class="lx-pct {cls}{" is-low" if low else ""}" x="1190" y="{y + 8}" text-anchor="end">{share}</text>' if share else "")
                  + (f'<circle class="lx-bn {cls}" cx="1226" cy="{y}" r="15"/><text class="lx-bn-t" x="1226" y="{y + 6}" text-anchor="middle">{badge}</text>' if badge else ""))
     s.append("</svg>")
-    return ('<div class="lx-graph-wrap">' + "".join(s) + '</div><div class="lx-legend" aria-hidden="true">'
+    return ('<div class="lx-graph-wrap is-wide" role="region" aria-label="Tree of the Caro-Kann Defense, scrolls sideways on narrow screens" tabindex="0">'
+            + "".join(s) + '</div><div class="lx-legend" aria-hidden="true">'
             + "".join(f'<span><i class="lx-key {k}"></i>{t}</span>' for k, t in legend_items) + "</div>")
 
 
@@ -2978,8 +2979,7 @@ def rv_review():
              lambda x: _box(x + 24, 240, 282, 42, "rv-btn", 21), lambda x: _t(x + 165, 267, "Play it again as practice", "rv-b", "middle"),
              lambda x: _box(x + 24, 294, 282, 42, "rv-btn is-primary", 21), lambda x: _t(x + 165, 321, "Next line ›", "rv-b is-dark", "middle")]
     b = [_RV_DEFS]
-    b += _rv_phone(190, "DURING THE REVIEW", during) + [_arrow("M540,190 L592,190")] + _rv_phone(610, "AFTER THE REVIEW", after)
-    b += [_t(20, 40 + 24 * k, w, "rv-tag") for k, w in enumerate(("Design ·", "not in", "the app", "yet"))]
+    b += _rv_phone(125, "DURING THE REVIEW", during) + [_arrow("M475,190 L527,190")] + _rv_phone(545, "AFTER THE REVIEW", after)
     return _svg(1000, 370, "Design of one review, the first line of day 21. During it the screen names the opening, Ruy Lopez, not "
                 "the line; a wrong move gets one more try. After it the result card names the line, gives the grade, Good, with "
                 "1 mistake under a limit of 2 at normal speed, shows the mistake 9.d4 and the right move 9.h3, and offers Play it "

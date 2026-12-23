@@ -2,6 +2,19 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Correct the 47 smaller contradictions across the docs
+
+At a project member's request, the medium and small conflicts of the audit at `f353d09` are corrected in the records and their pages. No application code changed. What the documents now agree on:
+
+- **Learning figures:** the Caro-Kann walk and popularity trees and the suggested Alekhine batch 2 are computed from the catalog; batch 2 has 12 of 15 new moves. The example repertoire shows a failed line with Relearn only, and the review drawing no longer says "not in the app yet".
+- **Catalog and database:** five tables, two of them for study; 72 families, 16 learnable lines with lines below them, 234 Sicilian lines, rebuilt on 2026-12-08.
+- **Grading and simulator:** the pass chance example under the rule of 2026-12-09 is 0.890776, with the older value dated; the validation plan has five steps; the multiplicative memory left the code on 2026-11-17.
+- **Entry pages and routes:** the page counts, the generator list and the status of settled items.
+
+Left for the owner: the wording of the rule in [project context](PROJECT_CONTEXT.md) that later decisions changed, the catalog questions still marked open in the [catalog record](topics/catalog-data/catalog-data.md), and the audit's four uncertain findings.
+
+Checks: documentation build, strict lint, trial publish, every page generator's `--check` and the backend tests, in UTF-8 mode on Windows; the redrawn figures viewed at 390 and 1600 px in their dark theme. The formula check and the frontend tests were skipped, because Node.js was not found. The app was not run. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Say on the synthetic players page that reviews start at move 1
 
 With a project member's approval, [Synthetic players](topics/synthetic-clients/index.md#session-walkthrough) and its [record, section 6](topics/synthetic-clients/record.md#specification-versus-implementation) now say that a simulated review always starts at the line's first move, while the app can start a line part-way after shared moves. Until now only the grading record and page said so. The open item stays in the [session grading record, section 6.9](topics/session-grading/session-grading.md#69-part-way-lines); no code changed.
