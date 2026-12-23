@@ -97,42 +97,43 @@ toc = []
 
 <section class="hm-sec" id="pages" aria-labelledby="pages-title">
 <h2 id="pages-title">Read the site in this order</h2>
-<p class="hm-sec-lead">Ten pages explain the app, the memory model, and the simulator with its fitting; three studies test the model on simulated players; one supporting page and the open work close the site.</p>
+<p class="hm-sec-lead">Eleven pages explain the app, the memory model, and the simulator with its fitting; three studies test the model on simulated players; one supporting page and the open work close the site.</p>
 
 <section class="map-group hm-group" data-group="The app" aria-labelledby="g-app">
-<h3 class="hm-group-h" id="g-app">The app <span>4 pages</span></h3>
+<h3 class="hm-group-h" id="g-app">The app <span>5 pages</span></h3>
 <div class="hm-cards c2">
 <a class="hm-card" href="learning-why.html"><span class="hm-n">1</span><strong>Learning and Repeating</strong><span class="hm-t">Learning shows you the move; Repeating asks you to recall it.</span><span class="hm-step">loop steps 1–2</span></a>
 <a class="hm-card" href="system-architecture.html"><span class="hm-n">2</span><strong>How the app is built</strong><span class="hm-t">A React app talks to one Flask process, which checks moves, calls Py-FSRS and alone writes the SQLite file.</span><span class="hm-step">loop steps 2–5 · offline D</span></a>
-<a class="hm-card" href="database.html"><span class="hm-n">3</span><strong>The database</strong><span class="hm-t">One SQLite file holds the shared openings, 2,262 lines in 101 families, and each player's practice.</span><span class="hm-step">loop steps 1–5</span></a>
-<a class="hm-card" href="opening-catalog.html"><span class="hm-n">4</span><strong>The catalog</strong><span class="hm-t">Sixteen rules turn a public list of 3,865 named lines into 1,466 that can be learned, read by both the app and the simulator.</span><span class="hm-step">loop step 1</span></a>
+<a class="hm-card" href="opening-catalog.html"><span class="hm-n">3</span><strong>The catalog</strong><span class="hm-t">101 openings with 1,466 lines to learn, most of them 5 to 8 of your own moves long.</span><span class="hm-step">loop step 1</span></a>
+<a class="hm-card" href="catalog-shaping.html"><span class="hm-n">4</span><strong>How the catalog was made</strong><span class="hm-t">Sixteen rules turn a public list of 3,865 named lines into the catalog that the app and the simulator read.</span><span class="hm-step">loop step 1</span></a>
+<a class="hm-card" href="database.html"><span class="hm-n">5</span><strong>Database design</strong><span class="hm-t">One SQLite file holds the shared openings and each player's practice, and keeps the practice when the catalog changes.</span><span class="hm-step">loop steps 1–5</span></a>
 </div>
 </section>
 
 <section class="map-group hm-group" data-group="Memory and scheduling" aria-labelledby="g-mem">
 <h3 class="hm-group-h" id="g-mem">Memory and scheduling <span>3 pages</span></h3>
 <div class="hm-cards c3">
-<a class="hm-card" href="fsrs-memory.html"><span class="hm-n">5</span><strong>How FSRS models memory</strong><span class="hm-t">Recall falls along one curve, and stability is the day it reaches 90%.</span><span class="hm-step">loop step 4</span></a>
-<a class="hm-card" href="move-recall.html"><span class="hm-n">6</span><strong>Per-move recall and line pass chance</strong><span class="hm-t">A line's pass chance follows from the recall of one move and the line's length.</span><span class="hm-step">loop steps 4–5</span></a>
-<a class="hm-card" href="session-grading.html"><span class="hm-n">7</span><strong>Grading a review</strong><span class="hm-t">Mistakes decide first; only below the limit does time pick the grade.</span><span class="hm-step">loop step 3</span></a>
+<a class="hm-card" href="fsrs-memory.html"><span class="hm-n">6</span><strong>How FSRS models memory</strong><span class="hm-t">Recall falls along one curve, and stability is the day it reaches 90%.</span><span class="hm-step">loop step 4</span></a>
+<a class="hm-card" href="move-recall.html"><span class="hm-n">7</span><strong>Per-move recall and line pass chance</strong><span class="hm-t">A line's pass chance follows from the recall of one move and the line's length.</span><span class="hm-step">loop steps 4–5</span></a>
+<a class="hm-card" href="session-grading.html"><span class="hm-n">8</span><strong>Grading a review</strong><span class="hm-t">Mistakes decide first; only below the limit does time pick the grade.</span><span class="hm-step">loop step 3</span></a>
 </div>
 </section>
 
 <section class="map-group hm-group" data-group="Simulator and training" aria-labelledby="g-sim">
 <h3 class="hm-group-h" id="g-sim">Simulator and training <span>3 pages</span></h3>
 <div class="hm-cards c3">
-<a class="hm-card" href="synthetic-clients.html"><span class="hm-n">8</span><strong>Synthetic players</strong><span class="hm-t">A simulated player is fixed traits plus a hidden memory; the trainer sees only its session rows.</span><span class="hm-step">offline A</span></a>
-<a class="hm-card" href="review-dataset.html"><span class="hm-n">9</span><strong>Simulated review dataset</strong><span class="hm-t">Each review writes a row any app could record, and a hidden row only the simulator knows.</span><span class="hm-step">offline B</span></a>
-<a class="hm-card" href="fsrs-training.html"><span class="hm-n">10</span><strong>Fitting FSRS weights</strong><span class="hm-t">Weights are fitted offline; the app only reads them from one file and schedules.</span><span class="hm-step">offline C</span></a>
+<a class="hm-card" href="synthetic-clients.html"><span class="hm-n">9</span><strong>Synthetic players</strong><span class="hm-t">A simulated player is fixed traits plus a hidden memory; the trainer sees only its session rows.</span><span class="hm-step">offline A</span></a>
+<a class="hm-card" href="review-dataset.html"><span class="hm-n">10</span><strong>Simulated review dataset</strong><span class="hm-t">Each review writes a row any app could record, and a hidden row only the simulator knows.</span><span class="hm-step">offline B</span></a>
+<a class="hm-card" href="fsrs-training.html"><span class="hm-n">11</span><strong>Fitting FSRS weights</strong><span class="hm-t">Weights are fitted offline; the app only reads them from one file and schedules.</span><span class="hm-step">offline C</span></a>
 </div>
 </section>
 
 <section class="map-group hm-group" id="studies" data-group="Studies" aria-labelledby="g-stud">
 <h3 class="hm-group-h" id="g-stud">Studies <span>3 pages · simulated players only</span></h3>
 <div class="hm-cards c3">
-<a class="hm-card hm-study" href="study-multiplicative-memory.html"><span class="hm-n">11</span><strong>Fitting on multiplicative memory</strong><span class="hm-date">2026-11-13</span><span class="hm-t">Fitting on pass/fail halves FSRS-6's error against the hidden chance, but both fits call long-lived lines due a median of 45–47 days early.</span><span class="hm-scope">Simulated players whose memory is multiplicative, not FSRS.</span></a>
-<a class="hm-card hm-study" href="study-fsrs-memory.html"><span class="hm-n">12</span><strong>Fitting on FSRS memory</strong><span class="hm-date">2026-11-14</span><span class="hm-t">A pass/fail fit closes 86% of the log-loss gap between the default weights and a perfect predictor.</span><span class="hm-scope">Simulated players who forget the way FSRS-6 says: an optimistic best case.</span></a>
-<a class="hm-card hm-study" href="study-move-recall.html"><span class="hm-n">13</span><strong>Line-level or per-move recall</strong><span class="hm-date">2026-11-16</span><span class="hm-t">Per-move FSRS closes 80–81% of the gap to a perfect predictor, line-level FSRS 33–34%; the two per-move training targets tie.</span><span class="hm-scope">Simulated players under the decided grading rule.</span></a>
+<a class="hm-card hm-study" href="study-multiplicative-memory.html"><span class="hm-n">12</span><strong>Fitting on multiplicative memory</strong><span class="hm-date">2026-11-13</span><span class="hm-t">Fitting on pass/fail halves FSRS-6's error against the hidden chance, but both fits call long-lived lines due a median of 45–47 days early.</span><span class="hm-scope">Simulated players whose memory is multiplicative, not FSRS.</span></a>
+<a class="hm-card hm-study" href="study-fsrs-memory.html"><span class="hm-n">13</span><strong>Fitting on FSRS memory</strong><span class="hm-date">2026-11-14</span><span class="hm-t">A pass/fail fit closes 86% of the log-loss gap between the default weights and a perfect predictor.</span><span class="hm-scope">Simulated players who forget the way FSRS-6 says: an optimistic best case.</span></a>
+<a class="hm-card hm-study" href="study-move-recall.html"><span class="hm-n">14</span><strong>Line-level or per-move recall</strong><span class="hm-date">2026-11-16</span><span class="hm-t">Per-move FSRS closes 80–81% of the gap to a perfect predictor, line-level FSRS 33–34%; the two per-move training targets tie.</span><span class="hm-scope">Simulated players under the decided grading rule.</span></a>
 </div>
 </section>
 
@@ -140,13 +141,13 @@ toc = []
 <section class="map-group hm-group" data-group="Supporting" aria-labelledby="g-supp">
 <h3 class="hm-group-h" id="g-supp">Supporting <span>1 page</span></h3>
 <div class="hm-cards">
-<a class="hm-card" href="weight-space-programming.html"><span class="hm-n">14</span><strong>Weight-space programming</strong><span class="hm-t">Writing a network's weights by reasoning instead of training. Tempo has implemented and tested nothing; the concept is a proposal for discussion.</span></a>
+<a class="hm-card" href="weight-space-programming.html"><span class="hm-n">15</span><strong>Weight-space programming</strong><span class="hm-t">Writing a network's weights by reasoning instead of training. Tempo has implemented and tested nothing; the concept is a proposal for discussion.</span></a>
 </div>
 </section>
 <section class="map-group hm-group" data-group="Direction" aria-labelledby="g-dir">
 <h3 class="hm-group-h" id="g-dir">Direction <span>1 page · open work</span></h3>
 <div class="hm-cards">
-<a class="hm-card" href="direction.html"><span class="hm-n">15</span><strong>What comes next</strong><span class="hm-t">The decided rules are in the simulator, the app or both; none has been checked on people. Each open direction says what would settle it.</span></a>
+<a class="hm-card" href="direction.html"><span class="hm-n">16</span><strong>What comes next</strong><span class="hm-t">The decided rules are in the simulator, the app or both; none has been checked on people. Each open direction says what would settle it.</span></a>
 </div>
 </section>
 </div>

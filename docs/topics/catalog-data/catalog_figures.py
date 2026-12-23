@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Draw the data figures and tables of database.html and opening-catalog.html from tracked data.
+"""Draw the data figures and tables of opening-catalog.html, catalog-shaping.html and database.html from tracked data.
 
 Four inputs:
 
 - The app's database, `backend/tempo_demo.sqlite`, with the catalog of the whole opening list that the app reads
-  since 2026-12-23, read read-only (SQLite URI `mode=ro`) for the chapters on the database and for what became of
-  the rules' examples; its SHA-256 is checked against the identity recorded in `catalog-data.md` and the numbers the
+  since 2026-12-23, read read-only (SQLite URI `mode=ro`) for the pages on the catalog and the database and for what
+  became of the rules' examples; its SHA-256 is checked against the identity recorded in `catalog-data.md` and the numbers the
   record states are asserted. The opening list itself, `backend/catalog_data/lichess_openings.tsv`, gives the first
   two steps of the pipeline drawing.
 - The catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, read and checked the same way,
@@ -18,7 +18,7 @@ Four inputs:
   `trees_final_notraps.json`, `extend_online_floor0.05_drop_split_notraps.csv`). Every proposal number in a
   drawing or table is read from these files, never typed here; the script
   checks that they agree with each other and with the seed, and that every
-  number it reads appears in the catalog page's prose. They describe the rebuild of 2026-12-08, which started from
+  number it reads appears in the prose of the page on how the catalog was made. They describe the rebuild of 2026-12-08, which started from
   the lines with at least four White moves.
 - The comparison of the two catalogs, `evidence/unfiltered-source/comparison.json`, for the typical counts the
   import tool uses now and for what became of the lines the length filter had left out.
@@ -26,8 +26,9 @@ Four inputs:
 The worked examples of the rules CR1 to CR16 are drawn by `rule_figures.py` beside this file, which this
 script calls.
 
-It writes inline SVG and HTML tables into the marked regions of two pages, `../database/index.md` and
-`index.md` beside this file; each region is in exactly one of them:
+It writes inline SVG and HTML tables into the marked regions of three pages, `index.md` beside this file (the
+catalog today), `../catalog-shaping/index.md` (how it was made) and `../database/index.md` (database design); each
+region is in exactly one of them:
 
     <!-- figure-svg: NAME -->  ...generated...  <!-- /figure-svg: NAME -->
     <!-- gen-table: NAME -->   ...generated...  <!-- /gen-table: NAME -->
@@ -71,6 +72,7 @@ from figure_themes import DARK as C  # noqa: E402
 # The catalog before the rebuild of 2026-12-08; the app's own database holds the rebuilt one.
 DB = ROOT / "backend" / "catalog_data" / "source_catalog.sqlite"
 CATALOG_PAGE = Path(__file__).with_name("index.md")
+SHAPING_PAGE = CATALOG_PAGE.parents[1] / "catalog-shaping" / "index.md"
 DATABASE_PAGE = CATALOG_PAGE.parents[1] / "database" / "index.md"
 EVIDENCE = Path(__file__).with_name("evidence") / "rebuild-analysis"
 DRAWN = ("Caro-Kann Defense", "Scotch Game")
@@ -120,6 +122,14 @@ EXPECT_NOW = {
 }
 TOP5_NOW = [("Sicilian Defense", 262), ("Queen's Gambit", 191), ("French Defense", 133),
             ("Ruy Lopez", 130), ("Italian Game", 107)]
+# What the catalog page draws about the learnable lines (catalog-data.md, "Sizes, lengths, first moves and games").
+EXPECT_LOOK = {
+    "white": 668, "black": 798, "own_5_or_6": 789, "own_over_10": 63, "own_mean": 6.8,
+    "family_median": 4, "family_single": 34, "family_top10": 770, "family_10_or_more": 41, "family_3_or_fewer": 48,
+    "e4": 758, "d4": 553, "c4": 74, "Nf3": 44, "other_first": 37, "first_moves": 14,
+    "extended": 455, "extended_1_or_2": 241, "master_median": 100.5, "online_median": 22527.5,
+    "master_none": 130, "online_10000": 956, "depth_median": 3, "headings_two": 550,
+}
 # The opening list and its regrouping (catalog-data.md, "Unfiltered source"): families as the list names them,
 # after the regrouping, merged and created by it (every gambit already has a family in the whole list).
 EXPECT_LIST = {"lines": 3865, "named": 140, "grouped": 125, "merged": 15, "created": 0}
@@ -301,8 +311,48 @@ def load_now():
     san = {i: to_san(line[i][3]) for i in tree + [SIDES_LINE]}
     if tables != NOW_TABLES or any(empty):
         sys.exit(f"the tables of the app's database changed: {sorted(tables)}, rows {empty}")
+    look = learnable_look(line, learn, own, depth, kids)
     return dict(line=line, kids=kids, plies=plies, sizes=sizes, fam=fam, routes=routes, san=san, list=load_list(),
-                learnable=lambda i: bool(line[i][6]))
+                learnable=lambda i: bool(line[i][6]), look=look)
+
+
+def learnable_look(line, learn, own, depth, kids):
+    """Sizes, lengths, first moves and game counts of the learnable lines, checked against the record."""
+    side = {i: line[i][5] for i in learn}
+    fams = defaultdict(list)
+    for i in learn:
+        fams[line[i][4]].append(i)
+    sizes = sorted(map(len, fams.values()), reverse=True)
+    first, reply = Counter(), defaultdict(Counter)
+    for i in learn:
+        a, b = to_san(" ".join(line[i][3].split()[:2])).split()
+        first[a] += 1
+        reply[a][b] += 1
+    db = sqlite3.connect(NOW_DB.resolve().as_uri() + "?mode=ro", uri=True)
+    added = Counter(n for n, in db.execute("SELECT own_moves_added FROM opening_lines WHERE learnable = 1 AND own_moves_added > 0"))
+    db.close()
+    master, online = [line[i][7] for i in learn], [line[i][8] for i in learn]
+    lengths = {s: Counter(own(i) for i in learn if side[i] == s) for s in ("white", "black")}
+    got = {
+        "white": sum(lengths["white"].values()), "black": sum(lengths["black"].values()),
+        "own_5_or_6": sum(own(i) <= 6 for i in learn), "own_over_10": sum(own(i) > 10 for i in learn),
+        "own_mean": round(sum(map(own, learn)) / len(learn), 1),
+        "family_median": median(sizes), "family_single": sizes.count(1), "family_top10": sum(sizes[:10]),
+        "family_10_or_more": sum(n >= 10 for n in sizes), "family_3_or_fewer": sum(n <= 3 for n in sizes),
+        "e4": first["e4"], "d4": first["d4"], "c4": first["c4"], "Nf3": first["Nf3"],
+        "other_first": sum(n for m, n in first.items() if m not in ("e4", "d4", "c4", "Nf3")), "first_moves": len(first),
+        "extended": sum(added.values()), "extended_1_or_2": added[1] + added[2],
+        "master_median": median(master), "online_median": median(online), "master_none": master.count(0),
+        "online_10000": sum(n >= 10000 for n in online), "depth_median": median(map(depth, learn)),
+        "headings_two": sum(len(kids[i]) == 2 for i in line if not line[i][6]),
+    }
+    bad = {k: (got[k], v) for k, v in EXPECT_LOOK.items() if got[k] != v}
+    if bad:
+        sys.exit(f"the look of the catalog no longer matches its record (got, expected): {bad}")
+    return dict(lengths=lengths, first=first, reply=reply, added=added, master=master, online=online,
+                fam=Counter({k: len(v) for k, v in fams.items()}),
+                rows=[(k, side[v[0]], len(v), min(map(own, v)), max(map(own, v)), median(map(own, v)))
+                      for k, v in sorted(fams.items(), key=lambda kv: (-len(kv[1]), kv[0]))])
 
 
 # ---------------------------------------------------------------- SVG helpers
@@ -636,8 +686,9 @@ def alekhine_tree(d, detail):
 # ---------------------------------------------------------------- Figure: family sizes
 
 def family_sizes(d):
-    sizes = d["sizes"]
-    top5 = d["fam"].most_common(5)
+    fam = d["look"]["fam"]
+    sizes = sorted(fam.values(), reverse=True)
+    top5 = fam.most_common(5)
     n_lines, n_fams, single, mid = sum(sizes), len(sizes), sizes.count(1), median(sizes)
     top = sum(v for _, v in top5)
     share = f"{100 * top / n_lines:.0f}%"
@@ -646,9 +697,9 @@ def family_sizes(d):
     def chart(W, H, left, bottom, top_, fs, bar_gap):
         plot_w, plot_h = W - left - 10, H - bottom - top_
         bw = plot_w / len(sizes)
-        y = lambda v: top_ + plot_h * (1 - v / 275)  # noqa: E731
+        y = lambda v: top_ + plot_h * (1 - v / 172)  # noqa: E731
         out = []
-        for v in (100, 200):
+        for v in (50, 100, 150):
             out.append(line_(left, y(v), W - 10, y(v), C.line, 1))
             out.append(text(left - 8, y(v) + 5, str(v), fs - 2, C.dim, "end"))
         out.append(line_(left, y(0), W - 10, y(0), C.dim, 1.2))
@@ -670,17 +721,17 @@ def family_sizes(d):
     lx = left + 5 * bw + 70
     for k, (name, v) in enumerate(top5):
         bx = left + k * bw + bw / 2
-        ty = y(v) + 4 * k  # nudged apart where two bars are close
+        ty = max(y(v), ty + 25) if k else y(v)  # pushed apart where two bars are close
         out.append(line_(bx + bw / 2, y(v), lx - 8, ty, C.line, 1))
         out.append(text(lx, ty + 6, name, 17, C.ink, weight=600, halo=True))
         out.append(text(lx + width_of(name, 17) + 12, ty + 6, num(v), 17, C.accent, weight=600, halo=True))
-    out.append(text(lx + 330, y(215), num(top), 46, C.accent, weight=700))
-    out.append(text(lx + 330, y(215) + 30, f"of {num(n_lines)} lines are in these five", 17, C.sub, halo=True))
-    out.append(text(lx + 330, y(215) + 54, f"families: {share}", 17, C.sub))
-    out.append(text(W - 14, y(mid) - 10, f"median family: {mid_s} lines", 16, C.warm, "end"))
+    out.append(text(lx + 330, y(135), num(top), 46, C.accent, weight=700))
+    out.append(text(lx + 330, y(135) + 30, f"of {num(n_lines)} lines to learn are in", 17, C.sub, halo=True))
+    out.append(text(lx + 330, y(135) + 54, f"these five openings: {share}", 17, C.sub, halo=True))
+    out.append(text(W - 14, y(mid) - 10, f"median opening: {mid_s} lines", 16, C.warm, "end"))
     x0 = left + (n_fams - single) * bw
-    out.append(text((x0 + W - 10) / 2, y(0) + 36, f"{single} families with one line", 16, C.dim, "middle"))
-    out.append(text(left, y(0) + 36, f"{n_fams} families, largest first", 16, C.dim))
+    out.append(text((x0 + W - 10) / 2, y(0) + 36, f"{single} openings with one line", 16, C.dim, "middle"))
+    out.append(text(left, y(0) + 36, f"{n_fams} openings, largest first", 16, C.dim))
     wide = (W, H, "".join(out))
 
     # narrow
@@ -693,11 +744,177 @@ def family_sizes(d):
     nout.append(text(96, 24 + 5 * 22 + 4, f"top five: {num(top)} lines ({share})", 13, C.accent, weight=600))
     nout.append(text(NW - 12, ny(mid) - 6, f"median {mid_s}", 13, C.warm, "end"))
     nout.append(text(NW - 10, ny(0) + 32, f"{single} with one line", 13, C.dim, "end"))
-    nout.append(text(36, ny(0) + 32, f"{n_fams} families", 13, C.dim))
+    nout.append(text(36, ny(0) + 32, f"{n_fams} openings", 13, C.dim))
     narrow = (NW, NH, "".join(nout))
-    return pair(f"Lines per family for all {n_fams} families of the catalog, largest first: "
+    return pair(f"Lines to learn in each of the {n_fams} openings of the catalog, largest first: "
                 + ", ".join(f"{n} {v}" for n, v in top5)
-                + f"; median {mid_s}; {single} families have one line", wide, narrow)
+                + f"; median {mid_s}; {single} openings have one line", wide, narrow)
+
+
+# ---------------------------------------------------------------- Figures: the catalog at a glance
+
+SIDE_COLOR = {"white": C.accent, "black": C.blue}  # as in the line-identity drawing: White green, Black blue
+
+
+def catalog_size(d):
+    """The openings as dots and the stored rows as one bar, both by side."""
+    w, b = EXPECT_LOOK["white"], EXPECT_LOOK["black"]
+    fw, fb, heads = EXPECT_NOW["white_families"], EXPECT_NOW["black_families"], EXPECT_NOW["headings"]
+    parts = [(w, C.accent, "White lines"), (b, C.blue, "Black lines"), (heads, HELD, "headings")]
+
+    def draw(W, per_row, pitch, r, fs, big, stacked):
+        out, y = [], big
+        out.append(text(0, y, num(fw + fb), big, C.ink, weight=700))
+        out.append(text(width_of(num(fw + fb), big) + 14, y, "openings", fs + 3, C.sub))
+        y += 34
+        for n, col, name in ((fw, C.accent, f"{fw} played as White"), (fb, C.blue, f"{fb} played as Black")):
+            for k in range(n):
+                out.append(circle(r + (k % per_row) * pitch, y + (k // per_row) * pitch, r, col))
+            y += ((n - 1) // per_row) * pitch + r + fs + 6
+            out.append(text(0, y, name, fs, C.sub))
+            y += 30
+        y += big - 4
+        out.append(text(0, y, num(w + b), big, C.ink, weight=700))
+        out.append(text(width_of(num(w + b), big) + 14, y, "lines to learn", fs + 3, C.sub))
+        y += 18
+        x, scale, ly = 0, W / (w + b + heads), y + 44 + fs + 8
+        for n, col, name in parts:
+            out.append(rect(x, y, n * scale - 3, 44, col, rx=3))
+            if stacked:
+                out.append(rect(0, ly - fs + 2, 12, 12, col, rx=2) + text(20, ly, f"{num(n)} {name}", fs, C.ink))
+                ly += fs + 9
+            else:
+                out.append(text(x, ly, num(n), fs + 2, C.ink, weight=600) + text(x + width_of(num(n), fs + 2) + 10, ly, name, fs, C.sub))
+            x += n * scale
+        return W, ly + 10, "".join(out)
+    return pair(f"The catalog has {fw + fb} openings, {fw} played as White and {fb} as Black. It stores {num(w + b + heads)} rows: "
+                f"{w} lines to learn as White, {b} as Black and {heads} headings", draw(1000, 54, 18.4, 7, 17, 46, False),
+                draw(300, 18, 16.6, 6.2, 14, 34, True))
+
+
+def columns(W, H, cats, series, fs, step, ymax, axis, left=44, top=26, x0=0, y0=0, labels=True):
+    """Stacked columns: `series` is [(values by category, colour)], drawn from the bottom up; the total stands on top."""
+    pw, ph = W - left - 6, H - top - fs * 2 - 20
+    cw = pw / len(cats)
+    y = lambda v: y0 + top + ph * (1 - v / ymax)  # noqa: E731
+    out = []
+    for v in range(0, ymax + 1, step):
+        out.append(line_(x0 + left, y(v), x0 + W - 6, y(v), C.line if v else C.dim, 1))
+        out.append(text(x0 + left - 7, y(v) + 5, num(v), fs - 1, C.dim, "end"))
+    for k, c in enumerate(cats):
+        x, base = x0 + left + k * cw + cw * 0.12, 0
+        for vals, col in series:
+            v = vals.get(c, 0)
+            if v:
+                out.append(rect(x, y(base + v), cw * 0.76, y(base) - y(base + v), col))
+                base += v
+        if labels and base:
+            out.append(text(x + cw * 0.38, y(base) - 6, num(base), fs - 1, C.ink, "middle", 600))
+        out.append(text(x + cw * 0.38, y(0) + fs + 5, str(c), fs - 1, C.sub, "middle"))
+    out.append(text(x0 + left, y(0) + 2 * fs + 12, axis, fs, C.dim))
+    return "".join(out)
+
+
+def line_lengths(d):
+    L = d["look"]["lengths"]
+    cats = list(range(5, 19))
+    series = [(L["white"], C.accent), (L["black"], C.blue)]
+
+    def key(x, y, fs):
+        return (rect(x, y - 12, 13, 13, C.accent, rx=2) + text(x + 20, y, "White openings", fs, C.ink)
+                + rect(x, y + 12, 13, 13, C.blue, rx=2) + text(x + 20, y + 24, "Black openings", fs, C.ink))
+    wide = (1000, 380, columns(1000, 380, cats, series, 16, 100, 500, "own moves in the line") + key(780, 50, 16))
+    # on a phone the few long lines share one column
+    short = [({**{str(c): v[c] for c in range(5, 11)}, "11+": sum(v[c] for c in cats if c > 10)}, col) for v, col in series]
+    narrow = (290, 300, columns(290, 300, [str(c) for c in range(5, 11)] + ["11+"], short, 14, 100, 500,
+                                "own moves in the line", left=34) + key(150, 44, 14))
+    tot = {c: L["white"][c] + L["black"][c] for c in cats}
+    return pair("Lines to learn by number of own moves: " + ", ".join(f"{c}: {tot[c]}" for c in cats), wide, narrow)
+
+
+def extended_lines(d):
+    A = d["look"]["added"]
+    cats = list(range(1, 10))
+    wide = (1000, 320, columns(1000, 320, cats, [(A, C.accent)], 16, 50, 150, "own moves added to the named line"))
+    narrow = (290, 270, columns(290, 270, cats, [(A, C.accent)], 14, 50, 150, "own moves added", left=34))
+    return pair("Extended lines by the number of own moves added: " + ", ".join(f"{c}: {A[c]}" for c in cats), wide, narrow)
+
+
+GAME_BINS = [("0", 0, 1), ("1–9", 1, 10), ("10–99", 10, 100), ("100–999", 100, 1000), ("1k–10k", 1000, 10000),
+             ("10k–100k", 10000, 100000), ("over 100k", 100000, 10**12)]
+
+
+def games_reached(d):
+    def binned(vals):
+        out = {name: sum(a <= v < b for v in vals) for name, a, b in GAME_BINS}
+        assert sum(out.values()) == len(vals)
+        return out
+    m, o = binned(d["look"]["master"]), binned(d["look"]["online"])
+
+    def rows(x, y, w, fs, vals, col, title):
+        out = [text(x, y, title, fs + 2, C.ink, weight=600)]
+        lw, scale = fs * 6, (w - fs * 6 - 44) / 600
+        for k, (name, _, _) in enumerate(GAME_BINS):
+            yy = y + 14 + k * (fs + 13)
+            out.append(text(x + lw - 10, yy + fs + 1, name, fs, C.sub, "end"))
+            if vals[name]:
+                out.append(rect(x + lw, yy, max(vals[name] * scale, 2), fs + 5, col, rx=2))
+            out.append(text(x + lw + vals[name] * scale + 8, yy + fs + 1, num(vals[name]), fs, C.ink, weight=600))
+        return "".join(out)
+    h = lambda fs: 14 + len(GAME_BINS) * (fs + 13)  # noqa: E731
+    wide = (1000, 24 + h(16), rows(0, 20, 480, 16, m, C.accent, "Master games") + rows(520, 20, 480, 16, o, C.accent, "Online games"))
+    narrow = (290, 2 * h(14) + 62, rows(0, 18, 290, 14, m, C.accent, "Master games")
+              + rows(0, h(14) + 52, 290, 14, o, C.accent, "Online games"))
+    return pair("Lines to learn by how many games reached their last position. Master games: "
+                + ", ".join(f"{k}: {v}" for k, v in m.items()) + ". Online games: "
+                + ", ".join(f"{k}: {v}" for k, v in o.items()), wide, narrow)
+
+
+def first_moves(d):
+    """One bar per first move of White, cut by Black's reply."""
+    first, reply = d["look"]["first"], d["look"]["reply"]
+    main = ["e4", "d4", "c4", "Nf3"]
+    rest = sum(first.values()) - sum(first[m] for m in main)
+    top = first["e4"]
+
+    def draw(W, left, h, gap, fs):
+        out, y = [], 4
+        scale = (W - left - 52) / top
+        for m in main + [None]:
+            total = first[m] if m else rest
+            name = f"1.{m}" if m else "others"
+            out.append(text(0, y + h / 2 + 6, name, fs + 2, C.ink, weight=600, mono=bool(m)))
+            segs = []
+            if m in ("e4", "d4"):
+                segs = [(r, n) for r, n in reply[m].most_common() if n >= 40]
+                segs.append(("other", total - sum(n for _, n in segs)))
+            else:
+                segs = [("", total)]
+            x = left
+            for k, (r, n) in enumerate(segs):
+                w = n * scale
+                known = r and r != "other"
+                out.append(rect(x, y, max(w - 2, 1), h, C.panel if known else HELD, C.blue if known else None, 3))
+                label_ = f"1…{r}" if known else r
+                if label_ and width_of(label_, fs, known) + 8 < w:
+                    out.append(text(x + w / 2 - 1, y + h / 2 - 1, label_, fs, C.ink, "middle", 600, mono=known))
+                    out.append(text(x + w / 2 - 1, y + h / 2 + fs + 2, num(n), fs - 1, C.sub if known else C.ink, "middle"))
+                x += w
+            out.append(text(x + 6, y + h / 2 + 6, num(total), fs + 1, C.ink, weight=600))
+            y += h + gap
+        return W, y, "".join(out)
+    return pair("Lines to learn by White's first move: " + ", ".join(f"1.{m} {first[m]}" for m in main) + f", others {rest}. "
+                "After 1.e4 Black replies " + ", ".join(f"{r} {n}" for r, n in reply["e4"].most_common(4))
+                + "; after 1.d4 " + ", ".join(f"{r} {n}" for r, n in reply["d4"].most_common(2)),
+                draw(1000, 84, 54, 12, 15.5), draw(290, 60, 48, 10, 13.5))
+
+
+def openings_table(d):
+    rows = "\n".join(
+        f"<tr><td>{esc(n)}</td><td>{s.capitalize()}</td><td>{k}</td><td>{a if a == b else f'{a}–{b}'}</td><td>{m:g}</td></tr>"
+        for n, s, k, a, b, m in d["look"]["rows"])
+    return ('<table class="oc-num">\n<thead><tr><th>Opening</th><th>Side</th><th>Lines</th><th>Own moves</th><th>Median</th></tr></thead>\n'
+            f"<tbody>\n{rows}\n</tbody>\n</table>")
 
 
 # ---------------------------------------------------------------- Figure: sides
@@ -1922,6 +2139,11 @@ def figures(d, now, p):
         "sides": sides(now),
         "provenance": provenance(now),
         "family-sizes": family_sizes(now),
+        "catalog-size": catalog_size(now),
+        "line-lengths": line_lengths(now),
+        "first-moves": first_moves(now),
+        "extended-lines": extended_lines(now),
+        "games-reached": games_reached(now),
         "tree": alekhine_tree(now, True),
         "schema": schema(now),
         "rows-982": rows_982(d),
@@ -1943,8 +2165,8 @@ def figures(d, now, p):
     }
 
 
-def tables(p):
-    return {"results": results_table(p), "family-findings": family_findings_table(p)}
+def tables(now, p):
+    return {"openings": openings_table(now), "results": results_table(p), "family-findings": family_findings_table(p)}
 
 
 def main():
@@ -1954,10 +2176,10 @@ def main():
     d = load()
     now = load_now()
     p = load_proposal(d)
-    pages = {path: path.read_text(encoding="utf-8") for path in (DATABASE_PAGE, CATALOG_PAGE)}
+    pages = {path: path.read_text(encoding="utf-8") for path in (CATALOG_PAGE, SHAPING_PAGE, DATABASE_PAGE)}
     new = dict(pages)
     regions = [("figure-svg", k, v) for k, v in figures(d, now, p).items()] + [("gen-table", k, v)
-                                                                          for k, v in tables(p).items()]
+                                                                          for k, v in tables(now, p).items()]
     for marker_, name, content in regions:
         pat = re.compile(rf"(<!-- {marker_}: {re.escape(name)} -->\n)(?:.*?\n)?(<!-- /{marker_}: {re.escape(name)} -->)",
                          re.S)
@@ -1965,11 +2187,11 @@ def main():
         if len(homes) != 1:
             sys.exit(f"{marker_} {name} needs a region in exactly one page, found {len(homes)}")
         new[homes[0]] = pat.sub(lambda m: m.group(1) + content + "\n" + m.group(2), new[homes[0]])
-    words = prose_of(new[CATALOG_PAGE])
+    words = prose_of(new[SHAPING_PAGE])
     missing = {k: num(v) for k, v in prose_numbers(p).items()
                if not re.search(rf"(?<![\d,.]){re.escape(num(v))}(?![\d,]|\.\d)", words)}
     if missing:
-        sys.exit(f"the catalog page's prose does not state these numbers of the analysis: {missing}")
+        sys.exit(f"the prose of the page on how the catalog was made does not state these numbers of the analysis: {missing}")
     if args.check:
         stale = [path.parent.name for path in pages if new[path] != pages[path]]
         if stale:

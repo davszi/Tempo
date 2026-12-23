@@ -28,7 +28,7 @@ of them learnable and 796 headings, and 657 routes of merged lines
 [how it was built and compared](#unfiltered-source-not-adopted-2026-12-23)).
 A database with an earlier catalog moves to it when the backend starts, with its
 practice data ([decision 9](#9-older-databases-are-upgraded-when-the-backend-starts)).
-The page "The database" describes this catalog. The page "The catalog" explains
+The page "The catalog" shows this catalog. The page "How the catalog was made" explains
 the rebuild of 2026-12-08 as history, shows its rules on this catalog's lines and
 has a chapter on the change of source.
 
@@ -662,23 +662,30 @@ db.close()
 
 ## Catalog and data overview sources
 
-Two pages explain this topic. Since 2026-12-23, at a project member's
-request, they replace the single page "The database and the catalog rebuild":
-`database.html` ("The database", `docs/topics/database/index.md`) explains
-the database to a reader new to the project, and `opening-catalog.html` ("The
-catalog", `index.md` here) explains the
-[catalog rebuild](../../open/catalog-rebuild.md). Each numbers its own
-figures. Since 2026-12-22, at the user's request, each chapter leads with a
-diagram and a short text explains what the diagram shows. The database page
-has seven chapters in one run; the catalog page has the other three groups:
+Three pages explain this topic. Since 2026-12-23, at the owner's request ("a new
+split"), they replace the two pages of earlier that day, "The database" and "The
+catalog", which had replaced one single page:
 
-- **The database:** the two kinds of data in the file, then what the app reads from `backend/tempo_demo.sqlite`:
-  chess terms and session sides, where the lines come from, the line tree and
-  learnability, the tables that link lines to players, one learned line as rows, and what
-  identifies a line.
-- **Why the catalog was rebuilt:** the analysis findings, then the build
+- **The catalog** (`opening-catalog.html`, `index.md` here) shows how the catalog
+  looks today: openings and lines by side, how lines are counted, the size of
+  each opening, line lengths, first moves, the tree with its headings, extended lines and
+  game counts. Its numbers are in
+  [sizes, lengths, first moves and games](#sizes-lengths-first-moves-and-games).
+- **How the catalog was made** (`catalog-shaping.html`,
+  `docs/topics/catalog-shaping/index.md`) explains the way from the Lichess list to
+  the present catalog and the reasons; its record is the
+  [catalog rebuild](../../open/catalog-rebuild.md).
+- **Database design** (`database.html`, `docs/topics/database/index.md`) explains
+  the tables, the columns of a line, one learned line as rows, what identifies a line,
+  its ID, and how practice moves to a new catalog.
+
+Each page numbers its own figures, and each chapter leads with a diagram that a short
+text explains. The page on how the catalog was made has three groups:
+
+- **Where it comes from and why it changed:** the steps from the list to the catalog, the analysis
+  findings, then the build
   stages with each of the sixteen rules in one sentence.
-- **The sixteen rules, on real lines:** CR1 to CR3 in one chapter, CR7 and
+- **The sixteen rules, on real lines** (CR15, line IDs, is on the database page): CR1 to CR3 in one chapter, CR7 and
   CR8 in one, CR12 in two, and every other rule in a chapter of its own, each
   with a worked example. The examples are listed in the
   [rebuild record, section 3.9](../../open/catalog-rebuild.md#39-worked-examples-the-page-draws).
@@ -695,11 +702,10 @@ historical classifier and side evidence inside the same topic. That is retired
 tooling, not a current import command. Plans, checks and full evidence remain
 in Reference rather than separate main pages.
 
-The data drawings of both pages and the catalog page's two generated number
-tables are written by
+The data drawings of the three pages and their three generated tables are written by
 `docs/topics/catalog-data/catalog_figures.py` into marked regions of
-the two `index.md` files (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
-the database page its input is the app's database, `backend/tempo_demo.sqlite`: it
+the three `index.md` files (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
+the catalog and database pages its input is the app's database, `backend/tempo_demo.sqlite`: it
 checks its SHA-256 and its tables, asserts the numbers
 listed under [catalog shape since 2026-12-23](#catalog-shape-since-2026-12-23)
 and fails when one differs. The pipeline figure counts the opening list and its
@@ -713,18 +719,18 @@ rebuild chapters it reads the outputs of the
 [rebuild analysis](evidence/rebuild-analysis/rebuild-analysis.md)
 (`findings.json`, `rebuild.json`, `classify.json`, `extend.json`,
 `trees.json`, `final.csv`), asserts that they agree with each other and with
-the seed, and fails when a number it reads does not appear in the catalog
-page's prose, folds included. The worked examples of the rules are drawn by
+the seed, and fails when a number it reads does not appear in the prose of the page on how the
+catalog was made, folds included. The worked examples of the rules are drawn by
 `docs/topics/catalog-data/rule_figures.py`, which `catalog_figures.py` calls
 and which is not run on its own. It reads the app's database, the catalog before the rebuild, the counts
 files `masters.json` and `online.json` in `backend/catalog_data/` and the
 analysis outputs; it takes the case of CR6 from `case()` of the import tool
 and the thresholds from `backend/catalog_rules.py`, and it stops when an
 example no longer behaves as drawn. The `--check` option of
-`catalog_figures.py` compares both pages with fresh drawings without
-writing. Three figures are source-authored HTML in the catalog page and are their own
+`catalog_figures.py` compares the three pages with fresh drawings without
+writing. Four figures are source-authored HTML and are their own
 generators: the build stages, the import tool and the decision board, which follow the rebuild
-record. Since
+record, and on the database page the order in which a practised line is looked up (decision 9). Since
 2026-12-08 the generator converts moves to the usual notation with the
 `chess` package of `backend/requirements.txt`, so it runs in the
 application environment. The
@@ -921,6 +927,29 @@ and counts as on 2026-12-08. Only heading numbers differ: "after 6.fxe5" is 3867
 (was 3869), "Four Pawns Attack" with 6…Nc6 is 3868 (was 3870), and 982 hangs under
 the named line 981 (was the generated heading 3868).
 [Line 996](#session-sides-on-line-996) is unchanged.
+
+### Sizes, lengths, first moves and games
+
+What the page [The catalog](index.md) draws, from the same query. All counts are over the
+1,466 learnable lines unless the row says otherwise; `EXPECT_LOOK` in
+`catalog_figures.py` asserts the main ones.
+
+| Quantity | Value |
+|---|---|
+| Own moves, White openings (668 lines) | 5: 236, 6: 137, 7: 95, 8: 62, 9: 52, 10: 45, 11: 18, 12: 9, 13: 9, 14: 4, 18: 1; median 6 |
+| Own moves, Black openings (798 lines) | 5: 249, 6: 167, 7: 139, 8: 91, 9: 62, 10: 68, 11: 9, 12: 7, 13: 5, 14: 1; median 6 |
+| Own moves, all | mean 6.8; 789 lines have 5 or 6, 1,176 have 5 to 8, 63 have more than 10; the longest is 2817, Ruy Lopez: Marshall Attack, Main Line, Spassky Variation, with 18 |
+| Median own moves by opening, 15 lines or more | 8: Benoni, Neo-Grünfeld, Semi-Slav and Tarrasch Defenses; 5: Alekhine, Indian, Modern, Nimzowitsch and Scandinavian Defenses and Zukertort Opening |
+| Lines per opening | median 4; 34 openings have one, 48 have three or fewer, 41 have 10 or more |
+| Largest openings | Sicilian Defense 165, Queen's Gambit 117, French Defense 87, Ruy Lopez 86, Italian Game 65, English Opening 61, King's Indian Defense 51, Nimzo-Indian Defense 49, Caro-Kann Defense 47, King's Gambit 42: 770 in these ten, 520 in the first five |
+| White's first move | 1.e4 758, 1.d4 553 (together 1,311, 89%), 1.c4 74, 1.Nf3 44, ten others 37 (1.b4 11, 1.Nc3 10) |
+| Black's reply to 1.e4 | e5 355, c5 169, e6 88, c6 47, others 99 |
+| Black's reply to 1.d4 | Nf6 313, d5 183, others 57 |
+| Rows above a learnable line in the tree | 0 for 121 lines, median 3, at most 15 |
+| Rows directly below a heading | two for 550 of the 796 headings |
+| Extended lines | 455, of them 241 by 1 or 2 own moves; 1,011 lines gained none |
+| Master games at the last position | median 100.5; none for 130 lines; 1 to 9: 167, 10 to 99: 434, 100 to 999: 510, 1,000 to 9,999: 218, 10,000 or more: 7 |
+| Online games at the last position, without bullet | median 22,527.5; 1 to 9: 6, 10 to 99: 16, 100 to 999: 101, 1,000 to 9,999: 387, 10,000 to 99,999: 595, 100,000 or more: 361; 956 lines have 10,000 or more |
 
 ## Unfiltered source, adopted on 2026-12-23 {#unfiltered-source-not-adopted-2026-12-23}
 

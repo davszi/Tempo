@@ -2,6 +2,18 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Split the database and catalog pages into three
+
+At the owner's request, the two pages "The database" and "The catalog" are three, each with one question; the rules, the data and the application code are unchanged.
+
+- **[The catalog](topics/catalog-data/index.md)** shows how the catalog looks today. New are the figures of its size, line lengths, first moves, extended lines and game counts, and a table of all 101 openings; the figure of opening sizes now counts lines to learn instead of stored rows. The numbers are in the [record](topics/catalog-data/catalog-data.md#sizes-lengths-first-moves-and-games).
+- **[How the catalog was made](topics/catalog-shaping/index.md)** is a new address, `catalog-shaping.html`. It takes the way from the Lichess list to the catalog, the findings, the rules, the results and the decisions. The chapters on the Caro-Kann and the Scotch are one chapter now, the Scotch drawings in a fold.
+- **[Database design](topics/database/index.md)** keeps `database.html`: tables, the columns of a line, practice rows, identity, line IDs and how practice moves to a new catalog.
+
+Links in the documentation point at the new places. Links from outside to a rule on `opening-catalog.html#…` now open the top of The catalog.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows; the three pages viewed at 390 and 1400 px in their dark theme. The formula check and the frontend tests were skipped, because Node.js was not found. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Shorten "An opening is a tree" to three chapters
 
 At the owner's request ("Shorten it"), [the page](topics/learning-opening-tree/index.md) keeps its chapters on the tree and on who chooses at a split. Its five chapters on the catalog (where lines come from, branch names, last moves, move orders, extended lines) repeated the database and catalog pages; they are now one short chapter, "What the catalog's lines are", that links there. Figures 3 to 7 and their styles are gone. The facts and examples stay in the [record, sections 8 and 9](topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets), and `check_tree_facts` in `learning_figures.py` still checks them against the catalog on every run. No application code changed.

@@ -294,8 +294,9 @@ An earlier HTML prototype of TEMPO exists. The repository holds a single-file HT
 - `docs/topics/weight-space-programming/`: the weight-space programming concept page and its record (moved from `docs/open/` on 2026-11-26).
 - `docs/topics/direction/`: What comes next; its record links each open direction to its owner.
 - `docs/topics/system-architecture/index.md`: technical component and deployment boundaries.
-- `docs/topics/database/index.md`: The database (`database.html`), what the app stores: lines, families, the line tree and the tables. Its record is `docs/topics/catalog-data/catalog-data.md`.
-- `docs/topics/catalog-data/index.md`: The catalog (`opening-catalog.html`), why the catalog was rebuilt, its sixteen rules and the result.
+- `docs/topics/catalog-data/index.md`: The catalog (`opening-catalog.html`), how the catalog looks today: openings, lines, lengths, first moves, tree and game counts.
+- `docs/topics/catalog-shaping/index.md`: How the catalog was made (`catalog-shaping.html`), from the Lichess list to the present catalog: its sixteen rules, results and decisions. Its record is `docs/open/catalog-rebuild.md`.
+- `docs/topics/database/index.md`: Database design (`database.html`), the tables, a line's columns, line identity and how practice survives a new catalog. Its record is `docs/topics/catalog-data/catalog-data.md`.
 - `docs/topics/synthetic-clients/index.md`, `docs/topics/review-dataset/index.md`, `docs/topics/fsrs-training/index.md`: producer model (FSRS hidden memory; the multiplicative model is historical), telemetry/grading contract and parameter fitting/evaluation, respectively.
 - `docs/topics/session-grading/session-grading.md`: the decided session grading rule (mistake limits by line length, time bands), its rationale, implementation targets and validation plan; implemented in the app, the simulator, training and evaluation.
 - `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, and since 2026-12-07 in the app's scheduler and display.

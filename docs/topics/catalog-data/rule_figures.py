@@ -1,5 +1,5 @@
-"""The worked examples of the rebuild rules CR1 to CR16, one drawing per rule, for opening-catalog.html,
-and the line-identity drawing of database.html.
+"""The worked examples of the rebuild rules CR1 to CR16, one drawing per rule, for catalog-shaping.html,
+and the line-identity and line-ID drawings of database.html.
 
 `catalog_figures.py` imports `rule_figures()` and writes the drawings into the page; run that script, not
 this one. Every line, position and count drawn here is read from tracked data and checked before drawing:
