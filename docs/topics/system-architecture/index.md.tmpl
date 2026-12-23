@@ -41,8 +41,8 @@ page_css = ["build-sheet.css", "system-architecture/system-architecture.css"]
 | React app (browser) | Screens, the board and legal-move checks with chess.js; sends each action as JSON. | A guest ID and saved lesson positions in `localStorage`; the sign-in cookie. |
 | Flask handler, `web.py` | Routes `/api/*`, decides which player a request acts for, turns errors into HTTP status codes, serves the built frontend. | Nothing of its own. |
 | Accounts, `auth.py` | Registration, sign-in, Google sign-in, password reset, profile changes. | Users, sign-in sessions and reset links, in SQLite. |
-| Practice controller | Opens a practice session, checks each move against the line, records attempts, coordinates completion. | Open sessions, one per player, in process memory only. |
-| ML controller and ML engine | Picks the due line, grades a finished review, asks Py-FSRS for the new card. | The 21 FSRS weights, read once at start. |
+| Practice controller | Picks the opening and line to review, opens a practice session, checks each move against the line, records attempts, coordinates completion. | Open sessions, one per player, in process memory only. |
+| ML controller and ML engine | Computes each line's recall, grades a finished review, asks Py-FSRS for the new card. | The 21 FSRS weights, read once at start. |
 | SQLite file, `store.py` | One short-lived connection per operation; writes start with `BEGIN IMMEDIATE`. | Catalog, practice events, each player's repertoire with its FSRS card, accounts. |
 
 The table's last column is the key to the rest of this page. Everything that must survive a restart is a row in SQLite. The open practice sessions are not: they live in a dictionary inside the Python process, so a restart loses every review in progress, and a second process would not see them. The [transaction chapter](#session-transactions) shows how the two are kept in step.
@@ -64,7 +64,7 @@ The same app runs in two shapes. Locally, `python -m backend.web` starts Flask's
 
 ## One review travels from the browser to Py-FSRS and back in four requests
 
-<p class="bs-lead">Starting a review picks the earliest due line; each move saves an attempt; the last move grades the review, asks Py-FSRS for the new card and saves everything in one transaction.</p>
+<p class="bs-lead">Starting a review picks the opening with the most due lines and opens the line most likely to fail; each move saves an attempt; the last move grades the review, asks Py-FSRS for the new card and saves everything in one transaction.</p>
 
 <a href="#runtime-review">Figure 2</a> follows one Repeating review that the planner chooses. Read it top to bottom: each shaded band is one HTTP request, and the arrows inside it are the calls that request causes. The highlighted band is the last move, the only request that changes the schedule.
 
@@ -75,14 +75,14 @@ The same app runs in two shapes. Locally, `python -m backend.web` starts Flask's
 <figcaption><strong>Figure 2.</strong> Sequence of one planner review. Each band is one request; arrows go from caller to callee, dashed arrows are replies, and the bar on the SQLite line is the final transaction. Drawn in this page from the <a href="system-architecture-record.html#path-of-one-review">path of one review</a> in the record.</figcaption>
 </figure>
 
-1. **Start.** `POST /api/review` reaches the practice controller, which asks the ML controller for a line. In one write transaction it reads the player's repertoire rows, picks the line with the earliest due date (ties go to the earlier learned date, then the lower line ID) and logs a `line_suggested` event. With no repertoire the reply is `learn_first`; with nothing due it is `none_due`, and no session opens.
-2. **Side.** The browser plays the line from its opening family's side and says so with `POST /api/review/side`. The controller notes the side in memory and writes nothing.
+1. **Pick the opening.** `POST /api/repertoire` returns the player's lines with their pass chances and names the opening with the most due lines (ties go to the opening with the lowest pass chance among them). With no lines or nothing due, the browser says so and no session opens.
+2. **Open the line.** `POST /api/review/opening` puts that opening's due lines in order, the lowest pass chance first, and opens the first one from the opening's side. The order and the open session stay in memory; nothing is written. The opening's next lines open with `POST /api/review/next`.
 3. **Each move.** `POST /api/move` carries the move in UCI notation and the time the player took, measured in the browser. The controller compares the move with the line's next move character by character; it does not ask a chess engine whether another move is also good. It saves a `move_attempted` row and replies whether the move was right.
 4. **The last move.** The same request saves the attempt, then reads the line's saved FSRS card and this session's attempts, grades the review, and passes the card, the grade and the time to Py-FSRS. The new card and its due date are written back to the player's repertoire row, a `session_completed` row records the grade, and only then does the reply go out.
 
-Only each move's first attempt counts toward the grade, which comes from the number of mistakes and the speed of the moves the player knew. [Grading a review](session-grading.html) explains that rule; this page only shows where it runs. Selection reads the saved due dates, not the history of earlier suggestions: a suggestion is logged but never read back.
+Only each move's first attempt counts toward the grade, which comes from the number of mistakes and the speed of the moves the player knew. [Grading a review](session-grading.html) explains that rule; this page only shows where it runs. Selection reads the saved due dates and memory states, not the history of earlier reviews.
 
-A Learning session takes the same move path. Its last move creates the repertoire row instead of updating it, with a card first due at 04:00 on the player's next local day. The app also lets a player review a chosen line directly, which skips step 1; [Learning and Repeating](learning-and-repeating.html) explains both from the player's side, and the [practice record](app-practice-record.html#unresolved-repeating-behavior) lists where that differs from the settled design.
+Learning has its own requests since 2026-12-15: each study attempt is saved through `POST /api/study/attempt`, and `POST /api/study/complete` for a batch's third session creates the repertoire rows, each with a card first due at 04:00 on the player's next local day. The older single-line lesson takes the move path of Figure 2. The app also lets a player review a chosen line directly, which replaces steps 1 and 2 with one request; [Learning and Repeating](learning-and-repeating.html) explains both from the player's side, and the [practice record](app-practice-record.html#unresolved-repeating-behavior) lists where that differs from the settled design.
 
 </section>
 

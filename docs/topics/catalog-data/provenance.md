@@ -17,9 +17,10 @@ from the ML work; the team has not accepted them yet (see
 
 The source, classifier, side evidence and checks below describe the retired
 library build, not runnable tools in the current checkout. Read those files
-at commit `825e9d8` under `ml/ml_1000bots/openings/`. The current backend
-catalog has 2,719 lines in 82 families after the regrouping at `d2e5903`;
-its schema and implemented side choices belong to the linked catalog record.
+at commit `825e9d8` under `ml/ml_1000bots/openings/`. The backend
+catalog had 2,719 lines in 82 families after the regrouping at `d2e5903`;
+since the rebuild of 2026-12-08 it has 1,962 lines in 72 families, 1,243 of
+them learnable. Its schema and implemented side choices belong to the linked catalog record.
 
 ## Source
 
@@ -151,4 +152,4 @@ owns those decisions and their rationale.
 
 ## Provenance boundary after consolidation
 
-This file is supporting historical evidence for [Catalog and data](catalog-data.md), not an independent current topic. The earlier schema linked a Hugging Face dataset, but the retained import evidence above identifies the GitHub TSV files and their dated hash. No current importer was found in this checkout; upstream freshness and a reproducible present-day rebuild were not verified.
+This file is supporting historical evidence for [Catalog and data](catalog-data.md), not an independent current topic. The earlier schema linked a Hugging Face dataset, but the retained import evidence above identifies the GitHub TSV files and their dated hash. When this was written no importer was in the checkout; since 2026-12-08 [`backend/catalog_build.py`](../../open/catalog-rebuild.md#6-the-import-tool) rebuilds the catalog from the stored one, not from the Lichess list. Upstream freshness and a reproducible present-day rebuild were not verified.

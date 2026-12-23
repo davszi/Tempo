@@ -90,7 +90,7 @@ A worked example: a 6-move line allows one mistake. At $R = 0.9$, a review with 
 
 <div class="bs-checks">
 <div class="bs-check"><span class="bs-badge bs-ok">Decided</span><h3>Decided on 2026-11-16, revised on 2026-12-09</h3><p>Per-move recall and a 0.9 pass-chance target; since 2026-12-09 the pass chance counts the retry and the new limits.</p></div>
-<div class="bs-check"><span class="bs-badge bs-ok">Implemented in ML</span><h3>Simulator, training and scoring</h3><p>All three use per-move recall and the pass chance above. No weights have been refitted under the revision.</p></div>
+<div class="bs-check"><span class="bs-badge bs-ok">Implemented in ML</span><h3>Simulator, training and scoring</h3><p>All three use per-move recall and the pass chance above. The weights were refitted under the revision in the 2026-12-09 experiment, and the app loads them since 2026-12-12.</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">Implemented in the app</span><h3>The app schedules each line by its pass chance</h3><p>Since 2026-12-07, with the retry chance since 2026-12-09; see <a href="#target">the next chapter</a>.</p></div>
 </div>
 

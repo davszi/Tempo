@@ -14,7 +14,7 @@ and evidence. Implementation does not supersede accepted product decisions.
 | Improvements in days | Threshold-error metrics exist | Compare review burden and forgetting outcomes per persona on matched workloads |
 | Review schedule | Selectable 30-day dashboard timeline and overdue grouping | Integrated database/timezone and empty-state checks |
 | Repertoire access | Permanent navigation, search, side/status filters, moves and history | Complete acceptance and resolve direct-review policy |
-| Clean opening data | App catalog cleaned to 2,719 lines | Reconcile reproducible import with removal of the old classifier |
+| Clean opening data | App catalog cleaned to 2,719 lines, then rebuilt on 2026-12-08 to 1,962 lines (1,243 learnable) by a [tool in the repository](catalog-rebuild.md#6-the-import-tool) | A repeatable import from the upstream Lichess list |
 
 ## 1. Days until forgetting
 
@@ -95,17 +95,19 @@ The source coverage tables in the six owning topic records describe inspected
 implementation and newly filled documentation gaps. They are not acceptance
 of implementation differences. The following operational/product gaps remain:
 
-- Decide the planner-only/no-hints Repeating conflict before treating chosen-line
-  review or first-mistake disclosure as accepted behavior. See
+- Decide the planner-only Repeating conflict before treating chosen-line
+  review as accepted behavior. The no-hints half was settled on 2026-12-09:
+  a review shows no hints. See
   [App & Practice](../topics/app-practice/app-practice.md#unresolved-repeating-behavior)
   for the options and recommendation.
 - Complete integrated browser/API/database acceptance for persistence, resume
   failures, local-player changes, schedule clock/timezone edges and empty/error
   states. Existing helper tests and the documentation site's browser checks
   do not cover those app contracts end to end.
-- Agree a current upstream catalog rebuild and backup/restore/retention policy;
+- Agree how to import from the upstream Lichess list (the tool of 2026-12-08
+  rebuilds from the stored catalog) and a backup/restore/retention policy;
   the [storage audit](../topics/catalog-data/catalog-data.md#storage-operations-and-constraints)
   documents current operations without inventing those capabilities.
-- Resolve the simulator's retry-cap outcome, memory-decay boundary and human
+- Resolve the simulator's memory-decay boundary and human
   calibration/validation choices in their owning model/data records before
   claiming realistic players or validated human retention.

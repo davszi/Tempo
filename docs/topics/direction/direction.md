@@ -112,9 +112,9 @@ contract to permit chosen-line reviews (its first version also allowed a hint), 
 graded review telemetry; or keep strict planner-selected Repeating and design
 a separate optional guided practice flow, deciding whether its telemetry
 updates the schedule. Its recommendation: restore the settled contract unless
-the owner chooses otherwise. Since 2026-11-17 a chosen-line review of a line
-that has not had its first review is refused and sent to practice without
-hints. A chosen-line review opens an ordinary `repeating` session, so its
+the owner chooses otherwise. From 2026-11-17 to 2026-11-27 a chosen-line review
+of a line that had not had its first review was refused and sent to practice
+without hints; since `e457481` it is allowed and graded. A chosen-line review opens an ordinary `repeating` session, so its
 completion is graded and updates the schedule like a planner-chosen review
 (`start_review_line` and `submit_move` in `backend/practice_controller.py`,
 read on 2026-11-25). The backlog's request for direct review access is in the
@@ -160,8 +160,8 @@ mouse and touch players. The simulator cannot set the constants. Owner:
 
 **Realism of the synthetic players.** The synthetic model's realism for human
 players has not been validated; Stage 2 human calibration is future work.
-The simulator differs from the app in first review, line sampling and retry
-cap; the effect on transfer has not been measured. Owner:
+The simulator differs from the app in first review and line sampling;
+the effect on transfer has not been measured. Owner:
 [synthetic players record](../synthetic-clients/record.md#8-simulator-app-and-accepted-specification);
 [review dataset, Stage 2](../review-dataset/record.md#4-stage-2-human-calibration-pipeline).
 

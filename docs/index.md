@@ -84,8 +84,8 @@ inspection; a successful HTML build is not a completeness or app-acceptance test
   that FSRS recall means one player move, the 0.9 pass-chance scheduling
   target and the training arms; [training approaches](topics/move-recall/approaches.md)
   describes the accuracy and pass-chance targets. Decided 2026-11-16; the
-  simulator, training and evaluation implement it, the app's scheduler does
-  not yet. Explained on the "Per-move recall and line pass chance" page.
+  simulator, training and evaluation implement it, and so does the app's
+  scheduler since 2026-12-07. Explained on the "Per-move recall and line pass chance" page.
 - [Capability map](CAPABILITY_MAP.md) identifies supporting tooling.
 - [Worklog](worklog.md) records dated changes and verification, including the
   code-to-documentation audit's scope and limits.

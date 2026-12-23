@@ -18,9 +18,9 @@ The app runs in two shapes, both from the same `create_app`:
 | Chess UI | React 19 app built with Vite (`frontend/package.json`); catalog, lesson, schedule, repertoire, account and settings screens; calls the API with `fetch` and renders the server's session state. `chess.js` checks legal moves on the board. `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/src/lib/practiceApi.ts`, `frontend/src/lib/auth.ts` |
 | Flask app and `Handler` | Routes JSON requests, decides which player a request acts for, maps errors to HTTP status codes and serves the built frontend. `backend/web.py` |
 | Accounts | Users, sign-in sessions and password resets in three tables of the same SQLite file; scrypt password hashes, Google ID-token checks. `backend/auth.py`; reset emails `backend/reset_email.py` |
-| Practice controller | Owns one active in-memory session per player, loads lines, checks attempts, records events, requests a review line, and coordinates completion. Also direct-line review, resume and early close. `backend/practice_controller.py` |
+| Practice controller | Owns one active in-memory session per player, loads lines, checks attempts, records events, picks the opening to review and the order of its due lines, and coordinates completion. Also direct-line review, resume and early close. `backend/practice_controller.py` |
 | ML controller | Loads `player_lines` for selection and records planner suggestions; initializes first-learning progress; loads a saved FSRS card and the current session's attempts to complete a review. `backend/ml_controller.py` |
-| ML engine | Selects the earliest due repertoire line, grades a finished review, and delegates card updates and recall to Py-FSRS with the loaded 21 weights. `backend/ml_engine.py` |
+| ML engine | Selects the earliest due repertoire line for `/api/review` (terminal demo; the browser's order comes from the Practice controller), grades a finished review, and delegates card updates and recall to Py-FSRS with the loaded 21 weights. `backend/ml_engine.py` |
 | SQLite store | One file: opening families and lines, practice events, player progress, and the account tables. One short-lived connection per operation, foreign keys on, `BEGIN IMMEDIATE` for writes. `backend/store.py` |
 | Offline generation and fitting | The maintained `ml/tempo_ml/` package generates synthetic data, fits FSRS-6 and evaluates weights. `backend/synthetic_clients.py` is a separate presentation-data generator. The web app does not run either pipeline or replace its weights from experiment output. |
 
@@ -30,11 +30,11 @@ The ML controller stores suggestions but does not read suggestion history for se
 
 A planner-chosen review takes three kinds of browser request. The browser code is `frontend/src/App.tsx` (lines 150–163) and `frontend/src/components/LessonPage.tsx` (lines 82–99); every practice request goes through `practiceRequest` (`frontend/src/lib/practiceApi.ts`, lines 82–99), which posts JSON with the browser's player ID.
 
-1. `POST /api/review`. `Handler.do_POST` (`backend/web.py`, lines 81–116) resolves the player (see [Accounts and sign-in sessions](#accounts-and-sign-in-sessions)). `PracticeController.start_repeating` (lines 131–136) takes the controller lock and calls `MLController.suggest` (lines 13–24), which in one write transaction reads the player's `player_lines`, asks `MLEngine.select_line` for the earliest due line and inserts a `line_suggested` event. `_open_line` (lines 138–157) reads the line's moves in a read transaction and stores a new `Session` in memory. The reply has status `choose_side`, or `learn_first` / `none_due` with no session.
-2. `POST /api/review/side`. The browser sends the opening family's side (`App.tsx`, lines 156–160). `choose_review_side` (lines 159–165) sets the side and the move index. Nothing is written.
+1. `POST /api/repertoire`. `Handler.do_POST` in `backend/web.py` resolves the player (see [Accounts and sign-in sessions](#accounts-and-sign-in-sessions)). `PracticeController.repertoire` reads the player's lines in a read transaction, computes each pass chance and returns them with `suggested_family_id`, the opening with the most due lines (`_suggested_opening`). With an empty repertoire or nothing due the browser shows a message and opens no session (`startReview` in `App.tsx`).
+2. `POST /api/review/opening` with that opening. `start_review_opening` orders the opening's due lines by pass chance, lowest first (`_review_queue`), keeps the queue in memory and opens the first line from the family's side through `_open_line`, which stores a new `Session` in memory. Nothing is written. Each later line of the queue opens with `POST /api/review/next`.
 3. `POST /api/move`, once per attempt. The browser measures `response_time_ms` with `performance.now()` from the moment the position is ready for the player (`LessonPage.tsx`, lines 49–52 and 88–91). `submit_move` (lines 203–246) takes the lock, checks the move by exact UCI equality, and opens one write transaction that inserts a `move_attempted` event. On the final move the same transaction also calls `MLController.complete_review` (lines 42–63): it reads the saved card and this session's attempts, `MLEngine.schedule_review` (lines 206–212) grades them and calls Py-FSRS `Scheduler.review_card`, and the new card, `last_reviewed_at` and `next_review_at` are written to `player_lines`; a `session_completed` event with the grade follows. The transaction commits; only then does the controller advance or delete the in-memory session. The reply carries the grade and the grading details.
 
-The Learning path uses `POST /api/learning` instead of steps 1–2; its final move calls `initialize_progress` in the same transaction. Direct-line review uses `POST /api/review/line`, which opens the session with the family side and writes no `line_suggested`.
+The Learning path uses `POST /api/learning` instead of steps 1–2; its final move calls `initialize_progress` in the same transaction. Direct-line review uses `POST /api/review/line`, which opens the session with the family side. Until review sessions by opening (2026-12-15) the browser started with `POST /api/review` and `POST /api/review/side`: the first picks the earliest due line and logs `line_suggested`, the second sets the side. Both still exist for the terminal demo and tests. Steps 1 and 2 were read in the source on 2026-12-23 at `f353d09`.
 
 ## Learning and Repeating
 
@@ -79,7 +79,15 @@ against that sequence, not chess-engine analysis of candidate moves.
 
 ### Due-line selection
 
-`MLController.suggest` loads only that player's `player_lines` in a write
+The browser reviews by opening. `PracticeController._suggested_opening` picks
+the opening with the most due lines, ties to the lowest pass chance among
+them; `_review_queue` orders that opening's due lines by pass chance, lowest
+first, then by walk order. The rules belong to
+[Review sessions](../repeating-session/repeating-session.md). Neither step
+writes an event.
+
+The older `/api/review`, which the terminal demo and tests use, selects one
+line across all openings. `MLController.suggest` loads only that player's `player_lines` in a write
 transaction. An empty repertoire yields `learn_first`; no due row yields
 `none_due`. `MLEngine.select_line` (`backend/ml_engine.py`, lines 102–108) keeps rows whose `next_review_at` is at or before server UTC
 `now`, then chooses the smallest `(next_review_at, learned_at, line_id)`.
@@ -89,11 +97,11 @@ it is not a learned ranking over the full event history. A selection writes
 session awaiting side. There is no log of an empty/no-due suggestion.
 
 Direct-line review instead verifies repertoire membership, uses the opening
-family side, and opens immediately, including before due time, except that a
-line with no stability is refused until its first review is due. It writes no
-`line_suggested`. Earlier suggestions are recorded but never read by selection.
-The browser's main Start review is the planner path; its per-line actions are
-the direct path. The API surface and unresolved product choice belong to
+family side, and opens immediately, including before due time and, since
+2026-11-27 (`e457481`), before a line's first review is due; it refuses only a
+line paused under "To relearn". It writes no `line_suggested`. Earlier suggestions are recorded but never read by selection.
+The browser's main Start review is the path by opening; its per-line actions
+are the direct path. The API surface and unresolved product choice belong to
 [App & Practice](../app-practice/app-practice.md#unresolved-repeating-behavior).
 
 ### Initial card, grading and update

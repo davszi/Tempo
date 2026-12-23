@@ -162,8 +162,9 @@ why the package keeps names unique within one client's repertoire
 The grading function maps a finished Repeating review into the 4-point FSRS
 scale. **The decided rule is specified in the
 [session grading record](../session-grading/session-grading.md)** (decided
-2026-11-16): mistake limits by line length (0 for 3 moves, 1 for 4–7, 2 for
-8–12, 3 for 13 or more), Easy only without mistakes, and fixed time bands
+2026-11-16, revised 2026-12-09): mistake limits by line length (1 up to 8
+moves, 2 from 9; from 2026-11-16 to 2026-12-09 0 for 3 moves, 1 for 4–7, 2 for
+8–12, 3 for 13 or more), one unaided retry per move, Easy only without mistakes, and fixed time bands
 (1500 / 3500 / 8000 ms, each move capped at 20000 ms) on browser-measured
 times of first-try correct moves, without the line's first move and without
 a baseline. That record owns the rule, its rationale, test vectors,
