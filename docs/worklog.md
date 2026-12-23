@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Remove the game-count chapter from The catalog
+
+At the owner's request, [The catalog](topics/catalog-data/index.md) no longer has the chapter that compared master and online games, which the entry below had redrawn. The numbers stay in the [record](topics/catalog-data/catalog-data.md#sizes-lengths-first-moves-and-games), and `catalog_figures.py` still checks the main ones. No application code changed.
+
+Checks: every step of `docsite.py check` in UTF-8 mode on Windows, run in parallel parts. The formula check and the frontend tests were skipped, because Node.js was not found. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Compare master and online games by share
 
 The owner found that the game-count chapter of [The catalog](topics/catalog-data/index.md) made little sense, because the two databases differ so much in size. Its figure now shows how often a game reaches each line, as a share of all games in each database, instead of raw counts. By share, 1,106 of the 1,466 lines are more common among masters. The numbers are in the [record](topics/catalog-data/catalog-data.md#sizes-lengths-first-moves-and-games). No application code changed.

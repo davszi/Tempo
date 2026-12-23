@@ -668,8 +668,7 @@ catalog", which had replaced one single page:
 
 - **The catalog** (`opening-catalog.html`, `index.md` here) shows how the catalog
   looks today: openings and lines by side, how lines are counted, the size of
-  each opening, line lengths, first moves, the tree with its headings, extended lines and
-  game counts. Its numbers are in
+  each opening, line lengths, first moves, the tree with its headings, and extended lines. Its numbers are in
   [sizes, lengths, first moves and games](#sizes-lengths-first-moves-and-games).
 - **How the catalog was made** (`catalog-shaping.html`,
   `docs/topics/catalog-shaping/index.md`) explains the way from the Lichess list to
@@ -930,7 +929,8 @@ the named line 981 (was the generated heading 3868).
 
 ### Sizes, lengths, first moves and games
 
-What the page [The catalog](index.md) draws, from the same query. All counts are over the
+What the page [The catalog](index.md) draws, from the same query; the game counts are only here,
+because the owner had their chapter removed on 2026-12-23. All counts are over the
 1,466 learnable lines unless the row says otherwise; `EXPECT_LOOK` in
 `catalog_figures.py` asserts the main ones.
 

@@ -357,9 +357,7 @@ def learnable_look(line, learn, own, depth, kids):
     bad = {k: (got[k], v) for k, v in EXPECT_LOOK.items() if got[k] != v}
     if bad:
         sys.exit(f"the look of the catalog no longer matches its record (got, expected): {bad}")
-    return dict(lengths=lengths, first=first, reply=reply, added=added, master=master, online=online,
-                all_master=all_master, all_online=all_online,
-                fam=Counter({k: len(v) for k, v in fams.items()}),
+    return dict(lengths=lengths, first=first, reply=reply, added=added, fam=Counter({k: len(v) for k, v in fams.items()}),
                 rows=[(k, side[v[0]], len(v), min(map(own, v)), max(map(own, v)), median(map(own, v)))
                       for k, v in sorted(fams.items(), key=lambda kv: (-len(kv[1]), kv[0]))])
 
@@ -847,48 +845,6 @@ def extended_lines(d):
     wide = (1000, 320, columns(1000, 320, cats, [(A, C.accent)], 16, 50, 150, "own moves added to the named line"))
     narrow = (290, 270, columns(290, 270, cats, [(A, C.accent)], 14, 50, 150, "own moves added", left=34))
     return pair("Extended lines by the number of own moves added: " + ", ".join(f"{c}: {A[c]}" for c in cats), wide, narrow)
-
-
-SHARE_BINS = [("1 in 1,000 or more often", 10**3), ("1 in 1,000 to 10,000", 10**4), ("1 in 10,000 to 100,000", 10**5),
-              ("1 in 100,000 to a million", 10**6), ("rarer, or never", None)]
-
-
-def games_reached(d):
-    """Lines by their share of all games of each explorer database; the raw counts are not comparable."""
-    look = d["look"]
-
-    def binned(vals, total):
-        out = [0] * len(SHARE_BINS)
-        for v in vals:
-            out[next((k for k, (_, top) in enumerate(SHARE_BINS) if top is None or v * top >= total))] += 1
-        assert sum(out) == len(vals)
-        return out
-    series = [("in master games", binned(look["master"], look["all_master"]), C.violet),
-              ("in online games", binned(look["online"], look["all_online"]), C.accent)]
-    top = max(max(v) for _, v, _ in series)
-
-    def draw(W, fs, narrow):
-        out, x = [], 0
-        for name, _, col in series:
-            out += [rect(x, 6, fs, fs, col, rx=2), text(x + fs + 8, 5 + fs * 0.92, name, fs, C.ink)]
-            x += fs + 8 + width_of(name, fs) + 24
-        bh, y = fs + 4, fs + 30
-        x0 = 0 if narrow else 270
-        for k, (name, _) in enumerate(SHARE_BINS):
-            if narrow:
-                out.append(text(0, y + fs, name, fs, C.sub))
-                y += fs + 9
-            else:
-                out.append(text(x0 - 14, y + bh + 1 + fs * 0.35, name, fs, C.sub, "end"))
-            for _, vals, col in series:
-                w = max((W - x0 - 60) * vals[k] / top, 2)
-                out += [rect(x0, y, w, bh, col, rx=2), text(x0 + w + 8, y + bh / 2 + fs * 0.35, num(vals[k]), fs, C.ink, weight=600)]
-                y += bh + 2
-            y += 14
-        return (W, y - 8, "".join(out))
-    return pair("Lines to learn by how often a game reaches their last position. " + " ".join(
-        f"{name}: " + ", ".join(f"{b} {v}" for (b, _), v in zip(SHARE_BINS, vals)) + "." for name, vals, _ in series),
-        draw(1000, 16, False), draw(290, 14, True))
 
 
 def first_moves(d):
@@ -2077,7 +2033,6 @@ def figures(d, now, p):
         "line-lengths": line_lengths(now),
         "first-moves": first_moves(now),
         "extended-lines": extended_lines(now),
-        "games-reached": games_reached(now),
         "tree": alekhine_tree(now, True),
         "schema": schema(now),
         "rows-982": rows_982(d),
