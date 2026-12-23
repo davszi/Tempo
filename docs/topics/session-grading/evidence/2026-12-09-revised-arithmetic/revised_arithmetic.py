@@ -1,7 +1,7 @@
 """Reproduce the design arithmetic of the session-grading record for the rule of 2026-12-09.
 
 Prints (1) the learnable lines of the rebuilt catalog by player moves, read from
-backend/tempo_demo.sqlite; (2) the chance of Again by line length under the
+backend/catalog_data/catalog_2026-12-08.sqlite; (2) the chance of Again by line length under the
 current rule (limits 1 up to 8 moves and 2 from 9, one retry right with chance
 r2 = 0.5), the same limits with a retry that is always right, and the rule of
 2026-11-16 (limits 0/1/2/3, unlimited retries); (3) how an Again review ends at
@@ -23,7 +23,7 @@ from math import comb
 R2 = 0.5
 APP_DECAY = 0.119761  # w20 of backend/fitted_global.csv
 
-db = sqlite3.connect("file:backend/tempo_demo.sqlite?mode=ro", uri=True)
+db = sqlite3.connect("file:backend/catalog_data/catalog_2026-12-08.sqlite?mode=ro", uri=True)
 lengths = Counter()
 for side, moves in db.execute(
     "SELECT f.family_side, l.moves_uci FROM opening_lines l JOIN opening_families f USING (family_id)"

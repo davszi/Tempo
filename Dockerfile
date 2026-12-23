@@ -22,7 +22,8 @@ RUN pip install --no-cache-dir -r backend/requirements.txt gunicorn==23.0.0
 COPY --from=litestream /out/litestream /usr/local/bin/litestream
 COPY deploy/litestream.yml /etc/litestream.yml
 COPY deploy/start.sh ./deploy/start.sh
-COPY backend/*.py backend/fitted_global.csv backend/opening_walk.json backend/tempo_demo.sqlite ./backend/
+COPY backend/*.py backend/fitted_global.csv backend/opening_walk.json ./backend/
+COPY backend/catalog_data/catalog.sqlite ./backend/catalog_data/
 COPY --from=frontend /app/frontend/dist ./frontend/dist
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV TEMPO_DATABASE=/var/data/tempo.sqlite

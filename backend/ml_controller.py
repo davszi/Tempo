@@ -25,14 +25,16 @@ class MLController:
             add_event(db, player_id, line_id, "line_suggested", "repeating", now)
             return "ready", line_id
 
-    def initialize_progress(self, db, player_id, line_id, now, zone=timezone.utc):
+    def initialize_progress(self, db, player_id, line_id, now, zone=timezone.utc, *, studied=False):
+        """Put a learned line into Repeating. `studied`: its batch was started when the line could be learned,
+        so it joins even if a catalog switch has made it a heading since."""
         existing = db.execute(
             "SELECT 1 FROM player_lines WHERE player_id = ? AND line_id = ?",
             (player_id, line_id),
         ).fetchone()
         if existing:
             return
-        if not is_learnable(db, line_id):
+        if not studied and not is_learnable(db, line_id):
             raise ValueError("Only lines that no other line extends can join a repertoire")
         due, state = self.engine.initial_schedule(now, zone)
         db.execute(

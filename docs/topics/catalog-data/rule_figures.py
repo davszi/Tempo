@@ -5,7 +5,8 @@ and the line-identity drawing of database.html.
 this one. Every line, position and count drawn here is read from tracked data and checked before drawing:
 
 - `backend/catalog_data/source_catalog.sqlite`, the catalog before the rebuild, for the stored moves;
-- `backend/tempo_demo.sqlite`, the catalog the import tool built, for what became of each line;
+- `backend/catalog_data/catalog_2026-12-08.sqlite`, the catalog the import tool built on 2026-12-08, for what
+  became of each line;
 - `backend/catalog_data/masters.json` and `online.json`, the games that reach a position;
 - the rebuild analysis (`mixed_rule_split_notraps.json` for the typical counts and
   `extend_online_floor0.05_drop_split_notraps.csv` for each line's outcome).

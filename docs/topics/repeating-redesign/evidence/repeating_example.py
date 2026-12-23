@@ -47,7 +47,7 @@ rep = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rep)
 
 WEIGHTS = ROOT / "backend/fitted_global.csv"
-CATALOG = ROOT / "backend/tempo_demo.sqlite"
+CATALOG = ROOT / "backend/catalog_data/catalog_2026-12-08.sqlite"   # the app's catalog when this was made
 FORGET_PASS = 0.6  # starting value, Repeating record, section 9
 SIDE = {"Alekhine Defense": "black", "Ruy Lopez": "white"}
 # Each batch's walk order (Batching record, section 12; the Learning figure script checks it): the tie-break.

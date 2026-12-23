@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS opening_line_routes (
 );
 """
 
-# The columns of CATALOG_SCHEMA that an existing opening_lines table gains when the backend opens it.
+# The columns of CATALOG_SCHEMA that an existing opening_lines table gains when the backend opens it: which lines
+# the rebuild extended. A catalog built before these columns existed marks no line.
 EXTENSION_COLUMNS = {
     "own_moves_added": "INTEGER NOT NULL DEFAULT 0",
     "original_move_changed": "INTEGER NOT NULL DEFAULT 0 CHECK (original_move_changed IN (0, 1))",
@@ -72,7 +73,8 @@ CREATE TABLE IF NOT EXISTS practice_events (
     move_index INTEGER,
     is_correct INTEGER CHECK (is_correct IN (0, 1)),
     response_time_ms INTEGER CHECK (response_time_ms >= 0),
-    fsrs_rating TEXT CHECK (fsrs_rating IN ('Again', 'Hard', 'Good', 'Easy'))
+    fsrs_rating TEXT CHECK (fsrs_rating IN ('Again', 'Hard', 'Good', 'Easy')),
+    recorded_moves_uci TEXT    -- the line's moves at the time, when a catalog switch gave the event's line others
 );
 
 CREATE TABLE IF NOT EXISTS player_lines (
@@ -84,7 +86,15 @@ CREATE TABLE IF NOT EXISTS player_lines (
     fsrs_state TEXT NOT NULL,
     fails_in_row INTEGER NOT NULL DEFAULT 0,   -- failed reviews (Again) in a row (R23)
     to_relearn INTEGER NOT NULL DEFAULT 0,     -- listed under "To relearn": reviews pause (R23)
+    moved_from TEXT,           -- JSON, the progress rows a catalog switch moved or joined here, as they were
     PRIMARY KEY (player_id, line_id)
+);
+
+-- Each catalog this database was given, the last one current (catalog_switch.py).
+CREATE TABLE IF NOT EXISTS catalog_switches (
+    switch_id INTEGER PRIMARY KEY,
+    catalog TEXT NOT NULL,      -- SHA-256 of the catalog's rows
+    switched_at TEXT NOT NULL
 );
 
 -- Learning in batches (Batching and Studying records): a batch of one opening, studied in study sessions.
@@ -131,6 +141,14 @@ CREATE INDEX IF NOT EXISTS study_batches_player ON study_batches (player_id, fam
 CREATE INDEX IF NOT EXISTS practice_events_player ON practice_events (player_id, event_id);
 CREATE INDEX IF NOT EXISTS player_lines_due ON player_lines (player_id, next_review_at);
 """
+
+# The columns of PRACTICE_SCHEMA that an existing table gains when the backend opens it: Repeating's fail count
+# and "To relearn" (R23), and what a catalog switch keeps about a line's earlier moves and progress.
+PRACTICE_COLUMNS = {
+    "player_lines": {"fails_in_row": "INTEGER NOT NULL DEFAULT 0", "to_relearn": "INTEGER NOT NULL DEFAULT 0",
+                     "moved_from": "TEXT"},
+    "practice_events": {"recorded_moves_uci": "TEXT"},
+}
 
 # A line can be learned when the catalog marks it learnable: the import tool (catalog_build.py) sets the flag,
 # and an older catalog gets it from "no other line extends it" when it is upgraded.
@@ -221,9 +239,13 @@ def is_learnable(db, line_id):
 
 
 class Store:
-    """Open a short-lived connection for each database operation."""
+    """Open a short-lived connection for each database operation.
 
-    def __init__(self, path):
+    Opening upgrades an older layout. With `catalog`, a catalog file, it also moves the database to that
+    catalog and keeps its practice data (catalog_switch.py). Both happen in one transaction.
+    """
+
+    def __init__(self, path, catalog=None):
         self.path = path
         # SQLite table rebuilds require foreign keys off on this connection.
         # Check all references before committing the rebuild.
@@ -235,17 +257,15 @@ class Store:
             elif columns and "learnable" not in columns:
                 self._add_rebuild_columns(db)
             run_statements(db, CATALOG_SCHEMA + PRACTICE_SCHEMA)
-            # Which lines the rebuild extended, on a catalog built before these columns existed: no line is marked.
-            catalog_columns = {row["name"] for row in db.execute("PRAGMA table_info(opening_lines)")}
-            for column, declaration in EXTENSION_COLUMNS.items():
-                if column not in catalog_columns:
-                    db.execute(f"ALTER TABLE opening_lines ADD COLUMN {column} {declaration}")
-            # Repeating's fail count and "To relearn" (R23) on lines learned before these columns existed.
-            line_columns = {row["name"] for row in db.execute("PRAGMA table_info(player_lines)")}
-            if "fails_in_row" not in line_columns:
-                db.execute("ALTER TABLE player_lines ADD COLUMN fails_in_row INTEGER NOT NULL DEFAULT 0")
-            if "to_relearn" not in line_columns:
-                db.execute("ALTER TABLE player_lines ADD COLUMN to_relearn INTEGER NOT NULL DEFAULT 0")
+            for table, added in {"opening_lines": EXTENSION_COLUMNS, **PRACTICE_COLUMNS}.items():
+                present = {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
+                for column, declaration in added.items():
+                    if column not in present:
+                        db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {declaration}")
+            if catalog is not None:
+                from .catalog_switch import adopt
+
+                adopt(db, catalog)
 
     @staticmethod
     def _rebuild_catalog(db, columns):

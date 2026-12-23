@@ -3,7 +3,8 @@
 
 Three inputs:
 
-- The app's database, `backend/tempo_demo.sqlite`, with the catalog the import tool built on 2026-12-08,
+- The app's database as it was from 2026-12-08 to 2026-12-23, `backend/catalog_data/catalog_2026-12-08.sqlite`,
+  with the catalog the import tool built on 2026-12-08 (the pages do not show the catalog of 2026-12-23 yet),
   read read-only (SQLite URI `mode=ro`) for the chapters on the database; its SHA-256 is checked against the
   identity recorded in `catalog-data.md` and the numbers the record states are asserted.
 - The catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, read and checked the same way,
@@ -97,8 +98,9 @@ SAN = {
     996: "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 Nf3 Bg4 Be2",
 }
 
-# The database the app reads since 2026-12-08: the catalog the import tool built.
-NOW_DB = ROOT / "backend" / "tempo_demo.sqlite"
+# The database the app read from 2026-12-08 to 2026-12-23. The pages still describe it: point this at
+# backend/tempo_demo.sqlite when they are updated to the catalog of 2026-12-23.
+NOW_DB = ROOT / "backend" / "catalog_data" / "catalog_2026-12-08.sqlite"
 NOW_SHA256 = "a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836"
 # Numbers of the rebuilt catalog the page and its record state (catalog-data.md,
 # "Catalog shape after the rebuild"); the script fails when the data differ.

@@ -10,6 +10,7 @@ status (from the research, checked again by main_lines.py against the catalog):
   NOT_IN_CATALOG  references agree; no learnable catalog line follows it
   DISAGREE        references name rival main lines; `rivals` lists them
   NONE            references name no main line (system, catch-all or obscure line)
+  NOT_RESEARCHED  no reference was read: a family of the catalog of 2026-12-23
 
 rivals: for DISAGREE families, each rival as {name, san} and, where the
 source move order would make the rivals split on a different side's move
@@ -194,3 +195,8 @@ BOOK = {
           [dict(name='Orthodox 4.Bg5', san='1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5 10.Bxe7 Qxe7 11.O-O'),
            dict(name='Exchange 4.cxd5', san='1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 Nbd7 8.Qc2 O-O 9.Nf3 Re8 10.O-O Nf8 11.h3')]),
 }
+
+# The families the catalog gained on 2026-12-23. main_lines.py names their main lines by master games.
+BOOK.update({family_id: e('NOT_RESEARCHED') for family_id in (
+    4, 53, 95, 97, 98, 99, 101, 102, 106, 107, 109, 110, 114, 115, 117,
+    119, 121, 123, 124, 127, 128, 129, 130, 131, 132, 133, 134, 136, 137)})

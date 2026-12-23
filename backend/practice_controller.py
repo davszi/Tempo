@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from datetime import timedelta
 
-from .catalog_build import case, replay
+from .catalog_build import CATALOG, case, replay
 from .learning import Learning
 from .ml_controller import MLController
 from .ml_engine import (FORGET_PASS, RETRY_CHANCE, TARGET_PASS, MLEngine, mistake_limit, p_pass, player_moves,
@@ -548,7 +548,7 @@ class PracticeController:
 
 
 def create_backend(database_path, *, weights_file=None):
-    """Build a controller for a file-backed SQLite database."""
+    """Build a controller for a file-backed SQLite database, moved to the app's catalog if it holds another."""
     engine = MLEngine() if weights_file is None else MLEngine.from_weights_file(weights_file)
-    store = Store(database_path)
+    store = Store(database_path, catalog=CATALOG)
     return PracticeController(store, MLController(store, engine))

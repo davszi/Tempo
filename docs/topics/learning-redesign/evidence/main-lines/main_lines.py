@@ -1,24 +1,30 @@
 """Name each opening family's main line (the line Learning teaches first).
 
+A family already in main_lines.csv keeps its row while its main line is still
+learnable with the same moves: a new catalog does not change what an opening
+teaches first. Only the other families are named by the rule; --all names
+every family again.
+
 Rule decided by the project member on 2026-12-09 ("Book, then masters"):
   book    status AGREE or PARTIAL: the learnable line that follows the book
           line furthest (by board position, so transpositions count).
   rival   status DISAGREE: the rival book line masters play most, compared by
           the per-move master games at the position where the rivals diverge;
           then its catalog line as for book.
-  masters status NOT_IN_CATALOG or NONE: from the family's first position,
+  masters status NOT_IN_CATALOG, NONE or NOT_RESEARCHED: from the family's first position,
           at each split follow the move with the most master games at that
           position, until a learnable line ends.
 Ties among lines that follow a book line equally far are settled by the same
 masters walk, started at the deepest book position they reach.
 
-Inputs: backend/tempo_demo.sqlite (read-only), book_lines.py, the masters
-cache docs/topics/catalog-data/evidence/rebuild-analysis/masters.json (read
-only; top five moves per position). A position missing there, or where no
-candidate move is among its top five, is looked up in masters_extra.json in
-this folder, else fetched once from the public Lichess masters explorer
-(no token) and stored there. If that fails, the split falls back to the
-stored master_games of the candidate lines and is flagged.
+Inputs: backend/catalog_data/catalog.sqlite (read-only), book_lines.py, the import
+tool's master counts backend/catalog_data/masters.json (read only; top five
+moves per position). A position missing there, or where no candidate move is
+among its top five, is looked up in masters_extra.json in this folder. With
+--fetch it is then asked once from the public Lichess masters explorer (no
+token) and stored there. Without an answer the split falls back to the stored
+master_games of the candidate lines and is flagged; the missing positions are
+printed.
 
 Run from the repository root:
     python docs/topics/learning-redesign/evidence/main-lines/main_lines.py
@@ -45,8 +51,9 @@ from book_lines import BOOK  # noqa: E402
 from minichess import Board, san_to_uci  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
-DB = os.path.join(ROOT, 'backend', 'tempo_demo.sqlite')
-CACHE = os.path.join(ROOT, 'docs', 'topics', 'catalog-data', 'evidence', 'rebuild-analysis', 'masters.json')
+DB = os.path.join(ROOT, 'backend', 'catalog_data', 'catalog.sqlite')
+CACHE = os.path.join(ROOT, 'backend', 'catalog_data', 'masters.json')
+OUT = os.path.join(HERE, 'main_lines.csv')
 EXTRA = os.path.join(HERE, 'masters_extra.json')
 URL = 'https://explorer.lichess.ovh/masters?topGames=0&moves=30&play='
 
@@ -159,9 +166,10 @@ def counts(prefixes, cand, allow_fetch=True):
             return {c: listed.get(c, 0) for c in cand}, 'extra', None
     if not allow_fetch:
         return None, None, None
-    e = fetch(prefixes[0])
+    e = fetch(prefixes[0]) if '--fetch' in sys.argv else None
     if e is None:
         NET['failed'] += 1
+        print('no master count for', keys[0], flush=True)
         return None, None, None
     NET['fetched'] += 1
     EXTRA_D[keys[0]] = e
@@ -191,8 +199,8 @@ FAMS = con.execute('select family_id, name, family_side from opening_families or
 ROWS = con.execute('select line_id, family_id, parent_line_id, name, moves_uci, master_games, learnable '
                    'from opening_lines order by family_id, line_id').fetchall()
 N_LEARN = sum(1 for r in ROWS if r[6] == 1)
-assert len(FAMS) == 72, len(FAMS)
-assert N_LEARN == 1243, N_LEARN
+assert len(FAMS) == 101, len(FAMS)
+assert N_LEARN == 1466, N_LEARN
 assert set(BOOK) == {f[0] for f in FAMS}, set(BOOK) ^ {f[0] for f in FAMS}
 
 
@@ -373,8 +381,20 @@ def pick_rival(rivals, notes):
 
 
 # ---------- run ----------
-rows = []
+EARLIER = {}
+if os.path.exists(OUT) and '--all' not in sys.argv:
+    with open(OUT, encoding='utf-8', newline='') as f:
+        EARLIER = {int(r['family_id']): r for r in csv.DictReader(f)}
+LEARNABLE = {l.id: l for l in LINES if l.learn == 1}
+rows, named = [], []
 for fid, fname, side in FAMS:
+    old = EARLIER.get(fid)
+    if old and int(old['main_line_id']) in LEARNABLE:
+        line = LEARNABLE[int(old['main_line_id'])]
+        if line.fid == fid and fmt_san(line.sans) == old['main_line_san']:
+            rows.append(old)
+            continue
+    named.append(fid)
     b = BOOK[fid]
     st = b['status']
     notes = []
@@ -426,14 +446,14 @@ for fid, fname, side in FAMS:
                      notes=' | '.join(x[6:] for x in notes if x.startswith('note: '))))
 
 
-with open(os.path.join(HERE, 'main_lines.csv'), 'w', newline='', encoding='utf-8') as f:
+with open(OUT, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader(); w.writerows(rows)
 
 summary = dict(
-    inputs=dict(catalog='backend/tempo_demo.sqlite', catalog_sha256=sha256(DB), families=len(FAMS),
+    inputs=dict(catalog='backend/catalog_data/catalog.sqlite', catalog_sha256=sha256(DB), families=len(FAMS),
                 lines=len(ROWS), learnable_lines=N_LEARN,
-                masters_cache='docs/topics/catalog-data/evidence/rebuild-analysis/masters.json',
+                masters_cache='backend/catalog_data/masters.json',
                 masters_cache_sha256=sha256(CACHE), masters_cache_positions=len(CACHE_D),
                 masters_extra_positions=len(EXTRA_D)),
     network=NET,
@@ -447,5 +467,6 @@ summary = dict(
 with open(os.path.join(HERE, 'main_lines_summary.json'), 'w', encoding='utf-8') as f:
     json.dump(summary, f, indent=1, ensure_ascii=False)
 
-assert len(rows) == 72
+assert len(rows) == len(FAMS)
+print('named in this run:', len(named), 'families; kept:', len(rows) - len(named))
 print('rules:', summary['counts_per_rule'], '| network:', NET, '| flagged families:', len(summary['flagged']))

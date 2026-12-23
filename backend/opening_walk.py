@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WALK_FILE = Path(__file__).with_name("opening_walk.json")
 EVIDENCE = ROOT / "docs/topics/learning-redesign/evidence/main-lines"
-CATALOG = Path(__file__).with_name("tempo_demo.sqlite")
+CATALOG = Path(__file__).with_name("catalog_data") / "catalog.sqlite"
 
 
 def family_walk(lines, main_line_id, side=None):

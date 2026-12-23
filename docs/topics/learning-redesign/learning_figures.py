@@ -7,8 +7,9 @@ inline SVG or HTML between them.
 
 - Boards reuse the drawing functions and the piece images of
   `docs/topics/app-practice/board_figures.py`.
-- The trees, boards and counts use the rebuilt catalog in `backend/tempo_demo.sqlite`, the main
-  lines in `evidence/main-lines/main_lines.csv` and master game counts (see "the rebuilt catalog and the
+- The trees, boards and counts use the rebuilt catalog of 2026-12-08, `backend/catalog_data/catalog_2026-12-08.sqlite`
+  (the pages do not show the catalog of 2026-12-23 yet), its main lines in
+  `evidence/main-lines/main_lines_2026-12-09.csv` and master game counts (see "the rebuilt catalog and the
   default walk" below); the generator asserts the numbers the pages state.
 - The memory chart of the Learning overview draws the app's own memory model: the reviews in
   `docs/topics/learning-why/evidence/memory_example.json`, from the app's scheduler, and the pass chance of
@@ -54,8 +55,8 @@ def legend(items):
 # ---------------------------------------------------------------- the rebuilt catalog and the default walk
 
 # Batching record (docs/topics/learning-redesign/learning-redesign.md), sections 3 to 6, applied to the
-# rebuilt catalog `backend/tempo_demo.sqlite` (read only):
-# - the main line of each opening is the one in evidence/main-lines/main_lines.csv (section 5);
+# rebuilt catalog of 2026-12-08 (read only):
+# - the main line of each opening is the one in evidence/main-lines/main_lines_2026-12-09.csv (section 5);
 # - a position is the board (rule 1): own moves are compared, and counted, per board;
 # - the walk is basic pre-order depth-first from the main line: at each split the main line's move first,
 #   then catalog order (lowest line_id), without using master game counts;
@@ -65,8 +66,12 @@ def legend(items):
 # own move at a split, the walk takes the first line in catalog order; only batch 1 is drawn, and batch 1
 # of both examples needs no such choice (asserted below).
 
-CATALOG = ROOT / "backend/tempo_demo.sqlite"
+# The catalog the pages describe. When they are updated to the one of 2026-12-23, use backend/tempo_demo.sqlite,
+# main_lines.csv and main_lines_summary.json.
+CATALOG = ROOT / "backend/catalog_data/catalog_2026-12-08.sqlite"
 MAIN_LINES_DIR = TOPICS / "learning-redesign/evidence/main-lines"
+MAIN_LINES = MAIN_LINES_DIR / "main_lines_2026-12-09.csv"
+MAIN_LINES_SUMMARY = MAIN_LINES_DIR / "main_lines_summary_2026-12-09.json"
 _mc = importlib.util.spec_from_file_location("minichess", MAIN_LINES_DIR / "minichess.py")
 minichess = importlib.util.module_from_spec(_mc)
 _mc.loader.exec_module(minichess)
@@ -138,7 +143,7 @@ class Opening:
                 ks.append(_board(b))
             assert nm.startswith(name + ": ") or nm == name, nm
             self.lines[lid] = dict(id=lid, name=nm, short=nm[len(name) + 2:].replace(" Variation", "").replace("Four Pawns Attack", "Four Pawns"), uci=mv.split(), san=san, ks=ks)
-        with open(MAIN_LINES_DIR / "main_lines.csv", encoding="utf-8", newline="") as f:
+        with open(MAIN_LINES, encoding="utf-8", newline="") as f:
             self.main = next(int(r["main_line_id"]) for r in csv.DictReader(f) if int(r["family_id"]) == self.fid)
         self.kids, self.first, self.ends = {}, {}, {}
         for l in self.lines.values():
@@ -513,10 +518,10 @@ MAIN_LINE_RULES = [("book", "The book's main line", "Opening references agree on
 
 
 def main_line_rule():
-    summary = json.loads((MAIN_LINES_DIR / "main_lines_summary.json").read_text(encoding="utf-8"))
+    summary = json.loads(MAIN_LINES_SUMMARY.read_text(encoding="utf-8"))
     per = summary["counts_per_rule"]
     total = summary["inputs"]["families"]
-    with open(MAIN_LINES_DIR / "main_lines.csv", encoding="utf-8", newline="") as f:
+    with open(MAIN_LINES, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     assert len(rows) == total == 72 and sum(per.values()) == 72
     assert {k: sum(1 for r in rows if r["rule_used"] == k) for k in per} == per == {"book": 19, "rival": 17, "masters": 36}

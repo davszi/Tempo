@@ -34,7 +34,7 @@ def board_key(board):
 
 
 @lru_cache(maxsize=4096)
-def _keys(moves):
+def board_keys(moves):
     """Board before each ply of `moves` (a tuple of UCI moves), plus the board after the last."""
     board = chess.Board()
     keys = [board_key(board)]
@@ -63,7 +63,7 @@ class Opening:
 
     def own_moves(self, moves, upto=None):
         """[(board, move, ply)] for each own move of `moves` before ply `upto`."""
-        keys = _keys(tuple(moves))
+        keys = board_keys(tuple(moves))
         end = len(moves) if upto is None else upto
         return [(keys[ply], moves[ply], ply) for ply in range(end) if self.own_turn(ply)]
 
@@ -109,7 +109,7 @@ class Opening:
                 continue
             ply = self.clash(moves, chosen)
             if ply is not None:
-                key = _keys(moves)[ply]
+                key = board_keys(moves)[ply]
                 path = tuple(moves[:ply])
                 if path != chosen[key][1] and path not in joins and path not in known:
                     joins.add(path)
@@ -175,7 +175,7 @@ class Opening:
                 continue
             ply = self.clash(moves, chosen)
             if ply is not None:
-                out.append({"line_id": line_id, "ply": ply, "instead": chosen[_keys(moves)[ply]][0]})
+                out.append({"line_id": line_id, "ply": ply, "instead": chosen[board_keys(moves)[ply]][0]})
         return out
 
     def is_path(self, moves):

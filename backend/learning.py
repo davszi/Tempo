@@ -270,7 +270,7 @@ class Learning:
             if finished:
                 for item in db.execute("SELECT line_id FROM study_batch_items WHERE batch_id = ? AND line_id IS NOT NULL",
                                        (batch_id,)).fetchall():
-                    self.ml.initialize_progress(db, player_id, item["line_id"], now, zone)
+                    self.ml.initialize_progress(db, player_id, item["line_id"], now, zone, studied=True)
             row = self._batch_row(db, player_id, batch_id)
             return {"counted": True, "finished": finished, "batch": self._batch_view(db, row, zone)}
 
