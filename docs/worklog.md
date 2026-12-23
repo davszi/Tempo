@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Count the problems on the whole opening list
+
+The owner found Figure 2 of [How the catalog was made](topics/catalog-shaping/index.md) outdated: it counted the 1,889 lines of the shortened list. The figure, its table and the counts in the chapters of CR4, CR5, CR6, CR8, CR10, CR13 and CR16 now come from the whole list the catalog is built from. A new script, `findings.py` in `evidence/unfiltered-source`, makes the counts and first reproduces those of 2026-12-08; both are in the [catalog record](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23). The table's example of a short line was the Hillbilly Attack, which is only the start of a longer line; it is the Edinburgh Variation now. No application code changed.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows; the changed chapter viewed at 390 and 1400 px in its dark theme. The formula check and the frontend tests were skipped, because Node.js was not found. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Show today's result on "How the catalog was made"
 
 The owner found the results chapter outdated: it ended at the 1,243 lines of 2026-12-08. [The page](topics/catalog-shaping/index.md) now ends with every step from the 3,865 named lines to today's 1,466, and with the Caro-Kann Defense before the rebuild and today. The owner kept all chapters and drawings of the rules; the drawing of CR12 now shows the counts of today's build.

@@ -1,0 +1,114 @@
+{
+ "whole_list": {
+  "lines": 3865,
+  "families": 125,
+  "leaves": 2531,
+  "leaves_by_own_moves": {
+   "1": 69,
+   "2": 260,
+   "3": 423,
+   "4": 368,
+   "5": 380,
+   "6": 337,
+   "7": 257,
+   "8": 154,
+   "9": 120,
+   "10": 81,
+   "11": 39,
+   "12": 18,
+   "13": 18,
+   "14": 6,
+   "18": 1
+  },
+  "median_leaf_own_moves": 5,
+  "leaves_ending_on_opponent": 1274,
+  "leaves_ending_on_opponent_by_side": {
+   "black": 629,
+   "white": 645
+  },
+  "leaves_with_no_new_own_move": 768,
+  "short_leaves": 1120,
+  "lines_with_transposed_end": 272,
+  "leaves_with_transposed_end": 90,
+  "transposed_by_case": {
+   "1": 74,
+   "2": 62,
+   "3a": 48,
+   "3b": 88
+  },
+  "transposed_leaves_by_case": {
+   "1": 19,
+   "2": 23,
+   "3a": 18,
+   "3b": 30
+  },
+  "transposed_in_own_family": 224,
+  "trim_and_merge": {
+   "case 1": 29,
+   "case 2": 30,
+   "case 3a": 21,
+   "kept": 1812,
+   "same moves": 639
+  },
+  "grown": {
+   "lines": 475,
+   "lost_last_move": 127,
+   "grew_with_another": 66
+  }
+ },
+ "list_of_2026_12_08": {
+  "lines": 2719,
+  "families": 82,
+  "leaves": 1889,
+  "leaves_by_own_moves": {
+   "3": 110,
+   "4": 368,
+   "5": 380,
+   "6": 337,
+   "7": 257,
+   "8": 154,
+   "9": 120,
+   "10": 81,
+   "11": 39,
+   "12": 18,
+   "13": 18,
+   "14": 6,
+   "18": 1
+  },
+  "median_leaf_own_moves": 6,
+  "leaves_ending_on_opponent": 953,
+  "leaves_ending_on_opponent_by_side": {
+   "black": 514,
+   "white": 439
+  },
+  "leaves_with_no_new_own_move": 511,
+  "short_leaves": 478,
+  "lines_with_transposed_end": 228,
+  "leaves_with_transposed_end": 79,
+  "transposed_by_case": {
+   "1": 52,
+   "2": 46,
+   "3a": 43,
+   "3b": 87
+  },
+  "transposed_leaves_by_case": {
+   "1": 15,
+   "2": 17,
+   "3a": 17,
+   "3b": 30
+  },
+  "transposed_in_own_family": 208,
+  "trim_and_merge": {
+   "case 1": 28,
+   "case 2": 25,
+   "case 3a": 21,
+   "kept": 1406,
+   "same moves": 409
+  },
+  "grown": {
+   "lines": 238,
+   "lost_last_move": 99,
+   "grew_with_another": 57
+  }
+ }
+}

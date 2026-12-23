@@ -45,27 +45,27 @@ Of the 2,262 stored lines 1,466 can be learned; the others are headings that mar
 
 <section class="card" id="findings">
 
-## Why it was rebuilt: half the lines ended on the opponent's move
+## Why the list needs rules: half its lines end on the opponent's move
 
-<p class="bs-lead">Before the rebuild of 2026-12-08 the catalog had 1,889 learnable lines, and 953 of them ended on the opponent's move. Many others were short or repeated a longer line.</p>
+<p class="bs-lead">2,531 lines of the list are not just the start of a longer one. 1,274 of them end on the opponent's move, and many are short or repeat another line.</p>
 
 <figure class="oc-figure" id="findings-bars">
 <!-- figure-svg: findings -->
-<div class="oc-draw"><svg class="oc-svg oc-wide" viewBox="0 0 1000 312" role="img" aria-label="Of the 1,889 learnable lines before the rebuild: 953 end on the opponent&#x27;s move, 511 add no own move after their split, 478 give 4 own moves or fewer, 79 end where another move order also arrives"><title>Of the 1,889 learnable lines before the rebuild: 953 end on the opponent&#x27;s move, 511 add no own move after their split, 478 give 4 own moves or fewer, 79 end where another move order also arrives</title><text x="10" y="20" font-size="14" class="m b k" fill="#7d8896">OF THE 1,889 LEARNABLE LINES BEFORE THE REBUILD</text><text x="10" y="62" font-size="18" class="b">End on the opponent&#x27;s move</text><text x="10" y="85" font-size="15" fill="#a9b4c2">the app plays it; the player never answers it</text><rect x="470" y="46" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="46" width="211.9" height="26" fill="#ffa657" rx="4"/><text x="902" y="65" font-size="20" class="h">953</text><text x="10" y="128" font-size="18" class="b">Add no own move after their split</text><text x="10" y="151" font-size="15" fill="#a9b4c2">all they add is the opponent&#x27;s</text><rect x="470" y="112" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="112" width="113.6" height="26" fill="#ffa657" rx="4"/><text x="902" y="131" font-size="20" class="h">511</text><text x="10" y="194" font-size="18" class="b">Give 4 own moves or fewer</text><text x="10" y="217" font-size="15" fill="#a9b4c2">110 with 3, 368 with 4</text><rect x="470" y="178" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="178" width="106.3" height="26" fill="#ffa657" rx="4"/><text x="902" y="197" font-size="20" class="h">478</text><text x="10" y="260" font-size="18" class="b">End where another move order also arrives</text><text x="10" y="283" font-size="15" fill="#a9b4c2">same position, different route</text><rect x="470" y="244" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="244" width="17.6" height="26" fill="#79c0ff" rx="4"/><text x="902" y="263" font-size="20" class="h">79</text><text x="890" y="304" font-size="14" fill="#7d8896" text-anchor="end">full bar: 1,889</text></svg><svg class="oc-svg oc-narrow" viewBox="0 0 360 328" role="img" aria-label="Of the 1,889 learnable lines before the rebuild: 953 end on the opponent&#x27;s move, 511 add no own move after their split, 478 give 4 own moves or fewer, 79 end where another move order also arrives"><title>Of the 1,889 learnable lines before the rebuild: 953 end on the opponent&#x27;s move, 511 add no own move after their split, 478 give 4 own moves or fewer, 79 end where another move order also arrives</title><text x="8" y="16" font-size="12" class="m b" fill="#7d8896">OF 1,889 LEARNABLE LINES</text><text x="8" y="46" font-size="14" class="b">End on the opponent&#x27;s move</text><text x="8" y="64" font-size="12.5" fill="#a9b4c2">the app plays it; the player never answers it</text><rect x="8" y="74" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="74" width="141.3" height="18" fill="#ffa657" rx="3"/><text x="296" y="88" font-size="14" class="h">953</text><text x="8" y="120" font-size="14" class="b">Add no own move after their split</text><text x="8" y="138" font-size="12.5" fill="#a9b4c2">all they add is the opponent&#x27;s</text><rect x="8" y="148" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="148" width="75.7" height="18" fill="#ffa657" rx="3"/><text x="296" y="162" font-size="14" class="h">511</text><text x="8" y="194" font-size="14" class="b">Give 4 own moves or fewer</text><text x="8" y="212" font-size="12.5" fill="#a9b4c2">110 with 3, 368 with 4</text><rect x="8" y="222" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="222" width="70.9" height="18" fill="#ffa657" rx="3"/><text x="296" y="236" font-size="14" class="h">478</text><text x="8" y="268" font-size="14" class="b">End where another move order also arrives</text><text x="8" y="286" font-size="12.5" fill="#a9b4c2">same position, different route</text><rect x="8" y="296" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="296" width="11.7" height="18" fill="#79c0ff" rx="3"/><text x="296" y="310" font-size="14" class="h">79</text></svg></div>
+<div class="oc-draw"><svg class="oc-svg oc-wide" viewBox="0 0 1000 312" role="img" aria-label="Of the 2,531 lines before the rules: 1,274 end on the opponent&#x27;s move, 768 add no own move after their split, 1,120 give 4 own moves or fewer, 90 end where another move order also arrives"><title>Of the 2,531 lines before the rules: 1,274 end on the opponent&#x27;s move, 768 add no own move after their split, 1,120 give 4 own moves or fewer, 90 end where another move order also arrives</title><text x="10" y="20" font-size="14" class="m b k" fill="#7d8896">OF THE 2,531 LINES BEFORE THE RULES</text><text x="10" y="62" font-size="18" class="b">End on the opponent&#x27;s move</text><text x="10" y="85" font-size="15" fill="#a9b4c2">the app plays it; the player never answers it</text><rect x="470" y="46" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="46" width="211.4" height="26" fill="#ffa657" rx="4"/><text x="902" y="65" font-size="20" class="h">1,274</text><text x="10" y="128" font-size="18" class="b">Add no own move after their split</text><text x="10" y="151" font-size="15" fill="#a9b4c2">all they add is the opponent&#x27;s</text><rect x="470" y="112" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="112" width="127.4" height="26" fill="#ffa657" rx="4"/><text x="902" y="131" font-size="20" class="h">768</text><text x="10" y="194" font-size="18" class="b">Give 4 own moves or fewer</text><text x="10" y="217" font-size="15" fill="#a9b4c2">69 with 1, 260 with 2, 423 with 3, 368 with 4</text><rect x="470" y="178" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="178" width="185.9" height="26" fill="#ffa657" rx="4"/><text x="902" y="197" font-size="20" class="h">1,120</text><text x="10" y="260" font-size="18" class="b">End where another move order also arrives</text><text x="10" y="283" font-size="15" fill="#a9b4c2">same position, different route</text><rect x="470" y="244" width="420" height="26" fill="none" stroke="#2f3b4a" rx="4"/><rect x="470" y="244" width="14.9" height="26" fill="#79c0ff" rx="4"/><text x="902" y="263" font-size="20" class="h">90</text><text x="890" y="304" font-size="14" fill="#7d8896" text-anchor="end">full bar: 2,531</text></svg><svg class="oc-svg oc-narrow" viewBox="0 0 360 328" role="img" aria-label="Of the 2,531 lines before the rules: 1,274 end on the opponent&#x27;s move, 768 add no own move after their split, 1,120 give 4 own moves or fewer, 90 end where another move order also arrives"><title>Of the 2,531 lines before the rules: 1,274 end on the opponent&#x27;s move, 768 add no own move after their split, 1,120 give 4 own moves or fewer, 90 end where another move order also arrives</title><text x="8" y="16" font-size="12" class="m b" fill="#7d8896">OF 2,531 LINES BEFORE THE RULES</text><text x="8" y="46" font-size="14" class="b">End on the opponent&#x27;s move</text><text x="8" y="64" font-size="12.5" fill="#a9b4c2">the app plays it; the player never answers it</text><rect x="8" y="74" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="74" width="140.9" height="18" fill="#ffa657" rx="3"/><text x="296" y="88" font-size="14" class="h">1,274</text><text x="8" y="120" font-size="14" class="b">Add no own move after their split</text><text x="8" y="138" font-size="12.5" fill="#a9b4c2">all they add is the opponent&#x27;s</text><rect x="8" y="148" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="148" width="85" height="18" fill="#ffa657" rx="3"/><text x="296" y="162" font-size="14" class="h">768</text><text x="8" y="194" font-size="14" class="b">Give 4 own moves or fewer</text><text x="8" y="212" font-size="12.5" fill="#a9b4c2">69 with 1, 260 with 2, 423 with 3, 368 with 4</text><rect x="8" y="222" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="222" width="123.9" height="18" fill="#ffa657" rx="3"/><text x="296" y="236" font-size="14" class="h">1,120</text><text x="8" y="268" font-size="14" class="b">End where another move order also arrives</text><text x="8" y="286" font-size="12.5" fill="#a9b4c2">same position, different route</text><rect x="8" y="296" width="280" height="18" fill="none" stroke="#2f3b4a" rx="3"/><rect x="8" y="296" width="10" height="18" fill="#79c0ff" rx="3"/><text x="296" y="310" font-size="14" class="h">90</text></svg></div>
 <!-- /figure-svg: findings -->
-<figcaption><strong>Figure 2.</strong> How many of the 1,889 learnable lines before the rebuild show each problem; one line can show several. Source: <code>findings.json</code> of the <a href="docs.topics.catalog-data.evidence.rebuild-analysis.rebuild-analysis.md.html">rebuild analysis</a>, as stated in the <a href="catalog-rebuild-proposal.html#2-what-the-analysis-found">rebuild record, section 2</a>; drawn by <a href="../topics/catalog-data/catalog_figures.py">catalog_figures.py</a>.</figcaption>
+<figcaption><strong>Figure 2.</strong> How many of the 2,531 lines show each problem before the rules; one line can show several. Source: <a href="../topics/catalog-data/evidence/unfiltered-source/findings.json"><code>findings.json</code></a>, as stated in the <a href="catalog-data-record.html#unfiltered-source-not-adopted-2026-12-23">catalog record</a>; drawn by <a href="../topics/catalog-data/catalog_figures.py">catalog_figures.py</a>.</figcaption>
 </figure>
 
-Each problem wastes a player's time. A line that ends on the opponent's move asks nothing at its end, a very short line is hardly a session, and a line that repeats a longer one is practised twice. The rebuild set out to have fewer, fuller lines. The [catalog rebuild record](catalog-rebuild-proposal.html) holds the full detail.
+Each problem wastes a player's time. A line that ends on the opponent's move asks nothing at its end, a very short line is hardly a session, and a line that repeats a longer one is practised twice. The rules aim for fewer, fuller lines. The [catalog rebuild record](catalog-rebuild-proposal.html) holds the full detail.
 
 One real example for each bar of <a href="#findings-bars">Figure 2</a>, from the Caro-Kann Defense, where the player is Black:
 
 | Problem | Example |
 |---|---|
-| Ends on the opponent's move: 953 lines, 439 in White families and 514 in Black | The Bayonet Attack ends on White's 4.g4. The app plays 4.g4 and the session is over. Four more lines, Tal, Prins, Bronstein and Short, end on another White 4th move, so all five test the same three Black moves. |
-| Adds no own move: 511 lines | The Maróczy Attack leaves the Main Line with White's 6.f4 and ends there. Everything it adds is the opponent's. |
-| Short, 4 own moves or fewer: 478 lines, 381 of them with no parent | The Hillbilly Attack is 1.e4 c6 2.Bc4. The median learnable line has 6 own moves. |
-| Same end by another move order: 228 lines, 79 of them learnable | 3.Nc3 dxe4 4.Nxe4 and 3.Nd2 dxe4 4.Nxe4 reach one position, but lines were linked by their moves, so the tree did not know. |
+| Ends on the opponent's move: 1,274 lines, 645 in White families and 629 in Black | The Bayonet Attack ends on White's 4.g4. The app plays 4.g4 and the session is over. Four more lines, Tal, Prins, Bronstein and Short, end on another White 4th move, so all five test the same three Black moves. |
+| Adds no own move: 768 lines | The Maróczy Attack leaves the Main Line with White's 6.f4 and ends there. Everything it adds is the opponent's. |
+| Short, 4 own moves or fewer: 1,120 lines | The Edinburgh Variation is 1.e4 c6 2.d4 d5 3.Nd2 Qb6, three moves for Black. The median line has 5 own moves. |
+| Same end by another move order: 90 lines | 3.Nc3 dxe4 4.Nxe4 and 3.Nd2 dxe4 4.Nxe4 reach one position, but the list stores only moves and does not say so. |
 
 </section>
 
@@ -164,7 +164,7 @@ The owner chose the growth values on 2026-12-01 and accepted the two shares and 
 
 In <a href="#trimmed-line">Figure 5</a> you play Black. The app plays 4.g4, it is your turn, and the line is already over. That last move tests nothing, so CR4 removes it. The line now ends on your own move, 3…Bf5.
 
-Before the rebuild 953 of the 1,889 learnable lines ended this way.
+In the list 1,274 of 2,531 lines end this way.
 
 </section>
 
@@ -183,7 +183,7 @@ Before the rebuild 953 of the 1,889 learnable lines ended this way.
 
 <a href="#covered-line">Figure 6</a> puts the two lines under each other. Without 6.f4, which CR4 removes, the Maróczy Attack is ten half-moves. The Lobron System starts with the same ten and goes on. Whoever practises the Lobron System has practised the Maróczy Attack's moves too, so a second line would only repeat them.
 
-In the rebuild this was by far the most common merge: of the 505 lines that trimming and merging could remove, 403 repeat a longer line's own moves.
+This is by far the most common merge: of the 719 lines that merge, 639 repeat a longer line's own moves.
 
 </section>
 
@@ -208,18 +208,18 @@ Two questions decide every pair in <a href="#order-cases">Figure 7</a>:
 Case 3b in words: in the French Defense White decides on move 3. After 3.Nc3 you answer Nf6; after 3.exd5 you take back with exd5. You need both answers.
 
 <!-- fold: experiment How often each case occurs -->
-Among the 228 lines before the rebuild whose end another line reaches by a different move order, judged from the family's side before trimming:
+In the list, 272 lines end where another line arrives by a different move order. Judged from the family's side before trimming; "not just a start" counts those that no longer line continues:
 
-| Case | Lines | Learnable |
+| Case | Lines | Not just a start |
 |---|---:|---:|
-| 1: only the opponent's moves differ: **merge** | 52 | 15 |
-| 2: only the player's moves differ: **merge** | 46 | 17 |
-| 3a: both differ, the player's move parts the routes: **merge** | 43 | 17 |
-| 3b: both differ, the opponent's move parts the routes: **keep both** | 87 | 30 |
+| 1: only the opponent's moves differ: **merge** | 74 | 19 |
+| 2: only the player's moves differ: **merge** | 62 | 23 |
+| 3a: both differ, the player's move parts the routes: **merge** | 48 | 18 |
+| 3b: both differ, the opponent's move parts the routes: **keep both** | 88 | 30 |
 
-208 of the 228 have the other route in their own family; only those can merge (CR2).
+224 of the 272 have the other route in their own family; only those can merge (CR2).
 
-Trimming moves some ends, so the split was measured again after it. Of the 505 lines that trimming and merging every case would remove, 403 repeat a kept line's own moves, 27 fall under case 1, 27 under case 2, 20 under case 3a and 28 only under case 3b. Those 28 are not merged for that reason, but four of them merge into others of the 28, so 24 lines come back: 1,408 are left instead of 1,384. The Caro-Kann and the Scotch have none. The <a href="catalog-rebuild-proposal.html#32-merge-lines-that-another-line-covers">rebuild record</a> names examples, and the owner's agreement of 2026-12-03 and 2026-12-07.
+Trimming moves some ends, so the merges are counted after it. Of the 719 lines that merge, 639 repeat another line's own moves, 29 fall under case 1, 30 under case 2 and 21 under case 3a. Lines that match only by case 3b stay: 17 learnable lines sit inside the tree that way, with other lines below them. The <a href="catalog-rebuild-proposal.html#32-merge-lines-that-another-line-covers">rebuild record</a> names examples, and the owner's agreement of 2026-12-03 and 2026-12-07.
 <!-- /fold -->
 
 </section>
@@ -242,7 +242,7 @@ In <a href="#merged-routes">Figure 8</a> five lines, Bayonet, Tal, Prins, Bronst
 - **Why the longer line (CR7).** Longer lines are decided first, so a line never merges into one that disappears later in the same step. Of two equally long lines, the one with the alphabetically first moves stays: in the Queen's Gambit Declined, the Baltic Defense's Pseudo-Slav (1.d4 d5 2.Nf3) merged into its Pseudo-Chigorin (1.d4 d5 2.c4), because `c2c4` comes before `g1f3`.
 - **Why the moves are kept (CR8).** In Repeating the app plays a line's own moves and its case-1 routes in turn, so you meet each order over time. The finished review names the route, so its old name is seen again. Finding an old name by search is possible with this table but is not built.
 
-The catalog holds 657 routes (450 after the rebuild of 2026-12-08). 86 merged lines have none, because the line they merged into was dropped later or their moves are a row of their own.
+The catalog holds 657 routes. 86 merged lines have none, because the line they merged into was dropped later or their moves are a row of their own.
 
 </section>
 
@@ -294,7 +294,7 @@ Where several move orders lead to a position, the tree follows the one most line
 The top of <a href="#advance-lines">Figure 11</a> is a list of seven lines with no parent and nothing that joins them. The bottom shows the same lines after the rules: five lines have merged, and the new heading "Advance" joins the rest at 3…Bf5. An arrow at the top names a longer line that covers the merged one; once the heading exists, the merged line points at the heading.
 
 - **Its name** is what the names of its lines share, here "Advance". If they share nothing, it is "after" and the move, such as "after 4…Nf6". The owner accepted these generated names as they are; no person reviewed them one by one.
-- **No empty headings.** Headings are worked out again after lines are dropped or grown, so one with fewer than two lines below it goes. The rebuild added 362 headings of this kind. The present catalog has 228, because many of those positions are named in the [whole opening list](#results) and carry that name now.
+- **No empty headings.** Headings are worked out again after lines are dropped or grown, so one with fewer than two lines below it goes. The catalog has 228 headings of this kind; the other 568 carry a name from the list.
 
 </section>
 
@@ -405,7 +405,7 @@ Openings that club players like but masters avoid were dropped or held back: 221
 
 A line that cannot reach 5 own moves in either database is dropped: the English Opening's Porcupine Variation, with 13 master and 1,700 online games, runs out of games before it gets there.
 
-**A side effect to know.** Trimming can remove the move a line is named after, and growing can then pick another. The Hector Gambit is named for White's 4.Ng5. CR4 cut it as the opponent's last move, and the line grew with the most-played 4.Nxe4 instead, so the stored "Hector Gambit" no longer contains the gambit. In the rebuild the tool grew 238 lines, counted before the last merges; 99 had lost a last move, and 57 of those grew with a different one. When the whole opening list came in, the owner [dropped 37 such lines](#dropped-by-hand) among the ones it added.
+**A side effect to know.** Trimming can remove the move a line is named after, and growing can then pick another. The Hector Gambit is named for White's 4.Ng5. CR4 cut it as the opponent's last move, and the line grew with the most-played 4.Nxe4 instead, so the stored "Hector Gambit" no longer contains the gambit. The tool grew 475 lines, counted before the last merges; 127 had lost a last move, and 66 of those grew with a different one. The owner [dropped 37 more such lines](#dropped-by-hand) by hand; they are not in these counts.
 
 <!-- fold: experiment Two other ways to grow were tested first -->
 <figure class="oc-figure" id="extension-rules">
@@ -462,7 +462,7 @@ Both lines in <a href="#grown-merge">Figure 18</a> were short and grew to 9 of y
 
 <a href="#import-tool">Figure 19</a> is one command, `python -m backend.catalog_build --out new_catalog.sqlite`. It needs no network; `--fetch` looks up a missing count. 26 tests check the rules on examples. Since 2026-12-08 the app reads the catalog it builds, and Repeating plays stored routes in turn: 37 learnable lines have a second or third order.
 
-A family left with no learnable line is not written. In the rebuild ten of 82 went, which left 72; from the whole opening list 24 of 125 go, which leaves 101.
+A family left with no learnable line is not written. That happens to 24 of the 125, which leaves 101.
 
 The layout is the one the app already read, plus six columns and one table; [Why a line has these columns](database.html#line-columns) in Database design explains each.
 

@@ -993,6 +993,25 @@ the import tool's own stages, which `build_steps` in `catalog_figures.py` runs i
 CR12 keeps 1,015 of the 1,812 lines as they are and lets 613 short ones grow. The Caro-Kann Defense
 has 47 learnable lines and 27 headings; 23 of the 47 were extended.
 
+**What the rules find in the whole list.** [`findings.py`](evidence/unfiltered-source/findings.py)
+repeats the counts of the [rebuild record, section 2](../../open/catalog-rebuild.md#2-what-the-analysis-found),
+on the whole list and writes [`findings.json`](evidence/unfiltered-source/findings.json). It first
+reproduces the recorded counts on the list of 2026-12-08 and stops if one differs. A leaf is a line that no
+longer line of its family continues.
+
+| Count | List of 2026-12-08 | Whole list |
+|---|---:|---:|
+| Leaves | 1,889 | 2,531 |
+| Leaves ending on the opponent's move (White; Black families) | 953 (439; 514) | 1,274 (645; 629) |
+| Leaves adding no own move after their split | 511 | 768 |
+| Leaves with 4 own moves or fewer | 478 | 1,120 (69, 260, 423 and 368 with 1, 2, 3 and 4) |
+| Median own moves of a leaf | 6 | 5 |
+| Lines whose end another move order reaches; leaves among them | 228; 79 | 272; 90 |
+| Of those lines, with the other route in their own family | 208 | 224 |
+| Lines by case 1, 2, 3a, 3b; leaves | 52, 46, 43, 87; 15, 17, 17, 30 | 74, 62, 48, 88; 19, 23, 18, 30 |
+| Merged by the tool: same moves, case 1, 2, 3a | 409, 28, 25, 21 | 639, 29, 30, 21 |
+| Lines grown before the last merges; had lost a last move; grew with another | 238; 99; 57 | 475; 127; 66, without the 37 the owner dropped |
+
 **Rebuild it**, from the repository root; no token is needed:
 
 ```

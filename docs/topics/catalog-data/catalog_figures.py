@@ -21,7 +21,8 @@ Four inputs:
   number it reads appears in the prose of the page on how the catalog was made. They describe the rebuild of 2026-12-08, which started from
   the lines with at least four White moves.
 - The comparison of the two catalogs, `evidence/unfiltered-source/comparison.json`, for the typical counts the
-  import tool uses now and for the steps of the build behind today's catalog. Two of those steps, how many
+  import tool uses now and for the steps of the build behind today's catalog. `findings.json`
+  beside it counts the short and redundant lines of the whole list. Two of those steps, how many
   lines CR12 keeps and grows, come from running the import tool's own stages in memory.
 
 The worked examples of the rules CR1 to CR16 are drawn by `rule_figures.py` beside this file, which this
@@ -1176,6 +1177,9 @@ def load_proposal(d):
     N = json.loads(COMPARISON.read_text(encoding="utf-8"))
     built = N["candidate"]["build"]  # the import tool's build of the catalog the app reads now
     p["comparison"] = N
+    p["findings_now"] = json.loads(COMPARISON.with_name("findings.json").read_text(encoding="utf-8"))["whole_list"]
+    assert p["findings_now"]["leaves"] == built["learnable_before"]
+    assert p["findings_now"]["trim_and_merge"]["kept"] == built["after_trim_and_merge"]
     p["typical_now"] = tuple({int(k): v for k, v in built[key].items()} for key in ("typical_master_games", "typical_online_games"))
     p["scopes"] = {"Whole catalog": S["catalog"], **{fam: S["families"][fam] for fam in DRAWN}}
     for name, s in p["scopes"].items():
@@ -1675,19 +1679,19 @@ def overview(d, _p):
 # ---------------------------------------------------------------- Figure: what the analysis found
 
 def findings_bars(_d, p):
-    F = p["findings"]
+    F = p["findings_now"]
     total = F["leaves"]
     lob = F["leaves_by_own_moves"]
     items = [
         ("End on the opponent's move", "the app plays it; the player never answers it",
          F["leaves_ending_on_opponent"]),
         ("Add no own move after their split", "all they add is the opponent's", F["leaves_with_no_new_own_move"]),
-        ("Give 4 own moves or fewer", f"{num(lob['3'])} with 3, {num(lob['4'])} with 4", F["short_leaves"]),
+        ("Give 4 own moves or fewer", ", ".join(f"{num(lob[k])} with {k}" for k in "1234"), F["short_leaves"]),
         ("End where another move order also arrives", "same position, different route",
          F["leaves_with_transposed_end"]),
     ]
-    assert F["short_leaves"] == lob["3"] + lob["4"]
-    W, body = 1000, [text(10, 20, f"OF THE {num(total)} LEARNABLE LINES BEFORE THE REBUILD", 14, C.dim, weight=600, mono=True,
+    assert F["short_leaves"] == sum(lob[k] for k in "1234") and total == p["steps"]["list"] - p["steps"]["starts"]
+    W, body = 1000, [text(10, 20, f"OF THE {num(total)} LINES BEFORE THE RULES", 14, C.dim, weight=600, mono=True,
                           extra=' letter-spacing="1.5"')]
     x0, bw = 470, 420
     for k, (lab, sub, v) in enumerate(items):
@@ -1699,7 +1703,7 @@ def findings_bars(_d, p):
         body.append(text(x0 + bw + 12, y + 3, num(v), 20, C.ink, weight=700))
     body.append(text(x0 + bw, 62 + 4 * 66 - 22, f"full bar: {num(total)}", 14, C.dim, "end"))
     wide = (W, 62 + 4 * 66 - 14, "".join(body))
-    NW, nb = 360, [text(8, 16, f"OF {num(total)} LEARNABLE LINES", 12, C.dim, weight=600, mono=True)]
+    NW, nb = 360, [text(8, 16, f"OF {num(total)} LINES BEFORE THE RULES", 12, C.dim, weight=600, mono=True)]
     for k, (lab, sub, v) in enumerate(items):
         y = 46 + k * 74
         nb.append(text(8, y, clip(lab, 14, 344), 14, C.ink, weight=600))
@@ -1708,7 +1712,7 @@ def findings_bars(_d, p):
         nb.append(rect(8, y + 28, 280 * v / total, 18, C.warm if k < 3 else C.blue, rx=3))
         nb.append(text(296, y + 42, num(v), 14, C.ink, weight=700))
     narrow = (NW, 46 + 4 * 74 - 14, "".join(nb))
-    return pair(f"Of the {num(total)} learnable lines before the rebuild: {num(items[0][2])} end on the opponent's move, "
+    return pair(f"Of the {num(total)} lines before the rules: {num(items[0][2])} end on the opponent's move, "
                 f"{num(items[1][2])} add no own move after their split, {num(items[2][2])} give 4 own moves or fewer, "
                 f"{num(items[3][2])} end where another move order also arrives", wide, narrow)
 
@@ -2007,17 +2011,21 @@ def schema_additions(_d, _p):
 
 def prose_numbers(p):
     """Every proposal number the page's prose states, read from the analysis outputs."""
-    F, X, K = p["findings"], p["extend"], p["classify"]
+    F, X, K = p["findings_now"], p["extend"], p["classify"]
     out = {
         "findings: lines ending on the opponent's move": F["leaves_ending_on_opponent"],
         "findings: of them in White families": F["leaves_ending_on_opponent_by_side"]["white"],
         "findings: of them in Black families": F["leaves_ending_on_opponent_by_side"]["black"],
         "findings: no new own move": F["leaves_with_no_new_own_move"],
         "findings: short lines": F["short_leaves"],
-        "findings: short lines without parent": F["short_leaves_without_parent"],
         "findings: lines with a transposed end": F["lines_with_transposed_end"],
-        "findings: learnable lines with a transposed end": F["leaves_with_transposed_end"],
+        "findings: of them in their own family": F["transposed_in_own_family"],
+        "findings: not just a start, with a transposed end": F["leaves_with_transposed_end"],
         "findings: median own moves": F["median_leaf_own_moves"],
+        **{f"findings: transposed, case {k}": v for k, v in F["transposed_by_case"].items()},
+        **{f"merged: {k}": v for k, v in F["trim_and_merge"].items()},
+        **{f"grown: {k}": v for k, v in F["grown"].items()},
+        "headings of the list": EXPECT_NOW["headings"] - p["comparison"]["candidate"]["generated_headings"],
         "classify: lines marked for extension": K["catalog"]["decisions"]["extend"],
         "extend: natural under floor": X["natural"]["under_5"],
         "extend: natural over floor": X["natural"]["over_5"],
