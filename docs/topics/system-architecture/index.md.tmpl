@@ -47,7 +47,7 @@ page_css = ["build-sheet.css", "system-architecture/system-architecture.css"]
 
 The table's last column is the key to the rest of this page. Everything that must survive a restart is a row in SQLite. The open practice sessions are not: they live in a dictionary inside the Python process, so a restart loses every review in progress, and a second process would not see them. The [transaction chapter](#session-transactions) shows how the two are kept in step.
 
-The same app runs in two shapes. Locally, `python -m backend.web` starts Flask's development server on `127.0.0.1:8000`, and the Vite development server forwards `/api` to that fixed address. For hosting, a Docker image runs the same app under Gunicorn; the [hosting chapter](#hosting) describes it. The screens themselves are explained on [Learning and Repeating](learning-and-repeating.html); the tables are described on [The database](database.html). The [architecture record](system-architecture-record.html#components-and-deployment) lists every part with its source file; this page describes source at `54c6d0c`.
+The same app runs in two shapes. Locally, `python -m backend.web` starts Flask's development server on `127.0.0.1:8000`, and the Vite development server forwards `/api` to that fixed address. For hosting, a Docker image runs the same app under Gunicorn; the [hosting chapter](#hosting) describes it. The screens themselves are explained on [Learning and Repeating](learning-and-repeating.html); the tables are described on [Database design](database.html). The [architecture record](system-architecture-record.html#components-and-deployment) lists every part with its source file; this page describes source at `54c6d0c`.
 
 </section>
 
