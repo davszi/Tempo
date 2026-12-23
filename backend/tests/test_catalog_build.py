@@ -59,6 +59,49 @@ class Rules(unittest.TestCase):
             self.assertEqual(out.read_bytes(), b"keep")
 
 
+class SourceFromList(unittest.TestCase):
+    """The source made from the whole Lichess opening list, without the length filter."""
+    @classmethod
+    def setUpClass(cls):
+        cls.known = cb.read_source(SEED)
+        cls.families, cls.lines = cb.source_from_list()
+
+    def test_the_old_filter_gives_the_known_source(self):
+        self.assertEqual(cb.source_from_list(min_white_moves=4), self.known)
+
+    def test_every_line_is_restored_and_no_known_line_changes(self):
+        self.assertEqual((len(self.lines), len({l["id"] for l in self.lines}), len(self.families)), (3865, 3865, 125))
+        by_id = {l["id"]: l for l in self.lines}
+        for l in self.known[1]:
+            self.assertEqual(by_id[l["id"]], l)
+        self.assertEqual({i: self.families[i] for i in self.known[0]}, self.known[0])
+        self.assertTrue(all(len(l["mv"]) < 7 for l in self.lines if l["id"] not in {k["id"] for k in self.known[1]}))
+
+    def test_grouping(self):  # catalog decisions 1 and 3, and the classifier's name rules
+        self.assertEqual(cb.list_family("Englund Gambit Declined: Reversed Alekhine"), "Englund Gambit")
+        self.assertEqual(cb.list_family("Rapport-Jobava System, with e6"), "Rapport-Jobava System")
+        self.assertEqual(cb.list_family("Queen's Pawn, Mengarini Attack"), "Queen's Pawn Game")
+        sides = {f["name"]: f["side"] for f in self.families.values()}
+        self.assertEqual((sides["Rat Defense"], sides["Slav Indian"], sides["Mieses Opening"]),
+                         ("black", "black", "white"))
+        self.assertFalse([n for n in sides if n.endswith((" Accepted", " Declined"))])
+
+    def test_a_changed_known_line_stops_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            other = Path(d) / "list.tsv"
+            other.write_text(cb.OPENING_LIST.read_text(encoding="utf-8").replace("Paris Gambit, Gent", "Paris, Gent"),
+                             encoding="utf-8")
+            with self.assertRaisesRegex(cb.CatalogError, "line 3, "):
+                cb.source_from_list(other)
+
+    def test_written_source_reads_back(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "source.sqlite"
+            with contextlib.redirect_stdout(io.StringIO()):
+                cb.main(["--from-list", "--out", str(out)])
+            self.assertEqual(cb.read_source(out), (self.families, self.lines))
+
+
 class FullBuild(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

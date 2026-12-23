@@ -1,0 +1,6045 @@
+{
+ "summary": {
+  "source": {
+   "lines": 3865,
+   "families": 125,
+   "restored_lines": 1146,
+   "new_families": [
+    "Amazon Attack",
+    "Anderssen's Opening",
+    "Australian Defense",
+    "Barnes Defense",
+    "Basque Opening",
+    "Bongcloud Attack",
+    "Borg Defense",
+    "Canard Opening",
+    "Carr Defense",
+    "Clemenz Opening",
+    "Creepy Crawly Formation",
+    "Czech Defense",
+    "Duras Gambit",
+    "Döry Defense",
+    "East Indian Defense",
+    "English Orangutan",
+    "Fried Fox Defense",
+    "Global Opening",
+    "Goldsmith Defense",
+    "Gunderam Defense",
+    "Hippopotamus Defense",
+    "Horwitz Defense",
+    "Irish Gambit",
+    "Kangaroo Defense",
+    "King's Knight Opening",
+    "Lasker Simul Special",
+    "Lemming Defense",
+    "Mieses Opening",
+    "Montevideo Defense",
+    "Paleface Attack",
+    "Polish Defense",
+    "Portuguese Opening",
+    "Queen's Indian Accelerated",
+    "Rapport-Jobava System",
+    "Rat Defense",
+    "Saragossa Opening",
+    "Slav Indian",
+    "Valencia Opening",
+    "Vulture Defense",
+    "Wade Defense",
+    "Ware Defense",
+    "Yusupov-Rubinstein System",
+    "Zukertort Defense"
+   ],
+   "without_a_longer_line": 2531,
+   "restored_that_start_a_longer_line": 504
+  },
+  "after_trim_and_merge": 1812,
+  "restored_merged_by_trim_and_merge": 236,
+  "restored_merged_into_a_known_line": 201,
+  "known_lines_merged_that_were_not_before": [],
+  "restored_cards_by_own_moves": {
+   "1": 8,
+   "2": 159,
+   "3": 239
+  },
+  "typical_master_games": {
+   "before": {
+    "3": 177,
+    "4": 71,
+    "5": 124,
+    "6": 195,
+    "7": 283.5,
+    "8": 191.0,
+    "9": 81.0,
+    "10": 80,
+    "11": 45.5,
+    "12": 31
+   },
+   "now": {
+    "1": 22.5,
+    "2": 15,
+    "3": 16.5,
+    "4": 71,
+    "5": 124,
+    "6": 195,
+    "7": 283.5,
+    "8": 191.0,
+    "9": 81.0,
+    "10": 80,
+    "11": 45.5,
+    "12": 31
+   }
+  },
+  "typical_online_games": {
+   "before": {
+    "3": 433893,
+    "4": 106796,
+    "5": 74197,
+    "6": 46821,
+    "7": 24590.5,
+    "8": 17743.5,
+    "9": 6777.0,
+    "10": 5091,
+    "11": 4250.5,
+    "12": 760
+   },
+   "now": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": 106796,
+    "5": 74197,
+    "6": 46821,
+    "7": 24590.5,
+    "8": 17743.5,
+    "9": 6777.0,
+    "10": 5091,
+    "11": 4250.5,
+    "12": 760
+   }
+  },
+  "restored_lines": {
+   "extended": 73,
+   "extended, end open": 91,
+   "open: played enough or not": 88,
+   "played enough, may not reach 5 own moves": 154
+  },
+  "known_lines": {
+   "dropped": 143,
+   "dropped: cannot reach the floor": 7,
+   "extended": 233,
+   "kept": 1015,
+   "open: played enough or not": 3,
+   "played enough, may not reach 5 own moves": 5
+  },
+  "known_lines_open": [
+   590,
+   596,
+   970,
+   1111,
+   1141,
+   1198,
+   1209,
+   1612
+  ],
+  "settled_known_lines_with_another_cr12_outcome": [],
+  "grown_restored_ending_on_a_learnable_line": 6,
+  "learnable_lines_a_grown_restored_line_covers": [
+   451
+  ],
+  "new_families_with_an_extended_line": [
+   "Australian Defense",
+   "Czech Defense",
+   "East Indian Defense",
+   "English Orangutan",
+   "Gunderam Defense",
+   "Kangaroo Defense",
+   "King's Knight Opening",
+   "Lemming Defense",
+   "Montevideo Defense",
+   "Paleface Attack",
+   "Polish Defense",
+   "Queen's Indian Accelerated",
+   "Rapport-Jobava System",
+   "Rat Defense",
+   "Saragossa Opening",
+   "Slav Indian",
+   "Vulture Defense",
+   "Wade Defense",
+   "Yusupov-Rubinstein System"
+  ],
+  "families_dropped_today_with_an_extended_line": [
+   "Hungarian Opening",
+   "Nimzo-Larsen Attack"
+  ],
+  "restored_extended_by_side": {
+   "black": 93,
+   "white": 71
+  },
+  "restored_cards_by_side": {
+   "black": 203,
+   "white": 203
+  },
+  "todays_tree_with_restored_headings": {
+   "same_learnable_lines": true,
+   "headings": 719,
+   "generated_headings_today": 362,
+   "generated_headings": 196,
+   "headings_named_by_a_restored_line": 166
+  },
+  "online_positions_missing": {
+   "to_decide_cr12": 404,
+   "further_first_growth_steps": 144
+  }
+ },
+ "lines": {
+  "6": {
+   "name": "Anderssen's Opening: Polish Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "8": {
+   "name": "Barnes Opening: Fool's Mate",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "10": {
+   "name": "Barnes Opening: Gedult Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "11": {
+   "name": "Barnes Opening: Hammerschlag",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:f2f3,e7e5,e1f2",
+   "own_moves_so_far": 2
+  },
+  "13": {
+   "name": "Clemenz Opening: Spike Lee Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "14": {
+   "name": "Creepy Crawly Formation: Classical Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 15,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:h2h3,d7d5,a2a3,e7e5,c2c4,c7c6,c4d5",
+   "own_moves_so_far": 4
+  },
+  "17": {
+   "name": "Global Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 17,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:h2h3,e7e5,a2a3,d7d5,c2c4,c7c6,c4d5",
+   "own_moves_so_far": 4
+  },
+  "21": {
+   "name": "Grob Opening: Double Grob, Coca-Cola Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "24": {
+   "name": "Grob Opening: Grob Gambit, Basman Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "31": {
+   "name": "Grob Opening: London Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 8,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g2g4,e7e5,h2h3",
+   "own_moves_so_far": 2
+  },
+  "33": {
+   "name": "Grob Opening: Spike Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 10,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g2g4,d7d5,f1g2,c7c6,g4g5,e7e5",
+   "own_moves_so_far": 3
+  },
+  "34": {
+   "name": "Grob Opening: Spike, Hurst Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 7,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g2g4,e7e5,f1g2,d7d5,c2c4",
+   "own_moves_so_far": 3
+  },
+  "41": {
+   "name": "Hungarian Opening: Bücker Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g2g3,d7d5,f1g2,e7e5,b2b4",
+   "own_moves_so_far": 3
+  },
+  "46": {
+   "name": "Hungarian Opening: Pachman Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "51": {
+   "name": "Hungarian Opening: Reversed Norwegian Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 11,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g2g3,e7e5,g1f3,e5e4,f3h4,d7d5,d2d3,g8f6",
+   "own_moves_so_far": 4
+  },
+  "55": {
+   "name": "Hungarian Opening: Van Kuijk Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 23,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g2g3,h7h5,g1f3,d7d6",
+   "own_moves_so_far": 2
+  },
+  "58": {
+   "name": "Kádas Opening: Beginner's Trap",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "60": {
+   "name": "Kádas Opening: Kádas Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:h2h4,c7c5,b2b4",
+   "own_moves_so_far": 2
+  },
+  "62": {
+   "name": "Kádas Opening: Kádas Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "63": {
+   "name": "Kádas Opening: Myers Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "65": {
+   "name": "Kádas Opening: Steinbok Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "66": {
+   "name": "Lasker Simul Special",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 28,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g2g3,h7h5,g1f3,d7d6",
+   "own_moves_so_far": 2
+  },
+  "68": {
+   "name": "Mieses Opening: Myers Spike Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d3,g7g6,g2g4",
+   "own_moves_so_far": 2
+  },
+  "70": {
+   "name": "Mieses Opening: Venezolana Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "73": {
+   "name": "Polish Opening, with d5",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 187,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:b2b4,d7d5,c1b2,g8f6,g1f3,c8f5,e2e3,e7e6,a2a3,b8d7",
+   "own_moves_so_far": 5
+  },
+  "76": {
+   "name": "Polish Opening: Bugayev Advance Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 30,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:b2b4,e7e5,c1b2,f7f6,b4b5,d7d5,e2e3,c8e6,d2d4",
+   "own_moves_so_far": 5
+  },
+  "77": {
+   "name": "Polish Opening: Bugayev Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 154,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:b2b4,e7e5,a2a3,d7d5,c1b2,f8d6,g1f3,d8e7,e2e3",
+   "own_moves_so_far": 5
+  },
+  "84": {
+   "name": "Polish Opening: King's Indian Variation, Schiffler Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b2b4,g8f6,c1b2,g7g6,e2e4",
+   "own_moves_so_far": 3
+  },
+  "86": {
+   "name": "Polish Opening: Myers Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "95": {
+   "name": "Polish Opening: Tartakower Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 20,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b2b4,e7e5,c1b2,f7f6,e2e4,f8b4,f1c4,g8e7",
+   "own_moves_so_far": 4
+  },
+  "97": {
+   "name": "Saragossa Opening",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 358,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:c2c3,g8f6,d2d4,g7g6,c1g5,f8g7,b1d2,d7d5,e2e3,e8h8,f1d3,c7c5",
+   "own_moves_so_far": 6
+  },
+  "100": {
+   "name": "Sodium Attack: Chenoboskion Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "101": {
+   "name": "Sodium Attack: Durkin Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1a3,e7e5,a3c4,b8c6,e2e4",
+   "own_moves_so_far": 3
+  },
+  "102": {
+   "name": "Valencia Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 6,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d3,e7e5,b1d2",
+   "own_moves_so_far": 2
+  },
+  "104": {
+   "name": "Van Geet Opening: Battambang Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 13,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:a2a3,e7e5,b1c3,g8f6",
+   "own_moves_so_far": 2
+  },
+  "107": {
+   "name": "Van Geet Opening: Dougherty Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,d7d5,e2e4,d5e4,f2f3",
+   "own_moves_so_far": 3
+  },
+  "108": {
+   "name": "Van Geet Opening: Dunst-Perrenet Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,d7d5,e2e4,d5e4,d2d3",
+   "own_moves_so_far": 3
+  },
+  "109": {
+   "name": "Van Geet Opening: Düsseldorf Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "111": {
+   "name": "Van Geet Opening: Hector Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,d7d5,e2e4,d5e4,f1c4",
+   "own_moves_so_far": 3
+  },
+  "112": {
+   "name": "Van Geet Opening: Hergert Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,d7d6,f2f4,e7e5,f4e5",
+   "own_moves_so_far": 3
+  },
+  "113": {
+   "name": "Van Geet Opening: Hulsemann Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 12,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,e7e5,e2e3,d7d5,d1h5,b8c6",
+   "own_moves_so_far": 3
+  },
+  "115": {
+   "name": "Van Geet Opening: Kluever Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 8,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,f7f5,e2e4,f5e4,d2d3",
+   "own_moves_so_far": 3
+  },
+  "119": {
+   "name": "Van Geet Opening: Myers Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 25,
+   "online_games": null,
+   "state": "extended",
+   "moves": "b1c3 g7g6 h2h4 g8f6 e2e4 d7d6 d2d4 f8g7 f1e2 c7c5 d4c5",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "120": {
+   "name": "Van Geet Opening: Napoleon Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 226,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:b1c3,e7e5,g1f3,b8c6,d2d4,e5d4,f3d4,g8f6,c1g5,f8b4,d4c6,b7c6",
+   "own_moves_so_far": 6
+  },
+  "122": {
+   "name": "Van Geet Opening: Nowokunski Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "128": {
+   "name": "Van Geet Opening: Sleipnir Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,d7d5,e2e3,e7e5,d2d4",
+   "own_moves_so_far": 3
+  },
+  "129": {
+   "name": "Van Geet Opening: Twyble Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,c7c5,a1b1",
+   "own_moves_so_far": 2
+  },
+  "130": {
+   "name": "Van Geet Opening: Tübingen Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b1c3,g8f6,g2g4",
+   "own_moves_so_far": 2
+  },
+  "131": {
+   "name": "Van Geet Opening: Venezolana Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "134": {
+   "name": "Van't Kruijs Opening: Bouncing Bishop Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "139": {
+   "name": "Ware Opening: Cologne Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "140": {
+   "name": "Ware Opening: Crab Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "141": {
+   "name": "Ware Opening: Meadow Hay Trap",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "144": {
+   "name": "Ware Opening: Wing Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "149": {
+   "name": "Nimzo-Larsen Attack: Graz Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b2b3,d7d5,c1a3",
+   "own_moves_so_far": 2
+  },
+  "153": {
+   "name": "Nimzo-Larsen Attack: Modern Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3117,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:b2b3,e7e5,c1b2,b8c6,e2e3,g8f6,f1b5,f8d6,b1a3,c6a5,b5e2,a7a6,c2c4,e8h8,a3c2,f8e8",
+   "own_moves_so_far": 8
+  },
+  "154": {
+   "name": "Nimzo-Larsen Attack: Modern Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 815,
+   "online_games": null,
+   "state": "extended",
+   "moves": "b2b3 e7e5 c1b2 b8c6 c2c4 g8f6 e2e3 d7d5 c4d5 f6d5 a2a3 f8d6 d1c2 e8g8 g1f3 d8e7 d2d3 f7f5 f1e2",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "155": {
+   "name": "Nimzo-Larsen Attack: Pachman Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "157": {
+   "name": "Nimzo-Larsen Attack: Ringelbach Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 13,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b2b3,f7f5,c1b2,e7e6,e2e4,g8f6",
+   "own_moves_so_far": 3
+  },
+  "158": {
+   "name": "Nimzo-Larsen Attack: Spike Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 22,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:b2b3,g8f6,c1b2,g7g6,g2g4,f8g7,g4g5",
+   "own_moves_so_far": 4
+  },
+  "161": {
+   "name": "Bird Opening: Batavo-Polish Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 11,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:f2f4,g8f6,g1f3,g7g6,b2b4,f8g7,c1b2,e8h8",
+   "own_moves_so_far": 4
+  },
+  "162": {
+   "name": "Bird Opening: Double Duck Formation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 5,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:f2f4,f7f5,d2d4",
+   "own_moves_so_far": 2
+  },
+  "164": {
+   "name": "Bird Opening: From's Gambit, Bahr Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:f2f4,e7e5,b1c3",
+   "own_moves_so_far": 2
+  },
+  "169": {
+   "name": "Bird Opening: Hobbs-Zilbermints Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:f2f4,h7h6,g1f3",
+   "own_moves_so_far": 2
+  },
+  "172": {
+   "name": "Bird Opening: Mujannah",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 7,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:f2f4,g8f6,c2c4",
+   "own_moves_so_far": 2
+  },
+  "180": {
+   "name": "Bird Opening: Dutch Variation, Dudweiler Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "181": {
+   "name": "Bird Opening: Lasker Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 520,
+   "online_games": null,
+   "state": "extended",
+   "moves": "f2f4 d7d5 g1f3 g8f6 e2e3 g7g6 f1e2 f8g7 e1g1 e8g8 d2d3",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "182": {
+   "name": "Bird Opening: Sturm Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 7,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:f2f4,d7d5,c2c4",
+   "own_moves_so_far": 2
+  },
+  "191": {
+   "name": "Zukertort Defense: Kingside Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,g8h6,d2d4,g7g6",
+   "own_moves_so_far": 2
+  },
+  "192": {
+   "name": "Zukertort Defense: Sicilian Knight Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,b8a6,e2e4,c7c5",
+   "own_moves_so_far": 2
+  },
+  "195": {
+   "name": "Zukertort Opening: Arctic Defense, Drunken Knight Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "198": {
+   "name": "Zukertort Opening: Drunken Cavalry Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,b8a6,e2e4",
+   "own_moves_so_far": 2
+  },
+  "202": {
+   "name": "Zukertort Opening: Lisitsyn Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 333,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:g1f3,f7f5,e2e4,f5e4,f3g5,g8f6,d2d3,e7e5,d3e4",
+   "own_moves_so_far": 5
+  },
+  "203": {
+   "name": "Zukertort Opening: Lisitsyn Gambit Deferred",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 184,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:g1f3,f7f5,d2d3,g8f6,e2e4,d7d6,e4f5,c8f5,d3d4,d8d7",
+   "own_moves_so_far": 5
+  },
+  "212": {
+   "name": "Zukertort Opening: Speelsmet Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "214": {
+   "name": "Zukertort Opening: The Walrus",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,e7e5,f3e5,b8c6,e5c6",
+   "own_moves_so_far": 3
+  },
+  "216": {
+   "name": "Zukertort Opening: Wade Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 746,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g1f3 d7d6 e2e4 g8f6 b1c3 e7e5 d2d4 b8d7 f1c4 f8e7 e1g1 e8g8 f1e1 c7c6 a2a4",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "219": {
+   "name": "King's Indian Attack: Smyslov Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 326,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:g1f3,g8f6,g2g3,g7g6,b2b4,f8g7,c1b2,e8h8,f1g2,d7d6,e1h1,e7e5,d2d3",
+   "own_moves_so_far": 7
+  },
+  "223": {
+   "name": "Polish Opening: Zukertort System",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 78,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g1f3 g8f6 b2b4 g7g6 c1b2 f8g7 c2c4 e8g8 e2e3",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "225": {
+   "name": "Zukertort Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 86,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:g1f3,g8f6,b1c3,d7d5,d2d4,c8f5,c1f4,e7e6,e2e3,f8d6",
+   "own_moves_so_far": 5
+  },
+  "227": {
+   "name": "Zukertort Opening: Lemberger Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 12,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,g8f6,e2e4,f6e4",
+   "own_moves_so_far": 2
+  },
+  "228": {
+   "name": "Zukertort Opening: Myers Polish Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "229": {
+   "name": "Zukertort Opening: Nimzo-Larsen Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4706,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g1f3 g8f6 b2b3 g7g6 c1b2 f8g7 g2g3 e8g8 f1g2 d7d6 d2d4 b8d7 e1g1 e7e5 d4e5",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "230": {
+   "name": "Zukertort Opening: Quiet System",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1205,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g1f3 g8f6 e2e3 g7g6 b2b4 f8g7 c1b2 e8g8 c2c4",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "232": {
+   "name": "Nimzo-Larsen Attack: Norfolk Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 16,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,d7d5,b2b3,c7c5,e2e4,d5e4,f3g5",
+   "own_moves_so_far": 4
+  },
+  "235": {
+   "name": "Zukertort Opening: Ampel Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,d7d5,h1g1",
+   "own_moves_so_far": 2
+  },
+  "236": {
+   "name": "Zukertort Opening: Old Indian Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 426,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g1f3 d7d5 d2d3 g8f6 b1d2 c7c5 e2e4 b8c6 g2g3 g7g6 f1g2 f8g7 e1g1 e8g8 f1e1 e7e5 e4d5 f6d5 d2c4",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "239": {
+   "name": "Zukertort Opening: Reversed Mexican Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 92,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:g1f3,d7d5,b1c3,g8f6,d2d4,c8f5,c1f4,e7e6,e2e3,f8d6",
+   "own_moves_so_far": 5
+  },
+  "240": {
+   "name": "Zukertort Opening: Santasiere's Folly",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 208,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:b2b4,d7d5,g1f3,g8f6,c1b2,c8f5,e2e3,e7e6,a2a3,b8d7",
+   "own_moves_so_far": 5
+  },
+  "243": {
+   "name": "Zukertort Opening: The Potato",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:g1f3,d7d5,a2a4",
+   "own_moves_so_far": 2
+  },
+  "244": {
+   "name": "Hungarian Opening: Wiedenhagen-Beta Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 38946,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 e1g1 c8g4 d2d3 b8d7 b1d2 e7e5 e2e4 d5e4 d3e4 f8c5 h2h3 g4h5 d1e1",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "255": {
+   "name": "King's Indian Attack: Keres Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4173,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g1f3 d7d5 g2g3 c8g4 f1g2 b8d7 c2c4 e7e6 c4d5 e6d5 e1g1 g8f6 d2d3",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "273": {
+   "name": "Réti Opening: Advance Variation, Michel Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1912,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:g1f3,d7d5,c2c4,d5d4,b2b4,c7c5,e2e3,g8f6,b4b5,d8c7,g2g3,e7e5",
+   "own_moves_so_far": 6
+  },
+  "275": {
+   "name": "Réti Opening: Penguin Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "278": {
+   "name": "Réti Opening: Réti Gambit, Keres Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 540,
+   "online_games": null,
+   "state": "extended",
+   "moves": "g1f3 d7d5 c2c4 d5c4 e2e3 g8f6 f1c4 e7e6 e1g1",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "281": {
+   "name": "English Opening: Achilles-Omega Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 7,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:c2c4,g8f6,e2e4",
+   "own_moves_so_far": 2
+  },
+  "282": {
+   "name": "English Opening: Adorjan Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1414,
+   "online_games": null,
+   "state": "extended",
+   "moves": "c2c4 g7g6 e2e4 f8g7 d2d4 d7d6 b1c3 g8f6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [
+    362
+   ],
+   "covers_learnable_today": []
+  },
+  "284": {
+   "name": "English Opening: Anglo-Dutch Defense, Hickmann Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 28,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:c2c4,f7f5,e2e4,f5e4,d2d3,g8f6,b1c3,e7e5,d3e4",
+   "own_moves_so_far": 5
+  },
+  "285": {
+   "name": "English Opening: Anglo-Dutch Variation, Chabanon Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "290": {
+   "name": "English Opening: Anglo-Scandinavian Defense, Malvinas Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 17,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:c2c4,d7d5,c4d5,d8d5,b1c3,d5a5",
+   "own_moves_so_far": 3
+  },
+  "296": {
+   "name": "English Opening: Myers Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 26,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:c2c4,g7g5,d2d4,h7h6,b1c3,f8g7,e2e4",
+   "own_moves_so_far": 4
+  },
+  "298": {
+   "name": "English Opening: Wade Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 5,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:c2c4,f7f5,g2g4",
+   "own_moves_so_far": 2
+  },
+  "372": {
+   "name": "English Opening: Anglo-Indian Defense, Scandinavian Defense, Exchange Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 158,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:c2c4,g8f6,g1f3,d7d5,c4d5,f6d5,d2d4,g7g6,e2e4,d5b6,h2h3,f8g7,b1c3,e8h8,f1e2,b8c6,c1e3,f7f5",
+   "own_moves_so_far": 9
+  },
+  "374": {
+   "name": "English Orangutan",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 11,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:c2c4,g8f6,b2b4,g7g6",
+   "own_moves_so_far": 2
+  },
+  "375": {
+   "name": "English Orangutan",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1147,
+   "online_games": null,
+   "state": "extended",
+   "moves": "c2c4 g8f6 g1f3 g7g6 b2b4 f8g7 c1b2 e8g8 e2e3",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "398": {
+   "name": "English Opening: King's English Variation, Nimzowitsch-Flohr Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 591,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:c2c4,e7e5,g1f3,e5e4,f3d4,b8c6,e2e3,g8f6,b1c3,f8b4,d1b3,c6d4",
+   "own_moves_so_far": 6
+  },
+  "400": {
+   "name": "English Opening: King's English Variation, Keres Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1671,
+   "online_games": null,
+   "state": "extended",
+   "moves": "c2c4 e7e5 b1c3 d7d6 g2g3 f7f5 f1g2 g8f6 d2d3",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "403": {
+   "name": "English Opening: King's English Variation, Smyslov Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 921,
+   "online_games": null,
+   "state": "extended",
+   "moves": "c2c4 e7e5 b1c3 d7d6 g1f3 f7f5 d2d4 e5e4 f3g5 f8e7 g5h3",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "412": {
+   "name": "English Opening: King's English, Mazedonisch",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:c2c4,e7e5,b1c3,g8f6,f2f4",
+   "own_moves_so_far": 3
+  },
+  "429": {
+   "name": "English Opening: King's English Variation, Three Knights System",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3129,
+   "online_games": null,
+   "state": "extended",
+   "moves": "c2c4 e7e5 b1c3 b8c6 g1f3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6 e1g1",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": [
+    451
+   ]
+  },
+  "456": {
+   "name": "English Opening: Symmetrical Variation, Napolitano Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "458": {
+   "name": "English Opening: Wing Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "491": {
+   "name": "Australian Defense",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 46,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,b8a6,e2e4,c7c6,b1c3,a6c7,g1f3,g7g6,c1f4,f8g7",
+   "own_moves_so_far": 5
+  },
+  "493": {
+   "name": "Borg Defense: Borg Gambit",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g7g5",
+   "own_moves_so_far": 1
+  },
+  "498": {
+   "name": "English Defense: Eastbourne Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,b7b6,c2c4,c8b7,b1c3,e7e5",
+   "own_moves_so_far": 3
+  },
+  "505": {
+   "name": "Englund Gambit Declined: Diemer Counterattack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "507": {
+   "name": "Englund Gambit Declined: Reversed Brooklyn",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,e7e5,g1f3,e5e4",
+   "own_moves_so_far": 2
+  },
+  "511": {
+   "name": "Englund Gambit: Felbecker Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "512": {
+   "name": "Englund Gambit: Hartlaub-Charlick Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 15,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,e7e5,d4e5,d7d6,g1f3,c8g4",
+   "own_moves_so_far": 3
+  },
+  "514": {
+   "name": "Englund Gambit: Mosquito Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "515": {
+   "name": "Englund Gambit: Soller Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 6,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,e7e5,d4e5,f7f6",
+   "own_moves_so_far": 2
+  },
+  "516": {
+   "name": "Englund Gambit: Soller Gambit Deferred",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 6,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,e7e5,d4e5,b8c6,g1f3,f7f6",
+   "own_moves_so_far": 3
+  },
+  "518": {
+   "name": "Englund Gambit: Zilbermints Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 7,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,e7e5,d4e5,b8c6,g1f3,g8e7",
+   "own_moves_so_far": 3
+  },
+  "520": {
+   "name": "Horwitz Defense: Zilbermints Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "522": {
+   "name": "Kangaroo Defense: Keres Defense, Transpositional Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 3759,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,e7e6,c2c4,f8b4,c1d2,a7a5,g1f3,d7d6,g2g3,b8c6,f1g2,e6e5,d4d5,b4d2,d1d2",
+   "own_moves_so_far": 7
+  },
+  "524": {
+   "name": "Mikenas Defense: Cannstatter Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,b8c6,c2c4,e7e5,d4d5,c6d4",
+   "own_moves_so_far": 3
+  },
+  "525": {
+   "name": "Mikenas Defense: Lithuanian Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 211,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,b8c6,c2c4,e7e5,d4d5,c6e7,e2e4,e7g6,c1e3,f8b4",
+   "own_moves_so_far": 5
+  },
+  "528": {
+   "name": "Modern Defense: Lizard Defense, Pirc-Diemer Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 43,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g7g6,h2h4,g8f6,b1c3,d7d5,c1g5",
+   "own_moves_so_far": 3
+  },
+  "529": {
+   "name": "Montevideo Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 20,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,b8c6,d4d5,c6b8,e2e4,d7d6,c2c4,g8f6,b1c3,g7g6",
+   "own_moves_so_far": 5
+  },
+  "531": {
+   "name": "Polish Defense: Spassky Gambit Accepted",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 373,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 b7b5 e2e4 c8b7 f1d3 e7e6 g1f3 c7c5 c2c3 a7a6 e1g1 g8f6",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "539": {
+   "name": "Queen's Pawn Game: Anglo-Slav Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4529,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 c7c6 c2c4 d7d5 g1f3 g8f6 b1c3 e7e6 c1g5 h7h6 g5h4 d5c4 e2e4 g7g5 h4g3 b7b5 f1e2",
+   "final_own_moves": 9,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "541": {
+   "name": "Slav Indian: Kudischewitsch Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 63,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,c7c6,g1f3,g8f6,c2c4,b7b5,c4b5,c6b5,e2e3,a7a6",
+   "own_moves_so_far": 5
+  },
+  "544": {
+   "name": "Modern Defense: Neo-Modern Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 10,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g7g6,c2c4,f8g7,e2e4,e7e5,d4e5",
+   "own_moves_so_far": 3
+  },
+  "545": {
+   "name": "Old Indian Defense",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 29005,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d6 g1f3 g7g6 c2c4 f8g7 b1c3 g8f6 e2e4 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7 b2b4 f6h5 f1e1 f7f5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "547": {
+   "name": "Queen's Pawn Game: Rossolimo Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 17413,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d6 g1f3 g7g6 c2c4 f8g7 b1c3 g8f6 e2e4 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "549": {
+   "name": "Rat Defense: English Rat, Lisbon Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 5,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,d7d6,c2c4,e7e5,d4e5,b8c6",
+   "own_moves_so_far": 3
+  },
+  "550": {
+   "name": "Rat Defense: English Rat, Pounds Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "552": {
+   "name": "Wade Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4937,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,d7d6,g1f3,c8g4,c2c4,b8d7,b1c3,e7e5,g2g3,g4f3,e2f3,e5d4",
+   "own_moves_so_far": 6
+  },
+  "561": {
+   "name": "Benoni Defense: Benoni Gambit, Schlenker Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 77,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,c7c5,d4c5,b8a6,e2e4,a6c5,b1c3,d7d6,c1e3,c5d7",
+   "own_moves_so_far": 5
+  },
+  "564": {
+   "name": "Benoni Defense: Benoni-Staunton Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 313,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,c7c5,d4d5,f7f5,b1c3,g8f6,c1g5,d8b6,a1b1,h7h6",
+   "own_moves_so_far": 5
+  },
+  "565": {
+   "name": "Benoni Defense: Cormorant Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "566": {
+   "name": "Benoni Defense: French Benoni",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 989,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 e7e6 d2d4 c7c5 g1f3 c5d4 f3d4 a7a6 f1d3 f8c5 d4b3 c5e7 d1g4 g7g6 g4e2 d7d6 e1g1 b8d7 b1c3 d8c7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "567": {
+   "name": "Benoni Defense: Hawk Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 24,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,g1f3,c7c5,d4d5,c5c4,e2e4,f6e4,f1c4,b7b5",
+   "own_moves_so_far": 5
+  },
+  "572": {
+   "name": "Benoni Defense: Old Benoni, Schmid Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 54,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 c7c5 d4d5 d7d6 b1c3 g7g6 e2e4 f8g7 g1f3 g8f6 f1b5 c8d7 a2a4 e8g8",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "573": {
+   "name": "Benoni Defense: Snail Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "574": {
+   "name": "Benoni Defense: Woozle",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 45,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,c7c5,d4d5,g8f6,b1c3,d8a5,c1d2,b7b5,e2e4,b5b4",
+   "own_moves_so_far": 5
+  },
+  "577": {
+   "name": "Benoni Defense: Zilbermints-Benoni Gambit, Tamarkin Countergambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "578": {
+   "name": "Indian Defense: Pseudo-Benko",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2406,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 g1f3 c7c5 d4d5 b7b5 c1g5 d8b6 g5f6 b6f6",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "579": {
+   "name": "Queen's Pawn Game: Liedmann Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "581": {
+   "name": "Benoni Defense: Semi-Benoni",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1624,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,c7c5,d4d5,e7e5,e2e4,d7d6,b1c3,f8e7,g1f3,c8g4,h2h3,g4f3,d1f3,e7g5",
+   "own_moves_so_far": 7
+  },
+  "582": {
+   "name": "Amazon Attack: Siberian Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 16,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,b1c3,d7d5,d1d3,g7g6",
+   "own_moves_so_far": 3
+  },
+  "583": {
+   "name": "Basque Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 15,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,b2b3,g7g6",
+   "own_moves_so_far": 2
+  },
+  "584": {
+   "name": "Canard Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 31,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,f2f4,d7d5,g1f3,c8f5",
+   "own_moves_so_far": 3
+  },
+  "587": {
+   "name": "Indian Defense: Gedult Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 87,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,f2f3,d7d5,e2e4,d5e4,b1c3,e4f3,g1f3,g7g6,f1c4,f8g7,e1h1",
+   "own_moves_so_far": 6
+  },
+  "590": {
+   "name": "Indian Defense: Gibbins-Weidenhagen Gambit, Maltese Falcon",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": 7145,
+   "state": "open: played enough or not",
+   "played_when_typical_online_is_at_most": 142900.0
+  },
+  "591": {
+   "name": "Indian Defense: Gibbins-Weidenhagen Gambit, Oshima Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "593": {
+   "name": "Indian Defense: Lazard Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,b1d2,e7e5",
+   "own_moves_so_far": 2
+  },
+  "594": {
+   "name": "Indian Defense: Maddigan Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,b1c3,e7e5",
+   "own_moves_so_far": 2
+  },
+  "596": {
+   "name": "Indian Defense: Omega Gambit, Arafat Gambit",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": 150251,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "typical online count"
+  },
+  "599": {
+   "name": "Indian Defense: Reversed Chigorin Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 361,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 b1c3 c7c5 d4d5 g7g6 e2e4 d7d6 g1f3 f8g7 f1b5 c8d7 a2a4 e8g8",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "601": {
+   "name": "Paleface Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 104,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,f2f3,d7d5,e2e4,d5e4,b1c3,e4f3,g1f3,g7g6,f1c4,f8g7,e1h1",
+   "own_moves_so_far": 7
+  },
+  "603": {
+   "name": "Queen's Pawn Game: Veresov, Richter Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 25,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,f2f3,d7d5,b1c3,c7c5,e2e4,c5d4",
+   "own_moves_so_far": 4
+  },
+  "605": {
+   "name": "Trompowsky Attack: Borg Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 5488,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c1g5 f6e4 g5f4 c7c5 f2f3 d8a5 c2c3 e4f6 d4d5 a5b6 f4c1 e7e6 e2e4 e6d5 e4d5 f8d6 b1a3",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "607": {
+   "name": "Trompowsky Attack: Classical Defense, Big Center Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3217,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c1g5 e7e6 e2e4 h7h6 g5f6 d8f6 b1c3 d7d6 d1d2",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "614": {
+   "name": "Döry Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 14,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,g1f3,f6e4,g2g3",
+   "own_moves_so_far": 2
+  },
+  "615": {
+   "name": "Indian Defense: Czech-Indian",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 471,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 g1f3 c7c6 c2c4 d7d5 b1c3 e7e6 c1g5 h7h6 g5h4 d5c4 e2e4 g7g5 h4g3 b7b5 f1e2 c8b7 e1g1 b8d7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "617": {
+   "name": "Indian Defense: Knights Variation, Alburt-Miles Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 69,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,g1f3,a7a6,c1g5,e7e6,b1d2",
+   "own_moves_so_far": 3
+  },
+  "618": {
+   "name": "Indian Defense: London System",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 55198,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 g1f3 e7e6 c2c4 d7d5 b1c3 f8e7 c1g5 h7h6 g5h4 e8g8 e2e3 b7b6 f1e2 c8b7 h4f6 e7f6 c4d5 e6d5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "619": {
+   "name": "Indian Defense: Polish Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 533,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,g1f3,b7b5,c1g5,c8b7,b1d2,a7a6,c2c3,e7e6",
+   "own_moves_so_far": 5
+  },
+  "621": {
+   "name": "Indian Defense: Wade-Tartakower Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 8808,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 g1f3 d7d6 c2c4 g7g6 b1c3 f8g7 e2e4 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7 b2b4 f6h5 f1e1 f7f5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "628": {
+   "name": "Yusupov-Rubinstein System",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 7767,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 g1f3 e7e6 e2e3 b7b6 f1d3 c8b7 e1g1 c7c5 c2c4 f8e7 b1c3 c5d4 e3d4 d7d5 c4d5 f6d5 f3e5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "629": {
+   "name": "Indian Defense: Schnepper Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "634": {
+   "name": "East Indian Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 56418,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 g1f3 g7g6 c2c4 f8g7 b1c3 e8g8 e2e4 d7d6 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7 b2b4 f6h5 f1e1 f7f5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "651": {
+   "name": "Indian Defense: Medusa Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,c2c4,g7g5",
+   "own_moves_so_far": 2
+  },
+  "653": {
+   "name": "Indian Defense: Pyrenees Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 6,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,c2c4,b7b5",
+   "own_moves_so_far": 2
+  },
+  "656": {
+   "name": "Queen's Indian Accelerated",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1896,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c2c4 b7b6 b1c3 c8b7 d1c2 d7d5 c4d5 f6d5 e2e4 d5c3",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "657": {
+   "name": "Slav Indian",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4893,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c2c4 c7c6 b1c3 d7d5 e2e3 e7e6 g1f3 b8d7 d1c2 f8d6 f1d3 e8g8 e1g1 d5c4 d3c4 b7b5 c4e2 c8b7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "671": {
+   "name": "Old Indian Defense: Czech Variation, with Nc3",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 392,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c2c4 d7d6 b1c3 c7c6 e2e4 e7e5 g1f3 b8d7 f1e2 f8e7 e1g1 e8g8 f1e1 a7a6 e2f1 b7b5 a2a3 c8b7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [
+    681
+   ],
+   "covers_learnable_today": []
+  },
+  "672": {
+   "name": "Old Indian Defense: Czech Variation, with Nf3",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 696,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c2c4 d7d6 g1f3 c7c6 b1c3 b8d7 e2e4 e7e5 f1e2 f8e7 e1g1 e8g8 f1e1 a7a6 e2f1 b7b5 a2a3 c8b7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [
+    681
+   ],
+   "covers_learnable_today": []
+  },
+  "678": {
+   "name": "Old Indian Defense: Tartakower-Indian",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 824,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,c2c4,d7d6,g1f3,c8g4,b1c3,b8d7,e2e4,e7e5,f1e2,f8e7,e1h1",
+   "own_moves_so_far": 6
+  },
+  "684": {
+   "name": "Benoni Defense: Hromádka System",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1692,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c2c4 c7c5 d4d5 d7d6 b1c3 g7g6 e2e4 f8g7 g1f3 e8g8 f1e2 e7e6 e1g1 e6d5",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "686": {
+   "name": "Benoni Defense: Weenink Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 105,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,c2c4,c7c5,d4c5,e7e6,g1f3,f8c5,e2e3,e8h8,a2a3",
+   "own_moves_so_far": 5
+  },
+  "688": {
+   "name": "Vulture Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 123,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,c2c4,c7c5,d4d5,f6e4,d1c2,d8a5,b1d2,e4d6",
+   "own_moves_so_far": 5
+  },
+  "755": {
+   "name": "Dutch Defense: Barcza Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 5484,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 f7f5 g1f3 g8f6 g2g3 g7g6 f1g2 f8g7 e1g1 e8g8 c2c4 d7d6",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [
+    800,
+    801
+   ],
+   "covers_learnable_today": []
+  },
+  "756": {
+   "name": "Dutch Defense: Hevendehl Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "758": {
+   "name": "Dutch Defense: Janzen-Korchnoi Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 58,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,f7f5,h2h3,g8f6,g2g4,d7d5,g4g5,f6e4,g1f3",
+   "own_moves_so_far": 4
+  },
+  "759": {
+   "name": "Dutch Defense: Kingfisher Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1343,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 f7f5 b1c3 d7d5 c1g5 g7g6 e2e3 f8g7 h2h4 c7c6",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "763": {
+   "name": "Dutch Defense: Manhattan Gambit, Anti-Classical Line",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 19,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,f7f5,d1d3,e7e6,g2g4,d7d5,g4f5",
+   "own_moves_so_far": 3
+  },
+  "764": {
+   "name": "Dutch Defense: Manhattan Gambit, Anti-Leningrad",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,f7f5,d1d3,g7g6",
+   "own_moves_so_far": 2
+  },
+  "765": {
+   "name": "Dutch Defense: Manhattan Gambit, Anti-Modern",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 13,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,f7f5,d1d3,d7d6,g2g4",
+   "own_moves_so_far": 2
+  },
+  "766": {
+   "name": "Dutch Defense: Manhattan Gambit, Anti-Stonewall",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 100,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,f7f5,d1d3,d7d5,g2g4,f5g4,h2h3,g4g3,f2g3",
+   "own_moves_so_far": 4
+  },
+  "767": {
+   "name": "Dutch Defense: Omega-Isis Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "769": {
+   "name": "Dutch Defense: Senechaud Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 73,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,f7f5,c1f4,e7e6,e2e3,g8f6,g1f3,b7b6,f1e2,c8b7,e1h1,f8e7",
+   "own_moves_so_far": 6
+  },
+  "770": {
+   "name": "Dutch Defense: Spielmann Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1964,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 f7f5 b1c3 g8f6 c1g5 d7d5 g5f6 e7f6 e2e3 c8e6 f1d3 b8c6 a2a3 d8d7",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "771": {
+   "name": "Queen's Pawn Game: Veresov Attack, Dutch System",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 3353,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 f7f5 b1c3 g8f6 c1g5 d7d5 g5f6 e7f6 e2e3 c8e6 f1d3",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "782": {
+   "name": "Rat Defense: Balogh Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 29,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,d7d6,d2d4,f7f5,e4f5,c8f5,f1d3,d8d7,g1f3,b8c6",
+   "own_moves_so_far": 5
+  },
+  "790": {
+   "name": "Dutch Defense: Bladel Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "824": {
+   "name": "Barnes Defense",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 5,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,f7f6",
+   "own_moves_so_far": 1
+  },
+  "826": {
+   "name": "Borg Defense: Borg Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 13,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,g7g5,d2d4,f8g7,b1c3",
+   "own_moves_so_far": 2
+  },
+  "827": {
+   "name": "Borg Defense: Troon Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 8,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,g7g5,d2d4,h7h6,h2h4,g5g4",
+   "own_moves_so_far": 3
+  },
+  "828": {
+   "name": "Borg Defense: Zilbermints Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "830": {
+   "name": "Carr Defense: Zilbermints Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "831": {
+   "name": "Duras Gambit",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,f7f5",
+   "own_moves_so_far": 1
+  },
+  "832": {
+   "name": "Fried Fox Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "834": {
+   "name": "Goldsmith Defense: Picklepuss Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "836": {
+   "name": "Hippopotamus Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,g8h6,d2d4,g7g6,c2c4,f7f6",
+   "own_moves_so_far": 3
+  },
+  "838": {
+   "name": "Lemming Defense",
+   "restored": true,
+   "own_moves": 1,
+   "master_games": 17,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,b8a6,d2d4,c7c6,b1c3,a6c7,g1f3,g7g6,c1f4,f8g7",
+   "own_moves_so_far": 5
+  },
+  "842": {
+   "name": "Nimzowitsch Defense: Breyer Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 14,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,b1c3,g8f6,d2d4,e7e5,d4e5",
+   "own_moves_so_far": 3
+  },
+  "844": {
+   "name": "Nimzowitsch Defense: Colorado Countergambit Accepted",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 152,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,b8c6,g1f3,f7f5,e4f5,d7d5,d2d4,c8f5,f1b5,e7e6",
+   "own_moves_so_far": 5
+  },
+  "850": {
+   "name": "Nimzowitsch Defense: Franco-Nimzowitsch Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 150,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,b8c6,g1f3,e7e6,d2d4,d7d5,e4e5,f7f6,f1b5,c8d7",
+   "own_moves_so_far": 5
+  },
+  "851": {
+   "name": "Nimzowitsch Defense: French Connection",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 136,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,b1c3,e7e6,d2d4,f8b4,g1f3,d7d6,f1b5",
+   "own_moves_so_far": 4
+  },
+  "854": {
+   "name": "Nimzowitsch Defense: Kennedy Variation, Bielefelder Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,d2d4,e7e5,d4e5,f8c5",
+   "own_moves_so_far": 3
+  },
+  "855": {
+   "name": "Nimzowitsch Defense: Kennedy Variation, Hammer Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,d2d4,e7e5,d4e5,f7f6",
+   "own_moves_so_far": 3
+  },
+  "856": {
+   "name": "Nimzowitsch Defense: Kennedy Variation, Herford Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,d2d4,e7e5,d4e5,d8h4",
+   "own_moves_so_far": 3
+  },
+  "862": {
+   "name": "Nimzowitsch Defense: Kennedy Variation, de Smet Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,d2d4,e7e5,d4e5,d7d6",
+   "own_moves_so_far": 3
+  },
+  "863": {
+   "name": "Nimzowitsch Defense: Mikenas Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 296,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 b8c6 d2d4 d7d6 b1c3 g8f6 g1f3 c8g4 c1e3 e7e6 h2h3 g4h5 d4d5 e6d5",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "864": {
+   "name": "Nimzowitsch Defense: Neo-Mongoloid Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "865": {
+   "name": "Nimzowitsch Defense: Pirc Connection",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 26,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,b8c6,b1c3,g7g6,d2d4,f8g7,c1e3,d7d5,e4d5,c6b4",
+   "own_moves_so_far": 5
+  },
+  "868": {
+   "name": "Nimzowitsch Defense: Scandinavian Variation, Aachen Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,d2d4,d7d5,e4d5,c6b4",
+   "own_moves_so_far": 3
+  },
+  "872": {
+   "name": "Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Brandics Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 14,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b8c6,d2d4,d7d5,b1c3,a7a6,e4d5,c6b4,a2a3",
+   "own_moves_so_far": 4
+  },
+  "873": {
+   "name": "Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Erben Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "874": {
+   "name": "Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Heinola-Deppe Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 76,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,b8c6,d2d4,d7d5,b1c3,e7e5,d4e5,d5d4,c3d5,g8e7",
+   "own_moves_so_far": 5
+  },
+  "877": {
+   "name": "Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Vehre Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 215,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,b8c6,d2d4,d7d5,b1c3,g8f6,e4e5,f6d7,c3d5,d7b8",
+   "own_moves_so_far": 5
+  },
+  "881": {
+   "name": "Nimzowitsch Defense: Williams Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2214,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 b8c6 g1f3 d7d6 d2d4 g8f6 b1c3 c8g4 c1e3 e7e6 h2h3 g4h5 d4d5 e6d5",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "882": {
+   "name": "Nimzowitsch Defense: Woodchuck Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "884": {
+   "name": "Owen Defense: Guatemala Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b7b6,d2d4,c8a6",
+   "own_moves_so_far": 2
+  },
+  "885": {
+   "name": "Owen Defense: Hekili-Loa Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "889": {
+   "name": "Owen Defense: Unicorn Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "890": {
+   "name": "Owen Defense: Wind Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,b7b6,d2d4,c8b7,f2f3,e7e5",
+   "own_moves_so_far": 3
+  },
+  "895": {
+   "name": "Rat Defense: Antal Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 298,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,d7d6,d2d4,b8d7,g1f3,e7e5,f1c4,c7c6,e1h1,f8e7,d4e5,d6e5,f3g5,e7g5,d1h5,d8e7,h5g5,e7g5",
+   "own_moves_so_far": 9
+  },
+  "896": {
+   "name": "Rat Defense: Fuller Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 17,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,d7d6,f2f4,d6d5,e4d5,g8f6,d2d4",
+   "own_moves_so_far": 3
+  },
+  "903": {
+   "name": "St. George Defense: Zilbermints Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "906": {
+   "name": "Ware Defense: Snagglepuss Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "913": {
+   "name": "Scandinavian Defense: Blackburne Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 25,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,d7d5,e4d5,c7c6,d5c6,b8c6,g1f3,e7e5,f1b5",
+   "own_moves_so_far": 4
+  },
+  "915": {
+   "name": "Scandinavian Defense: Boehnke Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "920": {
+   "name": "Scandinavian Defense: Icelandic-Palme Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 414,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,d7d5,e4d5,g8f6,c2c4,e7e6,d5e6,c8e6,g1f3,b8c6,f1e2,f8c5,e1h1,d8d7",
+   "own_moves_so_far": 7
+  },
+  "922": {
+   "name": "Scandinavian Defense: Kloosterboer Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "934": {
+   "name": "Scandinavian Defense: Panov Transfer",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 866,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 d7d5 e4d5 g8f6 c2c4 c7c6 d2d4 c6d5 b1c3 e7e6 g1f3 f8b4 c4d5 f6d5 c1d2 b8c6 f1d3 e8g8 e1g1 b4e7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "952": {
+   "name": "Van Geet Opening: Grünfeld Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 570,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,d7d5,b1c3,d5e4,c3e4,b8d7,f1c4,e7e6,g1f3",
+   "own_moves_so_far": 5
+  },
+  "955": {
+   "name": "Alekhine Defense: Brooklyn Variation, Everglades Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "962": {
+   "name": "Alekhine Defense: Krejcik Variation, Krejcik Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 15,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,g8f6,f1c4,f6e4,c4f7,e8f7,d1h5,f7g8,h5d5,e7e6",
+   "own_moves_so_far": 5
+  },
+  "965": {
+   "name": "Alekhine Defense: Mokele Mbembe, Modern Line",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,g8f6,e4e5,f6e4,d2d4,f7f6",
+   "own_moves_so_far": 3
+  },
+  "966": {
+   "name": "Alekhine Defense: Mokele Mbembe, Vavra Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,g8f6,e4e5,f6e4,d2d4,e7e6",
+   "own_moves_so_far": 3
+  },
+  "969": {
+   "name": "Alekhine Defense: Scandinavian Variation, Geschev Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "970": {
+   "name": "Alekhine Defense: Scandinavian Variation, Myers Gambit",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 6,
+   "online_games": 353826,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "typical online count"
+  },
+  "974": {
+   "name": "Alekhine Defense: The Squirrel",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "997": {
+   "name": "Alekhine Defense: O'Sullivan Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1013": {
+   "name": "Modern Defense: Bishop Attack, Bücker Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,g7g6,d2d4,f8g7,f1c4,b7b5",
+   "own_moves_so_far": 3
+  },
+  "1016": {
+   "name": "Modern Defense: Fianchetto Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1018": {
+   "name": "Modern Defense: Lizard Defense, Mittenberger Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 512,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,g7g6,d2d4,f8g7,b1c3,d7d5,e4d5,g8f6,f1c4,b8d7,g1f3,d7b6",
+   "own_moves_so_far": 6
+  },
+  "1020": {
+   "name": "Modern Defense: Modern Pterodactyl",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 914,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 g7g6 d2d4 f8g7 b1c3 c7c5 d4c5 d8a5 c1d2 a5c5 c3d5 b8a6 g1f3 e7e6",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1021": {
+   "name": "Modern Defense: Mongredien Defense, with Nc3",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 28,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,g7g6,d2d4,f8g7,b1c3,b7b6,c1e3,c8b7,d1d2,d7d6",
+   "own_moves_so_far": 5
+  },
+  "1022": {
+   "name": "Modern Defense: Mongredien Defense, with Nf3",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 22,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,g7g6,d2d4,f8g7,g1f3,b7b6,c2c4",
+   "own_moves_so_far": 3
+  },
+  "1053": {
+   "name": "Rat Defense: Accelerated Gurgenidze",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1139,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 g7g6 d2d4 d7d6 b1c3 c7c6 c1e3 f8g7 d1d2 b7b5 f1d3 b8d7",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1054": {
+   "name": "Czech Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4005,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 d7d6 d2d4 g8f6 b1c3 c7c6 f2f4 d8a5 f1d3 e7e5 g1f3 c8g4 c1e3 b8d7 e1g1 f8e7 h2h3 g4f3 d1f3 e8g8",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1055": {
+   "name": "King's Pawn Game: Maróczy Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 52853,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 e8g8 f1d3 b8a6 e1g1 c7c5 d4d5",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1092": {
+   "name": "Caro-Kann Defense: Accelerated Panov Attack, Open Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1187,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c6 c2c4 e7e5 g1f3 d7d6 d2d4 b8d7 b1c3 g8f6 f1e2 f8e7 e1g1 e8g8 f1e1 a7a6 e2f1 b7b5 a2a3 c8b7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1107": {
+   "name": "Caro-Kann Defense: Labahn Attack, Double Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c6,b2b4,d7d5",
+   "own_moves_so_far": 2
+  },
+  "1108": {
+   "name": "Caro-Kann Defense: Labahn Attack, Polish Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c6,b2b4,e7e5",
+   "own_moves_so_far": 2
+  },
+  "1111": {
+   "name": "Caro-Kann Defense: Spike Variation, Scorpion-Grob Gambit",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": 1068,
+   "state": "open: played enough or not",
+   "played_when_typical_online_is_at_most": 10680.0
+  },
+  "1122": {
+   "name": "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 7417,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c6,d2d4,d7d5,e4e5,c6c5,d4c5,e7e6,a2a3,f8c5,b2b4,c5e7,g1f3,a7a5,b4b5,b8d7,c2c4",
+   "own_moves_so_far": 8
+  },
+  "1132": {
+   "name": "Caro-Kann Defense: De Bruycker Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 80,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c6,d2d4,b8a6,b1c3,a6c7,g1f3,g7g6,c1f4,f8g7",
+   "own_moves_so_far": 5
+  },
+  "1133": {
+   "name": "Caro-Kann Defense: Edinburgh Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 38,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c6,d2d4,d7d5,b1d2,d8b6,c2c3,d5e4,d2e4,c8f5",
+   "own_moves_so_far": 5
+  },
+  "1136": {
+   "name": "Caro-Kann Defense: Masi Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 21,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c6,d2d4,g8f6,e4e5",
+   "own_moves_so_far": 2
+  },
+  "1137": {
+   "name": "Caro-Kann Defense: Massachusetts Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c6,d2d4,f7f5",
+   "own_moves_so_far": 2
+  },
+  "1141": {
+   "name": "Caro-Kann Defense: Ulysses Gambit",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 7,
+   "online_games": 1135238,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "typical online count"
+  },
+  "1168": {
+   "name": "Caro-Kann Defense: Campomanes Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 9,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c6,d2d4,d7d5,b1c3,g8f6",
+   "own_moves_so_far": 3
+  },
+  "1170": {
+   "name": "Caro-Kann Defense: Gurgenidze Counterattack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 111,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c6,d2d4,d7d5,b1c3,b7b5,a2a3,d5e4,c3e4,g8f6",
+   "own_moves_so_far": 5
+  },
+  "1171": {
+   "name": "Caro-Kann Defense: Gurgenidze System",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2070,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c6 d2d4 d7d5 b1c3 g7g6 h2h3 f8g7 g1f3 d5e4",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1198": {
+   "name": "Sicilian Defense: Big Clamp Formation",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": 257854,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "typical online count"
+  },
+  "1202": {
+   "name": "Sicilian Defense: Czerniak Attack, Queen Fianchetto Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 300,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,b2b3,b7b6,c1b2,c8b7,b1c3,e7e6,g1f3,b8c6,d2d4,c5d4,f3d4,g8f6",
+   "own_moves_so_far": 7
+  },
+  "1203": {
+   "name": "Sicilian Defense: Euwe Attack, Prins Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 38,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,b2b3,d7d5,e4d5,d8d5,b1c3,d5d8,c1b2",
+   "own_moves_so_far": 4
+  },
+  "1209": {
+   "name": "Sicilian Defense: Kronberger Variation, Nemeth Gambit",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": 911,
+   "state": "open: played enough or not",
+   "played_when_typical_online_is_at_most": 18220.0
+  },
+  "1217": {
+   "name": "Sicilian Defense: Wing Gambit, Carlsbad Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 66,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,b2b4,c5b4,a2a3,b4a3,b1a3,d7d6,d2d4,g8f6",
+   "own_moves_so_far": 5
+  },
+  "1223": {
+   "name": "Bird Opening: Dutch Variation, Batavo Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 59,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,f2f4,d7d5,g1f3,d5e4,f3g5,g8f6,f1c4",
+   "own_moves_so_far": 5
+  },
+  "1232": {
+   "name": "Sicilian Defense: McDonnell Attack, Tal Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 489,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 f2f4 d7d5 e4d5 g8f6 f1b5 c8d7 b5d7 d8d7 c2c4 e7e6 d1e2 f8d6 d2d3 e8g8 d5e6 f7e6 g1f3 b8c6",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1259": {
+   "name": "Sicilian Defense: Smith-Morra Gambit Declined, Alapin Formation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 737,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 d2d4 c5d4 c2c3 g8f6 e4e5 f6d5 g1f3 b8c6 c3d4 d7d6 f1c4 d5b6 c4b5 d6e5 f3e5 c8d7 e5d7 d8d7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [
+    1274
+   ],
+   "covers_learnable_today": []
+  },
+  "1260": {
+   "name": "Sicilian Defense: Smith-Morra Gambit Declined, Center Formation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 29,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,d2d4,c5d4,c2c3,e7e5,c3d4,e5d4,g1f3,b8c6,f3d4,g8f6,b1c3",
+   "own_moves_so_far": 6
+  },
+  "1263": {
+   "name": "Sicilian Defense: Smith-Morra Gambit Declined, Scandinavian Formation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 149,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 d2d4 c5d4 c2c3 d7d5 e4d5 d8d5 c3d4 b8c6 g1f3 e7e5 b1c3 f8b4 c1d2 b4c3 d2c3 e5e4 f3e5 c6e5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1264": {
+   "name": "Sicilian Defense: Smith-Morra Gambit Declined, Wing Formation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 13,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,d2d4,c5d4,c2c3,d8a5,g1f3,b8c6,b2b4,a5c7",
+   "own_moves_so_far": 5
+  },
+  "1266": {
+   "name": "Sicilian Defense: Alapin Variation, Anti-Alapin Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 375,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,c2c3,d7d5,e4d5,g8f6,d2d4,f6d5,g1f3,c5d4,c3d4",
+   "own_moves_so_far": 5
+  },
+  "1289": {
+   "name": "Sicilian Defense: Closed, Korchnoi Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 849,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,b1c3,e7e6,g2g3,d7d5,e4d5,e6d5,f1g2,g8f6,d2d3,d5d4,c3e4,f6e4,g2e4,b8d7",
+   "own_moves_so_far": 8
+  },
+  "1313": {
+   "name": "Sicilian Defense: Acton Extension",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,g1f3,g7g6,c2c4,f8h6",
+   "own_moves_so_far": 3
+  },
+  "1315": {
+   "name": "Sicilian Defense: Bücker Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 21,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,g1f3,h7h6,d2d4",
+   "own_moves_so_far": 2
+  },
+  "1316": {
+   "name": "Sicilian Defense: Double-Dutch Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,g1f3,f7f5,e4f5,g8h6",
+   "own_moves_so_far": 3
+  },
+  "1317": {
+   "name": "Sicilian Defense: Frederico Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1322": {
+   "name": "Sicilian Defense: Jalalabad Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,g1f3,e7e5",
+   "own_moves_so_far": 2
+  },
+  "1323": {
+   "name": "Sicilian Defense: Katalimov Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 598,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,g1f3,b7b6,d2d4,c5d4,f3d4,c8b7,b1c3,a7a6,c1e3,e7e6,d1d2",
+   "own_moves_so_far": 6
+  },
+  "1324": {
+   "name": "Sicilian Defense: Mongoose Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 49,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,g1f3,d8a5,b1c3,g7g6,d2d4",
+   "own_moves_so_far": 3
+  },
+  "1325": {
+   "name": "Sicilian Defense: Polish Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1326": {
+   "name": "Sicilian Defense: Quinteros Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 57,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 g1f3 d8c7 b1c3 e7e6 d2d4 c5d4 f3d4 b8c6 c1e3 a7a6 d1d2 g8f6 e1c1 f8b4 f2f3 c6e5 d4b3 b7b5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [
+    1367
+   ],
+   "covers_learnable_today": []
+  },
+  "1331": {
+   "name": "Sicilian Defense: O'Kelly Variation, Maróczy Bind, Paulsen Line",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 869,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,g1f3,a7a6,c2c4,e7e6,b1c3,d8c7,f1e2,b7b6,e1h1",
+   "own_moves_so_far": 5
+  },
+  "1332": {
+   "name": "Sicilian Defense: O'Kelly Variation, Maróczy Bind, Robatsch Line",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 307,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 g1f3 a7a6 c2c4 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e6 f1e2 f8e7 e1g1 e8g8",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1341": {
+   "name": "Sicilian Defense: O'Kelly Variation, Venice System, Barcza Line",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 99,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,g1f3,a7a6,c2c3,g8f6,e4e5,f6d5,d2d4,c5d4,c3d4",
+   "own_moves_so_far": 5
+  },
+  "1343": {
+   "name": "Sicilian Defense: O'Kelly Variation, Venice System, Ljubojevic Line",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 40,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 g1f3 a7a6 c2c3 b7b5 d2d4 c8b7 f1d3 e7e6 e1g1 g8f6",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1344": {
+   "name": "Sicilian Defense: O'Kelly Variation, Venice System, Steiner Line",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 169,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,g1f3,a7a6,c2c3,d7d6,d2d4,d8c7,f1d3,g7g6",
+   "own_moves_so_far": 5
+  },
+  "1357": {
+   "name": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Brooklyn Retreat Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,g1f3,b8c6,f1b5,c6b8",
+   "own_moves_so_far": 3
+  },
+  "1368": {
+   "name": "Sicilian Defense: Franco-Sicilian Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,c7c5,g1f3,b8c6,d2d4,e7e6",
+   "own_moves_so_far": 3
+  },
+  "1400": {
+   "name": "Sicilian Defense: Drazic Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 85,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 g1f3 e7e6 d2d4 a7a6 c2c3 d7d5 e4e5 c8d7",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1409": {
+   "name": "Sicilian Defense: Marshall Counterattack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 65,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,c7c5,g1f3,e7e6,d2d4,d7d5,e4d5,e6d5,f1b5,b8c6",
+   "own_moves_so_far": 5
+  },
+  "1451": {
+   "name": "Sicilian Defense: Kotov Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1608": {
+   "name": "French Defense: Baeuerle Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,d2d4,b7b5",
+   "own_moves_so_far": 2
+  },
+  "1610": {
+   "name": "French Defense: Banzai-Leong Gambit, Pinova Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1612": {
+   "name": "French Defense: Carlson Gambit",
+   "restored": false,
+   "own_moves": 3,
+   "master_games": 6,
+   "online_games": 897138,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "typical online count"
+  },
+  "1615": {
+   "name": "French Defense: Diemer-Duhm Gambit Accepted",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 10,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,d2d4,d7d5,c2c4,d5e4,b1c3",
+   "own_moves_so_far": 3
+  },
+  "1617": {
+   "name": "French Defense: Franco-Hiva Gambit Accepted",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,d2d4,f7f5",
+   "own_moves_so_far": 2
+  },
+  "1618": {
+   "name": "French Defense: Franco-Sicilian Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 989,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 e7e6 d2d4 c7c5 g1f3 c5d4 f3d4 a7a6 f1d3 f8c5 d4b3 c5e7 d1g4 g7g6 g4e2 d7d6 e1g1 b8d7 b1c3 d8c7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1621": {
+   "name": "French Defense: Horwitz Attack, Papa-Ticulat Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 629,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e6,b2b3,d7d5,c1b2,d5e4,b1c3,g8f6,d1e2,f8e7,c3e4,e8h8",
+   "own_moves_so_far": 6
+  },
+  "1623": {
+   "name": "French Defense: King's Indian Attack, Franco-Hiva Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,d2d3,f7f5",
+   "own_moves_so_far": 2
+  },
+  "1625": {
+   "name": "French Defense: Knight Variation, Franco-Hiva Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,g1f3,f7f5",
+   "own_moves_so_far": 2
+  },
+  "1627": {
+   "name": "French Defense: La Bourdonnais Variation, Reuter Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 8,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,f2f4,d7d5,g1f3,d5e4",
+   "own_moves_so_far": 3
+  },
+  "1628": {
+   "name": "French Defense: Mediterranean Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 20,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,d2d4,g8f6,e4e5,f6d5,c2c4,d5b6,b1c3",
+   "own_moves_so_far": 4
+  },
+  "1647": {
+   "name": "Rat Defense: Small Center Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 46,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,e7e6,e2e4,d7d6,b1c3,a7a6",
+   "own_moves_so_far": 3
+  },
+  "1659": {
+   "name": "French Defense: Advance Variation, Extended Bishop Swap",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 140,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e6,d2d4,d7d5,e4e5,c8d7,g1f3,a7a6,c1g5,g8e7",
+   "own_moves_so_far": 5
+  },
+  "1679": {
+   "name": "French Defense: Tarrasch Variation, Haberditz Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 40,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e6,d2d4,d7d5,b1d2,f7f5,e4f5,e6f5,f1d3,g8f6",
+   "own_moves_so_far": 5
+  },
+  "1680": {
+   "name": "French Defense: Tarrasch Variation, Modern System",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2241,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 e7e6 d2d4 d7d5 b1d2 a7a6 g1f3 c7c5 e4d5 e6d5",
+   "final_own_moves": 5,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1681": {
+   "name": "French Defense: Tarrasch Variation, Morozevich Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4947,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 e7e6 d2d4 d7d5 b1d2 f8e7 g1f3 g8f6 e4e5 f6d7 f1d3 c7c5 c2c3 b8c6",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1700": {
+   "name": "French Defense: Hecht-Reefschläger Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1742,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 e7e6 d2d4 d7d5 b1c3 b8c6 g1f3 g8f6 e4e5 f6e4 f1d3 f8b4 c1d2 e4d2 d1d2 f7f6 a2a3 b4c3 d2c3 f6e5",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1701": {
+   "name": "French Defense: Marshall Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 11,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e6,d2d4,d7d5,b1c3,c7c5,e4d5",
+   "own_moves_so_far": 3
+  },
+  "1818": {
+   "name": "Barnes Opening: Walkerling",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1819": {
+   "name": "Bongcloud Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1821": {
+   "name": "English Opening: The Whale",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 53,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,c2c4,b8c6,b1c3,f8c5,g1f3,d7d6,d2d3",
+   "own_moves_so_far": 5
+  },
+  "1823": {
+   "name": "King's Pawn Game: Alapin Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 67,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1e2,g8f6,d2d4,f6e4",
+   "own_moves_so_far": 3
+  },
+  "1824": {
+   "name": "King's Pawn Game: Bavarian Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 53,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,c2c4,b8c6,b1c3,f8c5,g1f3,d7d6,d2d3",
+   "own_moves_so_far": 5
+  },
+  "1827": {
+   "name": "King's Pawn Game: Clam Variation, Radisch Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 32,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,d2d3,g8f6,f2f4,b8c6,g1f3,d7d5",
+   "own_moves_so_far": 4
+  },
+  "1829": {
+   "name": "King's Pawn Game: King's Head Opening",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f3,g8f6,b1c3",
+   "own_moves_so_far": 3
+  },
+  "1833": {
+   "name": "King's Pawn Game: MacLeod Attack, Norwalde Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1834": {
+   "name": "King's Pawn Game: Mengarini's Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 55,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,a2a3,g8f6,b1c3,b8c6,g1f3,d7d5,f1b5,f6e4,d1e2,d8d6,c3e4,d5e4,e2e4,c8d7,d2d4",
+   "own_moves_so_far": 9
+  },
+  "1835": {
+   "name": "King's Pawn Game: Napoleon Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 16,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,d1f3,b8c6,f1c4,g8f6,g1e2,d7d6",
+   "own_moves_so_far": 4
+  },
+  "1836": {
+   "name": "King's Pawn Game: Philidor Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 146,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,d2d4,d7d6,d4e5,d6e5,d1d8,e8d8,f1c4,f7f6,c1e3",
+   "own_moves_so_far": 6
+  },
+  "1837": {
+   "name": "King's Pawn Game: Tortoise Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1842": {
+   "name": "King's Pawn Opening",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,b2b3",
+   "own_moves_so_far": 2
+  },
+  "1843": {
+   "name": "King's Pawn Opening: Speers",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1846": {
+   "name": "Portuguese Opening: Miguel Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1847": {
+   "name": "Portuguese Opening: Portuguese Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 9,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f1b5,g8f6,d2d4",
+   "own_moves_so_far": 3
+  },
+  "1857": {
+   "name": "Center Game: Ross Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,d2d4,e5d4,f1d3",
+   "own_moves_so_far": 3
+  },
+  "1858": {
+   "name": "Center Game: von der Lasa Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 42,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 e7e5 d2d4 e5d4 f1c4 g8f6 g1f3 b8c6 e4e5 d7d5 c4b5 f6e4 f3d4 c8d7 b5c6 b7c6 e1g1 f8c5 f2f3",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1875": {
+   "name": "Bishop's Opening: Anderssen Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f1c4,b7b5,c4b5",
+   "own_moves_so_far": 3
+  },
+  "1878": {
+   "name": "Bishop's Opening: Calabrese Countergambit, Jaenisch Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 8,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f1c4,f7f5,d2d3",
+   "own_moves_so_far": 3
+  },
+  "1884": {
+   "name": "Bishop's Opening: Lewis Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f1c4,f8c5,d2d4",
+   "own_moves_so_far": 3
+  },
+  "1895": {
+   "name": "Bishop's Opening: Stein Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f1c4,f8c5,f2f4",
+   "own_moves_so_far": 3
+  },
+  "1899": {
+   "name": "Bishop's Opening: Berlin Defense, Greco Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f1c4,g8f6,f2f4",
+   "own_moves_so_far": 3
+  },
+  "1926": {
+   "name": "Vienna Game: Giraffe Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,b1c3,f8c5,d1g4",
+   "own_moves_so_far": 3
+  },
+  "1927": {
+   "name": "Vienna Game: Hamppe-Meitner Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 16,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,b1c3,f8c5,c3a4,c5f2,e1f2,d8h4,f2e3",
+   "own_moves_so_far": 5
+  },
+  "1931": {
+   "name": "Vienna Game: Omaha Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 60,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,b1c3,d7d6,f2f4,e5f4,f1c4,d8h4,e1f1",
+   "own_moves_so_far": 5
+  },
+  "1935": {
+   "name": "Vienna Game: Philidor Countergambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "1938": {
+   "name": "Vienna Game: Zhuravlev Countergambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,b1c3,f8b4,d1g4",
+   "own_moves_so_far": 3
+  },
+  "1942": {
+   "name": "Vienna Game: Mengarini Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 89,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,b1c3,g8f6,a2a3,b8c6,g1f3,d7d5,f1b5,f6e4,d1e2,d8d6,c3e4,d5e4,e2e4,c8d7,d2d4",
+   "own_moves_so_far": 9
+  },
+  "1975": {
+   "name": "King's Gambit Declined: Classical Variation, Walthoffen Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 18,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,f8c5,d1h5,d7d6",
+   "own_moves_so_far": 3
+  },
+  "1981": {
+   "name": "King's Gambit Declined: Keene Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 56,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,f2f4,d8h4,g2g3,h4e7,f4e5,d7d6,e5d6",
+   "own_moves_so_far": 5
+  },
+  "1984": {
+   "name": "King's Gambit Declined: Mafia Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2750,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 c7c5 f2f4 d7d5 e4d5 g8f6 f1b5 c8d7 b5d7 d8d7 c2c4 e7e6 d1e2",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "1998": {
+   "name": "King's Gambit Declined: Soller-Zilbermints Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 2,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,f7f6,f4e5",
+   "own_moves_so_far": 3
+  },
+  "2004": {
+   "name": "King's Gambit Declined: Falkbeer Countergambit, Blackburne Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 23,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,f2f4,d7d5,g1f3,e5f4,e4d5,g8f6,f1c4,f6d5,e1h1,c8e6,c4b3,f8e7",
+   "own_moves_so_far": 7
+  },
+  "2007": {
+   "name": "King's Gambit Declined: Falkbeer Countergambit, Hinrichsen Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 5,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,d7d5,d2d4",
+   "own_moves_so_far": 3
+  },
+  "2009": {
+   "name": "King's Gambit Declined: Falkbeer Countergambit, Milner-Barry Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,d7d5,b1c3",
+   "own_moves_so_far": 3
+  },
+  "2025": {
+   "name": "King's Gambit Accepted: Basman Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,e5f4,d1e2",
+   "own_moves_so_far": 3
+  },
+  "2054": {
+   "name": "King's Gambit Accepted: Breyer Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 12,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,e5f4,d1f3,d7d5",
+   "own_moves_so_far": 3
+  },
+  "2055": {
+   "name": "King's Gambit Accepted: Carrera Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2056": {
+   "name": "King's Gambit Accepted: Dodo Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2057": {
+   "name": "King's Gambit Accepted: Eisenberg Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2058": {
+   "name": "King's Gambit Accepted: Gaga Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,e5f4,g2g3",
+   "own_moves_so_far": 3
+  },
+  "2060": {
+   "name": "King's Gambit Accepted: Mason-Keres Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 86,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,f2f4,e5f4,b1c3,d8h4,e1e2,d7d5,c3d5",
+   "own_moves_so_far": 5
+  },
+  "2061": {
+   "name": "King's Gambit Accepted: Orsini Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2062": {
+   "name": "King's Gambit Accepted: Paris Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2063": {
+   "name": "King's Gambit Accepted: Schurig Gambit, with Bb5",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2064": {
+   "name": "King's Gambit Accepted: Schurig Gambit, with Bd3",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2065": {
+   "name": "King's Gambit Accepted: Stamma Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,e5f4,h2h4",
+   "own_moves_so_far": 3
+  },
+  "2068": {
+   "name": "King's Gambit Accepted: Tumbleweed",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2069": {
+   "name": "King's Gambit Accepted: Villemson Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 12,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,f2f4,e5f4,d2d4,d8h4,e1e2,d7d5",
+   "own_moves_so_far": 4
+  },
+  "2162": {
+   "name": "Elephant Gambit: Maróczy Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 53,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,g1f3,d7d5,e4d5,f8d6,d2d4,e5e4,f3e5,g8f6",
+   "own_moves_so_far": 5
+  },
+  "2163": {
+   "name": "Elephant Gambit: Paulsen Countergambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 73,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,g1f3,d7d5,e4d5,e5e4,d1e2,g8f6,d2d3,d8d5",
+   "own_moves_so_far": 5
+  },
+  "2165": {
+   "name": "Gunderam Defense",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 304,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,g1f3,d8e7,b1c3,c7c6,d2d4,d7d6,a2a4,g8f6",
+   "own_moves_so_far": 5
+  },
+  "2168": {
+   "name": "King's Pawn Game: Busch-Gass Gambit, Chiodini Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,f8c5,f3e5",
+   "own_moves_so_far": 3
+  },
+  "2172": {
+   "name": "King's Pawn Game: Gunderam Defense, Gunderam Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 120,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:e2e4,e7e5,g1f3,d8e7,f1c4,d7d6,e1h1,c8g4,h2h3",
+   "own_moves_so_far": 5
+  },
+  "2190": {
+   "name": "Latvian Gambit: Fraser Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 46,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,f7f5,f3e5,b8c6,e5c6,d7c6,b1c3",
+   "own_moves_so_far": 4
+  },
+  "2191": {
+   "name": "Latvian Gambit: Greco Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 6,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,f7f5,f3e5,d8e7",
+   "own_moves_so_far": 3
+  },
+  "2195": {
+   "name": "Latvian Gambit: Mayet Attack, Morgado Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2198": {
+   "name": "Latvian Gambit: Mayet Attack, Strautins Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,f7f5,f1c4,b7b5",
+   "own_moves_so_far": 3
+  },
+  "2228": {
+   "name": "Philidor Defense: Lopez Countergambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,d7d6,f1c4,f7f5",
+   "own_moves_so_far": 3
+  },
+  "2243": {
+   "name": "Philidor Defense: Philidor Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2294": {
+   "name": "Petrov's Defense: Modern Attack, Symmetrical Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 23,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,g8f6,d2d4,d7d5,e4d5,e5d4",
+   "own_moves_so_far": 4
+  },
+  "2298": {
+   "name": "Irish Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,b8c6,f3e5",
+   "own_moves_so_far": 3
+  },
+  "2299": {
+   "name": "King's Knight Opening: Konstantinopolsky",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 350,
+   "online_games": null,
+   "state": "extended",
+   "moves": "e2e4 e7e5 g1f3 b8c6 g2g3 g8f6 d2d3 d7d5 e4d5 f6d5 f1g2 f8c5 e1g1",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "2301": {
+   "name": "King's Pawn Game: Dresden Opening",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 22,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:e2e4,e7e5,g1f3,b8c6,c2c4,f8c5,a2a3",
+   "own_moves_so_far": 4
+  },
+  "2302": {
+   "name": "King's Pawn Game: Pachman Wing Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2855": {
+   "name": "Amazon Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2889": {
+   "name": "Blackmar-Diemer Gambit: Blackmar Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,d7d5,e2e4,d5e4,f2f3",
+   "own_moves_so_far": 3
+  },
+  "2890": {
+   "name": "Blackmar-Diemer Gambit: Diemer-Rosenberg Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2891": {
+   "name": "Blackmar-Diemer Gambit: Fritz Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 0,
+   "online_games": null,
+   "state": "open: played enough or not"
+  },
+  "2910": {
+   "name": "Queen's Pawn Game: Accelerated London System, Steinitz Countergambit Accepted",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 28,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,d7d5,c1f4,c7c5,d4c5,b8c6,g1f3",
+   "own_moves_so_far": 4
+  },
+  "2912": {
+   "name": "Queen's Pawn Game: Accelerated London System, Steinitz Countergambit, Morris Countergambit Accepted",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 77,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,d7d5,c1f4,c7c5,e2e4,d5e4,d4d5,g8f6,b1c3,a7a6",
+   "own_moves_so_far": 5
+  },
+  "2914": {
+   "name": "Queen's Pawn Game: Chigorin Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 3302,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d5 b1c3 g8f6 c1f4 e7e6 c3b5 b8a6 e2e3 f8e7 g1f3",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "2917": {
+   "name": "Queen's Pawn Game: Chigorin Variation, Fianchetto Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 68,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g7g6 g1f3 f8g7 b1c3 d7d6 e2e4 g8f6 f1e2 e8g8 e1g1",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "2921": {
+   "name": "Queen's Pawn Game: Hübsch Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 161,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,b1c3,d7d5,e2e4,d5e4,f2f3,e4f3,g1f3,g7g6,f1c4,f8g7,e1h1",
+   "own_moves_so_far": 7
+  },
+  "2923": {
+   "name": "Queen's Pawn Game: Levitsky Attack, Welling Variation",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 2853,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,d7d5,c1g5,h7h6,g5h4,c7c6,e2e3,d8b6,d1c1,e7e5,g1f3,e5e4,f3d2,g8e7",
+   "own_moves_so_far": 7
+  },
+  "2924": {
+   "name": "Queen's Pawn Game: Mason Attack",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 24,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,d7d5,f2f4,g8f6,g1f3,c8f5",
+   "own_moves_so_far": 3
+  },
+  "2925": {
+   "name": "Queen's Pawn Game: Stonewall Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 228,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,d7d5,e2e3,g8f6,f1d3,c7c5,c2c3,b8c6,f2f4,c8g4",
+   "own_moves_so_far": 5
+  },
+  "2926": {
+   "name": "Queen's Pawn Game: Zurich Gambit",
+   "restored": true,
+   "own_moves": 2,
+   "master_games": 1,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,d7d5,g2g4",
+   "own_moves_so_far": 2
+  },
+  "2928": {
+   "name": "Rapport-Jobava System",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 4342,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d5 b1c3 g8f6 c1f4 e7e6 c3b5 b8a6 e2e3 f8e7 g1f3",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "2930": {
+   "name": "Rapport-Jobava System, with e6",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 136,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d5 b1c3 e7e6 c1f4 g8f6 c3b5 b8a6 e2e3 f8e7 g1f3",
+   "final_own_moves": 6,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "2952": {
+   "name": "Queen's Pawn Game: London System, with e6",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 877,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d5 g1f3 e7e6 c1f4 f8d6 f4g3 g8f6 e2e3 e8g8 b1d2 c7c5 c2c3",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "2957": {
+   "name": "Queen's Pawn Game: Zilbermints Countergambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 54154,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d5 g1f3 g8f6 c2c4 e7e6 b1c3 f8e7 c1g5 h7h6 g5h4 e8g8 e2e3",
+   "final_own_moves": 7,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "2992": {
+   "name": "Queen's Gambit Declined: Austrian Attack, Salvio Countergambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 20,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,d7d5,c2c4,c7c5,d4c5,d5d4,g1f3,b8c6,e2e3",
+   "own_moves_so_far": 5
+  },
+  "2999": {
+   "name": "Queen's Gambit Declined: Baltic Defense, Queen Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 59,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,d7d5,c2c4,c8f5,d1b3,e7e5,c4d5,e5d4,g1f3",
+   "own_moves_so_far": 5
+  },
+  "3002": {
+   "name": "Queen's Gambit Declined: Marshall Defense, Tan Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 232,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,d7d5,c2c4,g8f6,c4d5,f6d5,e2e4,d5f6,b1c3",
+   "own_moves_so_far": 5
+  },
+  "3083": {
+   "name": "Queen's Gambit Accepted: Accelerated Mannheim Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 85,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 d7d5 c2c4 d5c4 d1a4 c7c6 a4c4 g8f6 g1f3 c8f5 g2g3 e7e6 f1g2 b8d7 e1g1",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "3159": {
+   "name": "Queen's Gambit Declined: Alapin Variation",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1185,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 e7e6 c2c4 b7b6 b1c3 c8b7 a2a3 f7f5 d4d5 g8f6 g2g3 b8a6 f1g2 a6c5 g1h3 f8d6 e1g1 d6e5 d1c2",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "3417": {
+   "name": "Neo-Grünfeld Defense: Goglidze Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 1382,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c2c4 g7g6 f2f3 d7d5 c4d5 f6d5 e2e4 d5b6 b1c3 f8g7 c1e3 e8g8 d1d2 b8c6",
+   "final_own_moves": 8,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "3418": {
+   "name": "Neo-Grünfeld Defense: with Nf3",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 292,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,c2c4,g7g6,g1f3,d7d5,c4d5,f6d5,e2e4,d5b6,h2h3,f8g7,b1c3,e8h8,f1e2,b8c6,c1e3,f7f5",
+   "own_moves_so_far": 9
+  },
+  "3539": {
+   "name": "Indian Defense: Dzindzi-Indian Defense",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 911,
+   "online_games": null,
+   "state": "extended",
+   "moves": "d2d4 g8f6 c2c4 e7e6 g1f3 a7a6 b1c3 d7d5 c4d5 e6d5 c1g5 c8e6 e2e3 b8d7 f1d3 f8d6 e1g1 c7c6 g5f4 d8c7",
+   "final_own_moves": 10,
+   "ends_on_learnable_today": [],
+   "covers_learnable_today": []
+  },
+  "3540": {
+   "name": "Indian Defense: Döry Indian",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 62,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,c2c4,e7e6,g1f3,f6e4,g2g3,f8b4,b1d2,b7b6",
+   "own_moves_so_far": 5
+  },
+  "3740": {
+   "name": "Indian Defense: Anti-Grünfeld, Adorjan Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 11,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,c2c4,g7g6,d4d5,b7b5,c4b5,a7a6,b5a6,c7c6",
+   "own_moves_so_far": 5
+  },
+  "3743": {
+   "name": "Indian Defense: Anti-Grünfeld, Alekhine Variation, Leko Gambit",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 64,
+   "online_games": null,
+   "state": "extended, end open",
+   "stops_at": "online:d2d4,g8f6,c2c4,g7g6,f2f3,e7e5,d4e5,f6h5,g1h3,b8c6",
+   "own_moves_so_far": 5
+  },
+  "3752": {
+   "name": "Queen's Pawn, Mengarini Attack",
+   "restored": true,
+   "own_moves": 3,
+   "master_games": 3,
+   "online_games": null,
+   "state": "played enough, may not reach 5 own moves",
+   "stops_at": "online:d2d4,g8f6,c2c4,g7g6,d1c2",
+   "own_moves_so_far": 3
+  }
+ },
+ "merged_restored": {
+  "19": {
+   "name": "Grob Opening: Alessi Gambit",
+   "into": 30,
+   "into_name": "Grob Opening: Keene Defense, Main Line"
+  },
+  "36": {
+   "name": "Grob Opening: Zilbermints Gambit, Schiller Defense",
+   "into": 37,
+   "into_name": "Grob Opening: Zilbermints Gambit, Zilbermints-Hartlaub Gambit"
+  },
+  "42": {
+   "name": "Hungarian Opening: Catalan Formation",
+   "into": 56,
+   "into_name": "Hungarian Opening: Winterberg Gambit"
+  },
+  "44": {
+   "name": "Hungarian Opening: Indian Defense",
+   "into": 39,
+   "into_name": "Hungarian Opening: Asten Gambit"
+  },
+  "45": {
+   "name": "Hungarian Opening: Myers Defense",
+   "into": 39,
+   "into_name": "Hungarian Opening: Asten Gambit"
+  },
+  "50": {
+   "name": "Hungarian Opening: Reversed Modern Defense",
+   "into": 56,
+   "into_name": "Hungarian Opening: Winterberg Gambit"
+  },
+  "52": {
+   "name": "Hungarian Opening: Sicilian Invitation",
+   "into": 39,
+   "into_name": "Hungarian Opening: Asten Gambit"
+  },
+  "53": {
+   "name": "Hungarian Opening: Slav Formation",
+   "into": 56,
+   "into_name": "Hungarian Opening: Winterberg Gambit"
+  },
+  "54": {
+   "name": "Hungarian Opening: Symmetrical Variation",
+   "into": 39,
+   "into_name": "Hungarian Opening: Asten Gambit"
+  },
+  "59": {
+   "name": "Kádas Opening: Koola-Koola Variation",
+   "into": 61,
+   "into_name": "Kádas Opening: Kádas Gambit"
+  },
+  "64": {
+   "name": "Kádas Opening: Schneider Gambit",
+   "into": 61,
+   "into_name": "Kádas Opening: Kádas Gambit"
+  },
+  "69": {
+   "name": "Mieses Opening: Reversed Rat",
+   "into": 70,
+   "into_name": "Mieses Opening: Venezolana Variation"
+  },
+  "74": {
+   "name": "Polish Opening: Baltic Defense",
+   "into": 86,
+   "into_name": "Polish Opening: Myers Variation"
+  },
+  "75": {
+   "name": "Polish Opening: Birmingham Gambit",
+   "into": 91,
+   "into_name": "Polish Opening: Rooks Swap Line"
+  },
+  "78": {
+   "name": "Polish Opening: Czech Defense",
+   "into": 76,
+   "into_name": "Polish Opening: Bugayev Advance Variation"
+  },
+  "79": {
+   "name": "Polish Opening: Dutch Defense",
+   "into": 91,
+   "into_name": "Polish Opening: Rooks Swap Line"
+  },
+  "80": {
+   "name": "Polish Opening: German Defense",
+   "into": 86,
+   "into_name": "Polish Opening: Myers Variation"
+  },
+  "81": {
+   "name": "Polish Opening: Grigorian Variation",
+   "into": 91,
+   "into_name": "Polish Opening: Rooks Swap Line"
+  },
+  "82": {
+   "name": "Polish Opening: Karniewski Variation",
+   "into": 91,
+   "into_name": "Polish Opening: Rooks Swap Line"
+  },
+  "89": {
+   "name": "Polish Opening: Queen's Indian Variation",
+   "into": 91,
+   "into_name": "Polish Opening: Rooks Swap Line"
+  },
+  "94": {
+   "name": "Polish Opening: Symmetrical Variation",
+   "into": 91,
+   "into_name": "Polish Opening: Rooks Swap Line"
+  },
+  "96": {
+   "name": "Polish Opening: Wolferts Gambit",
+   "into": 76,
+   "into_name": "Polish Opening: Bugayev Advance Variation"
+  },
+  "105": {
+   "name": "Van Geet Opening: Billockus-Johansen Gambit",
+   "into": 120,
+   "into_name": "Van Geet Opening: Napoleon Attack"
+  },
+  "106": {
+   "name": "Van Geet Opening: Damhaug Gambit",
+   "into": 114,
+   "into_name": "Van Geet Opening: Jendrossek Gambit"
+  },
+  "116": {
+   "name": "Van Geet Opening: Laroche Gambit",
+   "into": 114,
+   "into_name": "Van Geet Opening: Jendrossek Gambit"
+  },
+  "117": {
+   "name": "Van Geet Opening: Liebig Gambit",
+   "into": 113,
+   "into_name": "Van Geet Opening: Hulsemann Gambit"
+  },
+  "118": {
+   "name": "Van Geet Opening: Melleby Gambit",
+   "into": 114,
+   "into_name": "Van Geet Opening: Jendrossek Gambit"
+  },
+  "132": {
+   "name": "Van Geet Opening: Warsteiner Gambit",
+   "into": 114,
+   "into_name": "Van Geet Opening: Jendrossek Gambit"
+  },
+  "142": {
+   "name": "Ware Opening: Symmetric Variation",
+   "into": 143,
+   "into_name": "Ware Opening: Ware Gambit"
+  },
+  "148": {
+   "name": "Nimzo-Larsen Attack: English Variation",
+   "into": 154,
+   "into_name": "Nimzo-Larsen Attack: Modern Variation"
+  },
+  "156": {
+   "name": "Nimzo-Larsen Attack: Polish Variation",
+   "into": 154,
+   "into_name": "Nimzo-Larsen Attack: Modern Variation"
+  },
+  "159": {
+   "name": "Nimzo-Larsen Attack: Symmetrical Variation",
+   "into": 154,
+   "into_name": "Nimzo-Larsen Attack: Modern Variation"
+  },
+  "165": {
+   "name": "Bird Opening: From's Gambit, Langheld Gambit",
+   "into": 167,
+   "into_name": "Bird Opening: From's Gambit, Lipke Variation"
+  },
+  "168": {
+   "name": "Bird Opening: Hobbs Gambit",
+   "into": 183,
+   "into_name": "Bird Opening: Thomas Gambit"
+  },
+  "170": {
+   "name": "Bird Opening: Horsefly Defense",
+   "into": 183,
+   "into_name": "Bird Opening: Thomas Gambit"
+  },
+  "171": {
+   "name": "Bird Opening: Lasker Gambit",
+   "into": 167,
+   "into_name": "Bird Opening: From's Gambit, Lipke Variation"
+  },
+  "173": {
+   "name": "Bird Opening: Myers Defense",
+   "into": 183,
+   "into_name": "Bird Opening: Thomas Gambit"
+  },
+  "174": {
+   "name": "Bird Opening: Platz Gambit",
+   "into": 167,
+   "into_name": "Bird Opening: From's Gambit, Lipke Variation"
+  },
+  "175": {
+   "name": "Bird Opening: Schlechter Gambit",
+   "into": 167,
+   "into_name": "Bird Opening: From's Gambit, Lipke Variation"
+  },
+  "196": {
+   "name": "Zukertort Opening: Basman Defense",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "197": {
+   "name": "Zukertort Opening: Black Mustang Defense",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "200": {
+   "name": "Zukertort Opening: Herrstrom Gambit",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "201": {
+   "name": "Zukertort Opening: Kingside Fianchetto",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "205": {
+   "name": "Zukertort Opening: Polish Defense",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "207": {
+   "name": "Zukertort Opening: Queenside Fianchetto Variation",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "211": {
+   "name": "Zukertort Opening: Slav Invitation",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "213": {
+   "name": "Zukertort Opening: St. George Defense",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "215": {
+   "name": "Zukertort Opening: Vos Gambit",
+   "into": 553,
+   "into_name": "Zukertort Opening: Wade Defense, Chigorin Plan"
+  },
+  "217": {
+   "name": "Zukertort Opening: Ware Defense",
+   "into": 226,
+   "into_name": "Zukertort Opening: Double Fianchetto Attack"
+  },
+  "220": {
+   "name": "King's Indian Attack: Spassky Variation",
+   "into": 249,
+   "into_name": "King's Indian Attack, with Bf5"
+  },
+  "258": {
+   "name": "King's Indian Attack: Omega-Delta Gambit",
+   "into": 257,
+   "into_name": "King's Indian Attack: Keres Variation"
+  },
+  "263": {
+   "name": "King's Indian Attack: French Variation",
+   "into": 266,
+   "into_name": "King's Indian Attack: Sicilian Variation"
+  },
+  "274": {
+   "name": "Réti Opening: Advance Variation, Navara Gambit",
+   "into": 273,
+   "into_name": "Réti Opening: Advance Variation, Michel Gambit"
+  },
+  "279": {
+   "name": "Réti Opening: Zilbermints Gambit",
+   "into": 360,
+   "into_name": "Réti Opening: Anglo-Slav Variation, Bogoljubow Variation, Stonewall Line"
+  },
+  "287": {
+   "name": "English Opening: Anglo-Lithuanian Variation",
+   "into": 457,
+   "into_name": "English Opening: Symmetrical, Hedgehog, Flexible Formation"
+  },
+  "289": {
+   "name": "English Opening: Anglo-Scandinavian Defense, Löhn Gambit",
+   "into": 290,
+   "into_name": "English Opening: Anglo-Scandinavian Defense, Malvinas Variation"
+  },
+  "291": {
+   "name": "English Opening: Anglo-Scandinavian Defense, Schulz Gambit",
+   "into": 290,
+   "into_name": "English Opening: Anglo-Scandinavian Defense, Malvinas Variation"
+  },
+  "293": {
+   "name": "English Opening: Jaenisch Gambit",
+   "into": 457,
+   "into_name": "English Opening: Symmetrical, Hedgehog, Flexible Formation"
+  },
+  "299": {
+   "name": "English Opening: Zilbermints Gambit",
+   "into": 296,
+   "into_name": "English Opening: Myers Gambit"
+  },
+  "300": {
+   "name": "English Opening: Caro-Kann Defensive System",
+   "into": 457,
+   "into_name": "English Opening: Symmetrical, Hedgehog, Flexible Formation"
+  },
+  "315": {
+   "name": "Réti Opening: Anglo-Slav Variation, Bogoljubow Variation",
+   "into": 317,
+   "into_name": "Réti Opening: Anglo-Slav Variation, Bogoljubow Variation"
+  },
+  "340": {
+   "name": "English Opening: Agincourt Defense, Catalan Defense",
+   "into": 349,
+   "into_name": "English Opening: Agincourt Defense, Keres Defense"
+  },
+  "343": {
+   "name": "English Opening: Agincourt Defense, Kurajica Defense",
+   "into": 349,
+   "into_name": "English Opening: Agincourt Defense, Keres Defense"
+  },
+  "363": {
+   "name": "English Opening: Anglo-Indian Defense, Grünfeld Formation",
+   "into": 488,
+   "into_name": "English Opening: Symmetrical Variation, Duchamp Variation"
+  },
+  "367": {
+   "name": "English Opening: Anglo-Indian Defense, Old Indian Formation",
+   "into": 490,
+   "into_name": "English Opening: Symmetrical Variation, Mecking Variation"
+  },
+  "368": {
+   "name": "English Opening: Anglo-Indian Defense, Queen's Indian Formation",
+   "into": 490,
+   "into_name": "English Opening: Symmetrical Variation, Mecking Variation"
+  },
+  "370": {
+   "name": "English Opening: Anglo-Indian Defense, Romanishin Variation",
+   "into": 369,
+   "into_name": "English Opening: Anglo-Indian Defense, Queen's Indian Formation"
+  },
+  "373": {
+   "name": "English Opening: Anglo-Indian Defense, Slav Formation",
+   "into": 488,
+   "into_name": "English Opening: Symmetrical Variation, Duchamp Variation"
+  },
+  "385": {
+   "name": "English Opening: Anglo-Indian Defense, Nimzo-English",
+   "into": 387,
+   "into_name": "English Opening: Anglo-Indian Defense, Queen's Indian Variation"
+  },
+  "390": {
+   "name": "English Opening: Mikenas-Carls Variation",
+   "into": 392,
+   "into_name": "English Opening: Anglo-Indian Defense, Flohr-Mikenas-Carls Variation, Nei Gambit"
+  },
+  "394": {
+   "name": "English Opening: Drill Variation",
+   "into": 444,
+   "into_name": "English Opening: King's English Variation, Four Knights Variation, Fianchetto Line"
+  },
+  "401": {
+   "name": "English Opening: King's English Variation, Kramnik-Shirov Counterattack",
+   "into": 432,
+   "into_name": "English Opening: King's English Variation, Four Knights Variation"
+  },
+  "409": {
+   "name": "English Opening: King's English Variation, Two Knights Variation, Reversed Dragon",
+   "into": 445,
+   "into_name": "English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, Delayed .. Nc6"
+  },
+  "413": {
+   "name": "English Opening: King's English Variation, Two Knights Variation, Keres Variation",
+   "into": 445,
+   "into_name": "English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, Delayed .. Nc6"
+  },
+  "415": {
+   "name": "English Opening: King's English Variation, Two Knights Variation, Fianchetto Line",
+   "into": 445,
+   "into_name": "English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, Delayed .. Nc6"
+  },
+  "459": {
+   "name": "English Opening: Symmetrical Variation, Anti-Benoni Variation",
+   "into": 460,
+   "into_name": "English Opening: Symmetrical Variation, Anti-Benoni Variation, Kasparov-Vaganian Gambit"
+  },
+  "470": {
+   "name": "English Opening: Symmetrical Variation",
+   "into": 468,
+   "into_name": "English Opening: Symmetrical Variation, Rubinstein Variation"
+  },
+  "508": {
+   "name": "Englund Gambit Declined: Reversed French",
+   "into": 505,
+   "into_name": "Englund Gambit Declined: Diemer Counterattack"
+  },
+  "510": {
+   "name": "Englund Gambit Declined: Reversed Mokele Mbembe",
+   "into": 507,
+   "into_name": "Englund Gambit Declined: Reversed Brooklyn"
+  },
+  "563": {
+   "name": "Benoni Defense: Benoni-Indian Defense, Kingside Move Order",
+   "into": 574,
+   "into_name": "Benoni Defense: Woozle"
+  },
+  "575": {
+   "name": "Benoni Defense: Zilbermints-Benoni Gambit",
+   "into": 572,
+   "into_name": "Benoni Defense: Old Benoni, Schmid Variation"
+  },
+  "586": {
+   "name": "Indian Defense: Accelerated London System",
+   "into": 667,
+   "into_name": "Indian Defense: Budapest Gambit Accepted, Main Line, Alekhine Variation, Tartakower Defense"
+  },
+  "597": {
+   "name": "Indian Defense: Paleface Attack, Blackmar-Diemer Gambit Deferred",
+   "into": 587,
+   "into_name": "Indian Defense: Gedult Attack"
+  },
+  "598": {
+   "name": "Indian Defense: Pawn Push Variation",
+   "into": 667,
+   "into_name": "Indian Defense: Budapest Gambit Accepted, Main Line, Alekhine Variation, Tartakower Defense"
+  },
+  "600": {
+   "name": "Indian Defense: Tartakower Attack",
+   "into": 667,
+   "into_name": "Indian Defense: Budapest Gambit Accepted, Main Line, Alekhine Variation, Tartakower Defense"
+  },
+  "625": {
+   "name": "Torre Attack: Classical Defense, Nimzowitsch Variation",
+   "into": 626,
+   "into_name": "Torre Attack: Classical Defense, Petrosian Gambit"
+  },
+  "650": {
+   "name": "Indian Defense: Przepiorka Variation",
+   "into": 635,
+   "into_name": "Indian Defense: Colle System, King's Indian Variation"
+  },
+  "670": {
+   "name": "Old Indian Defense: Aged Gibbon Gambit",
+   "into": 681,
+   "into_name": "Old Indian Defense: Normal Variation"
+  },
+  "757": {
+   "name": "Dutch Defense: Hopton Attack",
+   "into": 816,
+   "into_name": "Dutch Defense: Stonewall Variation, Chekhover Variation"
+  },
+  "780": {
+   "name": "Dutch Defense: Staunton Gambit, American Attack",
+   "into": 787,
+   "into_name": "Dutch Defense: Staunton Gambit, Nimzowitsch Variation"
+  },
+  "789": {
+   "name": "Dutch Defense: Bellon Gambit",
+   "into": 806,
+   "into_name": "Dutch Defense: Stonewall Variation, Modern Variation"
+  },
+  "794": {
+   "name": "Dutch Defense: Rubinstein Variation",
+   "into": 806,
+   "into_name": "Dutch Defense: Stonewall Variation, Modern Variation"
+  },
+  "839": {
+   "name": "Lion Defense: Lion's Jaw",
+   "into": 1059,
+   "into_name": "Lion Defense: Anti-Philidor, Lion's Cave, Lion Claw Gambit"
+  },
+  "852": {
+   "name": "Nimzowitsch Defense: Hornung Gambit",
+   "into": 876,
+   "into_name": "Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Richter Gambit"
+  },
+  "858": {
+   "name": "Nimzowitsch Defense: Kennedy Variation, Linksspringer Variation",
+   "into": 861,
+   "into_name": "Nimzowitsch Defense: Kennedy Variation, Riemann Defense"
+  },
+  "866": {
+   "name": "Nimzowitsch Defense: Pseudo-Spanish Variation",
+   "into": 847,
+   "into_name": "Nimzowitsch Defense: El Columpio Defense, El Columpio Gambit"
+  },
+  "869": {
+   "name": "Nimzowitsch Defense: Scandinavian Variation, Advance Variation",
+   "into": 876,
+   "into_name": "Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Richter Gambit"
+  },
+  "880": {
+   "name": "Nimzowitsch Defense: Wheeler Gambit",
+   "into": 847,
+   "into_name": "Nimzowitsch Defense: El Columpio Defense, El Columpio Gambit"
+  },
+  "887": {
+   "name": "Owen Defense: Naselwaus Gambit",
+   "into": 886,
+   "into_name": "Owen Defense: Matovinsky Gambit"
+  },
+  "888": {
+   "name": "Owen Defense: Smith Gambit",
+   "into": 886,
+   "into_name": "Owen Defense: Matovinsky Gambit"
+  },
+  "894": {
+   "name": "Pirc Defense: Roscher Gambit",
+   "into": 1084,
+   "into_name": "Pirc Defense: Austrian Attack, Unzicker Attack, Bronstein Variation"
+  },
+  "898": {
+   "name": "Rat Defense: Petruccioli Attack",
+   "into": 896,
+   "into_name": "Rat Defense: Fuller Gambit"
+  },
+  "899": {
+   "name": "Rat Defense: Spike Attack",
+   "into": 896,
+   "into_name": "Rat Defense: Fuller Gambit"
+  },
+  "908": {
+   "name": "Scandinavian Defense",
+   "into": 947,
+   "into_name": "Scandinavian Defense: Schiller-Pytel Variation, Modern Variation"
+  },
+  "951": {
+   "name": "Scandinavian Defense: Zilbermints Gambit",
+   "into": 947,
+   "into_name": "Scandinavian Defense: Schiller-Pytel Variation, Modern Variation"
+  },
+  "956": {
+   "name": "Alekhine Defense: Buckley Attack",
+   "into": 993,
+   "into_name": "Alekhine Defense: Four Pawns Attack, Tartakower Variation"
+  },
+  "963": {
+   "name": "Alekhine Defense: Maróczy Variation",
+   "into": 993,
+   "into_name": "Alekhine Defense: Four Pawns Attack, Tartakower Variation"
+  },
+  "973": {
+   "name": "Alekhine Defense: Sämisch Attack",
+   "into": 993,
+   "into_name": "Alekhine Defense: Four Pawns Attack, Tartakower Variation"
+  },
+  "979": {
+   "name": "Alekhine Defense: Welling Variation",
+   "into": 993,
+   "into_name": "Alekhine Defense: Four Pawns Attack, Tartakower Variation"
+  },
+  "1029": {
+   "name": "Modern Defense: Three Pawns Attack",
+   "into": 1032,
+   "into_name": "Modern Defense: Two Knights Variation, Suttles Variation, Tal Gambit"
+  },
+  "1033": {
+   "name": "Modern Defense: Westermann Gambit",
+   "into": 1032,
+   "into_name": "Modern Defense: Two Knights Variation, Suttles Variation, Tal Gambit"
+  },
+  "1034": {
+   "name": "Modern Defense: Wind Gambit",
+   "into": 1032,
+   "into_name": "Modern Defense: Two Knights Variation, Suttles Variation, Tal Gambit"
+  },
+  "1101": {
+   "name": "Caro-Kann Defense: Euwe Attack",
+   "into": 1193,
+   "into_name": "Caro-Kann Defense: Classical Variation, Lobron System"
+  },
+  "1102": {
+   "name": "Caro-Kann Defense: Goldman Variation",
+   "into": 1116,
+   "into_name": "Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line"
+  },
+  "1112": {
+   "name": "Caro-Kann Defense: St. Patrick's Attack",
+   "into": 1116,
+   "into_name": "Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line"
+  },
+  "1113": {
+   "name": "Caro-Kann Defense: Toikkanen Gambit",
+   "into": 1093,
+   "into_name": "Caro-Kann Defense: Accelerated Panov Attack, Pseudo-Scandinavian"
+  },
+  "1139": {
+   "name": "Caro-Kann Defense: Mieses Gambit",
+   "into": 1193,
+   "into_name": "Caro-Kann Defense: Classical Variation, Lobron System"
+  },
+  "1197": {
+   "name": "Sicilian Defense: Amazon Attack",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1199": {
+   "name": "Sicilian Defense: Bowdler Attack",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1200": {
+   "name": "Sicilian Defense: Brick Variation",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1205": {
+   "name": "Sicilian Defense: Grob Variation",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1206": {
+   "name": "Sicilian Defense: Keres Variation",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1207": {
+   "name": "Sicilian Defense: King David's Opening",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1210": {
+   "name": "Sicilian Defense: Lasker-Dunne Attack",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1211": {
+   "name": "Sicilian Defense: Mengarini Variation",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1212": {
+   "name": "Sicilian Defense: Myers Attack, with a4",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1213": {
+   "name": "Sicilian Defense: Myers Attack, with h4",
+   "into": 1523,
+   "into_name": "Sicilian Defense: Dragon Variation, Classical Variation, Stockholm Attack"
+  },
+  "1216": {
+   "name": "Sicilian Defense: Wing Gambit, Abrahams Variation",
+   "into": 1221,
+   "into_name": "Sicilian Defense: Wing Gambit, Romanian Defense"
+  },
+  "1222": {
+   "name": "Sicilian Defense: Wing Gambit, Santasiere Variation",
+   "into": 1221,
+   "into_name": "Sicilian Defense: Wing Gambit, Romanian Defense"
+  },
+  "1225": {
+   "name": "Sicilian Defense: Halasz Gambit",
+   "into": 1239,
+   "into_name": "Sicilian Defense: Smith-Morra Gambit Accepted, Chicago Defense"
+  },
+  "1233": {
+   "name": "Sicilian Defense: McDonnell Attack, Toilet Variation",
+   "into": 1232,
+   "into_name": "Sicilian Defense: McDonnell Attack, Tal Gambit"
+  },
+  "1287": {
+   "name": "Sicilian Defense: Closed, Chameleon Variation",
+   "into": 1300,
+   "into_name": "Sicilian Defense: Closed, Botvinnik Defense, Edge Variation"
+  },
+  "1288": {
+   "name": "Sicilian Defense: Closed, Grob Attack",
+   "into": 1300,
+   "into_name": "Sicilian Defense: Closed, Botvinnik Defense, Edge Variation"
+  },
+  "1328": {
+   "name": "Sicilian Defense: O'Kelly Variation, Aronin System",
+   "into": 1342,
+   "into_name": "Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line"
+  },
+  "1329": {
+   "name": "Sicilian Defense: O'Kelly Variation, Kieseritzky System",
+   "into": 1342,
+   "into_name": "Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line"
+  },
+  "1338": {
+   "name": "Sicilian Defense: O'Kelly Variation, Quiet System",
+   "into": 1342,
+   "into_name": "Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line"
+  },
+  "1339": {
+   "name": "Sicilian Defense: O'Kelly Variation, Réti System",
+   "into": 1342,
+   "into_name": "Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line"
+  },
+  "1345": {
+   "name": "Sicilian Defense: O'Kelly Variation, Wing Gambit",
+   "into": 1342,
+   "into_name": "Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line"
+  },
+  "1346": {
+   "name": "Sicilian Defense: O'Kelly Variation, Yerevan System",
+   "into": 1342,
+   "into_name": "Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line"
+  },
+  "1360": {
+   "name": "Sicilian Defense: Portsmouth Gambit",
+   "into": 1503,
+   "into_name": "Sicilian Defense: Richter-Rauzer Variation, Neo-Modern Variation, Nyezhmetdinov Attack"
+  },
+  "1404": {
+   "name": "Sicilian Defense: French Variation, Westerinen Attack",
+   "into": 1559,
+   "into_name": "Sicilian Defense: Scheveningen Variation, Classical Main Line"
+  },
+  "1407": {
+   "name": "Sicilian Defense: Kramnik Variation",
+   "into": 1559,
+   "into_name": "Sicilian Defense: Scheveningen Variation, Classical Main Line"
+  },
+  "1415": {
+   "name": "Sicilian Defense: Wing Gambit Deferred",
+   "into": 1559,
+   "into_name": "Sicilian Defense: Scheveningen Variation, Classical Main Line"
+  },
+  "1450": {
+   "name": "Sicilian Defense: Kopec System",
+   "into": 1544,
+   "into_name": "Sicilian Defense: Dragon Variation, Yugoslav Attack, Soltis Variation"
+  },
+  "1456": {
+   "name": "Sicilian Defense: Wing Gambit, Deferred Variation",
+   "into": 1544,
+   "into_name": "Sicilian Defense: Dragon Variation, Yugoslav Attack, Soltis Variation"
+  },
+  "1607": {
+   "name": "French Defense: Alapin Gambit",
+   "into": 1760,
+   "into_name": "French Defense: Classical Variation, Stahlberg Variation"
+  },
+  "1611": {
+   "name": "French Defense: Bird Invitation",
+   "into": 1760,
+   "into_name": "French Defense: Classical Variation, Stahlberg Variation"
+  },
+  "1613": {
+   "name": "French Defense: Chigorin Variation",
+   "into": 1760,
+   "into_name": "French Defense: Classical Variation, Stahlberg Variation"
+  },
+  "1629": {
+   "name": "French Defense: Morphy Gambit",
+   "into": 1760,
+   "into_name": "French Defense: Classical Variation, Stahlberg Variation"
+  },
+  "1632": {
+   "name": "French Defense: Pelikan Variation",
+   "into": 1732,
+   "into_name": "French Defense: McCutcheon Variation, Duras Variation"
+  },
+  "1636": {
+   "name": "French Defense: Réti-Spielmann Attack",
+   "into": 1760,
+   "into_name": "French Defense: Classical Variation, Stahlberg Variation"
+  },
+  "1637": {
+   "name": "French Defense: Schlechter Variation",
+   "into": 1760,
+   "into_name": "French Defense: Classical Variation, Stahlberg Variation"
+  },
+  "1644": {
+   "name": "French Defense: Steinitz Attack",
+   "into": 1760,
+   "into_name": "French Defense: Classical Variation, Stahlberg Variation"
+  },
+  "1645": {
+   "name": "French Defense: Two Knights Variation",
+   "into": 1646,
+   "into_name": "French Defense: Wing Gambit"
+  },
+  "1825": {
+   "name": "King's Pawn Game: Beyer Gambit",
+   "into": 1836,
+   "into_name": "King's Pawn Game: Philidor Gambit"
+  },
+  "1826": {
+   "name": "King's Pawn Game: Clam Variation, King's Gambit Reversed",
+   "into": 1841,
+   "into_name": "King's Pawn Game: Weber Gambit"
+  },
+  "1832": {
+   "name": "King's Pawn Game: MacLeod Attack, Lasa Gambit",
+   "into": 1833,
+   "into_name": "King's Pawn Game: MacLeod Attack, Norwalde Gambit"
+  },
+  "1839": {
+   "name": "King's Pawn Game: Wayward Queen Attack, Kiddie Countergambit",
+   "into": 1840,
+   "into_name": "King's Pawn Game: Wayward Queen Attack, Mellon Gambit"
+  },
+  "1865": {
+   "name": "Danish Gambit Accepted: Svenonius Defense",
+   "into": 1861,
+   "into_name": "Danish Gambit Accepted: Chigorin Defense"
+  },
+  "1866": {
+   "name": "Danish Gambit Declined: Sörensen Defense",
+   "into": 1861,
+   "into_name": "Danish Gambit Accepted: Chigorin Defense"
+  },
+  "1880": {
+   "name": "Bishop's Opening: Khan Gambit",
+   "into": 1879,
+   "into_name": "Bishop's Opening: Four Pawns Gambit"
+  },
+  "1896": {
+   "name": "Bishop's Opening: Thorold Gambit",
+   "into": 1875,
+   "into_name": "Bishop's Opening: Anderssen Gambit"
+  },
+  "1897": {
+   "name": "Bishop's Opening: del Rio Variation",
+   "into": 1894,
+   "into_name": "Bishop's Opening: Pratt Variation"
+  },
+  "1903": {
+   "name": "Bishop's Opening: Paulsen Defense",
+   "into": 1900,
+   "into_name": "Bishop's Opening: Kitchener Folly"
+  },
+  "1939": {
+   "name": "Bishop's Opening: Horwitz Gambit",
+   "into": 1940,
+   "into_name": "Bishop's Opening: Vienna Hybrid, Spielmann Attack"
+  },
+  "1948": {
+   "name": "Vienna Game: Stanley Variation, Reversed Spanish",
+   "into": 1954,
+   "into_name": "Vienna Game: Stanley Variation, Frankenstein-Dracula Variation"
+  },
+  "1985": {
+   "name": "King's Gambit Declined: Miles Defense",
+   "into": 1980,
+   "into_name": "King's Gambit Declined: Hobbs-Zilbermints Gambit"
+  },
+  "1990": {
+   "name": "King's Gambit Declined: Panteldakis Countergambit, Greco Variation",
+   "into": 1991,
+   "into_name": "King's Gambit Declined: Panteldakis Countergambit, Pawn Sacrifice Line"
+  },
+  "1992": {
+   "name": "King's Gambit Declined: Panteldakis Countergambit, Schiller's Defense",
+   "into": 1991,
+   "into_name": "King's Gambit Declined: Panteldakis Countergambit, Pawn Sacrifice Line"
+  },
+  "1995": {
+   "name": "King's Gambit Declined: Petrov's Defense",
+   "into": 2096,
+   "into_name": "King's Gambit Accepted: Double Muzio Gambit, Paulsen Defense"
+  },
+  "1997": {
+   "name": "King's Gambit Declined: Senechaud Countergambit",
+   "into": 1977,
+   "into_name": "King's Gambit Declined: Classical, Réti Variation"
+  },
+  "1999": {
+   "name": "King's Gambit Declined: Zilbermints Double Countergambit",
+   "into": 2096,
+   "into_name": "King's Gambit Accepted: Double Muzio Gambit, Paulsen Defense"
+  },
+  "2008": {
+   "name": "King's Gambit Declined: Falkbeer Countergambit, Miles Gambit",
+   "into": 2016,
+   "into_name": "King's Gambit Declined: Falkbeer Countergambit, Alapin Variation"
+  },
+  "2010": {
+   "name": "King's Gambit Declined: Falkbeer Countergambit, Modern Transfer",
+   "into": 2016,
+   "into_name": "King's Gambit Declined: Falkbeer Countergambit, Alapin Variation"
+  },
+  "2027": {
+   "name": "King's Gambit Accepted: Bishop's Gambit, Anderssen Defense",
+   "into": 2045,
+   "into_name": "King's Gambit Accepted: Bishop's Gambit, Grimm Attack"
+  },
+  "2046": {
+   "name": "King's Gambit Accepted: Bishop's Gambit, Kieseritzky Gambit",
+   "into": 2045,
+   "into_name": "King's Gambit Accepted: Bishop's Gambit, Grimm Attack"
+  },
+  "2047": {
+   "name": "King's Gambit Accepted: Bishop's Gambit, Lopez Defense",
+   "into": 2045,
+   "into_name": "King's Gambit Accepted: Bishop's Gambit, Grimm Attack"
+  },
+  "2049": {
+   "name": "King's Gambit Accepted: Bishop's Gambit, Maurian Defense",
+   "into": 2045,
+   "into_name": "King's Gambit Accepted: Bishop's Gambit, Grimm Attack"
+  },
+  "2053": {
+   "name": "King's Gambit Accepted: Bishop's Gambit, Steinitz Defense",
+   "into": 2045,
+   "into_name": "King's Gambit Accepted: Bishop's Gambit, Grimm Attack"
+  },
+  "2071": {
+   "name": "King's Gambit Accepted: Bonsch-Osmolovsky Variation",
+   "into": 2096,
+   "into_name": "King's Gambit Accepted: Double Muzio Gambit, Paulsen Defense"
+  },
+  "2075": {
+   "name": "King's Gambit Accepted: Gianutio Countergambit",
+   "into": 2096,
+   "into_name": "King's Gambit Accepted: Double Muzio Gambit, Paulsen Defense"
+  },
+  "2082": {
+   "name": "King's Gambit Accepted: Wagenbach Defense",
+   "into": 2096,
+   "into_name": "King's Gambit Accepted: Double Muzio Gambit, Paulsen Defense"
+  },
+  "2173": {
+   "name": "King's Pawn Game: Gunderam Gambit",
+   "into": 2170,
+   "into_name": "King's Pawn Game: Damiano Defense, Damiano Gambit"
+  },
+  "2177": {
+   "name": "Latvian Gambit Accepted",
+   "into": 2186,
+   "into_name": "Latvian Gambit: Behting Variation"
+  },
+  "2189": {
+   "name": "Latvian Gambit: Diepstraten Countergambit",
+   "into": 2186,
+   "into_name": "Latvian Gambit: Behting Variation"
+  },
+  "2192": {
+   "name": "Latvian Gambit: Lobster Gambit",
+   "into": 2186,
+   "into_name": "Latvian Gambit: Behting Variation"
+  },
+  "2193": {
+   "name": "Latvian Gambit: Mason Countergambit",
+   "into": 2186,
+   "into_name": "Latvian Gambit: Behting Variation"
+  },
+  "2199": {
+   "name": "Latvian Gambit: Mlotkowski Variation",
+   "into": 2186,
+   "into_name": "Latvian Gambit: Behting Variation"
+  },
+  "2200": {
+   "name": "Latvian Gambit: Senechaud Gambit",
+   "into": 2186,
+   "into_name": "Latvian Gambit: Behting Variation"
+  },
+  "2273": {
+   "name": "Petrov's Defense: Italian Variation",
+   "into": 2258,
+   "into_name": "Petrov's Defense: Classical Attack, Marshall Trap"
+  },
+  "2284": {
+   "name": "Petrov's Defense: Three Knights Game",
+   "into": 2258,
+   "into_name": "Petrov's Defense: Classical Attack, Marshall Trap"
+  },
+  "2319": {
+   "name": "Ponziani Opening: Romanishin Variation",
+   "into": 2322,
+   "into_name": "Ponziani Opening: Spanish Variation, Harrwitz Attack, Nikitin Gambit"
+  },
+  "2320": {
+   "name": "Ponziani Opening: Réti Variation",
+   "into": 2322,
+   "into_name": "Ponziani Opening: Spanish Variation, Harrwitz Attack, Nikitin Gambit"
+  },
+  "2383": {
+   "name": "Three Knights Opening: Winawer Defense",
+   "into": 2382,
+   "into_name": "Three Knights Opening: Steinitz-Rosenthal Variation"
+  },
+  "2434": {
+   "name": "Italian Game: Anti-Fried Liver Defense",
+   "into": 2558,
+   "into_name": "Italian Game: Giuoco Piano, Therkatz-Herzog Variation"
+  },
+  "2435": {
+   "name": "Italian Game: Blackburne-Kostić Gambit",
+   "into": 2558,
+   "into_name": "Italian Game: Giuoco Piano, Therkatz-Herzog Variation"
+  },
+  "2451": {
+   "name": "Italian Game: Paris Defense",
+   "into": 2558,
+   "into_name": "Italian Game: Giuoco Piano, Therkatz-Herzog Variation"
+  },
+  "2453": {
+   "name": "Italian Game: Rousseau Gambit",
+   "into": 2558,
+   "into_name": "Italian Game: Giuoco Piano, Therkatz-Herzog Variation"
+  },
+  "2623": {
+   "name": "Ruy Lopez: Brentano Gambit",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2624": {
+   "name": "Ruy Lopez: Bulgarian Variation",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2630": {
+   "name": "Ruy Lopez: Lucena Variation",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2631": {
+   "name": "Ruy Lopez: Nürnberg Variation",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2632": {
+   "name": "Ruy Lopez: Pollock Defense",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2633": {
+   "name": "Ruy Lopez: Retreat Variation",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2634": {
+   "name": "Ruy Lopez: Rotary-Albany Gambit",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2638": {
+   "name": "Ruy Lopez: Vinogradov Variation",
+   "into": 2817,
+   "into_name": "Ruy Lopez: Marshall Attack, Main Line, Spassky Variation"
+  },
+  "2898": {
+   "name": "Blackmar-Diemer Gambit: Netherlands Variation",
+   "into": 2866,
+   "into_name": "Blackmar-Diemer Gambit Accepted: Euwe Defense, Zilbermints Gambit"
+  },
+  "2900": {
+   "name": "Blackmar-Diemer Gambit: Reversed Albin Countergambit",
+   "into": 2866,
+   "into_name": "Blackmar-Diemer Gambit Accepted: Euwe Defense, Zilbermints Gambit"
+  },
+  "2915": {
+   "name": "Queen's Pawn Game: Chigorin Variation, Alburt Defense",
+   "into": 2914,
+   "into_name": "Queen's Pawn Game: Chigorin Variation"
+  },
+  "2916": {
+   "name": "Queen's Pawn Game: Chigorin Variation, Anti-Veresov",
+   "into": 2914,
+   "into_name": "Queen's Pawn Game: Chigorin Variation"
+  },
+  "2918": {
+   "name": "Queen's Pawn Game: Chigorin Variation, Irish Gambit",
+   "into": 2914,
+   "into_name": "Queen's Pawn Game: Chigorin Variation"
+  },
+  "2919": {
+   "name": "Queen's Pawn Game: Chigorin Variation, Shaviliuk Gambit",
+   "into": 2914,
+   "into_name": "Queen's Pawn Game: Chigorin Variation"
+  },
+  "2920": {
+   "name": "Queen's Pawn Game: Chigorin Variation, Shropshire Defense",
+   "into": 2914,
+   "into_name": "Queen's Pawn Game: Chigorin Variation"
+  },
+  "2929": {
+   "name": "Rapport-Jobava System",
+   "into": 2928,
+   "into_name": "Rapport-Jobava System"
+  },
+  "2933": {
+   "name": "Richter-Veresov Attack: Boyce Defense",
+   "into": 2934,
+   "into_name": "Richter-Veresov Attack: Malich Gambit"
+  },
+  "2941": {
+   "name": "Queen's Pawn Game: Anti-Torre",
+   "into": 2949,
+   "into_name": "Queen's Pawn Game: London System"
+  },
+  "2943": {
+   "name": "Queen's Pawn Game: Chigorin Variation",
+   "into": 2949,
+   "into_name": "Queen's Pawn Game: London System"
+  },
+  "2970": {
+   "name": "Queen's Pawn Game: Torre Attack, Gossip Variation",
+   "into": 2969,
+   "into_name": "Queen's Pawn Game: Torre Attack"
+  },
+  "2974": {
+   "name": "Queen's Pawn Game: Colle System, Anti-Colle",
+   "into": 2981,
+   "into_name": "Queen's Pawn Game: Colle System"
+  },
+  "3003": {
+   "name": "Queen's Gambit Declined: Zilbermints Gambit",
+   "into": 3416,
+   "into_name": "Queen's Gambit Declined: Orthodox Defense, Classical Variation"
+  },
+  "3012": {
+   "name": "Queen's Gambit Declined: Chigorin Defense, Lazard Gambit",
+   "into": 3014,
+   "into_name": "Queen's Gambit Declined: Chigorin Defense, Main Line, Alekhine Variation"
+  },
+  "3016": {
+   "name": "Queen's Gambit Declined: Chigorin Defense, Tartakower Gambit",
+   "into": 3008,
+   "into_name": "Queen's Gambit Declined: Chigorin Defense"
+  },
+  "3033": {
+   "name": "Slav Defense: Diemer Gambit",
+   "into": 3072,
+   "into_name": "Slav Defense: Czech Variation, Carlsbad Variation, Morozevich Variation"
+  },
+  "3084": {
+   "name": "Queen's Gambit Accepted: Central Variation, Alekhine System",
+   "into": 3091,
+   "into_name": "Queen's Gambit Accepted: Linares Variation"
+  },
+  "3085": {
+   "name": "Queen's Gambit Accepted: Central Variation, Greco Variation",
+   "into": 3091,
+   "into_name": "Queen's Gambit Accepted: Linares Variation"
+  },
+  "3088": {
+   "name": "Queen's Gambit Accepted: Central Variation, Modern Defense",
+   "into": 3091,
+   "into_name": "Queen's Gambit Accepted: Linares Variation"
+  },
+  "3098": {
+   "name": "Queen's Gambit Accepted: Schwartz Defense",
+   "into": 3091,
+   "into_name": "Queen's Gambit Accepted: Linares Variation"
+  },
+  "3100": {
+   "name": "Queen's Gambit Accepted: Godes Variation",
+   "into": 3141,
+   "into_name": "Queen's Gambit Accepted: Classical, Flohr Variation"
+  },
+  "3101": {
+   "name": "Queen's Gambit Accepted: Gunsberg Defense",
+   "into": 3141,
+   "into_name": "Queen's Gambit Accepted: Classical, Flohr Variation"
+  },
+  "3104": {
+   "name": "Queen's Gambit Accepted: Slav Gambit",
+   "into": 3141,
+   "into_name": "Queen's Gambit Accepted: Classical, Flohr Variation"
+  },
+  "3162": {
+   "name": "Queen's Gambit Declined: Janowski Variation",
+   "into": 3416,
+   "into_name": "Queen's Gambit Declined: Orthodox Defense, Classical Variation"
+  },
+  "3501": {
+   "name": "Catalan Opening: Hungarian Gambit",
+   "into": 3533,
+   "into_name": "Catalan Opening: Closed, Sokolsky Variation"
+  },
+  "3502": {
+   "name": "Indian Defense",
+   "into": 3539,
+   "into_name": "Indian Defense: Dzindzi-Indian Defense"
+  },
+  "3503": {
+   "name": "Indian Defense: Devin Gambit",
+   "into": 3539,
+   "into_name": "Indian Defense: Dzindzi-Indian Defense"
+  },
+  "3504": {
+   "name": "Indian Defense: Seirawan Attack",
+   "into": 3539,
+   "into_name": "Indian Defense: Dzindzi-Indian Defense"
+  },
+  "3744": {
+   "name": "Indian Defense: Anti-Grünfeld, Basman-Williams Attack",
+   "into": 3740,
+   "into_name": "Indian Defense: Anti-Grünfeld, Adorjan Gambit"
+  }
+ },
+ "online_positions_missing": [
+  "a2a3,a7a5,b2b4",
+  "a2a3,e7e5,b1c3",
+  "a2a3,e7e5,b1c3,g8f6",
+  "a2a4,b7b5,a4b5",
+  "a2a4,b7b6,d2d4,d7d5,b1c3",
+  "a2a4,e7e5,a1a3",
+  "a2a4,e7e5,h2h4",
+  "b1a3,e7e5,a3c4,b8c6,e2e4",
+  "b1a3,g7g6,g2g4",
+  "b1c3,c7c5,a1b1",
+  "b1c3,c7c5,b2b4",
+  "b1c3,d7d5,d2d3,g8f6,g2g3",
+  "b1c3,d7d5,e2e3,e7e5,d2d4",
+  "b1c3,d7d5,e2e4,d5e4,d2d3",
+  "b1c3,d7d5,e2e4,d5e4,f1c4",
+  "b1c3,d7d5,e2e4,d5e4,f2f3",
+  "b1c3,d7d6,f2f4,e7e5,f4e5",
+  "b1c3,e7e5,e2e3,d7d5,d1h5",
+  "b1c3,e7e5,e2e3,d7d5,d1h5,b8c6",
+  "b1c3,e7e5,f2f4,e5f4,e2e4",
+  "b1c3,e7e5,g1f3,b8c6,d2d4",
+  "b1c3,e7e5,g1f3,b8c6,d2d4,e5d4,f3d4,g8f6,c1g5,f8b4,d4c6,b7c6",
+  "b1c3,f7f5,e2e4,f5e4,d2d3",
+  "b1c3,g7g6,h2h4",
+  "b1c3,g8f6,g2g4",
+  "b2b3,d7d5,c1a3",
+  "b2b3,e7e5,c1b2,b8c6,c2c4",
+  "b2b3,e7e5,c1b2,b8c6,e2e3",
+  "b2b3,e7e5,c1b2,b8c6,e2e3,g8f6,f1b5,f8d6,b1a3,c6a5,b5e2,a7a6,c2c4,e8h8,a3c2,f8e8",
+  "b2b3,e7e5,c1b2,b8c6,f2f4",
+  "b2b3,f7f5,c1b2,e7e6,e2e4",
+  "b2b3,f7f5,c1b2,e7e6,e2e4,g8f6",
+  "b2b3,g8f6,c1b2,g7g6,g2g4",
+  "b2b3,g8f6,c1b2,g7g6,g2g4,f8g7,g4g5",
+  "b2b4,d7d5,c1b2,c7c6,a2a4",
+  "b2b4,d7d5,c1b2,g8f6,g1f3",
+  "b2b4,d7d5,c1b2,g8f6,g1f3,c8f5,e2e3,e7e6,a2a3,b8d7",
+  "b2b4,d7d5,g1f3",
+  "b2b4,d7d5,g1f3,g8f6,c1b2,c8f5,e2e3,e7e6,a2a3,b8d7",
+  "b2b4,e7e5,a2a3",
+  "b2b4,e7e5,a2a3,d7d5,c1b2,f8d6,g1f3,d8e7,e2e3",
+  "b2b4,e7e5,c1b2,f7f6,b4b5",
+  "b2b4,e7e5,c1b2,f7f6,b4b5,d7d5,e2e3,c8e6,d2d4",
+  "b2b4,e7e5,c1b2,f7f6,e2e4",
+  "b2b4,e7e5,c1b2,f7f6,e2e4,f8b4,f1c4,g8e7",
+  "b2b4,g8f6,c1b2,g7g6,e2e4",
+  "c2c3",
+  "c2c3,g8f6,d2d4,g7g6,c1g5,f8g7,b1d2,d7d5,e2e3,e8h8,f1d3,c7c5",
+  "c2c4,c7c5,b2b4",
+  "c2c4,c7c5,g1f3,g8f6,b2b4",
+  "c2c4,d7d5,c4d5,d8d5,b1c3",
+  "c2c4,d7d5,c4d5,d8d5,b1c3,d5a5",
+  "c2c4,e7e5,b1c3,b8c6,g1f3",
+  "c2c4,e7e5,b1c3,d7d6,g1f3",
+  "c2c4,e7e5,b1c3,d7d6,g2g3",
+  "c2c4,e7e5,b1c3,g8f6,f2f4",
+  "c2c4,e7e5,g1f3",
+  "c2c4,e7e5,g1f3,e5e4,f3d4,b8c6,e2e3,g8f6,b1c3,f8b4,d1b3,c6d4",
+  "c2c4,f7f5,e2e4",
+  "c2c4,f7f5,e2e4,f5e4,d2d3,g8f6,b1c3,e7e5,d3e4",
+  "c2c4,f7f5,g1f3,d7d6,e2e4",
+  "c2c4,f7f5,g2g4",
+  "c2c4,g7g5,d2d4",
+  "c2c4,g7g5,d2d4,h7h6,b1c3,f8g7,e2e4",
+  "c2c4,g7g6,e2e4",
+  "c2c4,g8f6,b2b4",
+  "c2c4,g8f6,b2b4,g7g6",
+  "c2c4,g8f6,e2e4",
+  "c2c4,g8f6,g1f3,d7d5,c4d5",
+  "c2c4,g8f6,g1f3,d7d5,c4d5,f6d5,d2d4,g7g6,e2e4,d5b6,h2h3,f8g7,b1c3,e8h8,f1e2,b8c6,c1e3,f7f5",
+  "c2c4,g8f6,g1f3,g7g6,b2b4",
+  "d2d3,c7c5,b1c3,b8c6,g2g3",
+  "d2d3,e7e5,b1d2",
+  "d2d3,g7g6,g2g4",
+  "d2d4,b7b5,e2e4,c8b7",
+  "d2d4,b7b6,c2c4,c8b7,b1c3,e7e5",
+  "d2d4,b8a6",
+  "d2d4,b8a6,e2e4,c7c6,b1c3,a6c7,g1f3,g7g6,c1f4,f8g7",
+  "d2d4,b8c6,c2c4,e7e5,d4d5,c6d4",
+  "d2d4,b8c6,c2c4,e7e5,d4d5,c6e7",
+  "d2d4,b8c6,c2c4,e7e5,d4d5,c6e7,e2e4,e7g6,c1e3,f8b4",
+  "d2d4,b8c6,d4d5,c6b8",
+  "d2d4,b8c6,d4d5,c6b8,e2e4,d7d6,c2c4,g8f6,b1c3,g7g6",
+  "d2d4,c7c5,c2c4,c5d4,e2e3",
+  "d2d4,c7c5,d4c5,b7b6",
+  "d2d4,c7c5,d4c5,b8a6",
+  "d2d4,c7c5,d4c5,b8a6,e2e4,a6c5,b1c3,d7d6,c1e3,c5d7",
+  "d2d4,c7c5,d4d5,b8a6",
+  "d2d4,c7c5,d4d5,d7d6,b1c3,g7g6",
+  "d2d4,c7c5,d4d5,e7e5,e2e4,d7d6",
+  "d2d4,c7c5,d4d5,e7e5,e2e4,d7d6,b1c3,f8e7,g1f3,c8g4,h2h3,g4f3,d1f3,e7g5",
+  "d2d4,c7c5,d4d5,f7f5",
+  "d2d4,c7c5,d4d5,f7f5,b1c3,g8f6,c1g5,d8b6,a1b1,h7h6",
+  "d2d4,c7c5,d4d5,g8f6,b1c3,d8a5",
+  "d2d4,c7c5,d4d5,g8f6,b1c3,d8a5,c1d2,b7b5,e2e4,b5b4",
+  "d2d4,c7c5,g1f3,c5d4,b2b4,e7e5",
+  "d2d4,c7c6,c2c4",
+  "d2d4,c7c6,g1f3,g8f6,c2c4,b7b5",
+  "d2d4,c7c6,g1f3,g8f6,c2c4,b7b5,c4b5,c6b5,e2e3,a7a6",
+  "d2d4,d7d5,b1c3",
+  "d2d4,d7d5,b1c3,e7e6,c1f4",
+  "d2d4,d7d5,b1c3,g8f6,c1f4",
+  "d2d4,d7d5,c1f4,c7c5,d4c5",
+  "d2d4,d7d5,c1f4,c7c5,d4c5,b8c6,g1f3",
+  "d2d4,d7d5,c1f4,c7c5,e2e4",
+  "d2d4,d7d5,c1f4,c7c5,e2e4,d5e4,d4d5,g8f6,b1c3,a7a6",
+  "d2d4,d7d5,c1g5",
+  "d2d4,d7d5,c1g5,h7h6,g5h4,c7c6,e2e3,d8b6,d1c1,e7e5,g1f3,e5e4,f3d2,g8e7",
+  "d2d4,d7d5,c2c4,c7c5,d4c5",
+  "d2d4,d7d5,c2c4,c7c5,d4c5,d5d4,g1f3,b8c6,e2e3",
+  "d2d4,d7d5,c2c4,c8f5,d1b3",
+  "d2d4,d7d5,c2c4,c8f5,d1b3,e7e5,c4d5,e5d4,g1f3",
+  "d2d4,d7d5,c2c4,d5c4,d1a4",
+  "d2d4,d7d5,c2c4,g8f6,c4d5",
+  "d2d4,d7d5,c2c4,g8f6,c4d5,f6d5,e2e4,d5f6,b1c3",
+  "d2d4,d7d5,d1d3",
+  "d2d4,d7d5,e2e3,g8f6,f1d3",
+  "d2d4,d7d5,e2e3,g8f6,f1d3,c7c5,c2c3,b8c6,f2f4,c8g4",
+  "d2d4,d7d5,e2e4,d5e4,c1e3",
+  "d2d4,d7d5,e2e4,d5e4,f1c4",
+  "d2d4,d7d5,e2e4,d5e4,f2f3",
+  "d2d4,d7d5,f2f4",
+  "d2d4,d7d5,f2f4,g8f6,g1f3,c8f5",
+  "d2d4,d7d5,g1f3,e7e6,c1f4",
+  "d2d4,d7d5,g1f3,g8f6,c2c4",
+  "d2d4,d7d5,g2g4",
+  "d2d4,d7d6",
+  "d2d4,d7d6,c2c4,e7e5,d4e5,b8c6",
+  "d2d4,d7d6,c2c4,e7e5,d4e5,c8e6",
+  "d2d4,d7d6,g1f3",
+  "d2d4,d7d6,g1f3,c8g4",
+  "d2d4,d7d6,g1f3,c8g4,c2c4,b8d7,b1c3,e7e5,g2g3,g4f3,e2f3,e5d4",
+  "d2d4,e7e5,d4d5,f8c5,e2e4,d8h4",
+  "d2d4,e7e5,d4e5,b8c6,g1f3,f7f6",
+  "d2d4,e7e5,d4e5,b8c6,g1f3,f8c5",
+  "d2d4,e7e5,d4e5,b8c6,g1f3,g8e7",
+  "d2d4,e7e5,d4e5,d7d6",
+  "d2d4,e7e5,d4e5,d7d6,g1f3,c8g4",
+  "d2d4,e7e5,d4e5,d8h4",
+  "d2d4,e7e5,d4e5,f7f6",
+  "d2d4,e7e5,g1f3,e5e4",
+  "d2d4,e7e6,c2c4,b7b6,b1c3",
+  "d2d4,e7e6,c2c4,e6e5",
+  "d2d4,e7e6,c2c4,f8b4",
+  "d2d4,e7e6,c2c4,f8b4,c1d2,a7a5,g1f3,d7d6,g2g3,b8c6,f1g2,e6e5,d4d5,b4d2,d1d2",
+  "d2d4,e7e6,e2e4,d7d6",
+  "d2d4,e7e6,e2e4,d7d6,b1c3,a7a6",
+  "d2d4,f7f5,b1c3",
+  "d2d4,f7f5,b1c3,d7d5",
+  "d2d4,f7f5,b1c3,g8f6",
+  "d2d4,f7f5,c1f4,e7e6",
+  "d2d4,f7f5,c1f4,e7e6,e2e3,g8f6,g1f3,b7b6,f1e2,c8b7,e1h1,f8e7",
+  "d2d4,f7f5,c2c4,g7g6,b1c3,g8h6",
+  "d2d4,f7f5,d1d3,d7d5",
+  "d2d4,f7f5,d1d3,d7d5,g2g4,f5g4,h2h3,g4g3,f2g3",
+  "d2d4,f7f5,d1d3,d7d6",
+  "d2d4,f7f5,d1d3,d7d6,g2g4",
+  "d2d4,f7f5,d1d3,e7e6",
+  "d2d4,f7f5,d1d3,e7e6,g2g4,d7d5,g4f5",
+  "d2d4,f7f5,d1d3,g7g6",
+  "d2d4,f7f5,g1f3,e7e5",
+  "d2d4,f7f5,g1f3,g8f6",
+  "d2d4,f7f5,g2g4,e7e5",
+  "d2d4,f7f5,h2h3,g8f6",
+  "d2d4,f7f5,h2h3,g8f6,g2g4,d7d5,g4g5,f6e4,g1f3",
+  "d2d4,g7g5",
+  "d2d4,g7g6,c2c4,f8g7,e2e4,e7e5",
+  "d2d4,g7g6,c2c4,f8g7,e2e4,e7e5,d4e5",
+  "d2d4,g7g6,g1f3,f8g7,b1c3",
+  "d2d4,g7g6,h2h4,g8f6",
+  "d2d4,g7g6,h2h4,g8f6,b1c3,d7d5,c1g5",
+  "d2d4,g8f6,b1c3,c7c5",
+  "d2d4,g8f6,b1c3,d7d5,d1d3",
+  "d2d4,g8f6,b1c3,d7d5,d1d3,g7g6",
+  "d2d4,g8f6,b1c3,d7d5,e2e4",
+  "d2d4,g8f6,b1c3,d7d5,e2e4,d5e4,f2f3,e4f3,g1f3,g7g6,f1c4,f8g7,e1h1",
+  "d2d4,g8f6,b1c3,e7e5",
+  "d2d4,g8f6,b1d2,e7e5",
+  "d2d4,g8f6,b2b3",
+  "d2d4,g8f6,b2b3,g7g6",
+  "d2d4,g8f6,c1g5,e7e6,e2e4",
+  "d2d4,g8f6,c1g5,f6e4,g5f4",
+  "d2d4,g8f6,c2c4,b7b5",
+  "d2d4,g8f6,c2c4,b7b6",
+  "d2d4,g8f6,c2c4,c7c5,d4c5,e7e6",
+  "d2d4,g8f6,c2c4,c7c5,d4c5,e7e6,g1f3,f8c5,e2e3,e8h8,a2a3",
+  "d2d4,g8f6,c2c4,c7c5,d4d5,d7d6",
+  "d2d4,g8f6,c2c4,c7c5,d4d5,f6e4",
+  "d2d4,g8f6,c2c4,c7c5,d4d5,f6e4,d1c2,d8a5,b1d2,e4d6",
+  "d2d4,g8f6,c2c4,c7c6",
+  "d2d4,g8f6,c2c4,d7d6,b1c3,c7c6",
+  "d2d4,g8f6,c2c4,d7d6,g1f3,c7c6",
+  "d2d4,g8f6,c2c4,d7d6,g1f3,c8g4",
+  "d2d4,g8f6,c2c4,d7d6,g1f3,c8g4,b1c3,b8d7,e2e4,e7e5,f1e2,f8e7,e1h1",
+  "d2d4,g8f6,c2c4,e7e6,g1f3,a7a6",
+  "d2d4,g8f6,c2c4,e7e6,g1f3,f6e4",
+  "d2d4,g8f6,c2c4,e7e6,g1f3,f6e4,g2g3,f8b4,b1d2,b7b6",
+  "d2d4,g8f6,c2c4,g7g5",
+  "d2d4,g8f6,c2c4,g7g6,d1c2",
+  "d2d4,g8f6,c2c4,g7g6,d4d5,b7b5",
+  "d2d4,g8f6,c2c4,g7g6,d4d5,b7b5,c4b5,a7a6,b5a6,c7c6",
+  "d2d4,g8f6,c2c4,g7g6,f2f3,d7d5",
+  "d2d4,g8f6,c2c4,g7g6,f2f3,e7e5",
+  "d2d4,g8f6,c2c4,g7g6,f2f3,e7e5,d4e5,f6h5,g1h3,b8c6",
+  "d2d4,g8f6,c2c4,g7g6,g1f3,d7d5",
+  "d2d4,g8f6,c2c4,g7g6,g1f3,d7d5,c4d5,f6d5,e2e4,d5b6,h2h3,f8g7,b1c3,e8h8,f1e2,b8c6,c1e3,f7f5",
+  "d2d4,g8f6,f2f3",
+  "d2d4,g8f6,f2f3,d7d5",
+  "d2d4,g8f6,f2f3,d7d5,b1c3",
+  "d2d4,g8f6,f2f3,d7d5,b1c3,c7c5,e2e4,c5d4",
+  "d2d4,g8f6,f2f3,d7d5,e2e4,d5e4,b1c3,e4f3,g1f3,g7g6,f1c4,f8g7,e1h1",
+  "d2d4,g8f6,f2f4",
+  "d2d4,g8f6,f2f4,d7d5,g1f3,c8f5",
+  "d2d4,g8f6,g1f3,a7a6",
+  "d2d4,g8f6,g1f3,a7a6,c1g5,e7e6,b1d2",
+  "d2d4,g8f6,g1f3,b7b5",
+  "d2d4,g8f6,g1f3,b7b5,c1g5,c8b7,b1d2,a7a6,c2c3,e7e6",
+  "d2d4,g8f6,g1f3,b7b6,c2c3,e7e5",
+  "d2d4,g8f6,g1f3,c7c5,d4d5,b7b5",
+  "d2d4,g8f6,g1f3,c7c5,d4d5,c5c4",
+  "d2d4,g8f6,g1f3,c7c5,d4d5,c5c4,e2e4,f6e4,f1c4,b7b5",
+  "d2d4,g8f6,g1f3,c7c6",
+  "d2d4,g8f6,g1f3,d7d6",
+  "d2d4,g8f6,g1f3,e7e6",
+  "d2d4,g8f6,g1f3,e7e6,e2e3",
+  "d2d4,g8f6,g1f3,f6e4",
+  "d2d4,g8f6,g1f3,f6e4,g2g3",
+  "d2d4,g8f6,g1f3,g7g6",
+  "d2d4,g8f6,g2g4,e7e5",
+  "e2e3,e7e5,f1c4,b7b5,c4b3",
+  "e2e4,a7a5,d2d4,b8c6",
+  "e2e4,a7a6,d2d4,e7e5",
+  "e2e4,b7b6,d2d4,c7c5,d4c5,b8c6",
+  "e2e4,b7b6,d2d4,c8a6",
+  "e2e4,b7b6,d2d4,c8b7,f2f3,e7e5",
+  "e2e4,b8a6",
+  "e2e4,b8a6,d2d4,c7c6,b1c3,a6c7,g1f3,g7g6,c1f4,f8g7",
+  "e2e4,b8c6,b1c3,e7e6",
+  "e2e4,b8c6,b1c3,e7e6,d2d4,f8b4,g1f3,d7d6,f1b5",
+  "e2e4,b8c6,b1c3,g7g6",
+  "e2e4,b8c6,b1c3,g7g6,d2d4,f8g7,c1e3,d7d5,e4d5,c6b4",
+  "e2e4,b8c6,b1c3,g8f6,d2d4,e7e5",
+  "e2e4,b8c6,b1c3,g8f6,d2d4,e7e5,d4e5",
+  "e2e4,b8c6,d2d4,a7a6",
+  "e2e4,b8c6,d2d4,d7d5,b1c3,a7a6",
+  "e2e4,b8c6,d2d4,d7d5,b1c3,a7a6,e4d5,c6b4,a2a3",
+  "e2e4,b8c6,d2d4,d7d5,b1c3,e7e5",
+  "e2e4,b8c6,d2d4,d7d5,b1c3,e7e5,d4e5,d5d4,c3d5,g8e7",
+  "e2e4,b8c6,d2d4,d7d5,b1c3,g7g6",
+  "e2e4,b8c6,d2d4,d7d5,b1c3,g8f6",
+  "e2e4,b8c6,d2d4,d7d5,b1c3,g8f6,e4e5,f6d7,c3d5,d7b8",
+  "e2e4,b8c6,d2d4,d7d5,e4d5,c6b4",
+  "e2e4,b8c6,d2d4,d7d6",
+  "e2e4,b8c6,d2d4,e7e5,d4e5,d7d6",
+  "e2e4,b8c6,d2d4,e7e5,d4e5,d8h4",
+  "e2e4,b8c6,d2d4,e7e5,d4e5,f7f6",
+  "e2e4,b8c6,d2d4,e7e5,d4e5,f8c5",
+  "e2e4,b8c6,d2d4,f7f6",
+  "e2e4,b8c6,g1f3,d7d6",
+  "e2e4,b8c6,g1f3,e7e6",
+  "e2e4,b8c6,g1f3,e7e6,d2d4,d7d5,e4e5,f7f6,f1b5,c8d7",
+  "e2e4,b8c6,g1f3,f7f5",
+  "e2e4,b8c6,g1f3,f7f5,e4f5,d7d5,d2d4,c8f5,f1b5,e7e6",
+  "e2e4,c7c5,b1c3,e7e6,g2g3,d7d5",
+  "e2e4,c7c5,b1c3,e7e6,g2g3,d7d5,e4d5,e6d5,f1g2,g8f6,d2d3,d5d4,c3e4,f6e4,g2e4,b8d7",
+  "e2e4,c7c5,b2b3,b7b6",
+  "e2e4,c7c5,b2b3,b7b6,c1b2,c8b7,b1c3,e7e6,g1f3,b8c6,d2d4,c5d4,f3d4,g8f6",
+  "e2e4,c7c5,b2b3,d7d5",
+  "e2e4,c7c5,b2b3,d7d5,e4d5,d8d5,b1c3,d5d8,c1b2",
+  "e2e4,c7c5,b2b4,c5b4,a2a3,b4a3",
+  "e2e4,c7c5,b2b4,c5b4,a2a3,b4a3,b1a3,d7d6,d2d4,g8f6",
+  "e2e4,c7c5,c2c3,d7d5,e4d5,g8f6",
+  "e2e4,c7c5,c2c3,d7d5,e4d5,g8f6,d2d4,f6d5,g1f3,c5d4,c3d4",
+  "e2e4,c7c5,d2d4,c5d4,c2c3,d7d5",
+  "e2e4,c7c5,d2d4,c5d4,c2c3,d8a5",
+  "e2e4,c7c5,d2d4,c5d4,c2c3,d8a5,g1f3,b8c6,b2b4,a5c7",
+  "e2e4,c7c5,d2d4,c5d4,c2c3,e7e5",
+  "e2e4,c7c5,d2d4,c5d4,c2c3,e7e5,c3d4,e5d4,g1f3,b8c6,f3d4,g8f6,b1c3",
+  "e2e4,c7c5,d2d4,c5d4,c2c3,g8f6",
+  "e2e4,c7c5,f2f4",
+  "e2e4,c7c5,f2f4,d7d5,e4d5,g8f6",
+  "e2e4,c7c5,f2f4,d7d5,g1f3",
+  "e2e4,c7c5,f2f4,d7d5,g1f3,d5e4,f3g5,g8f6,f1c4",
+  "e2e4,c7c5,g1f3,a7a6,c2c3,b7b5",
+  "e2e4,c7c5,g1f3,a7a6,c2c3,d7d6",
+  "e2e4,c7c5,g1f3,a7a6,c2c3,d7d6,d2d4,d8c7,f1d3,g7g6",
+  "e2e4,c7c5,g1f3,a7a6,c2c3,g8f6",
+  "e2e4,c7c5,g1f3,a7a6,c2c3,g8f6,e4e5,f6d5,d2d4,c5d4,c3d4",
+  "e2e4,c7c5,g1f3,a7a6,c2c4,d7d6",
+  "e2e4,c7c5,g1f3,a7a6,c2c4,e7e6",
+  "e2e4,c7c5,g1f3,a7a6,c2c4,e7e6,b1c3,d8c7,f1e2,b7b6,e1h1",
+  "e2e4,c7c5,g1f3,b7b5",
+  "e2e4,c7c5,g1f3,b7b6",
+  "e2e4,c7c5,g1f3,b7b6,d2d4,c5d4,f3d4,c8b7,b1c3,a7a6,c1e3,e7e6,d1d2",
+  "e2e4,c7c5,g1f3,b8c6,d2d4,e7e6",
+  "e2e4,c7c5,g1f3,b8c6,f1b5,c6b8",
+  "e2e4,c7c5,g1f3,d7d6,g2g3,b7b5",
+  "e2e4,c7c5,g1f3,d8a5",
+  "e2e4,c7c5,g1f3,d8a5,b1c3,g7g6,d2d4",
+  "e2e4,c7c5,g1f3,d8c7",
+  "e2e4,c7c5,g1f3,e7e5",
+  "e2e4,c7c5,g1f3,e7e6,d2d4,a7a6",
+  "e2e4,c7c5,g1f3,e7e6,d2d4,d7d5",
+  "e2e4,c7c5,g1f3,e7e6,d2d4,d7d5,e4d5,e6d5,f1b5,b8c6",
+  "e2e4,c7c5,g1f3,f7f5,e4f5,g8h6",
+  "e2e4,c7c5,g1f3,g7g6,c2c4,f8h6",
+  "e2e4,c7c5,g1f3,g7g6,d2d4,f7f5",
+  "e2e4,c7c5,g1f3,h7h6",
+  "e2e4,c7c5,g1f3,h7h6,d2d4",
+  "e2e4,c7c6,b2b4,d7d5",
+  "e2e4,c7c6,b2b4,e7e5",
+  "e2e4,c7c6,c2c4,e7e5",
+  "e2e4,c7c6,d2d4,b8a6,b1c3,a6c7",
+  "e2e4,c7c6,d2d4,b8a6,b1c3,a6c7,g1f3,g7g6,c1f4,f8g7",
+  "e2e4,c7c6,d2d4,d7d5,b1c3,b7b5",
+  "e2e4,c7c6,d2d4,d7d5,b1c3,b7b5,a2a3,d5e4,c3e4,g8f6",
+  "e2e4,c7c6,d2d4,d7d5,b1c3,g7g6",
+  "e2e4,c7c6,d2d4,d7d5,b1c3,g8f6",
+  "e2e4,c7c6,d2d4,d7d5,b1d2,d8b6",
+  "e2e4,c7c6,d2d4,d7d5,b1d2,d8b6,c2c3,d5e4,d2e4,c8f5",
+  "e2e4,c7c6,d2d4,d7d5,e4e5,c6c5",
+  "e2e4,c7c6,d2d4,d7d5,e4e5,c6c5,d4c5,e7e6,a2a3,f8c5,b2b4,c5e7,g1f3,a7a5,b4b5,b8d7,c2c4",
+  "e2e4,c7c6,d2d4,f7f5",
+  "e2e4,c7c6,d2d4,g8f6",
+  "e2e4,c7c6,d2d4,g8f6,e4e5",
+  "e2e4,d7d5,b1c3,d5e4,c3e4",
+  "e2e4,d7d5,b1c3,d5e4,c3e4,b8d7,f1c4,e7e6,g1f3",
+  "e2e4,d7d5,e4d5,c7c6,d5c6,b8c6",
+  "e2e4,d7d5,e4d5,c7c6,d5c6,b8c6,g1f3,e7e5,f1b5",
+  "e2e4,d7d5,e4d5,c7c6,d5c6,e7e5",
+  "e2e4,d7d5,e4d5,e7e5,d5e6,c8e6",
+  "e2e4,d7d5,e4d5,g8f6,c2c4,c7c6",
+  "e2e4,d7d5,e4d5,g8f6,c2c4,e7e6",
+  "e2e4,d7d5,e4d5,g8f6,c2c4,e7e6,d5e6,c8e6,g1f3,b8c6,f1e2,f8c5,e1h1,d8d7",
+  "e2e4,d7d6,d2d4",
+  "e2e4,d7d6,d2d4,b8d7",
+  "e2e4,d7d6,d2d4,b8d7,g1f3,e7e5,f1c4,c7c6,e1h1,f8e7,d4e5,d6e5,f3g5,e7g5,d1h5,d8e7,h5g5,e7g5",
+  "e2e4,d7d6,d2d4,f7f5",
+  "e2e4,d7d6,d2d4,f7f5,e4f5,c8f5,f1d3,d8d7,g1f3,b8c6",
+  "e2e4,d7d6,d2d4,g8f6,b1c3,c7c6",
+  "e2e4,d7d6,f2f4,d6d5,e4d5,g8f6",
+  "e2e4,d7d6,f2f4,d6d5,e4d5,g8f6,d2d4",
+  "e2e4,e7e5,a2a3",
+  "e2e4,e7e5,a2a3,g8f6,b1c3,b8c6,g1f3,d7d5,f1b5,f6e4,d1e2,d8d6,c3e4,d5e4,e2e4,c8d7,d2d4",
+  "e2e4,e7e5,b1c3,b8c6,d2d4",
+  "e2e4,e7e5,b1c3,d7d6,f2f4",
+  "e2e4,e7e5,b1c3,d7d6,f2f4,e5f4,f1c4,d8h4,e1f1",
+  "e2e4,e7e5,b1c3,f8b4,d1g4",
+  "e2e4,e7e5,b1c3,f8c5,c3a4",
+  "e2e4,e7e5,b1c3,f8c5,c3a4,c5f2,e1f2,d8h4,f2e3",
+  "e2e4,e7e5,b1c3,f8c5,d1g4",
+  "e2e4,e7e5,b1c3,g8f6,a2a3",
+  "e2e4,e7e5,b1c3,g8f6,a2a3,b8c6,g1f3,d7d5,f1b5,f6e4,d1e2,d8d6,c3e4,d5e4,e2e4,c8d7,d2d4",
+  "e2e4,e7e5,b2b3",
+  "e2e4,e7e5,c2c3,d7d5,d1h5",
+  "e2e4,e7e5,c2c4",
+  "e2e4,e7e5,c2c4,b8c6,b1c3,f8c5,g1f3,d7d6,d2d3",
+  "e2e4,e7e5,d1f3",
+  "e2e4,e7e5,d1f3,b8c6,f1c4,g8f6,g1e2,d7d6",
+  "e2e4,e7e5,d1g4,g8f6,g4f5",
+  "e2e4,e7e5,d2d3,g8f6,f2f4",
+  "e2e4,e7e5,d2d3,g8f6,f2f4,b8c6,g1f3,d7d5",
+  "e2e4,e7e5,d2d4,d7d6,d4e5",
+  "e2e4,e7e5,d2d4,d7d6,d4e5,d6e5,d1d8,e8d8,f1c4,f7f6,c1e3",
+  "e2e4,e7e5,d2d4,e5d4,f1c4",
+  "e2e4,e7e5,d2d4,e5d4,f1d3",
+  "e2e4,e7e5,e1e2",
+  "e2e4,e7e5,f1b5,f8c5,b2b4",
+  "e2e4,e7e5,f1b5,g8f6,d2d4",
+  "e2e4,e7e5,f1c4,b7b5,c4b5",
+  "e2e4,e7e5,f1c4,f7f5,d2d3",
+  "e2e4,e7e5,f1c4,f8c5,d2d4",
+  "e2e4,e7e5,f1c4,f8c5,f2f4",
+  "e2e4,e7e5,f1c4,g8f6,f2f4",
+  "e2e4,e7e5,f1d3",
+  "e2e4,e7e5,f2f3,g8f6,b1c3",
+  "e2e4,e7e5,f2f4,d7d5,b1c3",
+  "e2e4,e7e5,f2f4,d7d5,d2d4",
+  "e2e4,e7e5,f2f4,d7d5,g1f3",
+  "e2e4,e7e5,f2f4,d7d5,g1f3,e5f4,e4d5,g8f6,f1c4,f6d5,e1h1,c8e6,c4b3,f8e7",
+  "e2e4,e7e5,f2f4,d8h4,g2g3",
+  "e2e4,e7e5,f2f4,d8h4,g2g3,h4e7,f4e5,d7d6,e5d6",
+  "e2e4,e7e5,f2f4,e5f4,b1c3",
+  "e2e4,e7e5,f2f4,e5f4,b1c3,d8h4,e1e2,d7d5,c3d5",
+  "e2e4,e7e5,f2f4,e5f4,b2b3",
+  "e2e4,e7e5,f2f4,e5f4,d1e2",
+  "e2e4,e7e5,f2f4,e5f4,d1f3",
+  "e2e4,e7e5,f2f4,e5f4,d1f3,d7d5",
+  "e2e4,e7e5,f2f4,e5f4,d1g4",
+  "e2e4,e7e5,f2f4,e5f4,d1h5",
+  "e2e4,e7e5,f2f4,e5f4,d2d4",
+  "e2e4,e7e5,f2f4,e5f4,d2d4,d8h4,e1e2,d7d5",
+  "e2e4,e7e5,f2f4,e5f4,e1f2",
+  "e2e4,e7e5,f2f4,e5f4,f1b5",
+  "e2e4,e7e5,f2f4,e5f4,f1d3",
+  "e2e4,e7e5,f2f4,e5f4,g1e2",
+  "e2e4,e7e5,f2f4,e5f4,g1h3",
+  "e2e4,e7e5,f2f4,e5f4,g2g3",
+  "e2e4,e7e5,f2f4,e5f4,h2h4",
+  "e2e4,e7e5,f2f4,f7f6,f4e5",
+  "e2e4,e7e5,f2f4,f8c5,d1h5",
+  "e2e4,e7e5,f2f4,f8c5,d1h5,d7d6",
+  "e2e4,e7e5,g1e2",
+  "e2e4,e7e5,g1e2,g8f6,d2d4,f6e4",
+  "e2e4,e7e5,g1f3,b8c6,b2b4",
+  "e2e4,e7e5,g1f3,b8c6,c2c4",
+  "e2e4,e7e5,g1f3,b8c6,c2c4,f8c5,a2a3",
+  "e2e4,e7e5,g1f3,b8c6,f3e5",
+  "e2e4,e7e5,g1f3,b8c6,g2g3",
+  "e2e4,e7e5,g1f3,d7d5,e4d5,e5e4",
+  "e2e4,e7e5,g1f3,d7d5,e4d5,e5e4,d1e2,g8f6,d2d3,d8d5",
+  "e2e4,e7e5,g1f3,d7d5,e4d5,f8d6",
+  "e2e4,e7e5,g1f3,d7d5,e4d5,f8d6,d2d4,e5e4,f3e5,g8f6",
+  "e2e4,e7e5,g1f3,d7d6,d2d4,c8d7",
+  "e2e4,e7e5,g1f3,d7d6,f1c4,f7f5",
+  "e2e4,e7e5,g1f3,d8e7",
+  "e2e4,e7e5,g1f3,d8e7,b1c3,c7c6,d2d4,d7d6,a2a4,g8f6",
+  "e2e4,e7e5,g1f3,d8e7,f1c4",
+  "e2e4,e7e5,g1f3,d8e7,f1c4,d7d6,e1h1,c8g4,h2h3",
+  "e2e4,e7e5,g1f3,f7f5,f1c4,b7b5",
+  "e2e4,e7e5,g1f3,f7f5,f1c4,g8f6",
+  "e2e4,e7e5,g1f3,f7f5,f3e5,b8c6",
+  "e2e4,e7e5,g1f3,f7f5,f3e5,b8c6,e5c6,d7c6,b1c3",
+  "e2e4,e7e5,g1f3,f7f5,f3e5,d8e7",
+  "e2e4,e7e5,g1f3,f8c5,f3e5",
+  "e2e4,e7e5,g1f3,g8f6,d2d4,d7d5",
+  "e2e4,e7e5,g1f3,g8f6,d2d4,d7d5,e4d5,e5d4",
+  "e2e4,e7e6,b2b3,d7d5",
+  "e2e4,e7e6,b2b3,d7d5,c1b2,d5e4,b1c3,g8f6,d1e2,f8e7,c3e4,e8h8",
+  "e2e4,e7e6,b2b4,f8b4",
+  "e2e4,e7e6,d2d3,f7f5",
+  "e2e4,e7e6,d2d4,b7b5",
+  "e2e4,e7e6,d2d4,c7c5",
+  "e2e4,e7e6,d2d4,d7d5,b1c3,b8c6",
+  "e2e4,e7e6,d2d4,d7d5,b1c3,c7c5",
+  "e2e4,e7e6,d2d4,d7d5,b1c3,c7c5,e4d5",
+  "e2e4,e7e6,d2d4,d7d5,b1d2,a7a6",
+  "e2e4,e7e6,d2d4,d7d5,b1d2,f7f5",
+  "e2e4,e7e6,d2d4,d7d5,b1d2,f7f5,e4f5,e6f5,f1d3,g8f6",
+  "e2e4,e7e6,d2d4,d7d5,b1d2,f8e7",
+  "e2e4,e7e6,d2d4,d7d5,c2c4,d5e4",
+  "e2e4,e7e6,d2d4,d7d5,c2c4,d5e4,b1c3",
+  "e2e4,e7e6,d2d4,d7d5,e4e5,c8d7",
+  "e2e4,e7e6,d2d4,d7d5,e4e5,c8d7,g1f3,a7a6,c1g5,g8e7",
+  "e2e4,e7e6,d2d4,f7f5",
+  "e2e4,e7e6,d2d4,g8f6",
+  "e2e4,e7e6,d2d4,g8f6,e4e5,f6d5,c2c4,d5b6,b1c3",
+  "e2e4,e7e6,f2f4,d7d5,g1f3,d5e4",
+  "e2e4,e7e6,g1f3,f7f5",
+  "e2e4,f7f5",
+  "e2e4,f7f6",
+  "e2e4,f7f6,d2d4,b7b6,c2c4,c8b7",
+  "e2e4,f7f6,d2d4,e8f7",
+  "e2e4,g7g5,d2d4,e7e5",
+  "e2e4,g7g5,d2d4,f8g7",
+  "e2e4,g7g5,d2d4,f8g7,b1c3",
+  "e2e4,g7g5,d2d4,h7h6,h2h4,g5g4",
+  "e2e4,g7g6,d2d4,d7d6,b1c3,c7c6",
+  "e2e4,g7g6,d2d4,f7f5",
+  "e2e4,g7g6,d2d4,f8g7,b1c3,b7b6",
+  "e2e4,g7g6,d2d4,f8g7,b1c3,b7b6,c1e3,c8b7,d1d2,d7d6",
+  "e2e4,g7g6,d2d4,f8g7,b1c3,c7c5",
+  "e2e4,g7g6,d2d4,f8g7,b1c3,d7d5",
+  "e2e4,g7g6,d2d4,f8g7,b1c3,d7d5,e4d5,g8f6,f1c4,b8d7,g1f3,d7b6",
+  "e2e4,g7g6,d2d4,f8g7,f1c4,b7b5",
+  "e2e4,g7g6,d2d4,f8g7,g1f3,b7b6",
+  "e2e4,g7g6,d2d4,f8g7,g1f3,b7b6,c2c4",
+  "e2e4,g8f6,b1c3,d7d5,e4d5,c7c6",
+  "e2e4,g8f6,e4e5,f6d5,c2c4,d5f4",
+  "e2e4,g8f6,e4e5,f6d5,d2d4,b7b5",
+  "e2e4,g8f6,e4e5,f6e4,d2d4,e7e6",
+  "e2e4,g8f6,e4e5,f6e4,d2d4,f7f6",
+  "e2e4,g8f6,e4e5,f6g8,d2d4,f7f5",
+  "e2e4,g8f6,f1c4,f6e4",
+  "e2e4,g8f6,f1c4,f6e4,c4f7,e8f7,d1h5,f7g8,h5d5,e7e6",
+  "e2e4,g8h6,d2d4,g7g6,c2c4,f7f6",
+  "e2e4,h7h5,d2d4,g8f6",
+  "e2e4,h7h6,d2d4,e7e5",
+  "f2f3,e7e5,e1f2",
+  "f2f3,e7e5,e2e4,g8f6,f1c4",
+  "f2f3,e7e5,g2g4",
+  "f2f3,f7f5,e2e4,f5e4,b1c3",
+  "f2f4,d7d5,c2c4",
+  "f2f4,d7d5,g1f3,g8f6,e2e3",
+  "f2f4,d7d5,g2g4",
+  "f2f4,e7e5,b1c3",
+  "f2f4,f7f5,d2d4",
+  "f2f4,g8f6,c2c4",
+  "f2f4,g8f6,g1f3,g7g6,b2b4",
+  "f2f4,g8f6,g1f3,g7g6,b2b4,f8g7,c1b2,e8h8",
+  "f2f4,h7h6,g1f3",
+  "g1f3,b8a6,e2e4",
+  "g1f3,b8a6,e2e4,c7c5",
+  "g1f3,c7c5,d2d4,c5d4,e2e3",
+  "g1f3,d7d5,a2a4",
+  "g1f3,d7d5,b1c3",
+  "g1f3,d7d5,b1c3,g8f6,d2d4,c8f5,c1f4,e7e6,e2e3,f8d6",
+  "g1f3,d7d5,b2b3,c7c5,e2e4",
+  "g1f3,d7d5,b2b3,c7c5,e2e4,d5e4,f3g5",
+  "g1f3,d7d5,c2c4,d5c4,e2e3",
+  "g1f3,d7d5,c2c4,d5d4,b2b4",
+  "g1f3,d7d5,c2c4,d5d4,b2b4,c7c5,e2e3,g8f6,b4b5,d8c7,g2g3,e7e5",
+  "g1f3,d7d5,c2c4,d5d4,h1g1",
+  "g1f3,d7d5,d2d3",
+  "g1f3,d7d5,g2g3,c8g4,f1g2",
+  "g1f3,d7d5,h1g1",
+  "g1f3,d7d6,e2e4",
+  "g1f3,e7e5,f3e5,b8c6,e5c6",
+  "g1f3,f7f5,d2d3,g8f6,e2e4",
+  "g1f3,f7f5,d2d3,g8f6,e2e4,d7d6,e4f5,c8f5,d3d4,d8d7",
+  "g1f3,f7f5,e2e4",
+  "g1f3,f7f5,e2e4,f5e4,f3g5,g8f6,d2d3,e7e5,d3e4",
+  "g1f3,f7f6,e2e4,g8h6,d2d4",
+  "g1f3,g8f6,a2a4,g7g6,b2b4",
+  "g1f3,g8f6,b1c3",
+  "g1f3,g8f6,b1c3,d7d5,d2d4,c8f5,c1f4,e7e6,e2e3,f8d6",
+  "g1f3,g8f6,b2b3",
+  "g1f3,g8f6,b2b4,g7g6,c1b2",
+  "g1f3,g8f6,e2e3",
+  "g1f3,g8f6,e2e4",
+  "g1f3,g8f6,e2e4,f6e4",
+  "g1f3,g8f6,g2g3,g7g6,b2b4",
+  "g1f3,g8f6,g2g3,g7g6,b2b4,f8g7,c1b2,e8h8,f1g2,d7d6,e1h1,e7e5,d2d3",
+  "g1f3,g8h6,d2d4,g7g6",
+  "g2g3,d7d5,f1g2,e7e5,b2b4",
+  "g2g3,d7d5,g1f3",
+  "g2g3,e7e5,g1f3,e5e4,f3h4",
+  "g2g3,e7e5,g1f3,e5e4,f3h4,d7d5,d2d3,g8f6",
+  "g2g3,f7f5,e2e4,f5e4,d1h5",
+  "g2g3,h7h5",
+  "g2g3,h7h5,g1f3",
+  "g2g3,h7h5,g1f3,d7d6",
+  "g2g4,d7d5,f1g2,c7c6,g4g5",
+  "g2g4,d7d5,f1g2,c7c6,g4g5,e7e5",
+  "g2g4,d7d5,f1g2,h7h5,g4h5",
+  "g2g4,e7e5,f1g2,d7d5,c2c4",
+  "g2g4,e7e5,h2h3",
+  "g2g4,g7g5,f2f4",
+  "h2h3,d7d5,a2a3",
+  "h2h3,d7d5,a2a3,e7e5,c2c4,c7c6,c4d5",
+  "h2h3,e7e5,a2a3",
+  "h2h3,e7e5,a2a3,d7d5,c2c4,c7c6,c4d5",
+  "h2h3,h7h5,g2g4",
+  "h2h4,c7c5,b2b4",
+  "h2h4,d7d5,d2d4,c7c5,e2e4",
+  "h2h4,d7d5,h1h3",
+  "h2h4,e7e5,d2d4,e5d4,c2c3",
+  "h2h4,f7f5,e2e4,f5e4,d2d3"
+ ]
+}

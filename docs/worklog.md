@@ -2,6 +2,16 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Build a catalog source without the length filter (not adopted)
+
+At the owner's request, `backend.catalog_build --from-list` writes a source with all 3,865 lines of the Lichess opening list, grouped as before into 125 families; the filter had left 2,719 lines in 82. The rebuild rules are unchanged, and so are the app's catalog and `source_catalog.sqlite`.
+
+- **No candidate catalog yet:** the build needs online-games counts for the restored lines, and the Lichess explorer answers 401 without a personal token. 404 positions are missing to decide which lines are played enough and at least 144 more to grow lines. No count was guessed.
+- **Added:** the opening list from `825e9d8`, 1,811 master counts in `masters_unfiltered.json` (`masters.json` is untouched), and the sides of 22 restored families from the historical labels, which the owner has not confirmed.
+- **Settled so far:** [Catalog & Data](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23) says what happens to the restored lines and to existing ones without the missing counts. The typical master count at 3 own moves falls from 177 to 16.5.
+
+Checks: with the filter switched back on, the step reproduces `source_catalog.sqlite` and the build reproduces the app's catalog; `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 128 backend tests, 5 of them new). The formula check was skipped, because Node.js was not found. No page or figure was changed. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Split the database and catalog page in two
 
 At a project member's request, the page "The database and the catalog rebuild" is now two pages: [The database](topics/database/index.md) with its first seven chapters, at the new address `database.html`, and [The catalog](topics/catalog-data/index.md) with the other twenty, at the existing address `opening-catalog.html`.

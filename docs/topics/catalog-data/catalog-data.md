@@ -448,7 +448,7 @@ constraints are described under Storage operations and constraints.
 | Path | What it does |
 |---|---|
 | `backend/store.py` | The schema; `family_name` and `family_side` hold decisions 1 and 3; `link_parents` computes decision 7 for the oldest layouts and `link_new_line` for an added line; `LEARNABLE` and `is_learnable` hold decision 8; `Store._rebuild_catalog` and `Store._add_rebuild_columns` are decision 9; `add_line` returns the merged-into line for a stored route, else upserts on the family and its moves (decision 6) |
-| `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings and its inputs: the catalog before the rebuild (`source_catalog.sqlite`) and the master and online counts |
+| `backend/catalog_build.py`, `backend/catalog_rules.py`, `backend/catalog_data/` | The import tool, its settings and its inputs: the catalog before the rebuild (`source_catalog.sqlite`) and the master and online counts; `--from-list` writes a source from the whole opening list ([not adopted](#unfiltered-source-not-adopted-2026-12-23)) |
 | `backend/practice_controller.py`, `backend/ml_controller.py` | Refuse heading lines in Learning and in a new repertoire entry |
 | `backend/demo.py` | Picks the first learnable line for the terminal demo |
 | `backend/tempo_demo.sqlite` | Since 2026-12-08 the rebuilt catalog: 72 families, 1,962 lines (1,243 learnable), 450 routes, no practice data; since 2026-12-22 with the two extension columns; SHA-256 `a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836` (`5f24494e…` before them). Until then: upgraded by decision 9, 82 families (43 white, 39 black), 2,719 lines |
@@ -543,6 +543,9 @@ db.close()
 - The catalog rebuild was implemented on 2026-12-08 and changed decisions 6
   to 8; the [catalog rebuild proposal](../../open/catalog-rebuild.md) keeps
   its rules, results and the owner's decisions and lists nothing open.
+- Whether the app moves to a catalog built from the whole opening list, and the
+  sides of its 43 new families, wait for the owner; the build first needs online
+  counts ([unfiltered source](#unfiltered-source-not-adopted-2026-12-23)).
 
 ## Catalog and data overview sources
 
@@ -756,6 +759,98 @@ Line 996, Alekhine Defense: Modern Variation, Alekhine Gambit, is 1.e4 Nf6
 Black's 5 moves in a Black session, White's 5 in a White session and all 10
 in a Both session; the app plays the rest. It ends on Black's move, as every
 learnable line of a Black family does after CR4.
+
+## Unfiltered source, not adopted (2026-12-23)
+
+At the owner's request the import tool can now start from the whole Lichess
+opening list instead of the lines with at least four White moves:
+
+```
+python -m backend.catalog_build --from-list --out full_source.sqlite
+```
+
+The step reads `backend/catalog_data/lichess_openings.tsv` (the list of
+[provenance](provenance.md#source), restored from `825e9d8`), groups it by
+decisions 1 and 3 and writes a source for the unchanged rules. **The app and
+`source_catalog.sqlite` are unchanged, and no candidate catalog exists yet**:
+the build stops at the first missing online count.
+
+| Step | Today: lines; families | Whole list: lines; families |
+|---|---|---|
+| Opening list | 3,865; 140 | 3,865; 140 |
+| After the length filter | 2,719; 91 | no filter |
+| After the grouping | 2,719; 82 | 3,865; 125 |
+| Lines no longer line starts from | 1,889 | 2,531 |
+| After trim and merge (CR4 to CR8) | 1,406 | 1,812 |
+| After the rebuild | 1,962; 72 (1,243 learnable) | not built: online counts missing |
+
+**Identity.** A line's ID is its row in the list, which is how the existing
+lines got theirs, so the 1,146 restored lines take the unused IDs below 3866.
+Every existing line and family keeps its ID, name and side; the 43 new families
+get IDs 95 to 137 in name order. Three folded families are new to the grouping:
+Center Game Accepted, Danish Gambit Declined and Englund Gambit Declined.
+
+**Sides.** 21 of the new families are named "Defense" and are Black by decision
+1. The other 22 take the hand label of the historical classifier, listed as
+`RESTORED_FAMILY_SIDES` in `backend/catalog_rules.py`: 18 White, and Duras
+Gambit, Lasker Simul Special, Queen's Indian Accelerated and Slav Indian Black.
+No new family is labelled `both`. No game evidence points to the other side; it
+says `both` for East Indian Defense, Horwitz Defense, King's Knight Opening,
+Lasker Simul Special, Wade Defense and Yusupov-Rubinstein System. Only Accepted
+and Declined families are folded, so near names such as Queen's Indian
+Accelerated and Queen's Indian Defense stay apart. The owner has not confirmed
+these sides.
+
+**What is missing.** The explorer's masters database answered without a token;
+its online database answered 401. The 1,811 missing master counts were fetched
+on 2026-12-23 into `backend/catalog_data/masters_unfiltered.json`, which also
+holds the 2,882 of `masters.json` unchanged. They are kept apart because five
+headings of today's catalog would otherwise gain a master count. Of the online
+counts, 404 are missing to apply CR12 and 144 more for the next step of lines
+that already grow; the walks past those need more, not known before.
+With a personal Lichess token, on a copy of `online.json`:
+
+```
+python -m backend.catalog_build --source full_source.sqlite --masters backend/catalog_data/masters_unfiltered.json --online online_copy.json --fetch --out candidate.sqlite
+```
+
+**What is settled without them.**
+[`settled.py`](evidence/unfiltered-source/settled.py) runs the build's own steps
+and stops each line at the first missing count
+([`settled.json`](evidence/unfiltered-source/settled.json)).
+
+| The 1,146 restored lines | Lines |
+|---|---:|
+| Start a longer line of their family: can only become headings | 504 |
+| Merged by trim and merge, 201 of them into an existing line | 236 |
+| Played enough, final moves known; 6 end on a line learnable today and merge | 73 |
+| Played enough and grown to 5 or more own moves, end not known | 91 |
+| Played enough by master games, may not reach 5 own moves | 154 |
+| No master game: played enough or not depends on online games | 88 |
+
+- **CR12's bar moves for short lines.** The typical master count at 3 own moves
+  falls from 177 to 16.5, because 239 restored lines join the 35 there; 5% of it
+  is under one game, so any master game passes. From 4 own moves up both typical
+  counts are unchanged, since no restored line has more than 3 own moves.
+- **Existing lines.** 1,398 of the 1,406 keep their CR12 outcome. Eight with 3
+  own moves wait for the new typical online count: 590, 1111 and 1209, dropped
+  today, may pass; 596, 970, 1141, 1198 and 1612, extended today, may grow
+  differently. Line 451 is learnable today and lies on the grown line 429, so it
+  would merge into it.
+- **Headings.** With today's learnable lines and only the 504 restored lines
+  added, the tree keeps 719 headings, and 166 of the 362 generated names become
+  names from the list.
+- **Families.** At least one restored line grows to 5 own moves in 19 of the 43
+  new families, and in Hungarian Opening and Nimzo-Larsen Attack, which the
+  rebuild drops today.
+
+**Checks.** With the old filter switched back on, the step gives exactly the
+lines, families and parents of `source_catalog.sqlite`, and the build then gives
+the three catalog tables of `backend/tempo_demo.sqlite`. The app database
+before the filter (`4ef8d43:demo/tempo_demo.sqlite`, 3,865 lines), upgraded by
+`Store`, gives the same lines, IDs, family names and sides as the new step.
+These are counts over catalog data at base commit `3f44a63`, Python environment
+with chess 1.11.2.
 
 ## Catalog shape and figures (2026-11-25)
 

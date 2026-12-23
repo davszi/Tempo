@@ -334,6 +334,8 @@ Rebuild the catalog from the catalog before the rebuild, `backend/catalog_data/s
 python -m backend.catalog_build --out new_catalog.sqlite
 ```
 
+`--from-list` writes a source with every line of the Lichess opening list instead of building; the app does not use it ([unfiltered source](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
+
 ### Frontend development
 
 Use Node.js 22.12 or later in the Node 22 line (or another Vite-supported release). From the repository root:

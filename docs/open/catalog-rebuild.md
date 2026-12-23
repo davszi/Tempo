@@ -936,6 +936,13 @@ details:
 
 ## 8. Open questions
 
+- On 2026-12-23 the owner asked for the rebuild without the original length
+  filter: "I want to eliminate the original length filter and apply the
+  grouping that is curerntly applied and then the rebuild". This would replace
+  the source decision of 2026-12-07 ("we keep the current opening database").
+  The source step is built and the rules are unchanged; the build waits for
+  online counts, and adopting its result is the owner's later decision
+  ([unfiltered source](../topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
 - Section 4 and the drawn trees are from the masters-only CR12. The mixed
   rule's whole-catalog effect (1,226 learnable lines, median 6 own moves)
   is in the [analysis](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#attempt-5-dropping-lines-that-cannot-reach-5-own-moves-2026-12-08),

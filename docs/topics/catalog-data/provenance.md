@@ -152,3 +152,9 @@ owns those decisions and their rationale.
 ## Provenance boundary after consolidation
 
 This file is supporting historical evidence for [Catalog and data](catalog-data.md), not an independent current topic. The earlier schema linked a Hugging Face dataset, but the retained import evidence above identifies the GitHub TSV files and their dated hash. No current importer was found in this checkout; upstream freshness and a reproducible present-day rebuild were not verified.
+
+Since 2026-12-23 the list is back in the tree as
+`backend/catalog_data/lichess_openings.tsv`, with the hash above, and
+`backend.catalog_build --from-list` groups it, with or without the length filter
+([unfiltered source](catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
+Upstream freshness is still not verified.

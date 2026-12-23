@@ -43,6 +43,20 @@ JOKE_NAMES = frozenset({
     "Queen Pteranodon", "Benoni Quetzalcoatlus", "Raptor Variation",
 })
 
+# Sides of the families whose every line the length filter had removed, for a source made with --from-list:
+# the hand labels of the historical classifier (docs/topics/catalog-data/provenance.md, "Side of a family").
+# A family named "Defense" is Black by catalog decision 1 and needs no entry.
+RESTORED_FAMILY_SIDES = {
+    "Amazon Attack": "white", "Anderssen's Opening": "white", "Basque Opening": "white",
+    "Bongcloud Attack": "white", "Canard Opening": "white", "Clemenz Opening": "white",
+    "Creepy Crawly Formation": "white", "English Orangutan": "white", "Global Opening": "white",
+    "Irish Gambit": "white", "King's Knight Opening": "white", "Mieses Opening": "white",
+    "Paleface Attack": "white", "Portuguese Opening": "white", "Rapport-Jobava System": "white",
+    "Saragossa Opening": "white", "Valencia Opening": "white", "Yusupov-Rubinstein System": "white",
+    "Duras Gambit": "black", "Lasker Simul Special": "black", "Queen's Indian Accelerated": "black",
+    "Slav Indian": "black",
+}
+
 # The Lichess opening explorer, for refreshing the counts files.
 MASTERS_URL = "https://explorer.lichess.ovh/masters?topGames=0&moves=5&play="
 ONLINE_URL = ("https://explorer.lichess.ovh/lichess?variant=standard"
