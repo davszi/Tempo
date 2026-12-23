@@ -764,8 +764,9 @@ learnable line of a Black family does after CR4.
 
 At the owner's request the import tool was run on the whole Lichess opening
 list instead of the lines with at least four White moves, with the grouping and
-the rebuild rules unchanged. **The result is a candidate. The app and
-`source_catalog.sqlite` are unchanged; switching is the owner's decision.**
+the rebuild rules unchanged, and then without 37 lines the owner dropped by hand.
+**The result is a candidate. The app and `source_catalog.sqlite` are unchanged;
+switching is the owner's decision.**
 
 | Step | Today: lines; families | Whole list: lines; families |
 |---|---|---|
@@ -774,11 +775,12 @@ the rebuild rules unchanged. **The result is a candidate. The app and
 | After the grouping | 2,719; 82 | 3,865; 125 |
 | Lines no longer line starts from | 1,889 | 2,531 |
 | After trim and merge (CR4 to CR8) | 1,406 | 1,812 |
-| **After the rebuild** | **1,962; 72** | **2,311; 104** |
-| Learnable; headings | 1,243; 719 | 1,503; 808 |
-| Learnable in White and in Black families | 571; 672 | 695; 808 |
-| Extended lines (CR13) | 231 | 492 |
-| Stored routes (CR8) | 450 | 661 |
+| By the rules alone | 1,962; 72 (1,243 learnable) | 2,311; 104 (1,503 learnable) |
+| **After the owner's 37 drops** | **1,962; 72** | **2,262; 101** |
+| Learnable; headings | 1,243; 719 | 1,466; 796 |
+| Learnable in White and in Black families | 571; 672 | 668; 798 |
+| Extended lines (CR13) | 231 | 455 |
+| Stored routes (CR8) | 450 | 657 |
 
 **Rebuild it**, from the repository root; no token is needed:
 
@@ -788,10 +790,10 @@ python -m backend.catalog_build --source full_source.sqlite --masters backend/ca
 ```
 
 The file is not tracked. Two builds gave the same bytes, SHA-256
-`13bfdf041d4014e6c95bce3b7469b8e16dab00babe26a46d6d185ee6c42e0166` with Python
+`0225fbbfc4c910aa7cbd374ac51308181af132ffa8aebe8879158f31e7448b23` with Python
 3.14.0, SQLite 3.50.4 and chess 1.11.2; the bytes can differ with another
 SQLite, the SQL text (`iterdump` joined by newlines, SHA-256
-`a502ce330f1cba806559d379894f70437ff1884f8d8cc592caf6e90e76d820bf`) less so.
+`7213af8a06d249cd755e5a6eba71444243941ceec00c3ec105c1df01864bd08e`) less so.
 
 **Inputs.** The list is `backend/catalog_data/lichess_openings.tsv`
 ([provenance](provenance.md#source), restored from `825e9d8`). 2,642 master and
@@ -807,7 +809,7 @@ games then and 227,348,669 on 2026-12-23, 1.4% more.
 lines got theirs, so the 1,146 restored lines take the unused IDs below 3866.
 Every existing line and family keeps its ID, name and side; the 43 new families
 get IDs 95 to 137 in name order. Headings the build names itself are numbered
-from 3866 in every build: 233 of today's 362 numbers mean another position in
+from 3866 in every build: 228 of today's 362 numbers mean another position in
 the candidate, so an ID from 3866 up is no identity across builds.
 
 **Sides.** 21 of the new families are named "Defense" and are Black by decision
@@ -822,25 +824,49 @@ Danish Gambit Declined, Englund Gambit Declined), so near names such as Queen's
 Indian Accelerated and Queen's Indian Defense stay apart. The owner has not
 confirmed these sides.
 
+**Dropped by the owner (2026-12-23).** After reading the 262 new learnable lines
+that the rules give, the owner chose to drop those that no longer play the move
+they are named after: "Drop those 37". A line is one of them when CR4 cut its
+last stored move, the opponent's, CR13 grew it along another, and the same move
+does not come later. Zukertort Opening, Wade Defense, stored as 1.Nf3 d6 2.e4
+Bg4, had grown with 2…Nf6. Six more restored lines changed that move but play it
+later, and stay: 296, 545, 771, 1203, 2914 and 2952. It is a list, not a rule:
+today's 55 lines with a changed last move stay too, because the owner decided
+only about these. `OWNER_DROPPED_LINES` in `backend/catalog_rules.py` holds each
+ID with the name and stored moves the owner saw, and the build stops when a
+listed line differs. The drop comes after growth and before CR14, so a dropped
+line absorbs no other. Its effect on the rest of the candidate:
+
+- Hungarian Opening, Kangaroo Defense and Polish Defense lose their only
+  learnable line and leave: 104 families become 101.
+- 12 headings go, because fewer lines branch there: five named by the list (179,
+  540, 768, 1822, 1830) and seven generated. No row is added.
+- No other line changes its moves, name or learnability; 12 learnable lines and 8
+  headings hang under another position.
+- Lines 117, 510, 597 and 1825 had merged into 113, 507, 587 and 1836 at trim and
+  merge. They go with them, and their four routes too.
+- **Weakness:** the list names lines, so it has to be reviewed again when the
+  counts or the rules change how lines grow.
+
 **The comparison** is made by
 [`compare.py`](evidence/unfiltered-source/compare.py) from tracked files and
 kept, line by line, in [`comparison.json`](evidence/unfiltered-source/comparison.json).
 
 | Fate of the 1,146 restored lines | Lines |
 |---|---:|
-| Learnable, all of them extended (137 Black, 125 White; 227 in families of the earlier source) | 262 |
-| Heading | 216 |
-| Starts a longer line, but no row stands there | 288 |
-| Merged at trim and merge into a line that stays | 191 |
-| Merged at trim and merge into a line dropped later | 45 |
+| Learnable, all of them extended (127 Black, 98 White; 192 in families of the earlier source) | 225 |
+| Heading | 211 |
+| Starts a longer line, but no row stands there | 293 |
+| Merged at trim and merge into a line that stays | 187 |
+| Merged at trim and merge into a line dropped later | 49 |
 | Merged after growth into a line that stays | 12 |
 | Dropped: short and not played enough (CR12) | 29 |
 | Dropped: joke name (CR12) | 9 |
 | Dropped: cannot reach 5 own moves (CR13) | 94 |
+| Dropped by the owner | 37 |
 
-- **Families.** 29 of the 43 new families get a learnable line; Barnes Opening,
-  Hungarian Opening and Nimzo-Larsen Attack, dropped today, return; none
-  vanishes.
+- **Families.** 27 of the 43 new families get a learnable line; Barnes Opening and
+  Nimzo-Larsen Attack, dropped today, return; none vanishes.
 - **Two learnable lines disappear.** 451 (English Opening, King's English
   Variation, Four Knights Variation, Fianchetto Line, with Bc5) merges into
   restored line 429, which plays its moves in another order and goes on.
@@ -849,23 +875,20 @@ kept, line by line, in [`comparison.json`](evidence/unfiltered-source/comparison
   has on them would need moving to those lines. No learnable line becomes a
   heading. Both IDs are also in `backend/opening_walk.json`, the walk order of
   today's lines, which would have to be made again for the candidate.
-- **The other 1,241 learnable lines** keep their moves, name and side; 28 hang
+- **The other 1,241 learnable lines** keep their moves, name and side; 24 hang
   under another position. Of the 357 headings named by the list, 1269 goes, 3110
   shows another move order and 6 more hang under another position.
 - **Of the 362 headings the build named itself,** 159 become named lines of the
   list, 202 stay generated and one (Modern Defense, Semi-Averbakh Variation)
   goes.
-- **Names that no longer fit.** 43 restored lines lose the opponent's move they
-  are named after, because CR4 cuts it and CR13 goes on with another; 55 lines do
-  today. Zukertort Opening, Wade Defense, stored as 1.Nf3 d6 2.e4 Bg4, is
-  learned with 2…Nf6. 20 final positions are learnable in two families; 4 are
-  today.
+- **Two families, one position.** 18 final positions are learnable in two
+  families; 4 are today.
 
 **CR12's bar at 3 own moves.** 239 restored lines join the 35 there, so the
 typical counts fall from 177 to 16.5 master and from 433,893 to 229,524 online
 games. 5% of 16.5 is under one, so one master game passes. From 4 own moves up
 nothing changes. Built again with today's two values held at 3 own moves, the
-catalog has 1,492 learnable lines instead of 1,503. The 11 that need the lower
+catalog has 1,455 learnable lines instead of 1,466. The 11 that need the lower
 bar are all restored lines: 131 passes CR12 only with it, and 86, 115, 155, 172,
 191, 195, 493, 653, 882 and 1357 pass either way but reach 5 own moves only
 with it, because CR13's online bar uses the same typical count. 17 more lines

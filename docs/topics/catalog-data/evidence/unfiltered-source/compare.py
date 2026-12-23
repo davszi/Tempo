@@ -23,10 +23,11 @@ from backend import catalog_rules as R  # noqa: E402
 LAST_LIST_ID = 3865  # a row above it is a heading the build named and numbered itself
 
 
-def run(source, masters, online, typical_at_3=None):
+def run(source, masters, online, typical_at_3=None, owner_drops=True):
     """One build, with the cards and merges that build() keeps to itself."""
     seen = {}
     read, classify, trim, typical = cb.read_source, cb.classify, cb.trim_and_merge, cb.typical
+    dropped = R.OWNER_DROPPED_LINES
 
     def keep_classify(cards, m, o):
         seen["cards"] = cards
@@ -41,10 +42,13 @@ def run(source, masters, online, typical_at_3=None):
         return {**typical(cards, key), **({3: typical_at_3[key]} if typical_at_3 else {})}
 
     cb.read_source, cb.classify, cb.trim_and_merge, cb.typical = lambda _p: source, keep_classify, keep_trim, fixed_typical
+    if not owner_drops:
+        R.OWNER_DROPPED_LINES = {}
     try:
         families, rows, stored, summary = cb.build(None, masters, online)
     finally:
         cb.read_source, cb.classify, cb.trim_and_merge, cb.typical = read, classify, trim, typical
+        R.OWNER_DROPPED_LINES = dropped
     for r in rows:
         r["key"] = (r["fam"], cb.replay(r["mv"])[0][-1])
     return dict(families={f["id"]: f for f in families}, rows={r["id"]: r for r in rows}, routes=stored, summary=summary,
@@ -132,6 +136,36 @@ def end_of_merge(b, line_id):
     return line_id
 
 
+def owner_drop_effect(b, every, lines, names):
+    """What the owner's list changes, against the same build without it (every), and the lines it rests on."""
+    ids = set(R.OWNER_DROPPED_LINES)
+    lost_move, played_later = [], []
+    for i, r in every["rows"].items():
+        if i in lines and r["learnable"] and r["changed"]:
+            at = len(lines[i]["mv"]) - 1  # the opponent's last stored move
+            (played_later if lines[i]["mv"][at] in r["mv"][at::2] else lost_move).append(i)
+    places = lambda c: {(r["key"], r["id"] if r["id"] <= LAST_LIST_ID else None): r for r in c["rows"].values()}  # noqa: E731
+    x, y = places(every), places(b)
+    say = lambda r: dict(id=r["id"], name=r["name"], learnable=bool(r["learnable"]))  # noqa: E731
+    above = lambda c, r: c["rows"][r["parent"]]["key"] if r["parent"] is not None else None  # noqa: E731
+    return dict(
+        lines=len(ids), list_matches_its_definition=sorted(ids) == sorted(lost_move),
+        restored_lines_that_play_the_move_later=sorted(played_later),
+        without_the_list=dict(lines=len(every["rows"]), families=len(every["families"]),
+                              learnable=sum(r["learnable"] for r in every["rows"].values()), routes=len(every["routes"])),
+        families_lost=sorted(names[i] for i in every["families"] if i not in b["families"]),
+        other_rows_gone=[say(x[k]) for k in sorted(x.keys() - y.keys(), key=str) if x[k]["id"] not in ids],
+        rows_added=[say(y[k]) for k in sorted(y.keys() - x.keys(), key=str)],
+        rows_changed=[dict(say(y[k]), was=x[k]["name"], learnable_was=bool(x[k]["learnable"]),
+                           parent_moved=above(every, x[k]) != above(b, y[k]))
+                      for k in sorted(x.keys() & y.keys(), key=str)
+                      if (x[k]["mv"], x[k]["name"], x[k]["learnable"], above(every, x[k]))
+                      != (y[k]["mv"], y[k]["name"], y[k]["learnable"], above(b, y[k]))],
+        lines_that_had_merged_into_a_dropped_one={
+            i: dict(name=lines[i]["name"], into=every["into"][i], fate=fate(b, i, True))
+            for i in sorted(every["into"]) if end_of_merge(every, i) in ids})
+
+
 def main():
     masters = cb.Counts(cb.DATA / "masters_unfiltered.json", R.MASTERS_URL)
     online = cb.Counts(cb.DATA / "online_unfiltered.json", R.ONLINE_URL, token=True)
@@ -199,6 +233,7 @@ def main():
                        or x["outcome"] == "drop: joke name"}
     only = sorted(good(b) - good(fixed))
     dropped_when_fixed = drops(fixed) - drops(b)
+    restored_lines = {l["id"]: l for l in restored}
     result = dict(
         today=shape(a), candidate=shape(b), candidate_checks=verify(b), today_checks=verify(a),
         restored=dict(lines=len(restored), fates=dict(sorted(Counter(fates.values()).items())),
@@ -222,6 +257,7 @@ def main():
                       generated_heading_ids_that_mean_another_position=sum(
                           i > LAST_LIST_ID and i in b["rows"] and b["rows"][i]["key"] != r["key"]
                           for i, r in a["rows"].items())),
+        owner_drops=owner_drop_effect(b, run(source, masters, online, owner_drops=False), restored_lines, names),
         typical_at_3=dict(
             today=dict(masters=a["tm"][3], online=a["to"][3]),
             candidate=dict(masters=b["tm"][3], online=b["to"][3]),

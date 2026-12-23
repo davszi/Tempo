@@ -127,6 +127,30 @@ class SourceFromList(unittest.TestCase):
             self.assertEqual(cb.read_source(out), (self.families, self.lines))
 
 
+class OwnerDroppedLines(unittest.TestCase):
+    """The lines the owner dropped from the unfiltered candidate on 2026-12-23."""
+    def test_a_list_that_no_longer_fits_the_source_stops_the_build(self):
+        lines = cb.source_from_list()[1]
+        cb.check_dropped_lines(lines)
+        wade = next(l for l in lines if l["id"] == 216)
+        for change in (dict(name="Zukertort Opening: Another Defense"), dict(mv=wade["mv"][:-1])):
+            with self.assertRaisesRegex(cb.CatalogError, "OWNER_DROPPED_LINES"):
+                cb.check_dropped_lines([{**wade, **change}])
+
+    def test_they_leave_the_candidate_and_absorb_nothing(self):
+        masters = cb.Counts(cb.DATA / "masters_unfiltered.json", R.MASTERS_URL)
+        online = cb.Counts(cb.DATA / "online_unfiltered.json", R.ONLINE_URL, token=True)
+        with tempfile.TemporaryDirectory() as d:
+            cb.write_source(Path(d) / "source.sqlite", *cb.source_from_list())
+            families, lines, routes, summary = cb.build(Path(d) / "source.sqlite", masters, online)
+        dropped = set(R.OWNER_DROPPED_LINES)
+        self.assertEqual(len(dropped), 37)
+        self.assertEqual(summary["outcomes"]["drop: owner's decision, lost its named move"], 37)
+        self.assertFalse(dropped & ({l["id"] for l in lines} | {r["line_id"] for r in routes}))
+        self.assertEqual((summary["learnable"], len(families)), (1466, 101))
+        self.assertFalse(dropped & {l["id"] for l in cb.read_source(SEED)[1]})  # no effect on the app's catalog
+
+
 class FullBuild(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

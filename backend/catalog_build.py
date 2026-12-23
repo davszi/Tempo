@@ -241,6 +241,15 @@ def read_source(path):
     return families, lines
 
 
+def check_dropped_lines(lines):
+    """Refuse a source whose lines are not the ones the owner reviewed for OWNER_DROPPED_LINES."""
+    for l in lines:
+        reviewed = R.OWNER_DROPPED_LINES.get(l["id"])
+        if reviewed and reviewed != (l["name"], " ".join(l["mv"])):
+            raise CatalogError(f"line {l['id']}, {l['name']}, is not the line the owner dropped, {reviewed[0]}: "
+                               "review OWNER_DROPPED_LINES")
+
+
 def own_count(n_plies, off):
     return sum(1 for i in range(n_plies) if i % 2 == off)
 
@@ -444,6 +453,7 @@ def build_tree(fam, cards, heads):
 def build(source, masters, online):
     """Build the catalog in memory. Returns (families, lines, routes, summary)."""
     families, lines = read_source(source)
+    check_dropped_lines(lines)
     by_fam = defaultdict(list)
     for l in lines:
         by_fam[l["fam"]].append(l)
@@ -457,6 +467,9 @@ def build(source, masters, online):
             extend(c, side[c["fam"]], masters, online, tm, to)
             if c["own"] < R.SHORT_OWN_MOVES:
                 c["outcome"] = "drop: cannot reach the floor"
+        # Before CR14, so that a dropped line absorbs no other.
+        if c["id"] in R.OWNER_DROPPED_LINES and not c["outcome"].startswith("drop"):
+            c["outcome"] = "drop: owner's decision, lost its named move"
         c["mv"] = normal(c["raw"])
     learn = sorted((c for c in cards if not c["outcome"].startswith("drop")), key=lambda c: c["id"])
     # CR14: an extended line whose end lies on another learnable line's route merges into it.

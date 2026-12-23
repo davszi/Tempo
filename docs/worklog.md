@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Drop 37 lines from the unfiltered candidate catalog (not adopted)
+
+The owner read the 262 new learnable lines of the candidate and chose to drop the 37 that no longer play the move they are named after. The candidate now has 2,262 lines in 101 families, 1,466 of them learnable; before the drop it had 2,311 in 104 with 1,503. The app's catalog is unchanged, and its own 55 lines with a changed last move stay.
+
+- **How:** `OWNER_DROPPED_LINES` in `backend/catalog_rules.py` lists the lines with the name and moves the owner saw; the import tool drops them after growth and before CR14, and stops when a listed line differs.
+- **Effect on the rest:** Hungarian Opening, Kangaroo Defense and Polish Defense leave, 12 headings go, and the four lines merged into dropped ones go with them. No other line changes its moves, name or learnability ([Catalog & Data](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
+
+Checks: the 37 IDs match the owner's definition; two builds from tracked inputs gave identical files; the build from `source_catalog.sqlite` still equals the app's catalog; `compare.py --check`; `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 132 backend tests, 2 of them new). The formula check was skipped, because Node.js was not found. No page or figure was changed. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Build the unfiltered candidate catalog (not adopted)
 
 With the online counts fetched through the owner's Lichess token, the build that the entry below left waiting now runs: the whole opening list gives 2,311 lines in 104 families, 1,503 of them learnable, against 1,962 in 72 with 1,243 today. The app's catalog, the earlier count files and every rule value are unchanged.

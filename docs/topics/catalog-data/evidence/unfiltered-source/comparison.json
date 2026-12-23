@@ -91,24 +91,24 @@
   }
  },
  "candidate": {
-  "lines": 2311,
-  "families": 104,
-  "learnable": 1503,
-  "headings": 808,
-  "routes": 661,
+  "lines": 2262,
+  "families": 101,
+  "learnable": 1466,
+  "headings": 796,
+  "routes": 657,
   "learnable_by_side": {
-   "black": 808,
-   "white": 695
+   "black": 798,
+   "white": 668
   },
   "families_by_side": {
-   "black": 56,
-   "white": 48
+   "black": 54,
+   "white": 47
   },
-  "generated_headings": 235,
-  "extended": 492,
-  "extended_with_the_last_stored_move_changed": 98,
+  "generated_headings": 228,
+  "extended": 455,
+  "extended_with_the_last_stored_move_changed": 61,
   "build": {
-   "families": 104,
+   "families": 101,
    "families_dropped": [
     "Amar Opening",
     "Anderssen's Opening",
@@ -122,10 +122,13 @@
     "Global Opening",
     "Goldsmith Defense",
     "Horwitz Defense",
+    "Hungarian Opening",
+    "Kangaroo Defense",
     "Kádas Opening",
     "Lasker Simul Special",
     "Mexican Defense",
     "Mieses Opening",
+    "Polish Defense",
     "Portuguese Opening",
     "Sodium Attack",
     "Van't Kruijs Opening",
@@ -138,34 +141,35 @@
     "drop: cannot reach the floor": 101,
     "drop: joke name": 37,
     "drop: not played enough": 96,
+    "drop: owner's decision, lost its named move": 37,
     "drop: short, not played enough": 51,
-    "extend": 492,
+    "extend": 455,
     "keep": 1011,
     "merge: covered after extension": 4,
     "merge: extension reaches another line": 20
    },
    "extended_using_online": 260,
-   "learnable": 1503,
-   "headings": 808,
-   "new_headings": 235,
+   "learnable": 1466,
+   "headings": 796,
+   "new_headings": 228,
    "learnable_with_children": 17,
    "median_own_moves": 6,
    "under_floor": 0,
    "learnable_by_own_moves": {
-    "5": 498,
-    "6": 313,
-    "7": 240,
-    "8": 156,
-    "9": 115,
-    "10": 118,
+    "5": 485,
+    "6": 304,
+    "7": 234,
+    "8": 153,
+    "9": 114,
+    "10": 113,
     "11": 27,
     "12": 16,
     "13": 14,
     "14": 5,
     "18": 1
    },
-   "routes": 661,
-   "merged_lines_without_route": 82,
+   "routes": 657,
+   "merged_lines_without_route": 86,
    "typical_master_games": {
     "1": 22.5,
     "2": 15,
@@ -198,7 +202,7 @@
  },
  "candidate_checks": {
   "problems": [],
-  "learnable_positions_shared_by_families": 20,
+  "learnable_positions_shared_by_families": 18,
   "learnable_lines_of_one_family_on_one_position": [
    [
     996,
@@ -231,24 +235,25 @@
   "fates": {
    "drop: cannot reach the floor": 94,
    "drop: joke name": 9,
+   "drop: owner's decision, lost its named move": 37,
    "drop: short, not played enough": 29,
-   "heading": 216,
-   "learnable": 262,
+   "heading": 211,
+   "learnable": 225,
    "merged after growth, into a line kept in the catalog": 12,
-   "merged at trim and merge, into a line dropped later": 45,
-   "merged at trim and merge, into a line kept in the catalog": 191,
-   "starts a longer line, no branch there": 288
+   "merged at trim and merge, into a line dropped later": 49,
+   "merged at trim and merge, into a line kept in the catalog": 187,
+   "starts a longer line, no branch there": 293
   },
   "learnable_by_side": {
-   "black": 137,
-   "white": 125
+   "black": 127,
+   "white": 98
   },
   "learnable_by_stored_own_moves": {
    "1": 7,
-   "2": 86,
-   "3": 169
+   "2": 67,
+   "3": 151
   },
-  "learnable_in_known_families": 227
+  "learnable_in_known_families": 192
  },
  "families": {
   "new": [
@@ -265,12 +270,10 @@
    "Gunderam Defense",
    "Hippopotamus Defense",
    "Irish Gambit",
-   "Kangaroo Defense",
    "King's Knight Opening",
    "Lemming Defense",
    "Montevideo Defense",
    "Paleface Attack",
-   "Polish Defense",
    "Queen's Indian Accelerated",
    "Rapport-Jobava System",
    "Rat Defense",
@@ -284,7 +287,6 @@
   ],
   "returned": [
    "Barnes Opening",
-   "Hungarian Opening",
    "Nimzo-Larsen Attack"
   ],
   "vanished": [],
@@ -301,10 +303,13 @@
    "Global Opening",
    "Goldsmith Defense",
    "Horwitz Defense",
+   "Hungarian Opening",
+   "Kangaroo Defense",
    "Kádas Opening",
    "Lasker Simul Special",
    "Mexican Defense",
    "Mieses Opening",
+   "Polish Defense",
    "Portuguese Opening",
    "Sodium Attack",
    "Van't Kruijs Opening",
@@ -315,10 +320,10 @@
  "existing": {
   "rows": {
    "learnable": {
-    "changed: parent": 28,
+    "changed: parent": 24,
     "gone: its position is no row": 1,
     "gone: its position is still a row": 1,
-    "same": 1213
+    "same": 1217
    },
    "named_heading": {
     "changed: moves, parent": 1,
@@ -361,7 +366,7 @@
     "reason": "no branch there any more",
     "into": null,
     "rows_on_its_position": [
-     4037
+     4033
     ]
    },
    {
@@ -392,8 +397,8 @@
    }
   ],
   "name_changed": [],
-  "parent_id_changed": 689,
-  "parent_position_changed": 35,
+  "parent_id_changed": 688,
+  "parent_position_changed": 31,
   "generated_headings_gone": [
    {
     "id": 4015,
@@ -402,7 +407,277 @@
     "moves": "Nf3"
    }
   ],
-  "generated_heading_ids_that_mean_another_position": 233
+  "generated_heading_ids_that_mean_another_position": 228
+ },
+ "owner_drops": {
+  "lines": 37,
+  "list_matches_its_definition": true,
+  "restored_lines_that_play_the_move_later": [
+   296,
+   545,
+   771,
+   1203,
+   2914,
+   2952
+  ],
+  "without_the_list": {
+   "lines": 2311,
+   "families": 104,
+   "learnable": 1503,
+   "routes": 661
+  },
+  "families_lost": [
+   "Hungarian Opening",
+   "Kangaroo Defense",
+   "Polish Defense"
+  ],
+  "other_rows_gone": [
+   {
+    "id": 768,
+    "name": "Dutch Defense: Raphael Variation",
+    "learnable": false
+   },
+   {
+    "id": 3896,
+    "name": "English Opening: King's English Variation",
+    "learnable": false
+   },
+   {
+    "id": 3907,
+    "name": "Englund Gambit: after 2.dxe5",
+    "learnable": false
+   },
+   {
+    "id": 3920,
+    "name": "Grob Opening: after 1…e5",
+    "learnable": false
+   },
+   {
+    "id": 1830,
+    "name": "King's Pawn Game: Leonardis Variation",
+    "learnable": false
+   },
+   {
+    "id": 1822,
+    "name": "King's Pawn Game",
+    "learnable": false
+   },
+   {
+    "id": 540,
+    "name": "Queen's Pawn Game: Modern Defense",
+    "learnable": false
+   },
+   {
+    "id": 3870,
+    "name": "Benoni Defense: after 1.d4",
+    "learnable": false
+   },
+   {
+    "id": 4065,
+    "name": "Trompowsky Attack: after 2…Ne4",
+    "learnable": false
+   },
+   {
+    "id": 4068,
+    "name": "Van Geet Opening: after 2…e5",
+    "learnable": false
+   },
+   {
+    "id": 179,
+    "name": "Bird Opening: Dutch Variation",
+    "learnable": false
+   },
+   {
+    "id": 4075,
+    "name": "King's Gambit: after 1…e5",
+    "learnable": false
+   }
+  ],
+  "rows_added": [],
+  "rows_changed": [
+   {
+    "id": 512,
+    "name": "Englund Gambit: Hartlaub-Charlick Gambit",
+    "learnable": true,
+    "was": "Englund Gambit: Hartlaub-Charlick Gambit",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 3905,
+    "name": "Englund Gambit: after 3.Nf3",
+    "learnable": false,
+    "was": "Englund Gambit: after 3.Nf3",
+    "learnable_was": false,
+    "parent_moved": true
+   },
+   {
+    "id": 514,
+    "name": "Englund Gambit: Mosquito Gambit",
+    "learnable": true,
+    "was": "Englund Gambit: Mosquito Gambit",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 515,
+    "name": "Englund Gambit: Soller Gambit",
+    "learnable": true,
+    "was": "Englund Gambit: Soller Gambit",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 34,
+    "name": "Grob Opening: Spike, Hurst Attack",
+    "learnable": true,
+    "was": "Grob Opening: Spike, Hurst Attack",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 1837,
+    "name": "King's Pawn Game: Tortoise Opening",
+    "learnable": true,
+    "was": "King's Pawn Game: Tortoise Opening",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 1829,
+    "name": "King's Pawn Game: King's Head Opening",
+    "learnable": true,
+    "was": "King's Pawn Game: King's Head Opening",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 1835,
+    "name": "King's Pawn Game: Napoleon Attack",
+    "learnable": true,
+    "was": "King's Pawn Game: Napoleon Attack",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 1834,
+    "name": "King's Pawn Game: Mengarini's Opening",
+    "learnable": true,
+    "was": "King's Pawn Game: Mengarini's Opening",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 1841,
+    "name": "King's Pawn Game: Weber Gambit",
+    "learnable": true,
+    "was": "King's Pawn Game: Weber Gambit",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 3943,
+    "name": "King's Pawn Game: after 2.Nf3",
+    "learnable": false,
+    "was": "King's Pawn Game: after 2.Nf3",
+    "learnable_was": false,
+    "parent_moved": true
+   },
+   {
+    "id": 2950,
+    "name": "Queen's Pawn Game: London System, Pterodactyl Variation",
+    "learnable": true,
+    "was": "Queen's Pawn Game: London System, Pterodactyl Variation",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 492,
+    "name": "Benoni Defense: Franco-Sicilian Hybrid",
+    "learnable": true,
+    "was": "Benoni Defense: Franco-Sicilian Hybrid",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 3870,
+    "name": "Benoni Defense: after 1…Nf6",
+    "learnable": false,
+    "was": "Benoni Defense: after 1…Nf6",
+    "learnable_was": false,
+    "parent_moved": true
+   },
+   {
+    "id": 568,
+    "name": "Benoni Defense: Old Benoni",
+    "learnable": false,
+    "was": "Benoni Defense: Old Benoni",
+    "learnable_was": false,
+    "parent_moved": true
+   },
+   {
+    "id": 613,
+    "name": "Trompowsky Attack: Raptor Variation, Hergert Gambit",
+    "learnable": true,
+    "was": "Trompowsky Attack: Raptor Variation, Hergert Gambit",
+    "learnable_was": true,
+    "parent_moved": true
+   },
+   {
+    "id": 184,
+    "name": "Bird Opening: Williams Gambit",
+    "learnable": false,
+    "was": "Bird Opening: Williams Gambit",
+    "learnable_was": false,
+    "parent_moved": true
+   },
+   {
+    "id": 4070,
+    "name": "King's Gambit: Classical",
+    "learnable": false,
+    "was": "King's Gambit: Classical",
+    "learnable_was": false,
+    "parent_moved": true
+   },
+   {
+    "id": 4069,
+    "name": "King's Gambit: Falkbeer Countergambit",
+    "learnable": false,
+    "was": "King's Gambit: Falkbeer Countergambit",
+    "learnable_was": false,
+    "parent_moved": true
+   },
+   {
+    "id": 1969,
+    "name": "King's Gambit",
+    "learnable": false,
+    "was": "King's Gambit",
+    "learnable_was": false,
+    "parent_moved": true
+   }
+  ],
+  "lines_that_had_merged_into_a_dropped_one": {
+   "117": {
+    "name": "Van Geet Opening: Liebig Gambit",
+    "into": 113,
+    "fate": "merged at trim and merge, into a line dropped later"
+   },
+   "510": {
+    "name": "Englund Gambit Declined: Reversed Mokele Mbembe",
+    "into": 507,
+    "fate": "merged at trim and merge, into a line dropped later"
+   },
+   "597": {
+    "name": "Indian Defense: Paleface Attack, Blackmar-Diemer Gambit Deferred",
+    "into": 587,
+    "fate": "merged at trim and merge, into a line dropped later"
+   },
+   "1825": {
+    "name": "King's Pawn Game: Beyer Gambit",
+    "into": 1836,
+    "fate": "merged at trim and merge, into a line dropped later"
+   }
+  }
  },
  "typical_at_3": {
   "today": {
@@ -413,7 +688,7 @@
    "masters": 16.5,
    "online": 229524.0
   },
-  "learnable_with_todays": 1492,
+  "learnable_with_todays": 1455,
   "learnable_only_with_the_new": [
    {
     "id": 86,
@@ -691,10 +966,7 @@
    "name": "Grob Opening: London Defense",
    "family": "Grob Opening",
    "stored": "g4 e5 h3 Nc6",
-   "fate": "learnable",
-   "moves": "g4 e5 h3 d5 Bg2 c6 d4 e4 c4",
-   "master_games": 8,
-   "online_games": 360615
+   "fate": "drop: owner's decision, lost its named move"
   },
   "32": {
    "name": "Grob Opening: Romford Countergambit",
@@ -1173,10 +1445,7 @@
    "name": "Van Geet Opening: Hulsemann Gambit",
    "family": "Van Geet Opening",
    "stored": "Nc3 e5 e3 d5 Qh5 Be6",
-   "fate": "learnable",
-   "moves": "Nc3 e5 e3 d5 Qh5 Nc6 Bb5 Bd6 Nxd5",
-   "master_games": 12,
-   "online_games": 155643
+   "fate": "drop: owner's decision, lost its named move"
   },
   "115": {
    "name": "Van Geet Opening: Kluever Gambit",
@@ -1198,7 +1467,7 @@
    "name": "Van Geet Opening: Liebig Gambit",
    "family": "Van Geet Opening",
    "stored": "Nc3 e5 e3 d5 Qh5 Nf6",
-   "fate": "merged at trim and merge, into a line kept in the catalog",
+   "fate": "merged at trim and merge, into a line dropped later",
    "into": 113
   },
   "118": {
@@ -1248,10 +1517,7 @@
    "name": "Van Geet Opening: Sleipnir Gambit",
    "family": "Van Geet Opening",
    "stored": "Nc3 d5 e3 e5 d4 Bb4",
-   "fate": "learnable",
-   "moves": "Nc3 d5 e3 e5 d4 e4 f3 Nf6 fxe4",
-   "master_games": 4,
-   "online_games": 345083
+   "fate": "drop: owner's decision, lost its named move"
   },
   "129": {
    "name": "Van Geet Opening: Twyble Attack",
@@ -1451,10 +1717,7 @@
    "name": "Bird Opening: Double Duck Formation",
    "family": "Bird Opening",
    "stored": "f4 f5 d4 d5",
-   "fate": "learnable",
-   "moves": "f4 f5 d4 Nf6 Nf3 e6 e3 Be7 Bd3 O-O O-O",
-   "master_games": 5,
-   "online_games": 509703
+   "fate": "drop: owner's decision, lost its named move"
   },
   "163": {
    "name": "Bird Opening: From's Gambit",
@@ -1542,7 +1805,7 @@
    "name": "Bird Opening: Dutch Variation",
    "family": "Bird Opening",
    "stored": "f4 d5",
-   "fate": "heading"
+   "fate": "starts a longer line, no branch there"
   },
   "180": {
    "name": "Bird Opening: Dutch Variation, Dudweiler Gambit",
@@ -1554,10 +1817,7 @@
    "name": "Bird Opening: Lasker Variation",
    "family": "Bird Opening",
    "stored": "f4 d5 Nf3 Nf6 e3 c5",
-   "fate": "learnable",
-   "moves": "f4 d5 Nf3 Nf6 e3 g6 Be2 Bg7 O-O O-O d3",
-   "master_games": 520,
-   "online_games": 1470186
+   "fate": "drop: owner's decision, lost its named move"
   },
   "182": {
    "name": "Bird Opening: Sturm Gambit",
@@ -1746,10 +2006,7 @@
    "name": "Zukertort Opening: Wade Defense",
    "family": "Zukertort Opening",
    "stored": "Nf3 d6 e4 Bg4",
-   "fate": "learnable",
-   "moves": "Nf3 d6 e4 Nf6 Nc3 e5 d4 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4",
-   "master_games": 746,
-   "online_games": 31205343
+   "fate": "drop: owner's decision, lost its named move"
   },
   "217": {
    "name": "Zukertort Opening: Ware Defense",
@@ -1908,10 +2165,7 @@
    "name": "Hungarian Opening: Wiedenhagen-Beta Gambit",
    "family": "Hungarian Opening",
    "stored": "g3 d5 Nf3 g5",
-   "fate": "learnable",
-   "moves": "g3 d5 Nf3 Nf6 Bg2 c6 O-O Bg4 d3 Nbd7 Nbd2 e5 e4 dxe4 dxe4 Bc5 h3 Bh5 Qe1",
-   "master_games": 38946,
-   "online_games": 12601316
+   "fate": "drop: owner's decision, lost its named move"
   },
   "245": {
    "name": "King's Indian Attack",
@@ -2014,10 +2268,7 @@
    "name": "Réti Opening: Réti Gambit, Keres Variation",
    "family": "Réti Opening",
    "stored": "Nf3 d5 c4 dxc4 e3 Be6",
-   "fate": "learnable",
-   "moves": "Nf3 d5 c4 dxc4 e3 Nf6 Bxc4 e6 O-O",
-   "master_games": 540,
-   "online_games": 939266
+   "fate": "drop: owner's decision, lost its named move"
   },
   "279": {
    "name": "Réti Opening: Zilbermints Gambit",
@@ -2391,10 +2642,7 @@
    "name": "English Opening: King's English Variation, Keres Defense",
    "family": "English Opening",
    "stored": "c4 e5 Nc3 d6 g3 c6",
-   "fate": "learnable",
-   "moves": "c4 e5 Nc3 d6 g3 f5 Bg2 Nf6 d3",
-   "master_games": 1671,
-   "online_games": 1431149
+   "fate": "drop: owner's decision, lost its named move"
   },
   "401": {
    "name": "English Opening: King's English Variation, Kramnik-Shirov Counterattack",
@@ -2413,10 +2661,7 @@
    "name": "English Opening: King's English Variation, Smyslov Defense",
    "family": "English Opening",
    "stored": "c4 e5 Nc3 d6 Nf3 Bg4",
-   "fate": "learnable",
-   "moves": "c4 e5 Nc3 d6 Nf3 f5 d4 e4 Ng5 Be7 Nh3",
-   "master_games": 921,
-   "online_games": 907769
+   "fate": "drop: owner's decision, lost its named move"
   },
   "405": {
    "name": "English Opening: Carls-Bremen System",
@@ -2622,10 +2867,7 @@
    "name": "Englund Gambit Declined: Reversed Brooklyn",
    "family": "Englund Gambit",
    "stored": "d4 e5 Nf3 e4 Ng1",
-   "fate": "learnable",
-   "moves": "d4 e5 Nf3 e4 Nfd2 d5 e3 Nf6 c4 c6",
-   "master_games": 1,
-   "online_games": 1918370
+   "fate": "drop: owner's decision, lost its named move"
   },
   "508": {
    "name": "Englund Gambit Declined: Reversed French",
@@ -2644,7 +2886,7 @@
    "name": "Englund Gambit Declined: Reversed Mokele Mbembe",
    "family": "Englund Gambit",
    "stored": "d4 e5 Nf3 e4 Ne5",
-   "fate": "merged at trim and merge, into a line kept in the catalog",
+   "fate": "merged at trim and merge, into a line dropped later",
    "into": 507
   },
   "511": {
@@ -2729,10 +2971,7 @@
    "name": "Kangaroo Defense: Keres Defense, Transpositional Variation",
    "family": "Kangaroo Defense",
    "stored": "d4 e6 c4 Bb4+ Nc3",
-   "fate": "learnable",
-   "moves": "d4 e6 c4 Bb4+ Bd2 a5 Nf3 d6 g3 Nc6 Bg2 e5 d5 Bxd2+",
-   "master_games": 3759,
-   "online_games": 1297387
+   "fate": "drop: owner's decision, lost its named move"
   },
   "523": {
    "name": "Mikenas Defense",
@@ -2783,10 +3022,7 @@
    "name": "Polish Defense: Spassky Gambit Accepted",
    "family": "Polish Defense",
    "stored": "d4 b5 e4 Bb7 Bxb5",
-   "fate": "learnable",
-   "moves": "d4 b5 e4 Bb7 Bd3 e6 Nf3 c5 c3 a6 O-O Nf6",
-   "master_games": 373,
-   "online_games": 593815
+   "fate": "drop: owner's decision, lost its named move"
   },
   "538": {
    "name": "Queen's Pawn Game",
@@ -2798,16 +3034,13 @@
    "name": "Queen's Pawn Game: Anglo-Slav Opening",
    "family": "Queen's Pawn Game",
    "stored": "d4 c6 c4 d6",
-   "fate": "learnable",
-   "moves": "d4 c6 c4 d5 Nf3 Nf6 Nc3 e6 Bg5 h6 Bh4 dxc4 e4 g5 Bg3 b5 Be2",
-   "master_games": 4529,
-   "online_games": 15272279
+   "fate": "drop: owner's decision, lost its named move"
   },
   "540": {
    "name": "Queen's Pawn Game: Modern Defense",
    "family": "Queen's Pawn Game",
    "stored": "d4 g6",
-   "fate": "heading"
+   "fate": "starts a longer line, no branch there"
   },
   "541": {
    "name": "Slav Indian: Kudischewitsch Gambit",
@@ -2916,10 +3149,7 @@
    "name": "Benoni Defense: Benoni-Staunton Gambit",
    "family": "Benoni Defense",
    "stored": "d4 c5 d5 f5 e4",
-   "fate": "learnable",
-   "moves": "d4 c5 d5 f5 Nc3 Nf6 Bg5 Qb6 Rb1 h6",
-   "master_games": 313,
-   "online_games": 131966
+   "fate": "drop: owner's decision, lost its named move"
   },
   "565": {
    "name": "Benoni Defense: Cormorant Gambit",
@@ -2931,10 +3161,7 @@
    "name": "Benoni Defense: French Benoni",
    "family": "Benoni Defense",
    "stored": "e4 e6 d4 c5 d5",
-   "fate": "learnable",
-   "moves": "e4 e6 d4 c5 Nf3 cxd4 Nxd4 a6 Bd3 Bc5 Nb3 Be7 Qg4 g6 Qe2 d6 O-O Nd7 Nc3 Qc7",
-   "master_games": 989,
-   "online_games": 13528106
+   "fate": "drop: owner's decision, lost its named move"
   },
   "567": {
    "name": "Benoni Defense: Hawk Variation",
@@ -3089,10 +3316,7 @@
    "name": "Indian Defense: Gedult Attack",
    "family": "Indian Defense",
    "stored": "d4 Nf6 f3 d5 g4",
-   "fate": "learnable",
-   "moves": "d4 Nf6 f3 d5 e4 dxe4 Nc3 exf3 Nxf3 g6 Bc4 Bg7 O-O O-O",
-   "master_games": 87,
-   "online_games": 1157645
+   "fate": "drop: owner's decision, lost its named move"
   },
   "588": {
    "name": "Indian Defense: Gibbins-Weidenhagen Gambit",
@@ -3137,7 +3361,7 @@
    "name": "Indian Defense: Paleface Attack, Blackmar-Diemer Gambit Deferred",
    "family": "Indian Defense",
    "stored": "d4 Nf6 f3 d5 e4",
-   "fate": "merged at trim and merge, into a line kept in the catalog",
+   "fate": "merged at trim and merge, into a line dropped later",
    "into": 587
   },
   "598": {
@@ -3197,10 +3421,7 @@
    "name": "Trompowsky Attack: Borg Variation",
    "family": "Trompowsky Attack",
    "stored": "d4 Nf6 Bg5 Ne4 Bf4 g5",
-   "fate": "learnable",
-   "moves": "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1 e6 e4 exd5 exd5 Bd6 Na3",
-   "master_games": 5488,
-   "online_games": 1028357
+   "fate": "drop: owner's decision, lost its named move"
   },
   "606": {
    "name": "Trompowsky Attack: Classical Defense",
@@ -3260,10 +3481,7 @@
    "name": "Indian Defense: London System",
    "family": "Indian Defense",
    "stored": "d4 Nf6 Nf3 e6 Bf4",
-   "fate": "learnable",
-   "moves": "d4 Nf6 Nf3 e6 c4 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5",
-   "master_games": 55198,
-   "online_games": 15593496
+   "fate": "drop: owner's decision, lost its named move"
   },
   "619": {
    "name": "Indian Defense: Polish Variation",
@@ -3561,10 +3779,7 @@
    "name": "Dutch Defense: Kingfisher Gambit",
    "family": "Dutch Defense",
    "stored": "d4 f5 Nc3 d5 e4",
-   "fate": "learnable",
-   "moves": "d4 f5 Nc3 d5 Bg5 g6 e3 Bg7 h4 c6",
-   "master_games": 1343,
-   "online_games": 331619
+   "fate": "drop: owner's decision, lost its named move"
   },
   "760": {
    "name": "Dutch Defense: Korchnoi Attack",
@@ -3612,25 +3827,19 @@
    "name": "Dutch Defense: Raphael Variation",
    "family": "Dutch Defense",
    "stored": "d4 f5 Nc3",
-   "fate": "heading"
+   "fate": "starts a longer line, no branch there"
   },
   "769": {
    "name": "Dutch Defense: Senechaud Gambit",
    "family": "Dutch Defense",
    "stored": "d4 f5 Bf4 e6 g4",
-   "fate": "learnable",
-   "moves": "d4 f5 Bf4 e6 e3 Nf6 Nf3 b6 Be2 Bb7 O-O Be7",
-   "master_games": 73,
-   "online_games": 1212346
+   "fate": "drop: owner's decision, lost its named move"
   },
   "770": {
    "name": "Dutch Defense: Spielmann Gambit",
    "family": "Dutch Defense",
    "stored": "d4 f5 Nc3 Nf6 g4",
-   "fate": "learnable",
-   "moves": "d4 f5 Nc3 Nf6 Bg5 d5 Bxf6 exf6 e3 Be6 Bd3 Nc6 a3 Qd7",
-   "master_games": 1964,
-   "online_games": 1621630
+   "fate": "drop: owner's decision, lost its named move"
   },
   "771": {
    "name": "Queen's Pawn Game: Veresov Attack, Dutch System",
@@ -4343,10 +4552,7 @@
    "name": "Van Geet Opening: Grünfeld Defense",
    "family": "Van Geet Opening",
    "stored": "e4 d5 Nc3 dxe4 Nxe4 e5",
-   "fate": "learnable",
-   "moves": "e4 d5 Nc3 dxe4 Nxe4 Nd7 Bc4 e6 Nf3",
-   "master_games": 570,
-   "online_games": 5051742
+   "fate": "drop: owner's decision, lost its named move"
   },
   "953": {
    "name": "Alekhine Defense",
@@ -4614,10 +4820,7 @@
    "name": "King's Pawn Game: Maróczy Defense",
    "family": "King's Pawn Game",
    "stored": "e4 d6 d4 e5",
-   "fate": "learnable",
-   "moves": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5 d5",
-   "master_games": 52853,
-   "online_games": 61577901
+   "fate": "drop: owner's decision, lost its named move"
   },
   "1056": {
    "name": "Lion Defense",
@@ -6035,7 +6238,7 @@
    "name": "King's Pawn Game",
    "family": "King's Pawn Game",
    "stored": "e4 e5",
-   "fate": "heading"
+   "fate": "starts a longer line, no branch there"
   },
   "1823": {
    "name": "King's Pawn Game: Alapin Opening",
@@ -6047,16 +6250,13 @@
    "name": "King's Pawn Game: Bavarian Gambit",
    "family": "King's Pawn Game",
    "stored": "e4 e5 c4 d5",
-   "fate": "learnable",
-   "moves": "e4 e5 c4 Nc6 Nc3 Bc5 Nf3 d6 d3 Bg4 Be2",
-   "master_games": 53,
-   "online_games": 8041692
+   "fate": "drop: owner's decision, lost its named move"
   },
   "1825": {
    "name": "King's Pawn Game: Beyer Gambit",
    "family": "King's Pawn Game",
    "stored": "e4 e5 d4 d5",
-   "fate": "merged at trim and merge, into a line kept in the catalog",
+   "fate": "merged at trim and merge, into a line dropped later",
    "into": 1836
   },
   "1826": {
@@ -6070,10 +6270,7 @@
    "name": "King's Pawn Game: Clam Variation, Radisch Gambit",
    "family": "King's Pawn Game",
    "stored": "e4 e5 d3 Nf6 f4 Bc5",
-   "fate": "learnable",
-   "moves": "e4 e5 d3 Nf6 f4 Nc6 Nf3 d5 fxe5",
-   "master_games": 32,
-   "online_games": 1356204
+   "fate": "drop: owner's decision, lost its named move"
   },
   "1828": {
    "name": "King's Pawn Game: King's Head Opening",
@@ -6094,7 +6291,7 @@
    "name": "King's Pawn Game: Leonardis Variation",
    "family": "King's Pawn Game",
    "stored": "e4 e5 d3",
-   "fate": "heading"
+   "fate": "starts a longer line, no branch there"
   },
   "1831": {
    "name": "King's Pawn Game: MacLeod Attack",
@@ -6137,10 +6334,7 @@
    "name": "King's Pawn Game: Philidor Gambit",
    "family": "King's Pawn Game",
    "stored": "e4 e5 d4 d6 dxe5 Bd7",
-   "fate": "learnable",
-   "moves": "e4 e5 d4 d6 dxe5 dxe5 Qxd8+ Kxd8 Bc4 f6 Be3",
-   "master_games": 146,
-   "online_games": 5370008
+   "fate": "drop: owner's decision, lost its named move"
   },
   "1837": {
    "name": "King's Pawn Game: Tortoise Opening",
@@ -6477,10 +6671,7 @@
    "name": "Vienna Game: Philidor Countergambit",
    "family": "Vienna Game",
    "stored": "e4 e5 Nc3 Nc6 d4 f5",
-   "fate": "learnable",
-   "moves": "e4 e5 Nc3 Nc6 d4 exd4 Nd5 Nf6 Nxf6+",
-   "master_games": 0,
-   "online_games": 257830
+   "fate": "drop: owner's decision, lost its named move"
   },
   "1938": {
    "name": "Vienna Game: Zhuravlev Countergambit",
@@ -6596,10 +6787,7 @@
    "name": "King's Gambit Declined: Mafia Defense",
    "family": "King's Gambit",
    "stored": "e4 c5 f4 e5",
-   "fate": "learnable",
-   "moves": "e4 c5 f4 d5 exd5 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 c4 e6 Qe2",
-   "master_games": 2750,
-   "online_games": 27684053
+   "fate": "drop: owner's decision, lost its named move"
   },
   "1985": {
    "name": "King's Gambit Declined: Miles Defense",
@@ -6658,10 +6846,7 @@
    "name": "King's Gambit Declined: Soller-Zilbermints Gambit",
    "family": "King's Gambit",
    "stored": "e4 e5 f4 f6 fxe5 Nc6",
-   "fate": "learnable",
-   "moves": "e4 e5 f4 f6 fxe5 fxe5 Qh5+ g6 Qxe5+ Qe7 Qxh8 Qxe4+ Ne2 Qxc2 Qxg8",
-   "master_games": 2,
-   "online_games": 385458
+   "fate": "drop: owner's decision, lost its named move"
   },
   "1999": {
    "name": "King's Gambit Declined: Zilbermints Double Countergambit",
@@ -7023,10 +7208,7 @@
    "name": "King's Pawn Game: Busch-Gass Gambit, Chiodini Gambit",
    "family": "King's Pawn Game",
    "stored": "e4 e5 Nf3 Bc5 Nxe5 Nc6",
-   "fate": "learnable",
-   "moves": "e4 e5 Nf3 Bc5 Nxe5 Qh4 Qf3 Nf6 d3 d6 Nc4",
-   "master_games": 4,
-   "online_games": 5531455
+   "fate": "drop: owner's decision, lost its named move"
   },
   "2169": {
    "name": "King's Pawn Game: Damiano Defense",
@@ -7038,10 +7220,7 @@
    "name": "King's Pawn Game: Gunderam Defense, Gunderam Gambit",
    "family": "King's Pawn Game",
    "stored": "e4 e5 Nf3 Qe7 Bc4 f5",
-   "fate": "learnable",
-   "moves": "e4 e5 Nf3 Qe7 Bc4 d6 O-O Bg4 h3",
-   "master_games": 120,
-   "online_games": 1309356
+   "fate": "drop: owner's decision, lost its named move"
   },
   "2173": {
    "name": "King's Pawn Game: Gunderam Gambit",
@@ -7736,10 +7915,7 @@
    "name": "Queen's Pawn Game: Chigorin Variation, Fianchetto Defense",
    "family": "Queen's Pawn Game",
    "stored": "d4 g6 Nf3 Bg7 Nc3 d5",
-   "fate": "learnable",
-   "moves": "d4 g6 Nf3 Bg7 Nc3 d6 e4 Nf6 Be2 O-O O-O",
-   "master_games": 68,
-   "online_games": 1242168
+   "fate": "drop: owner's decision, lost its named move"
   },
   "2918": {
    "name": "Queen's Pawn Game: Chigorin Variation, Irish Gambit",
@@ -7781,10 +7957,7 @@
    "name": "Queen's Pawn Game: Levitsky Attack, Welling Variation",
    "family": "Queen's Pawn Game",
    "stored": "d4 d5 Bg5 Bg4",
-   "fate": "learnable",
-   "moves": "d4 d5 Bg5 h6 Bh4 c6 e3 Qb6 Qc1 e5 Nf3 e4 Nfd2",
-   "master_games": 2853,
-   "online_games": 9323766
+   "fate": "drop: owner's decision, lost its named move"
   },
   "2924": {
    "name": "Queen's Pawn Game: Mason Attack",
@@ -7915,10 +8088,7 @@
    "name": "Queen's Pawn Game: Zilbermints Countergambit",
    "family": "Queen's Pawn Game",
    "stored": "d4 d5 Nf3 Nf6 c4 b5",
-   "fate": "learnable",
-   "moves": "d4 d5 Nf3 Nf6 c4 e6 Nc3 Be7 Bg5 h6 Bh4 O-O e3",
-   "master_games": 54154,
-   "online_games": 13945515
+   "fate": "drop: owner's decision, lost its named move"
   },
   "2958": {
    "name": "Queen's Pawn Game: Zukertort Variation",
@@ -8016,10 +8186,7 @@
    "name": "Queen's Gambit Declined: Marshall Defense, Tan Gambit",
    "family": "Queen's Gambit",
    "stored": "d4 d5 c4 Nf6 cxd5 c6",
-   "fate": "learnable",
-   "moves": "d4 d5 c4 Nf6 cxd5 Nxd5 e4 Nf6 Nc3",
-   "master_games": 232,
-   "online_games": 8213757
+   "fate": "drop: owner's decision, lost its named move"
   },
   "3003": {
    "name": "Queen's Gambit Declined: Zilbermints Gambit",
@@ -8249,10 +8416,7 @@
    "name": "Queen's Gambit Declined: Alapin Variation",
    "family": "Queen's Gambit",
    "stored": "d4 e6 c4 b6 Nc3 d5",
-   "fate": "learnable",
-   "moves": "d4 e6 c4 b6 Nc3 Bb7 a3 f5 d5 Nf6 g3 Na6 Bg2 Nc5 Nh3 Bd6 O-O Be5 Qc2",
-   "master_games": 1185,
-   "online_games": 1926551
+   "fate": "drop: owner's decision, lost its named move"
   },
   "3160": {
    "name": "Queen's Gambit Declined: Charousek Variation",

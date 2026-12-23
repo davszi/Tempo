@@ -940,8 +940,10 @@ details:
   filter: "I want to eliminate the original length filter and apply the
   grouping that is curerntly applied and then the rebuild". This would replace
   the source decision of 2026-12-07 ("we keep the current opening database").
-  The candidate is built with the rules unchanged: 1,503 learnable lines in 104
-  families instead of 1,243 in 72. Adopting it is the owner's later decision
+  The candidate is built with the rules unchanged, less 37 lines the owner
+  dropped on 2026-12-23 because they no longer play the move they are named
+  after: 1,466 learnable lines in 101 families instead of 1,243 in 72. Adopting
+  it is the owner's later decision
   ([unfiltered source](../topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
 - Section 4 and the drawn trees are from the masters-only CR12. The mixed
   rule's whole-catalog effect (1,226 learnable lines, median 6 own moves)
