@@ -950,6 +950,10 @@ What the page [The catalog](index.md) draws, from the same query. All counts are
 | Extended lines | 455, of them 241 by 1 or 2 own moves; 1,011 lines gained none |
 | Master games at the last position | median 100.5; none for 130 lines; 1 to 9: 167, 10 to 99: 434, 100 to 999: 510, 1,000 to 9,999: 218, 10,000 or more: 7 |
 | Online games at the last position, without bullet | median 22,527.5; 1 to 9: 6, 10 to 99: 16, 100 to 999: 101, 1,000 to 9,999: 387, 10,000 to 99,999: 595, 100,000 or more: 361; 956 lines have 10,000 or more |
+| All games in each database (the explorer's count at the starting position) | 2,997,412 master games, 5,247,579,605 online games: 1,751 times as many |
+| Share of all master games that reach the last position | median 1 in 29,825; 1 in 1,000 or more often: 63 lines, to 1 in 10,000: 455, to 1 in 100,000: 475, to 1 in a million: 275, rarer or never: 198 |
+| Share of all online games that reach the last position | median 1 in 232,941; the same five groups: 2, 83, 399, 618, 364 |
+| Lines with a larger share among masters than online | 1,106; the other 360 have a larger share online |
 
 ## Unfiltered source, adopted on 2026-12-23 {#unfiltered-source-not-adopted-2026-12-23}
 
