@@ -296,6 +296,12 @@ days but keeps the exact-clock review set, so both clocks score the same
 reviews
 ([FSRS training record](../../../docs/topics/fsrs-training/fsrs-training.md#clock-presentation-and-uncertainty-limits)).
 
+Note of 2026-12-23: py-fsrs itself counts whole elapsed days, the full
+24-hour periods between two timestamps
+([FSRS memory record, section 7](../../../docs/topics/fsrs-memory/fsrs-memory.md#7-elapsed-time-whole-and-fractional-days)).
+They are calendar days in this run only because the script stamps every
+session at midnight. No result changes.
+
 Illustration (arithmetic of `floor`, not data): a session on day 2.2 and the
 next on day 2.7 are 0.5 days apart on the exact clock and 0 days apart on
 the calendar clock; a session on day 3.9 and the next on day 4.1 are 0.2

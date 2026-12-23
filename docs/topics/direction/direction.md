@@ -142,9 +142,10 @@ books call them Black's defences) and Benko Gambit Declined. Owner:
   ([review dataset record](../review-dataset/record.md#2-review-session-dataset-schema)).
 - "Days until forgetting" wording: time until scheduled review, or a
   curve-derived threshold ([product backlog 1](../../open/product-backlog.md#1-days-until-forgetting)).
-- The kit's step-back review across the three finished experiments is due,
-  pending the owner's go-ahead
-  ([move-recall experiment, Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next)).
+- No longer open: the kit's step-back review across the three finished
+  experiments ran on 2026-11-26
+  ([capability map](../../CAPABILITY_MAP.md#seen-but-not-built);
+  [move-recall experiment, Next](../../../ml/experiments/2026-11-16-move-recall/2026-11-16-move-recall.md#next)).
 
 ### 3.3 Evidence still missing
 

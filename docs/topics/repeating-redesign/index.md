@@ -79,7 +79,7 @@ Repeating never teaches: it only tests. Help belongs to Learning's [study sessio
 
 <a href="#fig-due">Figure 2</a> shows how a line's review date is set ([record, section 4](../topics/repeating-redesign/repeating-redesign.md#4-when-a-line-is-due)):
 
-- **Each line keeps its own memory and dates**, even lines you learned together in one batch. A joining branch you learned is reviewed as its own short line.
+- **Each line keeps its own memory and dates**, even lines you learned together in one batch. By design, a joining branch you learned is also reviewed, as its own short line; this is not built yet, and only catalog lines enter Repeating today.
 - **The pass chance comes from your memory of each move.** The app predicts how likely you are to recall each move, then the chance that you miss no more moves than the line allows. A miss counts as survivable only if the retry is right, which the app assumes happens half the time.
 - **The review date counts whole days.** So the pass chance on that day is close to 90%, not exactly 90%: 89.8% here, after 90.5% on day 32. The app also shifts each interval of 3 days or more a little at random.
 - **After a review passed on its due day, the next one comes later.** A review done early or on the same day behaves differently ([How is an opening reviewed?](repeating-session.html#when)).

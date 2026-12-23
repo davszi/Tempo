@@ -24,7 +24,8 @@ for unreviewed/overdue/today cases, and the same calculation in UI and demo.
 `next_review_at`. The backend also returns recall and stability.
 `backend/demo.py` prints stability and the next timestamp, not that relative
 day label. A due date is a schedule, not proof of exactly when recall crosses
-90%: learning/relearning steps and scheduler options matter.
+90%: rounding to whole days and fuzzing move it; the app uses no learning or
+relearning steps.
 
 Unresolved choice: time until scheduled review, or a separate curve-derived
 threshold estimate such as 50% recall. Recommend scheduled-review wording

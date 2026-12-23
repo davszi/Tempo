@@ -124,7 +124,7 @@ The column `learnable` stores which rows are which, because the tree alone does 
 
 ## Five tables link lines to players
 
-<p class="bs-lead">Three tables hold the catalog; two hold a player's progress and history, and both point at catalog lines by <code>line_id</code>.</p>
+<p class="bs-lead">Three tables hold the catalog; two hold a player's progress and history, and both point at catalog lines by <code>line_id</code>. The running app adds tables for <a href="catalog-data-record.html#study-tables-in-the-same-database">study batches</a> and <a href="catalog-data-record.html#account-tables-in-the-same-database">accounts</a>.</p>
 
 <figure class="oc-figure" id="data-relationships">
 <!-- figure-svg: schema -->

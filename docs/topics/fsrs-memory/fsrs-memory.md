@@ -457,7 +457,8 @@ Section 7 example; same-day values in 5.3.
 - Not checked: the deployed app's installed py-fsrs version (the requirement
   allows any 6.x); fuzzed due dates of real cards; whether any of these
   curves describes real players.
-- [System architecture](../system-architecture/system-architecture.md#initial-card-grading-and-update)
-  says the app "does not set custom learning steps or fuzzing". The code sets
-  both step lists empty (`ml_engine.py:89`) and leaves py-fsrs's default
-  fuzzing on.
+- Read on 2026-12-23: the code sets both step lists empty
+  (`ml_engine.py:134`) and leaves py-fsrs's default fuzzing on, and
+  [System architecture](../system-architecture/system-architecture.md#initial-card-grading-and-update)
+  now says the same. An earlier version of it said the app "does not set custom
+  learning steps or fuzzing".

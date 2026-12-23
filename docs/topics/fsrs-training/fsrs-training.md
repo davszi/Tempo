@@ -36,7 +36,7 @@ sessions (`new`/`learning`) test nothing, because the arrow shows the move. Guid
 short-delay reviews still update state; they are neither negative examples
 nor discarded from replay. Binary success is `grade > 1`, which under the
 [session grading rule](../session-grading/session-grading.md) means at most
-L(M) mistakes. Since 2026-11-16 `load_cards` uses the app clock by default:
+L(M) mistakes, each put right on its one retry (since 2026-12-09). Since 2026-11-16 `load_cards` uses the app clock by default:
 whole elapsed days, the floor of the exported `t_days` (`clock="app"`), as
 the app's py-fsrs scheduler counts them; `clock="exact"` keeps the
 floating-point `t_days` (rounded to four decimals by the package), the
@@ -226,7 +226,8 @@ reviews pass; 60 hold-out clients agree):
 2. Training on the true chance adds nothing: B1 is 0.0008 log-loss worse than
    A1c (95% interval 0.0004 to 0.0012).
 3. A1 scores 0.7135 on exact elapsed time but 0.6127 on calendar days, the
-   clock py-fsrs trains on; there A1c scores 0.6117 and the two do not differ
+   clock its script gave py-fsrs by stamping each session at midnight
+   (py-fsrs itself counts whole elapsed days); there A1c scores 0.6117 and the two do not differ
    (interval includes zero). This comparison did not establish a trainer
    advantage on the calendar-day clock; training and scheduling must use
    compatible elapsed-time conventions.
@@ -483,8 +484,9 @@ the first run's global fit against the hidden truth.
   on the cleaned catalog remains undecided; neither A/B study required it.
   Source support for personalization is not a real-player rollout decision.
 - The retired plan asked whether collection should use family popularity
-  and where the catalog build should live. Current collection is uniform
-  because SQLite has no popularity field. [Catalog & data](../catalog-data/catalog-data.md)
+  and where the catalog build should live. Current collection is uniform:
+  the catalog stores `master_games` and `online_games` since 2026-12-08, but
+  the generator does not read them. [Catalog & data](../catalog-data/catalog-data.md)
   owns build/provenance; changing collection weighting needs an agreed
   experiment scope. Migration did not silently accept the old proposal.
 

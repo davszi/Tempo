@@ -89,7 +89,7 @@ The study compares three fits, called arms. A1 uses the official py-fsrs optimiz
 
 - **Does fitting beat the defaults?** Yes. A1c (0.6084) and B1 (0.6091) close 86% of the gap. A1 closes 46% when scored on exact elapsed time (0.7135). A constant that always predicts the players' pass rate scores 0.6661, better than the defaults.
 - **Does training on the hidden true chance add anything?** No. B1 is 0.0008 worse than A1c in log-loss ([chapter 4](#target)).
-- **Does the py-fsrs optimizer differ from the shared trainer?** Not once both are scored on the same clock. The clock is the way elapsed time is counted, and py-fsrs counts whole calendar days. Scored on calendar days, A1 reaches 0.6127 and A1c 0.6117 ([chapter 5](#clock)).
+- **Does the py-fsrs optimizer differ from the shared trainer?** Not once both are scored on the same clock. The clock is the way elapsed time is counted, and A1 was trained on whole calendar days. Scored on calendar days, A1 reaches 0.6127 and A1c 0.6117 ([chapter 5](#clock)).
 
 {figure("fig-logloss", F.ll_dots_chapter(),
         "<strong>Figure 1.</strong> Exact-clock log-loss of each weight set on test players (filled) and hold-out players (open); lower is better. The hold-out players were generated separately and agree with the test players. The record states the perfect predictor's score for test players only. " + SRC)}
@@ -204,11 +204,11 @@ parts.append('<section class="card" id="clock">\n\n' + face(
     "Scored on the calendar days py-fsrs trains on, A1 matches the shared trainer",
     F.clock_face(1200), F.clock_face(290, True),
     "Synthetic · 60 test players · both clocks score the same reviews · the calendar comparison was added after A1 was first scored") + f'''
-## Counted in the calendar days py-fsrs uses, A1 matches the shared trainer
+## Counted in the calendar days A1 was trained on, A1 matches the shared trainer
 
-<p class="bs-lead">The trainers do not differ when scored on the whole calendar days that py-fsrs counts: A1 reaches 0.6127 against A1c's 0.6117.</p>
+<p class="bs-lead">The trainers do not differ when scored on the whole calendar days A1 was trained on: A1 reaches 0.6127 against A1c's 0.6117.</p>
 
-Elapsed time can be counted in two ways. The shared trainer uses the exact time between sessions. py-fsrs, the library the app schedules with, counts whole calendar days. To train A1 on that clock, the A1 script stamps each session at midnight of its day. <a href="#fig-clock-rule">Figure 4</a> shows the difference on a ruler of days 2 to 5, with a mark at each midnight. A session on day 2.2 and the next on day 2.7 are exactly 0.5 d apart, but 0 d apart on the calendar. Sessions on day 3.9 and day 4.1 are exactly 0.2 d apart, but 1 d apart on the calendar. These positions illustrate the rounding; they are not data.
+Elapsed time can be counted in two ways. The shared trainer uses the exact time between sessions. py-fsrs, the library the app schedules with, counts whole elapsed days: the full 24-hour periods between two reviews. The A1 script stamps each session at midnight of its day, so in this study those whole days are calendar days. <a href="#fig-clock-rule">Figure 4</a> shows the difference on a ruler of days 2 to 5, with a mark at each midnight. A session on day 2.2 and the next on day 2.7 are exactly 0.5 d apart, but 0 d apart on the calendar. Sessions on day 3.9 and day 4.1 are exactly 0.2 d apart, but 1 d apart on the calendar. These positions illustrate the rounding; they are not data.
 
 {figure("fig-clock-rule", F.clock_mech_chapter(), "<strong>Figure 4.</strong> Two pairs of sessions measured on both clocks. Exact time keeps the fraction of a day; calendar days count midnights crossed. Illustration of <code>floor</code>, not data. Source: <code>train_pyfsrs.py</code> of the <a href=\"" + EXP + "\">2026-11-14 experiment</a>. Generator: this page's HTML.")}
 At first, A1 was scored only on exact time. There it reached 0.7135 and looked far worse than A1c. py-fsrs trains on calendar days, so every arm was then also scored on calendar days. Both clocks score the same set of reviews. <a href="#fig-clock">Figure 5</a> shows what changed.

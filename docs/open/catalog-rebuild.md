@@ -26,7 +26,7 @@ The proposal changes the catalog's content and three of its decisions:
 [decision 7](../topics/catalog-data/catalog-data.md#7-lines-form-a-tree-through-parent_line_id)
 (parents found by position instead of by move prefix) and
 [decision 8](../topics/catalog-data/catalog-data.md#8-only-subvariations-can-be-learned)
-(unchanged as a rule, but applied to new heading rows). It adds two columns
+(unchanged as a rule, but applied to new heading rows). It adds six columns
 and one table, and a tool that rebuilds the catalog from source lines.
 
 Out of scope, by the owner's decisions of 2026-12-01
@@ -569,8 +569,7 @@ The same run with the four traps protected, which the owner replaced, is
 
 The first analysis, before the case split and the mixed CR12, from
 `rebuild.json`, `classify.json` and `extend.json`. It is kept as the
-evidence the owner's decisions of 2026-12-01 to 2026-12-07 were made on; the
-database page's figures still show it.
+evidence the owner's decisions of 2026-12-01 to 2026-12-07 were made on.
 
 These results merge every move-order case. With the case split of CR6, 24
 more lines stay after trim and merge (1,408) and 1,234 lines are learnable
@@ -936,8 +935,9 @@ details:
 
 ## 8. Open questions
 
-- Section 4 and the drawn trees are from the masters-only CR12. The mixed
-  rule's whole-catalog effect (1,226 learnable lines, median 6 own moves)
+- Settled on 2026-12-08: section 4 and the drawn trees first showed the
+  masters-only CR12 and now show the full run with the accepted rules. The mixed
+  rule's first whole-catalog effect (1,226 learnable lines, median 6 own moves)
   is in the [analysis](../topics/catalog-data/evidence/rebuild-analysis/rebuild-analysis.md#attempt-5-dropping-lines-that-cannot-reach-5-own-moves-2026-12-08),
   without recomputed headings.
 - The full run with the accepted rules (2026-12-08,

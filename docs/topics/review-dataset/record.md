@@ -12,7 +12,7 @@
 
 This topic record specifies:
 1. The **Review Session Dataset Schema** (the CSV interface capturing synthetic and human review telemetry).
-2. The **grading inputs the export carries**, the earlier grading rule still implemented, and the synthetic evidence gathered while the new rule was chosen (section 3). The decided rule itself is specified in the [session grading record](../session-grading/session-grading.md).
+2. The **grading inputs the export carries**, the earlier grading rule that older datasets carry, and the synthetic evidence gathered while the new rule was chosen (section 3). The decided rule itself is specified in the [session grading record](../session-grading/session-grading.md).
 3. The **Stage 2 Calibration Pipeline** (tuning synthetic client hyperparameters from empirical human testing data).
 
 Status: the schema is implemented in `ml/tempo_ml/simulator/grading.py`.
@@ -126,8 +126,8 @@ player from what only the simulator knows.
 Illustrative, not taken from any generated dataset. The move times, elapsed
 time, stability before the review, difficulty and practice count are chosen
 by hand; the other values are computed from them with the package's own
-functions (run on 2026-11-25 at `54c6d0c`; formula arithmetic, no
-simulator run). The line is a real catalog line: `line_id` 2565,
+functions (run on 2026-11-25 at `54c6d0c`, `p_pass` again on 2026-12-23
+under the rule of 2026-12-09; formula arithmetic, no simulator run). The line is a real catalog line: `line_id` 2565,
 `Italian Game: Scotch Gambit`, nine plies, played from White, so M = 5
 player moves (`backend/tempo_demo.sqlite`; `ml/tempo_ml/catalog.py`,
 `white_moves = (plies + 1) // 2`).
@@ -142,7 +142,7 @@ player moves (`backend/tempo_demo.sqlite`; `ml/tempo_ml/catalog.py`,
 | `t_days`, `review_status` | 3.2, `review` | Chosen |
 | `grade` | 2 (Hard) | `calculate_session_grade`: k = 1 equals the mistake limit L(5) = 1 |
 | `retrievability` | 0.956149 | `retrievability(3.2, 8.0, 0.5)`, stability 8.0 days and forgetting power C = 0.5 chosen |
-| `p_pass` | 0.982403 | `p_pass(0.956149, 5)`: chance of at most one mistake in five moves |
+| `p_pass` | 0.890776 | `p_pass(0.956149, 5)`: chance of at most one mistake in five moves, put right on its one retry (chance 0.5). Under the rule of 2026-11-16, without the retry, it was 0.982403 |
 | `stability_before` → `stability_after` | 8.0 → 12.715509 | `FSRSMemory.default(0.5).update(8.0, 5.0, 3.2, R, 2)`: FSRS-6 default weights, difficulty 5.0 chosen |
 | `reps_before` → `reps_after` | 3 → 4 | `next_reps(3, lapsed=False)`: Hard is not a lapse |
 | `num_moves`, `blunders`, `line_id` | 5, 1, 2565 | Hidden sidecar columns (`GROUND_TRUTH_COLUMNS`) |
@@ -524,7 +524,7 @@ chapter), and this record keeps those facts and numbers unchanged.
 | Displayed numbers or construction | Canonical source |
 |---|---|
 | Seven `sessions.csv` fields; grade 1 Again to 4 Easy | Section 2.1 |
-| Worked example: line 2565, 5 moves, move times 1300 / 1100 / 1250 / 1900 then 1400 / 1150 ms, 3.2 days, grade 2, 8100 ms, accuracy 0.8, retrievability 0.956149, p_pass 0.982403, stability 8.0 → 12.715509, reps 3 → 4, blunders 1 | Section 2.4; illustrative, values computed with the package's functions, not a generated row |
+| Worked example: line 2565, 5 moves, move times 1300 / 1100 / 1250 / 1900 then 1400 / 1150 ms, 3.2 days, grade 2, 8100 ms, accuracy 0.8, retrievability 0.956149, p_pass 0.890776, stability 8.0 → 12.715509, reps 3 → 4, blunders 1 | Section 2.4; illustrative, values computed with the package's functions, not a generated row |
 | Four catalog lines named `Italian Game: Giuoco Pianissimo` | Section 2.4 |
 | What the app stores per attempt; who reads which file; diagnostic `true-recall` arm | Section 2.3 |
 | Six files of one run; rounding to four and six decimals and whole milliseconds; manifest hashes every CSV in the folder | Section 5 |

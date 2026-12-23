@@ -2,7 +2,7 @@
 
 ## Scope and ownership
 
-This topic owns the current opening catalog, its four-table SQLite storage
+This topic owns the current opening catalog, its five-table SQLite storage
 contract, line identity, family/parent/learnability decisions and startup
 migration. [Historical provenance](provenance.md) retains the retired library
 classifier, original input identities and game evidence; it is supporting
@@ -33,8 +33,9 @@ plays a line's own moves and its stored case-1 routes in turn
 Implemented in the backend and frontend Learning flow; see
 [implementation](#implementation). The catalog review was recorded on
 2026-11-13. Same-family parent links and startup migration were settled with
-the user, as recorded in [the worklog](../../worklog.md); the other catalog
-choices still await team confirmation. See [open questions](#open-questions).
+the user, as recorded in [the worklog](../../worklog.md). The owner confirmed
+decision 4 and accepted the changed decisions 6 to 8 later; what still waits is
+in [open questions](#open-questions).
 The current `ml/tempo_ml/catalog.py` reads this SQLite catalog; historical
 opening-building scripts and their CSV workflow are described in
 [opening library](provenance.md).
@@ -326,7 +327,7 @@ One row per opening line or heading. Each line contains moves for both colors.
 |---|---|
 | `line_id` | Integer primary key. Current upserts and recognized migrations preserve existing line IDs. |
 | `family_id` | Reference to `opening_families.family_id`. One family can have many lines. A line's side is its family's side. |
-| `parent_line_id` | Reference to `opening_lines.line_id`: the longest other line of the same family whose moves start this line. Empty when there is none. |
+| `parent_line_id` | Reference to `opening_lines.line_id`: the line of the same family this line hangs under in the tree, the closest branch point on its route. The import tool sets it by position ([decision 7](#7-lines-form-a-tree-through-parent_line_id)); `Store.add_line` links an added line by its moves. Empty when there is none. |
 | `name` | Full name of the opening line. Several lines can share a name. |
 | `eco` | Lichess opening classification code. Multiple lines can share a code. |
 | `moves_uci` | Ordered move sequence for White and Black in UCI notation, unique within its family. With the family, the line's permanent identity. |
@@ -536,8 +537,12 @@ db.close()
 
 ## Open questions
 
-- The team has to confirm the catalog choices other than the same-family
-  parent-link rule and startup migration, which the worklog records as settled.
+- No team confirmation is recorded for decisions 2, 3 and 5 or for the side
+  labels of decision 1. Settled are decision 4 (the owner, 2026-12-07),
+  decisions 6 to 8 as the rebuild changed them (the owner, 2026-12-08, with no
+  separate team confirmation asked:
+  [catalog rebuild, section 7](../../open/catalog-rebuild.md#7-decisions)) and
+  startup migration, decision 9 (the worklog).
   The [opening library open questions](provenance.md#open-questions)
   include confirmation of side labels.
 - The catalog rebuild was implemented on 2026-12-08 and changed decisions 6
@@ -878,6 +883,23 @@ attempts and a completion graded Hard) and two Learning sessions of the same
 shape. These events, recorded on 2026-11-13, store session side `white` on
 this Black family: the session side is stored apart from the family side.
 
+## Study tables in the same database
+
+Read in `backend/store.py` (`PRACTICE_SCHEMA`) on
+2026-12-23. Learning in batches adds three tables. The backend creates them
+when it opens a database; the committed `backend/tempo_demo.sqlite` does not
+hold them.
+
+| Table | One row per | Holds |
+|---|---|---|
+| `study_batches` | Batch of one opening for one player | Status (`in_study` or `finished`), when it was created and finished, study sessions done, the first day of the current study window and the day of the last session that counted |
+| `study_batch_items` | Line of a batch, in walk order | The catalog line, or no line for a joining branch, its moves and its number of new own moves |
+| `study_attempts` | Move attempt in a study session or relearn | Player, batch, session number, step (`show`, `fading` or `recall`), the line's moves, the move played, whether it was right, its response time and when |
+
+The rules they serve are in the
+[Batching](../learning-redesign/learning-redesign.md) and
+[Studying](../learning-study/learning-study.md) records.
+
 ## Account tables in the same database
 
 Source inspection at `54c6d0c` on 2026-11-25. Since `4754804`,
@@ -885,7 +907,8 @@ Source inspection at `54c6d0c` on 2026-11-25. Since `4754804`,
 unique `email`, `name`, `password_hash`, unique `google_sub`, `created_at`),
 `auth_sessions` and `password_resets`. `Accounts.__init__` creates them through
 the store's own write transaction, so they live in the same SQLite file as the
-four catalog and practice tables when the web app runs. A signed-in player's
+five catalog and practice tables and the three
+[study tables](#study-tables-in-the-same-database) when the web app runs. A signed-in player's
 `player_id` is their `user_id` (module docstring; `backend/web.py` uses
 `user["user_id"]` for a request with a session cookie); a guest sends a UUID
 that is not a registered account. No foreign key ties `player_id` in
@@ -934,7 +957,7 @@ These are implementation facts, not new runtime or migration test results.
   serializes supplied timestamps to UTC ISO text with microseconds.
 - Family names are unique, and ordered move strings are unique within a
   family (since 2026-12-08; before, across the catalog). Catalog name and ECO are
-  required, with no uniqueness constraint on either. The four store tables
+  required, with no uniqueness constraint on either. The five store tables
   include no players or accounts table: `player_id` is required text, and
   `(player_id, line_id)` is the progress primary key. The HTTP layer's UUID
   check is an application boundary, not a database identity/authentication
@@ -943,8 +966,9 @@ These are implementation facts, not new runtime or migration test results.
 - Table checks restrict family side, event type, mode, optional session side,
   correctness, nonnegative response time and optional FSRS grade. Foreign keys
   connect families, lines, parent lines, events and progress. They do not prove
-  that a parent is a shorter same-family prefix; `link_parents` establishes
-  that property. The database does not validate UCI legality, timestamp format,
+  that a parent is a branch point on the line's route: the import tool sets
+  parents by position, and `link_parents` sets them by move prefix only in the
+  oldest layouts. The database does not validate UCI legality, timestamp format,
   FSRS JSON validity or per-event conditional field requirements.
 - Named indexes are `opening_lines_family`, `opening_lines_parent`,
   `practice_events_player` on `(player_id, event_id)` and `player_lines_due`

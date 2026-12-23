@@ -47,7 +47,7 @@ math = true
 <div><dt>num_moves</dt><dd>5</dd></div>
 <div><dt>blunders</dt><dd>1</dd></div>
 <div><dt>retrievability</dt><dd>0.956149</dd></div>
-<div><dt>p_pass</dt><dd>0.982403</dd></div>
+<div><dt>p_pass</dt><dd>0.890776</dd></div>
 <div><dt>stability (days)</dt><dd>8.0 → 12.715509</dd></div>
 <div><dt>reps</dt><dd>3 → 4</dd></div>
 </dl>
@@ -61,7 +61,7 @@ math = true
 
 <p class="bs-lead">Every simulated review writes one row of seven fields that a real app could also record, and one row of hidden memory state, known only to the simulator, at the same position in a second file.</p>
 
-For example, one review of a 5-move opening line with one mistake writes the observable row `synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8`. In the hidden file, the same review records the two chances the simulator used to produce it: the per-move recall 0.956149 and the pass chance 0.982403. The [worked example](#schema-example) below explains each field.
+For example, one review of a 5-move opening line with one mistake writes the observable row `synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8`. In the hidden file, the same review records the two chances the simulator used to produce it: the per-move recall 0.956149 and the pass chance 0.890776. The [worked example](#schema-example) below explains each field.
 
 A synthetic player is a simulated person with its own speed and memory ([Synthetic players](synthetic-clients.html)). When it reviews a line, it plays the line's moves from memory. Each move has a first attempt, and a wrong first attempt is taken back and retried. When the review ends, the simulator writes two rows at once. [Figure 1](#fig-destinations) shows where each part of the review is kept, in the simulator and in the app a real player uses.
 
@@ -89,7 +89,7 @@ A synthetic player is a simulated person with its own speed and memory ([Synthet
 
 ```text
 sessions.csv      synth_balanced_007,Italian Game: Scotch Gambit,review,3.2,2,8100,0.8
-ground_truth.csv  line_id 2565, num_moves 5, blunders 1, retrievability 0.956149, p_pass 0.982403,
+ground_truth.csv  line_id 2565, num_moves 5, blunders 1, retrievability 0.956149, p_pass 0.890776,
                   stability 8.0 -> 12.715509 days, reps 3 -> 4
 ```
 

@@ -56,8 +56,8 @@ and the app; Review Data keeps the export's grading inputs and the earlier
 synthetic evidence. The Session Grading record keeps the earlier rules; the
 Grading a review page explains only the current one.
 Historical study protocols and results remain with their producing
-experiments; since 2026-11-26 each of the three studies has its own study
-page and study record, and Training keeps the method. FSRS memory has its
+experiments; since 2026-11-26 each of the first three studies has its own study
+page, whose record is the experiment's own record, and Training keeps the method. FSRS memory has its
 own explanation page and record; Direction gathers open directions without
 owning them. The completed retraining plan's durable
 requirements are incorporated into Training; its superseded task text remains

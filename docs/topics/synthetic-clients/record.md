@@ -210,7 +210,8 @@ collection policy and producer differences. The [FSRS training record](../fsrs-t
 owns fitting, evaluation and historical results.
 
 - Every repertoire move has an independent first-attempt recall draw with
-  the same line-level R. A review passes with at most L(M) mistakes, so its
+  the same line-level R. A review passes with at most L(M) mistakes,
+  each put right on its one retry, so its
   chance is `p_pass(R, M)` (`ml/tempo_ml/pass_chance.py`), where M is the
   number of the player's moves. Hidden stability and familiarity remain per
   line, not separate states for each move.
@@ -431,7 +432,10 @@ catalog lines with unique names within a repertoire; the app admits only
 lines no other catalog line extends. The package caps attempts at five;
 the app supports retries and explicitly stopped reviews. These implemented
 differences do not amend the accepted product requirements. Their effect on
-transfer to human app practice has not been measured.
+transfer to human app practice has not been measured. "Lines no other
+catalog line extends" describes the catalog before 2026-12-08: since then the
+stored `learnable` flag decides, 16 learnable lines have lines below them, and
+since 2026-12-09 the package reads only learnable lines too.
 
 Hidden FSRS memory is not an exact unmodified FSRS process: its stability
 update has a lapse floor and the whole session's grade, while the chance

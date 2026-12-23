@@ -78,7 +78,7 @@ The two modes differ in who chooses, what you see and what finishing means:
 
 Both modes write to one shared practice record: the same history the planner reads when it chooses your next review. Each opening is played from its family's side, so the Italian Game is played as White, and your opponent's replies are played for you.
 
-These are the settled rules for the two modes, recorded in <a href="docs.project_context.md.html#9-the-earlier-prototype">project context, sections 4 and 9</a>. The current app follows them in Learning. In Repeating it differs in two places, which the <a href="#open-difference">open difference</a> chapter shows; no decision has been made between the two versions.
+These are the settled rules for the two modes, recorded in <a href="docs.project_context.md.html#9-the-earlier-prototype">project context, sections 4 and 9</a>. The current app follows them in Learning. In Repeating it differs in one place, which the <a href="#open-difference">open difference</a> chapter shows; no decision has been made between the two versions.
 
 </section>
 
@@ -216,7 +216,7 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 <div class="lr-tl-out">
 <div><b>Finishing Learning</b>The line joins your repertoire. Its first review is due at 04:00 on your next day.</div>
 <div class="is-key"><b>Finishing Repeating</b>The review gets a grade, and your memory of the line a new next review date.</div>
-<div class="is-held"><b>Leaving early</b>The attempts already saved stay. The schedule does not change.</div>
+<div class="is-held"><b>Leaving early</b>The attempts already saved stay. The schedule changes only when a wrong move still waits for its retry: the review then counts as Again.</div>
 </div>
 </div></div>
 <p class="slide-scope">Worked example: Italian Game, Giuoco Pianissimo, Normal, played as White · built from the code, not a recorded session · the grade and the date have their own pages</p>
@@ -247,9 +247,9 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 <figcaption><strong>Figure 4.</strong> The rows one example review writes, in order. Move position counts half-moves from the start of the line, so White's moves sit at 0, 2, 4 and 6; a wrong attempt and its correction share a position. A worked example built from the code, not a recorded session: no grade is shown because it depends on timings this example does not have. Source: <a href="app-practice-record.html#what-one-session-saves">what one session saves</a>.</figcaption>
 </figure>
 
-**Attempts are saved one by one.** Every attempt the server receives becomes its own row, right or wrong, with the time you took. Nothing waits for the end of the line. If you leave halfway, the attempts you made stay in the record, but nothing else happens: there is no finished session and no change to your schedule.
+**Attempts are saved one by one.** Every attempt the server receives becomes its own row, right or wrong, with the time you took. Nothing waits for the end of the line. If you leave halfway, the attempts you made stay in the record. Normally nothing else happens: there is no finished session and no change to your schedule. The exception is a review you leave while a wrong move waits for its retry: it is saved as Again and rescheduled.
 
-**Finishing a Repeating review.** With the last move, the server grades the review as Again, Hard, Good or Easy, updates the line's memory state and sets its next review date, all in the same save as that last move. <a href="session-grading.html">Grading a review</a> explains how the attempts become a grade, and <a href="fsrs-memory.html">How FSRS models memory</a> explains how the grade sets the next date. Choosing to learn the line again after a mistake also finishes the review: it is saved as Again and rescheduled before Learning starts.
+**Finishing a Repeating review.** With the last move, the server grades the review as Again, Hard, Good or Easy, updates the line's memory state and sets its next review date, all in the same save as that last move. <a href="session-grading.html">Grading a review</a> explains how the attempts become a grade, and <a href="fsrs-memory.html">How FSRS models memory</a> explains how the grade sets the next date. A second miss on the same move, a mistake over the line's limit or "I don't remember" ends the review early: it is saved as Again and rescheduled, and the result then offers to learn the line again.
 
 **Finishing a Learning session.** The first time you complete a line in Learning, it joins your repertoire. Its first review is due at 04:00 on your next local day, so the line gets a night before it is tested. You can review early for a grade, or practise without hints without changing the schedule. Learning a line again later does not reset its schedule.
 
@@ -315,7 +315,7 @@ Your progress lives in three places. The browser keeps small things for you: whe
 
 A wrong move saves nothing, so a lesson where you only made mistakes starts from the beginning. Finishing the line clears the saved position, and so does starting over. If the saved position no longer fits the line, the app clears it and tells you the lesson starts again.
 
-Reviews keep no such position. The server holds one active session per player, so starting another lesson or review replaces it, and a server restart loses it. Leaving a review in the middle keeps the attempts you made but does not grade the review; you start a fresh review later.
+Reviews keep no such position. The server holds one active session per player, so starting another lesson or review replaces it, and a server restart loses it. Leaving a review in the middle keeps the attempts you made but does not grade the review, unless a wrong move waits for its retry, which counts as Again; you start a fresh review later.
 
 What happens to each kind of progress:
 

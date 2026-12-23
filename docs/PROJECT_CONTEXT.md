@@ -249,7 +249,7 @@ From the concept:
 
 ## 9. The earlier prototype
 
-An earlier HTML prototype of TEMPO exists, but it is not part of the repository, so you will not have access to it. Everything from it that matters for the current work is recorded here.
+An earlier HTML prototype of TEMPO exists. The repository holds a single-file HTML prototype, `prototype/tempo.html`, added on 2026-11-13 ([App & Practice record](topics/app-practice/app-practice.md)); no record says whether it is the same one. Everything from it that matters for the current work is recorded here.
 
 **Settled behaviour for Repeating Mode:**
 
@@ -271,6 +271,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 ## 10. Working guidelines for agents
 
 - Treat sections 1–9 as context, not as a spec. The only settled points are the Repeating Mode behaviour (sections 4 and 9) and the use of synthetic clients for training data (section 7). Do not present any other design choice as settled.
+  - Later decisions, recorded with their dates after this rule was written: the grading rule ([Session Grading](topics/session-grading/session-grading.md)), per-move recall ([Move recall](topics/move-recall/move-recall.md)), the Learning design ([Learning overview](topics/learning-why/learning-why.md)) and the Repeating design ([Repeating overview](topics/repeating-redesign/repeating-redesign.md)). How this rule should name them is the owner's to say.
 - When a question is open, lay out options and trade-offs and flag it for team discussion.
 - Use the vocabulary in section 3.
 - If the official project page or any other material conflicts with this file, point out the difference instead of resolving it silently.
@@ -284,7 +285,7 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/index.md`: curated reading order and the boundary between overview pages and canonical Reference records.
 - `docs/topics/app-practice/index.md`: Learning and Repeating (`learning-and-repeating.html`), the player journey and browser overview.
 - `docs/topics/fsrs-memory/`: How FSRS models memory, with the record `fsrs-memory.md` and the figure generator.
-- `docs/topics/study-multiplicative-memory/`, `docs/topics/study-fsrs-memory/`, `docs/topics/study-move-recall/`: one study page and study record for each dated experiment in `ml/experiments/`.
+- `docs/topics/study-multiplicative-memory/`, `docs/topics/study-fsrs-memory/`, `docs/topics/study-move-recall/`: one study page for each of the first three experiments. The record of a study page is the experiment's own record in `ml/experiments/`; the later experiments have a record and no page.
 - `docs/topics/weight-space-programming/`: the weight-space programming concept page and its record (moved from `docs/open/` on 2026-11-26).
 - `docs/topics/direction/`: What comes next; its record links each open direction to its owner.
 - `docs/topics/system-architecture/index.md`: technical component and deployment boundaries.

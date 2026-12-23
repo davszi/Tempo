@@ -262,7 +262,6 @@ Their owners record these as open; none blocks a direction above on its own.
 - **Grading inputs in the session export:** adding line length, mistakes and mean time is recommended, not decided ([session grading 6.3](session-grading-record.html#63-exported-inputs)).
 - **Catalog identity of human training rows:** a versioned export with the line's id, or a separate identity map ([what the simulator records](review-dataset.html), [record section 2](review-dataset-record.html#2-review-session-dataset-schema)).
 - **"Days until forgetting" wording:** time until the scheduled review, or a threshold from the forgetting curve ([product backlog 1](docs.open.product-backlog.md.html#1-days-until-forgetting)).
-- **A step-back review across the three finished experiments:** due under the documentation kit's rules, pending the owner's go-ahead ([move-recall study, Next](study-move-recall-record.html#next)).
 
 </section>
 
