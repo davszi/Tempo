@@ -2,6 +2,16 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Ignore practice replays when the next line starts
+
+At a project member's request ("Fix the replay"), an opening's next line now starts from the last graded review, not from a practice replay of it. Before, a clean replay after an Again let the next line skip the moves the player had just failed: in the reproduced case it started at half-move index 24, now at 0. A mistake in a replay no longer brings back cleanly played moves either.
+
+- **Code:** `PracticeController` keeps the last graded review (`graded`) apart from the last ended one (`ended`), which still serves replays, also a replay of a replay. No endpoint or stored data changed.
+- **Tests:** two new ones in `backend/tests/test_learning_batches.py`, both failing before the change.
+- **Records:** [session grading, sections 4.3 and 6.11](topics/session-grading/session-grading.md#611-a-practice-replay-moves-the-next-lines-start), the page Grading a review, and the open-work route.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows. The formula check was skipped, because Node.js was not found. The app was not played in a browser. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Correct the open items of the grading rule
 
 At a project member's request, every open item on [Grading a review](topics/session-grading/index.md#next) was compared with the code and experiments at `3f44a63`; the outdated ones are corrected in the [record](topics/session-grading/session-grading.md#6-open-items), the page and the open-work route.

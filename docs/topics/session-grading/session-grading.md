@@ -355,6 +355,8 @@ line may skip the shared moves
   the line has its full limit `L(M)`.
 - **Time from new moves.** `T̄` uses only the newly played moves, and the
   first newly played move is not timed, as a line's first move is not.
+- **Graded reviews only.** "The earlier line" is the last graded review; a
+  practice replay of it changes nothing (section 6.11).
 
 ### 4.4 Scope
 
@@ -435,7 +437,7 @@ CSV stays open (section 6.3).
 
 ## 6. Open items
 
-Items 6.2, 6.3, 6.5 to 6.9 and 6.11 are open (6.2 in the simulator only); 6.1 is resolved and 6.10 done. Item 6.4 is a
+Items 6.2, 6.3 and 6.5 to 6.9 are open (6.2 in the simulator only); 6.1 is resolved, 6.10 done and 6.11 fixed. Item 6.4 is a
 trade-off accepted on 2026-11-16, kept here because it qualifies `CAP_MS`.
 
 ### 6.1 Memory update for a passed review with mistakes
@@ -558,26 +560,31 @@ simulator's lapse floor and does not describe the players' memory
 
 ### 6.11 A practice replay moves the next line's start
 
-Found on 2026-12-23, not decided. In a review session the next line starts
+Fixed on 2026-12-23, at the request of a project member (Git author
+andrei-foltis): "Fix the replay". In a review session the next line starts
 after the shared moves that the line before played cleanly (section 4.3).
-"Play it again as practice" replaces the ended review that
-`next_in_opening` reads (`PracticeController.ended`), so a clean replay
-after an Again counts the failed moves as recalled, and the next line skips
-them. That conflicts with section 4.2: a replay follows the corrections and
-is no evidence of memory.
+Until the fix, "Play it again as practice" replaced the ended review that
+`next_in_opening` read, so a clean replay after an Again counted the failed
+moves as recalled, and the next line skipped them. That conflicted with
+section 4.2: a replay follows the corrections and is no evidence of memory.
 
-Reproduced at `3f44a63` on temporary copies of the demo database, with two
-Ruy Lopez lines and the first move missed twice (part 2 of the
+`next_in_opening` now reads the last graded review
+(`PracticeController.graded`), which a replay never changes. It works both
+ways: a mistake in a replay no longer brings back shared moves that the
+graded review played cleanly. Known weakness: after a failed line and a
+clean replay, the player plays the shared moves once more in the next line.
+
+Measured on temporary copies of the demo database, with two Ruy Lopez lines
+(part 2 of the
 [2026-12-23 script](evidence/2026-12-23-known-weaknesses/known_weaknesses.py)):
 
-| Before the next line | Grade | Next line starts at half-move index |
-|---|---|---|
-| Clean review | Good | 24 |
-| First move missed twice | Again | 0 |
-| The same, then a clean practice replay | Again | 24 |
+| Before the next line | Grade | Start before the fix, at `3f44a63` (half-move index) | Start after the fix |
+|---|---|---|---|
+| Clean review | Good | 24 | 24 |
+| First move missed twice | Again | 0 | 0 |
+| The same, then a clean practice replay | Again | 24 | 0 |
 
-Proposed, not accepted: `next_in_opening` ignores practice replays and uses
-the graded review. No test covers this case yet.
+Two tests in `backend/tests/test_learning_batches.py` cover both ways.
 
 ## 7. Decisions and rationale
 

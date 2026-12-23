@@ -222,6 +222,29 @@ class RepeatingChanges(Backend):
         self.assertEqual(following["move_index"], following["start_index"])
         self.assertEqual(self.backend.next_in_opening(self.player)["status"], "session_done")
 
+    def play_out(self, view, wrong=0):
+        """Finish the running review, with `wrong` wrong tries on its first move."""
+        moves = self.backend.sessions[self.player][1].moves
+        tries = ["a2a3"] * wrong
+        while view["status"] == "play":
+            index = view["move_index"]
+            view = self.backend.submit_move(self.player, view["session_id"], index,
+                                            tries.pop() if tries else moves[index], response_time_ms=1500)
+        return view
+
+    def test_a_practice_replay_does_not_move_the_next_lines_start(self):
+        failed = self.play_out(self.backend.start_review_opening(self.player, self.family_id), wrong=2)
+        self.assertEqual(failed["fsrs_rating"], "Again")
+        replay = self.play_out(self.backend.replay_review(self.player, failed["session_id"]))
+        self.assertEqual(replay["grading"]["mistakes"], 0)
+        self.play_out(self.backend.replay_review(self.player, replay["session_id"]))   # a replay can be replayed
+        self.assertEqual(self.backend.next_in_opening(self.player)["start_index"], 0)
+
+    def test_a_replay_with_a_mistake_keeps_the_start_a_clean_review_earned(self):
+        clean = self.play_out(self.backend.start_review_opening(self.player, self.family_id))
+        self.play_out(self.backend.replay_review(self.player, clean["session_id"]), wrong=2)
+        self.assertNotEqual(self.backend.next_in_opening(self.player)["start_index"], 0)
+
     def test_forgetting_date_after_review_date(self):
         view = self.backend.start_review_line(self.player, 2851)
         moves = self.backend.sessions[self.player][1].moves

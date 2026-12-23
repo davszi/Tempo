@@ -106,6 +106,7 @@ class PracticeController:
         self.timer = timer
         self.sessions = {}
         self.ended = {}   # player_id -> (session_id, Session) of the last ended review, for a replay
+        self.graded = {}   # player_id -> Session of the last graded review, where the opening's next line starts (R20)
         self.queues = {}   # player_id -> the review session of one opening: {family_id, remaining line IDs} (R19, R20)
         self.lock = Lock()
         self.learning = Learning(store, ml, lambda: self.now())
@@ -242,18 +243,18 @@ class PracticeController:
     def next_in_opening(self, player_id):
         """The next line of the review session. It starts from the last position it shares with the line
         just played, at the first shared move that line did not play cleanly or did not reach (R20); the
-        moves before are not replayed and count as recalled."""
+        moves before are not replayed and count as recalled. A practice replay does not count: it follows the
+        corrections, so it says nothing about memory (grading record, sections 4.2 and 4.3)."""
         with self.lock:
             queue = self.queues.get(player_id)
             if queue is None or not queue["remaining"]:
                 self.queues.pop(player_id, None)
                 return {"status": "session_done"}
             line_id = queue["remaining"].pop(0)
-            last = self.ended.get(player_id)
+            played = self.graded.get(player_id)
             view = self._open_line(player_id, line_id, "repeating", self._family_side(line_id))
             session_id, session = self.sessions[player_id]
-            if last is not None:
-                played = last[1]
+            if played is not None:
                 clean = len(played.moves) if played.move_index >= len(played.moves) else played.move_index
                 if played.misses:
                     clean = min(clean, min(played.misses))
@@ -521,6 +522,8 @@ class PracticeController:
             )
         del self.sessions[player_id]
         self.ended[player_id] = (session_id, session)
+        if not session.practice:
+            self.graded[player_id] = session
         return {**self._view(session_id, session, ended=True), "fsrs_rating": grade, "grading": grading,
                 "corrections": self._corrections(session, gave_up)}
 
