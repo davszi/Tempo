@@ -1,9 +1,8 @@
 """The catalog import tool against the requirements CR1 to CR16 (docs/open/catalog-rebuild.md).
 
-The full build reads the catalog before the rebuild,
-backend/catalog_data/source_catalog.sqlite, read-only and the committed counts
-in backend/catalog_data/, makes no network request and writes only
-into a temporary folder.
+The full build reads the opening list and the committed counts in backend/catalog_data/, makes no network
+request and writes only into a temporary folder. It must give the committed catalog.sqlite; from
+source_catalog.sqlite, the list without its short lines, it must give the app's earlier catalog.
 """
 import contextlib
 import io
@@ -18,15 +17,22 @@ from unittest import mock
 from backend import catalog_build as cb
 from backend import catalog_rules as R
 
-SEED = cb.SOURCE
+SEED = cb.FILTERED_SOURCE
+EARLIER = cb.DATA / "catalog_2026-12-08.sqlite"   # the app's database from 2026-12-08 to 2026-12-23
+TABLES = ("opening_families", "opening_lines", "opening_line_routes")
 
 
-def build_to(path):
+def build_to(path, source=None):
     masters = cb.Counts(cb.DATA / "masters.json", R.MASTERS_URL)
     online = cb.Counts(cb.DATA / "online.json", R.ONLINE_URL, token=True)
-    families, lines, routes, summary = cb.build(SEED, masters, online)
+    families, lines, routes, summary = cb.build(source or cb.source_from_list(), masters, online)
     cb.write(path, families, lines, routes)
     return summary
+
+
+def rows(path, table):
+    with contextlib.closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        return db.execute(f"SELECT * FROM {table} ORDER BY 1, 2").fetchall()
 
 
 class Rules(unittest.TestCase):
@@ -119,16 +125,9 @@ class SourceFromList(unittest.TestCase):
             with self.assertRaisesRegex(cb.CatalogError, "line 3, "):
                 cb.source_from_list(other)
 
-    def test_written_source_reads_back(self):
-        with tempfile.TemporaryDirectory() as d:
-            out = Path(d) / "source.sqlite"
-            with contextlib.redirect_stdout(io.StringIO()):
-                cb.main(["--from-list", "--out", str(out)])
-            self.assertEqual(cb.read_source(out), (self.families, self.lines))
-
 
 class OwnerDroppedLines(unittest.TestCase):
-    """The lines the owner dropped from the unfiltered candidate on 2026-12-23."""
+    """The lines the owner dropped from the catalog of the whole list on 2026-12-23."""
     def test_a_list_that_no_longer_fits_the_source_stops_the_build(self):
         lines = cb.source_from_list()[1]
         cb.check_dropped_lines(lines)
@@ -137,18 +136,20 @@ class OwnerDroppedLines(unittest.TestCase):
             with self.assertRaisesRegex(cb.CatalogError, "OWNER_DROPPED_LINES"):
                 cb.check_dropped_lines([{**wade, **change}])
 
-    def test_they_leave_the_candidate_and_absorb_nothing(self):
-        masters = cb.Counts(cb.DATA / "masters_unfiltered.json", R.MASTERS_URL)
-        online = cb.Counts(cb.DATA / "online_unfiltered.json", R.ONLINE_URL, token=True)
+
+class EarlierCatalog(unittest.TestCase):
+    def test_the_filtered_source_still_gives_the_catalog_before_the_switch(self):
         with tempfile.TemporaryDirectory() as d:
-            cb.write_source(Path(d) / "source.sqlite", *cb.source_from_list())
-            families, lines, routes, summary = cb.build(Path(d) / "source.sqlite", masters, online)
-        dropped = set(R.OWNER_DROPPED_LINES)
-        self.assertEqual(len(dropped), 37)
-        self.assertEqual(summary["outcomes"]["drop: owner's decision, lost its named move"], 37)
-        self.assertFalse(dropped & ({l["id"] for l in lines} | {r["line_id"] for r in routes}))
-        self.assertEqual((summary["learnable"], len(families)), (1466, 101))
-        self.assertFalse(dropped & {l["id"] for l in cb.read_source(SEED)[1]})  # no effect on the app's catalog
+            path = os.path.join(d, "catalog.sqlite")
+            build_to(path, cb.read_source(SEED))
+            differ = [(new[0], new[:7] + new[9:] == old[:7] + old[9:], old[7:9])
+                      for new, old in zip(rows(path, "opening_lines"), rows(EARLIER, "opening_lines"), strict=True)
+                      if new != old]
+            for table in ("opening_families", "opening_line_routes"):
+                self.assertEqual(rows(path, table), rows(EARLIER, table), table)
+        # Positions counted since fill the empty counts of six headings; nothing else differs.
+        self.assertEqual([line_id for line_id, *_ in differ], [1078, 4049, 4050, 4060, 4073, 4074])
+        self.assertTrue(all(same and None in counts for _, same, counts in differ))
 
 
 class FullBuild(unittest.TestCase):
@@ -164,21 +165,30 @@ class FullBuild(unittest.TestCase):
         cls.db.close()
         cls.dir.cleanup()
 
+    def test_the_committed_catalog_is_this_build(self):
+        for table in TABLES:
+            self.assertEqual(rows(self.path, table), rows(cb.CATALOG, table), table)
+
+    def test_owner_dropped_lines_leave_and_absorb_nothing(self):  # owner's decision of 2026-12-23
+        dropped = set(R.OWNER_DROPPED_LINES)
+        self.assertEqual(len(dropped), 37)
+        self.assertEqual(self.summary["outcomes"]["drop: owner's decision, lost its named move"], 37)
+        self.assertFalse(dropped & {i for i, in self.q("SELECT line_id FROM opening_lines "
+                                                       "UNION SELECT line_id FROM opening_line_routes")})
+
     def q(self, sql, *args):
         return self.db.execute(sql, args).fetchall()
 
     def line(self, name):
         return self.q("SELECT moves_uci, learnable, parent_line_id FROM opening_lines WHERE name = ?", name)
 
-    def test_whole_catalog(self):
+    def test_whole_catalog(self):  # the whole opening list, adopted by the owner on 2026-12-23
         s = self.summary
-        self.assertEqual(s["learnable_before"], 1889)
-        self.assertEqual(s["families"], 72)
-        self.assertEqual(len(s["families_dropped"]), 10)
+        self.assertEqual(s["learnable_before"], 2531)
+        self.assertEqual((s["families"], len(s["families_dropped"])), (101, 24))
+        self.assertEqual((s["learnable"], s["headings"], s["routes"]), (1466, 796, 657))
         self.assertEqual(s["under_floor"], 0)  # no learnable line under 5 own moves
         self.assertEqual(s["median_own_moves"], 6)
-        # agrees with the rebuild analysis (1,245) within the lines it merged differently
-        self.assertLessEqual(abs(s["learnable"] - 1245), 5)
 
     def test_tables_hold_together(self):
         self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines l LEFT JOIN opening_lines p "
@@ -218,14 +228,12 @@ class FullBuild(unittest.TestCase):
         self.assertEqual(stored(1117), [(6, 0)])  # Mindeno Variation, Retreat Line, 4 to 10
         self.assertEqual(self.q("SELECT COUNT(*), SUM(original_move_changed), COUNT(DISTINCT family_id), "
                                 "SUM(own_moves_added = 1) FROM opening_lines WHERE own_moves_added > 0"),
-                         [(231, 55, 54, 103)])
+                         [(455, 61, 88, 103)])
         self.assertEqual(self.q("SELECT COUNT(*) FROM opening_lines WHERE learnable = 0 "
                                 "AND (own_moves_added OR original_move_changed)"), [(0,)])  # headings
 
-    def test_added_own_moves_match_the_source(self):  # CR13, against the stored moves before the rebuild
-        source = sqlite3.connect(SEED.as_uri() + "?mode=ro", uri=True)
-        before = {i: m.split() for i, m in source.execute("SELECT line_id, moves_uci FROM opening_lines")}
-        source.close()
+    def test_added_own_moves_match_the_source(self):  # CR13, against the moves in the opening list
+        before = {line["id"]: line["mv"] for line in cb.source_from_list()[1]}
         for line_id, moves, side, added, changed in self.q(
                 "SELECT line_id, moves_uci, family_side, own_moves_added, original_move_changed "
                 "FROM opening_lines JOIN opening_families USING (family_id) WHERE learnable = 1"):

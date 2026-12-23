@@ -1,6 +1,7 @@
-"""Today's catalog against the candidate built from the whole opening list (not adopted).
+"""The app's catalog of 2026-12-08 ("today") against the one adopted on 2026-12-23 ("candidate").
 
-Builds both in memory from the committed inputs, with no network request, checks the candidate against the
+The names in comparison.json are from before the owner's decision to adopt the candidate, built from the whole
+opening list. Builds both in memory from the committed inputs, with no network request, checks the candidate against the
 rules and writes comparison.json beside itself. Rows are matched by line ID and, because generated headings
 are numbered afresh in every build, by family and position.
 
@@ -26,7 +27,7 @@ LAST_LIST_ID = 3865  # a row above it is a heading the build named and numbered 
 def run(source, masters, online, typical_at_3=None, owner_drops=True):
     """One build, with the cards and merges that build() keeps to itself."""
     seen = {}
-    read, classify, trim, typical = cb.read_source, cb.classify, cb.trim_and_merge, cb.typical
+    classify, trim, typical = cb.classify, cb.trim_and_merge, cb.typical
     dropped = R.OWNER_DROPPED_LINES
 
     def keep_classify(cards, m, o):
@@ -41,13 +42,13 @@ def run(source, masters, online, typical_at_3=None, owner_drops=True):
     def fixed_typical(cards, key):
         return {**typical(cards, key), **({3: typical_at_3[key]} if typical_at_3 else {})}
 
-    cb.read_source, cb.classify, cb.trim_and_merge, cb.typical = lambda _p: source, keep_classify, keep_trim, fixed_typical
+    cb.classify, cb.trim_and_merge, cb.typical = keep_classify, keep_trim, fixed_typical
     if not owner_drops:
         R.OWNER_DROPPED_LINES = {}
     try:
-        families, rows, stored, summary = cb.build(None, masters, online)
+        families, rows, stored, summary = cb.build(source, masters, online)
     finally:
-        cb.read_source, cb.classify, cb.trim_and_merge, cb.typical = read, classify, trim, typical
+        cb.classify, cb.trim_and_merge, cb.typical = classify, trim, typical
         R.OWNER_DROPPED_LINES = dropped
     for r in rows:
         r["key"] = (r["fam"], cb.replay(r["mv"])[0][-1])
@@ -167,16 +168,16 @@ def owner_drop_effect(b, every, lines, names):
 
 
 def main():
-    masters = cb.Counts(cb.DATA / "masters_unfiltered.json", R.MASTERS_URL)
-    online = cb.Counts(cb.DATA / "online_unfiltered.json", R.ONLINE_URL, token=True)
-    # Today's catalog keeps its own count files: the larger ones would fill counts on five headings.
-    a = run(cb.read_source(cb.SOURCE), cb.Counts(cb.DATA / "masters.json", R.MASTERS_URL),
-            cb.Counts(cb.DATA / "online.json", R.ONLINE_URL, token=True))
+    masters = cb.Counts(cb.DATA / "masters.json", R.MASTERS_URL)
+    online = cb.Counts(cb.DATA / "online.json", R.ONLINE_URL, token=True)
+    # The count files also hold positions fetched on 2026-12-23. They fill empty counts on six headings of the
+    # earlier catalog, which nothing below reads.
+    a = run(cb.read_source(cb.FILTERED_SOURCE), masters, online)
     source = cb.source_from_list()
     b = run(source, masters, online)
     lines = {l["id"]: l for l in source[1]}
     names = {i: f["name"] for i, f in source[0].items()}
-    known_families, known_lines = cb.read_source(cb.SOURCE)
+    known_families, known_lines = cb.read_source(cb.FILTERED_SOURCE)
     known = {l["id"] for l in known_lines}
     restored = [l for l in source[1] if l["id"] not in known]
     san = lambda mv: " ".join(cb.replay(mv)[2])  # noqa: E731

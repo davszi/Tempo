@@ -43,7 +43,7 @@ JOKE_NAMES = frozenset({
     "Queen Pteranodon", "Benoni Quetzalcoatlus", "Raptor Variation",
 })
 
-# Sides of the families whose every line the length filter had removed, for a source made with --from-list:
+# Sides of the families whose every line the length filter had removed (accepted by the owner on 2026-12-23):
 # the hand labels of the historical classifier (docs/topics/catalog-data/provenance.md, "Side of a family").
 # A family named "Defense" is Black by catalog decision 1 and needs no entry.
 RESTORED_FAMILY_SIDES = {

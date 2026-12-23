@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from backend.catalog_build import SOURCE
+from backend.catalog_build import FILTERED_SOURCE
 from backend.store import Store, is_learnable
 
 APP_DB = Path(__file__).resolve().parents[1] / "tempo_demo.sqlite"
@@ -34,7 +34,7 @@ class Copy(unittest.TestCase):
 
 class OlderCatalog(Copy):
     """The catalog before the rebuild, with its two learned lines and 34 practice events."""
-    source = SOURCE
+    source = FILTERED_SOURCE
 
     def test_upgrade_keeps_every_row(self):
         self.assertEqual(self.q("SELECT COUNT(*), SUM(learnable) FROM opening_lines"), [(2719, 1889)])

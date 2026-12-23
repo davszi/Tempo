@@ -11,22 +11,21 @@ an extended line that reaches another (CR14); then hang lines under the
 closest branch point by position and add headings where lines branch (CR9,
 CR10). A family left with no learnable line is not written.
 
-The tool reads the source catalog read-only and writes a new SQLite file with
-opening_families, opening_lines and opening_line_routes (CR16), in the layout
-of store.CATALOG_SCHEMA. It does not touch the app's database.
+The tool writes a new SQLite file with opening_families, opening_lines and
+opening_line_routes (CR16), in the layout of store.CATALOG_SCHEMA. It does not
+touch the app's database.
 
 Run from the repository root:
 
     python -m backend.catalog_build --out new_catalog.sqlite
 
-The source is backend/catalog_data/source_catalog.sqlite, the catalog before the
-rebuild; the app's own database holds the rebuilt catalog. That source lacks the
-1,146 lines of the Lichess opening list with fewer than four White moves. To
-write a source with every line of the list, grouped in the same way:
-
-    python -m backend.catalog_build --from-list --out full_source.sqlite
-
-and pass it to a build with --source.
+The result is the app's catalog, kept as backend/catalog_data/catalog.sqlite.
+The lines come from the Lichess opening list, backend/catalog_data/
+lichess_openings.tsv, all 3,865 of them, grouped into families
+(source_from_list). The catalog the app read from 2026-12-08 to 2026-12-23 was
+built from backend/catalog_data/source_catalog.sqlite, which lacks the 1,146
+lines with fewer than four White moves; pass that file with --source to build
+it again.
 
 Counts come from backend/catalog_data/masters.json and online.json, keyed by
 comma-joined UCI moves. A position missing from them stops the build unless
@@ -52,14 +51,16 @@ from pathlib import Path
 import chess
 
 from . import catalog_rules as R
-from .store import CATALOG_SCHEMA, family_name, family_side, link_parents, mark_learnable_by_children
+from .store import CATALOG_SCHEMA, family_name, family_side
 
 DATA = Path(__file__).with_name("catalog_data")
-# The catalog as it was before the rebuild (SHA-256 5eb848f1...), the source of every rebuild:
-# rebuilding an already rebuilt catalog would apply the rules twice.
-SOURCE = DATA / "source_catalog.sqlite"
-# The Lichess opening list SOURCE was made from (eco, name, pgn; CC0, docs/topics/catalog-data/provenance.md).
+# The Lichess opening list, the source of every build (eco, name, pgn; CC0, docs/topics/catalog-data/provenance.md).
 OPENING_LIST = DATA / "lichess_openings.tsv"
+# The list without its lines of fewer than four White moves, as the app's catalog was before the rebuild
+# (SHA-256 5eb848f1...). It gives the families their IDs and sides, and its lines must match the list's.
+FILTERED_SOURCE = DATA / "source_catalog.sqlite"
+# The app's catalog: what a build writes. The backend moves older databases to it (catalog_switch.py).
+CATALOG = DATA / "catalog.sqlite"
 # The explorer writes castling as king-takes-rook; the catalog writes the king's two-square move.
 EXPLORER_CASTLING = {"e1h1": "e1g1", "e1a1": "e1c1", "e8h8": "e8g8", "e8a8": "e8c8"}
 
@@ -169,7 +170,7 @@ def list_family(name):
     return family_name(family.split(", ", 1)[0])
 
 
-def source_from_list(path=OPENING_LIST, known=SOURCE, min_white_moves=1):
+def source_from_list(path=OPENING_LIST, known=FILTERED_SOURCE, min_white_moves=1):
     """Group the lines of the opening list into families. Return (families, lines) as read_source does.
 
     A line's ID is its row in the list, which is how the lines of the known source got theirs; a known
@@ -206,21 +207,6 @@ def source_from_list(path=OPENING_LIST, known=SOURCE, min_white_moves=1):
             raise CatalogError(f"line {l['id']}, {l['name']}, of the known source differs in the opening list")
     families = sorted((f for f in by_name.values() if f["name"] in used), key=lambda f: f["id"])
     return {f["id"]: f for f in families}, lines
-
-
-def write_source(path, families, lines):
-    """Write source lines in the catalog layout, with parents by move prefix as before the rebuild."""
-    db = sqlite3.connect(path)
-    db.row_factory = sqlite3.Row
-    db.executescript(CATALOG_SCHEMA)
-    db.executemany("INSERT INTO opening_families VALUES (?, ?, ?)",
-                   [(f["id"], f["name"], f["side"]) for f in families.values()])
-    db.executemany("INSERT INTO opening_lines (line_id, family_id, name, eco, moves_uci) VALUES (?, ?, ?, ?, ?)",
-                   [(l["id"], l["fam"], l["name"], l["eco"], " ".join(l["mv"])) for l in lines])
-    link_parents(db)
-    mark_learnable_by_children(db)
-    db.commit()
-    db.close()
 
 
 # ---------------------------------------------------------------- the build
@@ -451,8 +437,11 @@ def build_tree(fam, cards, heads):
 
 
 def build(source, masters, online):
-    """Build the catalog in memory. Returns (families, lines, routes, summary)."""
-    families, lines = read_source(source)
+    """Build the catalog in memory from the (families, lines) of source_from_list or read_source.
+
+    Returns (families, lines, routes, summary).
+    """
+    families, lines = source
     check_dropped_lines(lines)
     by_fam = defaultdict(list)
     for l in lines:
@@ -581,9 +570,7 @@ def write(path, families, lines, routes):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--source", default=SOURCE, help="catalog to read the source lines from (read-only)")
-    ap.add_argument("--from-list", action="store_true",
-                    help="write a source catalog with every line of the Lichess opening list, and do not build")
+    ap.add_argument("--source", help="read the lines from this catalog file (read-only) instead of the opening list")
     ap.add_argument("--out", required=True, help="new SQLite file to write; must not exist")
     ap.add_argument("--masters", default=DATA / "masters.json", help="master-games counts file")
     ap.add_argument("--online", default=DATA / "online.json", help="online-games counts file")
@@ -592,18 +579,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if os.path.exists(args.out):
         sys.exit(f"{args.out} exists; the tool writes a new file and never overwrites one")
-    if args.from_list:
-        try:
-            families, lines = source_from_list(known=args.source)
-        except CatalogError as e:
-            sys.exit(f"source not written: {e}")
-        write_source(args.out, families, lines)
-        print(f"{len(lines)} lines, {len(families)} families, {sum(l['leaf'] for l in lines)} without a longer line")
-        return
     masters = Counts(args.masters, R.MASTERS_URL, fetch=args.fetch)
     online = Counts(args.online, R.ONLINE_URL, token=True, fetch=args.fetch)
     try:
-        families, lines, routes, summary = build(args.source, masters, online)
+        source = read_source(args.source) if args.source else source_from_list()
+        families, lines, routes, summary = build(source, masters, online)
     except CatalogError as e:
         sys.exit(f"catalog not built: {e}")
     finally:
