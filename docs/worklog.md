@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Replace Repeating calendar number lines with an app calendar mockup
+
+At the owner's direction, updated [What does the calendar show?](topics/repeating-calendar/index.md):
+
+- **Merged the two redundant number-line slides into one (`#calendar`):** kept Slide 1 (`#dates`, the 90%/60% pass-chance curve) and replaced Slides 2 and 3 with a single calendar UI chapter (`The calendar in the app`), keeping the worked-example table underneath.
+- **Replaced `rv_calendar()` in `docs/topics/learning-redesign/learning_figures.py` and `learning-redesign.css`:** drew a month-grid calendar (`January 2027`, with `All · Reviews · Forgetting` filters and planned-review markers) paired with a selected-day detail card showing both the review date (`Jan 7`) and the forgetting date (`Mar 15`, 67 days of slack), keeping paused `To relearn` lines on Repertoire and off the calendar.
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 529/529 formulas). Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Explain the catalog and extended lines on the opening tree page
 
 At a project member's request, [An opening is a tree](topics/learning-opening-tree/index.md) gained five chapters on the catalog ideas a learner meets in Learning; the two existing chapters are unchanged.

@@ -3144,28 +3144,58 @@ def rv_relearn():
 # ---------------------------------------------------------------- the calendar
 
 def rv_calendar():
-    """The calendar, Figure 2: each opening's review date and forgetting date after day 21 (design)."""
+    """The calendar, Figure 2: real app Month Calendar + Selected-Day Detail Panel mockup (Option 1)."""
     ex, lines, pc = rv_example()
-    L, R, D0, D1 = 260, 960, 20, 100
-    X = lambda d: L + (R - L) * (d - D0) / (D1 - D0)
-    b = []
-    for d in range(D0, D1 + 1, 10):
-        b += [f'<line class="lx-grid-l" x1="{X(d):.0f}" x2="{X(d):.0f}" y1="50" y2="250"/>', _t(X(d), 276, d, "lx-ax", "middle")]
-    b += [_t((L + R) / 2, 306, "day", "lx-ax-title", "middle"), _t(20, 30, "Design · not in the app yet", "rv-tag")]
-    for k, (name, cal) in enumerate(ex["calendar"].items()):
+    for name, cal in ex["calendar"].items():
         mine = [l for l in lines.values() if l["opening"] == name and not l["to_relearn"]]
         rev = min(mine, key=lambda l: (l["next_day"], l["line_id"]))
         fog = min(mine, key=lambda l: (l["forget_day"], l["line_id"]))
         assert (rev["next_day"], fog["forget_day"]) == (cal["review_day"], cal["forget_day"])
-        y = 100 + 100 * k
-        b += [_t(20, y + 6, name, "rv-b"), f'<line class="rv-span" x1="{X(cal["review_day"]):.0f}" x2="{X(cal["forget_day"]):.0f}" y1="{y}" y2="{y}"/>',
-              f'<circle class="rv-dot is-due" cx="{X(cal["review_day"]):.0f}" cy="{y}" r="11"/>',
-              f'<circle class="rv-dot is-forget" cx="{X(cal["forget_day"]):.0f}" cy="{y}" r="11"/>',
-              _t(X(cal["review_day"]), y - 22, f"review: day {cal['review_day']}", "rv-b is-rep", "middle"),
-              _t(X(cal["forget_day"]), y - 22, f"forgetting: day {cal['forget_day']}", "rv-b is-warn", "middle"),
-              _t(X(cal["review_day"]), y + 36, rev["short"], "rv-s", "middle")]
-    return _svg(1000, 320, "Calendar after day 21. Alekhine Defense: review day 27 and forgetting day 94, both from the Exchange, "
-                "Voronezh. Ruy Lopez: review day 33 and forgetting day 94, both from the Yugoslav System.", b)
+    # Map example days (day 21 = Today = Fri Jan 1, 2027):
+    # day 27 -> Jan 7 (+6d), day 33 -> Jan 13 (+12d), day 34 -> Jan 14 (+13d), day 44 -> Jan 24 (+23d)
+    # day 94 -> Mar 15 (+73d; 67d after Jan 7, 61d after Jan 13), day 102 -> Mar 23 (+81d; 68d after Jan 14), day 243 -> Aug 11 (199d after Jan 24)
+    events = {
+        1: ("is-today", "Today"),
+        7: ("is-rev is-sel", "Alekhine"),
+        13: ("is-rev", "Ruy Lopez"),
+        14: ("is-rev", "Ruy Lopez"),
+        24: ("is-rev", "Alekhine"),
+    }
+    # January 2027 starts on Friday (4 leading empty cells Mon..Thu), 31 days
+    cells = ['<span class="lx-mc-d is-pad"></span>' for _ in range(4)]
+    for day in range(1, 32):
+        cls, tag = events.get(day, ("", ""))
+        badge = f'<i class="lx-mc-dot">{tag}</i>' if tag else ""
+        cells.append(f'<span class="lx-mc-d {cls}"><b>{day}</b>{badge}</span>')
+    grid = (
+        '<div class="lx-mc-left">'
+        '<div class="lx-mc-top">'
+        '<div class="lx-mc-nav"><span class="lx-mc-btn">◀</span><b>January 2027</b><span class="lx-mc-btn">▶</span></div>'
+        '<div class="lx-mc-filt"><span class="is-on">All</span><span>Reviews</span><span>Forgetting</span></div>'
+        '</div>'
+        '<div class="lx-mc-wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>'
+        f'<div class="lx-mc-grid">{"".join(cells)}</div>'
+        '<div class="lx-mc-jump">'
+        '<span><i class="lx-key is-rep-l"></i>Planned review</span>'
+        '<span><i class="lx-key is-rv-forget"></i>Forgetting date</span>'
+        '<span class="lx-mc-mar">Jump to Mar 15: <b>2 forgetting dates →</b></span>'
+        '</div></div>'
+    )
+    detail = (
+        '<div class="lx-mc-right">'
+        '<p class="lx-back-state">Selected · Thu, Jan 7 · 1 review due</p>'
+        '<div class="lx-mc-card">'
+        '<div class="lx-mc-ch"><b>Alekhine Defense</b><small>Exchange, Voronezh · 8 moves</small></div>'
+        '<div class="lx-mc-dates">'
+        '<div class="is-rev"><span>Review date</span><b>Jan 7</b><small>pass chance 90%</small></div>'
+        '<div class="is-fog"><span>Forgetting date</span><b>Mar 15</b><small>below 60% · 67d slack</small></div>'
+        '</div>'
+        '<div class="lx-adj-btns"><span class="lx-btn is-primary">Review opening</span></div>'
+        '</div>'
+        '</div>'
+    )
+    return (f'<div class="lx-mock lx-cal-app"><div class="lx-mock-bar">{DESIGN_TAG}<b>Repeating · Calendar</b></div>'
+            f'<div class="lx-mock-body lx-mc-split">{grid}{detail}</div></div>')
 
 
 def rv_gaps():
