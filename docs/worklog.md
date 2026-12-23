@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Settle the four questions after the catalog switch
+
+The owner decided the questions the switch had left open ([catalog rebuild, section 7](open/catalog-rebuild.md#7-decisions)): holders of lines 451 and 1235 are simply asked the new moves, the default suggestions keep the catalog order, all main lines stay, and the 27 openings new to the app go to the end of the Specialist group in Learning. Only the last one changes the app: `frontend/src/data/openingDifficulty.json` now ranks each of the 101 openings once, so no opening is listed under "Unranked".
+
+Checks: a script compared the list with the catalog; `docsite.py check --project .` in UTF-8 mode on Windows. The frontend tests and build and the formula check were skipped, because Node.js was not found. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Show the catalog of the whole opening list on the pages
 
 The site pages and their figures now describe the catalog the app reads since the switch below: 2,262 lines in 101 openings, 1,466 of them learnable. No backend code, data or rule value changed. Main was merged first (`de985ea`).

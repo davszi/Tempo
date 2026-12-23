@@ -653,28 +653,12 @@ db.close()
 - The catalog rebuild was implemented on 2026-12-08 and changed decisions 6
   to 8; the [catalog rebuild proposal](../../open/catalog-rebuild.md) keeps
   its rules, results and the owner's decisions and lists nothing open.
-- **Moves a player never saw, after the switch of 2026-12-23.** Whoever held 451
-  or 1235 meets one to three own moves in the next review that were never taught
-  ([decision 9](#9-older-databases-are-upgraded-when-the-backend-starts)), and
-  can now hold two different own moves for one position: 429 plays 3.Nf3 where
-  404, 417, 420 and 427 play 3.g3, and 1260 plays 3…e5 where 17 Smith-Morra lines
-  that fitted 1235 play 3…dxc3. The owner can choose between:
-  the review as built; listing the line under "To relearn" first, which needs
-  another text, because the app says there that the line failed twice; and
-  keeping 451 and 1235 as they were for their present holders, as decision 6 does for a
-  removed line.
-- **Default suggestions.** 21 lines that the app suggested to a new player are no
-  longer suggested, because a line that came back stands before them and plays
-  another own move
-  ([Batching, section 12](../learning-redesign/learning-redesign.md#12-worked-examples)).
-  Whether the walk should put the earlier lines first is not decided.
-- **Order of the 27 openings that are new to the app.** The approved study order and the popularity
-  numbers (`frontend/src/data/openingDifficulty.json` and `openingPopularity.json`)
-  do not have them, so Learning lists them under "Unranked", or last by
-  popularity. Barnes Opening and Nimzo-Larsen Attack, which returned, are in both.
-- **Main lines.** The 72 earlier openings kept theirs at the switch; the rule run
-  again over the new catalog would change eight
-  ([main lines](../learning-redesign/evidence/main-lines/main-lines.md#the-catalog-of-2026-12-23)).
+- Settled on 2026-12-23, after the switch: how holders of 451 and 1235 meet the
+  moves they never saw, the order of the default suggestions, the rank of the 27
+  openings new to the app and the main lines
+  ([catalog rebuild, section 7](../../open/catalog-rebuild.md#7-decisions)). The
+  popularity numbers (`frontend/src/data/openingPopularity.json`) still lack those
+  27, so they come last under "Most popular".
 
 ## Catalog and data overview sources
 

@@ -106,8 +106,9 @@ The app's catalog gained 29 families that day
 - **Output:** `rules: {'book': 19, 'masters': 65, 'rival': 17}`, 39 families flagged,
   no network request. A second run gave the same `main_lines.csv`.
 
-**Not settled: the rule run again for every family** (`--all`, tried on 2026-12-23
-without network and not kept). It would change eight main lines:
+**The rule run again for every family is not used** (`--all`, tried on 2026-12-23
+without network). It would change eight main lines; the owner decided the same day to
+"Keep all as now" ([decision](../../../../open/catalog-rebuild.md#7-decisions)):
 
 | Family | Main line kept | The rule on the new catalog |
 |---|---|---|

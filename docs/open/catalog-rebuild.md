@@ -976,11 +976,33 @@ details:
   evidence for these four says `both`
   ([sides](../topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23)).
 
+- **Holders of 451 and 1235 are simply asked the new moves.** 2026-12-23, the owner:
+  "Yes, just ask". One to three own moves of 429 and 1260 come up in the next
+  review without being taught first. Rejected: listing the line under "To relearn"
+  first. Weakness: a player can fail on a move the app never showed, and can now
+  hold two own moves for one position: 429 plays 3.Nf3 where 404, 417, 420 and 427
+  play 3.g3, and 1260 plays 3…e5 where 17 Smith-Morra lines play 3…dxc3.
+
+- **The default suggestions keep the catalog order.** 2026-12-23, the owner: "Keep
+  it as built". Measured for a new player who takes every suggestion: 402 lines are
+  offered, 76 of them lines that came back, and 21 earlier lines no longer are, the
+  London System (2949, 4,401 master games) among them. Rejected: earlier lines
+  first, which offers 411 lines and loses none of the 21. Weakness: a line's ID,
+  which is its place in the Lichess list, decides which of two clashing lines is offered.
+
+- **The 27 openings new to the app stand at the end of Specialist.** 2026-12-23, the
+  owner: "Put in Specialist". Their order inside the group, most online games first,
+  is the agent's choice (`frontend/src/data/openingDifficulty.json`). Weakness:
+  nobody has judged how hard each one is.
+
+- **All main lines stay.** 2026-12-23, the owner: "Keep all as now", also for the
+  Elephant Gambit (2164) and the Mikenas Defense (526), where a change was proposed.
+  Weakness: those two end on positions without a master game; 2162 and 525, the
+  lines the rule would name, have 35 and 31
+  ([main lines](../topics/learning-redesign/evidence/main-lines/main-lines.md#the-catalog-of-2026-12-23)).
+
 ## 8. Open questions
 
-- How a player who held 451 or 1235 should meet the moves of 429 and 1260 that
-  they never saw waits for the owner
-  ([catalog open questions](../topics/catalog-data/catalog-data.md#open-questions)).
 - Settled on 2026-12-08: section 4 and the drawn trees first showed the
   masters-only CR12 and now show the full run with the accepted rules. The mixed
   rule's first whole-catalog effect (1,226 learnable lines, median 6 own moves)
