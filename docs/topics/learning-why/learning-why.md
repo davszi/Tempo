@@ -56,7 +56,7 @@ One term per object; the pages use the same words.
 
 | Term | Meaning |
 |---|---|
-| Opening | One opening family of the catalog (a row of `opening_families`), for example the Caro-Kann Defense. The catalog has 101 families since 2026-12-23; the one of 2026-12-08, which the pages show, had 72. The pages say "opening"; the catalog record says "family". |
+| Opening | One opening family of the catalog (a row of `opening_families`), for example the Caro-Kann Defense. The catalog has 101 families since 2026-12-23; the one of 2026-12-08 had 72. The pages say "opening"; the catalog record says "family". |
 | Family side | The side, White or Black, that chooses the opening (`opening_families.family_side`). An opening is learned from its family side only ([Opening tree, section 5](../learning-opening-tree/learning-opening-tree.md#5-family-side-only)). |
 | Own move | A move of the family side, the player's move. |
 | Opponent move | A move of the other side. |

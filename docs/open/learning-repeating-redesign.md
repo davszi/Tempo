@@ -227,7 +227,7 @@ The settings and their starting values (`BATCH_CAP`,
   [Batching, section 5](../topics/learning-redesign/learning-redesign.md#5-main-line)
   and the per-opening list in its evidence folder. The rebuilt catalog names
   a "Main Line" in 18 of its 72 families (the 29 of 82 written here before
-  was the catalog before the 2026-12-08 rebuild).
+  was the catalog before the 2026-12-08 rebuild); since 2026-12-23 it is 19 of 101.
 - Filling a batch: when the next candidate would take the batch over
   `BATCH_CAP`, the suggestion stops (suggested) or skips to a smaller
   candidate further down.
@@ -256,7 +256,7 @@ The settings and their starting values (`BATCH_CAP`,
   shows for a line under "To relearn"
   ([A line you keep forgetting, section 6](../topics/repeating-relearn/repeating-relearn.md#6-decisions-and-open-items);
   [The calendar, section 6](../topics/repeating-calendar/repeating-calendar.md#6-open-items)).
-- Repertoire card thumbnail (R26): 13 of 72 families share no first move
+- Repertoire card thumbnail (R26): 13 of 72 families (16 of 101 since 2026-12-23) share no first move
   among their learnable lines, for example the English Opening; what the
   start-board thumbnail shows for them is open.
 - R26: the "Review" action on one line chosen by the player meets the

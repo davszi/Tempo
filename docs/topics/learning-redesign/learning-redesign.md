@@ -106,7 +106,9 @@ Catalog fact, measured on 2026-12-09 by a read-only query of
 `backend/tempo_demo.sqlite` (the catalog rebuilt on 2026-12-08: 72 families,
 1,962 lines, 1,243 learnable): a line named "Main Line" exists in 18 of the
 72 families, and in all 18 at least one such line is learnable. A catalog
-name alone therefore does not give every opening a main line.
+name alone therefore does not give every opening a main line. Since 2026-12-23 it is
+19 of the 101 families; in 18 of them such a line is learnable, in the Vienna Game
+it is a heading.
 
 ## 6. Batch order: default, depth first
 
@@ -227,8 +229,9 @@ Computed from the catalog of 2026-12-08 (since 2026-12-23 read from
 with the rules of sections 3 to 6 (basic depth-first search in catalog order),
 `BATCH_CAP` 15, main lines from [`main_lines_2026-12-09.csv`](evidence/main-lines/main_lines_2026-12-09.csv), and one
 choice this record leaves open: stopping (not skipping) at the first candidate
-that goes over (section 11). The page's figures compute these numbers with
-[`learning_figures.py`](learning_figures.py) (`check_walks` asserts them).
+that goes over (section 11). [`learning_figures.py`](learning_figures.py)
+(`check_walks`) asserted them until 2026-12-23; since then the page's figures and
+that check use the catalog the app reads, described next.
 Each later batch starts with the candidate that stopped the one before. These
 are design arithmetic on catalog data, not measurements.
 
@@ -238,7 +241,16 @@ Defense batch 3 is 962 (4), 969 (4), 970 (3) and 971 (3), 14 in all; Caro-Kann
 Defense batch 2 is 1122 (6), 1135 (3) and 1138 (3), 12 in all, and lines 1128 and
 1130 are left out because 1122 plays another third move against `3.e5`. The app
 suggested these on 2026-12-23; `backend/tests/test_learning_batches.py` asserts both
-batches.
+batches. In the Alekhine Defense the suggestion also leaves out 966 (`2...Ne4`) and
+997 (`3...b5`), next to the four lines after `4.Nf3`. The later Caro-Kann batches:
+
+| Batch | Candidates in walk order (new own moves) | Total |
+|---|---|---|
+| 3 | 1141 (7), 1145 (3), 1147 (2), 1152 (3), as before | 15 |
+| 4 | 1154 (1); joining branch `3.Nc3 dxe4 4.Nxe4` (1); 1092 Accelerated Panov Attack, Open Variation, `2.c4 e5` (9) | 11 |
+| 5 | 1095 Apocalypse Attack (7); 1100 Endgame (4) | 11 |
+| 6 | 1097 (6), 1103 (4), 1109 (3), as before | 13 |
+| 7 | 1105 (8), as before | 8 |
 
 The same happens elsewhere, because at a split the walk takes the lowest line ID
 first and a line that came back can have a lower one. For a new player who takes every batch as suggested, the

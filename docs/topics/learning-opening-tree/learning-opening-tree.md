@@ -124,12 +124,15 @@ asked for. The [Catalog & Data record](../catalog-data/catalog-data.md) owns
 the catalog and the [catalog rebuild](../../open/catalog-rebuild.md) owns the
 rules. The page's counts of openings, sides and learnable lines, and the
 lengths of lines, are in the
-[catalog shape](../catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08)
-of 2026-12-08, which the page still shows; the app's numbers
-[since 2026-12-23](../catalog-data/catalog-data.md#catalog-shape-since-2026-12-23) are beside it;
+[catalog shape since 2026-12-23](../catalog-data/catalog-data.md#catalog-shape-since-2026-12-23);
 this section keeps what Learning does with the catalog, and the page's
 examples.
 
+- **The drawn tree.** The Alekhine Defense has 25 learnable lines (20 until
+  2026-12-23), which share only `1.e4 Nf6`. They split 15 times: 9 times White
+  chooses, 6 times Black. White's second moves are `2.e5`, `2.Bc4` and `2.Nc3`;
+  after `4.Nf3` the lines hold five answers of Black
+  (`alekhine_tree` in `learning_figures.py`).
 - **From the catalog to a line.** The catalog comes from the public Lichess
   list of named openings; the rebuild kept lines that are played enough for
   their length
@@ -185,11 +188,19 @@ owns where each screen shows it.
 
 **Counts**, computed on 2026-12-22 by `catalog_counts` in
 [`learning_figures.py`](../learning-redesign/learning_figures.py), which
-compares the catalog of 2026-12-08, since 2026-12-23 read from
-`backend/catalog_data/catalog_2026-12-08.sqlite`, with
-`backend/catalog_data/source_catalog.sqlite` and stops when one differs. In the
-catalog the app reads since 2026-12-23, 455 of the 1,466 learnable lines are
-extended, in 88 of the 101 openings, by 1 to 9 own moves.
+compared the catalog of 2026-12-08 with
+`backend/catalog_data/source_catalog.sqlite`. Since 2026-12-23 it reads the app's
+catalog, compares the lines of before the rebuild the same way, checks all against
+the columns `own_moves_added` and `original_move_changed`, and stops when one differs.
+
+Since 2026-12-23, and on the page:
+
+- 455 of the 1,466 learnable lines are extended, in 88 of the 101 openings; 241
+  by 1 or 2 own moves, at most 9. Before, they had 1 to 4 own moves.
+- In 61 of the 455 the last move of the named line was replaced.
+- 225 of the 455 are lines the length filter had left out.
+
+On 2026-12-08:
 
 - 231 of the 1,243 learnable lines are extended, in 54 of the 72 openings;
   145 by 1 or 2 own moves, at most 7. Before, they had 3 or 4 own moves.
@@ -199,7 +210,7 @@ extended, in 88 of the 101 openings, by 1 to 9 own moves.
 - The rebuild record counts 238 grown lines and 57 with a different move; it
   counts them before the last merges, this section in the finished catalog.
 
-**Examples** in the Alekhine Defense, which has 6 extended lines:
+**Examples** in the Alekhine Defense, which has 11 extended lines (6 until 2026-12-23):
 
 | Line | Named line ended on | Added | Tag |
 |---|---|---|---|

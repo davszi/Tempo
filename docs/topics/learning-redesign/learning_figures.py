@@ -7,15 +7,14 @@ inline SVG or HTML between them.
 
 - Boards reuse the drawing functions and the piece images of
   `docs/topics/app-practice/board_figures.py`.
-- The trees, boards and counts use the rebuilt catalog of 2026-12-08, `backend/catalog_data/catalog_2026-12-08.sqlite`
-  (the pages do not show the catalog of 2026-12-23 yet), its main lines in
-  `evidence/main-lines/main_lines_2026-12-09.csv` and master game counts (see "the rebuilt catalog and the
-  default walk" below); the generator asserts the numbers the pages state.
+- The trees, boards and counts use the catalog the app reads, `backend/tempo_demo.sqlite` (since 2026-12-23 the one
+  of the whole opening list), its main lines in `evidence/main-lines/main_lines.csv` and master game counts (see
+  "the catalog and the default walk" below); the generator asserts the numbers the pages state.
 - The memory chart of the Learning overview draws the app's own memory model: the reviews in
   `docs/topics/learning-why/evidence/memory_example.json`, from the app's scheduler, and the pass chance of
   `backend/ml_engine.py`.
 - The Repertoire designs (`rep-*`) draw one example repertoire: its lines are batch 1 of openings of the
-  rebuilt catalog, and its reviews and pass chances are those of the app's scheduler and formulas in
+  catalog, and its reviews and pass chances are those of the app's scheduler and formulas in
   `docs/topics/learning-repertoire/evidence/repertoire_example.json`.
 - The Repeating designs (`rv-*`) continue that example for two days: its reviews, grades, due days and
   forgetting dates are those of the app's grading function, scheduler and formulas in
@@ -52,11 +51,11 @@ _spec.loader.exec_module(bf)
 def legend(items):
     return '<div class="lx-legend" aria-hidden="true">' + "".join(f'<span><i class="lx-key {k}"></i>{t}</span>' for k, t in items) + "</div>"
 
-# ---------------------------------------------------------------- the rebuilt catalog and the default walk
+# ---------------------------------------------------------------- the catalog and the default walk
 
 # Batching record (docs/topics/learning-redesign/learning-redesign.md), sections 3 to 6, applied to the
-# rebuilt catalog of 2026-12-08 (read only):
-# - the main line of each opening is the one in evidence/main-lines/main_lines_2026-12-09.csv (section 5);
+# catalog the app reads (read only):
+# - the main line of each opening is the one in evidence/main-lines/main_lines.csv (section 5);
 # - a position is the board (rule 1): own moves are compared, and counted, per board;
 # - the walk is basic pre-order depth-first from the main line: at each split the main line's move first,
 #   then catalog order (lowest line_id), without using master game counts;
@@ -66,12 +65,10 @@ def legend(items):
 # own move at a split, the walk takes the first line in catalog order; only batch 1 is drawn, and batch 1
 # of both examples needs no such choice (asserted below).
 
-# The catalog the pages describe. When they are updated to the one of 2026-12-23, use backend/tempo_demo.sqlite,
-# main_lines.csv and main_lines_summary.json.
-CATALOG = ROOT / "backend/catalog_data/catalog_2026-12-08.sqlite"
+CATALOG = ROOT / "backend/tempo_demo.sqlite"
 MAIN_LINES_DIR = TOPICS / "learning-redesign/evidence/main-lines"
-MAIN_LINES = MAIN_LINES_DIR / "main_lines_2026-12-09.csv"
-MAIN_LINES_SUMMARY = MAIN_LINES_DIR / "main_lines_summary_2026-12-09.json"
+MAIN_LINES = MAIN_LINES_DIR / "main_lines.csv"
+MAIN_LINES_SUMMARY = MAIN_LINES_DIR / "main_lines_summary.json"
 _mc = importlib.util.spec_from_file_location("minichess", MAIN_LINES_DIR / "minichess.py")
 minichess = importlib.util.module_from_spec(_mc)
 _mc.loader.exec_module(minichess)
@@ -126,7 +123,7 @@ def numbered(san, a, b):
 
 
 class Opening:
-    """One opening of the rebuilt catalog: its learnable lines, main line and the default walk."""
+    """One opening of the catalog: its learnable lines, main line and the default walk."""
 
     def __init__(self, name):
         db = sqlite3.connect(f"file:{CATALOG}?mode=ro", uri=True)
@@ -272,7 +269,7 @@ def opening(name):
 def check_walks():
     """The worked examples of the Batching, Popularity and Starting-more pages (Batching record, section 12)."""
     al = opening("Alekhine Defense")
-    assert al.main == 1005 and len(al.lines) == 20 and al.me == "b"
+    assert al.main == 1005 and len(al.lines) == 25 and al.me == "b"
     # basic DFS walks splits in catalog order (lowest line_id) after the main line's move
     a5 = ("e2e4", "g8f6", "e4e5", "f6d5", "d2d4", "d7d6", "c2c4", "d5b6")
     a7 = a5 + ("e5d6", "c7d6", "b1c3", "g7g6")
@@ -287,28 +284,30 @@ def check_walks():
         for k, u, i in al.own(s["id"]):
             p = tuple(al.lines[s["id"]]["uci"][:i])
             assert len(al.kids[p]) == 1 or p == tuple(al.lines[al.main]["uci"][:i]), (s["id"], i)
-    # the four moves skipped at 4.Nf3 in the default suggestion
-    assert {lid for lid in al.lines if al.clash(lid, chosen)} == {1000, 1001, 1002, 1003}
+    # the four moves skipped at 4.Nf3 in the default suggestion, 3...b5 (O'Sullivan Gambit) and 2...Ne4 (Mokele Mbembe)
+    assert {lid for lid in al.lines if al.clash(lid, chosen)} == {1000, 1001, 1002, 1003, 997, 966}
     assert [(sum(s["cost"] for s in bb), [s["id"] for s in bb]) for bb, _ in al.batches()] == [
-        (15, [1005, 1008, 985, 986]), (12, [988, 996, 958, 959, 960]), (7, [970, 971])]
+        (15, [1005, 1008, 985, 986]), (12, [988, 996, 958, 959, 960]), (14, [962, 969, 970, 971])]
     ck = opening("Caro-Kann Defense")
     assert ck.main == 1193 and ck.me == "b"
     b, used, nxt, chosen = ck.batch1()
     assert [(s["id"], s["cost"]) for s in b] == [(1193, 12), (1191, 2)] and used == 14, (b, used)
-    assert nxt["id"] == 1128 and nxt["cost"] == 4
+    assert nxt["id"] == 1122 and nxt["cost"] == 6
     root2, root3 = ("e2e4", "c7c6"), ("e2e4", "c7c6", "d2d4", "d7d5")
     assert ck.order(root2) == ["d2d4", "c2c4", "g1f3", "d2d3", "b1c3", "f1c4"]
     assert ck.order(root3) == ["b1d2", "e4e5", "f2f3", "f1d3", "g1f3", "e4d5", "b1c3"]
     # 3.Nc3 dxe4 4.Nxe4 is the main line's board after 3.Nd2 dxe4 4.Nxe4: a joining branch of one own move, 3...dxe4
     nc3 = [lid for lid, l in ck.lines.items() if l["uci"][:5] == list(root3) + ["b1c3"]]
     main_board = ck.lines[ck.main]["ks"][7]
-    assert len(nc3) == 4 and all(ck.lines[lid]["ks"][7] == main_board and ck.clash(lid, chosen)[0] == 7 for lid in nc3)
+    # four lines go through that board; in the other three you leave the main line's answer 3...dxe4 at once
+    at_board = {lid for lid in nc3 if ck.lines[lid]["ks"][7] == main_board}
+    assert (len(nc3), len(at_board)) == (7, 4) and all(ck.clash(lid, chosen)[0] == 7 for lid in at_board)
     w = ck.walk()
     j = next(k for k, s in enumerate(w) if s["id"] is None)
-    assert w[j]["join"] == root3 + ("b1c3", "d5e4", "c3e4") and w[j]["cost"] == 1 and all(not s["kept"] for s in w[j + 1:j + 5])
-    assert {s["id"] for s in w[j + 1:j + 5]} == set(nc3)
+    assert w[j]["join"] == root3 + ("b1c3", "d5e4", "c3e4") and w[j]["cost"] == 1 and all(not s["kept"] for s in w[j + 1:j + 8])
+    assert {s["id"] for s in w[j + 1:j + 8]} == set(nc3)
     bs = [(u, [s["id"] if s["id"] is not None else "join" for s in bb]) for bb, u in ck.batches()]
-    assert bs[:2] == [(14, [1193, 1191]), (12, [1128, 1130, 1135, 1138])], bs
+    assert bs[:2] == [(14, [1193, 1191]), (12, [1122, 1135, 1138])], bs
     return al, ck
 
 # ---------------------------------------------------------------- Batching, Figure 1: batch 1 of the Alekhine Defense
@@ -375,15 +374,16 @@ def alekhine_explorer():
     nxt_id, nxt_cost = nxt["id"], nxt["cost"]
     nodes = tree_nodes(o)
     leaves = [n for n in nodes if n["leaf"]]
-    assert len(leaves) == len(o.lines) == 20
+    assert len(leaves) == len(o.lines) == 25
     byid = {n["id"]: n for n in nodes}
-    X0, DX, LX, RH, TOP, W = 215, 122, 990, 40, 60, 1380
+    X0, DX, LX, RH, TOP, W = 215, 118, 1056, 40, 60, 1440
+    column = lambda depth: X0 + min(depth, 6) * DX + max(depth - 6, 0) * 44  # the splits below 5.f4 carry no label here
     for k, n in enumerate(leaves):
         n["x"], n["y"] = LX, TOP + k * RH
     for n in reversed(nodes):
         if not n["leaf"]:
             ys = [m["y"] for m in nodes if m["parent"] == n["id"]]
-            n["x"], n["y"] = X0 + n["depth"] * DX, (min(ys) + max(ys)) / 2
+            n["x"], n["y"] = column(n["depth"]), (min(ys) + max(ys)) / 2
     H = TOP + len(leaves) * RH
     step = {lid: k + 1 for k, lid in enumerate(in1)}
     how = dict(zip(in1, walk_steps(o, in1)))
@@ -411,8 +411,8 @@ def alekhine_explorer():
     assert {byid[i]["line"] for i in grey if byid[i]["leaf"]} == not_kept
     out = [f'<svg class="lx-graph lx-g2 lx-bx" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="The {len(leaves)} learnable lines of the '
            f'Alekhine Defense as a tree from Black\'s side. Batch 1 is the main line, Modern Variation, Flohr, and three lines that branch '
-           f'off it: the Vitolins Attack, the Exchange Voronezh and the Exchange Karpov, {used} new moves of yours. Your four other moves '
-           'after 4.Nf3 are skipped by the suggestion; the rest of the opening is left for later batches.">']
+           f'off it: the Vitolins Attack, the Exchange Voronezh and the Exchange Karpov, {used} new moves of yours. Six lines in which you '
+           'play another move, four of them after 4.Nf3, are skipped by the suggestion; the rest of the opening is left for later batches.">']
     for n in nodes:
         if n["parent"]:
             p = byid[n["parent"]]
@@ -514,7 +514,7 @@ def batch_count():
 
 MAIN_LINE_RULES = [("book", "The book's main line", "Opening references agree on the main line and the catalog has it, at least in part."),
                    ("rival", "The rival masters play most", "References name rival main lines: the rival that master games choose most often."),
-                   ("masters", "The line masters play most", "No book main line, or none in the catalog: at each split, the move with the most master games.")]
+                   ("masters", "The line masters play most", "No book main line, none in the catalog, or not looked up yet (29 openings): at each split, the move with the most master games.")]
 
 
 def main_line_rule():
@@ -523,10 +523,10 @@ def main_line_rule():
     total = summary["inputs"]["families"]
     with open(MAIN_LINES, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == total == 72 and sum(per.values()) == 72
-    assert {k: sum(1 for r in rows if r["rule_used"] == k) for k in per} == per == {"book": 19, "rival": 17, "masters": 36}
+    assert len(rows) == total == 101 and sum(per.values()) == 101
+    assert {k: sum(1 for r in rows if r["rule_used"] == k) for k in per} == per == {"book": 19, "rival": 17, "masters": 65}
     st = summary["counts_per_status"]
-    assert (st["AGREE"], st["PARTIAL"], st["NOT_IN_CATALOG"], st["NONE"]) == (17, 2, 11, 25)
+    assert (st["AGREE"], st["PARTIAL"], st["NOT_IN_CATALOG"], st["NONE"], st["NOT_RESEARCHED"]) == (17, 2, 11, 25, 29)
     ex = {"book": "Caro-Kann Defense, Alekhine Defense", "rival": "French Defense", "masters": "Bird Opening"}
     for k, names in ex.items():
         for nm in names.split(", "):
@@ -697,7 +697,7 @@ def batch_adjust():
     order = known[:-1]
     ys = [44, 90, 138, 180, 222, 262, 302, 342, 382]
     later_y = 422
-    assert len(order) == len(ys) and all(o.lines[s["id"]]["san"][2] == "Nc3" for s in b3)
+    assert len(order) == len(ys) and [o.lines[s["id"]]["san"][2] for s in b3] == ["Bc4"] + ["Nc3"] * 3
 
     def edge(a, b, cls):
         m = (a[0] + b[0]) // 2
@@ -723,9 +723,9 @@ def batch_adjust():
         '<svg class="lx-svg lx-adj-tree" viewBox="0 0 600 446" role="img" '
         f'aria-label="Alekhine Defense tree: the learned lines of batch 1 in purple ({names(order[:len(b1)])}) '
         f'beside the {used2} new moves of the suggested batch 2 in teal ({names(order[len(b1):])}); '
-        'the two lines after 2.Nc3 come in a later batch, in grey.">'
+        'the four lines after 2.Bc4 and 2.Nc3 come in a later batch, in grey.">'
         + "".join(trunk + edges) + edge(root, (356, later_y), "is-lat") + "".join(nodes + dots)
-        + f'<circle class="lx-at-d is-lat" cx="356" cy="{later_y}" r="5"/><text class="lx-at-l is-lat" x="370" y="{later_y + 5}">2.Nc3 · {len(b3)} lines, batch 3</text></svg>'
+        + f'<circle class="lx-at-d is-lat" cx="356" cy="{later_y}" r="5"/><text class="lx-at-l is-lat" x="370" y="{later_y + 5}">2.Bc4, 2.Nc3 · {len(b3)} lines, batch 3</text></svg>'
     )
     right = (
         f'<div class="lx-mock"><div class="lx-mock-bar">{MOCK_TAG}<b>Alekhine Defense · on the tree</b></div>'
@@ -985,18 +985,17 @@ def pop_order():
 # ---------------------------------------------------------------- Batching, Figures 2 and 3: one Caro-Kann tree, two orders
 
 # The rows of the tree, top to bottom: (moves after 1.e4 c6 that lead to the branch, label, name). The main line comes first, then
-# White's other third moves and second moves in catalog order; the two branches that batches 1 and 2 split are drawn one level deeper.
+# White's other third moves and second moves in catalog order; the branch that batch 1 splits is drawn one level deeper.
 CARO_ROWS = [
     ("d2d4 d7d5 b1d2 d5e4 d2e4 c8f5 e4g3", "5.Ng3 Bg6", "main line"),
     ("d2d4 d7d5 b1d2 d5e4 d2e4 c8f5 e4g5", "5.Ng5 Bg6", "Martian"),
-    ("d2d4 d7d5 e4e5 c8f5 b1c3", "4.Nc3 e6", "Van der Wiel"),
-    ("d2d4 d7d5 e4e5 c8f5 c2c3", "4.c3 e6", "Short"),
+    ("d2d4 d7d5 e4e5", "3.e5 c5", "Botvinnik-Carls"),
     ("d2d4 d7d5 f2f3", "3.f3 dxe4", "Maróczy"),
     ("d2d4 d7d5 f1d3", "3.Bd3 Nf6", "Mieses"),
     ("d2d4 d7d5 g1f3", "3.Nf3 dxe4", "Ulysses Gambit"),
     ("d2d4 d7d5 e4d5", "3.exd5 cxd5", "Exchange"),
     ("d2d4 d7d5 b1c3", "3.Nc3 dxe4 4.Nxe4", "joins the main line"),
-    ("c2c4", "2.c4 d5", "Accelerated Panov"),
+    ("c2c4", "2.c4 e5", "Accelerated Panov"),
     ("g1f3", "2.Nf3 d5", ""),
     ("d2d3", "2.d3 d5", "Breyer"),
     ("b1c3", "2.Nc3 d5", ""),
@@ -1017,10 +1016,10 @@ def caro_tree(label, style, legend_items):
         assert any(numbered(l["san"], len(p) - 1, len(p) - 1 + plies) == lab for l in on), lab
         assert name in ("", "main line", "joins the main line") or any(name in l["name"] for l in on), name
     assert tuple(o.lines[o.main]["uci"][:len(paths[0])]) == paths[0]
-    ys = [62 + 58 * k + (40 if k >= 9 else 0) for k in range(len(CARO_ROWS))]
-    root, d4, nd2, e5 = (170, 520), (370, 330), (640, 91), (640, 207)
-    ends = [(840, y) if k < 4 else (640, y) if k < 9 else (370, y) for k, y in enumerate(ys)]
-    src = [nd2, nd2, e5, e5] + [d4] * 5 + [root] * 5
+    ys = [62 + 58 * k + (40 if k >= 8 else 0) for k in range(len(CARO_ROWS))]
+    root, d4, nd2 = (170, 490), (370, 300), (640, 91)
+    ends = [(840, y) if k < 2 else (640, y) if k < 8 else (370, y) for k, y in enumerate(ys)]
+    src = [nd2, nd2] + [d4] * 6 + [root] * 5
     looks = [style(k) for k in range(len(ys))]
     H = ys[-1] + 40
 
@@ -1028,17 +1027,16 @@ def caro_tree(label, style, legend_items):
         m = (a[0] + b[0]) // 2
         return f'<path class="lx-e {cls}" d="M{a[0]} {a[1]}C{m} {a[1]} {m} {b[1]} {b[0]} {b[1]}"/>'
     s = [f'<svg class="lx-graph lx-ex" viewBox="0 0 1260 {H}" role="img" aria-label="{label}">'
-         f'<rect class="lx-zone" x="386" y="24" width="862" height="{ys[8] + 50 - 24}" rx="14"/>'
-         f'<text class="lx-zone-t" x="1236" y="{ys[8] + 40}" text-anchor="end">main branch after 2.d4</text>',
-         edge(root, d4, "is-b1"), edge(d4, nd2, "is-b1"), edge(d4, e5, looks[2][0])]
+         f'<rect class="lx-zone" x="386" y="24" width="862" height="{ys[7] + 50 - 24}" rx="14"/>'
+         f'<text class="lx-zone-t" x="1236" y="{ys[7] + 40}" text-anchor="end">main branch after 2.d4</text>',
+         edge(root, d4, "is-b1"), edge(d4, nd2, "is-b1")]
     s += [edge(a, b, look[0]) for a, b, look in zip(src, ends, looks)]
     head = lambda p, cls: f'<circle class="lx-d {cls} is-head" cx="{p[0]}" cy="{p[1]}" r="10"/>'
     s.append(head(root, "is-b1") + f'<text class="lx-t-name" x="148" y="{root[1] - 6}" text-anchor="end">Caro-Kann</text>'
              f'<text class="lx-t-moves" x="148" y="{root[1] + 20}" text-anchor="end">1.e4 c6</text>'
              + head(d4, "is-b1") + f'<text class="lx-t-moves is-strong" x="354" y="{d4[1] - 18}" text-anchor="end">2.d4 d5</text>'
              + head(nd2, "is-b1") + f'<text class="lx-t-moves is-strong" x="624" y="{nd2[1] - 34}" text-anchor="end">3.Nd2 dxe4</text>'
-             f'<text class="lx-t-moves is-strong" x="624" y="{nd2[1] - 10}" text-anchor="end">4.Nxe4 Bf5</text>'
-             + head(e5, looks[2][0]) + f'<text class="lx-t-moves is-strong" x="624" y="{e5[1] - 18}" text-anchor="end">3.e5 Bf5</text>')
+             f'<text class="lx-t-moves is-strong" x="624" y="{nd2[1] - 10}" text-anchor="end">4.Nxe4 Bf5</text>')
     for (x, y), (_, lab, name), (cls, badge, share, low) in zip(ends, CARO_ROWS, looks):
         s.append(f'<circle class="lx-d {cls}" cx="{x}" cy="{y}" r="10"/><text class="lx-t-moves is-strong" x="{x + 22}" y="{y + 7}">{lab}'
                  + (f' <tspan class="lx-t-pl">{name}</tspan>' if name else "") + "</text>"
@@ -1057,10 +1055,10 @@ def walk_tree():
     for p, _, _ in CARO_ROWS:
         q = ("e2e4", "c7c6") + tuple(p.split())
         first.append(next(n for n, (b, _) in enumerate(o.batches(), 1) for s in b if tuple(o.path(s)[:len(q)]) == q))
-    assert first == [1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7], first  # the page's caption and steps
+    assert first == [1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7], first  # the page's caption and steps
     return caro_tree(
         "The Caro-Kann as a tree, numbered by the batch in which the default depth-first walk reaches each branch. Batch 1: the main line, "
-        "3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3, and 5.Ng5. Batch 2: 3.e5 with 4.Nc3 and 4.c3, 3.f3 and 3.Bd3. Batch 3: 3.Nf3 and 3.exd5. "
+        "3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3, and 5.Ng5. Batch 2: 3.e5, 3.f3 and 3.Bd3. Batch 3: 3.Nf3 and 3.exd5. "
         "Batch 4: 3.Nc3 and 2.c4. Batch 5: 2.Nf3. Batch 6: 2.d3 and 2.Nc3. Batch 7: 2.Bc4.",
         lambda k: (f"is-b{min(first[k], 4)}", str(first[k]), "", False),
         [("is-b1", "batch 1"), ("is-b2", "batch 2"), ("is-b3", "batch 3"), ("is-b4", "batches 4 to 7")])
@@ -1075,8 +1073,8 @@ def pop_tree():
     assert all(r[m] >= POP_THRESHOLD for m in in_main)
     order = ["3.Nd2"] + in_main + rest
     assert order == ["3.Nd2", "3.e5", "3.Nc3", "3.exd5", "2.Nc3", "2.Nf3", "2.c4"], order  # the page's caption and steps
-    counted = {0: "3.Nd2", 2: "3.e5", 3: "3.e5"}
-    counted.update({k: lab.split()[0] for k, (_, lab, _) in enumerate(CARO_ROWS) if k >= 4 and lab.split()[0] in r})
+    counted = {0: "3.Nd2"}
+    counted.update({k: lab.split()[0] for k, (_, lab, _) in enumerate(CARO_ROWS) if k >= 2 and lab.split()[0] in r})
 
     def style(k):
         m = counted.get(k)
@@ -1575,25 +1573,31 @@ def alekhine_tree():
     o = opening("Alekhine Defense")
     nodes = tree_nodes(o)
     leaves = [n for n in nodes if n["leaf"]]
-    assert len(leaves) == len(o.lines) == 20
+    assert len(leaves) == len(o.lines) == 25
     byid = {n["id"]: n for n in nodes}
     root = nodes[0]
-    assert root["prefix"] == ("e2e4", "g8f6") and root["chooser"] == "w"  # all 20 lines share only 1.e4 Nf6
+    assert root["prefix"] == ("e2e4", "g8f6") and root["chooser"] == "w"  # all 25 lines share only 1.e4 Nf6
     assert sum(1 for l in o.lines.values() if tuple(l["uci"][:8]) == AL_C4) == 9
-    X0, DX, RH, TOP = 190, 140, 40, 60
-    LX = X0 + max(n["depth"] for n in nodes if not n["leaf"]) * DX + 70
-    W = LX + 300
+    X0, RH, TOP = 180, 40, 60
     for k, n in enumerate(leaves):
-        n["x"], n["y"] = LX, TOP + k * RH
+        n["y"] = TOP + k * RH
     for n in reversed(nodes):
         if not n["leaf"]:
             ys = [m["y"] for m in nodes if m["parent"] == n["id"]]
-            n["x"], n["y"] = X0 + n["depth"] * DX, (min(ys) + max(ys)) / 2
+            n["y"] = (min(ys) + max(ys)) / 2
+    for n in nodes:  # a split at nearly the height of the one before it needs room for its label beside that one
+        if not n["leaf"]:
+            p = byid.get(n["parent"])
+            n["x"] = X0 if p is None else p["x"] + (82 if abs(n["y"] - p["y"]) >= 60 else 154)
+    LX = max(n["x"] for n in nodes if not n["leaf"]) + 44
+    W = LX + 316
+    for n in leaves:
+        n["x"] = LX
     H = TOP + len(leaves) * RH
     splits = [n for n in nodes if not n["leaf"]]
     yours = sum(1 for n in splits if n["chooser"] == "y")
     # the page: White chooses between 2.e5 and 2.Nc3; 12 splits, 9 White's and 3 yours; five moves of yours after 4.Nf3
-    assert o.order(root["prefix"]) == ["e4e5", "b1c3"] and (len(splits), yours) == (12, 3)
+    assert o.order(root["prefix"]) == ["e4e5", "f1c4", "b1c3"] and (len(splits), yours) == (15, 6)
     assert len(o.kids[("e2e4", "g8f6", "e4e5", "f6d5", "d2d4", "d7d6", "g1f3")]) == 5
     out = [f'<svg class="lx-graph lx-g2 lx-tf" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="The {len(leaves)} learnable lines of the '
            f'Alekhine Defense as one tree from Black\'s side. All start with 1.e4 Nf6; then the lines split {len(splits)} times: '
@@ -1715,12 +1719,17 @@ def catalog_counts():
     lines = _rows(CATALOG, "SELECT line_id, family_id, family_side, moves_uci FROM opening_lines JOIN opening_families USING (family_id) "
                            "WHERE learnable = 1")
     before = dict(_rows(SOURCE_CATALOG, "SELECT line_id, moves_uci FROM opening_lines"))
+    marked = {lid: (n, changed) for lid, n, changed in _rows(
+        CATALOG, "SELECT line_id, own_moves_added, original_move_changed FROM opening_lines WHERE own_moves_added > 0")}
     own = sorted(_own(len(mv.split()), side) for _, _, side, mv in lines)
-    assert (len(sides), sides.count("white"), sides.count("black"), len(lines)) == (72, 34, 38, 1243)
+    assert (len(sides), sides.count("white"), sides.count("black"), len(lines)) == (101, 47, 54, 1466)
     assert (own[0], own[len(own) // 2], own[-1]) == (5, 6, 18)
     assert all((len(mv.split()) % 2 == 1) == (side == "white") for _, _, side, mv in lines)  # every line ends on an own move
     ext = {}
     for lid, fid, side, mv in lines:
+        if lid not in before:  # a line the length filter had left out: all of them are extended
+            ext[lid] = dict(fid=fid, n=marked[lid][0], swapped=bool(marked[lid][1]))
+            continue
         x, y = before[lid].split(), mv.split()
         n = _own(len(y), side) - _own(len(x), side)
         assert n >= 0
@@ -1730,9 +1739,10 @@ def catalog_counts():
             assert not swapped or (y[:len(x) - 1] == x[:-1] and (len(x) % 2 == 0) == (side == "white"))
             assert _own(len(x), side) in (3, 4)
             ext[lid] = dict(fid=fid, n=n, swapped=swapped)
+    assert {lid: (e["n"], int(e["swapped"])) for lid, e in ext.items()} == marked  # the catalog's own columns agree
     n = [e["n"] for e in ext.values()]
-    assert (len(ext), len({e["fid"] for e in ext.values()}), sum(k <= 2 for k in n), max(n)) == (231, 54, 145, 7)
-    assert sum(e["swapped"] for e in ext.values()) == 55
+    assert (len(ext), len({e["fid"] for e in ext.values()}), sum(k <= 2 for k in n), max(n)) == (455, 88, 241, 9)
+    assert (sum(e["swapped"] for e in ext.values()), sum(lid not in before for lid in ext)) == (61, 225)
     return ext
 
 
@@ -1767,13 +1777,13 @@ def tree_catalog():
         for k, n in enumerate(names):
             dots.append(f'<circle class="lx-ot-dot{" is-on" if n == o.name else ""}" cx="{12 + 27 * (k % 11)}" cy="{y + 27 * (k // 11)}" r="{10 if n == o.name else 8}"/>')
         y += 27 * ((len(names) - 1) // 11) + 48
-    cat = (f'<svg class="lx-ot-svg" viewBox="0 0 296 {y - 26}" role="img" aria-label="The 72 openings of the catalog as dots: 34 White openings and '
-           f'38 Black openings. One dot, the Alekhine Defense, is highlighted.">{"".join(dots)}</svg>')
+    cat = (f'<svg class="lx-ot-svg" viewBox="0 0 296 {y - 26}" role="img" aria-label="The 101 openings of the catalog as dots: 47 White openings and '
+           f'54 Black openings. One dot, the Alekhine Defense, is highlighted.">{"".join(dots)}</svg>')
     nodes = tree_nodes(o)
     byid = {n["id"]: n for n in nodes}
     leaves = [n for n in nodes if n["leaf"]]
     main = tuple(o.lines[o.main]["uci"])
-    assert len(leaves) == 20 and len(main) == 10
+    assert len(leaves) == 25 and len(main) == 10
     for k, n in enumerate(leaves):
         n["x"], n["y"] = 284, 10 + 12 * k
     for n in reversed(nodes):
@@ -1788,13 +1798,13 @@ def tree_catalog():
                 d = (n["x"] - p["x"]) / 2
                 edges.append(f'<path class="lx-ot-e{" is-on" if on else ""}" d="M{p["x"]} {p["y"]:.0f}C{p["x"] + d:.0f} {p["y"]:.0f} {n["x"] - d:.0f} {n["y"]:.0f} {n["x"]} {n["y"]:.0f}"/>')
     ends = "".join(f'<circle class="lx-ot-dot{" is-on" if n["prefix"] == main else ""}" cx="{n["x"]}" cy="{n["y"]}" r="{6 if n["prefix"] == main else 4}"/>' for n in leaves)
-    tree = (f'<svg class="lx-ot-svg" viewBox="0 0 296 248" role="img" aria-label="The tree of the Alekhine Defense in small: 20 lines from one start, '
+    tree = (f'<svg class="lx-ot-svg" viewBox="0 0 296 308" role="img" aria-label="The tree of the Alekhine Defense in small: 25 lines from one start, '
             f'with one of them, the main line, highlighted.">{"".join(edges)}{ends}</svg>')
     l = o.lines[o.main]
     assert l["short"] == "Modern, Flohr" and _own(len(main), "black") == 5
     line = f'<div class="lx-ots">{_chips(l["san"], 0, 10)}</div>'
-    cards = [("The catalog", "72 openings", cat, "The list you pick from when you start an opening."),
-             ("One opening", "Alekhine Defense", tree, "20 lines you can learn, all played as Black."),
+    cards = [("The catalog", "101 openings", cat, "The list you pick from when you start an opening."),
+             ("One opening", "Alekhine Defense", tree, "25 lines you can learn, all played as Black."),
              ("One line", "Modern, Flohr", line, "10 moves in a fixed order; 5 of them are yours.")]
     return ('<div class="lx-ot-box"><div class="lx-ot-zoom">' + '<span class="lx-ot-to" aria-hidden="true"></span>'.join(
         f'<div class="lx-ot-card"><span class="lx-tag">{tag}</span><b>{head}</b><div class="lx-ot-draw">{body}</div><p>{text}</p></div>'
@@ -1893,7 +1903,7 @@ def tree_orders():
 def tree_extended():
     """Figure 7 of the tree page: three extended lines of the Alekhine Defense with the tag's text."""
     ext, o = catalog_counts(), opening("Alekhine Defense")
-    assert {lid for lid in ext if lid in o.lines} == {960, 970, 971, 1001, 1002, 1003}
+    assert {lid for lid in ext if lid in o.lines} == {960, 962, 966, 969, 970, 971, 974, 997, 1001, 1002, 1003}
     before = dict(_rows(SOURCE_CATALOG, "SELECT line_id, moves_uci FROM opening_lines WHERE line_id IN (960, 971, 1003)"))
     masters = json.loads((ROOT / "backend/catalog_data/masters.json").read_text(encoding="utf-8"))
     rows = []
@@ -1912,7 +1922,7 @@ def tree_extended():
     return f'<div class="lx-ot-rows">{"".join(rows)}</div>' + legend(OT_KEYS + [("is-setup-c", "cut from the named line")])
 
 
-# ---------------------------------------------------------------- Studying a batch (rebuilt catalog)
+# ---------------------------------------------------------------- Studying a batch
 
 # Studying record (docs/topics/learning-study/learning-study.md). The examples are batch 1 of the Caro-Kann Defense
 # (its main line and the Martian Gambit) and, for the order of lines, batch 1 of the Alekhine Defense, as
@@ -1962,7 +1972,7 @@ START_PICKS = [("Caro-Kann Defense", "1.e4 c6"), ("French Defense", "1.e4 e6"), 
 def study_start():
     """Figure 1 of the Studying page: pick an opening, then check its first batch (Studying record, section 2)."""
     db = sqlite3.connect(f"file:{CATALOG}?mode=ro", uri=True)
-    assert db.execute("SELECT COUNT(*) FROM opening_families").fetchone()[0] == 72
+    assert db.execute("SELECT COUNT(*) FROM opening_families").fetchone()[0] == 101
     picks = []
     for k, (name, start) in enumerate(START_PICKS):
         o = opening(name)
@@ -1978,7 +1988,7 @@ def study_start():
     items = (f'<li><span class="lx-tick">✓</span><span>{html.escape(ml["short"])}</span><small>the main line · {b1[0]["cost"]} new moves</small></li>'
              f'<li><span class="lx-tick">✓</span><span>{html.escape(mart["short"])}</span>'
              f'<small>White\'s move 5: {numbered(mart["san"], i, i + 1)} · +{b1[1]["cost"]} new</small></li>')
-    s1 = _phone(1, "Start an opening", '<div class="lx-rp-search">Search 72 openings</div>' + "".join(picks))
+    s1 = _phone(1, "Start an opening", '<div class="lx-rp-search">Search 101 openings</div>' + "".join(picks))
     s2 = _phone(2, "Your first batch", f'<p class="lx-rp-ptitle">Caro-Kann Defense · you play {side_name(ck)}</p>'
                 f'<p class="lx-rp-pnote">Suggested batch 1, {len(b1)} lines:</p><ul class="lx-adj-list">{items}</ul>'
                 f'<div class="lx-adj-meter"><i style="width:{100 * used / BATCH_CAP:.0f}%"></i></div>'
@@ -2609,45 +2619,47 @@ def rep_opening():
     """Figure 3 of the Repertoire page: Caro-Kann Show lines tree mockup (sample pass chances on real catalog lines)."""
     o = opening("Caro-Kann Defense")
     (b1, _), (b2, _) = o.batches()[:2]
-    assert [s["id"] for s in b1] == [1193, 1191] and [s["id"] for s in b2][:2] == [1128, 1130] and o.main == 1193
-    assert [o.lines[i]["short"] for i in (1193, 1191, 1128, 1130)] == [
-        "Classical, Lobron System", "Martian Gambit", "Advance, Van der Wiel Attack", "Advance, Short"]
+    assert [s["id"] for s in b1] == [1193, 1191] and [s["id"] for s in b2][:2] == [1122, 1135] and o.main == 1193
+    assert [o.lines[i]["short"] for i in (1193, 1191, 1122, 1135)] == [
+        "Classical, Lobron System", "Martian Gambit", "Advance, Botvinnik-Carls Defense", "Maróczy, Maróczy Gambit"]
+    assert [numbered(o.lines[i]["san"], 4, 5) for i in (1122, 1135)] == ["3.e5", "3.f3"]
     rep_tree = (
         '<svg class="lx-rp-tree lx-rp-old" viewBox="0 0 760 300" role="img" aria-label="The Caro-Kann as a tree of what you have learned: '
-        'after 1.e4 c6 2.d4 d5, the main line through 3.Nd2 and the Martian Gambit were batch 1 and the two Advance lines after 3.e5 come from batch 2, all learned; '
-        'each learned line shows its pass chance today: Classical, the main line, 94%, Martian Gambit 91%, Advance Van der Wiel 58%, Advance Short 83%. '
-        'White\'s other third and second moves are not learned yet. The Van der Wiel line has been tapped and shows a small menu '
+        'after 1.e4 c6 2.d4 d5, the main line through 3.Nd2 and the Martian Gambit were batch 1, and the Botvinnik-Carls Defense after 3.e5 and the Maróczy Gambit after 3.f3 come from batch 2, all learned; '
+        'each learned line shows its pass chance today: Classical, the main line, 94%, Martian Gambit 91%, Botvinnik-Carls 58%, Maróczy Gambit 83%. '
+        'White\'s other third and second moves are not learned yet. The Botvinnik-Carls line has been tapped and shows a small menu '
         'with its pass chance, a note that it failed in the last two reviews, and one button, Relearn">'
         '<g class="lx-rp-e is-r"><path d="M40 150 L150 150"/><path d="M150 150 C 200 150 200 70 250 70"/>'
         '<path d="M250 70 C 295 70 295 40 335 40"/><path d="M250 70 C 295 70 295 95 335 95"/></g>'
-        '<g class="lx-rp-e is-r2"><path d="M150 150 L250 150"/><path d="M250 150 C 295 150 295 135 335 135"/>'
-        '<path d="M250 150 C 295 150 295 175 335 175"/></g>'
+        '<g class="lx-rp-e is-r2"><path d="M150 150 C 230 150 230 135 335 135"/>'
+        '<path d="M150 150 C 230 150 230 175 335 175"/></g>'
         '<g class="lx-rp-e is-l"><path d="M150 150 C 200 150 200 225 250 225"/><path d="M250 225 L335 225"/>'
         '<path d="M40 150 C 90 150 90 275 150 275"/><path d="M150 275 L250 275"/></g>'
         '<g class="lx-rp-dots"><circle cx="40" cy="150" r="7"/><circle cx="150" cy="150" r="7"/><circle cx="250" cy="70" r="7"/>'
-        '<circle cx="250" cy="150" r="7"/><circle cx="250" cy="225" r="6"/><circle cx="150" cy="275" r="6"/></g>'
+        '<circle cx="250" cy="225" r="6"/><circle cx="150" cy="275" r="6"/></g>'
         '<text class="lx-rp-tt" x="44" y="128" text-anchor="middle">1.e4 c6</text>'
         '<text class="lx-rp-tt" x="140" y="128" text-anchor="middle">2.d4 d5</text>'
         '<text class="lx-rp-tt" x="218" y="60" text-anchor="end">3.Nd2</text>'
-        '<text class="lx-rp-tt" x="238" y="176" text-anchor="end">3.e5</text>'
+        '<text class="lx-rp-tt" x="326" y="128" text-anchor="end">3.e5</text>'
+        '<text class="lx-rp-tt" x="326" y="194" text-anchor="end">3.f3</text>'
         '<text class="lx-rp-tt is-l" x="250" y="250" text-anchor="middle">3.exd5 …</text>'
         '<text class="lx-rp-pch" x="347" y="16">% = pass chance today</text>'
         '<text class="lx-rp-tn is-r" x="347" y="45">Classical, main line <tspan class="lx-rp-pc">94%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
         '<text class="lx-rp-tn is-r" x="347" y="100">Martian Gambit <tspan class="lx-rp-pc">91%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
-        '<text class="lx-rp-tn is-r is-on" x="347" y="140">Van der Wiel <tspan class="lx-rp-pc is-low">58%</tspan> <tspan class="lx-rp-dd">▴</tspan></text>'
-        '<text class="lx-rp-tn is-r" x="347" y="180">Advance, Short <tspan class="lx-rp-pc">83%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
+        '<text class="lx-rp-tn is-r is-on" x="347" y="140">Botvinnik-Carls <tspan class="lx-rp-pc is-low">58%</tspan> <tspan class="lx-rp-dd">▴</tspan></text>'
+        '<text class="lx-rp-tn is-r" x="347" y="180">Maróczy Gambit <tspan class="lx-rp-pc">83%</tspan> <tspan class="lx-rp-dd">▾</tspan></text>'
         '<text class="lx-rp-tn is-l" x="347" y="230">Exchange and others · not learned yet</text>'
         '<text class="lx-rp-tn is-l" x="262" y="280">2.c4, 2.Nf3, 2.Nc3 … · not learned yet</text>'
         '<g class="lx-rp-pop"><path class="lx-rp-popbox" d="M554 112h188a10 10 0 0 1 10 10v74a10 10 0 0 1-10 10h-188a10 10 0 0 1-10-10v-50l-10-10 10-10v-4a10 10 0 0 1 10-10z"/>'
-        '<text class="lx-rp-pt" x="558" y="136">Van der Wiel</text><text class="lx-rp-pc is-low lx-rp-pbig" x="740" y="136" text-anchor="end">58%</text>'
+        '<text class="lx-rp-pt" x="558" y="136">Botvinnik-Carls</text><text class="lx-rp-pc is-low lx-rp-pbig" x="740" y="136" text-anchor="end">58%</text>'
         '<text class="lx-rp-ps" x="558" y="156">Failed in the last two reviews</text>'
         '<rect class="lx-rp-pb is-primary" x="558" y="166" width="180" height="30" rx="15"/><text class="lx-rp-pbt is-primary" x="648" y="186" text-anchor="middle">Relearn</text></g></svg>'
     )
     rep_lines = [
         ("Classical, main line", 94, False),
         ("Martian Gambit", 91, False),
-        ("Advance, Short", 83, False),
-        ("Advance, Van der Wiel", 58, True),
+        ("Maróczy Gambit", 83, False),
+        ("Botvinnik-Carls", 58, True),
     ]
     narrow = '<ol class="lx-rp-lines">' + "".join(
         f'<li><b>{n}</b><span class="lx-rp-pcn">{pc}%</span>'
@@ -2998,7 +3010,7 @@ def _catalog_limits():
                        "on f.family_id = l.family_id where l.learnable = 1").fetchall()
     M = [(len(u.split()) + 1) // 2 if s == "white" else len(u.split()) // 2 for u, s in rows]
     n1, n2 = sum(ml_engine.mistake_limit(m) == 1 for m in M), sum(ml_engine.mistake_limit(m) == 2 for m in M)
-    assert (len(M), n1, n2, round(100 * n1 / len(M), 1), round(100 * n2 / len(M), 1)) == (1243, 980, 263, 78.8, 21.2)
+    assert (len(M), n1, n2, round(100 * n1 / len(M), 1), round(100 * n2 / len(M), 1)) == (1466, 1176, 290, 80.2, 19.8)
     return n1, n2
 
 
@@ -3023,11 +3035,11 @@ def rv_attempt():
     for k, (lab, lim, n) in enumerate((("8 moves or fewer", 1, n1), ("9 moves or more", 2, n2))):
         y = 120 + 110 * k
         w = 220 * n / tot
-        b += [_t(760, y, lab, "rv-b"), _t(760, y + 26, f"limit {lim} · {n} lines ({100 * n / tot:.1f}%)", "rv-s"),
+        b += [_t(760, y, lab, "rv-b"), _t(760, y + 26, f"limit {lim} · {n:,} lines ({100 * n / tot:.1f}%)", "rv-s"),
               f'<rect class="rv-bar" x="760" y="{y + 40}" width="{w:.0f}" height="18" rx="4"/>']
     return _svg(1000, 360, f"At each of your moves: right, the review goes on; wrong, it is taken back and you get one more try; "
                 f"a right retry counts as 1 mistake, a wrong retry ends the review as Again, so does I don't remember and so do more "
-                f"mistakes than the limit. Limit 1 for lines of 8 moves or fewer, {n1} lines; limit 2 from 9 moves, {n2} lines.", b)
+                f"mistakes than the limit. Limit 1 for lines of 8 moves or fewer, {n1:,} lines; limit 2 from 9 moves, {n2} lines.", b)
 
 
 def rv_times():

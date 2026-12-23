@@ -42,7 +42,7 @@ Each card shows one opening from its family side: its start-board thumbnail,
 its name and side, its state chip, a short status line (lines learned, due
 reviews, lines to relearn or current study session), "Review opening" (or
 "Start session") and "Show lines". No batch progress bar is shown on the card:
-for large openings (such as the Sicilian with 234 lines) a "learned out of
+for large openings (such as the Sicilian, with 234 lines then and 262 since 2026-12-23) a "learned out of
 total opening" bar is impractical and clutters the small card (Bogdan,
 2026-12-22).
 
@@ -53,7 +53,7 @@ total opening" bar is impractical and clutters the small card (Bogdan,
   `backend/tempo_demo.sqlite`: 13 of the 72 families have no shared first
   move among their learnable lines (for example the English Opening, the
   Queen's Gambit and the Réti Opening), so the thumbnail would be the
-  starting position. What the card shows for them is open (section 9).
+  starting position. Since 2026-12-23 it is 16 of the 101 families. What the card shows for them is open (section 9).
 
 ## 4. Show lines
 
