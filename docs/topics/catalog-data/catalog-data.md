@@ -689,20 +689,20 @@ text explains. The page on how the catalog was made has three groups:
   CR8 in one, CR12 in two, and every other rule in a chapter of its own, each
   with a worked example. The examples are listed in the
   [rebuild record, section 3.9](../../open/catalog-rebuild.md#39-worked-examples-the-page-draws).
-- **The result:** the counts of 2026-12-08, the Caro-Kann and Scotch trees of that
-  day, the whole opening list as the source since 2026-12-23 and the owner's
-  decisions in short; their words and weaknesses stay in the rebuild record,
-  section 7.
+- **The result:** every step from the 3,865 named lines to today's 1,466, the 37
+  lines dropped by hand, and the Caro-Kann Defense before the rebuild and today.
+  The counts of 2026-12-08 are in the rebuild record, section 4, the owner's decisions in
+  its section 7, and the analysis scripts in the
+  [rebuild analysis](evidence/rebuild-analysis/rebuild-analysis.md).
 
-Settings, constraints, case counts, tested alternatives, the full results
-table and the analysis scripts are in folds. This
+Settings, constraints, case counts and tested alternatives are in folds. This
 record owns catalog rationale, field mappings, storage operations and
 migration; the proposal record owns the proposal. `provenance.md` retains the
 historical classifier and side evidence inside the same topic. That is retired
 tooling, not a current import command. Plans, checks and full evidence remain
 in Reference rather than separate main pages.
 
-The data drawings of the three pages and their three generated tables are written by
+The data drawings of the three pages and their generated table are written by
 `docs/topics/catalog-data/catalog_figures.py` into marked regions of
 the three `index.md` files (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
 the catalog and database pages its input is the app's database, `backend/tempo_demo.sqlite`: it
@@ -973,6 +973,25 @@ is the catalog of 2026-12-08, and "the candidate" is the one the app has now.
 | Learnable in White and in Black families | 571; 672 | 668; 798 |
 | Extended lines (CR13) | 231 | 455 |
 | Stored routes (CR8) | 450 | 657 |
+
+**Every step of the present build**, which the page
+[How the catalog was made](../catalog-shaping/index.md#results) draws. The counts are those of
+`candidate.build` in `comparison.json`; the numbers kept and grown at CR12 come from
+the import tool's own stages, which `build_steps` in `catalog_figures.py` runs in memory:
+
+| Step | Lines | Left |
+|---|---:|---:|
+| Named lines in the list | | 3,865 |
+| Only the start of a longer line; some become headings | −1,334 | 2,531 |
+| Merged at trim and merge (CR4 to CR8) | −719 | 1,812 |
+| Not played enough (CR12): 96 with 5 own moves or more, 51 shorter | −147 | 1,665 |
+| Joke names (CR12) | −37 | 1,628 |
+| Cannot reach 5 own moves (CR13) | −101 | 1,527 |
+| Dropped by the owner | −37 | 1,490 |
+| Merged after growing (CR14): 20 reached another line, 4 were covered by a grown one | −24 | 1,466 |
+
+CR12 keeps 1,015 of the 1,812 lines as they are and lets 613 short ones grow. The Caro-Kann Defense
+has 47 learnable lines and 27 headings; 23 of the 47 were extended.
 
 **Rebuild it**, from the repository root; no token is needed:
 

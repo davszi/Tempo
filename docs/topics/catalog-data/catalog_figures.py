@@ -15,13 +15,14 @@ Four inputs:
   `classify.json`, `extend.json`, `trees.json`, `final.csv`) and, for the
   accepted rules, the full run of 2026-12-08 without the trap protection
   (`final_summary_notraps.json`, `mixed_rule_split_notraps.json`,
-  `trees_final_notraps.json`, `extend_online_floor0.05_drop_split_notraps.csv`). Every proposal number in a
+  `extend_online_floor0.05_drop_split_notraps.csv`). Every proposal number in a
   drawing or table is read from these files, never typed here; the script
   checks that they agree with each other and with the seed, and that every
   number it reads appears in the prose of the page on how the catalog was made. They describe the rebuild of 2026-12-08, which started from
   the lines with at least four White moves.
 - The comparison of the two catalogs, `evidence/unfiltered-source/comparison.json`, for the typical counts the
-  import tool uses now and for what became of the lines the length filter had left out.
+  import tool uses now and for the steps of the build behind today's catalog. Two of those steps, how many
+  lines CR12 keeps and grows, come from running the import tool's own stages in memory.
 
 The worked examples of the rules CR1 to CR16 are drawn by `rule_figures.py` beside this file, which this
 script calls.
@@ -265,6 +266,7 @@ def load_now():
     n_events = db.execute("SELECT COUNT(*) FROM practice_events").fetchone()[0]
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
     empty = [db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in STUDY_TABLES]
+    grown = dict(db.execute("SELECT line_id, own_moves_added FROM opening_lines WHERE own_moves_added > 0"))
     db.close()
 
     line = {r[0]: r for r in rows}
@@ -313,7 +315,7 @@ def load_now():
         sys.exit(f"the tables of the app's database changed: {sorted(tables)}, rows {empty}")
     look = learnable_look(line, learn, own, depth, kids)
     return dict(line=line, kids=kids, plies=plies, sizes=sizes, fam=fam, routes=routes, san=san, list=load_list(),
-                learnable=lambda i: bool(line[i][6]), look=look)
+                learnable=lambda i: bool(line[i][6]), look=look, grown=grown)
 
 
 def learnable_look(line, learn, own, depth, kids):
@@ -1168,7 +1170,6 @@ def load_proposal(d):
     # the accepted rules: the full run of 2026-12-08
     S = rd("final_summary_notraps.json")
     p["summary"], p["mixed"] = S, rd("mixed_rule_split_notraps.json")
-    p["trees_final"] = rd("trees_final_notraps.json")
     assert S["catalog"]["protected"] == 0 and S["catalog"]["under_5"] == 0  # no protected line, none under 5
     with open(EVIDENCE / "extend_online_floor0.05_drop_split_notraps.csv", encoding="utf-8", newline="") as f:
         p["outcome"] = {int(r["line_id"]): r for r in csv.DictReader(f)}
@@ -1185,6 +1186,40 @@ def load_proposal(d):
                                                                         "drop_floor", "merged_ext", "merged_tree"))
     assert sum(S["learnable_by_own_moves"].values()) == S["catalog"]["learnable"]
     return p
+
+
+def build_steps(d, p):
+    """Every step of the build that made today's catalog: the import tool's own stages, checked against its summary."""
+    from backend import catalog_build as cb
+    from backend import catalog_rules as rules
+
+    families, lines = cb.source_from_list()
+    by_fam = defaultdict(list)
+    for x in lines:
+        by_fam[x["fam"]].append(x)
+    cards = []
+    for fid in sorted(families):
+        cards += cb.trim_and_merge(families[fid], by_fam[fid], [])
+    cb.classify(cards, cb.Counts(cb.DATA / "masters.json", rules.MASTERS_URL),
+                cb.Counts(cb.DATA / "online.json", rules.ONLINE_URL))
+    first = Counter(x["outcome"] for x in cards)
+    built = p["comparison"]["candidate"]["build"]
+    out = built["outcomes"]
+    c = {
+        "list": len(lines), "starts": sum(not x["leaf"] for x in lines), "after_trim": len(cards),
+        "merged_trim": built["learnable_before"] - built["after_trim_and_merge"],
+        "keep": first["keep"], "extend": first["extend"], "drop_joke": first["drop: joke name"],
+        "drop_short": first["drop: short, not played enough"], "drop_rare": first["drop: not played enough"],
+        "drop_floor": out["drop: cannot reach the floor"], "owner": out["drop: owner's decision, lost its named move"],
+        "merged_late": out["merge: covered after extension"] + out["merge: extension reaches another line"],
+        "learnable": built["learnable"],
+    }
+    assert c["list"] == EXPECT_LIST["lines"] and c["list"] - c["starts"] == built["learnable_before"]
+    assert c["after_trim"] == built["after_trim_and_merge"] and c["learnable"] == EXPECT_NOW["learnable"]
+    assert all(first[k] == out[k] for k in ("drop: joke name", "drop: short, not played enough", "drop: not played enough"))
+    assert c["learnable"] == c["after_trim"] - sum(c[k] for k in ("drop_joke", "drop_short", "drop_rare", "drop_floor",
+                                                                   "owner", "merged_late"))
+    return c
 
 
 def scope(p, fam):
@@ -1250,8 +1285,6 @@ def tree_rows(root, mode, final=None, keep=None, collapse=()):
     mode "before": today's tree, leaves marked by what trim and merge do to them.
     mode "rules": the tree after CR4 to CR10 (trim, merge, position parents, headings).
     mode "after": the same tree with the outcome of CR12 to CR14 from final.csv on each leaf.
-    mode "final": a tree of trees_final.json, after the accepted rules; every leaf is learnable, and an
-    extended one shows the moves added from extend_online_floor0.05_drop_split.csv.
     keep(full_moves) filters an excerpt; a node whose full moves are in `collapse` hides its subtree.
     """
     rows = []
@@ -1278,14 +1311,6 @@ def tree_rows(root, mode, final=None, keep=None, collapse=()):
                 elif st == "merge":
                     row["kind"] = MERGED
                     row["tags"].append(("→ " + n["merged_into"], C.violet))
-            elif mode == "final":
-                fr = final[n["line_id"]]
-                assert fr["outcome"] in ("keep", "extend") and int(fr["own_after"]) == n["own"], n["line_id"]
-                if fr["outcome"] == "extend":
-                    online = "*" in fr["extension"]
-                    row["tags"].append(("+ " + fr["extension"].replace("*", ""), C.warm))
-                    if online:
-                        row["tags"].append(("online moves", C.dim))
             elif mode == "after":
                 fr = final[n["line_id"]]
                 dec = fr["decision"]
@@ -1499,30 +1524,58 @@ def count_nodes(n, pred):
     return int(pred(n)) + sum(count_nodes(c, pred) for c in n["children"])
 
 
-def family_trees(p, fam):
-    t = p["trees"][fam]
-    before = t["before"]
-    after = p["trees_final"][fam]["after"]
-    s, f = p["old_scopes"][fam], p["scopes"][fam]
-    fd = p["findings"]["families_detail"][fam]
+def family_before(p, fam):
+    before = p["trees"][fam]["before"]
+    s, fd = p["old_scopes"][fam], p["findings"]["families_detail"][fam]
     is_leaf = lambda n: not n["children"]  # noqa: E731
     assert count_nodes(before, is_leaf) == fd["leaves"] == s["before"]
     assert before["roots"] == fd["roots"] == s["roots"]
     assert count_nodes(before, lambda n: is_leaf(n) and n["st"] == "merge") == s["merged"]
-    # the rebuilt tree: every leaf is a learnable line, and the family keeps no case-3b line inside it
-    assert f["kept_3b"] == 0
-    assert count_nodes(after, is_leaf) == f["learnable"]
-    assert count_nodes(after, lambda n: bool(n.get("new"))) == f["new_heads"]
-    lines = fd["lines"]
-    b = tree_figure(tree_rows(before, "before"),
-                    f"{fam} before the rebuild: {lines} stored lines, {s['before']} of them learnable, under {s['roots']} lines "
-                    "with no parent; each learnable line marked by what trim and merge do to it",
-                    [FAMILY, HEADING, KEPT, SHORT, MERGED], with_strike=True)
-    a = tree_figure(tree_rows(after, "final", p["outcome"]),
-                    f"{fam} after the rebuild with the accepted rules: {f['learnable']} learnable lines in one tree "
-                    f"with {f['new_heads']} new headings; extended lines show the moves added",
-                    [FAMILY, HEADING, NEW, KEPT])
-    return b, a
+    return tree_figure(tree_rows(before, "before"),
+                       f"{fam} before the rebuild: {fd['lines']} stored lines, {s['before']} of them learnable, under "
+                       f"{s['roots']} lines with no parent; each learnable line marked by what trim and merge do to it",
+                       [FAMILY, HEADING, KEPT, SHORT, MERGED], with_strike=True)
+
+
+def family_now(now, fam):
+    """The family as the app's database holds it: parents, headings, grown moves and merged names."""
+    ids = [i for i, r in now["line"].items() if r[4] == fam]
+    san = {i: to_san(now["line"][i][3]).split() for i in ids}
+    short = lambda name: name.split(": ", 1)[1] if ": " in name else name  # noqa: E731
+    names = defaultdict(list)
+    for _fid, _moves, line_id, name, _eco in now["routes"]:
+        if line_id in san and name != now["line"][line_id][2] and short(name) not in names[line_id]:
+            names[line_id].append(short(name))
+    first = [list(ms) for ms in zip(*san.values())]
+    shared = next(k for k, ms in enumerate(first) if len(set(ms)) > 1)
+    rows = [dict(depth=0, parent=None, name=fam, moves=notation(" ".join(san[ids[0]][:shared]), 0), strike=False, tags=[], dim=False,
+                 kind=FAMILY)]
+
+    def walk(i, depth, above, parent):
+        line = now["line"][i]
+        grown = now["grown"].get(i, 0) if line[6] else 0
+        up = san[line[1]] if line[1] is not None else san[i][:shared]
+        start = next((k for k, (a, b) in enumerate(zip(san[i], up)) if a != b), above)  # another move order: from its fork
+        base = max(start, len(san[i]) - 2 * grown)
+        moves = notation(" ".join(san[i][:base]), start)
+        if start < above:
+            moves = "other order: " + moves
+        tags = [("+ " + notation(" ".join(san[i]), base), C.warm)] if grown else []
+        if names[i]:
+            tags.append(("also named: " + "; ".join(names[i]), C.violet))
+        kind = KEPT if line[6] else NEW if i > EXPECT_LIST["lines"] else HEADING
+        rows.append(dict(depth=depth, parent=parent, name=short(line[2]), moves=moves,
+                         strike=False, tags=tags, dim=False, kind=kind))
+        here = len(rows) - 1
+        for k in sorted(now["kids"][i], key=lambda k: san[k]):
+            walk(k, depth + 1, len(san[i]), here)
+
+    for i in sorted((i for i in ids if now["line"][i][1] is None), key=lambda i: san[i]):
+        walk(i, 1, shared, 0)
+    learn = sum(now["line"][i][6] for i in ids)
+    assert len(rows) == len(ids) + 1
+    return tree_figure(rows, f"{fam} in today's catalog: {learn} lines to learn and {len(ids) - learn} headings in one tree; "
+                             "grown lines show the moves added", [FAMILY, HEADING, NEW, KEPT])
 
 
 def excerpt(root, prefixes):
@@ -1663,8 +1716,8 @@ def findings_bars(_d, p):
 # ---------------------------------------------------------------- Figure: master games decide
 
 def masters_rules(_d, p):
-    """CR12 as accepted on 2026-12-08, with the counts of the full run."""
-    c = p["summary"]["catalog"]
+    """CR12 as accepted on 2026-12-08, with the counts of the build of today's catalog."""
+    c = p["steps"]
     assert str(PLAYED_SHARE) in p["mixed"]["shares"] and str(JOKE_SHARE) in p["mixed"]["jokes_at_share_0.05"]
     share, joke = round(PLAYED_SHARE * 100), round(JOKE_SHARE * 100)
     steps = [
@@ -1782,48 +1835,6 @@ def typical_counts(_d, p):
 
 # ---------------------------------------------------------------- Figure: the lines the length filter had left out
 
-def restored_lines(d, p):
-    """What became of the lines with fewer than four White moves in the catalog of the whole opening list."""
-    N = p["comparison"]
-    fate, total = N["restored"]["fates"], N["restored"]["lines"]
-    merged = [v for k, v in fate.items() if k.startswith("merged")]
-    rules = sum(fate[k] for k in ("drop: joke name", "drop: short, not played enough", "drop: cannot reach the floor"))
-    owner = fate["drop: owner's decision, lost its named move"]
-    items = [
-        ("A learnable line", "all of them grown to 5 own moves or more", fate["learnable"], C.accent),
-        ("A heading", "longer lines branch where it ends", fate["heading"], C.sub),
-        ("The start of a longer line", "nothing branches there, so it has no row", fate["starts a longer line, no branch there"], HELD),
-        ("Merged into another line", "that line already plays its moves or reaches its end", sum(merged), C.violet),
-        ("Dropped by the rules", "a joke name, too few games, or no way to 5 own moves", rules, C.alert),
-        ("Dropped by the owner", "grown, it no longer played the move it is named after", owner, C.warm),
-    ]
-    assert len(merged) == 3 and sum(v for _, _, v, _ in items) == total
-    assert owner == N["owner_drops"]["lines"]
-    # today's rows agree: the restored lines are the list's rows that the catalog before the rebuild lacks
-    back = [r for i, r in d["now"]["line"].items() if i <= EXPECT_LIST["lines"] and i not in d["line"]]
-    learn = [r for r in back if r[6]]
-    assert (len(learn), len(back) - len(learn)) == (fate["learnable"], fate["heading"])
-    assert all((len(r[3].split()) + (r[5] == "white")) // 2 >= 5 for r in learn)
-    old, lost = N["today"]["learnable"], len(N["existing"]["learnable_lost"])
-    assert old - lost + len(learn) == N["candidate"]["learnable"] == EXPECT_NOW["learnable"]
-    top = max(v for _, _, v, _ in items)
-    title = f"WHAT BECAME OF THE {num(total)} SHORT LINES"
-    W, body = 1000, [text(10, 20, title, 14, C.dim, weight=600, mono=True, extra=' letter-spacing="1.5"')]
-    for k, (lab, sub_, v, col) in enumerate(items):
-        y = 58 + k * 58
-        body += [text(10, y, lab, 18, C.ink, weight=600), text(10, y + 22, sub_, 15, C.sub),
-                 rect(440, y - 13, 470 * v / top, 26, col, rx=4),
-                 text(440 + 470 * v / top + 12, y + 6, num(v), 20, C.ink, weight=700)]
-    NW, nb = 316, [text(8, 16, title, 12, C.dim, weight=600, mono=True)]
-    for k, (lab, sub_, v, col) in enumerate(items):
-        y = 46 + k * 70
-        nb += [text(8, y, lab, 14.5, C.ink, weight=600), text(8, y + 18, sub_, 12.5, C.sub),
-               rect(8, y + 27, 255 * v / top, 18, col, rx=3), text(8 + 255 * v / top + 8, y + 41, num(v), 14, C.ink, weight=700)]
-    return pair(f"What became of the {num(total)} lines with fewer than four White moves: "
-                + "; ".join(f"{lab.lower()} {v}" for lab, _, v, _ in items), (W, 58 + 6 * 58 - 24, "".join(body)),
-                (NW, 46 + 6 * 70 - 12, "".join(nb)))
-
-
 # ---------------------------------------------------------------- Figure: how far to extend
 
 def extension(_d, p):
@@ -1886,105 +1897,50 @@ def extension(_d, p):
 
 # ---------------------------------------------------------------- Figure: results as a waterfall
 
-def waterfall(_d, p):
-    steps = [("Learnable before", "before", "total"), ("Merged by trim and merge", "merged_trim", "merge"),
-             ("After trim and merge", "after_trim", "total"), ("Dropped: joke names", "drop_joke", "drop"),
-             ("Dropped: not played enough", "not_played", "drop"),
-             ("Dropped: cannot reach 5 own moves", "drop_floor", "drop"),
-             ("Merged after extension", "merged_late", "merge"), ("Learnable after", "learnable", "final")]
-    cols = [(name, dict(sc, not_played=sc["drop_short"] + sc["drop_rare"],
-                        merged_late=sc["merged_ext"] + sc["merged_tree"])) for name, sc in p["scopes"].items()]
+def build_result(d, p):
+    """From the opening list to the lines to learn, step by step, as the import tool built today's catalog."""
+    c = p["steps"]
+    steps = [
+        ("Named lines in the Lichess list", "", c["list"], "total"),
+        ("Only the start of a longer line", "some of them become headings", c["starts"], "start"),
+        ("Merged into another line", "they repeat it or end on the same position", c["merged_trim"], "merge"),
+        ("Not played enough", "too few master and online games", c["drop_short"] + c["drop_rare"], "drop"),
+        ("Joke names", "played even less than such a name needs", c["drop_joke"], "drop"),
+        ("Cannot reach 5 own moves", "short, and the games run out", c["drop_floor"], "drop"),
+        ("Dropped by the owner", "grown, but without the move in their name", c["owner"], "owner"),
+        ("Merged after growing", "they grew into another line", c["merged_late"], "merge"),
+        ("Lines to learn today", "", c["learnable"], "final"),
+    ]
+    color = {"total": C.sub, "start": HELD, "merge": C.violet, "drop": C.alert, "owner": C.warm, "final": C.accent}
 
-    def bars(x, y0, w, s, fs, pitch):
-        out, run = [], s["before"]
-        sc = w / s["before"]
-        for k, (_lab, key, kind) in enumerate(steps):
+    def bars(x, w, y0, pitch, h, fs):
+        out, run = [], c["list"]
+        sc = w / run
+        for k, (_lab, _sub, v, kind) in enumerate(steps):
             y = y0 + k * pitch
-            v = s[key]
             if kind in ("total", "final"):
-                run = v
-                out.append(rect(x, y, v * sc, pitch - 14, C.accent if kind == "final" else C.sub, rx=3))
-                out.append(text(x + v * sc + 6, y + pitch / 2 - 2, num(v), fs, C.ink, weight=700))
+                assert v == run
+                out.append(rect(x, y, v * sc, h, color[kind], rx=3))
+                out.append(text(x + v * sc + 8, y + h / 2 + fs * 0.35, num(v), fs + 1, C.ink, weight=700))
             else:
-                col = C.violet if kind == "merge" else C.alert
-                if v:
-                    out.append(rect(x + (run - v) * sc, y, v * sc, pitch - 14, col, rx=3))
-                out.append(text(x + run * sc + 6, y + pitch / 2 - 2, f"−{num(v)}", fs - 1, col if v else C.dim))
+                out.append(rect(x + (run - v) * sc, y, v * sc, h, color[kind], rx=2))
+                out.append(text(x + run * sc + 8, y + h / 2 + fs * 0.35, f"−{num(v)}", fs, C.ink, weight=600))
                 run -= v
-        assert run == s["learnable"]
         return out
 
-    W, body, pitch = 1000, [], 40
-    for k, (lab, _key, kind) in enumerate(steps):
-        y = 46 + k * pitch
-        body.append(text(10, y + pitch / 2 - 2, lab, 15.5, C.ink if kind != "merge" and kind != "drop" else C.sub,
-                         weight=600 if kind in ("total", "final") else 400))
-    for j, (name, s) in enumerate(cols):
-        x = 270 + j * 245
-        body.append(text(x, 24, name.upper(), 13, C.dim, weight=600, mono=True))
-        body += bars(x, 46, 170, s, 15, pitch)
-    wide = (W, 46 + len(steps) * pitch - 4, "".join(body))
-    NW, nb, y = 360, [], 4
-    for name, s in cols:
-        nb.append(text(8, y + 16, name.upper(), 12, C.dim, weight=600, mono=True))
-        y += 26
-        for k, (lab, _key, kind) in enumerate(steps):
-            nb.append(text(8, y + k * 28 + 13, lab, 12, C.ink if kind in ("total", "final") else C.sub))
-        nb += bars(184, y, 118, s, 12.5, 28)
-        y += len(steps) * 28 + 16
-    narrow = (NW, y, "".join(nb))
-    label = "Learnable lines from before the rebuild to after it: " + "; ".join(
-        f"{name} {num(s['before'])} to {num(s['learnable'])}" for name, s in cols)
-    return pair(label, wide, narrow)
-
-
-# ---------------------------------------------------------------- Figure: own moves before and after
-
-def own_moves(_d, p):
-    before = {int(k): v for k, v in p["findings"]["leaves_by_own_moves"].items()}
-    after = {int(k): v for k, v in p["summary"]["learnable_by_own_moves"].items()}
-    cats = sorted(set(before) | set(after))
-    top = max(max(before.values()), max(after.values()))
-    ymax = math.ceil(top / 100) * 100
-
-    def chart(W, H, left, bottom, topm, fs, labels):
-        pw, ph = W - left - 8, H - bottom - topm
-        cw = pw / len(cats)
-        y = lambda v: topm + ph * (1 - v / ymax)  # noqa: E731
-        out = []
-        for v in range(100, ymax + 1, 100):
-            out.append(line_(left, y(v), W - 8, y(v), C.line, 1))
-            out.append(text(left - 6, y(v) + 4, str(v), fs - 1.5, C.dim, "end"))
-        out.append(line_(left, y(0), W - 8, y(0), C.dim, 1.2))
-        bw = cw * 0.36
-        for k, c in enumerate(cats):
-            cx = left + k * cw + cw / 2
-            for off, vals, col in ((-bw - 1, before, C.sub), (1, after, C.accent)):
-                v = vals.get(c, 0)
-                if v:
-                    out.append(rect(cx + off, y(v), bw, y(0) - y(v), col, rx=1.5))
-                    if labels:
-                        out.append(text(cx + off + bw / 2, y(v) - 5, str(v), fs - 3.5, C.sub, "middle"))
-            out.append(text(cx, y(0) + fs + 3, str(c), fs - 1.5, C.dim, "middle"))
-        return out
-
-    W, H = 1000, 340
-    body = chart(W, H, 46, 48, 40, 16, True)
-    body.append(rect(530, 10, 16, 16, C.sub) + text(554, 23, f"before: {num(sum(before.values()))} learnable lines",
-                                                     15, C.ink))
-    body.append(rect(790, 10, 16, 16, C.accent)
-                + text(814, 23, f"after the rebuild: {num(sum(after.values()))}", 15, C.ink))
-    body.append(text(46, H - 6, "own moves in the line", 15, C.dim))
-    wide = (W, H, "".join(body))
-    NW, NH = 360, 290
-    nb = chart(NW, NH, 34, 40, 60, 13.5, False)
-    nb.append(rect(8, 8, 12, 12, C.sub) + text(26, 19, f"before: {num(sum(before.values()))}", 13, C.ink))
-    nb.append(rect(8, 30, 12, 12, C.accent) + text(26, 41, f"after the rebuild: {num(sum(after.values()))}", 13,
-                                                     C.ink))
-    nb.append(text(34, NH - 6, "own moves in the line", 12.5, C.dim))
-    narrow = (NW, NH, "".join(nb))
-    return pair("Learnable lines by own moves, before and after the rebuild: "
-                + ", ".join(f"{c}: {before.get(c, 0)} to {after.get(c, 0)}" for c in cats), wide, narrow)
+    W, body = 1000, []
+    for k, (lab, sub_, _v, kind) in enumerate(steps):
+        y, bold = 10 + k * 52, kind in ("total", "final")
+        body.append(text(10, y + (14 if sub_ else 22), lab, 17, C.ink, weight=700 if bold else 600))
+        if sub_:
+            body.append(text(10, y + 34, sub_, 14, C.sub))
+    wide = (W, 10 + len(steps) * 52, "".join(body + bars(350, 560, 14, 52, 28, 17)))
+    NW, nb = 316, []
+    for k, (lab, _sub, _v, kind) in enumerate(steps):
+        nb.append(text(8, 14 + k * 46, lab, 13.5, C.ink, weight=700 if kind in ("total", "final") else 500))
+    narrow = (NW, 8 + len(steps) * 46, "".join(nb + bars(8, 245, 21, 46, 16, 13.5)))
+    return pair("From the Lichess list to the lines to learn: " + "; ".join(
+        f"{lab.lower()} {num(v)}" for lab, _, v, _ in steps), wide, narrow)
 
 
 # ---------------------------------------------------------------- Figure: schema changes of the rebuild
@@ -2047,48 +2003,11 @@ def schema_additions(_d, _p):
 
 # ---------------------------------------------------------------- generated tables
 
-def results_table(p):
-    rows = [("Learnable lines before", "before"),
-            ("Merged by trim and merge (CR4 to CR8, with the case split of CR6)", "merged_trim"),
-            ("Lines after trim and merge", "after_trim"),
-            ("Played enough, kept (CR12)", "keep"), ("Short and played enough, extended (CR12, CR13)", "extend"),
-            ("Dropped: joke names (CR12)", "drop_joke"), ("Dropped: short and not played enough (CR12)", "drop_short"),
-            ("Dropped: not played enough (CR12)", "drop_rare"), ("Of the extended, using online moves", "extended_online"),
-            ("Dropped: cannot reach 5 own moves (CR13)", "drop_floor"), ("Merged after extension (CR14)", "merged_ext"),
-            ("Merged when the tree is rebuilt (CR5, CR6)", "merged_tree"),
-            ("Of those learnable, case-3b lines kept inside the tree", "kept_3b"), ("Learnable lines after", "learnable"),
-            ("Median own moves of learnable lines after", "median"), ("Lines with no parent before", "roots"),
-            ("Positions reached by two move orders in the new tree", "transp"), ("New headings", "new_heads")]
-    cols = list(p["scopes"].items())
-    head = "".join(f"<th>{esc(n)}</th>" for n, _ in cols)
-    body = []
-    for lab, key in rows:
-        strong = key == "learnable"
-        cells = "".join(f"<td>{'<strong>' if strong else ''}{num(s[key])}{'</strong>' if strong else ''}</td>"
-                        for _, s in cols)
-        body.append(f"<tr><td>{'<strong>' if strong else ''}{esc(lab)}{'</strong>' if strong else ''}</td>{cells}</tr>")
-    return (f'<table class="oc-num">\n<thead><tr><th></th>{head}</tr></thead>\n<tbody>\n' + "\n".join(body)
-            + "\n</tbody>\n</table>")
-
-
-def family_findings_table(p):
-    F = p["findings"]["families_detail"]
-    rows = [("Side", lambda f: p["trees"][f]["side"].capitalize()), ("Lines", lambda f: num(F[f]["lines"])),
-            ("Learnable lines", lambda f: num(F[f]["leaves"])), ("Lines with no parent", lambda f: num(F[f]["roots"])),
-            ("Learnable, 4 own moves or fewer", lambda f: num(F[f]["short_leaves"])),
-            ("Learnable, ending on the opponent's move", lambda f: num(F[f]["leaves_ending_on_opponent"])),
-            ("Learnable, adding no own move", lambda f: num(F[f]["leaves_with_no_new_own_move"]))]
-    head = "".join(f"<th>{esc(f)}</th>" for f in DRAWN)
-    body = "\n".join(f"<tr><td>{esc(lab)}</td>" + "".join(f"<td>{fn(f)}</td>" for f in DRAWN) + "</tr>"
-                     for lab, fn in rows)
-    return f'<table class="oc-num">\n<thead><tr><th></th>{head}</tr></thead>\n<tbody>\n{body}\n</tbody>\n</table>'
-
-
 # ---------------------------------------------------------------- prose numbers
 
 def prose_numbers(p):
     """Every proposal number the page's prose states, read from the analysis outputs."""
-    F, X, K, S = p["findings"], p["extend"], p["classify"], p["summary"]
+    F, X, K = p["findings"], p["extend"], p["classify"]
     out = {
         "findings: lines ending on the opponent's move": F["leaves_ending_on_opponent"],
         "findings: of them in White families": F["leaves_ending_on_opponent_by_side"]["white"],
@@ -2098,25 +2017,15 @@ def prose_numbers(p):
         "findings: short lines without parent": F["short_leaves_without_parent"],
         "findings: lines with a transposed end": F["lines_with_transposed_end"],
         "findings: learnable lines with a transposed end": F["leaves_with_transposed_end"],
-        "findings: own-move forks": F["own_move_forks"],
-        "findings: headings with one child": F["headings_with_one_child"],
         "findings: median own moves": F["median_leaf_own_moves"],
         "classify: lines marked for extension": K["catalog"]["decisions"]["extend"],
         "extend: natural under floor": X["natural"]["under_5"],
         "extend: natural over floor": X["natural"]["over_5"],
         "extend: plies removed by a cut to the cap": X["cut_to_cap_what_if"]["plies_removed"],
         "extend: duplicates after a cut to the cap": X["cut_to_cap_what_if"]["lines_that_become_duplicates"],
-        "final: families after": S["families_after"],
-        "final: families dropped": S["families_before"] - S["families_after"],
-        "final: learnable over the cap": sum(v for k, v in S["learnable_by_own_moves"].items() if int(k) > 10),
     }
-    for name, s in p["scopes"].items():
-        for key in ("before", "after_trim", "learnable", "new_heads"):
-            out[f"{name}: {key}"] = s[key]
-    c = S["catalog"]
-    for key in ("drop_joke", "extend", "extended_online", "drop_floor", "kept_3b", "merged_trim"):
-        out[f"catalog: {key}"] = c[key]
-    out["catalog: not played enough"] = c["drop_short"] + c["drop_rare"]
+    out.update({f"today's build: {k}": v for k, v in p["steps"].items() if k not in ("drop_short", "drop_rare")})
+    out["today's build: not played enough"] = p["steps"]["drop_short"] + p["steps"]["drop_rare"]
     return out
 
 
@@ -2132,8 +2041,7 @@ def prose_of(page):
 def figures(d, now, p):
     from rule_figures import rule_figures  # it imports this module's drawing helpers
 
-    ck_b, ck_a = family_trees(p, "Caro-Kann Defense")
-    sc_b, sc_a = family_trees(p, "Scotch Game")
+    p["steps"] = build_steps(d, p)
     return {
         "overview": overview(now, p),
         "sides": sides(now),
@@ -2153,20 +2061,16 @@ def figures(d, now, p):
         "masters-rules": masters_rules(d, p),
         "typical-counts": typical_counts(d, p),
         "extension": extension(d, p),
-        "waterfall": waterfall(d, p),
-        "own-moves": own_moves(d, p),
-        "ck-before": ck_b,
-        "ck-after": ck_a,
-        "sc-before": sc_b,
-        "sc-after": sc_a,
+        "build-result": build_result(d, p),
+        "ck-before": family_before(p, "Caro-Kann Defense"),
+        "ck-now": family_now(now, "Caro-Kann Defense"),
         "schema-additions": schema_additions(d, p),
-        "restored-lines": restored_lines(dict(d, now=now), p),
         **rule_figures(d, now, p),
     }
 
 
 def tables(now, p):
-    return {"openings": openings_table(now), "results": results_table(p), "family-findings": family_findings_table(p)}
+    return {"openings": openings_table(now)}
 
 
 def main():

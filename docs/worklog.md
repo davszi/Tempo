@@ -2,6 +2,14 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Show today's result on "How the catalog was made"
+
+The owner found the results chapter outdated: it ended at the 1,243 lines of 2026-12-08. [The page](topics/catalog-shaping/index.md) now ends with every step from the 3,865 named lines to today's 1,466, and with the Caro-Kann Defense before the rebuild and today. The owner kept all chapters and drawings of the rules; the drawing of CR12 now shows the counts of today's build.
+
+Gone from the page are the results of 2026-12-08, the chapter on the whole opening list, the Scotch Game and the list of decisions. They stay in the [rebuild record](open/catalog-rebuild.md#4-results), sections 4 and 7, and in the [catalog record](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23), which gains the steps of the present build. No application code changed.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows; the page viewed at 390 and 1400 px in its dark theme. The formula check and the frontend tests were skipped, because Node.js was not found. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Split the database and catalog pages into three
 
 At the owner's request, the two pages "The database" and "The catalog" are three, each with one question; the rules, the data and the application code are unchanged.
