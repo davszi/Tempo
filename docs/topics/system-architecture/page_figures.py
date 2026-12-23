@@ -120,7 +120,7 @@ def face1_narrow():
 LIFE_W = [("Browser", None), ("Practice", "controller"), ("ML controller", "and engine"), ("Py-FSRS", "Scheduler"), ("SQLite", "file")]
 def face2_wide():
     s = Svg(1000, 500, "Sequence across five lifelines: browser, practice controller, ML controller and engine, Py-FSRS, SQLite. "
-            "Request 1 picks the earliest due line and logs a suggestion. Request 2 sets the side in memory. Request 3, once per move, "
+            "Request 1 reads the repertoire and picks the opening with the most due lines. Request 2 opens its line with the lowest pass chance, in memory. Request 3, once per move, "
             "saves an attempt. Request 4, the last move, runs one transaction: save the attempt, read the card and attempts, grade, "
             "ask Py-FSRS for the new card, save it and the completion, commit, and only then delete the session and reply with the grade.")
     xs = [60, 300, 520, 730, 920]
@@ -137,12 +137,12 @@ def face2_wide():
         s.text(16, y - 0.5, str(n), 15, "sa-num-t", anchor="middle")
     # 1
     num(82, 1)
-    msg(82, B, P, "POST /api/review", lcls="sa-m")
-    msg(104, P, D, "earliest due line, log line_suggested", lx=P + 20, anchor="start")
+    msg(82, B, P, "POST /api/repertoire", lcls="sa-m")
+    msg(104, P, D, "read lines; opening with the most due lines", lx=P + 20, anchor="start")
     # 2
     num(146, 2)
-    msg(146, B, P, "POST /api/review/side", lcls="sa-m")
-    s.text(P + 20, 152, "sets the side in memory, no write", 17, "sa-s")
+    msg(146, B, P, "POST /api/review/opening", lcls="sa-m")
+    s.text(P + 20, 152, "opens its line with the lowest pass chance, no write", 17, "sa-s")
     # 3
     num(196, 3)
     msg(196, B, P, "POST /api/move", lcls="sa-m")
@@ -186,11 +186,11 @@ def face2_narrow():
         yy = y[0] + 4
         s.text(LX, yy, label, 13, "sa-cap is-key" if key else "sa-cap")
         y[0] += 24
-    head("1  START REVIEW")
-    row(B, P, "POST /api/review", lcls="sa-m")
-    row(P, D, "earliest due line, log it")
-    head("2  CHOOSE SIDE")
-    row(B, P, "side kept in memory", lcls="sa-s")
+    head("1  PICK OPENING")
+    row(B, P, "/api/repertoire", lcls="sa-m")
+    row(P, D, "read lines, most due")
+    head("2  OPEN LINE")
+    row(B, P, "lowest pass chance", lcls="sa-s")
     head("3  EACH MOVE")
     row(B, P, "POST /api/move", lcls="sa-m")
     row(P, D, "save attempt, commit")
@@ -553,21 +553,21 @@ def fig_sequence():
         s.rect(4, y[0] - 20, 992, h, "sa-band" if key else "sa-span", rx=8)
         s.text(14, y[0] - 2, label, 15, "sa-cap is-key" if key else "sa-cap")
         y[0] += 30
-    band("1  POST /api/review", 152)
+    band("1  POST /api/repertoire", 152)
     msg(B, H, "JSON with player_id; cookie if signed in", lcls="sa-s")
     msg(H, D, "read: cookie hash in auth_sessions", lcls="sa-s")
-    msg(H, P, "start_repeating(player)", lcls="sa-m")
-    msg(P, D, "write txn: player_lines, select_line, line_suggested", lcls="sa-s")
-    msg(P, B, "status choose_side, session_id", dash=True, side="start", step=30)
+    msg(H, P, "repertoire(player)", lcls="sa-m")
+    msg(P, D, "read: player_lines with cards and review history", lcls="sa-s")
+    msg(P, B, "lines with pass chances, suggested_family_id", dash=True, side="start", step=30)
     gap(16)
-    band("2  POST /api/review/side", 80)
-    msg(B, P, "family side; session.side set in memory, no write", lcls="sa-s")
-    msg(P, B, "status play", dash=True, step=30)
+    band("2  POST /api/review/opening", 80)
+    msg(B, P, "family_id; due lines ordered, first one opened in memory", lcls="sa-s")
+    msg(P, B, "status play, session_id, queue", dash=True, step=30)
     gap(16)
     band("3  POST /api/move, every move before the last", 104)
     msg(B, P, "session_id, move_index, move_uci, response_time_ms", lcls="sa-m")
     msg(P, D, "write txn: INSERT move_attempted; COMMIT; then advance", lcls="sa-s")
-    msg(P, B, "correct?, expected move after a mistake", dash=True, step=30)
+    msg(P, B, "right or wrong; no hint after a mistake", dash=True, step=30)
     gap(16)
     top = y[0]
     band("4  POST /api/move, the last move", 248, key=True)

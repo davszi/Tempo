@@ -220,22 +220,14 @@ owns fitting, evaluation and historical results.
   stability. The generator adds an unassisted test after the guided session
   duration plus three minutes. These are package policy additions to the
   formulas above, not evidence about human learning.
-- `recall.py`, `play_move`, caps attempts at five by default. If the final
-  draw fails, no successful final attempt is represented; the move/session
-  nevertheless advances and hidden memory updates. The client docstring
-  assumes the move is found on that last attempt, but the implementation
-  does not force that outcome. Whether to force success, keep retrying or
-  represent incomplete sessions remains an unresolved implementation choice;
-  the cap is not part of the accepted demo specification.
-  **Decision needed:** what does exhausting the retry cap mean? Options are
-  to force the final attempt to succeed, continue until a correct draw, or
-  represent an incomplete session. **Provisional recommendation:** represent
-  incomplete sessions explicitly, preserving the bounded attempt count and
-  observed failures rather than claiming an unobserved success. This needs
-  an agreed completion field and rules for grading and memory updates;
-  changing those behaviors, the telemetry schema and affected datasets waits
-  for that decision. Existing experiment outputs retain their original
-  retry semantics.
+- `recall.py`, `play_move`, allows one retry after a wrong move, as the app
+  does (`ATTEMPTS_PER_MOVE` = 2, since 2026-12-09). A wrong retry ends the
+  review as Again, so no move is left without an outcome
+  ([session grading record, section 4.1](../session-grading/session-grading.md#41-review-behaviour)).
+  Until then attempts were capped at five: if the last draw failed, the
+  session still went on without a successful attempt. What exhausting that cap
+  should mean was an open question; the retry rule of 2026-12-09 settled it.
+  Experiment outputs from before then retain their original retry semantics.
 - The current CSV omits individual move events; `total_time_ms` includes
   all attempted moves, including retries. Accuracy counts only first attempts.
   The grade uses each move's first-attempt time (`grading.calculate_session_grade`).
@@ -429,8 +421,8 @@ initializes a due card without grading or initializing stability; the first
 Repeating session does that (`backend/ml_controller.py`,
 `initialize_progress`, `complete_review`). The package samples eligible
 catalog lines with unique names within a repertoire; the app admits only
-lines no other catalog line extends. The package caps attempts at five;
-the app supports retries and explicitly stopped reviews. These implemented
+lines no other catalog line extends. Since 2026-12-09 both
+allow one retry per move; the app also supports explicitly stopped reviews. These implemented
 differences do not amend the accepted product requirements. Their effect on
 transfer to human app practice has not been measured. "Lines no other
 catalog line extends" describes the catalog before 2026-12-08: since then the
@@ -592,8 +584,8 @@ corrected the configuration list of section 9, which still named the removed
 multiplicative configs.
 
 Verified implementation facts come from source inspection. Tests were read,
-not executed. They bound attempt counts without proving the final attempt
-successful, so the retry discrepancy remains. No generation, training,
+not executed. At that time they bounded attempt counts without proving the final
+attempt successful; the retry rule of 2026-12-09 removed that discrepancy. No generation, training,
 benchmark, app session or human experiment was run. Historical numeric and
 byte-identity results retain their original evidence scope.
 

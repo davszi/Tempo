@@ -126,15 +126,15 @@ Code is the last step of each direction, never the first. The per-move scheduler
 <div class="dr-side">
 <b class="dr-big">722 of 1,889</b>
 <p>learnable lines have a length that the earlier scheduler let fall below a 0.9 pass chance before the line was due</p>
-<p class="dr-fix"><span>Since 2026-12-07</span>Each review is scheduled at the per-move target of its length, due when the pass chance reaches 0.9; the team still picks the weights</p>
+<p class="dr-fix"><span>Since 2026-12-07</span>Each review is scheduled at the per-move target of its length, due when the pass chance reaches 0.9; since 2026-12-12 with weights refitted under the current rule</p>
 </div>
 </div>
 <p class="slide-scope">Design arithmetic from the decided model (independent moves), not a measurement · ignores rounding to whole days · stored due dates change at each line's next review · nothing measured on people</p>
 <!-- /slide -->
 
-## The app now schedules and shows the pass chance the decided model uses; the weights remain
+## The app now schedules and shows the pass chance the decided model uses, with weights fitted for it
 
-<p class="bs-lead">Since 2026-12-07 the app makes a line due when its pass chance, not its per-move recall, falls to 0.9, and shows that pass chance, so the per-move weights it loads, its scheduler and its display match; the team's choice of weights is the missing piece.</p>
+<p class="bs-lead">Since 2026-12-07 the app makes a line due when its pass chance, not its per-move recall, falls to 0.9, and shows that pass chance, so the per-move weights it loads, its scheduler and its display match. Since 2026-12-12 it loads the refit made under the current grading rule, which the team chose on evidence from simulated players only.</p>
 
 ### Per-move scheduler with the shipped weights {#scheduler}
 
@@ -221,7 +221,7 @@ The app and the simulator now start a line's memory in different ways, as [Figur
 
 ### The player's choice of line in Repeating {#repeating}
 
-The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player gets one retry without help ([Learning and Repeating](learning-and-repeating.html)). The app departs from it once; until 2026-12-09 it departed twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And until 2026-12-09, after each mistake in Repeating the app showed the expected move as an arrow, up to four times; since then it shows none, as the owner decided. One guard exists since 2026-11-17: a line that has not had its first review cannot be reviewed early and goes to practice without hints instead.
+The settled behaviour for Repeating is strict: the app chooses the line, and there are no hints and no arrows; a wrong move is taken back and the player gets one retry without help ([Learning and Repeating](learning-and-repeating.html)). The app departs from it once; until 2026-12-09 it departed twice. A player can start a review of a line they choose, from the opening, repertoire and schedule pages; that review is graded and updates the schedule like one the planner chose. And until 2026-12-09, after each mistake in Repeating the app showed the expected move as an arrow, up to four times; since then it shows none, as the owner decided. This includes a line that has not had its first review yet; from 2026-11-17 to 2026-11-27 such a line went to practice without hints instead.
 
 The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-options).
 
@@ -297,7 +297,7 @@ The pass chance treats the moves of a line as independent draws. Once the app's 
 
 ### How human the simulated players are {#realism}
 
-The synthetic players' realism has not been validated; calibrating their traits on human logs is the planned second stage ([what the simulator records](review-dataset.html)). The simulator also differs from the app: its first review, how it samples lines and its cap on retries. Their effect on how well results transfer to the app has not been measured. Owner: [synthetic players, section 8](synthetic-clients-record.html#8-simulator-app-and-accepted-specification).
+The synthetic players' realism has not been validated; calibrating their traits on human logs is the planned second stage ([what the simulator records](review-dataset.html)). The simulator also differs from the app: its first review and how it samples lines. Their effect on how well results transfer to the app has not been measured. Owner: [synthetic players, section 8](synthetic-clients-record.html#8-simulator-app-and-accepted-specification).
 
 ### Move recall against whole-line recall {#mismatch}
 

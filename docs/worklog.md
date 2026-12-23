@@ -15,6 +15,19 @@ Left for the owner: the wording of the rule in [project context](PROJECT_CONTEXT
 
 Checks: documentation build, strict lint, trial publish, every page generator's `--check` and the backend tests, in UTF-8 mode on Windows; the redrawn figures viewed at 390 and 1600 px in their dark theme. The formula check and the frontend tests were skipped, because Node.js was not found. The app was not run. Commit hash assigned by the landing commit.
 
+## 2026-12-23 Correct fifteen statements that contradicted each other across the docs
+
+At a project member's request ("Fix the 15"), the serious conflicts found by a read-only audit of all pages and records at `f353d09` are corrected. No application code changed. What the documents now agree on:
+
+- **Weights and scheduling:** the team chose the app's weights on 2026-12-11 and 12, they were refitted under the rule of 2026-12-09, the app schedules by per-move recall since 2026-12-07, and longer lines come back at a higher recall.
+- **Learning and reviewing:** a line can be reviewed before its first due time since `e457481`; Start review opens the opening with the most due lines; lines join Repeating after a batch's three study sessions; a review shows no hint after a mistake; the mistake limits are 1 up to 8 moves and 2 from 9.
+- **Decided, not built:** playing every line of a study session from move 1. The app still always rewinds to the branch point.
+- **Simulator and catalog:** one retry per move, 1,243 learnable lines read, 1,962 lines in 72 families, sibling branches in catalog order, and an import tool that exists since 2026-12-08.
+
+The review drawings of [How the app is built](topics/system-architecture/index.md) now show the requests the browser sends, `/api/repertoire` and `/api/review/opening`; `/api/review` remains for the terminal demo and tests. The audit's 47 smaller conflicts are handled separately, and four need a person's decision.
+
+Checks: documentation build, strict lint, trial publish, every page generator's `--check` and the backend tests, in UTF-8 mode on Windows; changed pages viewed at 390 and 1600 px in their dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. The behaviour was read in the source; the app was not run. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Say on the synthetic players page that reviews start at move 1
 
 With a project member's approval, [Synthetic players](topics/synthetic-clients/index.md#session-walkthrough) and its [record, section 6](topics/synthetic-clients/record.md#specification-versus-implementation) now say that a simulated review always starts at the line's first move, while the app can start a line part-way after shared moves. Until now only the grading record and page said so. The open item stays in the [session grading record, section 6.9](topics/session-grading/session-grading.md#69-part-way-lines); no code changed.

@@ -76,8 +76,9 @@ implementation facts, not additional accepted product decisions:
   list what the app does differently and what is not built. Read in the source
   at `7808557` on 2026-12-22; not a full audit.
 - A newly learned line's first Repeating review is due at 04:00 on the
-  player's next local day, and Learning sets no FSRS memory; until then the
-  line can only be practised without hints, off the schedule
+  player's next local day, and Learning sets no FSRS memory. Since
+  2026-11-27 (`e457481`) the player can also review the line early for a
+  grade; practice without hints stays off the schedule
   ([first review timing](open/first-review-timing.md); simulator and training
   not changed to match yet).
 - The runtime chooses a due repertoire line with its existing FSRS scheduler
@@ -101,8 +102,9 @@ implementation facts, not additional accepted product decisions:
   (mistake limits 1 up to 8 moves, 2 from 9) and its pass chance counts a missed move only
   with a right retry (chance 0.5), so lines come due much sooner. The
   simulator, training and evaluation in `ml/tempo_ml/` follow it as well,
-  and so do the review flow and the Repeating screen; no data or weights
-  have been regenerated under it. The dated
+  and so do the review flow and the Repeating screen. The
+  2026-12-09 experiment regenerated the training data and refitted the
+  weights under it. The dated
   [FSRS experiments](topics/fsrs-training/fsrs-training.md) are synthetic
   evidence.
 - The implementation permits a selected-line review (Review or Practise early

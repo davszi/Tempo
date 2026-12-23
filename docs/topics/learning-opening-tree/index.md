@@ -89,7 +89,7 @@ Together these normally give every position you can reach one clear answer. They
 <figcaption><strong>Figure 4.</strong> The Four Pawns Attack, one branch of the Alekhine Defense in <a href="#fig-graph">Figure 1</a>, with everything below it. The moves beside a name lead there from the branch above. Source: the rebuilt catalog, drawn by <a href="../topics/learning-redesign/learning_figures.py">the Learning figure script</a>.</figcaption>
 </figure>
 
-The Four Pawns Attack is White's move `5.f4`. In <a href="#fig-branches">Figure 4</a> six lines go on from there, so Learning offers you those six and no line called just "Four Pawns Attack". Whichever you learn first also teaches you the way to `5.f4`, four moves of yours that all six share; a study session [does not make you replay them](learning-study.html#line-order) for every line.
+The Four Pawns Attack is White's move `5.f4`. In <a href="#fig-branches">Figure 4</a> six lines go on from there, so Learning offers you those six and no line called just "Four Pawns Attack". Whichever you learn first also teaches you the way to `5.f4`, four moves of yours that all six share; the app's study sessions do not make you replay them for every line today, but playing each line from move 1 was [decided as the default](learning-study.html#line-order) on 2026-12-23 and is not built yet.
 
 A branch does not need a name. Two of the branches in <a href="#fig-branches">Figure 4</a> are labelled only with the moves that lead to them. The database page calls all of these places [headings](database.html#line-tree).
 

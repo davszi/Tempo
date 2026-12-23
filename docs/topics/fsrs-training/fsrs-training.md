@@ -314,8 +314,9 @@ Learning sessions so that w0–w3 can be learned.
   Which resembles real players is open.
 - Trained weights describe synthetic clients. They improve the recorded
   synthetic prediction metrics, not demonstrated human retention. They must
-  not ship as real-player weights; retrain on real data. The choice of which
-  synthetic weights the demo loads remains a separate open decision below.
+  not ship as real-player weights; retrain on real data. Which
+  synthetic weights the app loads until then was decided on 2026-12-11 and
+  12 (see below).
 - The size of the gain depends on how far the synthetic population sits from
   the defaults.
 
@@ -389,7 +390,7 @@ sources below.
 | Same study: A1 0.7135 exact clock, 0.6127 calendar clock; A1c 0.6117 calendar clock | Same section, conclusion 3 |
 | Multiplicative-memory study (2026-11-13), A2 test days error: −0.14 d over 26,763 sessions; −0.10 d (21,185), −5.2 d (2,975), −47.0 d (2,603) by true interval; 82% early | Multiplicative memory: arms A2 and B2, conclusion 3 |
 | 90% threshold; intervals up to 1,867 days in the probe; bands under 7, 7–30, at least 30 days | Days metric |
-| Catalogs: 91 families (2026-11-13), 82 families since `d2e5903` (2,719 lines; checked read-only in `backend/tempo_demo.sqlite` on 2026-11-26); code states `09f8a22` + diff, `ea3d01d`, `b854419` + diff | Each run's Inputs or Source section; Historical evidence gaps |
+| Catalogs: 91 families (2026-11-13), 82 families since `d2e5903` (2,719 lines; checked read-only in `backend/tempo_demo.sqlite` on 2026-11-26), 72 families since the rebuild of 2026-12-08 (1,962 lines, 1,243 learnable); code states `09f8a22` + diff, `ea3d01d`, `b854419` + diff | Each run's Inputs or Source section; Historical evidence gaps |
 
 Worked examples on the page, stated here because they are not measurements:
 
@@ -428,8 +429,8 @@ Durable decisions from the 2026-11-13 discussion:
 - Keep A1c as B1's binary control. Each arm returns one global set of 21
   weights; per-player fitting is outside these arms.
 - Never copy diagnostic true-recall B-arm weights to
-  `backend/fitted_global.csv`. Choosing the demo's binary weights remains
-  unresolved. Read catalog inputs read-only; do not commit generated data.
+  `backend/fitted_global.csv`. The binary weights the app loads
+  were chosen on 2026-12-11 and 12 ([limits](#limits)). Read catalog inputs read-only; do not commit generated data.
 - Keep evaluation clients separate from fitting and setting selection;
   report probability and 90%-days metrics as defined above.
 - The original removed-simulator recovery gate required identifiable weights

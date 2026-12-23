@@ -160,8 +160,9 @@ the wrong lines.
 **Rejected:** a separate `source_key`. The Lichess source has no line ID and
 names are not unique, so the key would be the move sequence again.
 
-The repository has no catalog import script yet; this rule applies to the
-first one.
+When this was decided the repository had no catalog import script; the
+[import tool](../../open/catalog-rebuild.md#6-the-import-tool) of 2026-12-08
+is the first one.
 
 **Changed on 2026-12-08.** A line's identity is its family and its moves:
 `UNIQUE (family_id, moves_uci)` replaces the unique `moves_uci`, because
@@ -460,9 +461,9 @@ constraints are described under Storage operations and constraints.
 The former `ml/ml_1000bots/openings/` workflow read separate CSV files and kept
 `side_in_games` there. That folder was removed on 2026-11-14 and is retrievable
 at `825e9d8`; it is not a current implementation path. The package generator's
-`ml/tempo_ml/catalog.py` reads every database line and uses `family_side`; it
-does not apply the app's Learning restriction, so since 2026-12-08 it reads
-the rebuilt catalog's headings as well as its learnable lines. Historical
+`ml/tempo_ml/catalog.py` uses `family_side` and, since 2026-12-09, reads only
+the learnable lines, as the app's Learning does (1,243 of 1,962). Before that
+it read every database line. Historical
 game-evidence sources belong to the [opening library record](provenance.md).
 `backend/synthetic_clients.py` reads the new tables unchanged; with
 `--one-line-per-family` it now draws from 72 families instead of 91.

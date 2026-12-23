@@ -206,8 +206,8 @@ The generator takes a configuration (how many players of each kind, how many day
 </div>
 <ol class="rd-time">
 <li><span class="rd-lab">2026-11-13 and 2026-11-14</span><b>Earlier rule</b>datasets of the first two training experiments</li>
-<li class="is-new"><span class="rd-lab">2026-11-16</span><b>Decided rule implemented</b>in the simulator and the app</li>
-<li class="is-new"><span class="rd-lab">2026-11-16 move-recall experiment</span><b>Decided rule</b>its nine datasets</li>
+<li class="is-new"><span class="rd-lab">2026-11-16</span><b>First version of the decided rule</b>in the simulator and the app; its mistake limits changed on 2026-12-09</li>
+<li class="is-new"><span class="rd-lab">2026-11-16 move-recall experiment</span><b>First version</b>its nine datasets</li>
 </ol>
 </div></div>
 <p class="slide-scope">Synthetic datasets only; none is tracked in Git · an earlier-rule dataset has to be generated again to carry decided-rule grades</p>
@@ -215,7 +215,7 @@ The generator takes a configuration (how many players of each kind, how many day
 
 ## The export carries each review's grade, but not the inputs to recompute it
 
-<p class="bs-lead">Each row keeps its grade, but no generated file keeps the per-move times that the decided grading rule of 2026-11-16 needs, so a dataset graded by the earlier rule cannot be regraded and has to be generated again.</p>
+<p class="bs-lead">Each row keeps its grade, but no generated file keeps the per-move times that the decided grading rule (2026-11-16, revised 2026-12-09) needs, so a dataset graded by the earlier rule cannot be regraded and has to be generated again.</p>
 
 The simulator computes the grade in a row from the move events while the review is played. The decided rule, explained on [Grading a review](session-grading.html), needs three inputs: the line's move count, the number of moves wrong on the first attempt, and the first-attempt time of each *timed* move. A timed move is a move right on its first try, other than the line's first move. [Table 1](#tab-inputs) shows which generated file holds each input.
 

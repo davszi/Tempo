@@ -234,10 +234,10 @@ The settings and their starting values (`BATCH_CAP`,
 - R10 for openings with hundreds of lines: how the tree stays readable (for
   example by collapsing branches and zooming into one); not designed yet.
 - W1: whether bullet games are left out of the counts (suggested, not decided).
-- Sibling order in the default walk (R8): decided 2026-12-09, "Most-played
-  first" ([Batching, section 6](../topics/learning-redesign/learning-redesign.md#6-batch-order-default-depth-first));
-  still open: what "catalog order" is where no masters count exists, for
-  example `line_id` order.
+- Sibling order in the default walk (R8): settled. The owner reversed the
+  2026-12-09 choice "Most-played first" on 2026-12-16; siblings now follow
+  catalog order, the lowest `line_id` first
+  ([Batching, section 6](../topics/learning-redesign/learning-redesign.md#6-batch-order-default-depth-first)).
 - Boards (R2, decided 2026-12-09 as "the board"; joining branches decided
   the same day, "Teach the joining branch",
   [Batching, section 3](../topics/learning-redesign/learning-redesign.md#3-rules-every-batch-follows)):

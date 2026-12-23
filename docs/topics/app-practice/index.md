@@ -22,7 +22,7 @@ page_css = ["build-sheet.css", "app-practice/learning-and-repeating.css"]
 <dl class="lr-face-facts">
 <div><dt>The board</dt><dd><strong class="is-key">An arrow shows the move</strong> and names it: Nf3</dd></div>
 <div><dt>A wrong move</dt><dd><strong>Does not land.</strong> Follow the arrow and play again.</dd></div>
-<div><dt>Finishing the line</dt><dd><strong>Adds it to your repertoire</strong> the first time</dd></div>
+<div><dt>Finishing the line</dt><dd><strong>Counts toward its batch</strong>, which joins your repertoire after three study sessions</dd></div>
 </dl>
 </div>
 </div>
@@ -74,7 +74,7 @@ The two modes differ in who chooses, what you see and what finishing means:
 | Who chooses the line | You, from the <a href="opening-catalog.html">opening catalog</a> | The review planner: the line that is due |
 | What the board shows | An arrow and the move's name | No arrow and no hint |
 | After a wrong move | The move does not land; follow the arrow | The move is taken back; one retry, and a second miss ends the review as Again |
-| Finishing the line | The first time, the line joins your repertoire | The review gets a grade and a next due date |
+| Finishing | The line joins your repertoire after the third study session of its batch | The review gets a grade and a next due date |
 
 Both modes write to one shared practice record: the same history the planner reads when it chooses your next review. Each opening is played from its family's side, so the Italian Game is played as White, and your opponent's replies are played for you.
 
@@ -183,9 +183,9 @@ The settled rule for Repeating has two parts. The player cannot choose which lin
 | Line rows in the review queue | Review, also for a line not yet due | A review of that line |
 | An opening family's page | Review without hints | A review of that line |
 | A line on the repertoire page | Review now, or Practise early | A review of that line |
-| Any of these, before the line's first review is due | (same buttons) | Learning practice without hints, which leaves the schedule alone |
+| Any of these, before the line's first review is due | (same buttons) | A review of that line, graded early |
 
-A chosen review of a line that has already had its first review is graded and moves its schedule like any other review. Only Start review records that the planner suggested the line.
+A chosen review is graded and moves the line's schedule like any other review, also before the line's first review is due. To play a line without touching its schedule, use Practise without hints at the end of a lesson.
 
 **The open decision.** The <a href="app-practice-record.html#unresolved-repeating-behavior">app record</a> lists the ways forward for line choice, and none has been chosen:
 
@@ -204,7 +204,7 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 <p class="slide-title">Every attempt is saved as you play; only finishing the line changes your schedule</p>
 <div class="slide-main"><div class="lr-face-tl">
 <ol class="lr-tl-steps">
-<li class="is-start"><span class="lr-tl-dot">▶</span><span class="lr-tl-what"><b>Start</b>Repeating: the planner's pick</span><span class="lr-tl-row">suggestion</span></li>
+<li class="is-start"><span class="lr-tl-dot">▶</span><span class="lr-tl-what"><b>Start</b>Repeating: a due line</span><span class="lr-tl-row">no row yet</span></li>
 <li class="is-ok"><span class="lr-tl-dot">✓</span><span class="lr-tl-what"><b>e4</b>right</span><span class="lr-tl-row">attempt</span></li>
 <li class="is-ok"><span class="lr-tl-dot">✓</span><span class="lr-tl-what"><b>Nf3</b>right</span><span class="lr-tl-row">attempt</span></li>
 <li class="is-bad"><span class="lr-tl-dot">✗</span><span class="lr-tl-what"><b>Bb5</b>wrong</span><span class="lr-tl-row">attempt</span></li>
@@ -212,9 +212,9 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 <li class="is-ok"><span class="lr-tl-dot">✓</span><span class="lr-tl-what"><b>d3</b>right, last move</span><span class="lr-tl-row">attempt</span></li>
 <li class="is-end"><span class="lr-tl-dot">■</span><span class="lr-tl-what"><b>Finish</b>saved with the last move</span><span class="lr-tl-row">completed</span></li>
 </ol>
-<p class="lr-tl-band">The practice record: one row per step, written as it happens</p>
+<p class="lr-tl-band">The practice record: one row per move and one at the finish</p>
 <div class="lr-tl-out">
-<div><b>Finishing Learning</b>The line joins your repertoire. Its first review is due at 04:00 on your next day.</div>
+<div><b>Finishing Learning</b>After a batch's third study session, its lines join your repertoire. Its first review is due at 04:00 on your next day.</div>
 <div class="is-key"><b>Finishing Repeating</b>The review gets a grade, and your memory of the line a new next review date.</div>
 <div class="is-held"><b>Leaving early</b>The attempts already saved stay. The schedule changes only when a wrong move still waits for its retry: the review then counts as Again.</div>
 </div>
@@ -226,7 +226,7 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 
 ## Every attempt is saved as you play; only finishing the line changes your schedule
 
-<p class="bs-lead">Each move you try is written to the practice record as it happens; finishing the line adds it to your repertoire in Learning, or grades the review and sets the next one in Repeating.</p>
+<p class="bs-lead">Each move you try is written to the practice record as it happens; finishing a batch's third study session adds its lines to your repertoire in Learning; finishing a line in Repeating grades the review and sets the next one in Repeating.</p>
 
 <a href="#session-rows">Figure 4</a> follows one Repeating review of the example line, Italian Game: Giuoco Pianissimo, Normal (1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Bc5). The line has 8 half-moves; as White you play 4 of them. In this example you play 3.Bb5 by mistake, then the right move, 3.Bc4.
 
@@ -235,7 +235,7 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 
 | Step | What you do | Row written to the practice record | Move position | Right? |
 |---|---|---|---|---|
-| Start review | The planner picks the line because it is due | suggestion | | |
+| Start review | The app opens this line because it is due | none | | |
 | 1.e4 | Play the line's first move; Black replies 1...e5 | attempt | `0` | yes |
 | 2.Nf3 | Black replies 2...Nc6 | attempt | `2` | yes |
 | 3.Bb5 | A legal move, but not this line's | attempt | `4` | no |
@@ -251,9 +251,9 @@ Until one is chosen, the rest of this page describes the app as it is built and 
 
 **Finishing a Repeating review.** With the last move, the server grades the review as Again, Hard, Good or Easy, updates the line's memory state and sets its next review date, all in the same save as that last move. <a href="session-grading.html">Grading a review</a> explains how the attempts become a grade, and <a href="fsrs-memory.html">How FSRS models memory</a> explains how the grade sets the next date. A second miss on the same move, a mistake over the line's limit or "I don't remember" ends the review early: it is saved as Again and rescheduled, and the result then offers to learn the line again.
 
-**Finishing a Learning session.** The first time you complete a line in Learning, it joins your repertoire. Its first review is due at 04:00 on your next local day, so the line gets a night before it is tested. You can review early for a grade, or practise without hints without changing the schedule. Learning a line again later does not reset its schedule.
+**Finishing Learning.** Since 2026-12-15 you learn lines in [batches](learning-why.html): a line joins your repertoire when you finish the third study session of its batch. In the older single-line lesson, it joins the first time you complete it. Its first review is due at 04:00 on your next local day, so the line gets a night before it is tested. You can review early for a grade, or practise without hints without changing the schedule. Learning a line again later does not reset its schedule.
 
-**Starting a review.** Start review saves which line the planner suggested; the planner picks the line that has been due the longest. When nothing is due the app says so rather than pulling a future line forward, and with an empty repertoire it sends you to Learning.
+**Starting a review.** Start review opens the opening with the most due lines and reviews them one after another, starting with the line you are most likely to fail ([review sessions](repeating-session.html)). Starting writes nothing to the practice record. When nothing is due the app says so rather than pulling a future line forward, and with an empty repertoire it sends you to Learning.
 
 <span id="requests-and-memory"></span>The repertoire screens show what this record holds. A line's due date is the saved next review date; the app's "days until forgetting" means days until that scheduled review, not a measured moment when the memory fails. Since 2026-12-07 the percentage is the line's chance to pass a review right now, computed from the memory model's per-move recall and recomputed every minute; a line is due when it reaches 90%. The <a href="app-practice-record.html#memory-displays-and-limits">display record</a> gives the details.
 

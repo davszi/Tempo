@@ -24,6 +24,7 @@ Where the app differs from these records, found by reading the source at
 |---|---|
 | A second own move at one position brings a warning, not a block ([Opening tree, section 3](../learning-opening-tree/learning-opening-tree.md#3-rule-1-one-own-move-per-position), changed 2026-12-16) | Blocked: `start_batch` refuses such a batch, and the tree offers a swap or nothing |
 | A learned joining branch gets its own review schedule ([Batching, section 3](../learning-redesign/learning-redesign.md#3-rules-every-batch-follows)) | It is studied, but only catalog lines enter Repeating (`complete_session`) |
+| Study sessions play every line from move 1 by default; rewinding to the branch point is a setting ([Studying, section 6](../learning-study/learning-study.md#6-line-order-in-a-session), decided 2026-12-23) | Always rewinds, no setting (`sessionStarts` in `frontend/src/lib/studyOrder.ts`, read at `f353d09`) |
 | Popularity batch order as a player setting ([Popularity, section 4](../learning-popularity/learning-popularity.md#4-the-popularity-option)) | Not built; it waits for the game counts of W1 |
 | No batch progress bar on an opening card ([Repertoire, section 3](../learning-repertoire/learning-repertoire.md#3-opening-card), changed 2026-12-22) | The card still draws the bar |
 | On narrow screens the tree gives way to a list ([Repertoire, section 4](../learning-repertoire/learning-repertoire.md#4-show-lines)) | A compact tree graph since `7b271df` (2026-12-17) |

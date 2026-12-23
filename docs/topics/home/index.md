@@ -25,15 +25,15 @@ toc = []
 </header>
 
 <section class="hm-sec" id="loop" aria-labelledby="loop-title">
-<h2 id="loop-title">One loop: learn a line once, then review it, grade it, update its memory and pick the next due line</h2>
+<h2 id="loop-title">One loop: study a line, then review it, grade it, update its memory and pick the next due line</h2>
 <p class="hm-sec-lead">The app runs steps 1 to 5 of <a href="#fig-loop">Figure 1</a> for every player; the weights that step 4 uses are fitted beforehand, offline, on simulated players.</p>
 <figure class="hm-fig" id="fig-loop" aria-labelledby="fig-loop-cap">
 <div class="hm-loop">
 <div class="hm-arc" aria-hidden="true"><span>next review</span></div>
 <div class="hm-node n1"><p class="hm-k"><b>1</b>Learning</p>
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="sq" d="M4 4h10v10H4zM24 4h10v10H24zM14 14h10v10H14zM34 14h10v10H34zM4 24h10v10H4zM24 24h10v10H24zM14 34h10v10H14zM34 34h10v10H34z"/><rect class="bd" x="4" y="4" width="40" height="40"/><path class="ar" d="M9 39L33 15"/><path class="ah" d="M38 10l-3 9-6-6z"/><path class="ln" d="M56 10h34M56 20h26M56 30h30M56 40h20"/><circle class="pt" cx="52" cy="20" r="2.5"/></svg>
-<h3>Learn a line with arrows</h3>
-<p>The player picks one of the catalog's 1,243 learnable lines and plays it with an arrow showing each move.</p>
+<h3>Learn a batch of lines</h3>
+<p>The app suggests a batch from an opening the player picks. After three study sessions, the first with arrows, its lines join Repeating.</p>
 <p class="hm-go"><a href="learning-why.html">Learning design</a> · <a href="opening-catalog.html">The catalog</a></p></div>
 <div class="hm-node n2"><p class="hm-k"><b>2</b>Repeating</p>
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="sq" d="M4 4h10v10H4zM24 4h10v10H24zM14 14h10v10H14zM34 14h10v10H34zM4 24h10v10H4zM24 24h10v10H24zM14 34h10v10H14zM34 34h10v10H34z"/><rect class="bd" x="4" y="4" width="40" height="40"/><path class="ok" d="M60 26l6 6 12-14"/><path class="no" d="M80 30l8 8M88 30l-8 8"/><path class="ln" d="M56 8h34"/></svg>
@@ -53,7 +53,7 @@ toc = []
 <div class="hm-node n5"><p class="hm-k"><b>5</b>Next due line</p>
 <svg class="hm-pic" viewBox="0 0 96 48" aria-hidden="true"><path class="tg" d="M70 2v44"/><path class="bar" d="M6 8h80M6 20h76"/><path class="bar due" d="M6 32h58"/><path class="bar" d="M6 44h50"/></svg>
 <h3>Pick the next due line</h3>
-<p>A line is due when its pass chance falls to 0.9; starting a review picks the earliest due line.</p>
+<p>A line is due when its pass chance falls to 0.9; starting a review opens the opening with the most due lines, with the line most likely to fail first.</p>
 <p class="hm-go"><a href="move-recall.html">Per-move recall</a> · <a href="system-architecture.html">How the app is built</a></p></div>
 <p class="hm-back">Back to step 2 for the next due line.</p>
 <div class="hm-up" aria-hidden="true"><span>21 weights, read at start</span></div>
@@ -82,7 +82,7 @@ toc = []
 <p class="hm-off-note">Every fitted result so far comes from simulated players.</p>
 </div>
 </div>
-<figcaption id="fig-loop-cap"><b>Figure 1.</b> The practice loop. A player learns a line once (step 1); from then on each Repeating review is graded, the grade updates the line's FSRS memory, and the planner picks the next due line (steps 2 to 5). The band below is offline work: simulated players supply review histories, and the FSRS weights fitted on them reach the app as one file (A to D). Each step links the page that explains it. The drawings are schematic.</figcaption>
+<figcaption id="fig-loop-cap"><b>Figure 1.</b> The practice loop. A player studies a batch of lines in three sessions (step 1); from then on each Repeating review is graded, the grade updates the line's FSRS memory, and the planner picks the next due line (steps 2 to 5). The band below is offline work: simulated players supply review histories, and the FSRS weights fitted on them reach the app as one file (A to D). Each step links the page that explains it. The drawings are schematic.</figcaption>
 </figure>
 
 <div class="hm-state" aria-labelledby="state-title">
