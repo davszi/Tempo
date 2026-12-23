@@ -2,6 +2,17 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Split the database and catalog page in two
+
+At a project member's request, the page "The database and the catalog rebuild" is now two pages: [The database](topics/database/index.md) with its first seven chapters, at the new address `database.html`, and [The catalog](topics/catalog-data/index.md) with the other twenty, at the existing address `opening-catalog.html`.
+
+- **Text:** chapters moved unchanged, except the sentences that said what the page holds, a short introduction in the catalog page's first chapter, and links that now cross between the pages. The catalog page numbers its figures 1 to 27, formerly 9 to 35.
+- **Addresses:** outside links to one of the seven moved chapters, such as `opening-catalog.html#provenance`, now open the catalog page without finding the chapter. Every link inside the repository points to the right page.
+- **Generator:** `catalog_figures.py` fills the marked regions of both pages and stops when a region is in neither or in both. The record stays [Catalog & Data](topics/catalog-data/catalog-data.md) for both pages.
+- **Around the pages:** the sidebar, publication list, home page and reading order list both pages; the pages How the app is built, What comes next and An opening is a tree link to the one that fits.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 123 backend tests, run one by one in UTF-8 mode on Windows; both pages viewed at 390 px and at 1280 or 1600 px in their dark theme, and the home page's cards at 1280 px, with no sideways overflow. The formula check was skipped, because Node.js was not found; neither page has formulas. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Shorten the catalog page's chapter titles
 
 At a project member's request, 25 of the 27 chapter titles of [The database and catalog](topics/catalog-data/index.md) are shorter, for example "A line is recognised by its family and moves, never by its name" is now "Family and moves identify a line". "Longer lines get a lower bar" and "What the owner decided" stay. Only titles changed: the text, figures and section anchors are the same, and the rule table keeps the full sentence for each rule.

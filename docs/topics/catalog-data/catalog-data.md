@@ -546,14 +546,17 @@ db.close()
 
 ## Catalog and data overview sources
 
-`opening-catalog.html`, titled "The database and the catalog rebuild" since
-2026-12-02 at the owner's request, explains the whole database to a reader
-new to the project, then the [catalog rebuild](../../open/catalog-rebuild.md).
-Since 2026-12-22, at the user's request, each chapter leads with a diagram
-and a short text explains what the diagram shows. After an opening chapter
-the page has four groups:
+Two pages explain this topic. Since 2026-12-23, at a project member's
+request, they replace the single page "The database and the catalog rebuild":
+`database.html` ("The database", `docs/topics/database/index.md`) explains
+the database to a reader new to the project, and `opening-catalog.html` ("The
+catalog", `index.md` here) explains the
+[catalog rebuild](../../open/catalog-rebuild.md). Each numbers its own
+figures. Since 2026-12-22, at the user's request, each chapter leads with a
+diagram and a short text explains what the diagram shows. The database page
+has seven chapters in one run; the catalog page has the other three groups:
 
-- **The database:** what the app reads from `backend/tempo_demo.sqlite`:
+- **The database:** the two kinds of data in the file, then what the app reads from `backend/tempo_demo.sqlite`:
   chess terms and session sides, where the lines come from, the line tree and
   learnability, the five tables, one learned line as rows, and what
   identifies a line.
@@ -575,10 +578,11 @@ historical classifier and side evidence inside the same topic. That is retired
 tooling, not a current import command. Plans, checks and full evidence remain
 in Reference rather than separate main pages.
 
-The page's data drawings and its two generated number tables are written by
+The data drawings of both pages and the catalog page's two generated number
+tables are written by
 `docs/topics/catalog-data/catalog_figures.py` into marked regions of
-`index.md` (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
-the first group of chapters its input is the app's database,
+the two `index.md` files (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
+the database page its input is the app's database,
 `backend/tempo_demo.sqlite`: it checks its SHA-256, asserts the numbers
 listed under [catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08)
 and fails when one differs. The figure of practice rows, and the "before"
@@ -589,16 +593,16 @@ rebuild chapters it reads the outputs of the
 [rebuild analysis](evidence/rebuild-analysis/rebuild-analysis.md)
 (`findings.json`, `rebuild.json`, `classify.json`, `extend.json`,
 `trees.json`, `final.csv`), asserts that they agree with each other and with
-the seed, and fails when a number it reads does not appear in the page's
-prose, folds included. The worked examples of the rules are drawn by
+the seed, and fails when a number it reads does not appear in the catalog
+page's prose, folds included. The worked examples of the rules are drawn by
 `docs/topics/catalog-data/rule_figures.py`, which `catalog_figures.py` calls
 and which is not run on its own. It reads the same two databases, the counts
 files `masters.json` and `online.json` in `backend/catalog_data/` and the
 analysis outputs; it takes the case of CR6 from `case()` of the import tool
 and the thresholds from `backend/catalog_rules.py`, and it stops when an
 example no longer behaves as drawn. The `--check` option of
-`catalog_figures.py` compares the page with fresh drawings without
-writing. Three figures are source-authored HTML in `index.md` and are their own
+`catalog_figures.py` compares both pages with fresh drawings without
+writing. Three figures are source-authored HTML in the catalog page and are their own
 generators: the build stages, the import tool and the decision board, which follow the rebuild
 record. Since
 2026-12-08 the generator converts moves to the usual notation with the
@@ -994,7 +998,8 @@ this audit supplies no invented import or backup command.
 
 The actual topic consolidation replaces the separate database-schema record
 and hand-maintained `database-schema.html` with this topic's complete field
-mapping and requested `opening-catalog.html` explanation. The former standalone
+mapping and requested `opening-catalog.html` explanation (since 2026-12-23
+`database.html` explains the tables). The former standalone
 page contained the same four-table lookup and practice notes, no separate
 interactive or measured evidence. Repository searches found no runtime caller.
 Its historical bytes remain at

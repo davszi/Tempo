@@ -288,7 +288,8 @@ An earlier HTML prototype of TEMPO exists, but it is not part of the repository,
 - `docs/topics/weight-space-programming/`: the weight-space programming concept page and its record (moved from `docs/open/` on 2026-11-26).
 - `docs/topics/direction/`: What comes next; its record links each open direction to its owner.
 - `docs/topics/system-architecture/index.md`: technical component and deployment boundaries.
-- `docs/topics/catalog-data/index.md`: Catalog & data, combining catalog rules, schema and historical provenance for readers.
+- `docs/topics/database/index.md`: The database (`database.html`), what the app stores: lines, families, the line tree and the tables. Its record is `docs/topics/catalog-data/catalog-data.md`.
+- `docs/topics/catalog-data/index.md`: The catalog (`opening-catalog.html`), why the catalog was rebuilt, its sixteen rules and the result.
 - `docs/topics/synthetic-clients/index.md`, `docs/topics/review-dataset/index.md`, `docs/topics/fsrs-training/index.md`: producer model (FSRS hidden memory; the multiplicative model is historical), telemetry/grading contract and parameter fitting/evaluation, respectively.
 - `docs/topics/session-grading/session-grading.md`: the decided session grading rule (mistake limits by line length, time bands), its rationale, implementation targets and validation plan; implemented in the app, the simulator, training and evaluation.
 - `docs/topics/move-recall/move-recall.md`, `approaches.md` (page `index.md`): the decided meaning of FSRS recall (one player move), the pass-chance scheduling target, the training arms and the two per-move training approaches; implemented in the simulator, training and evaluation, and since 2026-12-07 in the app's scheduler and display.

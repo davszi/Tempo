@@ -108,7 +108,7 @@ slug = "direction-record"
 description = "Direction record: where the project stands and each open direction, linked to its owning record."
 
 [publication]
-pages = ["index.html", "learning-and-repeating.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "lessons.html", "weight-space-programming.html", "direction.html"]
+pages = ["index.html", "learning-and-repeating.html", "database.html", "opening-catalog.html", "fsrs-memory.html", "move-recall.html", "session-grading.html", "synthetic-clients.html", "review-dataset.html", "system-architecture.html", "fsrs-training.html", "study-multiplicative-memory.html", "study-fsrs-memory.html", "study-move-recall.html", "lessons.html", "weight-space-programming.html", "direction.html"]
 
 [[checks]]
 name = "page generators are current"
@@ -189,7 +189,12 @@ file = "system-architecture.html"
 group = "The app"
 
 [[nav]]
-label = "The database and catalog"
+label = "The database"
+file = "database.html"
+group = "The app"
+
+[[nav]]
+label = "The catalog"
 file = "opening-catalog.html"
 group = "The app"
 

@@ -74,7 +74,7 @@ Together these normally give every position you can reach one clear answer. They
 - **An opening** belongs to one side, White for 34 of them and Black for 38, and that is [the side you play](#who-chooses).
 - **A line** is one fixed list of moves with a name. Lines are what you learn: a [batch](learning-redesign.html#batches) is a few lines, and Repeating later brings each line back on its own.
 
-[The database and the catalog rebuild](opening-catalog.html#provenance) tells where the list comes from and how it was cleaned up. The [Opening tree record, section 8](../topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets) holds the facts of this chapter and the next three.
+[The database](database.html#provenance) tells where the list comes from, and [The catalog](opening-catalog.html) how it was cleaned up. The [Opening tree record, section 8](../topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets) holds the facts of this chapter and the next three.
 
 </section>
 
@@ -91,7 +91,7 @@ Together these normally give every position you can reach one clear answer. They
 
 The Four Pawns Attack is White's move `5.f4`. In <a href="#fig-branches">Figure 4</a> six lines go on from there, so Learning offers you those six and no line called just "Four Pawns Attack". Whichever you learn first also teaches you the way to `5.f4`, four moves of yours that all six share; a study session [does not make you replay them](learning-study.html#line-order) for every line.
 
-A branch does not need a name. Two of the branches in <a href="#fig-branches">Figure 4</a> are labelled only with the moves that lead to them. The catalog page calls all of these places [headings](opening-catalog.html#line-tree).
+A branch does not need a name. Two of the branches in <a href="#fig-branches">Figure 4</a> are labelled only with the moves that lead to them. The database page calls all of these places [headings](database.html#line-tree).
 
 </section>
 

@@ -464,7 +464,8 @@ of [section 5](#5-proposed-schema-additions).
 
 ### 3.9 Worked examples the page draws
 
-Added on 2026-12-22. The page "The database and the catalog rebuild" shows
+Added on 2026-12-22. The page "The catalog" (until 2026-12-23 part of
+"The database and the catalog rebuild") shows
 each rule on lines of the catalog. This is a new reading of saved data; it
 reruns no analysis and changes no earlier conclusion.
 [`rule_figures.py`](../topics/catalog-data/rule_figures.py) reads every

@@ -33,7 +33,7 @@ math = true
 
 <p class="bs-lead">Tempo is a working app with a decided grading rule and a decided meaning of recall; since 2026-12-07 it also schedules with that meaning and shows each line's pass chance, but nothing has yet been measured on people.</p>
 
-The app teaches an opening line with arrows in Learning and tests it without help in Repeating ([Learning and Repeating](learning-and-repeating.html)). Its catalog holds 1,962 lines in 72 families, of which 1,243 are learnable lines and the rest headings that group them ([the opening catalog](opening-catalog.html)). Three recent decisions shape what comes next:
+The app teaches an opening line with arrows in Learning and tests it without help in Repeating ([Learning and Repeating](learning-and-repeating.html)). Its catalog holds 1,962 lines in 72 families, of which 1,243 are learnable lines and the rest headings that group them ([the database](database.html)). Three recent decisions shape what comes next:
 
 - **How a review is graded.** A finished Repeating review becomes Again, Hard, Good or Easy from its number of mistakes and its time per move; since 2026-12-09 it shows no hints, a wrong move gets one retry without help, and a second miss ends the review as Again ([grading a review](session-grading.html)). The app and the simulator both apply this rule.
 - **What FSRS recall means.** FSRS predicts the chance of getting one move right; the chance of passing the whole line is computed from it ([from one move to a line](move-recall.html)). The simulator and the training use this. The app loads weights fitted this way and, since 2026-12-07, makes each line due when its pass chance falls to 0.9 and shows that pass chance.
@@ -248,7 +248,7 @@ The App &amp; Practice record lists three ways out, compared in [Table 2](#tab-o
 
 ### Which side each opening family belongs to {#sides}
 
-Every opening family carries a side, White or Black, and the app offers its lines from that side ([the opening catalog](opening-catalog.html)). A catalog review on 2026-11-13 settled the open side questions for the backend, pending team confirmation: Queen's Gambit white, Benko Gambit black, Four Knights Game white, Accepted and Declined merged into their gambit, and the family's side used alone. The record names the families most worth a second look:
+Every opening family carries a side, White or Black, and the app offers its lines from that side ([the database](database.html)). A catalog review on 2026-11-13 settled the open side questions for the backend, pending team confirmation: Queen's Gambit white, Benko Gambit black, Four Knights Game white, Accepted and Declined merged into their gambit, and the family's side used alone. The record names the families most worth a second look:
 
 <div class="dr-chips"><span class="is-check">9 hand-labelled families</span><span class="is-check">Queen's Gambit Declined and Accepted: labelled white, though opening books call them Black's defences</span><span class="is-check">Benko Gambit Declined</span></div>
 

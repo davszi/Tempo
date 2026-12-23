@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the data figures and tables of opening-catalog.html from tracked data.
+"""Draw the data figures and tables of database.html and opening-catalog.html from tracked data.
 
 Three inputs:
 
@@ -16,12 +16,13 @@ Three inputs:
   `trees_final_notraps.json`, `extend_online_floor0.05_drop_split_notraps.csv`). Every proposal number in a
   drawing or table is read from these files, never typed here; the script
   checks that they agree with each other and with the seed, and that every
-  number it reads appears in the page's prose.
+  number it reads appears in the catalog page's prose.
 
 The worked examples of the rules CR1 to CR16 are drawn by `rule_figures.py` beside this file, which this
 script calls.
 
-It writes inline SVG and HTML tables into the marked regions of `index.md`:
+It writes inline SVG and HTML tables into the marked regions of two pages, `../database/index.md` and
+`index.md` beside this file; each region is in exactly one of them:
 
     <!-- figure-svg: NAME -->  ...generated...  <!-- /figure-svg: NAME -->
     <!-- gen-table: NAME -->   ...generated...  <!-- /gen-table: NAME -->
@@ -64,7 +65,8 @@ from figure_themes import DARK as C  # noqa: E402
 
 # The catalog before the rebuild of 2026-12-08; the app's own database holds the rebuilt one.
 DB = ROOT / "backend" / "catalog_data" / "source_catalog.sqlite"
-PAGE = Path(__file__).with_name("index.md")
+CATALOG_PAGE = Path(__file__).with_name("index.md")
+DATABASE_PAGE = CATALOG_PAGE.parents[1] / "database" / "index.md"
 EVIDENCE = Path(__file__).with_name("evidence") / "rebuild-analysis"
 DRAWN = ("Caro-Kann Defense", "Scotch Game")
 SEED_SHA256 = "5eb848f110d5f3634344b854038a4482a16c7d2ecc7da782b01c2b326188eaa0"
@@ -1857,34 +1859,37 @@ def tables(p):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--check", action="store_true", help="compare the page with fresh drawings; write nothing")
+    ap.add_argument("--check", action="store_true", help="compare the pages with fresh drawings; write nothing")
     args = ap.parse_args()
     d = load()
     now = load_now()
     p = load_proposal(d)
-    page = PAGE.read_text(encoding="utf-8")
-    new = page
+    pages = {path: path.read_text(encoding="utf-8") for path in (DATABASE_PAGE, CATALOG_PAGE)}
+    new = dict(pages)
     regions = [("figure-svg", k, v) for k, v in figures(d, now, p).items()] + [("gen-table", k, v)
                                                                           for k, v in tables(p).items()]
     for marker_, name, content in regions:
         pat = re.compile(rf"(<!-- {marker_}: {re.escape(name)} -->\n)(?:.*?\n)?(<!-- /{marker_}: {re.escape(name)} -->)",
                          re.S)
-        if not pat.search(new):
-            sys.exit(f"index.md has no region for {marker_} {name}")
-        new = pat.sub(lambda m: m.group(1) + content + "\n" + m.group(2), new)
-    words = prose_of(new)
+        homes = [path for path in new if pat.search(new[path])]
+        if len(homes) != 1:
+            sys.exit(f"{marker_} {name} needs a region in exactly one page, found {len(homes)}")
+        new[homes[0]] = pat.sub(lambda m: m.group(1) + content + "\n" + m.group(2), new[homes[0]])
+    words = prose_of(new[CATALOG_PAGE])
     missing = {k: num(v) for k, v in prose_numbers(p).items()
                if not re.search(rf"(?<![\d,.]){re.escape(num(v))}(?![\d,]|\.\d)", words)}
     if missing:
-        sys.exit(f"the page's prose does not state these numbers of the analysis: {missing}")
+        sys.exit(f"the catalog page's prose does not state these numbers of the analysis: {missing}")
     if args.check:
-        if new != page:
-            sys.exit("index.md figures are out of date; run catalog_figures.py")
+        stale = [path.parent.name for path in pages if new[path] != pages[path]]
+        if stale:
+            sys.exit(f"figures are out of date in {', '.join(stale)}; run catalog_figures.py")
         print(f"ok: {len(regions)} generated regions match the app's database, the catalog before the rebuild "
               "and the rebuild analysis")
         return
-    if new != page:
-        PAGE.write_text(new, encoding="utf-8", newline="\n")
+    for path in pages:
+        if new[path] != pages[path]:
+            path.write_text(new[path], encoding="utf-8", newline="\n")
     print(f"wrote {len(regions)} generated regions")
 
 
