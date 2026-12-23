@@ -22,6 +22,12 @@ With the online counts fetched through the owner's Lichess token, the build that
 
 Checks: two builds from tracked inputs gave identical files; `compare.py --check`; `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 130 backend tests, 2 of them new). The formula check was skipped, because Node.js was not found. No page or figure was changed. Commit hash assigned by the landing commit.
 
+## 2026-12-23 Say on the synthetic players page that reviews start at move 1
+
+With a project member's approval, [Synthetic players](topics/synthetic-clients/index.md#session-walkthrough) and its [record, section 6](topics/synthetic-clients/record.md#specification-versus-implementation) now say that a simulated review always starts at the line's first move, while the app can start a line part-way after shared moves. Until now only the grading record and page said so. The open item stays in the [session grading record, section 6.9](topics/session-grading/session-grading.md#69-part-way-lines); no code changed.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows; the changed paragraph viewed at 390 and 1600 px in the page's dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Build a catalog source without the length filter (not adopted)
 
 At the owner's request, `backend.catalog_build --from-list` writes a source with all 3,865 lines of the Lichess opening list, grouped as before into 125 families; the filter had left 2,719 lines in 82. The rebuild rules are unchanged, and so are the app's catalog and `source_catalog.sqlite`.
@@ -31,6 +37,40 @@ At the owner's request, `backend.catalog_build --from-list` writes a source with
 - **Settled so far:** [Catalog & Data](topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23) says what happens to the restored lines and to existing ones without the missing counts. The typical master count at 3 own moves falls from 177 to 16.5.
 
 Checks: with the filter switched back on, the step reproduces `source_catalog.sqlite` and the build reproduces the app's catalog; `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 128 backend tests, 5 of them new). The formula check was skipped, because Node.js was not found. No page or figure was changed. Commit hash assigned by the landing commit.
+
+## 2026-12-23 Keep the catalog's counts in the catalog record
+
+With a project member's approval, [section 8 of the opening tree record](topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets) no longer repeats the numbers of openings, sides and learnable lines or the lengths of lines. It links the [catalog shape](topics/catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08), which already states them, and keeps what Learning does with the catalog and the page's examples. One sentence of [An opening is a tree](topics/learning-opening-tree/index.md) now names both records; the page's numbers and figures are unchanged.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows; the changed sentence viewed at 390 and 1600 px in the page's dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. Commit hash assigned by the landing commit.
+
+## 2026-12-23 Keep only open items in the grading page's list
+
+With a project member's approval, the list under "What remains open" on [Grading a review](topics/session-grading/index.md#next) shows open items only. Three finished rows are gone; the [record](topics/session-grading/session-grading.md#6-open-items) keeps their content: the memory update after a passed review with mistakes (6.1), the weights trained under the rule (6.10) and the practice replay before the next line (6.11). The part of the weights row that is still open, `w17 = 0` before the next refit, has its own row.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows; the page viewed at 390 and 1600 px in its dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. Commit hash assigned by the landing commit.
+
+## 2026-12-23 Ignore practice replays when the next line starts
+
+At a project member's request ("Fix the replay"), an opening's next line now starts from the last graded review, not from a practice replay of it. Before, a clean replay after an Again let the next line skip the moves the player had just failed: in the reproduced case it started at half-move index 24, now at 0. A mistake in a replay no longer brings back cleanly played moves either.
+
+- **Code:** `PracticeController` keeps the last graded review (`graded`) apart from the last ended one (`ended`), which still serves replays, also a replay of a replay. No endpoint or stored data changed.
+- **Tests:** two new ones in `backend/tests/test_learning_batches.py`, both failing before the change.
+- **Records:** [session grading, sections 4.3 and 6.11](topics/session-grading/session-grading.md#611-a-practice-replay-moves-the-next-lines-start), the page Grading a review, and the open-work route.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows. The formula check was skipped, because Node.js was not found. The app was not played in a browser. Commit hash assigned by the landing commit.
+
+## 2026-12-23 Correct the open items of the grading rule
+
+At a project member's request, every open item on [Grading a review](topics/session-grading/index.md#next) was compared with the code and experiments at `3f44a63`; the outdated ones are corrected in the [record](topics/session-grading/session-grading.md#6-open-items), the page and the open-work route.
+
+- **Guided Learning:** settled in the app since study was accepted as not feeding FSRS (R17, 2026-12-09); open in the simulator only.
+- **Validation plan:** the pass-rate half of check 1 ran in the 2026-12-09 refit on simulated players. The page What comes next and its record say so too.
+- **8-move dip:** against 9-move lines it holds only below a per-move recall of about 0.909, not where lines come due.
+- **Weights:** the page now names the `w17 = 0` question to settle before the next refit.
+- **New open item:** a clean practice replay after an Again lets the opening's next line skip the failed moves (section 6.11). Reproduced by the [2026-12-23 script](topics/session-grading/evidence/2026-12-23-known-weaknesses/known_weaknesses.py); the fix is proposed, not decided, and no app code changed.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 123 backend tests, in UTF-8 mode on Windows; the 2026-12-23 script; Grading a review viewed at 390 and 1600 px in its dark theme, with no sideways overflow. The formula check was skipped, because Node.js was not found, and the local preview did not draw formulas; no formula was added or changed. No simulation, training or browser session of the app was run. Commit hash assigned by the landing commit.
 
 ## 2026-12-23 Split the database and catalog page in two
 

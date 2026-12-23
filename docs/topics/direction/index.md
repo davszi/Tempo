@@ -290,7 +290,7 @@ All fitted numbers on this site come from simulated players ([synthetic players]
 
 ### The grading time bands {#time-bands}
 
-The time boundaries of the [grading rule](session-grading.html) are starting values taken from published orders of magnitude, not calibrated on people. The validation plan, not yet run, has four steps: check in simulation that the predicted pass chance matches the observed pass rate for short, medium and long lines; set the Easy boundary above the fastest first-try correct moves people make; move the Slow and Very slow boundaries to where the next review's failure rate clearly rises; and compare mouse and touch players. The simulator cannot set the boundaries, because its move times come from modelled players. Owner: [session grading 9](session-grading-record.html#9-validation-plan).
+The time boundaries of the [grading rule](session-grading.html) are starting values taken from published orders of magnitude, not calibrated on people. The validation plan has four steps, of which only part of the first has run, on simulated players: check in simulation that the predicted pass chance matches the observed pass rate for short, medium and long lines; set the Easy boundary above the fastest first-try correct moves people make; move the Slow and Very slow boundaries to where the next review's failure rate clearly rises; and compare mouse and touch players. The simulator cannot set the boundaries, because its move times come from modelled players. Owner: [session grading 9](session-grading-record.html#9-validation-plan).
 
 ### Whether mistakes in a line are independent {#binomial}
 

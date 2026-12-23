@@ -355,6 +355,8 @@ line may skip the shared moves
   the line has its full limit `L(M)`.
 - **Time from new moves.** `T̄` uses only the newly played moves, and the
   first newly played move is not timed, as a line's first move is not.
+- **Graded reviews only.** "The earlier line" is the last graded review; a
+  practice replay of it changes nothing (section 6.11).
 
 ### 4.4 Scope
 
@@ -435,7 +437,7 @@ CSV stays open (section 6.3).
 
 ## 6. Open items
 
-Items 6.2, 6.3 and 6.5 to 6.9 are open; 6.1 is resolved and 6.10 done. Item 6.4 is a
+Items 6.2, 6.3 and 6.5 to 6.9 are open (6.2 in the simulator only); 6.1 is resolved, 6.10 done and 6.11 fixed. Item 6.4 is a
 trade-off accepted on 2026-11-16, kept here because it qualifies `CAP_MS`.
 
 ### 6.1 Memory update for a passed review with mistakes
@@ -460,14 +462,23 @@ review with mistakes is a success with its grade's update (option a), and
 
 ### 6.2 Guided Learning sessions
 
-The simulator grades guided sessions by latency with perfect accuracy; they
-update state but are excluded from the training loss. Whether they use the
-section 3.4 bands, a fixed grade or no grade is not decided. Since
+**App: settled.** Study does not feed FSRS and a line's first Repeating
+review sets its memory (R17, accepted by Priyaaaanshu on 2026-12-09;
+[Studying, section 7](../learning-study/learning-study.md#7-saving-and-memory-state)).
+R17 changes only if the team accepts a verdict of workstream W6, which asks
+whether study results should set the starting memory instead.
+
+**Simulator: open.** The data generator grades guided sessions by latency
+with perfect accuracy; they update state but are excluded from the training
+loss. Whether they use the section 3.4 bands, a fixed grade or no grade is
+not decided. Since
 `52e9535` they pass through `calculate_session_grade` with no mistakes, so
 in effect they use the section 3.4 bands (Easy, Good or Hard). The app
 grades no Learning session, and since 2026-11-17 a line's first review is due
 on the player's next day ([first review timing](../../open/first-review-timing.md)).
-The simulator does not match this yet; that change is deferred.
+The data generator does not match this yet; that change is deferred. The
+review-load simulator (`ml/tempo_ml/simulator/app_load.py`) does make a
+learned line first due on the next day.
 
 ### 6.3 Exported inputs
 
@@ -505,14 +516,22 @@ review by `M`. Its weight for reviews that ended early is not decided.
 
 Recorded with the decision on 2026-12-09 and not resolved:
 
-- An 8-move line has a lower pass chance at the same recall than both a
-  7-move and a 9-move line, because it is the longest length with limit 1
-  (section 8.6).
+- An 8-move line, the longest with limit 1, has a lower pass chance than a
+  9-move line at the same recall, but only below a per-move recall of about
+  0.909, where both pass about 65% of reviews. The app makes an 8-move line
+  due at `R*(8) = 0.9749`; there it passes more often than a 9-move line
+  (0.900 against 0.892), so the dip matters only for lines long overdue.
+  Corrected on 2026-12-23: this item stated the dip without that limit.
+  Design arithmetic, part 1 of the
+  [2026-12-23 script](evidence/2026-12-23-known-weaknesses/known_weaknesses.py).
 - Leaving a review with mistakes but no pending miss discards it
   (section 4.2), so a player can avoid a Hard grade by leaving.
 - The backend remembers only each player's last ended review in the app
   process, so a restart loses the practice replay
   ([App & Practice record](../app-practice/app-practice.md#review-replays-and-leaving)).
+  A running review and the rest of an opening's review session are kept the
+  same way (`PracticeController.sessions` and `queues`) and are lost too;
+  read in the code on 2026-12-23.
 
 ### 6.9 Part-way lines
 
@@ -534,6 +553,38 @@ graded by the revision
 ([move recall record, section 7.4](../move-recall/move-recall.md#74-which-weights-ship)).
 No check against real players exists; step 1 of the validation
 plan (section 9) is not run beyond what that experiment covers.
+
+To settle before the next refit: the shipped `w17 = 0` makes up for the
+simulator's lapse floor and does not describe the players' memory
+([move recall record, section 7.5](../move-recall/move-recall.md#75-same-day-reviews-and-w17--0)).
+
+### 6.11 A practice replay moves the next line's start
+
+Fixed on 2026-12-23, at the request of a project member (Git author
+andrei-foltis): "Fix the replay". In a review session the next line starts
+after the shared moves that the line before played cleanly (section 4.3).
+Until the fix, "Play it again as practice" replaced the ended review that
+`next_in_opening` read, so a clean replay after an Again counted the failed
+moves as recalled, and the next line skipped them. That conflicted with
+section 4.2: a replay follows the corrections and is no evidence of memory.
+
+`next_in_opening` now reads the last graded review
+(`PracticeController.graded`), which a replay never changes. It works both
+ways: a mistake in a replay no longer brings back shared moves that the
+graded review played cleanly. Known weakness: after a failed line and a
+clean replay, the player plays the shared moves once more in the next line.
+
+Measured on temporary copies of the demo database, with two Ruy Lopez lines
+(part 2 of the
+[2026-12-23 script](evidence/2026-12-23-known-weaknesses/known_weaknesses.py)):
+
+| Before the next line | Grade | Start before the fix, at `3f44a63` (half-move index) | Start after the fix |
+|---|---|---|---|
+| Clean review | Good | 24 | 24 |
+| First move missed twice | Again | 0 | 0 |
+| The same, then a clean practice replay | Again | 24 | 0 |
+
+Two tests in `backend/tests/test_learning_batches.py` cover both ways.
 
 ## 7. Decisions and rationale
 
@@ -1038,16 +1089,23 @@ The script also prints `R*` for 1 to 4 moves (0.8000, 0.9000, 0.9332,
 0.9499), lengths no learnable line has.
 
 The 8-move dip of section 6.8 shows in the pass-chance row: 0.622 at 8
-moves against 0.664 at 7 and 0.624 at 9.
+moves against 0.664 at 7 and 0.624 at 9. It is gone above a recall of about
+0.909, so also at the recall where lines come due.
 
 ## 9. Validation plan
 
-Not run. In this order:
+Steps 2 to 5 are not run; step 1 is run in part. In this order:
 
 1. **Simulation.** Regenerate synthetic data under the current rule
    (section 6.10) and check that FSRS's predicted pass chance matches the observed
    pass rate for short (3–5), medium (6–9) and long (10+) lines, and that
    long lines do not accumulate higher difficulty than short ones.
+   *Run in part:* the [2026-12-09 refit experiment](../../../ml/experiments/2026-12-09-retrain-revised-rule/2026-12-09-retrain-revised-rule.md#results)
+   compared predicted and observed pass rates for 5 to 12 and 13 or more
+   moves on simulated players. On its first test players the shipped refit
+   predicts 0.779 where 0.772 passed at 5 moves, 0.560 against 0.554 at 8,
+   and 0.352 against 0.388 at 13 or more. The difficulty check is not run,
+   and lines of 3 and 4 moves are no longer in the learnable catalog.
 2. **`T_EASY_MS` from the physical floor.** Once the app stores browser
    times, estimate the move floor from the fastest first-try correct moves
    (for example the 5th percentile) and check that `T_EASY_MS` leaves a
@@ -1111,6 +1169,17 @@ were also run against the simulator's `calculate_session_grade` (with
 (giving up) and vector 15 (part-way) have no simulator path. The section
 8.6 script ran. No browser session, simulation or training was run for
 this check.
+
+Open-items check on 2026-12-23 at `3f44a63` (`main`), Python 3.14 on
+Windows: every item of section 6 compared with targeted reads of
+`backend/practice_controller.py`, `backend/ml_engine.py`,
+`backend/learning.py`, `ml/tempo_ml/simulator/`, `ml/tempo_ml/fsrs/` and the
+two December experiments. It corrected sections 6.2, 6.8, 6.10 and 9 and
+added 6.11. `backend.tests.test_review_flow` and
+`backend.tests.test_learning_batches` passed 27 of 27 tests, and the
+[2026-12-23 script](evidence/2026-12-23-known-weaknesses/known_weaknesses.py)
+ran. No simulation, training or browser session was run, and the hosted
+database was not looked at.
 
 ## 11. Accepted revision: Repeating without hints (2026-12-09, not implemented)
 

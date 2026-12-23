@@ -483,7 +483,7 @@ The backend's `p_pass` and the simulator use this formula with $r_2 = 0.5$ (`RET
 
 [Figure 7](#fig-due) shows the cost of an honest review: lines come due often. A line of stability 10 days is due after 2.89 days if it has 5 moves and after 0.73 days if it has 18, because every added move is one more chance to fail and so each move must be known better. In units of the line's stability $S$, the interval is 0.29 S at 5 moves, 0.17 S at 8, 0.14 S at 10 and 0.10 S at 13. With target 0.8 these would be 0.73 S, 0.39 S, 0.32 S and 0.24 S; the owner chose 0.9. The retry is what makes the intervals this short: if every retry were right, the interval would be 1.21 S at 5 moves and 1.27 S at 10. The weights the app loads have $w_{20}$ = 0.117834, which changes the days shown by at most 0.01 ([record section 3.8](session-grading-record.html#38-pass-chance-and-scheduling)).
 
-The table also shows a known weakness. An 8-move line, the longest with a limit of 1, has a lower chance to pass at the same recall than both its neighbours: 0.622 at 8 moves against 0.664 at 7 and 0.624 at 9 ([record section 6.8](session-grading-record.html#68-known-weaknesses-of-the-revision)).
+The table also shows a known weakness. At recall 0.9 an 8-move line, the longest with a limit of 1, has a lower chance to pass than both its neighbours: 0.622 at 8 moves against 0.664 at 7 and 0.624 at 9. Against 9 moves this holds only below a recall of about 0.909. The app makes an 8-move line due at 0.9749, so it matters only for lines long overdue ([record section 6.8](session-grading-record.html#68-known-weaknesses-of-the-revision)).
 
 <!-- fold: math How the days follow from the target -->
 
@@ -503,7 +503,7 @@ $$\frac{t}{S} = \frac{(R^*)^{-1/w_{20}} - 1}{0.9^{-1/w_{20}} - 1}$$
 <p class="slide-eyebrow">Grading a review · what remains open</p>
 <p class="slide-title">Real browser times will test each time boundary; the simulator cannot set them</p>
 <div class="slide-main"><figure class="sg-face">{{FACE_CHECKS_W}}{{FACE_CHECKS_N}}</figure></div>
-<p class="slide-scope">Validation plan, not run · also open: the retry chance, part-way lines in the simulator, grading of guided Learning, grading inputs in the export</p>
+<p class="slide-scope">Validation plan: only part of check 1 has run, on simulated players · also open: the retry chance, part-way lines and guided Learning in the simulator, grading inputs in the export</p>
 <!-- /slide -->
 
 ## The rule is in use, but its time values and its retry chance are not yet checked on people
@@ -512,14 +512,13 @@ $$\frac{t}{S} = \frac{(R^*)^{-1/w_{20}} - 1}{0.9^{-1/w_{20}} - 1}$$
 
 <div class="bs-board">
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Retry chance</b><span>\(r_2 = 0.5\) is a starting value. It sets how soon every line is due. Once the app has real reviews, it can be measured (<a href="session-grading-record.html#66-calibration-of-the-retry-chance">record section 6.6</a>).</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Time values</b><span>1500, 3500, 8000 and 20000 ms await the checks below.</span></div>
-<div class="bs-row"><span class="bs-state bs-ok">Done</span><b>Weights trained under the rule</b><span>The app's per-move recall comes from weights fitted on simulated players graded by this rule (<a href="session-grading-record.html#610-retraining-under-the-revision">record section 6.10</a>). Why these weights ship is in the <a href="move-recall-record.html#74-which-weights-ship">move recall record, section 7.4</a>; no check against real players exists.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Time values</b><span>1500, 3500 and 8000 ms await checks 2 to 4 below, which need real players. The 20000 ms cap has no planned check.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Same-day weight before the next refit</b><span>The weights the app loads have <code>w17</code> = 0, so passing a line again on the same day barely moves its due date. That 0 comes from a difference between the simulator and FSRS, not from the players' memory, and must be settled before the weights are fitted again (<a href="move-recall-record.html#75-same-day-reviews-and-w17--0">move recall record, section 7.5</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Part-way lines</b><span>Built in the app; the simulator does not play them yet (<a href="session-grading-record.html#69-part-way-lines">record section 6.9</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Accuracy of a review that ended early</b><span>The simulator counts the accuracy of the moves played; how the accuracy training arm weights such a review is not decided (<a href="session-grading-record.html#67-accuracy-of-a-review-that-ended-early">record section 6.7</a>).</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Guided Learning sessions</b><span>It is not decided whether they use the time bands, a fixed grade or no grade. The app grades no Learning session.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Guided Learning in the simulator</b><span>The app is settled: study is not graded, and the first Repeating review sets a line's memory. The simulator still grades guided sessions by time; whether it should is not decided (<a href="session-grading-record.html#62-guided-learning-sessions">record section 6.2</a>).</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Grading inputs in the export</b><span>The session CSV has neither \(M\), \(k\) nor \(\bar{T}\), so a dataset cannot be regraded from it. Adding them is recommended, not decided.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Known weaknesses of the rule</b><span>The 8-move dip in the pass chance; leaving a review with mistakes but no pending miss discards it, so a player can avoid a Hard grade by leaving; the backend keeps only each player's last ended review, so a restart loses the practice replay (<a href="session-grading-record.html#68-known-weaknesses-of-the-revision">record section 6.8</a>).</span></div>
-<div class="bs-row"><span class="bs-state bs-ok">Decided</span><b>Memory after a passed review with mistakes</b><span>A Hard or Good review with mistakes counts as a success and gets its grade's memory update. The practice count drops only after Again (<a href="session-grading-record.html#61-memory-update-for-a-passed-review-with-mistakes">record section 6.1</a>).</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Known weaknesses of the rule</b><span>Long-overdue 8-move lines pass slightly less often than 9-move lines; leaving a review with mistakes but no pending miss discards it, so a player can avoid a Hard grade by leaving; a server restart loses a running review, the rest of the opening's session and the practice replay (<a href="session-grading-record.html#68-known-weaknesses-of-the-revision">record section 6.8</a>).</span></div>
 </div>
 
 ### How the time values and the retry chance will be checked
@@ -528,12 +527,12 @@ $$\frac{t}{S} = \frac{(R^*)^{-1/w_{20}} - 1}{0.9^{-1/w_{20}} - 1}$$
 <div>
 {{FIG_CHECKS}}
 </div>
-<figcaption><strong>Figure 8.</strong> The four checks of the <a href="session-grading-record.html#9-validation-plan">validation plan</a>, placed at the boundary each one tests. Check 5, the retry chance, has no place on the time axis. None has been run. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
+<figcaption><strong>Figure 8.</strong> The four checks of the <a href="session-grading-record.html#9-validation-plan">validation plan</a>, placed at the boundary each one tests. Check 5, the retry chance, has no place on the time axis. Only part of check 1 has run, on simulated players. Generator: <code>page_figures.py</code> in the topic folder (<a href="session-grading-record.html#page-presentation-and-numeric-sources">record</a>).</figcaption>
 </figure>
 
 [Figure 8](#fig-checks) shows that each check targets a different value:
 
-- **Check 1, simulation.** Generate synthetic data under the rule and check that FSRS's predicted pass chance matches the observed pass rate for short, medium and long lines. Also check that long lines do not build up more difficulty than short ones. This check tests the mistake limits, not a time value.
+- **Check 1, simulation.** Generate synthetic data under the rule and check that FSRS's predicted pass chance matches the observed pass rate for short, medium and long lines. Also check that long lines do not build up more difficulty than short ones. This check tests the mistake limits, not a time value. The refit of the weights ran the first half on simulated players; the difficulty half has not run ([record section 9](session-grading-record.html#9-validation-plan)).
 - **Check 2, the physical floor.** Once the app stores browser times, estimate the fastest possible move time from the fastest first-try correct moves, for example their 5th percentile. Then check that 1500 ms leaves room for recognition above that floor.
 - **Check 3, the next review.** Check that reviews above 3500 ms and above 8000 ms are followed by more mistakes at the line's next review. Move a boundary to where that failure rate clearly rises.
 - **Check 4, the device.** Compare how often mouse and touch players land in each band. If touch players rarely reach Fast, the 1500 ms boundary measures the device, not the memory.

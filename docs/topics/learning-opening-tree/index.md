@@ -74,7 +74,7 @@ Together these normally give every position you can reach one clear answer. They
 - **An opening** belongs to one side, White for 34 of them and Black for 38, and that is [the side you play](#who-chooses).
 - **A line** is one fixed list of moves with a name. Lines are what you learn: a [batch](learning-redesign.html#batches) is a few lines, and Repeating later brings each line back on its own.
 
-[The database](database.html#provenance) tells where the list comes from, and [The catalog](opening-catalog.html) how it was cleaned up. The [Opening tree record, section 8](../topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets) holds the facts of this chapter and the next three.
+[The database](database.html#provenance) tells where the list comes from, and [The catalog](opening-catalog.html) how it was cleaned up. The [Catalog & Data record](../topics/catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08) holds the numbers of openings and lines and the lengths of lines; the [Opening tree record, section 8](../topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets) holds the other facts of this chapter and the next three.
 
 </section>
 

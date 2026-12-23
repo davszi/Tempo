@@ -122,26 +122,27 @@ boards shared between openings.
 Written on 2026-12-22 for the page's chapters 3 to 6, which a project member
 asked for. The [Catalog & Data record](../catalog-data/catalog-data.md) owns
 the catalog and the [catalog rebuild](../../open/catalog-rebuild.md) owns the
-rules; this section keeps only what the page states, with its examples.
+rules. The page's counts of openings, sides and learnable lines, and the
+lengths of lines, are in the
+[catalog shape](../catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08);
+this section keeps what Learning does with the catalog, and the page's
+examples.
 
-- **From the catalog to a line.** The catalog has 72 openings, 34 White and
-  38 Black, with 1,243 learnable lines. It comes from the public Lichess list
-  of named openings; the rebuild kept lines that are played enough for their
-  length
-  ([catalog shape](../catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08),
-  [rebuild, section 3.5](../../open/catalog-rebuild.md#35-keep-extend-or-drop-by-master-games)).
+- **From the catalog to a line.** The catalog comes from the public Lichess
+  list of named openings; the rebuild kept lines that are played enough for
+  their length
+  ([rebuild, section 3.5](../../open/catalog-rebuild.md#35-keep-extend-or-drop-by-master-games)).
 - **Branch names.** A heading (`learnable = 0`) marks a place where lines
   part, and Learning lists learnable lines only (`buildFamilies` in
   `frontend/src/lib/catalog.ts`). Example: the Four Pawns Attack, `5.f4`, has
   6 learnable lines below it, which share 4 own moves, and two further
-  headings, after `6.fxe5` and after `6...Nc6`. 16 learnable lines do have
+  headings, after `6.fxe5` and after `6...Nc6`. Some learnable lines do have
   lines below them
   ([catalog decision 8](../catalog-data/catalog-data.md#8-only-subvariations-can-be-learned));
   the page leaves that out.
-- **Last move and length.** Every learnable line ends on an own move and has
-  5 to 18 own moves, median 6. Example: the source list's Panov Variation ends
-  on White's `5.h3`; without it the line is the start of the Flohr Variation
-  (1005) and the Vitolins Attack (1008)
+- **Last move.** Every learnable line ends on an own move. Example: the
+  source list's Panov Variation ends on White's `5.h3`; without it the line
+  is the start of the Flohr Variation (1005) and the Vitolins Attack (1008)
   ([rebuild, sections 3.1 and 3.2](../../open/catalog-rebuild.md#31-trim-the-opponents-last-move)).
 - **Move orders.** Example of one line: the French Rubinstein Variation,
   Capablanca Line (1705), through `3.Nc3`, holds the route of the Kasparov
