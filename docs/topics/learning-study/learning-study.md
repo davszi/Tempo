@@ -88,11 +88,18 @@ section 4), which uses the same rule.
 
 R15. The next line is the next in the batch's walk order
 ([Batching, section 6](../learning-redesign/learning-redesign.md#6-batch-order-default-depth-first);
-2026-12-10, "Batch's walk order"). The first line starts from move 1; each
-next line starts from the last
-position it shares with a line already played in that session, so shared
-moves are not replayed and every move of the batch is still played once per
-session. In the show step a line starts where it leaves what is known.
+2026-12-10, "Batch's walk order").
+
+- **Default (full lines):** every line in a study session is played from move 1
+  to its end, so you reinforce the shared opening moves on every variation.
+- **Optional setting (rewind to the branch point):** when turned on in
+  settings, the first line starts from move 1, and after each line the board
+  **rewinds back to the branching point** shared with the next line and
+  continues from there, so shared moves are not replayed and every move of the
+  batch is played once per session.
+
+In the show step of session 1 a line's arrows start where it leaves what is
+already known.
 
 ## 7. Saving and memory state
 
@@ -113,6 +120,7 @@ session. In the show step a line starts where it leaves what is known.
 | 2026-12-10 | the project member (Git author Priyaaaanshu) | "Batch's walk order" | Within a study session the next line is the next in the batch's walk order | The order can jump between distant branches |
 | 2026-12-09 | the project member (Git author Priyaaaanshu) | "Show right move, go on" | In step 3 of study session 1, after a wrong move the right move is shown at once, the line goes on, and its mistakes are shown again at the end, as in sessions 2 and 3 | Showing the move at once gives the answer without a second unaided try, unlike a review's one retry |
 | 2026-12-16 | Bogdan (owner) | "it shouldnt be a hard set rule, it should be strongly siggested , but the user shouldnt be constraind to learn in that given window" | `STUDY_WINDOW_DAYS` (4 days) is a strong recommendation, not a hard constraint; players can finish remaining study sessions after day 3 without being locked | Long gaps between study sessions may weaken retention before Repeating starts |
+| 2026-12-23 | Bogdan (owner) | "it should be a rewind, from the top to the branching point ... this should only be an option in settings: by default u would go through each line/variation from the beginning to the end" | Full lines from move 1 are the default in study sessions; rewinding the board back to the branching point (instead of restarting from move 1) is an optional setting | Default sessions are longer when a batch has several variations |
 
 ## 9. Open items
 

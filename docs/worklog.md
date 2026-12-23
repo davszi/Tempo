@@ -19,6 +19,24 @@ At a project member's request, 25 of the 27 chapter titles of [The database and 
 
 Checks: `docsite.py check --project .` in UTF-8 mode on Windows (build, strict lint with 0 warnings, trial publish, page generators, 123 backend tests); the rendered page at 390 and 1600 px in its dark theme, with no title cut off. The formula check was skipped, because Node.js was not found; the page has no formulas. Commit hash assigned by the landing commit.
 
+## 2026-12-23 Make full lines default and rewind to branch point optional in study sessions
+
+At the owner's direction, updated [Studying a batch](topics/learning-study/index.md) and its record [learning-study.md](topics/learning-study/learning-study.md):
+
+- **Record updated (`learning-study.md`, sections 6 and 8):** R15 now specifies playing every variation from move 1 to the end by default, with rewinding the board back to the branching point shared with the next line as an optional setting in Settings.
+- **Slide 5 (`#line-order`) and Figure 7 (`line_order()` in `learning_figures.py` / `learning-redesign.css`):** renamed the chapter to *Line order: full lines or rewind* and rebuilt Figure 7 as a side-by-side comparison of **Default · Full lines from move 1** (28 moves) against **Optional setting · Rewind to branch point** (15 moves with curved orange rewind arrows).
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo --page learning-study`, and `docsite.py lint --project Tempo --strict` (0 warnings, 529/529 formulas). Commit hash assigned by the landing commit.
+
+## 2026-12-23 Replace Repeating calendar number lines with an app calendar mockup
+
+At the owner's direction, updated [What does the calendar show?](topics/repeating-calendar/index.md):
+
+- **Merged the two redundant number-line slides into one (`#calendar`):** kept Slide 1 (`#dates`, the 90%/60% pass-chance curve) and replaced Slides 2 and 3 with a single calendar UI chapter (`The calendar in the app`), keeping the worked-example table underneath.
+- **Replaced `rv_calendar()` in `docs/topics/learning-redesign/learning_figures.py` and `learning-redesign.css`:** drew a month-grid calendar (`January 2027`, with `All · Reviews · Forgetting` filters and planned-review markers) paired with a selected-day detail card showing both the review date (`Jan 7`) and the forgetting date (`Mar 15`, 67 days of slack), keeping paused `To relearn` lines on Repertoire and off the calendar.
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo`, and `docsite.py lint --project Tempo --strict` (0 warnings, 529/529 formulas). Commit hash assigned by the landing commit.
+
 ## 2026-12-22 Explain the catalog and extended lines on the opening tree page
 
 At a project member's request, [An opening is a tree](topics/learning-opening-tree/index.md) gained five chapters on the catalog ideas a learner meets in Learning; the two existing chapters are unchanged.
