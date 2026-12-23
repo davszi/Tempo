@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Keep the catalog's counts in the catalog record
+
+With a project member's approval, [section 8 of the opening tree record](topics/learning-opening-tree/learning-opening-tree.md#8-the-catalog-facts-a-learner-meets) no longer repeats the numbers of openings, sides and learnable lines or the lengths of lines. It links the [catalog shape](topics/catalog-data/catalog-data.md#catalog-shape-after-the-rebuild-2026-12-08), which already states them, and keeps what Learning does with the catalog and the page's examples. One sentence of [An opening is a tree](topics/learning-opening-tree/index.md) now names both records; the page's numbers and figures are unchanged.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows; the changed sentence viewed at 390 and 1600 px in the page's dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Keep only open items in the grading page's list
 
 With a project member's approval, the list under "What remains open" on [Grading a review](topics/session-grading/index.md#next) shows open items only. Three finished rows are gone; the [record](topics/session-grading/session-grading.md#6-open-items) keeps their content: the memory update after a passed review with mistakes (6.1), the weights trained under the rule (6.10) and the practice replay before the next line (6.11). The part of the weights row that is still open, `w17 = 0` before the next refit, has its own row.
