@@ -2,6 +2,12 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Keep only open items in the grading page's list
+
+With a project member's approval, the list under "What remains open" on [Grading a review](topics/session-grading/index.md#next) shows open items only. Three finished rows are gone; the [record](topics/session-grading/session-grading.md#6-open-items) keeps their content: the memory update after a passed review with mistakes (6.1), the weights trained under the rule (6.10) and the practice replay before the next line (6.11). The part of the weights row that is still open, `w17 = 0` before the next refit, has its own row.
+
+Checks: documentation build, strict lint with 0 warnings, trial publish, every page generator's `--check` and 125 backend tests, in UTF-8 mode on Windows; the page viewed at 390 and 1600 px in its dark theme. The formula check was skipped, because Node.js was not found; no formula was added or changed. Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Ignore practice replays when the next line starts
 
 At a project member's request ("Fix the replay"), an opening's next line now starts from the last graded review, not from a practice replay of it. Before, a clean replay after an Again let the next line skip the moves the player had just failed: in the reproduced case it started at half-move index 24, now at 0. A mistake in a replay no longer brings back cleanly played moves either.
