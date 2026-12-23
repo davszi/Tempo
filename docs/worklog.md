@@ -2,6 +2,19 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Show the catalog of the whole opening list on the pages
+
+The site pages and their figures now describe the catalog the app reads since the switch below: 2,262 lines in 101 openings, 1,466 of them learnable. No backend code, data or rule value changed. Main was merged first (`de985ea`).
+
+- **The database** draws the path without the length filter, 3,865 named lines to 2,262, and the app's present tables. **The catalog** keeps the results and decisions of the rebuild of 2026-12-08 as dated history and has a new last chapter on the whole list, with a new Figure 27; the decision board is now Figure 28.
+- **Learning and One review** take their trees, batches and counts from `backend/tempo_demo.sqlite` and `main_lines.csv`. The suggested first batches of the examples are unchanged. Batch 2 of the Caro-Kann now meets 3.e5 with the Botvinnik-Carls Defense, so the repertoire example shows it and the Maróczy Gambit instead of the Van der Wiel and Short lines.
+- **Grading a review:** 1,176 lines allow one mistake and 290 allow two. The averages over the learnable lines come from the script of 2026-12-09 on the present lengths: Again in 31.6% of reviews at a per-move recall of 0.9, before 32.1% ([record, section 8.6](topics/session-grading/session-grading.md#86-the-current-rule-in-numbers-design-arithmetic)).
+- **Home, What comes next, Fitting FSRS weights, Per-move recall and How the app is built** state the present numbers, and the last one that a database with an earlier catalog is moved to the present one at the start.
+
+Seen and left: some older figures have labels under 10 px at a width of 390 px, most of all in How the app is built, Grading a review and The catalog; they had the same size before.
+
+Checks: `docsite.py check --project .` in UTF-8 mode on Windows and every page generator's `--check`; every changed page measured at 390 and 1400 px in its dark theme, its changed figures viewed. The formula check was skipped, because Node.js was not found. The frontend tests and the ML tests were not run. Landed in `de985ea`, `dd58a9e`, `326bef2`, `269002e` and the commit of this entry.
+
 ## 2026-12-23 Switch the app to the catalog of the whole opening list
 
 The owner decided it after reading the new learnable lines: "Switch the app". The app now has 2,262 lines in 101 openings, 1,466 of them learnable, instead of 1,962 in 72 with 1,243. The owner was told that this accepts the recorded sides of the new openings, four less certain ones included (East Indian Defense and Wade Defense Black, King's Knight Opening and Yusupov-Rubinstein System White), and asked for no change. Rule values and the choice of lines are unchanged.
