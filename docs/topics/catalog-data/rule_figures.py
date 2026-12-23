@@ -5,11 +5,11 @@ and the line-identity drawing of database.html.
 this one. Every line, position and count drawn here is read from tracked data and checked before drawing:
 
 - `backend/catalog_data/source_catalog.sqlite`, the catalog before the rebuild, for the stored moves;
-- `backend/catalog_data/catalog_2026-12-08.sqlite`, the catalog the import tool built on 2026-12-08, for what
-  became of each line;
+- `backend/tempo_demo.sqlite`, the catalog the app reads (since 2026-12-23 the one of the whole opening list), for
+  what became of each line;
 - `backend/catalog_data/masters.json` and `online.json`, the games that reach a position;
-- the rebuild analysis (`mixed_rule_split_notraps.json` for the typical counts and
-  `extend_online_floor0.05_drop_split_notraps.csv` for each line's outcome).
+- `evidence/unfiltered-source/comparison.json` for the typical counts of the import tool's build of that catalog;
+- the rebuild analysis (`extend_online_floor0.05_drop_split_notraps.csv`) for each line's outcome.
 
 The rules themselves are not copied: the move-order case comes from `case()` of the import tool, and the
 thresholds from `backend/catalog_rules.py`.
@@ -34,6 +34,7 @@ from backend import catalog_rules as R  # noqa: E402
 PIECE_HREF = "../figures/chess-piece-"  # drawn by app-practice/board_figures.py; from the built page, docs/html/
 LIGHT_SQ, DARK_SQ, LAST_SQ = "#ecf1e8", "#7e9c85", "#d8c66a"  # the app's Forest board, as in board_figures.py
 CAPS = ' letter-spacing="1.5"'
+ADVANCE = 3887  # the heading "Advance" of the Caro-Kann, at 3…Bf5; every build numbers its own headings afresh
 
 
 # ---------------------------------------------------------------- shared drawing parts
@@ -151,13 +152,15 @@ class Data:
 
     def __init__(self, old, now, p):
         self.old, self.now, self.p = old["line"], now["line"], p
+        self.n_source = now["list"]["lines"]
+        self.typical = p["typical_now"]
         self.now_all = now
         self.routes = {(r[1], r[0]): r for r in now["routes"]}
         load = lambda n: json.loads((ROOT / "backend" / "catalog_data" / n).read_text(encoding="utf-8"))  # noqa: E731
         self.masters, self.online = load("masters.json"), load("online.json")
 
     def name(self, i):
-        """A line's name in the rebuilt catalog without its family."""
+        """A line's name in the present catalog without its family."""
         return self.now[i][2].split(": ", 1)[1]
 
     def games(self, uci):
@@ -242,9 +245,8 @@ def ground_rules(D):
           text(170, 356, "both lines stay", 15.5, C.accent, "middle", 700)]
 
     c = [caps(14, 26, "CR3 · repeatable"), rect(60, 44, 220, 62, C.panel, C.line, 12),
-         text(170, 70, "2,719 source lines", 15.5, C.ink, "middle", 600),
+         text(170, 70, f"{num(D.n_source)} source lines", 15.5, C.ink, "middle", 600),
          text(170, 91, "and the same game counts", 14, C.sub, "middle")]
-    assert len(D.old) == 2719
     for x, s in ((90, "build 1"), (250, "build 2")):
         c += [arrow(170, 108, x, 148, C.sub), rect(x - 66, 152, 132, 70, C.panel, C.accent, 12),
               text(x, 178, s, 14, C.sub, "middle"), text(x, 203, f"{num(len(D.now))} rows", 16, C.ink, "middle", 700)]
@@ -266,7 +268,7 @@ def trim(D):
     assert old[2].endswith("Bayonet Attack") and old[5] == "black"
     mv = san_list(old[3])
     kept = trimmed(old[3], 1)
-    assert len(mv) == 7 and mv[-1] == "g4" and kept == D.now[3900][3]
+    assert len(mv) == 7 and mv[-1] == "g4" and kept == D.now[ADVANCE][3]
 
     def draw(W, x, cw, gap, per, fs, bx, by, bs, narrow):
         out = [caps(x, 20, "Stored before", 12 if narrow else 13)]
@@ -401,14 +403,14 @@ def order_cases(D):
 def merged_routes(D):
     ids = [(1121, "Bayonet Attack"), (1126, "Tal Variation"), (1124, "Prins Attack"), (1123, "Bronstein Variation"),
            (1125, "Short Variation")]
-    head = D.now[3900]
-    assert D.name(3900) == "Advance" and not head[6]
+    head = D.now[ADVANCE]
+    assert D.name(ADVANCE) == "Advance" and not head[6]
     lasts = []
     for i, n in ids:
-        assert D.old[i][2].endswith(n) and D.route_of(i)[2] == 3900
+        assert D.old[i][2].endswith(n) and D.route_of(i)[2] == ADVANCE
         lasts.append(label(san_list(D.old[i][3])[-1], 6))
     r = D.route_of(1121)
-    cells = [("family", D.now[3900][4]), ("moves_uci", r[1]), ("name", r[3].split(": ")[1]), ("eco", r[4]), ("line_id", str(r[2]))]
+    cells = [("family", D.now[ADVANCE][4]), ("moves_uci", r[1]), ("name", r[3].split(": ")[1]), ("eco", r[4]), ("line_id", str(r[2]))]
 
     W, b = 1000, [caps(14, 20, "Five short lines, each without its last move")]
     for k, ((i, n), m) in enumerate(zip(ids, lasts)):
@@ -516,7 +518,7 @@ def two_counts(D):
 # ---------------------------------------------------------------- CR12 on real lines
 
 def played_examples(D):
-    typ_m, typ_o = D.p["mixed"]["typical_master_games"], D.p["mixed"]["typical_online_games"]
+    typ_m, typ_o = D.typical
     rows = []
     for i, want in ((1163, "keep"), (1191, "keep"), (1103, "extend"), (176, "drop"), (2348, "drop"), (1111, "drop")):
         old = D.old[i]
@@ -526,7 +528,7 @@ def played_examples(D):
         m, o = D.games(u)
         joke = bool(cb.name_parts(old[2]) & R.JOKE_NAMES)
         share = R.JOKE_SHARE if joke else R.PLAYED_SHARE
-        b = str(min(own, R.TYPICAL_POOL_FROM))
+        b = min(own, R.TYPICAL_POOL_FROM)
         nm, no = share * typ_m[b], share * typ_o[b]
         played = m >= nm or o >= no
         got = "drop" if not played else ("extend" if own < R.SHORT_OWN_MOVES else "keep")
@@ -595,9 +597,9 @@ def grow(D):
     assert hector["moves"][0][2] < R.EXTEND_TOP_SHARE * hector["n"]
     assert D.games(D.now[1095][3])[0] == 46 < R.EXTEND_PAST_FLOOR_GAMES
     assert D.games(trimmed(D.old[1141][3], 1))[0] == 7 < R.EXTEND_MIN_GAMES
-    typ_m, typ_o = D.p["mixed"]["typical_master_games"], D.p["mixed"]["typical_online_games"]
+    typ_m, typ_o = D.typical
     assert D.online[",".join(D.p["outcome"][1141]["moves"].split())]["n"] == 3311  # the explorer writes castling as e1h1
-    assert math_ceil(R.EXTEND_PAST_FLOOR_GAMES * typ_o["9"] / typ_m["9"]) == 4184
+    assert math_ceil(R.EXTEND_PAST_FLOOR_GAMES * typ_o[9] / typ_m[9]) == 4184
     assert (R.EXTEND_FLOOR_OWN_MOVES, R.EXTEND_CAP_OWN_MOVES) == (5, 10)
     names = {1103: "Hector Gambit", 1095: "Apocalypse Attack", 1117: "Mindeno Variation, Retreat Line", 1141: "Ulysses Gambit"}
 
@@ -680,10 +682,11 @@ def line_ids(D):
     last = lambda u: cf.notation(cf.to_san(u), len(u.split()) - 1)  # noqa: E731
     o1, n1_ = D.old[1163], D.now[1163]
     o2, n2 = D.old[1095], D.now[1095]
-    o3, h = D.old[1121], D.now[3900]
-    assert o1[3] == n1_[3] and o2[3] != n2[3] and D.route_of(1121)[2] == 3900 and 3900 not in D.old
-    kept = sum(1 for i in D.now if i in D.old)
-    assert (kept, len(D.now) - kept) == (1600, 362)
+    o3, h = D.old[1121], D.now[ADVANCE]
+    assert o1[3] == n1_[3] and o2[3] != n2[3] and D.route_of(1121)[2] == ADVANCE and ADVANCE not in D.old
+    kept, listed = sum(1 for i in D.now if i in D.old), sum(1 for i in D.now if i <= D.n_source)
+    # rows with the ID of a line from before the rebuild, of a line the length filter had left out, of a new heading
+    assert (kept, listed - kept, len(D.now) - listed) == (1598, 436, 228)
     rows = [
         ("Kept as it was", "Panov Attack, Main Line", f"ends {last(o1[3])}", f"ends {last(n1_[3])}", "same ID", C.accent),
         ("Its moves changed", "Apocalypse Attack", f"ends {last(o2[3])}", f"ends {last(n2[3])}", "same ID", C.accent),

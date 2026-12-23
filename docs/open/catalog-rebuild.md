@@ -479,7 +479,19 @@ reruns no analysis and changes no earlier conclusion.
 line, position and count below from `source_catalog.sqlite`, the catalog
 of 2026-12-08 (`catalog_2026-12-08.sqlite`), the two counts files and the rebuild
 analysis, and stops when one differs. The catalog of 2026-12-23 numbers the
-headings above 3865 anew: 3900 is 3887 there. Line numbers are `line_id`s before the rebuild
+headings above 3865 anew: 3900 is 3887 there.
+
+Since 2026-12-23 the page draws the examples on the catalog the app reads. Every
+example below holds there too, with these differences: the heading "Advance" is
+3887; the build starts from the 3,865 lines of the opening list and gives 2,262
+rows; the typical counts are the tool's own, so the bar at 4 own moves is 3.55
+master games; and of the 2,262 rows 1,598 have the ID of a line from before the
+rebuild, 436 the ID of a line the length filter had left out, and 228 are new
+headings. The two builds of the CR3 example were run again on 2026-12-23,
+with `PYTHONHASHSEED` 1 and 2 on the opening list: both gave the same rows, 101,
+2,262 and 657, and the same as `backend/tempo_demo.sqlite`. The table states the values of 2026-12-08.
+
+Line numbers are `line_id`s before the rebuild
 unless stated.
 
 | Rule | Example |
@@ -523,7 +535,8 @@ CR12 on six lines, with the typical counts of
 in the analysis, a bar of 3.85 games, and 71 in the import tool, a bar of
 3.55, because the tool keeps slightly different lines in its first merge
 (`tool_summary.json`). Every other typical count is the same in both. The
-page's figures use the analysis's values.
+page's figures used the analysis's values until 2026-12-23 and use the tool's
+[present ones](../topics/catalog-data/catalog-data.md#unfiltered-source-not-adopted-2026-12-23) since.
 
 ## 4. Results
 

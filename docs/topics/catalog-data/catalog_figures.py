@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Draw the data figures and tables of database.html and opening-catalog.html from tracked data.
 
-Three inputs:
+Four inputs:
 
-- The app's database as it was from 2026-12-08 to 2026-12-23, `backend/catalog_data/catalog_2026-12-08.sqlite`,
-  with the catalog the import tool built on 2026-12-08 (the pages do not show the catalog of 2026-12-23 yet),
-  read read-only (SQLite URI `mode=ro`) for the chapters on the database; its SHA-256 is checked against the
-  identity recorded in `catalog-data.md` and the numbers the record states are asserted.
+- The app's database, `backend/tempo_demo.sqlite`, with the catalog of the whole opening list that the app reads
+  since 2026-12-23, read read-only (SQLite URI `mode=ro`) for the chapters on the database and for what became of
+  the rules' examples; its SHA-256 is checked against the identity recorded in `catalog-data.md` and the numbers the
+  record states are asserted. The opening list itself, `backend/catalog_data/lichess_openings.tsv`, gives the first
+  two steps of the pipeline drawing.
 - The catalog before the rebuild, `backend/catalog_data/source_catalog.sqlite`, read and checked the same way,
   for the practice rows of line 982 and the "before" side of the rebuild.
 - The rebuild analysis: the outputs of the rebuild analysis in
@@ -17,7 +18,10 @@ Three inputs:
   `trees_final_notraps.json`, `extend_online_floor0.05_drop_split_notraps.csv`). Every proposal number in a
   drawing or table is read from these files, never typed here; the script
   checks that they agree with each other and with the seed, and that every
-  number it reads appears in the catalog page's prose.
+  number it reads appears in the catalog page's prose. They describe the rebuild of 2026-12-08, which started from
+  the lines with at least four White moves.
+- The comparison of the two catalogs, `evidence/unfiltered-source/comparison.json`, for the typical counts the
+  import tool uses now and for what became of the lines the length filter had left out.
 
 The worked examples of the rules CR1 to CR16 are drawn by `rule_figures.py` beside this file, which this
 script calls.
@@ -98,24 +102,30 @@ SAN = {
     996: "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 Nf3 Bg4 Be2",
 }
 
-# The database the app read from 2026-12-08 to 2026-12-23. The pages still describe it: point this at
-# backend/tempo_demo.sqlite when they are updated to the catalog of 2026-12-23.
-NOW_DB = ROOT / "backend" / "catalog_data" / "catalog_2026-12-08.sqlite"
-NOW_SHA256 = "a32c2aede5181abff4a3323af724f2fa3294053c9d8655da70f49fe12209e836"
-# Numbers of the rebuilt catalog the page and its record state (catalog-data.md,
-# "Catalog shape after the rebuild"); the script fails when the data differ.
+# The database the app reads, with the catalog of the whole opening list since 2026-12-23.
+NOW_DB = ROOT / "backend" / "tempo_demo.sqlite"
+NOW_SHA256 = "5823f21bc050bb4bb7fdbc93dd1409fe415af889a5db1388cd6d3ebd30b49c18"
+COMPARISON = Path(__file__).with_name("evidence") / "unfiltered-source" / "comparison.json"
+# Numbers of the catalog the database page and its record state (catalog-data.md,
+# "Catalog shape since 2026-12-23"); the script fails when the data differ.
 EXPECT_NOW = {
-    "lines": 1962, "families": 72, "white_families": 34, "black_families": 38,
-    "white_lines": 903, "black_lines": 1059, "learnable": 1243, "headings": 719,
-    "learnable_with_children": 16, "with_parent": 1792, "roots": 170, "routes": 450,
-    "top5": 775, "single_line_families": 15, "median_family": 10.5,
+    "lines": 2262, "families": 101, "white_families": 47, "black_families": 54,
+    "white_lines": 1028, "black_lines": 1234, "learnable": 1466, "headings": 796,
+    "learnable_with_children": 17, "with_parent": 2030, "roots": 232, "routes": 657,
+    "top5": 823, "single_line_families": 34, "median_family": 5,
     "learn_plies_min": 9, "learn_plies_max": 35, "learn_plies_median": 12,
     "learn_own_min": 5, "learn_own_max": 18, "learn_own_median": 6, "max_depth": 15,
-    "alekhine_family_lines": 30, "tree_lines": 15, "tree_learnable": 10,
+    "alekhine_family_lines": 38, "tree_lines": 15, "tree_learnable": 10,
     "player_lines": 0, "events": 0,
 }
-TOP5_NOW = [("Sicilian Defense", 234), ("Queen's Gambit", 186), ("Ruy Lopez", 130),
-            ("French Defense", 118), ("Italian Game", 107)]
+TOP5_NOW = [("Sicilian Defense", 262), ("Queen's Gambit", 191), ("French Defense", 133),
+            ("Ruy Lopez", 130), ("Italian Game", 107)]
+# The opening list and its regrouping (catalog-data.md, "Unfiltered source"): families as the list names them,
+# after the regrouping, merged and created by it (every gambit already has a family in the whole list).
+EXPECT_LIST = {"lines": 3865, "named": 140, "grouped": 125, "merged": 15, "created": 0}
+STUDY_TABLES = ("study_batches", "study_batch_items", "study_attempts")
+NOW_TABLES = {"opening_families", "opening_lines", "opening_line_routes", "catalog_switches", "player_lines",
+              "practice_events", *STUDY_TABLES}
 SIDES_LINE = 996  # Alekhine Defense: Modern Variation, Alekhine Gambit
 
 # Numbers of the catalog before the rebuild that the page and its record state.
@@ -211,8 +221,25 @@ def to_san(uci):
     return " ".join(out)
 
 
+def load_list():
+    """The opening list before and after the regrouping, with the import tool's own family names."""
+    sys.path.insert(0, str(ROOT))
+    from backend import catalog_build as cb  # needs the `chess` package, as to_san does
+    with open(cb.OPENING_LIST, encoding="utf-8", newline="") as f:
+        names = [r["name"] for r in csv.DictReader(f, delimiter="\t")]
+    # the family as the list writes it: without a ", with …" suffix, but with Accepted and Declined apart
+    named = {"Queen's Pawn Game" if n.startswith("Queen's Pawn, Mengarini") else n.split(":", 1)[0].strip().split(", ", 1)[0]
+             for n in names}
+    grouped = {cb.list_family(n) for n in names}
+    got = {"lines": len(names), "named": len(named), "grouped": len(grouped), "merged": len(named - grouped),
+           "created": len(grouped - named)}
+    if got != EXPECT_LIST:
+        sys.exit(f"the opening list or its regrouping changed (got, expected): {got}, {EXPECT_LIST}")
+    return got
+
+
 def load_now():
-    """The rebuilt catalog the app reads, checked against the numbers its record states."""
+    """The catalog the app reads, checked against the numbers its record states."""
     digest = hashlib.sha256(NOW_DB.read_bytes()).hexdigest()
     if digest != NOW_SHA256:
         sys.exit(f"the app's database changed: sha256 {digest}; update the record before redrawing")
@@ -226,6 +253,8 @@ def load_now():
                         "ORDER BY r.family_id, r.moves_uci").fetchall()
     n_progress = db.execute("SELECT COUNT(*) FROM player_lines").fetchone()[0]
     n_events = db.execute("SELECT COUNT(*) FROM practice_events").fetchone()[0]
+    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    empty = [db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in STUDY_TABLES]
     db.close()
 
     line = {r[0]: r for r in rows}
@@ -270,7 +299,9 @@ def load_now():
     if fam.most_common(5) != TOP5_NOW:
         sys.exit(f"top families changed: {fam.most_common(5)}")
     san = {i: to_san(line[i][3]) for i in tree + [SIDES_LINE]}
-    return dict(line=line, kids=kids, plies=plies, sizes=sizes, fam=fam, routes=routes, san=san,
+    if tables != NOW_TABLES or any(empty):
+        sys.exit(f"the tables of the app's database changed: {sorted(tables)}, rows {empty}")
+    return dict(line=line, kids=kids, plies=plies, sizes=sizes, fam=fam, routes=routes, san=san, list=load_list(),
                 learnable=lambda i: bool(line[i][6]))
 
 
@@ -372,21 +403,24 @@ def notation(san, start):
 # ---------------------------------------------------------------- Figure: provenance pipeline
 
 def provenance(d):
-    n_lines, n_fams = len(d["line"]), len(d["fam"])
+    n_lines, n_fams, L = len(d["line"]), len(d["fam"]), d["list"]
     n_learn = sum(1 for r in d["line"].values() if r[6])
+    assert L["created"] == 0  # the drawing has no mark for a new family
+    # name, what it is, lines, families, families (kept, removed here), notes, lines the step before
     stages = [
-        ("Lichess source", "named lines, 2026-11-11", 3865, 140, (91, 49, 0), None, None),
-        ("Length filter", "7 plies or more", 2719, 91, (79, 12, 0), "1,146 short lines removed", 3865),
-        ("Regrouping", "Accepted, Declined to gambit", 2719, 82, (79, 0, 3), "12 families merged, 3 created", None),
-        ("Rebuild", "import tool, 2026-12-08", n_lines, n_fams, (n_fams, 82 - n_fams, 0),
-         f"{82 - n_fams} families dropped", 2719),
+        ("Lichess list", "every named line, 2026-11-11", L["lines"], L["named"], (L["named"], 0), [], None),
+        ("Regrouping", "Accepted, Declined join their gambit", L["lines"], L["grouped"],
+         (L["grouped"], L["merged"]), [f"{L['merged']} families join another", "every line stays"], None),
+        ("Rebuild", "import tool, sixteen rules", n_lines, n_fams, (n_fams, L["grouped"] - n_fams),
+         [f"{L['grouped'] - n_fams} families have no line left",
+          f"{num(n_learn)} learnable lines, {num(n_lines - n_learn)} headings"], L["lines"]),
     ]
 
     def dots(x, y, counts, per_row, step, r):
         # One round-capped path per dot state keeps the markup small.
         out, k = [], 0
-        kept, gone, made = counts
-        for color, width, n in ((C.sub, 2 * r, kept), (C.accent, 2 * r, made), (HELD, 1.2 * r, gone)):
+        kept, gone = counts
+        for color, width, n in ((C.sub, 2 * r, kept), (HELD, 1.2 * r, gone)):
             dd = []
             for _ in range(n):
                 dd.append(f"M{n1(x + (k % per_row) * step + r)} {n1(y + (k // per_row) * step + r)}h0")
@@ -397,72 +431,74 @@ def provenance(d):
         return "".join(out)
 
     def stage(x, y, w, s, last, compact):
-        name, sub, lines, fams, counts, note, prev = s
+        name, sub, lines, fams, counts, notes, prev = s
         hs = 15 if compact else 15.5
         out = [text(x, y, name.upper(), 13 if compact else 14, C.accent if last else C.dim, weight=600, mono=True,
                     extra=' letter-spacing="1.5"'),
                text(x, y + hs + 6, sub, hs - 1.5, C.sub)]
         by = y + (44 if compact else 50)
-        out.append(rect(x, by, w * lines / 3865, 22, C.accent if last else C.sub, rx=3))
+        out.append(rect(x, by, w * lines / L["lines"], 22, C.accent if last else C.sub, rx=3))
         if prev:
-            out.append(rect(x + w * lines / 3865 + 2, by, w * (prev - lines) / 3865 - 2, 22, "none", HELD, 3,
+            out.append(rect(x + w * lines / L["lines"] + 2, by, w * (prev - lines) / L["lines"] - 2, 22, "none", HELD, 3,
                             ' stroke-dasharray="4 3"'))
         big = 30 if compact else 32
         out.append(text(x, by + 52, num(lines), big, C.ink, weight=700))
         out.append(text(x + width_of(num(lines), big) + 8, by + 52, "lines", hs, C.sub))
         dy = by + 74
-        per_row, step = (20, 12.5) if compact else (14, 12)
+        per_row, step = (20, 12.5) if compact else (18, 12.5)
         out.append(dots(x, dy, counts, per_row, step, 4.2))
         rows = -(-(sum(counts)) // per_row)
         fy = dy + rows * step + 26
         out.append(text(x, fy, f"{fams} families", hs + 3, C.ink, weight=600))
-        if note:
-            out.append(text(x, fy + hs + 8, note, hs - 2, C.dim))
+        for k, note in enumerate(notes):
+            out.append(text(x, fy + hs + 8 + k * 20, note, hs - 1.5, C.sub))
         return "".join(out)
 
-    # wide: four stages, then the two consumers
-    W, H = 1000, 400
+    # wide: three stages, then the two consumers
+    W, H = 1000, 390
     body = []
-    xs = [10, 205, 400, 595]
+    xs, sw = [10, 276, 542], 226
     for i, s in enumerate(stages):
-        body.append(stage(xs[i], 24, 170, s, i == 3, False))
-        if i < 3:
-            body.append(arrow(xs[i] + 174, 86, xs[i + 1] - 8, 86, C.dim, 2))
-    cx = 806
-    body.append(arrow(cx - 22, 86, cx - 4, 86, C.accent, 2))
+        body.append(stage(xs[i], 24, sw, s, i == 2, False))
+        if i < 2:
+            body.append(arrow(xs[i] + sw + 6, 85, xs[i + 1] - 8, 85, C.dim, 2))
+    cx = 812
+    body.append(arrow(xs[2] + sw + 8, 85, cx - 6, 85, C.accent, 2))
     body.append(text(cx, 30, "READ BY", 14, C.dim, weight=600, mono=True, extra=' letter-spacing="1.5"'))
     for j, (title, line1, line2) in enumerate((("Practice app", "Learning offers the",
                                                 f"{num(n_learn)} learnable lines"),
                                                ("Simulator", "reads the same", f"{num(n_learn)} learnable lines"))):
-        y = 52 + j * 150
-        body.append(rect(cx, y, 184, 126, C.panel, C.line, 10))
-        body.append(text(cx + 16, y + 34, title, 19, C.ink, weight=600))
-        body.append(text(cx + 16, y + 66, line1, 16, C.sub))
-        body.append(text(cx + 16, y + 92, line2, 16, C.sub))
-    legend_y = 386
+        y = 52 + j * 142
+        body.append(rect(cx, y, 180, 118, C.panel, C.line, 10))
+        body.append(text(cx + 14, y + 32, title, 19, C.ink, weight=600))
+        body.append(text(cx + 14, y + 62, line1, 16, C.sub))
+        body.append(text(cx + 14, y + 86, line2, 16, C.sub))
+    legend_y = 374
     body.append(circle(18, legend_y - 5, 4.2, C.sub) + text(28, legend_y, "family", 14, C.dim))
-    body.append(circle(98, legend_y - 5, 2.5, HELD) + text(108, legend_y, "family removed", 14, C.dim))
-    body.append(circle(240, legend_y - 5, 4.2, C.accent) + text(250, legend_y, "family created", 14, C.dim))
-    body.append(rect(380, legend_y - 12, 26, 12, "none", HELD, 2, ' stroke-dasharray="4 3"')
-                + text(414, legend_y, "lines removed", 14, C.dim))
+    body.append(circle(98, legend_y - 5, 2.5, HELD) + text(108, legend_y, "family removed in this step", 14, C.dim))
+    body.append(rect(316, legend_y - 12, 26, 12, "none", HELD, 2, ' stroke-dasharray="4 3"')
+                + text(350, legend_y, "fewer lines than the step before", 14, C.dim))
     wide = (W, H, "".join(body))
 
     # narrow: stages stacked, consumers last
     NW = 300
     nb, y = [], 18
     for i, s in enumerate(stages):
-        nb.append(stage(8, y, 250, s, i == 3, True))
-        y += 272 if i == 0 else 262 if i < 3 else 246
+        nb.append(stage(8, y, 250, s, i == 2, True))
+        y += (278, 318, 304)[i]
     for j, (title, line1) in enumerate((("Practice app", f"Learning offers {num(n_learn)} lines"),
                                         ("Simulator", f"reads the same {num(n_learn)} lines"))):
         nb.append(rect(8, y, 284, 64, C.panel, C.line, 10))
         nb.append(text(22, y + 26, title, 16, C.ink, weight=600))
         nb.append(text(22, y + 50, line1, 14, C.sub))
         y += 76
-    narrow = (NW, y + 4, "".join(nb))
-    return pair(f"From 3,865 named Lichess lines in 140 families to the catalog before the rebuild, 2,719 lines in "
-                f"82 families, and to the rebuilt catalog of {num(n_lines)} lines in {n_fams} families, read by the "
-                "practice app and the simulator", wide, narrow)
+    y += 14
+    nb.append(circle(14, y - 4, 4.2, C.sub) + text(24, y, "family", 12.5, C.dim))
+    nb.append(circle(84, y - 4, 2.5, HELD) + text(94, y, "family removed in this step", 12.5, C.dim))
+    narrow = (NW, y + 10, "".join(nb))
+    return pair(f"The {num(L['lines'])} named lines of the Lichess list in {L['named']} families become {L['grouped']} families "
+                f"with the same lines by the regrouping, and {num(n_lines)} lines in {n_fams} families, {num(n_learn)} of them "
+                "learnable, by the rebuild; the practice app and the simulator read those", wide, narrow)
 
 
 # ---------------------------------------------------------------- Figure: the Alekhine tree
@@ -593,7 +629,7 @@ def alekhine_tree(d, detail):
     nb.append(circle(14, ly - 5, 6, C.accent) + text(26, ly, "learnable", 13, C.sub))
     nb.append(circle(110, ly - 5, 6, C.bg, C.sub, 2) + text(122, ly, "heading · number = plies", 13, C.sub))
     narrow = (NW, ly + 12, "".join(nb))
-    return pair(f"The {len(pre)} rows of the Alekhine Defense: {n_head} headings and "
+    return pair(f"The {len(pre)} rows of the Alekhine Defense from 4.c4 Nb6 on: {n_head} headings and "
                 f"{len(pre) - n_head} learnable lines, each child continuing from its parent's position", wide, narrow)
 
 
@@ -610,7 +646,7 @@ def family_sizes(d):
     def chart(W, H, left, bottom, top_, fs, bar_gap):
         plot_w, plot_h = W - left - 10, H - bottom - top_
         bw = plot_w / len(sizes)
-        y = lambda v: top_ + plot_h * (1 - v / 250)  # noqa: E731
+        y = lambda v: top_ + plot_h * (1 - v / 275)  # noqa: E731
         out = []
         for v in (100, 200):
             out.append(line_(left, y(v), W - 10, y(v), C.line, 1))
@@ -659,7 +695,7 @@ def family_sizes(d):
     nout.append(text(NW - 10, ny(0) + 32, f"{single} with one line", 13, C.dim, "end"))
     nout.append(text(36, ny(0) + 32, f"{n_fams} families", 13, C.dim))
     narrow = (NW, NH, "".join(nout))
-    return pair(f"Lines per family for all {n_fams} families of the rebuilt catalog, largest first: "
+    return pair(f"Lines per family for all {n_fams} families of the catalog, largest first: "
                 + ", ".join(f"{n} {v}" for n, v in top5)
                 + f"; median {mid_s}; {single} families have one line", wide, narrow)
 
@@ -825,7 +861,7 @@ def rows_982(d):
                 "and two more Learning sessions", wide, narrow)
 
 
-# ---------------------------------------------------------------- Figure: the four tables
+# ---------------------------------------------------------------- Figure: the five tables
 
 def schema(_d):
     def box(x, y, w, h, name, key, lines, shared, fs=17):
@@ -919,6 +955,10 @@ def load_proposal(d):
     assert S["catalog"]["protected"] == 0 and S["catalog"]["under_5"] == 0  # no protected line, none under 5
     with open(EVIDENCE / "extend_online_floor0.05_drop_split_notraps.csv", encoding="utf-8", newline="") as f:
         p["outcome"] = {int(r["line_id"]): r for r in csv.DictReader(f)}
+    N = json.loads(COMPARISON.read_text(encoding="utf-8"))
+    built = N["candidate"]["build"]  # the import tool's build of the catalog the app reads now
+    p["comparison"] = N
+    p["typical_now"] = tuple({int(k): v for k, v in built[key].items()} for key in ("typical_master_games", "typical_online_games"))
     p["scopes"] = {"Whole catalog": S["catalog"], **{fam: S["families"][fam] for fam in DRAWN}}
     for name, s in p["scopes"].items():
         assert s["before"] == p["old_scopes"][name]["before"] and s["roots"] == p["old_scopes"][name]["roots"]
@@ -1317,9 +1357,13 @@ def overview(d, _p):
     tables = [
         ("Shared catalog", C.accent, [("opening_families", f"{num(len(d['fam']))} rows, one per family"),
                                       ("opening_lines", f"{num(len(d['line']))} rows, one per line or heading"),
-                                      ("opening_line_routes", f"{num(len(d['routes']))} rows, one per merged line")]),
+                                      ("opening_line_routes", f"{num(len(d['routes']))} rows, one per merged line"),
+                                      ("catalog_switches", "which catalog the file holds")]),
         ("One player's practice", C.violet, [("player_lines", "learned lines; none in this file"),
-                                             ("practice_events", "suggestions, moves, reviews; none")]),
+                                             ("practice_events", "suggestions, moves, reviews; none"),
+                                             ("study_batches", "lines studied together; none"),
+                                             ("study_batch_items", "the lines of each batch; none"),
+                                             ("study_attempts", "moves tried in Learning; none")]),
         ("Accounts, web app only", C.sub, [("users", "one row per account"), ("auth_sessions", "sign-in sessions"),
                                            ("password_resets", "password reset links")]),
     ]
@@ -1348,14 +1392,14 @@ def overview(d, _p):
     body.append(text(677, 56, "player_id", 13, C.sub, "middle", mono=True, halo=True))
     wide = (W, max(bottoms) + 4, "".join(body))
 
-    NW, nb, y = 360, [], 18
+    NW, nb, y = 316, [], 18
     for title, color, rows in tables:
-        o, y = col(8, y, 344, title, color, rows, 14.5, 8)
+        o, y = col(8, y, 300, title, color, rows, 14.5, 8)
         nb += o
         y += 22
     narrow = (NW, y - 18, "".join(nb))
-    return pair("The database file: three shared catalog tables, two tables of each player's practice that refer to "
-                "lines by line_id, and the web app's account tables", wide, narrow)
+    return pair("The database file: three shared catalog tables and a note of which catalog it is, five tables of each "
+                "player's practice that refer to lines by line_id, and the web app's account tables", wide, narrow)
 
 
 # ---------------------------------------------------------------- Figure: what the analysis found
@@ -1454,15 +1498,14 @@ def masters_rules(_d, p):
 # ---------------------------------------------------------------- Figure: typical counts by line length
 
 def typical_counts(_d, p):
-    """The typical count by own moves in each database, and the bar a line must reach."""
-    M = {int(k): v for k, v in p["mixed"]["typical_master_games"].items()}
-    O = {int(k): v for k, v in p["mixed"]["typical_online_games"].items()}
+    """The typical count by own moves in each database, and the bar a line must reach, in the import tool's present build."""
+    M, O = p["typical_now"]
     xs = sorted(M)
-    assert xs == sorted(O) and xs[-1] == 12
+    assert xs == sorted(O) == list(range(1, 13))
     # longer lines are played less: from 7 own moves on, the typical count falls in both databases
-    assert all(M[a] >= M[b] and O[a] >= O[b] for a, b in zip(xs[4:], xs[5:]))
+    assert all(M[a] >= M[b] and O[a] >= O[b] for a, b in zip(xs[6:], xs[7:]))
     series = [("online games, no bullet", O, C.accent), ("master games", M, C.violet)]
-    lo, hi = 0, 6  # 10^0 to 10^6
+    lo, hi = 0, 7  # 10^0 to 10^7
 
     def chart(W, H, left, right, topm, bottom, fs, labels):
         pw, ph = W - left - right, H - topm - bottom
@@ -1484,7 +1527,7 @@ def typical_counts(_d, p):
             for k in xs:
                 out.append(circle(x(k), y(vals[k]), 4.5, col))
             if labels:
-                for k in (xs[0], 7, xs[-1]):
+                for k in (xs[0], 3, 7, xs[-1]):
                     v = vals[k]
                     lab = num(int(v)) if v == int(v) else f"{v:,.1f}"
                     if k == xs[0]:  # beside its point: above it, a long number would run into the axis labels
@@ -1518,6 +1561,50 @@ def typical_counts(_d, p):
     return pair("Typical games reaching a line's end, by own moves, on a logarithmic scale, and the 5% bar: "
                 + "; ".join(f"{k} own moves: {fmt(M[k])} master, {fmt(O[k])} online" for k in xs),
                 wide, narrow)
+
+
+# ---------------------------------------------------------------- Figure: the lines the length filter had left out
+
+def restored_lines(d, p):
+    """What became of the lines with fewer than four White moves in the catalog of the whole opening list."""
+    N = p["comparison"]
+    fate, total = N["restored"]["fates"], N["restored"]["lines"]
+    merged = [v for k, v in fate.items() if k.startswith("merged")]
+    rules = sum(fate[k] for k in ("drop: joke name", "drop: short, not played enough", "drop: cannot reach the floor"))
+    owner = fate["drop: owner's decision, lost its named move"]
+    items = [
+        ("A learnable line", "all of them grown to 5 own moves or more", fate["learnable"], C.accent),
+        ("A heading", "longer lines branch where it ends", fate["heading"], C.sub),
+        ("The start of a longer line", "nothing branches there, so it has no row", fate["starts a longer line, no branch there"], HELD),
+        ("Merged into another line", "that line already plays its moves or reaches its end", sum(merged), C.violet),
+        ("Dropped by the rules", "a joke name, too few games, or no way to 5 own moves", rules, C.alert),
+        ("Dropped by the owner", "grown, it no longer played the move it is named after", owner, C.warm),
+    ]
+    assert len(merged) == 3 and sum(v for _, _, v, _ in items) == total
+    assert owner == N["owner_drops"]["lines"]
+    # today's rows agree: the restored lines are the list's rows that the catalog before the rebuild lacks
+    back = [r for i, r in d["now"]["line"].items() if i <= EXPECT_LIST["lines"] and i not in d["line"]]
+    learn = [r for r in back if r[6]]
+    assert (len(learn), len(back) - len(learn)) == (fate["learnable"], fate["heading"])
+    assert all((len(r[3].split()) + (r[5] == "white")) // 2 >= 5 for r in learn)
+    old, lost = N["today"]["learnable"], len(N["existing"]["learnable_lost"])
+    assert old - lost + len(learn) == N["candidate"]["learnable"] == EXPECT_NOW["learnable"]
+    top = max(v for _, _, v, _ in items)
+    title = f"WHAT BECAME OF THE {num(total)} SHORT LINES"
+    W, body = 1000, [text(10, 20, title, 14, C.dim, weight=600, mono=True, extra=' letter-spacing="1.5"')]
+    for k, (lab, sub_, v, col) in enumerate(items):
+        y = 58 + k * 58
+        body += [text(10, y, lab, 18, C.ink, weight=600), text(10, y + 22, sub_, 15, C.sub),
+                 rect(440, y - 13, 470 * v / top, 26, col, rx=4),
+                 text(440 + 470 * v / top + 12, y + 6, num(v), 20, C.ink, weight=700)]
+    NW, nb = 316, [text(8, 16, title, 12, C.dim, weight=600, mono=True)]
+    for k, (lab, sub_, v, col) in enumerate(items):
+        y = 46 + k * 70
+        nb += [text(8, y, lab, 14.5, C.ink, weight=600), text(8, y + 18, sub_, 12.5, C.sub),
+               rect(8, y + 27, 255 * v / top, 18, col, rx=3), text(8 + 255 * v / top + 8, y + 41, num(v), 14, C.ink, weight=700)]
+    return pair(f"What became of the {num(total)} lines with fewer than four White moves: "
+                + "; ".join(f"{lab.lower()} {v}" for lab, _, v, _ in items), (W, 58 + 6 * 58 - 24, "".join(body)),
+                (NW, 46 + 6 * 70 - 12, "".join(nb)))
 
 
 # ---------------------------------------------------------------- Figure: how far to extend
@@ -1851,6 +1938,7 @@ def figures(d, now, p):
         "sc-before": sc_b,
         "sc-after": sc_a,
         "schema-additions": schema_additions(d, p),
+        "restored-lines": restored_lines(dict(d, now=now), p),
         **rule_figures(d, now, p),
     }
 

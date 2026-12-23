@@ -28,8 +28,9 @@ of them learnable and 796 headings, and 657 routes of merged lines
 [how it was built and compared](#unfiltered-source-not-adopted-2026-12-23)).
 A database with an earlier catalog moves to it when the backend starts, with its
 practice data ([decision 9](#9-older-databases-are-upgraded-when-the-backend-starts)).
-The pages "The database" and "The catalog" still describe the catalog of
-2026-12-08.
+The page "The database" describes this catalog. The page "The catalog" explains
+the rebuild of 2026-12-08 as history, shows its rules on this catalog's lines and
+has a chapter on the change of source.
 
 **The rebuilt catalog from 2026-12-08 to 2026-12-23.** At the owner's request the
 app read the catalog the import tool built from the lines with at least four
@@ -689,7 +690,7 @@ has seven chapters in one run; the catalog page has the other three groups:
 
 - **The database:** the two kinds of data in the file, then what the app reads from `backend/tempo_demo.sqlite`:
   chess terms and session sides, where the lines come from, the line tree and
-  learnability, the five tables, one learned line as rows, and what
+  learnability, the tables that link lines to players, one learned line as rows, and what
   identifies a line.
 - **Why the catalog was rebuilt:** the analysis findings, then the build
   stages with each of the sixteen rules in one sentence.
@@ -697,7 +698,8 @@ has seven chapters in one run; the catalog page has the other three groups:
   CR8 in one, CR12 in two, and every other rule in a chapter of its own, each
   with a worked example. The examples are listed in the
   [rebuild record, section 3.9](../../open/catalog-rebuild.md#39-worked-examples-the-page-draws).
-- **The result:** the counts, the Caro-Kann and Scotch trees and the owner's
+- **The result:** the counts of 2026-12-08, the Caro-Kann and Scotch trees of that
+  day, the whole opening list as the source since 2026-12-23 and the owner's
   decisions in short; their words and weaknesses stay in the rebuild record,
   section 7.
 
@@ -713,11 +715,13 @@ The data drawings of both pages and the catalog page's two generated number
 tables are written by
 `docs/topics/catalog-data/catalog_figures.py` into marked regions of
 the two `index.md` files (`<!-- figure-svg: NAME -->` and `<!-- gen-table: NAME -->`). For
-the database page its input is the app's database of 2026-12-08,
-`backend/catalog_data/catalog_2026-12-08.sqlite` since 2026-12-23 (the pages do not
-describe the new catalog yet): it checks its SHA-256, asserts the numbers
-listed under [catalog shape after the rebuild](#catalog-shape-after-the-rebuild-2026-12-08)
-and fails when one differs. The figure of practice rows, and the "before"
+the database page its input is the app's database, `backend/tempo_demo.sqlite`: it
+checks its SHA-256 and its tables, asserts the numbers
+listed under [catalog shape since 2026-12-23](#catalog-shape-since-2026-12-23)
+and fails when one differs. The pipeline figure counts the opening list and its
+regrouping with `list_family` of `backend/catalog_build.py`. The typical counts and the figure of
+the restored lines come from
+[`comparison.json`](evidence/unfiltered-source/comparison.json). The figure of practice rows, and the "before"
 side of the rebuild chapters, read the catalog before the rebuild,
 `backend/catalog_data/source_catalog.sqlite`, checked the same way against
 [catalog shape and figures](#catalog-shape-and-figures-2026-11-25). For the
@@ -728,7 +732,7 @@ rebuild chapters it reads the outputs of the
 the seed, and fails when a number it reads does not appear in the catalog
 page's prose, folds included. The worked examples of the rules are drawn by
 `docs/topics/catalog-data/rule_figures.py`, which `catalog_figures.py` calls
-and which is not run on its own. It reads the same two databases, the counts
+and which is not run on its own. It reads the app's database, the catalog before the rebuild, the counts
 files `masters.json` and `online.json` in `backend/catalog_data/` and the
 analysis outputs; it takes the case of CR6 from `case()` of the import tool
 and the thresholds from `backend/catalog_rules.py`, and it stops when an
@@ -912,6 +916,27 @@ are counts over catalog data and hold for the committed file.
 | Routes | 657, pointing at 352 rows; 251 of the routes at headings |
 | IDs | 2,034 rows have the ID of their line in the opening list; 228 headings are named by the build, IDs 3866 to 4093 |
 | Names shared by more than one line | 182 names, 556 lines |
+| Learnable lines by own moves | 5: 485, 6: 304, 7: 234, 8: 153, 9: 114, 10: 113, 11: 27, 12: 16, 13: 14, 14: 5, 18: 1 |
+| Learnable lines with more than one move order in Repeating | 37: 34 with two and 3 with three (`review_orders`; 33 on 2026-12-08) |
+| Merged lines without a route | 86 (43 on 2026-12-08) |
+
+The file holds the three catalog tables, `catalog_switches` with one row, and the
+five practice and study tables, all empty. It has no account tables.
+
+The largest families are the Sicilian Defense with 262 lines, Queen's Gambit 191,
+French Defense 133, Ruy Lopez 130, Italian Game 107, English Opening 102, King's
+Indian Defense 80 and Nimzo-Indian Defense 77. The Caro-Kann Defense has 74 lines,
+47 of them learnable: the 39 of the rebuild and 1092, 1122, 1132, 1133, 1136, 1168,
+1170 and 1171. The Alekhine Defense has 38, 25 of them learnable: the 20 of the
+rebuild and 962, 966, 969, 974 and 997. The Scotch Game keeps its 38 lines, 25 of
+them learnable.
+
+**The drawn tree and the session sides.** The tree of
+[line 982](#the-drawn-tree-after-the-rebuild-line-982) has the same 15 rows, moves
+and counts as on 2026-12-08. Only heading numbers differ: "after 6.fxe5" is 3867
+(was 3869), "Four Pawns Attack" with 6…Nc6 is 3868 (was 3870), and 982 hangs under
+the named line 981 (was the generated heading 3868).
+[Line 996](#session-sides-on-line-996) is unchanged.
 
 ## Unfiltered source, adopted on 2026-12-23 {#unfiltered-source-not-adopted-2026-12-23}
 
@@ -1050,6 +1075,15 @@ kept, line by line, in [`comparison.json`](evidence/unfiltered-source/comparison
   goes.
 - **Two families, one position.** 18 final positions are learnable in two
   families; 4 are today.
+
+**Regrouping.** The list names 140 families. 15 Accepted and Declined families join
+their gambit and none is created, which leaves 125; the build then leaves 24 of
+them without a learnable line, so 101 stay.
+
+**Typical counts of this build,** by own moves, master and online games: 1: 22.5 and
+1,750,327.5; 2: 15 and 297,511; 3: 16.5 and 229,524; 4: 71 and 106,796; 5: 124 and
+74,197; 6: 195 and 46,821; 7: 283.5 and 24,590.5; 8: 191 and 17,743.5; 9: 81 and
+6,777; 10: 80 and 5,091; 11: 45.5 and 4,250.5; 12 or more: 31 and 760.
 
 **CR12's bar at 3 own moves.** 239 restored lines join the 35 there, so the
 typical counts fall from 177 to 16.5 master and from 433,893 to 229,524 online
@@ -1198,8 +1232,8 @@ this Black family: the session side is stored apart from the family side.
 
 Read in `backend/store.py` (`PRACTICE_SCHEMA`) on
 2026-12-23. Learning in batches adds three tables. The backend creates them
-when it opens a database; the committed `backend/tempo_demo.sqlite` does not
-hold them.
+when it opens a database. The committed `backend/tempo_demo.sqlite` holds them
+since the switch of 2026-12-23, without rows.
 
 | Table | One row per | Holds |
 |---|---|---|
