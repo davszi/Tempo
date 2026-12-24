@@ -2118,77 +2118,101 @@ def study_wrong():
 
 
 def line_order():
-    """Figure 7 of the Studying page: staggered waterfall showing where each line of Alekhine Defense batch 1 starts (R15)."""
+    """Figure 7 of the Studying page: contrast between default full lines (move 1 to end) and optional rewind to branch point (R15)."""
     al = opening("Alekhine Defense")
     b1, used, _, _ = al.batch1()
     ids = [s["id"] for s in b1]
     assert ids == [1005, 1008, 985, 986] and used == BATCH_CAP
-    W, X0, MW, Y0, RH = 1000, 286, 58, 62, 56  # 10 move columns: X0 .. X0 + 10*MW = 866
-    o = [
-        f'<svg class="lx-svg lx-wf lx-wide-only" viewBox="0 0 {W} 332" role="img" '
-        'aria-label="Four lines of Alekhine Defense batch 1 aligned by move number 1 to 10. Line 1 (Modern, Flohr) plays moves 1 to 5 (5 moves). '
-        'Line 2 (Vitolins Attack) skips moves 1 to 4 and plays move 5 (1 move). Line 3 (Exchange, Karpov) skips moves 1 to 3 and plays moves 4 to 10 (7 moves). '
-        'Line 4 (Exchange, Voronezh) skips moves 1 to 6 and plays moves 7 to 8 (2 moves). Total: 15 moves played instead of 28, with 13 repeated moves skipped.">',
-        f'<text class="lx-wf-ch" x="18" y="30">LINE (IN WALK ORDER)</text>',
-        f'<text class="lx-wf-ch" x="{X0}" y="30">MOVES PLAYED IN SESSION</text>',
-        f'<text class="lx-wf-ch" x="982" y="30" text-anchor="end">PLAYED</text>',
-    ]
-    # Vertical gridlines & move numbers 1..10
-    for m in range(1, 11):
-        mx = X0 + (m - 1) * MW
-        o.append(f'<line class="lx-wf-grid" x1="{mx}" x2="{mx}" y1="42" y2="{Y0 + 4 * RH - 12}"/>')
-        o.append(f'<text class="lx-wf-ax" x="{mx + MW / 2:.0f}" y="52" text-anchor="middle">{m}</text>')
-    o.append(f'<line class="lx-wf-grid" x1="{X0 + 10 * MW}" x2="{X0 + 10 * MW}" y1="42" y2="{Y0 + 4 * RH - 12}"/>')
 
-    total, total_full = 0, 0
-    narrow_items = []
+    rows_data = []
+    total_rew, total_full = 0, 0
     for k, lid in enumerate(ids):
         l = al.lines[lid]
         start = 0 if k == 0 else al.leaves_from(lid, ids[:k])
         own = sum(1 for i in range(start, len(l["uci"])) if al.own_turn(i))
         full_own = sum(1 for i in range(len(l["uci"])) if al.own_turn(i))
         assert own == b1[k]["cost"], (lid, own)
-        total += own
+        total_rew += own
         total_full += full_own
-        skip_moves = full_own - own
-        y = Y0 + k * RH + 8
-        bar_h = 30
-        name = l["short"] + (" (main)" if lid == al.main else "")
-        where = "from move 1" if not start else f"jumps to after {numbered(l['san'], start - 1, start)}"
-        o.append(f'<text class="lx-wf-name" x="18" y="{y + 13}">{k + 1} · {html.escape(name)}</text>')
-        o.append(f'<text class="lx-wf-sub" x="18" y="{y + 31}">{html.escape(where)}</text>')
-        x_start = X0 + skip_moves * MW
-        x_end = X0 + full_own * MW
-        if skip_moves:
-            sw = x_start - X0 - 4
-            o.append(f'<rect class="lx-wf-skip" x="{X0}" y="{y + 3}" width="{sw}" height="{bar_h - 6}" rx="5"/>')
-            if skip_moves >= 3:
-                o.append(f'<text class="lx-wf-skt" x="{X0 + sw / 2:.0f}" y="{y + 19}" text-anchor="middle">skipped ({skip_moves})</text>')
-        pw = x_end - x_start
-        o.append(f'<rect class="lx-wf-play" x="{x_start}" y="{y}" width="{pw}" height="{bar_h}" rx="6"/>')
-        # Label inside played bar
-        own_moves = [numbered(l["san"], i, i + 1) for i in range(start, len(l["san"])) if al.own_turn(i)]
-        bar_lbl = own_moves[0] if len(own_moves) == 1 else f"{own_moves[0]} → {own_moves[-1]}"
-        if pw >= 110:
-            o.append(f'<text class="lx-wf-bt" x="{x_start + pw / 2:.0f}" y="{y + 20}" text-anchor="middle">{html.escape(bar_lbl)}</text>')
-        elif pw >= 50:
-            o.append(f'<text class="lx-wf-bt" x="{x_start + pw / 2:.0f}" y="{y + 20}" text-anchor="middle">{html.escape(own_moves[0])}</text>')
-        if skip_moves:
-            o.append(f'<circle class="lx-wf-dot" cx="{x_start}" cy="{y + bar_h / 2:.0f}" r="4.5"/>')
-        cnt = f"{own} moves" if k == 0 else (f"+{own} move" if own == 1 else f"+{own} moves")
-        o.append(f'<text class="lx-wf-cnt" x="982" y="{y + 20}" text-anchor="end">{cnt}</text>')
-        narrow_items.append(f'<li><b>{k + 1} · {html.escape(name)}</b><span>{html.escape(where)} — {cnt} ({html.escape(bar_lbl)})</span></li>')
+        short_nm = l["short"].split(", ", 1)[-1] if ", " in l["short"] else l["short"]
+        if lid == al.main:
+            short_nm = "Flohr (main)"
+        branch_mv = "" if not start else numbered(l["san"], start - 1, start)
+        rows_data.append((k + 1, short_nm, full_own, own, full_own - own, branch_mv))
+    assert total_rew == used == 15 and total_full == 28
 
-    assert total == used == 15 and total_full == 28
-    skipped_total = total_full - total
-    fy = Y0 + 4 * RH + 8
-    o.append(f'<rect class="lx-wf-foot" x="18" y="{fy}" width="964" height="36" rx="8"/>')
-    o.append(f'<text class="lx-wf-ft" x="34" y="{fy + 23}">Total played in one session: '
-             f'<tspan class="is-hi">{total} moves</tspan> instead of {total_full} '
-             f'<tspan class="is-dim">({skipped_total} repeated moves skipped)</tspan></text>')
-    o.append('</svg>')
-    narrow = '<ol class="lx-narrow-list">' + "".join(narrow_items) + f'<li><b>Total</b><span>{total} moves played instead of {total_full} ({skipped_total} repeated moves skipped)</span></li></ol>'
-    return "".join(o) + narrow
+    W, X0, MW, Y0, RH = 500, 146, 29, 54, 58  # 10 move columns: 146..436, count at 488
+
+    def build_panel(mode):
+        is_rew = mode == "rewind"
+        title = "Optional setting · Rewind to branch point" if is_rew else "Default · Full lines from move 1"
+        sub = f"{total_rew} moves played · board rewinds to each split" if is_rew else f"{total_full} moves played · every line from start to end"
+        badge_cls = "is-opt" if is_rew else "is-def"
+        svg = [
+            f'<svg class="lx-svg lx-wf" viewBox="0 0 {W} 316" role="img" aria-label="{title}: {sub}">',
+            *(
+                [
+                    '<defs><marker id="lx-rew-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">'
+                    '<path d="M0 1L9 5L0 9z" class="lx-wf-rah"/></marker></defs>'
+                ]
+                if is_rew
+                else []
+            ),
+            f'<text class="lx-wf-ch" x="10" y="24">LINE</text>',
+            f'<text class="lx-wf-ch" x="{X0}" y="24">MOVES 1 → 10</text>',
+            f'<text class="lx-wf-ch" x="490" y="24" text-anchor="end">MOVES</text>',
+        ]
+        for m in range(1, 11):
+            mx = X0 + (m - 1) * MW
+            svg.append(f'<line class="lx-wf-grid" x1="{mx}" x2="{mx}" y1="32" y2="{Y0 + 4 * RH - 12}"/>')
+            svg.append(f'<text class="lx-wf-ax" x="{mx + MW / 2:.0f}" y="44" text-anchor="middle">{m}</text>')
+        svg.append(f'<line class="lx-wf-grid" x1="{X0 + 10 * MW}" x2="{X0 + 10 * MW}" y1="32" y2="{Y0 + 4 * RH - 12}"/>')
+
+        prev_end_x, prev_y = None, None
+        for idx, (num, nm, full_own, own, skip_m, branch_mv) in enumerate(rows_data):
+            y = Y0 + idx * RH + 10
+            bar_h = 26
+            svg.append(f'<text class="lx-wf-name lx-lo-nm" x="10" y="{y + 13}">{num} · {html.escape(nm)}</text>')
+            if is_rew and skip_m:
+                svg.append(f'<text class="lx-wf-sub lx-lo-sub" x="10" y="{y + 28}">↺ to {html.escape(branch_mv)}</text>')
+            else:
+                svg.append(f'<text class="lx-wf-sub lx-lo-sub" x="10" y="{y + 28}">from move 1</text>')
+
+            x_end = X0 + full_own * MW
+            if not is_rew:
+                pw = x_end - X0
+                svg.append(f'<rect class="lx-wf-full" x="{X0}" y="{y}" width="{pw}" height="{bar_h}" rx="5"/>')
+                svg.append(f'<text class="lx-wf-bt" x="{X0 + pw / 2:.0f}" y="{y + 17}" text-anchor="middle">1 → {full_own}</text>')
+                svg.append(f'<text class="lx-wf-cnt is-def" x="490" y="{y + 17}" text-anchor="end">{full_own}</text>')
+            else:
+                x_start = X0 + skip_m * MW
+                if skip_m:
+                    # Faint trunk already on the board before rewind point
+                    svg.append(f'<rect class="lx-wf-kept" x="{X0}" y="{y + 4}" width="{x_start - X0 - 3}" height="{bar_h - 8}" rx="4"/>')
+                    # Curved rewind arrow from previous line's end back to this line's branch point
+                    mid_y = (prev_y + bar_h + y) / 2
+                    svg.append(f'<path class="lx-wf-rew" d="M{prev_end_x - 4} {prev_y + bar_h} C{prev_end_x - 4} {mid_y:.0f} {x_start} {mid_y:.0f} {x_start} {y - 2}" marker-end="url(#lx-rew-ah)"/>')
+                pw = x_end - x_start
+                svg.append(f'<rect class="lx-wf-play" x="{x_start}" y="{y}" width="{pw}" height="{bar_h}" rx="5"/>')
+                lbl = f"{skip_m + 1}" if own == 1 else f"{skip_m + 1} → {full_own}"
+                svg.append(f'<text class="lx-wf-bt" x="{x_start + pw / 2:.0f}" y="{y + 17}" text-anchor="middle">{lbl}</text>')
+                if skip_m:
+                    svg.append(f'<circle class="lx-wf-dot" cx="{x_start}" cy="{y + bar_h / 2:.0f}" r="4"/>')
+                cnt = f"{own}" if idx == 0 else f"+{own}"
+                svg.append(f'<text class="lx-wf-cnt" x="490" y="{y + 17}" text-anchor="end">{cnt}</text>')
+            prev_end_x, prev_y = x_end, y
+
+        fy = Y0 + 4 * RH + 4
+        svg.append(f'<rect class="lx-wf-foot" x="10" y="{fy}" width="480" height="30" rx="7"/>')
+        if not is_rew:
+            svg.append(f'<text class="lx-wf-ft lx-lo-ft" x="22" y="{fy + 20}">Total: <tspan class="is-def">{total_full} moves</tspan> <tspan class="is-dim">(shared trunk reinforced each line)</tspan></text>')
+        else:
+            svg.append(f'<text class="lx-wf-ft lx-lo-ft" x="22" y="{fy + 20}">Total: <tspan class="is-hi">{total_rew} moves</tspan> <tspan class="is-dim">(rewinds to split, each move once)</tspan></text>')
+        svg.append('</svg>')
+        return (f'<div class="lx-lo-card {badge_cls}"><div class="lx-lo-head"><b>{title}</b></div>'
+                f'{"".join(svg)}</div>')
+
+    return f'<div class="lx-lo-pair">{build_panel("default")}{build_panel("rewind")}</div>'
 
 
 def study_cases():

@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-23 Make full lines default and rewind to branch point optional in study sessions
+
+At the owner's direction, updated [Studying a batch](topics/learning-study/index.md) and its record [learning-study.md](topics/learning-study/learning-study.md):
+
+- **Record updated (`learning-study.md`, sections 6 and 8):** R15 now specifies playing every variation from move 1 to the end by default, with rewinding the board back to the branching point shared with the next line as an optional setting in Settings.
+- **Slide 5 (`#line-order`) and Figure 7 (`line_order()` in `learning_figures.py` / `learning-redesign.css`):** renamed the chapter to *Line order: full lines or rewind* and rebuilt Figure 7 as a side-by-side comparison of **Default · Full lines from move 1** (28 moves) against **Optional setting · Rewind to branch point** (15 moves with curved orange rewind arrows).
+
+Checks: `learning_figures.py --check`, `docsite.py build --project Tempo --page learning-study`, and `docsite.py lint --project Tempo --strict` (0 warnings, 529/529 formulas). Commit hash assigned by the landing commit.
+
 ## 2026-12-23 Replace Repeating calendar number lines with an app calendar mockup
 
 At the owner's direction, updated [What does the calendar show?](topics/repeating-calendar/index.md):

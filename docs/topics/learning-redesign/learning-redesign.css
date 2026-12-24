@@ -929,7 +929,24 @@
 .lx-wf-foot { fill: var(--bg2); stroke: var(--border); stroke-width: 1.2; }
 .lx-wf-ft { font: 500 14px var(--sans); fill: var(--text); }
 .lx-wf-ft .is-hi { font-weight: 700; fill: var(--accent); }
+.lx-wf-ft .is-def { font-weight: 700; fill: var(--blue); }
 .lx-wf-ft .is-dim { fill: var(--muted); }
+.lx-lo-pair { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .lx-lo-pair { grid-template-columns: minmax(0, 1fr); } }
+.lx-lo-card { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); overflow: hidden; }
+.lx-lo-card.is-def { border-color: color-mix(in srgb, var(--blue) 45%, var(--border)); }
+.lx-lo-card.is-opt { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.lx-lo-head { padding: 8px 12px; background: var(--bg2); border-bottom: 1px solid var(--border); font: 600 13px var(--sans); color: var(--bright); }
+.lx-lo-card.is-def .lx-lo-head b { color: var(--blue); }
+.lx-lo-card.is-opt .lx-lo-head b { color: var(--accent); }
+.lx-lo-nm { font-size: 12.5px; }
+.lx-lo-sub { font-size: 10.5px; }
+.lx-lo-ft { font-size: 12px; }
+.lx-wf-full { fill: color-mix(in srgb, var(--blue) 24%, var(--bg2)); stroke: var(--blue); stroke-width: 1.5; }
+.lx-wf-cnt.is-def { fill: var(--blue); }
+.lx-wf-kept { fill: color-mix(in srgb, var(--muted) 12%, transparent); stroke: var(--muted); stroke-width: 1; stroke-opacity: .45; }
+.lx-wf-rew { fill: none; stroke: var(--orange); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.lx-wf-rah { fill: var(--orange); }
 
 /* Studying a batch, Slide 6 (Pauses and extra practice: 3-track weekly calendar) */
 .lx-sc-win { fill: color-mix(in srgb, var(--accent) 5%, transparent); stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1.2; stroke-dasharray: 4 4; }
